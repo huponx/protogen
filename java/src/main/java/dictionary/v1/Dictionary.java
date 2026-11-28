@@ -57219,6 +57219,1369 @@ public final class Dictionary {
 
   }
 
+  public interface CleanupRunOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:dictionary.v1.CleanupRun)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+     * </pre>
+     *
+     * <code>string status = 10 [json_name = "status"];</code>
+     * @return The status.
+     */
+    java.lang.String getStatus();
+    /**
+     * <pre>
+     * "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+     * </pre>
+     *
+     * <code>string status = 10 [json_name = "status"];</code>
+     * @return The bytes for status.
+     */
+    com.google.protobuf.ByteString
+        getStatusBytes();
+
+    /**
+     * <pre>
+     * Unix seconds; 0 when it has not happened yet.
+     * </pre>
+     *
+     * <code>int64 requested_at = 20 [json_name = "requestedAt"];</code>
+     * @return The requestedAt.
+     */
+    long getRequestedAt();
+
+    /**
+     * <code>int64 started_at = 30 [json_name = "startedAt"];</code>
+     * @return The startedAt.
+     */
+    long getStartedAt();
+
+    /**
+     * <code>int64 finished_at = 40 [json_name = "finishedAt"];</code>
+     * @return The finishedAt.
+     */
+    long getFinishedAt();
+
+    /**
+     * <pre>
+     * What it deleted (once done): words that left the list longer ago than the retention, images and audio files no
+     * word used, and files that had no row.
+     * </pre>
+     *
+     * <code>int64 words = 50 [json_name = "words"];</code>
+     * @return The words.
+     */
+    long getWords();
+
+    /**
+     * <code>int32 images = 60 [json_name = "images"];</code>
+     * @return The images.
+     */
+    int getImages();
+
+    /**
+     * <code>int32 audio = 70 [json_name = "audio"];</code>
+     * @return The audio.
+     */
+    int getAudio();
+
+    /**
+     * <code>int32 orphan_images = 80 [json_name = "orphanImages"];</code>
+     * @return The orphanImages.
+     */
+    int getOrphanImages();
+
+    /**
+     * <code>int32 orphan_audio = 90 [json_name = "orphanAudio"];</code>
+     * @return The orphanAudio.
+     */
+    int getOrphanAudio();
+
+    /**
+     * <pre>
+     * Why it failed.
+     * </pre>
+     *
+     * <code>string error = 100 [json_name = "error"];</code>
+     * @return The error.
+     */
+    java.lang.String getError();
+    /**
+     * <pre>
+     * Why it failed.
+     * </pre>
+     *
+     * <code>string error = 100 [json_name = "error"];</code>
+     * @return The bytes for error.
+     */
+    com.google.protobuf.ByteString
+        getErrorBytes();
+  }
+  /**
+   * <pre>
+   * CleanupRun is the latest cleanup an administrator asked for.
+   * </pre>
+   *
+   * Protobuf type {@code dictionary.v1.CleanupRun}
+   */
+  public static final class CleanupRun extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:dictionary.v1.CleanupRun)
+      CleanupRunOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        CleanupRun.class.getName());
+    }
+    // Use CleanupRun.newBuilder() to construct.
+    private CleanupRun(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private CleanupRun() {
+      status_ = "";
+      error_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return dictionary.v1.Dictionary.internal_static_dictionary_v1_CleanupRun_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return dictionary.v1.Dictionary.internal_static_dictionary_v1_CleanupRun_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              dictionary.v1.Dictionary.CleanupRun.class, dictionary.v1.Dictionary.CleanupRun.Builder.class);
+    }
+
+    public static final int STATUS_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object status_ = "";
+    /**
+     * <pre>
+     * "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+     * </pre>
+     *
+     * <code>string status = 10 [json_name = "status"];</code>
+     * @return The status.
+     */
+    @java.lang.Override
+    public java.lang.String getStatus() {
+      java.lang.Object ref = status_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        status_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+     * </pre>
+     *
+     * <code>string status = 10 [json_name = "status"];</code>
+     * @return The bytes for status.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getStatusBytes() {
+      java.lang.Object ref = status_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        status_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int REQUESTED_AT_FIELD_NUMBER = 20;
+    private long requestedAt_ = 0L;
+    /**
+     * <pre>
+     * Unix seconds; 0 when it has not happened yet.
+     * </pre>
+     *
+     * <code>int64 requested_at = 20 [json_name = "requestedAt"];</code>
+     * @return The requestedAt.
+     */
+    @java.lang.Override
+    public long getRequestedAt() {
+      return requestedAt_;
+    }
+
+    public static final int STARTED_AT_FIELD_NUMBER = 30;
+    private long startedAt_ = 0L;
+    /**
+     * <code>int64 started_at = 30 [json_name = "startedAt"];</code>
+     * @return The startedAt.
+     */
+    @java.lang.Override
+    public long getStartedAt() {
+      return startedAt_;
+    }
+
+    public static final int FINISHED_AT_FIELD_NUMBER = 40;
+    private long finishedAt_ = 0L;
+    /**
+     * <code>int64 finished_at = 40 [json_name = "finishedAt"];</code>
+     * @return The finishedAt.
+     */
+    @java.lang.Override
+    public long getFinishedAt() {
+      return finishedAt_;
+    }
+
+    public static final int WORDS_FIELD_NUMBER = 50;
+    private long words_ = 0L;
+    /**
+     * <pre>
+     * What it deleted (once done): words that left the list longer ago than the retention, images and audio files no
+     * word used, and files that had no row.
+     * </pre>
+     *
+     * <code>int64 words = 50 [json_name = "words"];</code>
+     * @return The words.
+     */
+    @java.lang.Override
+    public long getWords() {
+      return words_;
+    }
+
+    public static final int IMAGES_FIELD_NUMBER = 60;
+    private int images_ = 0;
+    /**
+     * <code>int32 images = 60 [json_name = "images"];</code>
+     * @return The images.
+     */
+    @java.lang.Override
+    public int getImages() {
+      return images_;
+    }
+
+    public static final int AUDIO_FIELD_NUMBER = 70;
+    private int audio_ = 0;
+    /**
+     * <code>int32 audio = 70 [json_name = "audio"];</code>
+     * @return The audio.
+     */
+    @java.lang.Override
+    public int getAudio() {
+      return audio_;
+    }
+
+    public static final int ORPHAN_IMAGES_FIELD_NUMBER = 80;
+    private int orphanImages_ = 0;
+    /**
+     * <code>int32 orphan_images = 80 [json_name = "orphanImages"];</code>
+     * @return The orphanImages.
+     */
+    @java.lang.Override
+    public int getOrphanImages() {
+      return orphanImages_;
+    }
+
+    public static final int ORPHAN_AUDIO_FIELD_NUMBER = 90;
+    private int orphanAudio_ = 0;
+    /**
+     * <code>int32 orphan_audio = 90 [json_name = "orphanAudio"];</code>
+     * @return The orphanAudio.
+     */
+    @java.lang.Override
+    public int getOrphanAudio() {
+      return orphanAudio_;
+    }
+
+    public static final int ERROR_FIELD_NUMBER = 100;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object error_ = "";
+    /**
+     * <pre>
+     * Why it failed.
+     * </pre>
+     *
+     * <code>string error = 100 [json_name = "error"];</code>
+     * @return The error.
+     */
+    @java.lang.Override
+    public java.lang.String getError() {
+      java.lang.Object ref = error_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        error_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Why it failed.
+     * </pre>
+     *
+     * <code>string error = 100 [json_name = "error"];</code>
+     * @return The bytes for error.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getErrorBytes() {
+      java.lang.Object ref = error_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        error_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, status_);
+      }
+      if (requestedAt_ != 0L) {
+        output.writeInt64(20, requestedAt_);
+      }
+      if (startedAt_ != 0L) {
+        output.writeInt64(30, startedAt_);
+      }
+      if (finishedAt_ != 0L) {
+        output.writeInt64(40, finishedAt_);
+      }
+      if (words_ != 0L) {
+        output.writeInt64(50, words_);
+      }
+      if (images_ != 0) {
+        output.writeInt32(60, images_);
+      }
+      if (audio_ != 0) {
+        output.writeInt32(70, audio_);
+      }
+      if (orphanImages_ != 0) {
+        output.writeInt32(80, orphanImages_);
+      }
+      if (orphanAudio_ != 0) {
+        output.writeInt32(90, orphanAudio_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(error_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 100, error_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, status_);
+      }
+      if (requestedAt_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(20, requestedAt_);
+      }
+      if (startedAt_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(30, startedAt_);
+      }
+      if (finishedAt_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(40, finishedAt_);
+      }
+      if (words_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(50, words_);
+      }
+      if (images_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(60, images_);
+      }
+      if (audio_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(70, audio_);
+      }
+      if (orphanImages_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(80, orphanImages_);
+      }
+      if (orphanAudio_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(90, orphanAudio_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(error_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(100, error_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof dictionary.v1.Dictionary.CleanupRun)) {
+        return super.equals(obj);
+      }
+      dictionary.v1.Dictionary.CleanupRun other = (dictionary.v1.Dictionary.CleanupRun) obj;
+
+      if (!getStatus()
+          .equals(other.getStatus())) return false;
+      if (getRequestedAt()
+          != other.getRequestedAt()) return false;
+      if (getStartedAt()
+          != other.getStartedAt()) return false;
+      if (getFinishedAt()
+          != other.getFinishedAt()) return false;
+      if (getWords()
+          != other.getWords()) return false;
+      if (getImages()
+          != other.getImages()) return false;
+      if (getAudio()
+          != other.getAudio()) return false;
+      if (getOrphanImages()
+          != other.getOrphanImages()) return false;
+      if (getOrphanAudio()
+          != other.getOrphanAudio()) return false;
+      if (!getError()
+          .equals(other.getError())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + STATUS_FIELD_NUMBER;
+      hash = (53 * hash) + getStatus().hashCode();
+      hash = (37 * hash) + REQUESTED_AT_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getRequestedAt());
+      hash = (37 * hash) + STARTED_AT_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getStartedAt());
+      hash = (37 * hash) + FINISHED_AT_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getFinishedAt());
+      hash = (37 * hash) + WORDS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getWords());
+      hash = (37 * hash) + IMAGES_FIELD_NUMBER;
+      hash = (53 * hash) + getImages();
+      hash = (37 * hash) + AUDIO_FIELD_NUMBER;
+      hash = (53 * hash) + getAudio();
+      hash = (37 * hash) + ORPHAN_IMAGES_FIELD_NUMBER;
+      hash = (53 * hash) + getOrphanImages();
+      hash = (37 * hash) + ORPHAN_AUDIO_FIELD_NUMBER;
+      hash = (53 * hash) + getOrphanAudio();
+      hash = (37 * hash) + ERROR_FIELD_NUMBER;
+      hash = (53 * hash) + getError().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static dictionary.v1.Dictionary.CleanupRun parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static dictionary.v1.Dictionary.CleanupRun parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static dictionary.v1.Dictionary.CleanupRun parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(dictionary.v1.Dictionary.CleanupRun prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * CleanupRun is the latest cleanup an administrator asked for.
+     * </pre>
+     *
+     * Protobuf type {@code dictionary.v1.CleanupRun}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:dictionary.v1.CleanupRun)
+        dictionary.v1.Dictionary.CleanupRunOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return dictionary.v1.Dictionary.internal_static_dictionary_v1_CleanupRun_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return dictionary.v1.Dictionary.internal_static_dictionary_v1_CleanupRun_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                dictionary.v1.Dictionary.CleanupRun.class, dictionary.v1.Dictionary.CleanupRun.Builder.class);
+      }
+
+      // Construct using dictionary.v1.Dictionary.CleanupRun.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        status_ = "";
+        requestedAt_ = 0L;
+        startedAt_ = 0L;
+        finishedAt_ = 0L;
+        words_ = 0L;
+        images_ = 0;
+        audio_ = 0;
+        orphanImages_ = 0;
+        orphanAudio_ = 0;
+        error_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return dictionary.v1.Dictionary.internal_static_dictionary_v1_CleanupRun_descriptor;
+      }
+
+      @java.lang.Override
+      public dictionary.v1.Dictionary.CleanupRun getDefaultInstanceForType() {
+        return dictionary.v1.Dictionary.CleanupRun.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public dictionary.v1.Dictionary.CleanupRun build() {
+        dictionary.v1.Dictionary.CleanupRun result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public dictionary.v1.Dictionary.CleanupRun buildPartial() {
+        dictionary.v1.Dictionary.CleanupRun result = new dictionary.v1.Dictionary.CleanupRun(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(dictionary.v1.Dictionary.CleanupRun result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.status_ = status_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.requestedAt_ = requestedAt_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.startedAt_ = startedAt_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.finishedAt_ = finishedAt_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.words_ = words_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.images_ = images_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.audio_ = audio_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.orphanImages_ = orphanImages_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.orphanAudio_ = orphanAudio_;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.error_ = error_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof dictionary.v1.Dictionary.CleanupRun) {
+          return mergeFrom((dictionary.v1.Dictionary.CleanupRun)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(dictionary.v1.Dictionary.CleanupRun other) {
+        if (other == dictionary.v1.Dictionary.CleanupRun.getDefaultInstance()) return this;
+        if (!other.getStatus().isEmpty()) {
+          status_ = other.status_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (other.getRequestedAt() != 0L) {
+          setRequestedAt(other.getRequestedAt());
+        }
+        if (other.getStartedAt() != 0L) {
+          setStartedAt(other.getStartedAt());
+        }
+        if (other.getFinishedAt() != 0L) {
+          setFinishedAt(other.getFinishedAt());
+        }
+        if (other.getWords() != 0L) {
+          setWords(other.getWords());
+        }
+        if (other.getImages() != 0) {
+          setImages(other.getImages());
+        }
+        if (other.getAudio() != 0) {
+          setAudio(other.getAudio());
+        }
+        if (other.getOrphanImages() != 0) {
+          setOrphanImages(other.getOrphanImages());
+        }
+        if (other.getOrphanAudio() != 0) {
+          setOrphanAudio(other.getOrphanAudio());
+        }
+        if (!other.getError().isEmpty()) {
+          error_ = other.error_;
+          bitField0_ |= 0x00000200;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                status_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 160: {
+                requestedAt_ = input.readInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
+              case 240: {
+                startedAt_ = input.readInt64();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 240
+              case 320: {
+                finishedAt_ = input.readInt64();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 320
+              case 400: {
+                words_ = input.readInt64();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 400
+              case 480: {
+                images_ = input.readInt32();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 480
+              case 560: {
+                audio_ = input.readInt32();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 560
+              case 640: {
+                orphanImages_ = input.readInt32();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 640
+              case 720: {
+                orphanAudio_ = input.readInt32();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 720
+              case 802: {
+                error_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 802
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object status_ = "";
+      /**
+       * <pre>
+       * "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+       * </pre>
+       *
+       * <code>string status = 10 [json_name = "status"];</code>
+       * @return The status.
+       */
+      public java.lang.String getStatus() {
+        java.lang.Object ref = status_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          status_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+       * </pre>
+       *
+       * <code>string status = 10 [json_name = "status"];</code>
+       * @return The bytes for status.
+       */
+      public com.google.protobuf.ByteString
+          getStatusBytes() {
+        java.lang.Object ref = status_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          status_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+       * </pre>
+       *
+       * <code>string status = 10 [json_name = "status"];</code>
+       * @param value The status to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStatus(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        status_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+       * </pre>
+       *
+       * <code>string status = 10 [json_name = "status"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStatus() {
+        status_ = getDefaultInstance().getStatus();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+       * </pre>
+       *
+       * <code>string status = 10 [json_name = "status"];</code>
+       * @param value The bytes for status to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStatusBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        status_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private long requestedAt_ ;
+      /**
+       * <pre>
+       * Unix seconds; 0 when it has not happened yet.
+       * </pre>
+       *
+       * <code>int64 requested_at = 20 [json_name = "requestedAt"];</code>
+       * @return The requestedAt.
+       */
+      @java.lang.Override
+      public long getRequestedAt() {
+        return requestedAt_;
+      }
+      /**
+       * <pre>
+       * Unix seconds; 0 when it has not happened yet.
+       * </pre>
+       *
+       * <code>int64 requested_at = 20 [json_name = "requestedAt"];</code>
+       * @param value The requestedAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestedAt(long value) {
+
+        requestedAt_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Unix seconds; 0 when it has not happened yet.
+       * </pre>
+       *
+       * <code>int64 requested_at = 20 [json_name = "requestedAt"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRequestedAt() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        requestedAt_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long startedAt_ ;
+      /**
+       * <code>int64 started_at = 30 [json_name = "startedAt"];</code>
+       * @return The startedAt.
+       */
+      @java.lang.Override
+      public long getStartedAt() {
+        return startedAt_;
+      }
+      /**
+       * <code>int64 started_at = 30 [json_name = "startedAt"];</code>
+       * @param value The startedAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStartedAt(long value) {
+
+        startedAt_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 started_at = 30 [json_name = "startedAt"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStartedAt() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        startedAt_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long finishedAt_ ;
+      /**
+       * <code>int64 finished_at = 40 [json_name = "finishedAt"];</code>
+       * @return The finishedAt.
+       */
+      @java.lang.Override
+      public long getFinishedAt() {
+        return finishedAt_;
+      }
+      /**
+       * <code>int64 finished_at = 40 [json_name = "finishedAt"];</code>
+       * @param value The finishedAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFinishedAt(long value) {
+
+        finishedAt_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 finished_at = 40 [json_name = "finishedAt"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFinishedAt() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        finishedAt_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long words_ ;
+      /**
+       * <pre>
+       * What it deleted (once done): words that left the list longer ago than the retention, images and audio files no
+       * word used, and files that had no row.
+       * </pre>
+       *
+       * <code>int64 words = 50 [json_name = "words"];</code>
+       * @return The words.
+       */
+      @java.lang.Override
+      public long getWords() {
+        return words_;
+      }
+      /**
+       * <pre>
+       * What it deleted (once done): words that left the list longer ago than the retention, images and audio files no
+       * word used, and files that had no row.
+       * </pre>
+       *
+       * <code>int64 words = 50 [json_name = "words"];</code>
+       * @param value The words to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWords(long value) {
+
+        words_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What it deleted (once done): words that left the list longer ago than the retention, images and audio files no
+       * word used, and files that had no row.
+       * </pre>
+       *
+       * <code>int64 words = 50 [json_name = "words"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearWords() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        words_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int images_ ;
+      /**
+       * <code>int32 images = 60 [json_name = "images"];</code>
+       * @return The images.
+       */
+      @java.lang.Override
+      public int getImages() {
+        return images_;
+      }
+      /**
+       * <code>int32 images = 60 [json_name = "images"];</code>
+       * @param value The images to set.
+       * @return This builder for chaining.
+       */
+      public Builder setImages(int value) {
+
+        images_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 images = 60 [json_name = "images"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearImages() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        images_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int audio_ ;
+      /**
+       * <code>int32 audio = 70 [json_name = "audio"];</code>
+       * @return The audio.
+       */
+      @java.lang.Override
+      public int getAudio() {
+        return audio_;
+      }
+      /**
+       * <code>int32 audio = 70 [json_name = "audio"];</code>
+       * @param value The audio to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAudio(int value) {
+
+        audio_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 audio = 70 [json_name = "audio"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAudio() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        audio_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int orphanImages_ ;
+      /**
+       * <code>int32 orphan_images = 80 [json_name = "orphanImages"];</code>
+       * @return The orphanImages.
+       */
+      @java.lang.Override
+      public int getOrphanImages() {
+        return orphanImages_;
+      }
+      /**
+       * <code>int32 orphan_images = 80 [json_name = "orphanImages"];</code>
+       * @param value The orphanImages to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOrphanImages(int value) {
+
+        orphanImages_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 orphan_images = 80 [json_name = "orphanImages"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOrphanImages() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        orphanImages_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int orphanAudio_ ;
+      /**
+       * <code>int32 orphan_audio = 90 [json_name = "orphanAudio"];</code>
+       * @return The orphanAudio.
+       */
+      @java.lang.Override
+      public int getOrphanAudio() {
+        return orphanAudio_;
+      }
+      /**
+       * <code>int32 orphan_audio = 90 [json_name = "orphanAudio"];</code>
+       * @param value The orphanAudio to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOrphanAudio(int value) {
+
+        orphanAudio_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 orphan_audio = 90 [json_name = "orphanAudio"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOrphanAudio() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        orphanAudio_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object error_ = "";
+      /**
+       * <pre>
+       * Why it failed.
+       * </pre>
+       *
+       * <code>string error = 100 [json_name = "error"];</code>
+       * @return The error.
+       */
+      public java.lang.String getError() {
+        java.lang.Object ref = error_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          error_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Why it failed.
+       * </pre>
+       *
+       * <code>string error = 100 [json_name = "error"];</code>
+       * @return The bytes for error.
+       */
+      public com.google.protobuf.ByteString
+          getErrorBytes() {
+        java.lang.Object ref = error_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          error_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Why it failed.
+       * </pre>
+       *
+       * <code>string error = 100 [json_name = "error"];</code>
+       * @param value The error to set.
+       * @return This builder for chaining.
+       */
+      public Builder setError(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        error_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Why it failed.
+       * </pre>
+       *
+       * <code>string error = 100 [json_name = "error"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearError() {
+        error_ = getDefaultInstance().getError();
+        bitField0_ = (bitField0_ & ~0x00000200);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Why it failed.
+       * </pre>
+       *
+       * <code>string error = 100 [json_name = "error"];</code>
+       * @param value The bytes for error to set.
+       * @return This builder for chaining.
+       */
+      public Builder setErrorBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        error_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:dictionary.v1.CleanupRun)
+    }
+
+    // @@protoc_insertion_point(class_scope:dictionary.v1.CleanupRun)
+    private static final dictionary.v1.Dictionary.CleanupRun DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new dictionary.v1.Dictionary.CleanupRun();
+    }
+
+    public static dictionary.v1.Dictionary.CleanupRun getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<CleanupRun>
+        PARSER = new com.google.protobuf.AbstractParser<CleanupRun>() {
+      @java.lang.Override
+      public CleanupRun parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<CleanupRun> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CleanupRun> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public dictionary.v1.Dictionary.CleanupRun getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface RunCleanupRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:dictionary.v1.RunCleanupRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -57579,46 +58942,19 @@ public final class Dictionary {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <pre>
-     * Words that left the list longer ago than the retention, now deleted.
-     * </pre>
-     *
-     * <code>int64 words = 10 [json_name = "words"];</code>
-     * @return The words.
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     * @return Whether the run field is set.
      */
-    long getWords();
-
+    boolean hasRun();
     /**
-     * <pre>
-     * Images and audio files no word used, deleted with their rows.
-     * </pre>
-     *
-     * <code>int32 images = 20 [json_name = "images"];</code>
-     * @return The images.
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     * @return The run.
      */
-    int getImages();
-
+    dictionary.v1.Dictionary.CleanupRun getRun();
     /**
-     * <code>int32 audio = 30 [json_name = "audio"];</code>
-     * @return The audio.
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
      */
-    int getAudio();
-
-    /**
-     * <pre>
-     * Files that had no row, deleted.
-     * </pre>
-     *
-     * <code>int32 orphan_images = 40 [json_name = "orphanImages"];</code>
-     * @return The orphanImages.
-     */
-    int getOrphanImages();
-
-    /**
-     * <code>int32 orphan_audio = 50 [json_name = "orphanAudio"];</code>
-     * @return The orphanAudio.
-     */
-    int getOrphanAudio();
+    dictionary.v1.Dictionary.CleanupRunOrBuilder getRunOrBuilder();
   }
   /**
    * Protobuf type {@code dictionary.v1.RunCleanupResponse}
@@ -57657,71 +58993,31 @@ public final class Dictionary {
               dictionary.v1.Dictionary.RunCleanupResponse.class, dictionary.v1.Dictionary.RunCleanupResponse.Builder.class);
     }
 
-    public static final int WORDS_FIELD_NUMBER = 10;
-    private long words_ = 0L;
+    private int bitField0_;
+    public static final int RUN_FIELD_NUMBER = 10;
+    private dictionary.v1.Dictionary.CleanupRun run_;
     /**
-     * <pre>
-     * Words that left the list longer ago than the retention, now deleted.
-     * </pre>
-     *
-     * <code>int64 words = 10 [json_name = "words"];</code>
-     * @return The words.
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     * @return Whether the run field is set.
      */
     @java.lang.Override
-    public long getWords() {
-      return words_;
+    public boolean hasRun() {
+      return ((bitField0_ & 0x00000001) != 0);
     }
-
-    public static final int IMAGES_FIELD_NUMBER = 20;
-    private int images_ = 0;
     /**
-     * <pre>
-     * Images and audio files no word used, deleted with their rows.
-     * </pre>
-     *
-     * <code>int32 images = 20 [json_name = "images"];</code>
-     * @return The images.
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     * @return The run.
      */
     @java.lang.Override
-    public int getImages() {
-      return images_;
+    public dictionary.v1.Dictionary.CleanupRun getRun() {
+      return run_ == null ? dictionary.v1.Dictionary.CleanupRun.getDefaultInstance() : run_;
     }
-
-    public static final int AUDIO_FIELD_NUMBER = 30;
-    private int audio_ = 0;
     /**
-     * <code>int32 audio = 30 [json_name = "audio"];</code>
-     * @return The audio.
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
      */
     @java.lang.Override
-    public int getAudio() {
-      return audio_;
-    }
-
-    public static final int ORPHAN_IMAGES_FIELD_NUMBER = 40;
-    private int orphanImages_ = 0;
-    /**
-     * <pre>
-     * Files that had no row, deleted.
-     * </pre>
-     *
-     * <code>int32 orphan_images = 40 [json_name = "orphanImages"];</code>
-     * @return The orphanImages.
-     */
-    @java.lang.Override
-    public int getOrphanImages() {
-      return orphanImages_;
-    }
-
-    public static final int ORPHAN_AUDIO_FIELD_NUMBER = 50;
-    private int orphanAudio_ = 0;
-    /**
-     * <code>int32 orphan_audio = 50 [json_name = "orphanAudio"];</code>
-     * @return The orphanAudio.
-     */
-    @java.lang.Override
-    public int getOrphanAudio() {
-      return orphanAudio_;
+    public dictionary.v1.Dictionary.CleanupRunOrBuilder getRunOrBuilder() {
+      return run_ == null ? dictionary.v1.Dictionary.CleanupRun.getDefaultInstance() : run_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -57738,20 +59034,8 @@ public final class Dictionary {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (words_ != 0L) {
-        output.writeInt64(10, words_);
-      }
-      if (images_ != 0) {
-        output.writeInt32(20, images_);
-      }
-      if (audio_ != 0) {
-        output.writeInt32(30, audio_);
-      }
-      if (orphanImages_ != 0) {
-        output.writeInt32(40, orphanImages_);
-      }
-      if (orphanAudio_ != 0) {
-        output.writeInt32(50, orphanAudio_);
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(10, getRun());
       }
       getUnknownFields().writeTo(output);
     }
@@ -57762,25 +59046,9 @@ public final class Dictionary {
       if (size != -1) return size;
 
       size = 0;
-      if (words_ != 0L) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(10, words_);
-      }
-      if (images_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(20, images_);
-      }
-      if (audio_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(30, audio_);
-      }
-      if (orphanImages_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(40, orphanImages_);
-      }
-      if (orphanAudio_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(50, orphanAudio_);
+          .computeMessageSize(10, getRun());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -57797,16 +59065,11 @@ public final class Dictionary {
       }
       dictionary.v1.Dictionary.RunCleanupResponse other = (dictionary.v1.Dictionary.RunCleanupResponse) obj;
 
-      if (getWords()
-          != other.getWords()) return false;
-      if (getImages()
-          != other.getImages()) return false;
-      if (getAudio()
-          != other.getAudio()) return false;
-      if (getOrphanImages()
-          != other.getOrphanImages()) return false;
-      if (getOrphanAudio()
-          != other.getOrphanAudio()) return false;
+      if (hasRun() != other.hasRun()) return false;
+      if (hasRun()) {
+        if (!getRun()
+            .equals(other.getRun())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -57818,17 +59081,10 @@ public final class Dictionary {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + WORDS_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getWords());
-      hash = (37 * hash) + IMAGES_FIELD_NUMBER;
-      hash = (53 * hash) + getImages();
-      hash = (37 * hash) + AUDIO_FIELD_NUMBER;
-      hash = (53 * hash) + getAudio();
-      hash = (37 * hash) + ORPHAN_IMAGES_FIELD_NUMBER;
-      hash = (53 * hash) + getOrphanImages();
-      hash = (37 * hash) + ORPHAN_AUDIO_FIELD_NUMBER;
-      hash = (53 * hash) + getOrphanAudio();
+      if (hasRun()) {
+        hash = (37 * hash) + RUN_FIELD_NUMBER;
+        hash = (53 * hash) + getRun().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -57948,23 +59204,29 @@ public final class Dictionary {
 
       // Construct using dictionary.v1.Dictionary.RunCleanupResponse.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessage.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage
+                .alwaysUseFieldBuilders) {
+          getRunFieldBuilder();
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
-        words_ = 0L;
-        images_ = 0;
-        audio_ = 0;
-        orphanImages_ = 0;
-        orphanAudio_ = 0;
+        run_ = null;
+        if (runBuilder_ != null) {
+          runBuilder_.dispose();
+          runBuilder_ = null;
+        }
         return this;
       }
 
@@ -57998,21 +59260,14 @@ public final class Dictionary {
 
       private void buildPartial0(dictionary.v1.Dictionary.RunCleanupResponse result) {
         int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.words_ = words_;
+          result.run_ = runBuilder_ == null
+              ? run_
+              : runBuilder_.build();
+          to_bitField0_ |= 0x00000001;
         }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.images_ = images_;
-        }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.audio_ = audio_;
-        }
-        if (((from_bitField0_ & 0x00000008) != 0)) {
-          result.orphanImages_ = orphanImages_;
-        }
-        if (((from_bitField0_ & 0x00000010) != 0)) {
-          result.orphanAudio_ = orphanAudio_;
-        }
+        result.bitField0_ |= to_bitField0_;
       }
 
       @java.lang.Override
@@ -58027,20 +59282,8 @@ public final class Dictionary {
 
       public Builder mergeFrom(dictionary.v1.Dictionary.RunCleanupResponse other) {
         if (other == dictionary.v1.Dictionary.RunCleanupResponse.getDefaultInstance()) return this;
-        if (other.getWords() != 0L) {
-          setWords(other.getWords());
-        }
-        if (other.getImages() != 0) {
-          setImages(other.getImages());
-        }
-        if (other.getAudio() != 0) {
-          setAudio(other.getAudio());
-        }
-        if (other.getOrphanImages() != 0) {
-          setOrphanImages(other.getOrphanImages());
-        }
-        if (other.getOrphanAudio() != 0) {
-          setOrphanAudio(other.getOrphanAudio());
+        if (other.hasRun()) {
+          mergeRun(other.getRun());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -58068,31 +59311,13 @@ public final class Dictionary {
               case 0:
                 done = true;
                 break;
-              case 80: {
-                words_ = input.readInt64();
+              case 82: {
+                input.readMessage(
+                    getRunFieldBuilder().getBuilder(),
+                    extensionRegistry);
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 80
-              case 160: {
-                images_ = input.readInt32();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 160
-              case 240: {
-                audio_ = input.readInt32();
-                bitField0_ |= 0x00000004;
-                break;
-              } // case 240
-              case 320: {
-                orphanImages_ = input.readInt32();
-                bitField0_ |= 0x00000008;
-                break;
-              } // case 320
-              case 400: {
-                orphanAudio_ = input.readInt32();
-                bitField0_ |= 0x00000010;
-                break;
-              } // case 400
+              } // case 82
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -58110,200 +59335,125 @@ public final class Dictionary {
       }
       private int bitField0_;
 
-      private long words_ ;
+      private dictionary.v1.Dictionary.CleanupRun run_;
+      private com.google.protobuf.SingleFieldBuilder<
+          dictionary.v1.Dictionary.CleanupRun, dictionary.v1.Dictionary.CleanupRun.Builder, dictionary.v1.Dictionary.CleanupRunOrBuilder> runBuilder_;
       /**
-       * <pre>
-       * Words that left the list longer ago than the retention, now deleted.
-       * </pre>
-       *
-       * <code>int64 words = 10 [json_name = "words"];</code>
-       * @return The words.
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       * @return Whether the run field is set.
        */
-      @java.lang.Override
-      public long getWords() {
-        return words_;
+      public boolean hasRun() {
+        return ((bitField0_ & 0x00000001) != 0);
       }
       /**
-       * <pre>
-       * Words that left the list longer ago than the retention, now deleted.
-       * </pre>
-       *
-       * <code>int64 words = 10 [json_name = "words"];</code>
-       * @param value The words to set.
-       * @return This builder for chaining.
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       * @return The run.
        */
-      public Builder setWords(long value) {
-
-        words_ = value;
+      public dictionary.v1.Dictionary.CleanupRun getRun() {
+        if (runBuilder_ == null) {
+          return run_ == null ? dictionary.v1.Dictionary.CleanupRun.getDefaultInstance() : run_;
+        } else {
+          return runBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      public Builder setRun(dictionary.v1.Dictionary.CleanupRun value) {
+        if (runBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          run_ = value;
+        } else {
+          runBuilder_.setMessage(value);
+        }
         bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
-       * <pre>
-       * Words that left the list longer ago than the retention, now deleted.
-       * </pre>
-       *
-       * <code>int64 words = 10 [json_name = "words"];</code>
-       * @return This builder for chaining.
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
        */
-      public Builder clearWords() {
+      public Builder setRun(
+          dictionary.v1.Dictionary.CleanupRun.Builder builderForValue) {
+        if (runBuilder_ == null) {
+          run_ = builderForValue.build();
+        } else {
+          runBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      public Builder mergeRun(dictionary.v1.Dictionary.CleanupRun value) {
+        if (runBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0) &&
+            run_ != null &&
+            run_ != dictionary.v1.Dictionary.CleanupRun.getDefaultInstance()) {
+            getRunBuilder().mergeFrom(value);
+          } else {
+            run_ = value;
+          }
+        } else {
+          runBuilder_.mergeFrom(value);
+        }
+        if (run_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      public Builder clearRun() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        words_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private int images_ ;
-      /**
-       * <pre>
-       * Images and audio files no word used, deleted with their rows.
-       * </pre>
-       *
-       * <code>int32 images = 20 [json_name = "images"];</code>
-       * @return The images.
-       */
-      @java.lang.Override
-      public int getImages() {
-        return images_;
-      }
-      /**
-       * <pre>
-       * Images and audio files no word used, deleted with their rows.
-       * </pre>
-       *
-       * <code>int32 images = 20 [json_name = "images"];</code>
-       * @param value The images to set.
-       * @return This builder for chaining.
-       */
-      public Builder setImages(int value) {
-
-        images_ = value;
-        bitField0_ |= 0x00000002;
+        run_ = null;
+        if (runBuilder_ != null) {
+          runBuilder_.dispose();
+          runBuilder_ = null;
+        }
         onChanged();
         return this;
       }
       /**
-       * <pre>
-       * Images and audio files no word used, deleted with their rows.
-       * </pre>
-       *
-       * <code>int32 images = 20 [json_name = "images"];</code>
-       * @return This builder for chaining.
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
        */
-      public Builder clearImages() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        images_ = 0;
+      public dictionary.v1.Dictionary.CleanupRun.Builder getRunBuilder() {
+        bitField0_ |= 0x00000001;
         onChanged();
-        return this;
-      }
-
-      private int audio_ ;
-      /**
-       * <code>int32 audio = 30 [json_name = "audio"];</code>
-       * @return The audio.
-       */
-      @java.lang.Override
-      public int getAudio() {
-        return audio_;
+        return getRunFieldBuilder().getBuilder();
       }
       /**
-       * <code>int32 audio = 30 [json_name = "audio"];</code>
-       * @param value The audio to set.
-       * @return This builder for chaining.
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
        */
-      public Builder setAudio(int value) {
-
-        audio_ = value;
-        bitField0_ |= 0x00000004;
-        onChanged();
-        return this;
+      public dictionary.v1.Dictionary.CleanupRunOrBuilder getRunOrBuilder() {
+        if (runBuilder_ != null) {
+          return runBuilder_.getMessageOrBuilder();
+        } else {
+          return run_ == null ?
+              dictionary.v1.Dictionary.CleanupRun.getDefaultInstance() : run_;
+        }
       }
       /**
-       * <code>int32 audio = 30 [json_name = "audio"];</code>
-       * @return This builder for chaining.
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
        */
-      public Builder clearAudio() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        audio_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int orphanImages_ ;
-      /**
-       * <pre>
-       * Files that had no row, deleted.
-       * </pre>
-       *
-       * <code>int32 orphan_images = 40 [json_name = "orphanImages"];</code>
-       * @return The orphanImages.
-       */
-      @java.lang.Override
-      public int getOrphanImages() {
-        return orphanImages_;
-      }
-      /**
-       * <pre>
-       * Files that had no row, deleted.
-       * </pre>
-       *
-       * <code>int32 orphan_images = 40 [json_name = "orphanImages"];</code>
-       * @param value The orphanImages to set.
-       * @return This builder for chaining.
-       */
-      public Builder setOrphanImages(int value) {
-
-        orphanImages_ = value;
-        bitField0_ |= 0x00000008;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Files that had no row, deleted.
-       * </pre>
-       *
-       * <code>int32 orphan_images = 40 [json_name = "orphanImages"];</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearOrphanImages() {
-        bitField0_ = (bitField0_ & ~0x00000008);
-        orphanImages_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int orphanAudio_ ;
-      /**
-       * <code>int32 orphan_audio = 50 [json_name = "orphanAudio"];</code>
-       * @return The orphanAudio.
-       */
-      @java.lang.Override
-      public int getOrphanAudio() {
-        return orphanAudio_;
-      }
-      /**
-       * <code>int32 orphan_audio = 50 [json_name = "orphanAudio"];</code>
-       * @param value The orphanAudio to set.
-       * @return This builder for chaining.
-       */
-      public Builder setOrphanAudio(int value) {
-
-        orphanAudio_ = value;
-        bitField0_ |= 0x00000010;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>int32 orphan_audio = 50 [json_name = "orphanAudio"];</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearOrphanAudio() {
-        bitField0_ = (bitField0_ & ~0x00000010);
-        orphanAudio_ = 0;
-        onChanged();
-        return this;
+      private com.google.protobuf.SingleFieldBuilder<
+          dictionary.v1.Dictionary.CleanupRun, dictionary.v1.Dictionary.CleanupRun.Builder, dictionary.v1.Dictionary.CleanupRunOrBuilder> 
+          getRunFieldBuilder() {
+        if (runBuilder_ == null) {
+          runBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              dictionary.v1.Dictionary.CleanupRun, dictionary.v1.Dictionary.CleanupRun.Builder, dictionary.v1.Dictionary.CleanupRunOrBuilder>(
+                  getRun(),
+                  getParentForChildren(),
+                  isClean());
+          run_ = null;
+        }
+        return runBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:dictionary.v1.RunCleanupResponse)
@@ -58352,6 +59502,931 @@ public final class Dictionary {
 
     @java.lang.Override
     public dictionary.v1.Dictionary.RunCleanupResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GetCleanupStatusRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:dictionary.v1.GetCleanupStatusRequest)
+      com.google.protobuf.MessageOrBuilder {
+  }
+  /**
+   * Protobuf type {@code dictionary.v1.GetCleanupStatusRequest}
+   */
+  public static final class GetCleanupStatusRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:dictionary.v1.GetCleanupStatusRequest)
+      GetCleanupStatusRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        GetCleanupStatusRequest.class.getName());
+    }
+    // Use GetCleanupStatusRequest.newBuilder() to construct.
+    private GetCleanupStatusRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetCleanupStatusRequest() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              dictionary.v1.Dictionary.GetCleanupStatusRequest.class, dictionary.v1.Dictionary.GetCleanupStatusRequest.Builder.class);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof dictionary.v1.Dictionary.GetCleanupStatusRequest)) {
+        return super.equals(obj);
+      }
+      dictionary.v1.Dictionary.GetCleanupStatusRequest other = (dictionary.v1.Dictionary.GetCleanupStatusRequest) obj;
+
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(dictionary.v1.Dictionary.GetCleanupStatusRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code dictionary.v1.GetCleanupStatusRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:dictionary.v1.GetCleanupStatusRequest)
+        dictionary.v1.Dictionary.GetCleanupStatusRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                dictionary.v1.Dictionary.GetCleanupStatusRequest.class, dictionary.v1.Dictionary.GetCleanupStatusRequest.Builder.class);
+      }
+
+      // Construct using dictionary.v1.Dictionary.GetCleanupStatusRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public dictionary.v1.Dictionary.GetCleanupStatusRequest getDefaultInstanceForType() {
+        return dictionary.v1.Dictionary.GetCleanupStatusRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public dictionary.v1.Dictionary.GetCleanupStatusRequest build() {
+        dictionary.v1.Dictionary.GetCleanupStatusRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public dictionary.v1.Dictionary.GetCleanupStatusRequest buildPartial() {
+        dictionary.v1.Dictionary.GetCleanupStatusRequest result = new dictionary.v1.Dictionary.GetCleanupStatusRequest(this);
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof dictionary.v1.Dictionary.GetCleanupStatusRequest) {
+          return mergeFrom((dictionary.v1.Dictionary.GetCleanupStatusRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(dictionary.v1.Dictionary.GetCleanupStatusRequest other) {
+        if (other == dictionary.v1.Dictionary.GetCleanupStatusRequest.getDefaultInstance()) return this;
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:dictionary.v1.GetCleanupStatusRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:dictionary.v1.GetCleanupStatusRequest)
+    private static final dictionary.v1.Dictionary.GetCleanupStatusRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new dictionary.v1.Dictionary.GetCleanupStatusRequest();
+    }
+
+    public static dictionary.v1.Dictionary.GetCleanupStatusRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetCleanupStatusRequest>
+        PARSER = new com.google.protobuf.AbstractParser<GetCleanupStatusRequest>() {
+      @java.lang.Override
+      public GetCleanupStatusRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetCleanupStatusRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetCleanupStatusRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public dictionary.v1.Dictionary.GetCleanupStatusRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GetCleanupStatusResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:dictionary.v1.GetCleanupStatusResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     * @return Whether the run field is set.
+     */
+    boolean hasRun();
+    /**
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     * @return The run.
+     */
+    dictionary.v1.Dictionary.CleanupRun getRun();
+    /**
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     */
+    dictionary.v1.Dictionary.CleanupRunOrBuilder getRunOrBuilder();
+  }
+  /**
+   * Protobuf type {@code dictionary.v1.GetCleanupStatusResponse}
+   */
+  public static final class GetCleanupStatusResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:dictionary.v1.GetCleanupStatusResponse)
+      GetCleanupStatusResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        GetCleanupStatusResponse.class.getName());
+    }
+    // Use GetCleanupStatusResponse.newBuilder() to construct.
+    private GetCleanupStatusResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetCleanupStatusResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              dictionary.v1.Dictionary.GetCleanupStatusResponse.class, dictionary.v1.Dictionary.GetCleanupStatusResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int RUN_FIELD_NUMBER = 10;
+    private dictionary.v1.Dictionary.CleanupRun run_;
+    /**
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     * @return Whether the run field is set.
+     */
+    @java.lang.Override
+    public boolean hasRun() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     * @return The run.
+     */
+    @java.lang.Override
+    public dictionary.v1.Dictionary.CleanupRun getRun() {
+      return run_ == null ? dictionary.v1.Dictionary.CleanupRun.getDefaultInstance() : run_;
+    }
+    /**
+     * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+     */
+    @java.lang.Override
+    public dictionary.v1.Dictionary.CleanupRunOrBuilder getRunOrBuilder() {
+      return run_ == null ? dictionary.v1.Dictionary.CleanupRun.getDefaultInstance() : run_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(10, getRun());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(10, getRun());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof dictionary.v1.Dictionary.GetCleanupStatusResponse)) {
+        return super.equals(obj);
+      }
+      dictionary.v1.Dictionary.GetCleanupStatusResponse other = (dictionary.v1.Dictionary.GetCleanupStatusResponse) obj;
+
+      if (hasRun() != other.hasRun()) return false;
+      if (hasRun()) {
+        if (!getRun()
+            .equals(other.getRun())) return false;
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasRun()) {
+        hash = (37 * hash) + RUN_FIELD_NUMBER;
+        hash = (53 * hash) + getRun().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(dictionary.v1.Dictionary.GetCleanupStatusResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code dictionary.v1.GetCleanupStatusResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:dictionary.v1.GetCleanupStatusResponse)
+        dictionary.v1.Dictionary.GetCleanupStatusResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                dictionary.v1.Dictionary.GetCleanupStatusResponse.class, dictionary.v1.Dictionary.GetCleanupStatusResponse.Builder.class);
+      }
+
+      // Construct using dictionary.v1.Dictionary.GetCleanupStatusResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage
+                .alwaysUseFieldBuilders) {
+          getRunFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        run_ = null;
+        if (runBuilder_ != null) {
+          runBuilder_.dispose();
+          runBuilder_ = null;
+        }
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return dictionary.v1.Dictionary.internal_static_dictionary_v1_GetCleanupStatusResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public dictionary.v1.Dictionary.GetCleanupStatusResponse getDefaultInstanceForType() {
+        return dictionary.v1.Dictionary.GetCleanupStatusResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public dictionary.v1.Dictionary.GetCleanupStatusResponse build() {
+        dictionary.v1.Dictionary.GetCleanupStatusResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public dictionary.v1.Dictionary.GetCleanupStatusResponse buildPartial() {
+        dictionary.v1.Dictionary.GetCleanupStatusResponse result = new dictionary.v1.Dictionary.GetCleanupStatusResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(dictionary.v1.Dictionary.GetCleanupStatusResponse result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.run_ = runBuilder_ == null
+              ? run_
+              : runBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof dictionary.v1.Dictionary.GetCleanupStatusResponse) {
+          return mergeFrom((dictionary.v1.Dictionary.GetCleanupStatusResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(dictionary.v1.Dictionary.GetCleanupStatusResponse other) {
+        if (other == dictionary.v1.Dictionary.GetCleanupStatusResponse.getDefaultInstance()) return this;
+        if (other.hasRun()) {
+          mergeRun(other.getRun());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                input.readMessage(
+                    getRunFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private dictionary.v1.Dictionary.CleanupRun run_;
+      private com.google.protobuf.SingleFieldBuilder<
+          dictionary.v1.Dictionary.CleanupRun, dictionary.v1.Dictionary.CleanupRun.Builder, dictionary.v1.Dictionary.CleanupRunOrBuilder> runBuilder_;
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       * @return Whether the run field is set.
+       */
+      public boolean hasRun() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       * @return The run.
+       */
+      public dictionary.v1.Dictionary.CleanupRun getRun() {
+        if (runBuilder_ == null) {
+          return run_ == null ? dictionary.v1.Dictionary.CleanupRun.getDefaultInstance() : run_;
+        } else {
+          return runBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      public Builder setRun(dictionary.v1.Dictionary.CleanupRun value) {
+        if (runBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          run_ = value;
+        } else {
+          runBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      public Builder setRun(
+          dictionary.v1.Dictionary.CleanupRun.Builder builderForValue) {
+        if (runBuilder_ == null) {
+          run_ = builderForValue.build();
+        } else {
+          runBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      public Builder mergeRun(dictionary.v1.Dictionary.CleanupRun value) {
+        if (runBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0) &&
+            run_ != null &&
+            run_ != dictionary.v1.Dictionary.CleanupRun.getDefaultInstance()) {
+            getRunBuilder().mergeFrom(value);
+          } else {
+            run_ = value;
+          }
+        } else {
+          runBuilder_.mergeFrom(value);
+        }
+        if (run_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      public Builder clearRun() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        run_ = null;
+        if (runBuilder_ != null) {
+          runBuilder_.dispose();
+          runBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      public dictionary.v1.Dictionary.CleanupRun.Builder getRunBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getRunFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      public dictionary.v1.Dictionary.CleanupRunOrBuilder getRunOrBuilder() {
+        if (runBuilder_ != null) {
+          return runBuilder_.getMessageOrBuilder();
+        } else {
+          return run_ == null ?
+              dictionary.v1.Dictionary.CleanupRun.getDefaultInstance() : run_;
+        }
+      }
+      /**
+       * <code>.dictionary.v1.CleanupRun run = 10 [json_name = "run"];</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          dictionary.v1.Dictionary.CleanupRun, dictionary.v1.Dictionary.CleanupRun.Builder, dictionary.v1.Dictionary.CleanupRunOrBuilder> 
+          getRunFieldBuilder() {
+        if (runBuilder_ == null) {
+          runBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              dictionary.v1.Dictionary.CleanupRun, dictionary.v1.Dictionary.CleanupRun.Builder, dictionary.v1.Dictionary.CleanupRunOrBuilder>(
+                  getRun(),
+                  getParentForChildren(),
+                  isClean());
+          run_ = null;
+        }
+        return runBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:dictionary.v1.GetCleanupStatusResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:dictionary.v1.GetCleanupStatusResponse)
+    private static final dictionary.v1.Dictionary.GetCleanupStatusResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new dictionary.v1.Dictionary.GetCleanupStatusResponse();
+    }
+
+    public static dictionary.v1.Dictionary.GetCleanupStatusResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetCleanupStatusResponse>
+        PARSER = new com.google.protobuf.AbstractParser<GetCleanupStatusResponse>() {
+      @java.lang.Override
+      public GetCleanupStatusResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetCleanupStatusResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetCleanupStatusResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public dictionary.v1.Dictionary.GetCleanupStatusResponse getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -74099,6 +76174,11 @@ public final class Dictionary {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_dictionary_v1_RecalculateUserStorageResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_dictionary_v1_CleanupRun_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_dictionary_v1_CleanupRun_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_dictionary_v1_RunCleanupRequest_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -74108,6 +76188,16 @@ public final class Dictionary {
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_dictionary_v1_RunCleanupResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_dictionary_v1_GetCleanupStatusRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_dictionary_v1_GetCleanupStatusRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_dictionary_v1_GetCleanupStatusResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_dictionary_v1_GetCleanupStatusResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_dictionary_v1_StorageUsage_descriptor;
   private static final 
@@ -74442,186 +76532,197 @@ public final class Dictionary {
       "1.StorageQuotaR\010override\0229\n\teffective\030\036 " +
       "\001(\0132\033.dictionary.v1.StorageQuotaR\teffect" +
       "ive\0227\n\010previous\030( \001(\0132\033.dictionary.v1.St" +
-      "orageQuotaR\010previous\"\023\n\021RunCleanupReques" +
-      "t\"\240\001\n\022RunCleanupResponse\022\024\n\005words\030\n \001(\003R" +
-      "\005words\022\026\n\006images\030\024 \001(\005R\006images\022\024\n\005audio\030" +
-      "\036 \001(\005R\005audio\022#\n\rorphan_images\030( \001(\005R\014orp" +
-      "hanImages\022!\n\014orphan_audio\0302 \001(\005R\013orphanA" +
-      "udio\"8\n\014StorageUsage\022\022\n\004used\030\n \001(\003R\004used" +
-      "\022\024\n\005limit\030\024 \001(\003R\005limit\"\025\n\023GetMyStorageRe" +
-      "quest\"\263\001\n\024GetMyStorageResponse\0225\n\007conten" +
-      "t\030\n \001(\0132\033.dictionary.v1.StorageUsageR\007co" +
-      "ntent\0221\n\005image\030\024 \001(\0132\033.dictionary.v1.Sto" +
-      "rageUsageR\005image\0221\n\005audio\030\036 \001(\0132\033.dictio" +
-      "nary.v1.StorageUsageR\005audio\"\026\n\024GetMySett" +
-      "ingsRequest\"\315\001\n\025GetMySettingsResponse\022/\n" +
-      "\004user\030\n \001(\0132\033.dictionary.v1.UserSettings" +
-      "R\004user\022/\n\006system\030\024 \001(\0132\027.dictionary.v1.S" +
-      "ettingsR\006system\022&\n\017fsrs_trained_at\030\036 \001(\t" +
-      "R\rfsrsTrainedAt\022*\n\021fsrs_review_count\030( \001" +
-      "(\005R\017fsrsReviewCount\"J\n\027UpdateMySettingsR" +
-      "equest\022/\n\004user\030\n \001(\0132\033.dictionary.v1.Use" +
-      "rSettingsR\004user\"|\n\030UpdateMySettingsRespo" +
-      "nse\022/\n\004user\030\n \001(\0132\033.dictionary.v1.UserSe" +
-      "ttingsR\004user\022/\n\006system\030\024 \001(\0132\027.dictionar" +
-      "y.v1.SettingsR\006system\"\300\001\n\022StartExportReq" +
-      "uest\022\033\n\tdeck_name\030\n \001(\tR\010deckName\0220\n\005sco" +
-      "pe\030\024 \001(\0162\032.dictionary.v1.ExportScopeR\005sc" +
-      "ope\022\037\n\013category_id\030\036 \001(\tR\ncategoryId\022$\n\r" +
-      "uncategorized\030( \001(\010R\runcategorized\022\024\n\005gr" +
-      "oup\0302 \001(\tR\005group\"A\n\023StartExportResponse\022" +
-      "*\n\003job\030\n \001(\0132\030.dictionary.v1.ExportJobR\003" +
-      "job\"\"\n\020GetExportRequest\022\016\n\002id\030\n \001(\tR\002id\"" +
-      "?\n\021GetExportResponse\022*\n\003job\030\n \001(\0132\030.dict" +
-      "ionary.v1.ExportJobR\003job\"%\n\023CancelExport" +
-      "Request\022\016\n\002id\030\n \001(\tR\002id\"B\n\024CancelExportR" +
-      "esponse\022*\n\003job\030\n \001(\0132\030.dictionary.v1.Exp" +
-      "ortJobR\003job\";\n\033CreateExportPartLinkReque" +
-      "st\022\016\n\002id\030\n \001(\tR\002id\022\014\n\001n\030\024 \001(\005R\001n\"\216\001\n\034Cre" +
-      "ateExportPartLinkResponse\022\024\n\005token\030\n \001(\t" +
-      "R\005token\022\032\n\010filename\030\024 \001(\tR\010filename\022\035\n\nw" +
-      "ord_count\030\036 \001(\005R\twordCount\022\035\n\nexpires_at" +
-      "\030( \001(\tR\texpiresAt\"\324\002\n\tExportJob\022\016\n\002id\030\n " +
-      "\001(\tR\002id\022\026\n\006status\030\024 \001(\tR\006status\022\033\n\tdeck_" +
-      "name\030\036 \001(\tR\010deckName\022\024\n\005total\030( \001(\005R\005tot" +
-      "al\022\024\n\005built\0302 \001(\005R\005built\022\032\n\010building\030n \001" +
-      "(\005R\010building\022/\n\005parts\030< \003(\0132\031.dictionary" +
-      ".v1.ExportPartR\005parts\022\024\n\005error\030F \001(\tR\005er" +
-      "ror\022\035\n\ncreated_at\030P \001(\tR\tcreatedAt\022\037\n\013fi" +
-      "nished_at\030Z \001(\tR\nfinishedAt\022\035\n\nexpires_a" +
-      "t\030d \001(\tR\texpiresAt\022\024\n\005group\030x \001(\tR\005group" +
-      "\"i\n\nExportPart\022\014\n\001n\030\n \001(\005R\001n\022\032\n\010filename" +
-      "\030\024 \001(\tR\010filename\022\035\n\nword_count\030\036 \001(\005R\two" +
-      "rdCount\022\022\n\004size\030( \001(\005R\004size\"D\n\026CheckSave" +
-      "dWordsRequest\022\024\n\005words\030\n \003(\tR\005words\022\024\n\005g" +
-      "roup\030\024 \001(\tR\005group\"L\n\027CheckSavedWordsResp" +
-      "onse\0221\n\005words\030\n \003(\0132\033.dictionary.v1.Save" +
-      "dWordRefR\005words\"E\n\014SavedWordRef\022\022\n\004word\030" +
-      "\n \001(\tR\004word\022!\n\014category_ids\030\024 \003(\tR\013categ" +
-      "oryIds*W\n\013ExportScope\022\034\n\030EXPORT_SCOPE_UN" +
-      "SPECIFIED\020\000\022\024\n\020EXPORT_SCOPE_NEW\020\n\022\024\n\020EXP" +
-      "ORT_SCOPE_ALL\020\024*\210\001\n\013ReviewGrade\022\034\n\030REVIE" +
-      "W_GRADE_UNSPECIFIED\020\000\022\026\n\022REVIEW_GRADE_AG" +
-      "AIN\020\001\022\025\n\021REVIEW_GRADE_HARD\020\002\022\025\n\021REVIEW_G" +
-      "RADE_GOOD\020\003\022\025\n\021REVIEW_GRADE_EASY\020\0042\236$\n\021D" +
-      "ictionaryService\022m\n\nLookupWord\022 .diction" +
-      "ary.v1.LookupWordRequest\032!.dictionary.v1" +
-      ".LookupWordResponse\"\032\322\363\030\026R\024dictionary:wo" +
-      "rd:read\022p\n\013LookupWords\022!.dictionary.v1.L" +
-      "ookupWordsRequest\032\".dictionary.v1.Lookup" +
-      "WordsResponse\"\032\322\363\030\026R\024dictionary:word:rea" +
-      "d\022\177\n\020ListDictionaries\022&.dictionary.v1.Li" +
-      "stDictionariesRequest\032\'.dictionary.v1.Li" +
-      "stDictionariesResponse\"\032\322\363\030\026R\024dictionary" +
-      ":word:read\022h\n\010SaveWord\022\036.dictionary.v1.S" +
-      "aveWordRequest\032\037.dictionary.v1.SaveWordR" +
-      "esponse\"\033\322\363\030\027R\025dictionary:word:write\022y\n\016" +
-      "ListSavedWords\022$.dictionary.v1.ListSaved" +
-      "WordsRequest\032%.dictionary.v1.ListSavedWo" +
-      "rdsResponse\"\032\322\363\030\026R\024dictionary:word:read\022" +
-      "|\n\017CheckSavedWords\022%.dictionary.v1.Check" +
-      "SavedWordsRequest\032&.dictionary.v1.CheckS" +
-      "avedWordsResponse\"\032\322\363\030\026R\024dictionary:word" +
-      ":read\022}\n\017DeleteSavedWord\022%.dictionary.v1" +
-      ".DeleteSavedWordRequest\032&.dictionary.v1." +
-      "DeleteSavedWordResponse\"\033\322\363\030\027R\025dictionar" +
-      "y:word:write\022n\n\nExportAnki\022 .dictionary." +
-      "v1.ExportAnkiRequest\032!.dictionary.v1.Exp" +
-      "ortAnkiResponse\"\033\322\363\030\027R\025dictionary:word:w" +
-      "rite\022z\n\016CreateDeckLink\022$.dictionary.v1.C" +
-      "reateDeckLinkRequest\032%.dictionary.v1.Cre" +
-      "ateDeckLinkResponse\"\033\322\363\030\027R\025dictionary:wo" +
-      "rd:write\022q\n\013StartExport\022!.dictionary.v1." +
-      "StartExportRequest\032\".dictionary.v1.Start" +
-      "ExportResponse\"\033\322\363\030\027R\025dictionary:word:wr" +
-      "ite\022k\n\tGetExport\022\037.dictionary.v1.GetExpo" +
-      "rtRequest\032 .dictionary.v1.GetExportRespo" +
-      "nse\"\033\322\363\030\027R\025dictionary:word:write\022t\n\014Canc" +
-      "elExport\022\".dictionary.v1.CancelExportReq" +
-      "uest\032#.dictionary.v1.CancelExportRespons" +
-      "e\"\033\322\363\030\027R\025dictionary:word:write\022\214\001\n\024Creat" +
-      "eExportPartLink\022*.dictionary.v1.CreateEx" +
-      "portPartLinkRequest\032+.dictionary.v1.Crea" +
-      "teExportPartLinkResponse\"\033\322\363\030\027R\025dictiona" +
-      "ry:word:write\022`\n\014DownloadDeck\022\".dictiona" +
-      "ry.v1.DownloadDeckRequest\032#.dictionary.v" +
-      "1.DownloadDeckResponse\"\007\322\363\030\003\360\001\001\022g\n\022Downl" +
-      "oadExportPart\022(.dictionary.v1.DownloadEx" +
-      "portPartRequest\032\034.dictionary.v1.Download" +
-      "Chunk\"\007\322\363\030\003\360\001\0010\001\022y\n\016ListCategories\022$.dic" +
-      "tionary.v1.ListCategoriesRequest\032%.dicti" +
-      "onary.v1.ListCategoriesResponse\"\032\322\363\030\026R\024d" +
-      "ictionary:word:read\022z\n\016CreateCategory\022$." +
-      "dictionary.v1.CreateCategoryRequest\032%.di" +
-      "ctionary.v1.CreateCategoryResponse\"\033\322\363\030\027" +
-      "R\025dictionary:word:write\022z\n\016RenameCategor" +
-      "y\022$.dictionary.v1.RenameCategoryRequest\032" +
-      "%.dictionary.v1.RenameCategoryResponse\"\033" +
-      "\322\363\030\027R\025dictionary:word:write\022z\n\016DeleteCat" +
-      "egory\022$.dictionary.v1.DeleteCategoryRequ" +
-      "est\032%.dictionary.v1.DeleteCategoryRespon" +
-      "se\"\033\322\363\030\027R\025dictionary:word:write\022\214\001\n\024Upda" +
-      "teWordCategories\022*.dictionary.v1.UpdateW" +
-      "ordCategoriesRequest\032+.dictionary.v1.Upd" +
-      "ateWordCategoriesResponse\"\033\322\363\030\027R\025diction" +
-      "ary:word:write\022\211\001\n\023RemoveExportedWords\022)" +
-      ".dictionary.v1.RemoveExportedWordsReques" +
-      "t\032*.dictionary.v1.RemoveExportedWordsRes" +
-      "ponse\"\033\322\363\030\027R\025dictionary:word:write\022q\n\013Up" +
-      "loadImage\022!.dictionary.v1.UploadImageReq" +
-      "uest\032\".dictionary.v1.UploadImageResponse" +
-      "\"\033\322\363\030\027R\025dictionary:word:write\022g\n\010GetImag" +
-      "e\022\036.dictionary.v1.GetImageRequest\032\037.dict" +
-      "ionary.v1.GetImageResponse\"\032\322\363\030\026R\024dictio" +
-      "nary:word:read\022q\n\013UploadAudio\022!.dictiona" +
-      "ry.v1.UploadAudioRequest\032\".dictionary.v1" +
-      ".UploadAudioResponse\"\033\322\363\030\027R\025dictionary:w" +
-      "ord:write\022g\n\010GetAudio\022\036.dictionary.v1.Ge" +
-      "tAudioRequest\032\037.dictionary.v1.GetAudioRe" +
-      "sponse\"\032\322\363\030\026R\024dictionary:word:read\022y\n\016Ge" +
-      "tReviewQueue\022$.dictionary.v1.GetReviewQu" +
-      "eueRequest\032%.dictionary.v1.GetReviewQueu" +
-      "eResponse\"\032\322\363\030\026R\024dictionary:word:read\022s\n" +
-      "\014SubmitReview\022\".dictionary.v1.SubmitRevi" +
-      "ewRequest\032#.dictionary.v1.SubmitReviewRe" +
-      "sponse\"\032\322\363\030\026R\024dictionary:word:read\022y\n\016Ad" +
-      "dReviewBonus\022$.dictionary.v1.AddReviewBo" +
-      "nusRequest\032%.dictionary.v1.AddReviewBonu" +
-      "sResponse\"\032\322\363\030\026R\024dictionary:word:read\022\227\001" +
-      "\n\030OptimizeReviewParameters\022..dictionary." +
-      "v1.OptimizeReviewParametersRequest\032/.dic" +
-      "tionary.v1.OptimizeReviewParametersRespo" +
-      "nse\"\032\322\363\030\026R\024dictionary:word:read\022t\n\013GetSe" +
-      "ttings\022!.dictionary.v1.GetSettingsReques" +
-      "t\032\".dictionary.v1.GetSettingsResponse\"\036\322" +
-      "\363\030\032R\030dictionary:settings:read\022~\n\016UpdateS" +
-      "ettings\022$.dictionary.v1.UpdateSettingsRe" +
-      "quest\032%.dictionary.v1.UpdateSettingsResp" +
-      "onse\"\037\322\363\030\033R\031dictionary:settings:write\022w\n" +
-      "\014GetUserQuota\022\".dictionary.v1.GetUserQuo" +
-      "taRequest\032#.dictionary.v1.GetUserQuotaRe" +
-      "sponse\"\036\322\363\030\032R\030dictionary:settings:read\022x" +
-      "\n\014SetUserQuota\022\".dictionary.v1.SetUserQu" +
-      "otaRequest\032#.dictionary.v1.SetUserQuotaR" +
-      "esponse\"\037\322\363\030\033R\031dictionary:settings:write" +
-      "\022\226\001\n\026RecalculateUserStorage\022,.dictionary" +
-      ".v1.RecalculateUserStorageRequest\032-.dict" +
-      "ionary.v1.RecalculateUserStorageResponse" +
-      "\"\037\322\363\030\033R\031dictionary:settings:write\022r\n\nRun" +
-      "Cleanup\022 .dictionary.v1.RunCleanupReques" +
-      "t\032!.dictionary.v1.RunCleanupResponse\"\037\322\363" +
-      "\030\033R\031dictionary:settings:write\022s\n\014GetMySt" +
-      "orage\022\".dictionary.v1.GetMyStorageReques" +
-      "t\032#.dictionary.v1.GetMyStorageResponse\"\032" +
-      "\322\363\030\026R\024dictionary:word:read\022v\n\rGetMySetti" +
-      "ngs\022#.dictionary.v1.GetMySettingsRequest" +
-      "\032$.dictionary.v1.GetMySettingsResponse\"\032" +
-      "\322\363\030\026R\024dictionary:word:read\022\177\n\020UpdateMySe",
-      "ttings\022&.dictionary.v1.UpdateMySettingsR" +
-      "equest\032\'.dictionary.v1.UpdateMySettingsR" +
-      "esponse\"\032\322\363\030\026R\024dictionary:word:readB7Z5g" +
-      "ithub.com/huponx/protogen/dictionary/v1;" +
-      "dictionaryv1b\006proto3"
+      "orageQuotaR\010previous\"\251\002\n\nCleanupRun\022\026\n\006s" +
+      "tatus\030\n \001(\tR\006status\022!\n\014requested_at\030\024 \001(" +
+      "\003R\013requestedAt\022\035\n\nstarted_at\030\036 \001(\003R\tstar" +
+      "tedAt\022\037\n\013finished_at\030( \001(\003R\nfinishedAt\022\024" +
+      "\n\005words\0302 \001(\003R\005words\022\026\n\006images\030< \001(\005R\006im" +
+      "ages\022\024\n\005audio\030F \001(\005R\005audio\022#\n\rorphan_ima" +
+      "ges\030P \001(\005R\014orphanImages\022!\n\014orphan_audio\030" +
+      "Z \001(\005R\013orphanAudio\022\024\n\005error\030d \001(\tR\005error" +
+      "\"\023\n\021RunCleanupRequest\"A\n\022RunCleanupRespo" +
+      "nse\022+\n\003run\030\n \001(\0132\031.dictionary.v1.Cleanup" +
+      "RunR\003run\"\031\n\027GetCleanupStatusRequest\"G\n\030G" +
+      "etCleanupStatusResponse\022+\n\003run\030\n \001(\0132\031.d" +
+      "ictionary.v1.CleanupRunR\003run\"8\n\014StorageU" +
+      "sage\022\022\n\004used\030\n \001(\003R\004used\022\024\n\005limit\030\024 \001(\003R" +
+      "\005limit\"\025\n\023GetMyStorageRequest\"\263\001\n\024GetMyS" +
+      "torageResponse\0225\n\007content\030\n \001(\0132\033.dictio" +
+      "nary.v1.StorageUsageR\007content\0221\n\005image\030\024" +
+      " \001(\0132\033.dictionary.v1.StorageUsageR\005image" +
+      "\0221\n\005audio\030\036 \001(\0132\033.dictionary.v1.StorageU" +
+      "sageR\005audio\"\026\n\024GetMySettingsRequest\"\315\001\n\025" +
+      "GetMySettingsResponse\022/\n\004user\030\n \001(\0132\033.di" +
+      "ctionary.v1.UserSettingsR\004user\022/\n\006system" +
+      "\030\024 \001(\0132\027.dictionary.v1.SettingsR\006system\022" +
+      "&\n\017fsrs_trained_at\030\036 \001(\tR\rfsrsTrainedAt\022" +
+      "*\n\021fsrs_review_count\030( \001(\005R\017fsrsReviewCo" +
+      "unt\"J\n\027UpdateMySettingsRequest\022/\n\004user\030\n" +
+      " \001(\0132\033.dictionary.v1.UserSettingsR\004user\"" +
+      "|\n\030UpdateMySettingsResponse\022/\n\004user\030\n \001(" +
+      "\0132\033.dictionary.v1.UserSettingsR\004user\022/\n\006" +
+      "system\030\024 \001(\0132\027.dictionary.v1.SettingsR\006s" +
+      "ystem\"\300\001\n\022StartExportRequest\022\033\n\tdeck_nam" +
+      "e\030\n \001(\tR\010deckName\0220\n\005scope\030\024 \001(\0162\032.dicti" +
+      "onary.v1.ExportScopeR\005scope\022\037\n\013category_" +
+      "id\030\036 \001(\tR\ncategoryId\022$\n\runcategorized\030( " +
+      "\001(\010R\runcategorized\022\024\n\005group\0302 \001(\tR\005group" +
+      "\"A\n\023StartExportResponse\022*\n\003job\030\n \001(\0132\030.d" +
+      "ictionary.v1.ExportJobR\003job\"\"\n\020GetExport" +
+      "Request\022\016\n\002id\030\n \001(\tR\002id\"?\n\021GetExportResp" +
+      "onse\022*\n\003job\030\n \001(\0132\030.dictionary.v1.Export" +
+      "JobR\003job\"%\n\023CancelExportRequest\022\016\n\002id\030\n " +
+      "\001(\tR\002id\"B\n\024CancelExportResponse\022*\n\003job\030\n" +
+      " \001(\0132\030.dictionary.v1.ExportJobR\003job\";\n\033C" +
+      "reateExportPartLinkRequest\022\016\n\002id\030\n \001(\tR\002" +
+      "id\022\014\n\001n\030\024 \001(\005R\001n\"\216\001\n\034CreateExportPartLin" +
+      "kResponse\022\024\n\005token\030\n \001(\tR\005token\022\032\n\010filen" +
+      "ame\030\024 \001(\tR\010filename\022\035\n\nword_count\030\036 \001(\005R" +
+      "\twordCount\022\035\n\nexpires_at\030( \001(\tR\texpiresA" +
+      "t\"\324\002\n\tExportJob\022\016\n\002id\030\n \001(\tR\002id\022\026\n\006statu" +
+      "s\030\024 \001(\tR\006status\022\033\n\tdeck_name\030\036 \001(\tR\010deck" +
+      "Name\022\024\n\005total\030( \001(\005R\005total\022\024\n\005built\0302 \001(" +
+      "\005R\005built\022\032\n\010building\030n \001(\005R\010building\022/\n\005" +
+      "parts\030< \003(\0132\031.dictionary.v1.ExportPartR\005" +
+      "parts\022\024\n\005error\030F \001(\tR\005error\022\035\n\ncreated_a" +
+      "t\030P \001(\tR\tcreatedAt\022\037\n\013finished_at\030Z \001(\tR" +
+      "\nfinishedAt\022\035\n\nexpires_at\030d \001(\tR\texpires" +
+      "At\022\024\n\005group\030x \001(\tR\005group\"i\n\nExportPart\022\014" +
+      "\n\001n\030\n \001(\005R\001n\022\032\n\010filename\030\024 \001(\tR\010filename" +
+      "\022\035\n\nword_count\030\036 \001(\005R\twordCount\022\022\n\004size\030" +
+      "( \001(\005R\004size\"D\n\026CheckSavedWordsRequest\022\024\n" +
+      "\005words\030\n \003(\tR\005words\022\024\n\005group\030\024 \001(\tR\005grou" +
+      "p\"L\n\027CheckSavedWordsResponse\0221\n\005words\030\n " +
+      "\003(\0132\033.dictionary.v1.SavedWordRefR\005words\"" +
+      "E\n\014SavedWordRef\022\022\n\004word\030\n \001(\tR\004word\022!\n\014c" +
+      "ategory_ids\030\024 \003(\tR\013categoryIds*W\n\013Export" +
+      "Scope\022\034\n\030EXPORT_SCOPE_UNSPECIFIED\020\000\022\024\n\020E" +
+      "XPORT_SCOPE_NEW\020\n\022\024\n\020EXPORT_SCOPE_ALL\020\024*" +
+      "\210\001\n\013ReviewGrade\022\034\n\030REVIEW_GRADE_UNSPECIF" +
+      "IED\020\000\022\026\n\022REVIEW_GRADE_AGAIN\020\001\022\025\n\021REVIEW_" +
+      "GRADE_HARD\020\002\022\025\n\021REVIEW_GRADE_GOOD\020\003\022\025\n\021R" +
+      "EVIEW_GRADE_EASY\020\0042\244%\n\021DictionaryService" +
+      "\022m\n\nLookupWord\022 .dictionary.v1.LookupWor" +
+      "dRequest\032!.dictionary.v1.LookupWordRespo" +
+      "nse\"\032\322\363\030\026R\024dictionary:word:read\022p\n\013Looku" +
+      "pWords\022!.dictionary.v1.LookupWordsReques" +
+      "t\032\".dictionary.v1.LookupWordsResponse\"\032\322" +
+      "\363\030\026R\024dictionary:word:read\022\177\n\020ListDiction" +
+      "aries\022&.dictionary.v1.ListDictionariesRe" +
+      "quest\032\'.dictionary.v1.ListDictionariesRe" +
+      "sponse\"\032\322\363\030\026R\024dictionary:word:read\022h\n\010Sa" +
+      "veWord\022\036.dictionary.v1.SaveWordRequest\032\037" +
+      ".dictionary.v1.SaveWordResponse\"\033\322\363\030\027R\025d" +
+      "ictionary:word:write\022y\n\016ListSavedWords\022$" +
+      ".dictionary.v1.ListSavedWordsRequest\032%.d" +
+      "ictionary.v1.ListSavedWordsResponse\"\032\322\363\030" +
+      "\026R\024dictionary:word:read\022|\n\017CheckSavedWor" +
+      "ds\022%.dictionary.v1.CheckSavedWordsReques" +
+      "t\032&.dictionary.v1.CheckSavedWordsRespons" +
+      "e\"\032\322\363\030\026R\024dictionary:word:read\022}\n\017DeleteS" +
+      "avedWord\022%.dictionary.v1.DeleteSavedWord" +
+      "Request\032&.dictionary.v1.DeleteSavedWordR" +
+      "esponse\"\033\322\363\030\027R\025dictionary:word:write\022n\n\n" +
+      "ExportAnki\022 .dictionary.v1.ExportAnkiReq" +
+      "uest\032!.dictionary.v1.ExportAnkiResponse\"" +
+      "\033\322\363\030\027R\025dictionary:word:write\022z\n\016CreateDe" +
+      "ckLink\022$.dictionary.v1.CreateDeckLinkReq" +
+      "uest\032%.dictionary.v1.CreateDeckLinkRespo" +
+      "nse\"\033\322\363\030\027R\025dictionary:word:write\022q\n\013Star" +
+      "tExport\022!.dictionary.v1.StartExportReque" +
+      "st\032\".dictionary.v1.StartExportResponse\"\033" +
+      "\322\363\030\027R\025dictionary:word:write\022k\n\tGetExport" +
+      "\022\037.dictionary.v1.GetExportRequest\032 .dict" +
+      "ionary.v1.GetExportResponse\"\033\322\363\030\027R\025dicti" +
+      "onary:word:write\022t\n\014CancelExport\022\".dicti" +
+      "onary.v1.CancelExportRequest\032#.dictionar" +
+      "y.v1.CancelExportResponse\"\033\322\363\030\027R\025diction" +
+      "ary:word:write\022\214\001\n\024CreateExportPartLink\022" +
+      "*.dictionary.v1.CreateExportPartLinkRequ" +
+      "est\032+.dictionary.v1.CreateExportPartLink" +
+      "Response\"\033\322\363\030\027R\025dictionary:word:write\022`\n" +
+      "\014DownloadDeck\022\".dictionary.v1.DownloadDe" +
+      "ckRequest\032#.dictionary.v1.DownloadDeckRe" +
+      "sponse\"\007\322\363\030\003\360\001\001\022g\n\022DownloadExportPart\022(." +
+      "dictionary.v1.DownloadExportPartRequest\032" +
+      "\034.dictionary.v1.DownloadChunk\"\007\322\363\030\003\360\001\0010\001" +
+      "\022y\n\016ListCategories\022$.dictionary.v1.ListC" +
+      "ategoriesRequest\032%.dictionary.v1.ListCat" +
+      "egoriesResponse\"\032\322\363\030\026R\024dictionary:word:r" +
+      "ead\022z\n\016CreateCategory\022$.dictionary.v1.Cr" +
+      "eateCategoryRequest\032%.dictionary.v1.Crea" +
+      "teCategoryResponse\"\033\322\363\030\027R\025dictionary:wor" +
+      "d:write\022z\n\016RenameCategory\022$.dictionary.v" +
+      "1.RenameCategoryRequest\032%.dictionary.v1." +
+      "RenameCategoryResponse\"\033\322\363\030\027R\025dictionary" +
+      ":word:write\022z\n\016DeleteCategory\022$.dictiona" +
+      "ry.v1.DeleteCategoryRequest\032%.dictionary" +
+      ".v1.DeleteCategoryResponse\"\033\322\363\030\027R\025dictio" +
+      "nary:word:write\022\214\001\n\024UpdateWordCategories" +
+      "\022*.dictionary.v1.UpdateWordCategoriesReq" +
+      "uest\032+.dictionary.v1.UpdateWordCategorie" +
+      "sResponse\"\033\322\363\030\027R\025dictionary:word:write\022\211" +
+      "\001\n\023RemoveExportedWords\022).dictionary.v1.R" +
+      "emoveExportedWordsRequest\032*.dictionary.v" +
+      "1.RemoveExportedWordsResponse\"\033\322\363\030\027R\025dic" +
+      "tionary:word:write\022q\n\013UploadImage\022!.dict" +
+      "ionary.v1.UploadImageRequest\032\".dictionar" +
+      "y.v1.UploadImageResponse\"\033\322\363\030\027R\025dictiona" +
+      "ry:word:write\022g\n\010GetImage\022\036.dictionary.v" +
+      "1.GetImageRequest\032\037.dictionary.v1.GetIma" +
+      "geResponse\"\032\322\363\030\026R\024dictionary:word:read\022q" +
+      "\n\013UploadAudio\022!.dictionary.v1.UploadAudi" +
+      "oRequest\032\".dictionary.v1.UploadAudioResp" +
+      "onse\"\033\322\363\030\027R\025dictionary:word:write\022g\n\010Get" +
+      "Audio\022\036.dictionary.v1.GetAudioRequest\032\037." +
+      "dictionary.v1.GetAudioResponse\"\032\322\363\030\026R\024di" +
+      "ctionary:word:read\022y\n\016GetReviewQueue\022$.d" +
+      "ictionary.v1.GetReviewQueueRequest\032%.dic" +
+      "tionary.v1.GetReviewQueueResponse\"\032\322\363\030\026R" +
+      "\024dictionary:word:read\022s\n\014SubmitReview\022\"." +
+      "dictionary.v1.SubmitReviewRequest\032#.dict" +
+      "ionary.v1.SubmitReviewResponse\"\032\322\363\030\026R\024di" +
+      "ctionary:word:read\022y\n\016AddReviewBonus\022$.d" +
+      "ictionary.v1.AddReviewBonusRequest\032%.dic" +
+      "tionary.v1.AddReviewBonusResponse\"\032\322\363\030\026R" +
+      "\024dictionary:word:read\022\227\001\n\030OptimizeReview" +
+      "Parameters\022..dictionary.v1.OptimizeRevie" +
+      "wParametersRequest\032/.dictionary.v1.Optim" +
+      "izeReviewParametersResponse\"\032\322\363\030\026R\024dicti" +
+      "onary:word:read\022t\n\013GetSettings\022!.diction" +
+      "ary.v1.GetSettingsRequest\032\".dictionary.v" +
+      "1.GetSettingsResponse\"\036\322\363\030\032R\030dictionary:" +
+      "settings:read\022~\n\016UpdateSettings\022$.dictio" +
+      "nary.v1.UpdateSettingsRequest\032%.dictiona" +
+      "ry.v1.UpdateSettingsResponse\"\037\322\363\030\033R\031dict" +
+      "ionary:settings:write\022w\n\014GetUserQuota\022\"." +
+      "dictionary.v1.GetUserQuotaRequest\032#.dict" +
+      "ionary.v1.GetUserQuotaResponse\"\036\322\363\030\032R\030di" +
+      "ctionary:settings:read\022x\n\014SetUserQuota\022\"" +
+      ".dictionary.v1.SetUserQuotaRequest\032#.dic" +
+      "tionary.v1.SetUserQuotaResponse\"\037\322\363\030\033R\031d" +
+      "ictionary:settings:write\022\226\001\n\026Recalculate" +
+      "UserStorage\022,.dictionary.v1.RecalculateU" +
+      "serStorageRequest\032-.dictionary.v1.Recalc" +
+      "ulateUserStorageResponse\"\037\322\363\030\033R\031dictiona" +
+      "ry:settings:write\022r\n\nRunCleanup\022 .dictio" +
+      "nary.v1.RunCleanupRequest\032!.dictionary.v",
+      "1.RunCleanupResponse\"\037\322\363\030\033R\031dictionary:s" +
+      "ettings:write\022\203\001\n\020GetCleanupStatus\022&.dic" +
+      "tionary.v1.GetCleanupStatusRequest\032\'.dic" +
+      "tionary.v1.GetCleanupStatusResponse\"\036\322\363\030" +
+      "\032R\030dictionary:settings:read\022s\n\014GetMyStor" +
+      "age\022\".dictionary.v1.GetMyStorageRequest\032" +
+      "#.dictionary.v1.GetMyStorageResponse\"\032\322\363" +
+      "\030\026R\024dictionary:word:read\022v\n\rGetMySetting" +
+      "s\022#.dictionary.v1.GetMySettingsRequest\032$" +
+      ".dictionary.v1.GetMySettingsResponse\"\032\322\363" +
+      "\030\026R\024dictionary:word:read\022\177\n\020UpdateMySett" +
+      "ings\022&.dictionary.v1.UpdateMySettingsReq" +
+      "uest\032\'.dictionary.v1.UpdateMySettingsRes" +
+      "ponse\"\032\322\363\030\026R\024dictionary:word:readB7Z5git" +
+      "hub.com/huponx/protogen/dictionary/v1;di" +
+      "ctionaryv1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -75048,134 +77149,152 @@ public final class Dictionary {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_RecalculateUserStorageResponse_descriptor,
         new java.lang.String[] { "Used", "Override", "Effective", "Previous", });
-    internal_static_dictionary_v1_RunCleanupRequest_descriptor =
+    internal_static_dictionary_v1_CleanupRun_descriptor =
       getDescriptor().getMessageTypes().get(68);
+    internal_static_dictionary_v1_CleanupRun_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_dictionary_v1_CleanupRun_descriptor,
+        new java.lang.String[] { "Status", "RequestedAt", "StartedAt", "FinishedAt", "Words", "Images", "Audio", "OrphanImages", "OrphanAudio", "Error", });
+    internal_static_dictionary_v1_RunCleanupRequest_descriptor =
+      getDescriptor().getMessageTypes().get(69);
     internal_static_dictionary_v1_RunCleanupRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_RunCleanupRequest_descriptor,
         new java.lang.String[] { });
     internal_static_dictionary_v1_RunCleanupResponse_descriptor =
-      getDescriptor().getMessageTypes().get(69);
+      getDescriptor().getMessageTypes().get(70);
     internal_static_dictionary_v1_RunCleanupResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_RunCleanupResponse_descriptor,
-        new java.lang.String[] { "Words", "Images", "Audio", "OrphanImages", "OrphanAudio", });
+        new java.lang.String[] { "Run", });
+    internal_static_dictionary_v1_GetCleanupStatusRequest_descriptor =
+      getDescriptor().getMessageTypes().get(71);
+    internal_static_dictionary_v1_GetCleanupStatusRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_dictionary_v1_GetCleanupStatusRequest_descriptor,
+        new java.lang.String[] { });
+    internal_static_dictionary_v1_GetCleanupStatusResponse_descriptor =
+      getDescriptor().getMessageTypes().get(72);
+    internal_static_dictionary_v1_GetCleanupStatusResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_dictionary_v1_GetCleanupStatusResponse_descriptor,
+        new java.lang.String[] { "Run", });
     internal_static_dictionary_v1_StorageUsage_descriptor =
-      getDescriptor().getMessageTypes().get(70);
+      getDescriptor().getMessageTypes().get(73);
     internal_static_dictionary_v1_StorageUsage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_StorageUsage_descriptor,
         new java.lang.String[] { "Used", "Limit", });
     internal_static_dictionary_v1_GetMyStorageRequest_descriptor =
-      getDescriptor().getMessageTypes().get(71);
+      getDescriptor().getMessageTypes().get(74);
     internal_static_dictionary_v1_GetMyStorageRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_GetMyStorageRequest_descriptor,
         new java.lang.String[] { });
     internal_static_dictionary_v1_GetMyStorageResponse_descriptor =
-      getDescriptor().getMessageTypes().get(72);
+      getDescriptor().getMessageTypes().get(75);
     internal_static_dictionary_v1_GetMyStorageResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_GetMyStorageResponse_descriptor,
         new java.lang.String[] { "Content", "Image", "Audio", });
     internal_static_dictionary_v1_GetMySettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(73);
+      getDescriptor().getMessageTypes().get(76);
     internal_static_dictionary_v1_GetMySettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_GetMySettingsRequest_descriptor,
         new java.lang.String[] { });
     internal_static_dictionary_v1_GetMySettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(74);
+      getDescriptor().getMessageTypes().get(77);
     internal_static_dictionary_v1_GetMySettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_GetMySettingsResponse_descriptor,
         new java.lang.String[] { "User", "System", "FsrsTrainedAt", "FsrsReviewCount", });
     internal_static_dictionary_v1_UpdateMySettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(75);
+      getDescriptor().getMessageTypes().get(78);
     internal_static_dictionary_v1_UpdateMySettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_UpdateMySettingsRequest_descriptor,
         new java.lang.String[] { "User", });
     internal_static_dictionary_v1_UpdateMySettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(76);
+      getDescriptor().getMessageTypes().get(79);
     internal_static_dictionary_v1_UpdateMySettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_UpdateMySettingsResponse_descriptor,
         new java.lang.String[] { "User", "System", });
     internal_static_dictionary_v1_StartExportRequest_descriptor =
-      getDescriptor().getMessageTypes().get(77);
+      getDescriptor().getMessageTypes().get(80);
     internal_static_dictionary_v1_StartExportRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_StartExportRequest_descriptor,
         new java.lang.String[] { "DeckName", "Scope", "CategoryId", "Uncategorized", "Group", });
     internal_static_dictionary_v1_StartExportResponse_descriptor =
-      getDescriptor().getMessageTypes().get(78);
+      getDescriptor().getMessageTypes().get(81);
     internal_static_dictionary_v1_StartExportResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_StartExportResponse_descriptor,
         new java.lang.String[] { "Job", });
     internal_static_dictionary_v1_GetExportRequest_descriptor =
-      getDescriptor().getMessageTypes().get(79);
+      getDescriptor().getMessageTypes().get(82);
     internal_static_dictionary_v1_GetExportRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_GetExportRequest_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_dictionary_v1_GetExportResponse_descriptor =
-      getDescriptor().getMessageTypes().get(80);
+      getDescriptor().getMessageTypes().get(83);
     internal_static_dictionary_v1_GetExportResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_GetExportResponse_descriptor,
         new java.lang.String[] { "Job", });
     internal_static_dictionary_v1_CancelExportRequest_descriptor =
-      getDescriptor().getMessageTypes().get(81);
+      getDescriptor().getMessageTypes().get(84);
     internal_static_dictionary_v1_CancelExportRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_CancelExportRequest_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_dictionary_v1_CancelExportResponse_descriptor =
-      getDescriptor().getMessageTypes().get(82);
+      getDescriptor().getMessageTypes().get(85);
     internal_static_dictionary_v1_CancelExportResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_CancelExportResponse_descriptor,
         new java.lang.String[] { "Job", });
     internal_static_dictionary_v1_CreateExportPartLinkRequest_descriptor =
-      getDescriptor().getMessageTypes().get(83);
+      getDescriptor().getMessageTypes().get(86);
     internal_static_dictionary_v1_CreateExportPartLinkRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_CreateExportPartLinkRequest_descriptor,
         new java.lang.String[] { "Id", "N", });
     internal_static_dictionary_v1_CreateExportPartLinkResponse_descriptor =
-      getDescriptor().getMessageTypes().get(84);
+      getDescriptor().getMessageTypes().get(87);
     internal_static_dictionary_v1_CreateExportPartLinkResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_CreateExportPartLinkResponse_descriptor,
         new java.lang.String[] { "Token", "Filename", "WordCount", "ExpiresAt", });
     internal_static_dictionary_v1_ExportJob_descriptor =
-      getDescriptor().getMessageTypes().get(85);
+      getDescriptor().getMessageTypes().get(88);
     internal_static_dictionary_v1_ExportJob_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_ExportJob_descriptor,
         new java.lang.String[] { "Id", "Status", "DeckName", "Total", "Built", "Building", "Parts", "Error", "CreatedAt", "FinishedAt", "ExpiresAt", "Group", });
     internal_static_dictionary_v1_ExportPart_descriptor =
-      getDescriptor().getMessageTypes().get(86);
+      getDescriptor().getMessageTypes().get(89);
     internal_static_dictionary_v1_ExportPart_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_ExportPart_descriptor,
         new java.lang.String[] { "N", "Filename", "WordCount", "Size", });
     internal_static_dictionary_v1_CheckSavedWordsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(87);
+      getDescriptor().getMessageTypes().get(90);
     internal_static_dictionary_v1_CheckSavedWordsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_CheckSavedWordsRequest_descriptor,
         new java.lang.String[] { "Words", "Group", });
     internal_static_dictionary_v1_CheckSavedWordsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(88);
+      getDescriptor().getMessageTypes().get(91);
     internal_static_dictionary_v1_CheckSavedWordsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_CheckSavedWordsResponse_descriptor,
         new java.lang.String[] { "Words", });
     internal_static_dictionary_v1_SavedWordRef_descriptor =
-      getDescriptor().getMessageTypes().get(89);
+      getDescriptor().getMessageTypes().get(92);
     internal_static_dictionary_v1_SavedWordRef_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_dictionary_v1_SavedWordRef_descriptor,

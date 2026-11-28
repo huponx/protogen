@@ -357,6 +357,16 @@ object DictionaryServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.dictionary.v1.DictionaryProto.javaDescriptor.getServices().get(0).getMethods().get(34)))
       .build()
   
+  val METHOD_GET_CLEANUP_STATUS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest, com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("dictionary.v1.DictionaryService", "GetCleanupStatus"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.dictionary.v1.DictionaryProto.javaDescriptor.getServices().get(0).getMethods().get(35)))
+      .build()
+  
   val METHOD_GET_MY_STORAGE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.dictionary.v1.GetMyStorageRequest, com.huponx.protogen.dictionary.v1.GetMyStorageResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
@@ -364,7 +374,7 @@ object DictionaryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.dictionary.v1.GetMyStorageRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.dictionary.v1.GetMyStorageResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.dictionary.v1.DictionaryProto.javaDescriptor.getServices().get(0).getMethods().get(35)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.dictionary.v1.DictionaryProto.javaDescriptor.getServices().get(0).getMethods().get(36)))
       .build()
   
   val METHOD_GET_MY_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.dictionary.v1.GetMySettingsRequest, com.huponx.protogen.dictionary.v1.GetMySettingsResponse] =
@@ -374,7 +384,7 @@ object DictionaryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.dictionary.v1.GetMySettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.dictionary.v1.GetMySettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.dictionary.v1.DictionaryProto.javaDescriptor.getServices().get(0).getMethods().get(36)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.dictionary.v1.DictionaryProto.javaDescriptor.getServices().get(0).getMethods().get(37)))
       .build()
   
   val METHOD_UPDATE_MY_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.dictionary.v1.UpdateMySettingsRequest, com.huponx.protogen.dictionary.v1.UpdateMySettingsResponse] =
@@ -384,7 +394,7 @@ object DictionaryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.dictionary.v1.UpdateMySettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.dictionary.v1.UpdateMySettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.dictionary.v1.DictionaryProto.javaDescriptor.getServices().get(0).getMethods().get(37)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.dictionary.v1.DictionaryProto.javaDescriptor.getServices().get(0).getMethods().get(38)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
@@ -425,6 +435,7 @@ object DictionaryServiceGrpc {
       .addMethod(METHOD_SET_USER_QUOTA)
       .addMethod(METHOD_RECALCULATE_USER_STORAGE)
       .addMethod(METHOD_RUN_CLEANUP)
+      .addMethod(METHOD_GET_CLEANUP_STATUS)
       .addMethod(METHOD_GET_MY_STORAGE)
       .addMethod(METHOD_GET_MY_SETTINGS)
       .addMethod(METHOD_UPDATE_MY_SETTINGS)
@@ -592,12 +603,17 @@ object DictionaryServiceGrpc {
       * Permission: dictionary:settings:write.
       */
     def recalculateUserStorage(request: com.huponx.protogen.dictionary.v1.RecalculateUserStorageRequest): scala.concurrent.Future[com.huponx.protogen.dictionary.v1.RecalculateUserStorageResponse]
-    /** RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
-      * left the list longer ago than the retention, the images and audio files no word uses (older than the unused
-      * file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
-      * when the server was not given the cleanup. Permission: dictionary:settings:write.
+    /** RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
+      * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
+      * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
+      * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+      * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
       */
     def runCleanup(request: com.huponx.protogen.dictionary.v1.RunCleanupRequest): scala.concurrent.Future[com.huponx.protogen.dictionary.v1.RunCleanupResponse]
+    /** GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
+      * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+      */
+    def getCleanupStatus(request: com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest): scala.concurrent.Future[com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse]
     /** GetMyStorage returns what the user stores and the limit of each kind, own limit included.
       * Permission: dictionary:word:read.
       */
@@ -829,6 +845,12 @@ object DictionaryServiceGrpc {
             executionContext)
         }))
       .addMethod(
+        METHOD_GET_CLEANUP_STATUS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse]) => {
+          serviceImpl.getCleanupStatus(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
         METHOD_GET_MY_STORAGE,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.dictionary.v1.GetMyStorageRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.dictionary.v1.GetMyStorageResponse]) => {
           serviceImpl.getMyStorage(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
@@ -1011,12 +1033,17 @@ object DictionaryServiceGrpc {
       * Permission: dictionary:settings:write.
       */
     def recalculateUserStorage(request: com.huponx.protogen.dictionary.v1.RecalculateUserStorageRequest): com.huponx.protogen.dictionary.v1.RecalculateUserStorageResponse
-    /** RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
-      * left the list longer ago than the retention, the images and audio files no word uses (older than the unused
-      * file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
-      * when the server was not given the cleanup. Permission: dictionary:settings:write.
+    /** RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
+      * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
+      * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
+      * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+      * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
       */
     def runCleanup(request: com.huponx.protogen.dictionary.v1.RunCleanupRequest): com.huponx.protogen.dictionary.v1.RunCleanupResponse
+    /** GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
+      * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+      */
+    def getCleanupStatus(request: com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest): com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse
     /** GetMyStorage returns what the user stores and the limit of each kind, own limit included.
       * Permission: dictionary:word:read.
       */
@@ -1291,13 +1318,21 @@ object DictionaryServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RECALCULATE_USER_STORAGE, options, request)
     }
     
-    /** RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
-      * left the list longer ago than the retention, the images and audio files no word uses (older than the unused
-      * file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
-      * when the server was not given the cleanup. Permission: dictionary:settings:write.
+    /** RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
+      * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
+      * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
+      * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+      * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
       */
     override def runCleanup(request: com.huponx.protogen.dictionary.v1.RunCleanupRequest): com.huponx.protogen.dictionary.v1.RunCleanupResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RUN_CLEANUP, options, request)
+    }
+    
+    /** GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
+      * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+      */
+    override def getCleanupStatus(request: com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest): com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_CLEANUP_STATUS, options, request)
     }
     
     /** GetMyStorage returns what the user stores and the limit of each kind, own limit included.
@@ -1584,13 +1619,21 @@ object DictionaryServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RECALCULATE_USER_STORAGE, options, request)
     }
     
-    /** RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
-      * left the list longer ago than the retention, the images and audio files no word uses (older than the unused
-      * file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
-      * when the server was not given the cleanup. Permission: dictionary:settings:write.
+    /** RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
+      * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
+      * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
+      * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+      * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
       */
     override def runCleanup(request: com.huponx.protogen.dictionary.v1.RunCleanupRequest): scala.concurrent.Future[com.huponx.protogen.dictionary.v1.RunCleanupResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RUN_CLEANUP, options, request)
+    }
+    
+    /** GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
+      * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+      */
+    override def getCleanupStatus(request: com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest): scala.concurrent.Future[com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_CLEANUP_STATUS, options, request)
     }
     
     /** GetMyStorage returns what the user stores and the limit of each kind, own limit included.
