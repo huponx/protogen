@@ -1074,6 +1074,37 @@ public final class DictionaryServiceGrpc {
     return getRecalculateUserStorageMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<dictionary.v1.Dictionary.RunCleanupRequest,
+      dictionary.v1.Dictionary.RunCleanupResponse> getRunCleanupMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RunCleanup",
+      requestType = dictionary.v1.Dictionary.RunCleanupRequest.class,
+      responseType = dictionary.v1.Dictionary.RunCleanupResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<dictionary.v1.Dictionary.RunCleanupRequest,
+      dictionary.v1.Dictionary.RunCleanupResponse> getRunCleanupMethod() {
+    io.grpc.MethodDescriptor<dictionary.v1.Dictionary.RunCleanupRequest, dictionary.v1.Dictionary.RunCleanupResponse> getRunCleanupMethod;
+    if ((getRunCleanupMethod = DictionaryServiceGrpc.getRunCleanupMethod) == null) {
+      synchronized (DictionaryServiceGrpc.class) {
+        if ((getRunCleanupMethod = DictionaryServiceGrpc.getRunCleanupMethod) == null) {
+          DictionaryServiceGrpc.getRunCleanupMethod = getRunCleanupMethod =
+              io.grpc.MethodDescriptor.<dictionary.v1.Dictionary.RunCleanupRequest, dictionary.v1.Dictionary.RunCleanupResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RunCleanup"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  dictionary.v1.Dictionary.RunCleanupRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  dictionary.v1.Dictionary.RunCleanupResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new DictionaryServiceMethodDescriptorSupplier("RunCleanup"))
+              .build();
+        }
+      }
+    }
+    return getRunCleanupMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<dictionary.v1.Dictionary.GetMyStorageRequest,
       dictionary.v1.Dictionary.GetMyStorageResponse> getGetMyStorageMethod;
 
@@ -1616,6 +1647,19 @@ public final class DictionaryServiceGrpc {
 
     /**
      * <pre>
+     * RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
+     * left the list longer ago than the retention, the images and audio files no word uses (older than the unused
+     * file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
+     * when the server was not given the cleanup. Permission: dictionary:settings:write.
+     * </pre>
+     */
+    default void runCleanup(dictionary.v1.Dictionary.RunCleanupRequest request,
+        io.grpc.stub.StreamObserver<dictionary.v1.Dictionary.RunCleanupResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRunCleanupMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetMyStorage returns what the user stores and the limit of each kind, own limit included.
      * Permission: dictionary:word:read.
      * </pre>
@@ -2116,6 +2160,20 @@ public final class DictionaryServiceGrpc {
 
     /**
      * <pre>
+     * RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
+     * left the list longer ago than the retention, the images and audio files no word uses (older than the unused
+     * file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
+     * when the server was not given the cleanup. Permission: dictionary:settings:write.
+     * </pre>
+     */
+    public void runCleanup(dictionary.v1.Dictionary.RunCleanupRequest request,
+        io.grpc.stub.StreamObserver<dictionary.v1.Dictionary.RunCleanupResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRunCleanupMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetMyStorage returns what the user stores and the limit of each kind, own limit included.
      * Permission: dictionary:word:read.
      * </pre>
@@ -2566,6 +2624,19 @@ public final class DictionaryServiceGrpc {
     public dictionary.v1.Dictionary.RecalculateUserStorageResponse recalculateUserStorage(dictionary.v1.Dictionary.RecalculateUserStorageRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getRecalculateUserStorageMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
+     * left the list longer ago than the retention, the images and audio files no word uses (older than the unused
+     * file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
+     * when the server was not given the cleanup. Permission: dictionary:settings:write.
+     * </pre>
+     */
+    public dictionary.v1.Dictionary.RunCleanupResponse runCleanup(dictionary.v1.Dictionary.RunCleanupRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRunCleanupMethod(), getCallOptions(), request);
     }
 
     /**
@@ -3039,6 +3110,20 @@ public final class DictionaryServiceGrpc {
 
     /**
      * <pre>
+     * RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
+     * left the list longer ago than the retention, the images and audio files no word uses (older than the unused
+     * file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
+     * when the server was not given the cleanup. Permission: dictionary:settings:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<dictionary.v1.Dictionary.RunCleanupResponse> runCleanup(
+        dictionary.v1.Dictionary.RunCleanupRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRunCleanupMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * GetMyStorage returns what the user stores and the limit of each kind, own limit included.
      * Permission: dictionary:word:read.
      * </pre>
@@ -3109,9 +3194,10 @@ public final class DictionaryServiceGrpc {
   private static final int METHODID_GET_USER_QUOTA = 31;
   private static final int METHODID_SET_USER_QUOTA = 32;
   private static final int METHODID_RECALCULATE_USER_STORAGE = 33;
-  private static final int METHODID_GET_MY_STORAGE = 34;
-  private static final int METHODID_GET_MY_SETTINGS = 35;
-  private static final int METHODID_UPDATE_MY_SETTINGS = 36;
+  private static final int METHODID_RUN_CLEANUP = 34;
+  private static final int METHODID_GET_MY_STORAGE = 35;
+  private static final int METHODID_GET_MY_SETTINGS = 36;
+  private static final int METHODID_UPDATE_MY_SETTINGS = 37;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -3265,6 +3351,10 @@ public final class DictionaryServiceGrpc {
         case METHODID_RECALCULATE_USER_STORAGE:
           serviceImpl.recalculateUserStorage((dictionary.v1.Dictionary.RecalculateUserStorageRequest) request,
               (io.grpc.stub.StreamObserver<dictionary.v1.Dictionary.RecalculateUserStorageResponse>) responseObserver);
+          break;
+        case METHODID_RUN_CLEANUP:
+          serviceImpl.runCleanup((dictionary.v1.Dictionary.RunCleanupRequest) request,
+              (io.grpc.stub.StreamObserver<dictionary.v1.Dictionary.RunCleanupResponse>) responseObserver);
           break;
         case METHODID_GET_MY_STORAGE:
           serviceImpl.getMyStorage((dictionary.v1.Dictionary.GetMyStorageRequest) request,
@@ -3535,6 +3625,13 @@ public final class DictionaryServiceGrpc {
               dictionary.v1.Dictionary.RecalculateUserStorageResponse>(
                 service, METHODID_RECALCULATE_USER_STORAGE)))
         .addMethod(
+          getRunCleanupMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              dictionary.v1.Dictionary.RunCleanupRequest,
+              dictionary.v1.Dictionary.RunCleanupResponse>(
+                service, METHODID_RUN_CLEANUP)))
+        .addMethod(
           getGetMyStorageMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -3637,6 +3734,7 @@ public final class DictionaryServiceGrpc {
               .addMethod(getGetUserQuotaMethod())
               .addMethod(getSetUserQuotaMethod())
               .addMethod(getRecalculateUserStorageMethod())
+              .addMethod(getRunCleanupMethod())
               .addMethod(getGetMyStorageMethod())
               .addMethod(getGetMySettingsMethod())
               .addMethod(getUpdateMySettingsMethod())

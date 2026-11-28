@@ -836,6 +836,27 @@ pub struct RecalculateUserStorageResponse {
     #[prost(message, optional, tag="40")]
     pub previous: ::core::option::Option<StorageQuota>,
 }
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct RunCleanupRequest {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct RunCleanupResponse {
+    /// Words that left the list longer ago than the retention, now deleted.
+    #[prost(int64, tag="10")]
+    pub words: i64,
+    /// Images and audio files no word used, deleted with their rows.
+    #[prost(int32, tag="20")]
+    pub images: i32,
+    #[prost(int32, tag="30")]
+    pub audio: i32,
+    /// Files that had no row, deleted.
+    #[prost(int32, tag="40")]
+    pub orphan_images: i32,
+    #[prost(int32, tag="50")]
+    pub orphan_audio: i32,
+}
 /// StorageUsage is what is stored and the limit of it, in bytes.
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
