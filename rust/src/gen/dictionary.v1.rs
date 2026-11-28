@@ -836,26 +836,55 @@ pub struct RecalculateUserStorageResponse {
     #[prost(message, optional, tag="40")]
     pub previous: ::core::option::Option<StorageQuota>,
 }
+/// CleanupRun is the latest cleanup an administrator asked for.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CleanupRun {
+    /// "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+    #[prost(string, tag="10")]
+    pub status: ::prost::alloc::string::String,
+    /// Unix seconds; 0 when it has not happened yet.
+    #[prost(int64, tag="20")]
+    pub requested_at: i64,
+    #[prost(int64, tag="30")]
+    pub started_at: i64,
+    #[prost(int64, tag="40")]
+    pub finished_at: i64,
+    /// What it deleted (once done): words that left the list longer ago than the retention, images and audio files no
+    /// word used, and files that had no row.
+    #[prost(int64, tag="50")]
+    pub words: i64,
+    #[prost(int32, tag="60")]
+    pub images: i32,
+    #[prost(int32, tag="70")]
+    pub audio: i32,
+    #[prost(int32, tag="80")]
+    pub orphan_images: i32,
+    #[prost(int32, tag="90")]
+    pub orphan_audio: i32,
+    /// Why it failed.
+    #[prost(string, tag="100")]
+    pub error: ::prost::alloc::string::String,
+}
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct RunCleanupRequest {
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
-#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RunCleanupResponse {
-    /// Words that left the list longer ago than the retention, now deleted.
-    #[prost(int64, tag="10")]
-    pub words: i64,
-    /// Images and audio files no word used, deleted with their rows.
-    #[prost(int32, tag="20")]
-    pub images: i32,
-    #[prost(int32, tag="30")]
-    pub audio: i32,
-    /// Files that had no row, deleted.
-    #[prost(int32, tag="40")]
-    pub orphan_images: i32,
-    #[prost(int32, tag="50")]
-    pub orphan_audio: i32,
+    #[prost(message, optional, tag="10")]
+    pub run: ::core::option::Option<CleanupRun>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct GetCleanupStatusRequest {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetCleanupStatusResponse {
+    #[prost(message, optional, tag="10")]
+    pub run: ::core::option::Option<CleanupRun>,
 }
 /// StorageUsage is what is stored and the limit of it, in bytes.
 #[allow(clippy::derive_partial_eq_without_eq)]

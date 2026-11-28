@@ -4384,6 +4384,128 @@ func (x *RecalculateUserStorageResponse) GetPrevious() *StorageQuota {
 	return nil
 }
 
+// CleanupRun is the latest cleanup an administrator asked for.
+type CleanupRun struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// "" (none yet), "pending" (waiting for a worker), "running", "done" or "failed".
+	Status string `protobuf:"bytes,10,opt,name=status,proto3" json:"status,omitempty"`
+	// Unix seconds; 0 when it has not happened yet.
+	RequestedAt int64 `protobuf:"varint,20,opt,name=requested_at,json=requestedAt,proto3" json:"requested_at,omitempty"`
+	StartedAt   int64 `protobuf:"varint,30,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
+	FinishedAt  int64 `protobuf:"varint,40,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	// What it deleted (once done): words that left the list longer ago than the retention, images and audio files no
+	// word used, and files that had no row.
+	Words        int64 `protobuf:"varint,50,opt,name=words,proto3" json:"words,omitempty"`
+	Images       int32 `protobuf:"varint,60,opt,name=images,proto3" json:"images,omitempty"`
+	Audio        int32 `protobuf:"varint,70,opt,name=audio,proto3" json:"audio,omitempty"`
+	OrphanImages int32 `protobuf:"varint,80,opt,name=orphan_images,json=orphanImages,proto3" json:"orphan_images,omitempty"`
+	OrphanAudio  int32 `protobuf:"varint,90,opt,name=orphan_audio,json=orphanAudio,proto3" json:"orphan_audio,omitempty"`
+	// Why it failed.
+	Error         string `protobuf:"bytes,100,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CleanupRun) Reset() {
+	*x = CleanupRun{}
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CleanupRun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CleanupRun) ProtoMessage() {}
+
+func (x *CleanupRun) ProtoReflect() protoreflect.Message {
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CleanupRun.ProtoReflect.Descriptor instead.
+func (*CleanupRun) Descriptor() ([]byte, []int) {
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *CleanupRun) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *CleanupRun) GetRequestedAt() int64 {
+	if x != nil {
+		return x.RequestedAt
+	}
+	return 0
+}
+
+func (x *CleanupRun) GetStartedAt() int64 {
+	if x != nil {
+		return x.StartedAt
+	}
+	return 0
+}
+
+func (x *CleanupRun) GetFinishedAt() int64 {
+	if x != nil {
+		return x.FinishedAt
+	}
+	return 0
+}
+
+func (x *CleanupRun) GetWords() int64 {
+	if x != nil {
+		return x.Words
+	}
+	return 0
+}
+
+func (x *CleanupRun) GetImages() int32 {
+	if x != nil {
+		return x.Images
+	}
+	return 0
+}
+
+func (x *CleanupRun) GetAudio() int32 {
+	if x != nil {
+		return x.Audio
+	}
+	return 0
+}
+
+func (x *CleanupRun) GetOrphanImages() int32 {
+	if x != nil {
+		return x.OrphanImages
+	}
+	return 0
+}
+
+func (x *CleanupRun) GetOrphanAudio() int32 {
+	if x != nil {
+		return x.OrphanAudio
+	}
+	return 0
+}
+
+func (x *CleanupRun) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
 type RunCleanupRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -4392,7 +4514,7 @@ type RunCleanupRequest struct {
 
 func (x *RunCleanupRequest) Reset() {
 	*x = RunCleanupRequest{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[68]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4404,7 +4526,7 @@ func (x *RunCleanupRequest) String() string {
 func (*RunCleanupRequest) ProtoMessage() {}
 
 func (x *RunCleanupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[68]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4417,26 +4539,19 @@ func (x *RunCleanupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunCleanupRequest.ProtoReflect.Descriptor instead.
 func (*RunCleanupRequest) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{68}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{69}
 }
 
 type RunCleanupResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Words that left the list longer ago than the retention, now deleted.
-	Words int64 `protobuf:"varint,10,opt,name=words,proto3" json:"words,omitempty"`
-	// Images and audio files no word used, deleted with their rows.
-	Images int32 `protobuf:"varint,20,opt,name=images,proto3" json:"images,omitempty"`
-	Audio  int32 `protobuf:"varint,30,opt,name=audio,proto3" json:"audio,omitempty"`
-	// Files that had no row, deleted.
-	OrphanImages  int32 `protobuf:"varint,40,opt,name=orphan_images,json=orphanImages,proto3" json:"orphan_images,omitempty"`
-	OrphanAudio   int32 `protobuf:"varint,50,opt,name=orphan_audio,json=orphanAudio,proto3" json:"orphan_audio,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Run           *CleanupRun            `protobuf:"bytes,10,opt,name=run,proto3" json:"run,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RunCleanupResponse) Reset() {
 	*x = RunCleanupResponse{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[69]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4448,7 +4563,7 @@ func (x *RunCleanupResponse) String() string {
 func (*RunCleanupResponse) ProtoMessage() {}
 
 func (x *RunCleanupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[69]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4461,42 +4576,94 @@ func (x *RunCleanupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunCleanupResponse.ProtoReflect.Descriptor instead.
 func (*RunCleanupResponse) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{69}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{70}
 }
 
-func (x *RunCleanupResponse) GetWords() int64 {
+func (x *RunCleanupResponse) GetRun() *CleanupRun {
 	if x != nil {
-		return x.Words
+		return x.Run
 	}
-	return 0
+	return nil
 }
 
-func (x *RunCleanupResponse) GetImages() int32 {
-	if x != nil {
-		return x.Images
-	}
-	return 0
+type GetCleanupStatusRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-func (x *RunCleanupResponse) GetAudio() int32 {
-	if x != nil {
-		return x.Audio
-	}
-	return 0
+func (x *GetCleanupStatusRequest) Reset() {
+	*x = GetCleanupStatusRequest{}
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
 }
 
-func (x *RunCleanupResponse) GetOrphanImages() int32 {
-	if x != nil {
-		return x.OrphanImages
-	}
-	return 0
+func (x *GetCleanupStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
 }
 
-func (x *RunCleanupResponse) GetOrphanAudio() int32 {
+func (*GetCleanupStatusRequest) ProtoMessage() {}
+
+func (x *GetCleanupStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[71]
 	if x != nil {
-		return x.OrphanAudio
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
 	}
-	return 0
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCleanupStatusRequest.ProtoReflect.Descriptor instead.
+func (*GetCleanupStatusRequest) Descriptor() ([]byte, []int) {
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{71}
+}
+
+type GetCleanupStatusResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Run           *CleanupRun            `protobuf:"bytes,10,opt,name=run,proto3" json:"run,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCleanupStatusResponse) Reset() {
+	*x = GetCleanupStatusResponse{}
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCleanupStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCleanupStatusResponse) ProtoMessage() {}
+
+func (x *GetCleanupStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCleanupStatusResponse.ProtoReflect.Descriptor instead.
+func (*GetCleanupStatusResponse) Descriptor() ([]byte, []int) {
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *GetCleanupStatusResponse) GetRun() *CleanupRun {
+	if x != nil {
+		return x.Run
+	}
+	return nil
 }
 
 // StorageUsage is what is stored and the limit of it, in bytes.
@@ -4510,7 +4677,7 @@ type StorageUsage struct {
 
 func (x *StorageUsage) Reset() {
 	*x = StorageUsage{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[70]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4522,7 +4689,7 @@ func (x *StorageUsage) String() string {
 func (*StorageUsage) ProtoMessage() {}
 
 func (x *StorageUsage) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[70]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4535,7 +4702,7 @@ func (x *StorageUsage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageUsage.ProtoReflect.Descriptor instead.
 func (*StorageUsage) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{70}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *StorageUsage) GetUsed() int64 {
@@ -4560,7 +4727,7 @@ type GetMyStorageRequest struct {
 
 func (x *GetMyStorageRequest) Reset() {
 	*x = GetMyStorageRequest{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[71]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4572,7 +4739,7 @@ func (x *GetMyStorageRequest) String() string {
 func (*GetMyStorageRequest) ProtoMessage() {}
 
 func (x *GetMyStorageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[71]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4585,7 +4752,7 @@ func (x *GetMyStorageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyStorageRequest.ProtoReflect.Descriptor instead.
 func (*GetMyStorageRequest) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{71}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{74}
 }
 
 type GetMyStorageResponse struct {
@@ -4599,7 +4766,7 @@ type GetMyStorageResponse struct {
 
 func (x *GetMyStorageResponse) Reset() {
 	*x = GetMyStorageResponse{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[72]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4611,7 +4778,7 @@ func (x *GetMyStorageResponse) String() string {
 func (*GetMyStorageResponse) ProtoMessage() {}
 
 func (x *GetMyStorageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[72]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4624,7 +4791,7 @@ func (x *GetMyStorageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyStorageResponse.ProtoReflect.Descriptor instead.
 func (*GetMyStorageResponse) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{72}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *GetMyStorageResponse) GetContent() *StorageUsage {
@@ -4656,7 +4823,7 @@ type GetMySettingsRequest struct {
 
 func (x *GetMySettingsRequest) Reset() {
 	*x = GetMySettingsRequest{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[73]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4668,7 +4835,7 @@ func (x *GetMySettingsRequest) String() string {
 func (*GetMySettingsRequest) ProtoMessage() {}
 
 func (x *GetMySettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[73]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4681,7 +4848,7 @@ func (x *GetMySettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMySettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetMySettingsRequest) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{73}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{76}
 }
 
 type GetMySettingsResponse struct {
@@ -4698,7 +4865,7 @@ type GetMySettingsResponse struct {
 
 func (x *GetMySettingsResponse) Reset() {
 	*x = GetMySettingsResponse{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[74]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4710,7 +4877,7 @@ func (x *GetMySettingsResponse) String() string {
 func (*GetMySettingsResponse) ProtoMessage() {}
 
 func (x *GetMySettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[74]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4723,7 +4890,7 @@ func (x *GetMySettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMySettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetMySettingsResponse) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{74}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetMySettingsResponse) GetUser() *UserSettings {
@@ -4763,7 +4930,7 @@ type UpdateMySettingsRequest struct {
 
 func (x *UpdateMySettingsRequest) Reset() {
 	*x = UpdateMySettingsRequest{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[75]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4775,7 +4942,7 @@ func (x *UpdateMySettingsRequest) String() string {
 func (*UpdateMySettingsRequest) ProtoMessage() {}
 
 func (x *UpdateMySettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[75]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4788,7 +4955,7 @@ func (x *UpdateMySettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMySettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateMySettingsRequest) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{75}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *UpdateMySettingsRequest) GetUser() *UserSettings {
@@ -4808,7 +4975,7 @@ type UpdateMySettingsResponse struct {
 
 func (x *UpdateMySettingsResponse) Reset() {
 	*x = UpdateMySettingsResponse{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[76]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4820,7 +4987,7 @@ func (x *UpdateMySettingsResponse) String() string {
 func (*UpdateMySettingsResponse) ProtoMessage() {}
 
 func (x *UpdateMySettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[76]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4833,7 +5000,7 @@ func (x *UpdateMySettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMySettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateMySettingsResponse) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{76}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *UpdateMySettingsResponse) GetUser() *UserSettings {
@@ -4865,7 +5032,7 @@ type StartExportRequest struct {
 
 func (x *StartExportRequest) Reset() {
 	*x = StartExportRequest{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[77]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4877,7 +5044,7 @@ func (x *StartExportRequest) String() string {
 func (*StartExportRequest) ProtoMessage() {}
 
 func (x *StartExportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[77]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4890,7 +5057,7 @@ func (x *StartExportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartExportRequest.ProtoReflect.Descriptor instead.
 func (*StartExportRequest) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{77}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *StartExportRequest) GetDeckName() string {
@@ -4937,7 +5104,7 @@ type StartExportResponse struct {
 
 func (x *StartExportResponse) Reset() {
 	*x = StartExportResponse{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[78]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4949,7 +5116,7 @@ func (x *StartExportResponse) String() string {
 func (*StartExportResponse) ProtoMessage() {}
 
 func (x *StartExportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[78]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4962,7 +5129,7 @@ func (x *StartExportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartExportResponse.ProtoReflect.Descriptor instead.
 func (*StartExportResponse) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{78}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *StartExportResponse) GetJob() *ExportJob {
@@ -4982,7 +5149,7 @@ type GetExportRequest struct {
 
 func (x *GetExportRequest) Reset() {
 	*x = GetExportRequest{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[79]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4994,7 +5161,7 @@ func (x *GetExportRequest) String() string {
 func (*GetExportRequest) ProtoMessage() {}
 
 func (x *GetExportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[79]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5007,7 +5174,7 @@ func (x *GetExportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExportRequest.ProtoReflect.Descriptor instead.
 func (*GetExportRequest) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{79}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *GetExportRequest) GetId() string {
@@ -5026,7 +5193,7 @@ type GetExportResponse struct {
 
 func (x *GetExportResponse) Reset() {
 	*x = GetExportResponse{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[80]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5038,7 +5205,7 @@ func (x *GetExportResponse) String() string {
 func (*GetExportResponse) ProtoMessage() {}
 
 func (x *GetExportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[80]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5051,7 +5218,7 @@ func (x *GetExportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExportResponse.ProtoReflect.Descriptor instead.
 func (*GetExportResponse) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{80}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *GetExportResponse) GetJob() *ExportJob {
@@ -5070,7 +5237,7 @@ type CancelExportRequest struct {
 
 func (x *CancelExportRequest) Reset() {
 	*x = CancelExportRequest{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[81]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5082,7 +5249,7 @@ func (x *CancelExportRequest) String() string {
 func (*CancelExportRequest) ProtoMessage() {}
 
 func (x *CancelExportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[81]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5095,7 +5262,7 @@ func (x *CancelExportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelExportRequest.ProtoReflect.Descriptor instead.
 func (*CancelExportRequest) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{81}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *CancelExportRequest) GetId() string {
@@ -5114,7 +5281,7 @@ type CancelExportResponse struct {
 
 func (x *CancelExportResponse) Reset() {
 	*x = CancelExportResponse{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[82]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5126,7 +5293,7 @@ func (x *CancelExportResponse) String() string {
 func (*CancelExportResponse) ProtoMessage() {}
 
 func (x *CancelExportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[82]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5139,7 +5306,7 @@ func (x *CancelExportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelExportResponse.ProtoReflect.Descriptor instead.
 func (*CancelExportResponse) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{82}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *CancelExportResponse) GetJob() *ExportJob {
@@ -5160,7 +5327,7 @@ type CreateExportPartLinkRequest struct {
 
 func (x *CreateExportPartLinkRequest) Reset() {
 	*x = CreateExportPartLinkRequest{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[83]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5172,7 +5339,7 @@ func (x *CreateExportPartLinkRequest) String() string {
 func (*CreateExportPartLinkRequest) ProtoMessage() {}
 
 func (x *CreateExportPartLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[83]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5185,7 +5352,7 @@ func (x *CreateExportPartLinkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateExportPartLinkRequest.ProtoReflect.Descriptor instead.
 func (*CreateExportPartLinkRequest) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{83}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *CreateExportPartLinkRequest) GetId() string {
@@ -5215,7 +5382,7 @@ type CreateExportPartLinkResponse struct {
 
 func (x *CreateExportPartLinkResponse) Reset() {
 	*x = CreateExportPartLinkResponse{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[84]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5227,7 +5394,7 @@ func (x *CreateExportPartLinkResponse) String() string {
 func (*CreateExportPartLinkResponse) ProtoMessage() {}
 
 func (x *CreateExportPartLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[84]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5240,7 +5407,7 @@ func (x *CreateExportPartLinkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateExportPartLinkResponse.ProtoReflect.Descriptor instead.
 func (*CreateExportPartLinkResponse) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{84}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *CreateExportPartLinkResponse) GetToken() string {
@@ -5298,7 +5465,7 @@ type ExportJob struct {
 
 func (x *ExportJob) Reset() {
 	*x = ExportJob{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[85]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5310,7 +5477,7 @@ func (x *ExportJob) String() string {
 func (*ExportJob) ProtoMessage() {}
 
 func (x *ExportJob) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[85]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5323,7 +5490,7 @@ func (x *ExportJob) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportJob.ProtoReflect.Descriptor instead.
 func (*ExportJob) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{85}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ExportJob) GetId() string {
@@ -5424,7 +5591,7 @@ type ExportPart struct {
 
 func (x *ExportPart) Reset() {
 	*x = ExportPart{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[86]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5436,7 +5603,7 @@ func (x *ExportPart) String() string {
 func (*ExportPart) ProtoMessage() {}
 
 func (x *ExportPart) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[86]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5449,7 +5616,7 @@ func (x *ExportPart) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportPart.ProtoReflect.Descriptor instead.
 func (*ExportPart) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{86}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ExportPart) GetN() int32 {
@@ -5492,7 +5659,7 @@ type CheckSavedWordsRequest struct {
 
 func (x *CheckSavedWordsRequest) Reset() {
 	*x = CheckSavedWordsRequest{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[87]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5504,7 +5671,7 @@ func (x *CheckSavedWordsRequest) String() string {
 func (*CheckSavedWordsRequest) ProtoMessage() {}
 
 func (x *CheckSavedWordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[87]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5517,7 +5684,7 @@ func (x *CheckSavedWordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckSavedWordsRequest.ProtoReflect.Descriptor instead.
 func (*CheckSavedWordsRequest) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{87}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *CheckSavedWordsRequest) GetWords() []string {
@@ -5544,7 +5711,7 @@ type CheckSavedWordsResponse struct {
 
 func (x *CheckSavedWordsResponse) Reset() {
 	*x = CheckSavedWordsResponse{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[88]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5556,7 +5723,7 @@ func (x *CheckSavedWordsResponse) String() string {
 func (*CheckSavedWordsResponse) ProtoMessage() {}
 
 func (x *CheckSavedWordsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[88]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5569,7 +5736,7 @@ func (x *CheckSavedWordsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckSavedWordsResponse.ProtoReflect.Descriptor instead.
 func (*CheckSavedWordsResponse) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{88}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *CheckSavedWordsResponse) GetWords() []*SavedWordRef {
@@ -5589,7 +5756,7 @@ type SavedWordRef struct {
 
 func (x *SavedWordRef) Reset() {
 	*x = SavedWordRef{}
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[89]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5601,7 +5768,7 @@ func (x *SavedWordRef) String() string {
 func (*SavedWordRef) ProtoMessage() {}
 
 func (x *SavedWordRef) ProtoReflect() protoreflect.Message {
-	mi := &file_dictionary_v1_dictionary_proto_msgTypes[89]
+	mi := &file_dictionary_v1_dictionary_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5614,7 +5781,7 @@ func (x *SavedWordRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavedWordRef.ProtoReflect.Descriptor instead.
 func (*SavedWordRef) Descriptor() ([]byte, []int) {
-	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{89}
+	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *SavedWordRef) GetWord() string {
@@ -6005,15 +6172,30 @@ const file_dictionary_v1_dictionary_proto_rawDesc = "" +
 	" \x01(\v2\x1b.dictionary.v1.StorageQuotaR\x04used\x127\n" +
 	"\boverride\x18\x14 \x01(\v2\x1b.dictionary.v1.StorageQuotaR\boverride\x129\n" +
 	"\teffective\x18\x1e \x01(\v2\x1b.dictionary.v1.StorageQuotaR\teffective\x127\n" +
-	"\bprevious\x18( \x01(\v2\x1b.dictionary.v1.StorageQuotaR\bprevious\"\x13\n" +
-	"\x11RunCleanupRequest\"\xa0\x01\n" +
-	"\x12RunCleanupResponse\x12\x14\n" +
-	"\x05words\x18\n" +
-	" \x01(\x03R\x05words\x12\x16\n" +
-	"\x06images\x18\x14 \x01(\x05R\x06images\x12\x14\n" +
-	"\x05audio\x18\x1e \x01(\x05R\x05audio\x12#\n" +
-	"\rorphan_images\x18( \x01(\x05R\forphanImages\x12!\n" +
-	"\forphan_audio\x182 \x01(\x05R\vorphanAudio\"8\n" +
+	"\bprevious\x18( \x01(\v2\x1b.dictionary.v1.StorageQuotaR\bprevious\"\xa9\x02\n" +
+	"\n" +
+	"CleanupRun\x12\x16\n" +
+	"\x06status\x18\n" +
+	" \x01(\tR\x06status\x12!\n" +
+	"\frequested_at\x18\x14 \x01(\x03R\vrequestedAt\x12\x1d\n" +
+	"\n" +
+	"started_at\x18\x1e \x01(\x03R\tstartedAt\x12\x1f\n" +
+	"\vfinished_at\x18( \x01(\x03R\n" +
+	"finishedAt\x12\x14\n" +
+	"\x05words\x182 \x01(\x03R\x05words\x12\x16\n" +
+	"\x06images\x18< \x01(\x05R\x06images\x12\x14\n" +
+	"\x05audio\x18F \x01(\x05R\x05audio\x12#\n" +
+	"\rorphan_images\x18P \x01(\x05R\forphanImages\x12!\n" +
+	"\forphan_audio\x18Z \x01(\x05R\vorphanAudio\x12\x14\n" +
+	"\x05error\x18d \x01(\tR\x05error\"\x13\n" +
+	"\x11RunCleanupRequest\"A\n" +
+	"\x12RunCleanupResponse\x12+\n" +
+	"\x03run\x18\n" +
+	" \x01(\v2\x19.dictionary.v1.CleanupRunR\x03run\"\x19\n" +
+	"\x17GetCleanupStatusRequest\"G\n" +
+	"\x18GetCleanupStatusResponse\x12+\n" +
+	"\x03run\x18\n" +
+	" \x01(\v2\x19.dictionary.v1.CleanupRunR\x03run\"8\n" +
 	"\fStorageUsage\x12\x12\n" +
 	"\x04used\x18\n" +
 	" \x01(\x03R\x04used\x12\x14\n" +
@@ -6119,7 +6301,7 @@ const file_dictionary_v1_dictionary_proto_rawDesc = "" +
 	"\x12REVIEW_GRADE_AGAIN\x10\x01\x12\x15\n" +
 	"\x11REVIEW_GRADE_HARD\x10\x02\x12\x15\n" +
 	"\x11REVIEW_GRADE_GOOD\x10\x03\x12\x15\n" +
-	"\x11REVIEW_GRADE_EASY\x10\x042\x9e$\n" +
+	"\x11REVIEW_GRADE_EASY\x10\x042\xa4%\n" +
 	"\x11DictionaryService\x12m\n" +
 	"\n" +
 	"LookupWord\x12 .dictionary.v1.LookupWordRequest\x1a!.dictionary.v1.LookupWordResponse\"\x1a\xd2\xf3\x18\x16R\x14dictionary:word:read\x12p\n" +
@@ -6158,7 +6340,8 @@ const file_dictionary_v1_dictionary_proto_rawDesc = "" +
 	"\fSetUserQuota\x12\".dictionary.v1.SetUserQuotaRequest\x1a#.dictionary.v1.SetUserQuotaResponse\"\x1f\xd2\xf3\x18\x1bR\x19dictionary:settings:write\x12\x96\x01\n" +
 	"\x16RecalculateUserStorage\x12,.dictionary.v1.RecalculateUserStorageRequest\x1a-.dictionary.v1.RecalculateUserStorageResponse\"\x1f\xd2\xf3\x18\x1bR\x19dictionary:settings:write\x12r\n" +
 	"\n" +
-	"RunCleanup\x12 .dictionary.v1.RunCleanupRequest\x1a!.dictionary.v1.RunCleanupResponse\"\x1f\xd2\xf3\x18\x1bR\x19dictionary:settings:write\x12s\n" +
+	"RunCleanup\x12 .dictionary.v1.RunCleanupRequest\x1a!.dictionary.v1.RunCleanupResponse\"\x1f\xd2\xf3\x18\x1bR\x19dictionary:settings:write\x12\x83\x01\n" +
+	"\x10GetCleanupStatus\x12&.dictionary.v1.GetCleanupStatusRequest\x1a'.dictionary.v1.GetCleanupStatusResponse\"\x1e\xd2\xf3\x18\x1aR\x18dictionary:settings:read\x12s\n" +
 	"\fGetMyStorage\x12\".dictionary.v1.GetMyStorageRequest\x1a#.dictionary.v1.GetMyStorageResponse\"\x1a\xd2\xf3\x18\x16R\x14dictionary:word:read\x12v\n" +
 	"\rGetMySettings\x12#.dictionary.v1.GetMySettingsRequest\x1a$.dictionary.v1.GetMySettingsResponse\"\x1a\xd2\xf3\x18\x16R\x14dictionary:word:read\x12\x7f\n" +
 	"\x10UpdateMySettings\x12&.dictionary.v1.UpdateMySettingsRequest\x1a'.dictionary.v1.UpdateMySettingsResponse\"\x1a\xd2\xf3\x18\x16R\x14dictionary:word:readB\xb3\x01\n" +
@@ -6177,7 +6360,7 @@ func file_dictionary_v1_dictionary_proto_rawDescGZIP() []byte {
 }
 
 var file_dictionary_v1_dictionary_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_dictionary_v1_dictionary_proto_msgTypes = make([]protoimpl.MessageInfo, 92)
+var file_dictionary_v1_dictionary_proto_msgTypes = make([]protoimpl.MessageInfo, 95)
 var file_dictionary_v1_dictionary_proto_goTypes = []any{
 	(ExportScope)(0),                         // 0: dictionary.v1.ExportScope
 	(ReviewGrade)(0),                         // 1: dictionary.v1.ReviewGrade
@@ -6249,30 +6432,33 @@ var file_dictionary_v1_dictionary_proto_goTypes = []any{
 	(*SetUserQuotaResponse)(nil),             // 67: dictionary.v1.SetUserQuotaResponse
 	(*RecalculateUserStorageRequest)(nil),    // 68: dictionary.v1.RecalculateUserStorageRequest
 	(*RecalculateUserStorageResponse)(nil),   // 69: dictionary.v1.RecalculateUserStorageResponse
-	(*RunCleanupRequest)(nil),                // 70: dictionary.v1.RunCleanupRequest
-	(*RunCleanupResponse)(nil),               // 71: dictionary.v1.RunCleanupResponse
-	(*StorageUsage)(nil),                     // 72: dictionary.v1.StorageUsage
-	(*GetMyStorageRequest)(nil),              // 73: dictionary.v1.GetMyStorageRequest
-	(*GetMyStorageResponse)(nil),             // 74: dictionary.v1.GetMyStorageResponse
-	(*GetMySettingsRequest)(nil),             // 75: dictionary.v1.GetMySettingsRequest
-	(*GetMySettingsResponse)(nil),            // 76: dictionary.v1.GetMySettingsResponse
-	(*UpdateMySettingsRequest)(nil),          // 77: dictionary.v1.UpdateMySettingsRequest
-	(*UpdateMySettingsResponse)(nil),         // 78: dictionary.v1.UpdateMySettingsResponse
-	(*StartExportRequest)(nil),               // 79: dictionary.v1.StartExportRequest
-	(*StartExportResponse)(nil),              // 80: dictionary.v1.StartExportResponse
-	(*GetExportRequest)(nil),                 // 81: dictionary.v1.GetExportRequest
-	(*GetExportResponse)(nil),                // 82: dictionary.v1.GetExportResponse
-	(*CancelExportRequest)(nil),              // 83: dictionary.v1.CancelExportRequest
-	(*CancelExportResponse)(nil),             // 84: dictionary.v1.CancelExportResponse
-	(*CreateExportPartLinkRequest)(nil),      // 85: dictionary.v1.CreateExportPartLinkRequest
-	(*CreateExportPartLinkResponse)(nil),     // 86: dictionary.v1.CreateExportPartLinkResponse
-	(*ExportJob)(nil),                        // 87: dictionary.v1.ExportJob
-	(*ExportPart)(nil),                       // 88: dictionary.v1.ExportPart
-	(*CheckSavedWordsRequest)(nil),           // 89: dictionary.v1.CheckSavedWordsRequest
-	(*CheckSavedWordsResponse)(nil),          // 90: dictionary.v1.CheckSavedWordsResponse
-	(*SavedWordRef)(nil),                     // 91: dictionary.v1.SavedWordRef
-	nil,                                      // 92: dictionary.v1.Settings.DictionariesEntry
-	nil,                                      // 93: dictionary.v1.UserSettings.DictionariesEntry
+	(*CleanupRun)(nil),                       // 70: dictionary.v1.CleanupRun
+	(*RunCleanupRequest)(nil),                // 71: dictionary.v1.RunCleanupRequest
+	(*RunCleanupResponse)(nil),               // 72: dictionary.v1.RunCleanupResponse
+	(*GetCleanupStatusRequest)(nil),          // 73: dictionary.v1.GetCleanupStatusRequest
+	(*GetCleanupStatusResponse)(nil),         // 74: dictionary.v1.GetCleanupStatusResponse
+	(*StorageUsage)(nil),                     // 75: dictionary.v1.StorageUsage
+	(*GetMyStorageRequest)(nil),              // 76: dictionary.v1.GetMyStorageRequest
+	(*GetMyStorageResponse)(nil),             // 77: dictionary.v1.GetMyStorageResponse
+	(*GetMySettingsRequest)(nil),             // 78: dictionary.v1.GetMySettingsRequest
+	(*GetMySettingsResponse)(nil),            // 79: dictionary.v1.GetMySettingsResponse
+	(*UpdateMySettingsRequest)(nil),          // 80: dictionary.v1.UpdateMySettingsRequest
+	(*UpdateMySettingsResponse)(nil),         // 81: dictionary.v1.UpdateMySettingsResponse
+	(*StartExportRequest)(nil),               // 82: dictionary.v1.StartExportRequest
+	(*StartExportResponse)(nil),              // 83: dictionary.v1.StartExportResponse
+	(*GetExportRequest)(nil),                 // 84: dictionary.v1.GetExportRequest
+	(*GetExportResponse)(nil),                // 85: dictionary.v1.GetExportResponse
+	(*CancelExportRequest)(nil),              // 86: dictionary.v1.CancelExportRequest
+	(*CancelExportResponse)(nil),             // 87: dictionary.v1.CancelExportResponse
+	(*CreateExportPartLinkRequest)(nil),      // 88: dictionary.v1.CreateExportPartLinkRequest
+	(*CreateExportPartLinkResponse)(nil),     // 89: dictionary.v1.CreateExportPartLinkResponse
+	(*ExportJob)(nil),                        // 90: dictionary.v1.ExportJob
+	(*ExportPart)(nil),                       // 91: dictionary.v1.ExportPart
+	(*CheckSavedWordsRequest)(nil),           // 92: dictionary.v1.CheckSavedWordsRequest
+	(*CheckSavedWordsResponse)(nil),          // 93: dictionary.v1.CheckSavedWordsResponse
+	(*SavedWordRef)(nil),                     // 94: dictionary.v1.SavedWordRef
+	nil,                                      // 95: dictionary.v1.Settings.DictionariesEntry
+	nil,                                      // 96: dictionary.v1.UserSettings.DictionariesEntry
 }
 var file_dictionary_v1_dictionary_proto_depIdxs = []int32{
 	2,  // 0: dictionary.v1.DictionaryGroup.dictionaries:type_name -> dictionary.v1.DictionaryInfo
@@ -6288,8 +6474,8 @@ var file_dictionary_v1_dictionary_proto_depIdxs = []int32{
 	46, // 10: dictionary.v1.ListCategoriesResponse.categories:type_name -> dictionary.v1.Category
 	46, // 11: dictionary.v1.CreateCategoryResponse.category:type_name -> dictionary.v1.Category
 	46, // 12: dictionary.v1.RenameCategoryResponse.category:type_name -> dictionary.v1.Category
-	92, // 13: dictionary.v1.Settings.dictionaries:type_name -> dictionary.v1.Settings.DictionariesEntry
-	93, // 14: dictionary.v1.UserSettings.dictionaries:type_name -> dictionary.v1.UserSettings.DictionariesEntry
+	95, // 13: dictionary.v1.Settings.dictionaries:type_name -> dictionary.v1.Settings.DictionariesEntry
+	96, // 14: dictionary.v1.UserSettings.dictionaries:type_name -> dictionary.v1.UserSettings.DictionariesEntry
 	57, // 15: dictionary.v1.GetSettingsResponse.settings:type_name -> dictionary.v1.Settings
 	57, // 16: dictionary.v1.UpdateSettingsRequest.settings:type_name -> dictionary.v1.Settings
 	57, // 17: dictionary.v1.UpdateSettingsResponse.settings:type_name -> dictionary.v1.Settings
@@ -6304,101 +6490,105 @@ var file_dictionary_v1_dictionary_proto_depIdxs = []int32{
 	63, // 26: dictionary.v1.RecalculateUserStorageResponse.override:type_name -> dictionary.v1.StorageQuota
 	63, // 27: dictionary.v1.RecalculateUserStorageResponse.effective:type_name -> dictionary.v1.StorageQuota
 	63, // 28: dictionary.v1.RecalculateUserStorageResponse.previous:type_name -> dictionary.v1.StorageQuota
-	72, // 29: dictionary.v1.GetMyStorageResponse.content:type_name -> dictionary.v1.StorageUsage
-	72, // 30: dictionary.v1.GetMyStorageResponse.image:type_name -> dictionary.v1.StorageUsage
-	72, // 31: dictionary.v1.GetMyStorageResponse.audio:type_name -> dictionary.v1.StorageUsage
-	58, // 32: dictionary.v1.GetMySettingsResponse.user:type_name -> dictionary.v1.UserSettings
-	57, // 33: dictionary.v1.GetMySettingsResponse.system:type_name -> dictionary.v1.Settings
-	58, // 34: dictionary.v1.UpdateMySettingsRequest.user:type_name -> dictionary.v1.UserSettings
-	58, // 35: dictionary.v1.UpdateMySettingsResponse.user:type_name -> dictionary.v1.UserSettings
-	57, // 36: dictionary.v1.UpdateMySettingsResponse.system:type_name -> dictionary.v1.Settings
-	0,  // 37: dictionary.v1.StartExportRequest.scope:type_name -> dictionary.v1.ExportScope
-	87, // 38: dictionary.v1.StartExportResponse.job:type_name -> dictionary.v1.ExportJob
-	87, // 39: dictionary.v1.GetExportResponse.job:type_name -> dictionary.v1.ExportJob
-	87, // 40: dictionary.v1.CancelExportResponse.job:type_name -> dictionary.v1.ExportJob
-	88, // 41: dictionary.v1.ExportJob.parts:type_name -> dictionary.v1.ExportPart
-	91, // 42: dictionary.v1.CheckSavedWordsResponse.words:type_name -> dictionary.v1.SavedWordRef
-	8,  // 43: dictionary.v1.DictionaryService.LookupWord:input_type -> dictionary.v1.LookupWordRequest
-	10, // 44: dictionary.v1.DictionaryService.LookupWords:input_type -> dictionary.v1.LookupWordsRequest
-	4,  // 45: dictionary.v1.DictionaryService.ListDictionaries:input_type -> dictionary.v1.ListDictionariesRequest
-	13, // 46: dictionary.v1.DictionaryService.SaveWord:input_type -> dictionary.v1.SaveWordRequest
-	15, // 47: dictionary.v1.DictionaryService.ListSavedWords:input_type -> dictionary.v1.ListSavedWordsRequest
-	89, // 48: dictionary.v1.DictionaryService.CheckSavedWords:input_type -> dictionary.v1.CheckSavedWordsRequest
-	17, // 49: dictionary.v1.DictionaryService.DeleteSavedWord:input_type -> dictionary.v1.DeleteSavedWordRequest
-	19, // 50: dictionary.v1.DictionaryService.ExportAnki:input_type -> dictionary.v1.ExportAnkiRequest
-	21, // 51: dictionary.v1.DictionaryService.CreateDeckLink:input_type -> dictionary.v1.CreateDeckLinkRequest
-	79, // 52: dictionary.v1.DictionaryService.StartExport:input_type -> dictionary.v1.StartExportRequest
-	81, // 53: dictionary.v1.DictionaryService.GetExport:input_type -> dictionary.v1.GetExportRequest
-	83, // 54: dictionary.v1.DictionaryService.CancelExport:input_type -> dictionary.v1.CancelExportRequest
-	85, // 55: dictionary.v1.DictionaryService.CreateExportPartLink:input_type -> dictionary.v1.CreateExportPartLinkRequest
-	25, // 56: dictionary.v1.DictionaryService.DownloadDeck:input_type -> dictionary.v1.DownloadDeckRequest
-	27, // 57: dictionary.v1.DictionaryService.DownloadExportPart:input_type -> dictionary.v1.DownloadExportPartRequest
-	47, // 58: dictionary.v1.DictionaryService.ListCategories:input_type -> dictionary.v1.ListCategoriesRequest
-	49, // 59: dictionary.v1.DictionaryService.CreateCategory:input_type -> dictionary.v1.CreateCategoryRequest
-	51, // 60: dictionary.v1.DictionaryService.RenameCategory:input_type -> dictionary.v1.RenameCategoryRequest
-	53, // 61: dictionary.v1.DictionaryService.DeleteCategory:input_type -> dictionary.v1.DeleteCategoryRequest
-	55, // 62: dictionary.v1.DictionaryService.UpdateWordCategories:input_type -> dictionary.v1.UpdateWordCategoriesRequest
-	22, // 63: dictionary.v1.DictionaryService.RemoveExportedWords:input_type -> dictionary.v1.RemoveExportedWordsRequest
-	29, // 64: dictionary.v1.DictionaryService.UploadImage:input_type -> dictionary.v1.UploadImageRequest
-	31, // 65: dictionary.v1.DictionaryService.GetImage:input_type -> dictionary.v1.GetImageRequest
-	33, // 66: dictionary.v1.DictionaryService.UploadAudio:input_type -> dictionary.v1.UploadAudioRequest
-	35, // 67: dictionary.v1.DictionaryService.GetAudio:input_type -> dictionary.v1.GetAudioRequest
-	38, // 68: dictionary.v1.DictionaryService.GetReviewQueue:input_type -> dictionary.v1.GetReviewQueueRequest
-	42, // 69: dictionary.v1.DictionaryService.SubmitReview:input_type -> dictionary.v1.SubmitReviewRequest
-	40, // 70: dictionary.v1.DictionaryService.AddReviewBonus:input_type -> dictionary.v1.AddReviewBonusRequest
-	44, // 71: dictionary.v1.DictionaryService.OptimizeReviewParameters:input_type -> dictionary.v1.OptimizeReviewParametersRequest
-	59, // 72: dictionary.v1.DictionaryService.GetSettings:input_type -> dictionary.v1.GetSettingsRequest
-	61, // 73: dictionary.v1.DictionaryService.UpdateSettings:input_type -> dictionary.v1.UpdateSettingsRequest
-	64, // 74: dictionary.v1.DictionaryService.GetUserQuota:input_type -> dictionary.v1.GetUserQuotaRequest
-	66, // 75: dictionary.v1.DictionaryService.SetUserQuota:input_type -> dictionary.v1.SetUserQuotaRequest
-	68, // 76: dictionary.v1.DictionaryService.RecalculateUserStorage:input_type -> dictionary.v1.RecalculateUserStorageRequest
-	70, // 77: dictionary.v1.DictionaryService.RunCleanup:input_type -> dictionary.v1.RunCleanupRequest
-	73, // 78: dictionary.v1.DictionaryService.GetMyStorage:input_type -> dictionary.v1.GetMyStorageRequest
-	75, // 79: dictionary.v1.DictionaryService.GetMySettings:input_type -> dictionary.v1.GetMySettingsRequest
-	77, // 80: dictionary.v1.DictionaryService.UpdateMySettings:input_type -> dictionary.v1.UpdateMySettingsRequest
-	9,  // 81: dictionary.v1.DictionaryService.LookupWord:output_type -> dictionary.v1.LookupWordResponse
-	11, // 82: dictionary.v1.DictionaryService.LookupWords:output_type -> dictionary.v1.LookupWordsResponse
-	5,  // 83: dictionary.v1.DictionaryService.ListDictionaries:output_type -> dictionary.v1.ListDictionariesResponse
-	14, // 84: dictionary.v1.DictionaryService.SaveWord:output_type -> dictionary.v1.SaveWordResponse
-	16, // 85: dictionary.v1.DictionaryService.ListSavedWords:output_type -> dictionary.v1.ListSavedWordsResponse
-	90, // 86: dictionary.v1.DictionaryService.CheckSavedWords:output_type -> dictionary.v1.CheckSavedWordsResponse
-	18, // 87: dictionary.v1.DictionaryService.DeleteSavedWord:output_type -> dictionary.v1.DeleteSavedWordResponse
-	20, // 88: dictionary.v1.DictionaryService.ExportAnki:output_type -> dictionary.v1.ExportAnkiResponse
-	24, // 89: dictionary.v1.DictionaryService.CreateDeckLink:output_type -> dictionary.v1.CreateDeckLinkResponse
-	80, // 90: dictionary.v1.DictionaryService.StartExport:output_type -> dictionary.v1.StartExportResponse
-	82, // 91: dictionary.v1.DictionaryService.GetExport:output_type -> dictionary.v1.GetExportResponse
-	84, // 92: dictionary.v1.DictionaryService.CancelExport:output_type -> dictionary.v1.CancelExportResponse
-	86, // 93: dictionary.v1.DictionaryService.CreateExportPartLink:output_type -> dictionary.v1.CreateExportPartLinkResponse
-	26, // 94: dictionary.v1.DictionaryService.DownloadDeck:output_type -> dictionary.v1.DownloadDeckResponse
-	28, // 95: dictionary.v1.DictionaryService.DownloadExportPart:output_type -> dictionary.v1.DownloadChunk
-	48, // 96: dictionary.v1.DictionaryService.ListCategories:output_type -> dictionary.v1.ListCategoriesResponse
-	50, // 97: dictionary.v1.DictionaryService.CreateCategory:output_type -> dictionary.v1.CreateCategoryResponse
-	52, // 98: dictionary.v1.DictionaryService.RenameCategory:output_type -> dictionary.v1.RenameCategoryResponse
-	54, // 99: dictionary.v1.DictionaryService.DeleteCategory:output_type -> dictionary.v1.DeleteCategoryResponse
-	56, // 100: dictionary.v1.DictionaryService.UpdateWordCategories:output_type -> dictionary.v1.UpdateWordCategoriesResponse
-	23, // 101: dictionary.v1.DictionaryService.RemoveExportedWords:output_type -> dictionary.v1.RemoveExportedWordsResponse
-	30, // 102: dictionary.v1.DictionaryService.UploadImage:output_type -> dictionary.v1.UploadImageResponse
-	32, // 103: dictionary.v1.DictionaryService.GetImage:output_type -> dictionary.v1.GetImageResponse
-	34, // 104: dictionary.v1.DictionaryService.UploadAudio:output_type -> dictionary.v1.UploadAudioResponse
-	36, // 105: dictionary.v1.DictionaryService.GetAudio:output_type -> dictionary.v1.GetAudioResponse
-	39, // 106: dictionary.v1.DictionaryService.GetReviewQueue:output_type -> dictionary.v1.GetReviewQueueResponse
-	43, // 107: dictionary.v1.DictionaryService.SubmitReview:output_type -> dictionary.v1.SubmitReviewResponse
-	41, // 108: dictionary.v1.DictionaryService.AddReviewBonus:output_type -> dictionary.v1.AddReviewBonusResponse
-	45, // 109: dictionary.v1.DictionaryService.OptimizeReviewParameters:output_type -> dictionary.v1.OptimizeReviewParametersResponse
-	60, // 110: dictionary.v1.DictionaryService.GetSettings:output_type -> dictionary.v1.GetSettingsResponse
-	62, // 111: dictionary.v1.DictionaryService.UpdateSettings:output_type -> dictionary.v1.UpdateSettingsResponse
-	65, // 112: dictionary.v1.DictionaryService.GetUserQuota:output_type -> dictionary.v1.GetUserQuotaResponse
-	67, // 113: dictionary.v1.DictionaryService.SetUserQuota:output_type -> dictionary.v1.SetUserQuotaResponse
-	69, // 114: dictionary.v1.DictionaryService.RecalculateUserStorage:output_type -> dictionary.v1.RecalculateUserStorageResponse
-	71, // 115: dictionary.v1.DictionaryService.RunCleanup:output_type -> dictionary.v1.RunCleanupResponse
-	74, // 116: dictionary.v1.DictionaryService.GetMyStorage:output_type -> dictionary.v1.GetMyStorageResponse
-	76, // 117: dictionary.v1.DictionaryService.GetMySettings:output_type -> dictionary.v1.GetMySettingsResponse
-	78, // 118: dictionary.v1.DictionaryService.UpdateMySettings:output_type -> dictionary.v1.UpdateMySettingsResponse
-	81, // [81:119] is the sub-list for method output_type
-	43, // [43:81] is the sub-list for method input_type
-	43, // [43:43] is the sub-list for extension type_name
-	43, // [43:43] is the sub-list for extension extendee
-	0,  // [0:43] is the sub-list for field type_name
+	70, // 29: dictionary.v1.RunCleanupResponse.run:type_name -> dictionary.v1.CleanupRun
+	70, // 30: dictionary.v1.GetCleanupStatusResponse.run:type_name -> dictionary.v1.CleanupRun
+	75, // 31: dictionary.v1.GetMyStorageResponse.content:type_name -> dictionary.v1.StorageUsage
+	75, // 32: dictionary.v1.GetMyStorageResponse.image:type_name -> dictionary.v1.StorageUsage
+	75, // 33: dictionary.v1.GetMyStorageResponse.audio:type_name -> dictionary.v1.StorageUsage
+	58, // 34: dictionary.v1.GetMySettingsResponse.user:type_name -> dictionary.v1.UserSettings
+	57, // 35: dictionary.v1.GetMySettingsResponse.system:type_name -> dictionary.v1.Settings
+	58, // 36: dictionary.v1.UpdateMySettingsRequest.user:type_name -> dictionary.v1.UserSettings
+	58, // 37: dictionary.v1.UpdateMySettingsResponse.user:type_name -> dictionary.v1.UserSettings
+	57, // 38: dictionary.v1.UpdateMySettingsResponse.system:type_name -> dictionary.v1.Settings
+	0,  // 39: dictionary.v1.StartExportRequest.scope:type_name -> dictionary.v1.ExportScope
+	90, // 40: dictionary.v1.StartExportResponse.job:type_name -> dictionary.v1.ExportJob
+	90, // 41: dictionary.v1.GetExportResponse.job:type_name -> dictionary.v1.ExportJob
+	90, // 42: dictionary.v1.CancelExportResponse.job:type_name -> dictionary.v1.ExportJob
+	91, // 43: dictionary.v1.ExportJob.parts:type_name -> dictionary.v1.ExportPart
+	94, // 44: dictionary.v1.CheckSavedWordsResponse.words:type_name -> dictionary.v1.SavedWordRef
+	8,  // 45: dictionary.v1.DictionaryService.LookupWord:input_type -> dictionary.v1.LookupWordRequest
+	10, // 46: dictionary.v1.DictionaryService.LookupWords:input_type -> dictionary.v1.LookupWordsRequest
+	4,  // 47: dictionary.v1.DictionaryService.ListDictionaries:input_type -> dictionary.v1.ListDictionariesRequest
+	13, // 48: dictionary.v1.DictionaryService.SaveWord:input_type -> dictionary.v1.SaveWordRequest
+	15, // 49: dictionary.v1.DictionaryService.ListSavedWords:input_type -> dictionary.v1.ListSavedWordsRequest
+	92, // 50: dictionary.v1.DictionaryService.CheckSavedWords:input_type -> dictionary.v1.CheckSavedWordsRequest
+	17, // 51: dictionary.v1.DictionaryService.DeleteSavedWord:input_type -> dictionary.v1.DeleteSavedWordRequest
+	19, // 52: dictionary.v1.DictionaryService.ExportAnki:input_type -> dictionary.v1.ExportAnkiRequest
+	21, // 53: dictionary.v1.DictionaryService.CreateDeckLink:input_type -> dictionary.v1.CreateDeckLinkRequest
+	82, // 54: dictionary.v1.DictionaryService.StartExport:input_type -> dictionary.v1.StartExportRequest
+	84, // 55: dictionary.v1.DictionaryService.GetExport:input_type -> dictionary.v1.GetExportRequest
+	86, // 56: dictionary.v1.DictionaryService.CancelExport:input_type -> dictionary.v1.CancelExportRequest
+	88, // 57: dictionary.v1.DictionaryService.CreateExportPartLink:input_type -> dictionary.v1.CreateExportPartLinkRequest
+	25, // 58: dictionary.v1.DictionaryService.DownloadDeck:input_type -> dictionary.v1.DownloadDeckRequest
+	27, // 59: dictionary.v1.DictionaryService.DownloadExportPart:input_type -> dictionary.v1.DownloadExportPartRequest
+	47, // 60: dictionary.v1.DictionaryService.ListCategories:input_type -> dictionary.v1.ListCategoriesRequest
+	49, // 61: dictionary.v1.DictionaryService.CreateCategory:input_type -> dictionary.v1.CreateCategoryRequest
+	51, // 62: dictionary.v1.DictionaryService.RenameCategory:input_type -> dictionary.v1.RenameCategoryRequest
+	53, // 63: dictionary.v1.DictionaryService.DeleteCategory:input_type -> dictionary.v1.DeleteCategoryRequest
+	55, // 64: dictionary.v1.DictionaryService.UpdateWordCategories:input_type -> dictionary.v1.UpdateWordCategoriesRequest
+	22, // 65: dictionary.v1.DictionaryService.RemoveExportedWords:input_type -> dictionary.v1.RemoveExportedWordsRequest
+	29, // 66: dictionary.v1.DictionaryService.UploadImage:input_type -> dictionary.v1.UploadImageRequest
+	31, // 67: dictionary.v1.DictionaryService.GetImage:input_type -> dictionary.v1.GetImageRequest
+	33, // 68: dictionary.v1.DictionaryService.UploadAudio:input_type -> dictionary.v1.UploadAudioRequest
+	35, // 69: dictionary.v1.DictionaryService.GetAudio:input_type -> dictionary.v1.GetAudioRequest
+	38, // 70: dictionary.v1.DictionaryService.GetReviewQueue:input_type -> dictionary.v1.GetReviewQueueRequest
+	42, // 71: dictionary.v1.DictionaryService.SubmitReview:input_type -> dictionary.v1.SubmitReviewRequest
+	40, // 72: dictionary.v1.DictionaryService.AddReviewBonus:input_type -> dictionary.v1.AddReviewBonusRequest
+	44, // 73: dictionary.v1.DictionaryService.OptimizeReviewParameters:input_type -> dictionary.v1.OptimizeReviewParametersRequest
+	59, // 74: dictionary.v1.DictionaryService.GetSettings:input_type -> dictionary.v1.GetSettingsRequest
+	61, // 75: dictionary.v1.DictionaryService.UpdateSettings:input_type -> dictionary.v1.UpdateSettingsRequest
+	64, // 76: dictionary.v1.DictionaryService.GetUserQuota:input_type -> dictionary.v1.GetUserQuotaRequest
+	66, // 77: dictionary.v1.DictionaryService.SetUserQuota:input_type -> dictionary.v1.SetUserQuotaRequest
+	68, // 78: dictionary.v1.DictionaryService.RecalculateUserStorage:input_type -> dictionary.v1.RecalculateUserStorageRequest
+	71, // 79: dictionary.v1.DictionaryService.RunCleanup:input_type -> dictionary.v1.RunCleanupRequest
+	73, // 80: dictionary.v1.DictionaryService.GetCleanupStatus:input_type -> dictionary.v1.GetCleanupStatusRequest
+	76, // 81: dictionary.v1.DictionaryService.GetMyStorage:input_type -> dictionary.v1.GetMyStorageRequest
+	78, // 82: dictionary.v1.DictionaryService.GetMySettings:input_type -> dictionary.v1.GetMySettingsRequest
+	80, // 83: dictionary.v1.DictionaryService.UpdateMySettings:input_type -> dictionary.v1.UpdateMySettingsRequest
+	9,  // 84: dictionary.v1.DictionaryService.LookupWord:output_type -> dictionary.v1.LookupWordResponse
+	11, // 85: dictionary.v1.DictionaryService.LookupWords:output_type -> dictionary.v1.LookupWordsResponse
+	5,  // 86: dictionary.v1.DictionaryService.ListDictionaries:output_type -> dictionary.v1.ListDictionariesResponse
+	14, // 87: dictionary.v1.DictionaryService.SaveWord:output_type -> dictionary.v1.SaveWordResponse
+	16, // 88: dictionary.v1.DictionaryService.ListSavedWords:output_type -> dictionary.v1.ListSavedWordsResponse
+	93, // 89: dictionary.v1.DictionaryService.CheckSavedWords:output_type -> dictionary.v1.CheckSavedWordsResponse
+	18, // 90: dictionary.v1.DictionaryService.DeleteSavedWord:output_type -> dictionary.v1.DeleteSavedWordResponse
+	20, // 91: dictionary.v1.DictionaryService.ExportAnki:output_type -> dictionary.v1.ExportAnkiResponse
+	24, // 92: dictionary.v1.DictionaryService.CreateDeckLink:output_type -> dictionary.v1.CreateDeckLinkResponse
+	83, // 93: dictionary.v1.DictionaryService.StartExport:output_type -> dictionary.v1.StartExportResponse
+	85, // 94: dictionary.v1.DictionaryService.GetExport:output_type -> dictionary.v1.GetExportResponse
+	87, // 95: dictionary.v1.DictionaryService.CancelExport:output_type -> dictionary.v1.CancelExportResponse
+	89, // 96: dictionary.v1.DictionaryService.CreateExportPartLink:output_type -> dictionary.v1.CreateExportPartLinkResponse
+	26, // 97: dictionary.v1.DictionaryService.DownloadDeck:output_type -> dictionary.v1.DownloadDeckResponse
+	28, // 98: dictionary.v1.DictionaryService.DownloadExportPart:output_type -> dictionary.v1.DownloadChunk
+	48, // 99: dictionary.v1.DictionaryService.ListCategories:output_type -> dictionary.v1.ListCategoriesResponse
+	50, // 100: dictionary.v1.DictionaryService.CreateCategory:output_type -> dictionary.v1.CreateCategoryResponse
+	52, // 101: dictionary.v1.DictionaryService.RenameCategory:output_type -> dictionary.v1.RenameCategoryResponse
+	54, // 102: dictionary.v1.DictionaryService.DeleteCategory:output_type -> dictionary.v1.DeleteCategoryResponse
+	56, // 103: dictionary.v1.DictionaryService.UpdateWordCategories:output_type -> dictionary.v1.UpdateWordCategoriesResponse
+	23, // 104: dictionary.v1.DictionaryService.RemoveExportedWords:output_type -> dictionary.v1.RemoveExportedWordsResponse
+	30, // 105: dictionary.v1.DictionaryService.UploadImage:output_type -> dictionary.v1.UploadImageResponse
+	32, // 106: dictionary.v1.DictionaryService.GetImage:output_type -> dictionary.v1.GetImageResponse
+	34, // 107: dictionary.v1.DictionaryService.UploadAudio:output_type -> dictionary.v1.UploadAudioResponse
+	36, // 108: dictionary.v1.DictionaryService.GetAudio:output_type -> dictionary.v1.GetAudioResponse
+	39, // 109: dictionary.v1.DictionaryService.GetReviewQueue:output_type -> dictionary.v1.GetReviewQueueResponse
+	43, // 110: dictionary.v1.DictionaryService.SubmitReview:output_type -> dictionary.v1.SubmitReviewResponse
+	41, // 111: dictionary.v1.DictionaryService.AddReviewBonus:output_type -> dictionary.v1.AddReviewBonusResponse
+	45, // 112: dictionary.v1.DictionaryService.OptimizeReviewParameters:output_type -> dictionary.v1.OptimizeReviewParametersResponse
+	60, // 113: dictionary.v1.DictionaryService.GetSettings:output_type -> dictionary.v1.GetSettingsResponse
+	62, // 114: dictionary.v1.DictionaryService.UpdateSettings:output_type -> dictionary.v1.UpdateSettingsResponse
+	65, // 115: dictionary.v1.DictionaryService.GetUserQuota:output_type -> dictionary.v1.GetUserQuotaResponse
+	67, // 116: dictionary.v1.DictionaryService.SetUserQuota:output_type -> dictionary.v1.SetUserQuotaResponse
+	69, // 117: dictionary.v1.DictionaryService.RecalculateUserStorage:output_type -> dictionary.v1.RecalculateUserStorageResponse
+	72, // 118: dictionary.v1.DictionaryService.RunCleanup:output_type -> dictionary.v1.RunCleanupResponse
+	74, // 119: dictionary.v1.DictionaryService.GetCleanupStatus:output_type -> dictionary.v1.GetCleanupStatusResponse
+	77, // 120: dictionary.v1.DictionaryService.GetMyStorage:output_type -> dictionary.v1.GetMyStorageResponse
+	79, // 121: dictionary.v1.DictionaryService.GetMySettings:output_type -> dictionary.v1.GetMySettingsResponse
+	81, // 122: dictionary.v1.DictionaryService.UpdateMySettings:output_type -> dictionary.v1.UpdateMySettingsResponse
+	84, // [84:123] is the sub-list for method output_type
+	45, // [45:84] is the sub-list for method input_type
+	45, // [45:45] is the sub-list for extension type_name
+	45, // [45:45] is the sub-list for extension extendee
+	0,  // [0:45] is the sub-list for field type_name
 }
 
 func init() { file_dictionary_v1_dictionary_proto_init() }
@@ -6412,7 +6602,7 @@ func file_dictionary_v1_dictionary_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_dictionary_v1_dictionary_proto_rawDesc), len(file_dictionary_v1_dictionary_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   92,
+			NumMessages:   95,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

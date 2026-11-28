@@ -1042,6 +1042,36 @@ pub mod dictionary_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn get_cleanup_status(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetCleanupStatusRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetCleanupStatusResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/dictionary.v1.DictionaryService/GetCleanupStatus",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "dictionary.v1.DictionaryService",
+                        "GetCleanupStatus",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn get_my_storage(
             &mut self,
             request: impl tonic::IntoRequest<super::GetMyStorageRequest>,
@@ -1384,6 +1414,13 @@ pub mod dictionary_service_server {
             request: tonic::Request<super::RunCleanupRequest>,
         ) -> std::result::Result<
             tonic::Response<super::RunCleanupResponse>,
+            tonic::Status,
+        >;
+        async fn get_cleanup_status(
+            &self,
+            request: tonic::Request<super::GetCleanupStatusRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetCleanupStatusResponse>,
             tonic::Status,
         >;
         async fn get_my_storage(
@@ -3094,6 +3131,55 @@ pub mod dictionary_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = RunCleanupSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/dictionary.v1.DictionaryService/GetCleanupStatus" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetCleanupStatusSvc<T: DictionaryService>(pub Arc<T>);
+                    impl<
+                        T: DictionaryService,
+                    > tonic::server::UnaryService<super::GetCleanupStatusRequest>
+                    for GetCleanupStatusSvc<T> {
+                        type Response = super::GetCleanupStatusResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetCleanupStatusRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as DictionaryService>::get_cleanup_status(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetCleanupStatusSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
