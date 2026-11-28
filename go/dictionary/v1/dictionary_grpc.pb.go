@@ -53,6 +53,7 @@ const (
 	DictionaryService_GetUserQuota_FullMethodName             = "/dictionary.v1.DictionaryService/GetUserQuota"
 	DictionaryService_SetUserQuota_FullMethodName             = "/dictionary.v1.DictionaryService/SetUserQuota"
 	DictionaryService_RecalculateUserStorage_FullMethodName   = "/dictionary.v1.DictionaryService/RecalculateUserStorage"
+	DictionaryService_RunCleanup_FullMethodName               = "/dictionary.v1.DictionaryService/RunCleanup"
 	DictionaryService_GetMyStorage_FullMethodName             = "/dictionary.v1.DictionaryService/GetMyStorage"
 	DictionaryService_GetMySettings_FullMethodName            = "/dictionary.v1.DictionaryService/GetMySettings"
 	DictionaryService_UpdateMySettings_FullMethodName         = "/dictionary.v1.DictionaryService/UpdateMySettings"
@@ -188,6 +189,11 @@ type DictionaryServiceClient interface {
 	// the number of words in the list) and returns them with what they were. NOT_FOUND user_not_found.
 	// Permission: dictionary:settings:write.
 	RecalculateUserStorage(ctx context.Context, in *RecalculateUserStorageRequest, opts ...grpc.CallOption) (*RecalculateUserStorageResponse, error)
+	// RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
+	// left the list longer ago than the retention, the images and audio files no word uses (older than the unused
+	// file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
+	// when the server was not given the cleanup. Permission: dictionary:settings:write.
+	RunCleanup(ctx context.Context, in *RunCleanupRequest, opts ...grpc.CallOption) (*RunCleanupResponse, error)
 	// GetMyStorage returns what the user stores and the limit of each kind, own limit included.
 	// Permission: dictionary:word:read.
 	GetMyStorage(ctx context.Context, in *GetMyStorageRequest, opts ...grpc.CallOption) (*GetMyStorageResponse, error)
@@ -557,6 +563,16 @@ func (c *dictionaryServiceClient) RecalculateUserStorage(ctx context.Context, in
 	return out, nil
 }
 
+func (c *dictionaryServiceClient) RunCleanup(ctx context.Context, in *RunCleanupRequest, opts ...grpc.CallOption) (*RunCleanupResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RunCleanupResponse)
+	err := c.cc.Invoke(ctx, DictionaryService_RunCleanup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *dictionaryServiceClient) GetMyStorage(ctx context.Context, in *GetMyStorageRequest, opts ...grpc.CallOption) (*GetMyStorageResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetMyStorageResponse)
@@ -717,6 +733,11 @@ type DictionaryServiceServer interface {
 	// the number of words in the list) and returns them with what they were. NOT_FOUND user_not_found.
 	// Permission: dictionary:settings:write.
 	RecalculateUserStorage(context.Context, *RecalculateUserStorageRequest) (*RecalculateUserStorageResponse, error)
+	// RunCleanup runs the cleanup of dictionary-worker now instead of at its next tick: it deletes the words that
+	// left the list longer ago than the retention, the images and audio files no word uses (older than the unused
+	// file age) and the files without a row, and answers how many of each. FAILED_PRECONDITION cleanup_disabled
+	// when the server was not given the cleanup. Permission: dictionary:settings:write.
+	RunCleanup(context.Context, *RunCleanupRequest) (*RunCleanupResponse, error)
 	// GetMyStorage returns what the user stores and the limit of each kind, own limit included.
 	// Permission: dictionary:word:read.
 	GetMyStorage(context.Context, *GetMyStorageRequest) (*GetMyStorageResponse, error)
@@ -838,6 +859,9 @@ func (UnimplementedDictionaryServiceServer) SetUserQuota(context.Context, *SetUs
 }
 func (UnimplementedDictionaryServiceServer) RecalculateUserStorage(context.Context, *RecalculateUserStorageRequest) (*RecalculateUserStorageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RecalculateUserStorage not implemented")
+}
+func (UnimplementedDictionaryServiceServer) RunCleanup(context.Context, *RunCleanupRequest) (*RunCleanupResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RunCleanup not implemented")
 }
 func (UnimplementedDictionaryServiceServer) GetMyStorage(context.Context, *GetMyStorageRequest) (*GetMyStorageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMyStorage not implemented")
@@ -1474,6 +1498,24 @@ func _DictionaryService_RecalculateUserStorage_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DictionaryService_RunCleanup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RunCleanupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DictionaryServiceServer).RunCleanup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DictionaryService_RunCleanup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DictionaryServiceServer).RunCleanup(ctx, req.(*RunCleanupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _DictionaryService_GetMyStorage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetMyStorageRequest)
 	if err := dec(in); err != nil {
@@ -1666,6 +1708,10 @@ var DictionaryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RecalculateUserStorage",
 			Handler:    _DictionaryService_RecalculateUserStorage_Handler,
+		},
+		{
+			MethodName: "RunCleanup",
+			Handler:    _DictionaryService_RunCleanup_Handler,
 		},
 		{
 			MethodName: "GetMyStorage",
