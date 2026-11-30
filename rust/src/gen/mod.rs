@@ -27,6 +27,13 @@ pub mod dictionary {
         // @@protoc_insertion_point(dictionary.v1)
     }
 }
+pub mod finance {
+    // @@protoc_insertion_point(attribute:finance.v1)
+    pub mod v1 {
+        include!("finance.v1.rs");
+        // @@protoc_insertion_point(finance.v1)
+    }
+}
 pub mod identity {
     // @@protoc_insertion_point(attribute:identity.v1)
     pub mod v1 {
@@ -46,5 +53,12 @@ pub mod system {
     pub mod v1 {
         include!("system.v1.rs");
         // @@protoc_insertion_point(system.v1)
+    }
+}
+pub mod workspace {
+    // @@protoc_insertion_point(attribute:workspace.v1)
+    pub mod v1 {
+        include!("workspace.v1.rs");
+        // @@protoc_insertion_point(workspace.v1)
     }
 }

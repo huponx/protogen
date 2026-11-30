@@ -606,12 +606,14 @@ object DictionaryServiceGrpc {
     /** RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
       * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
       * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
-      * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+      * age) and the files without a row. With force it does not wait for the retention: the words that left the list
+      * are deleted however recently, and so are the unused files (those younger than an hour stay: an upload may be on
+      * its way to a word). When a cleanup (forced or not) is pending or running already, that one stays and its state
       * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
       */
     def runCleanup(request: com.huponx.protogen.dictionary.v1.RunCleanupRequest): scala.concurrent.Future[com.huponx.protogen.dictionary.v1.RunCleanupResponse]
-    /** GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
-      * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+    /** GetCleanupStatus returns the latest cleanup an administrator asked for (forced or not): where it is, and what
+      * it deleted once done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
       */
     def getCleanupStatus(request: com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest): scala.concurrent.Future[com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse]
     /** GetMyStorage returns what the user stores and the limit of each kind, own limit included.
@@ -1036,12 +1038,14 @@ object DictionaryServiceGrpc {
     /** RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
       * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
       * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
-      * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+      * age) and the files without a row. With force it does not wait for the retention: the words that left the list
+      * are deleted however recently, and so are the unused files (those younger than an hour stay: an upload may be on
+      * its way to a word). When a cleanup (forced or not) is pending or running already, that one stays and its state
       * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
       */
     def runCleanup(request: com.huponx.protogen.dictionary.v1.RunCleanupRequest): com.huponx.protogen.dictionary.v1.RunCleanupResponse
-    /** GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
-      * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+    /** GetCleanupStatus returns the latest cleanup an administrator asked for (forced or not): where it is, and what
+      * it deleted once done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
       */
     def getCleanupStatus(request: com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest): com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse
     /** GetMyStorage returns what the user stores and the limit of each kind, own limit included.
@@ -1321,15 +1325,17 @@ object DictionaryServiceGrpc {
     /** RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
       * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
       * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
-      * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+      * age) and the files without a row. With force it does not wait for the retention: the words that left the list
+      * are deleted however recently, and so are the unused files (those younger than an hour stay: an upload may be on
+      * its way to a word). When a cleanup (forced or not) is pending or running already, that one stays and its state
       * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
       */
     override def runCleanup(request: com.huponx.protogen.dictionary.v1.RunCleanupRequest): com.huponx.protogen.dictionary.v1.RunCleanupResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RUN_CLEANUP, options, request)
     }
     
-    /** GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
-      * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+    /** GetCleanupStatus returns the latest cleanup an administrator asked for (forced or not): where it is, and what
+      * it deleted once done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
       */
     override def getCleanupStatus(request: com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest): com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_CLEANUP_STATUS, options, request)
@@ -1622,15 +1628,17 @@ object DictionaryServiceGrpc {
     /** RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
       * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
       * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
-      * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+      * age) and the files without a row. With force it does not wait for the retention: the words that left the list
+      * are deleted however recently, and so are the unused files (those younger than an hour stay: an upload may be on
+      * its way to a word). When a cleanup (forced or not) is pending or running already, that one stays and its state
       * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
       */
     override def runCleanup(request: com.huponx.protogen.dictionary.v1.RunCleanupRequest): scala.concurrent.Future[com.huponx.protogen.dictionary.v1.RunCleanupResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RUN_CLEANUP, options, request)
     }
     
-    /** GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
-      * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+    /** GetCleanupStatus returns the latest cleanup an administrator asked for (forced or not): where it is, and what
+      * it deleted once done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
       */
     override def getCleanupStatus(request: com.huponx.protogen.dictionary.v1.GetCleanupStatusRequest): scala.concurrent.Future[com.huponx.protogen.dictionary.v1.GetCleanupStatusResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_CLEANUP_STATUS, options, request)

@@ -865,10 +865,16 @@ pub struct CleanupRun {
     /// Why it failed.
     #[prost(string, tag="100")]
     pub error: ::prost::alloc::string::String,
+    /// It was asked for with force: the retention was not waited for.
+    #[prost(bool, tag="110")]
+    pub force: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct RunCleanupRequest {
+    /// Delete the words that left the list and the unused files now, whatever the retention and the age of the files.
+    #[prost(bool, tag="10")]
+    pub force: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

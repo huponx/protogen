@@ -4401,7 +4401,9 @@ type CleanupRun struct {
 	OrphanImages int32 `protobuf:"varint,80,opt,name=orphan_images,json=orphanImages,proto3" json:"orphan_images,omitempty"`
 	OrphanAudio  int32 `protobuf:"varint,90,opt,name=orphan_audio,json=orphanAudio,proto3" json:"orphan_audio,omitempty"`
 	// Why it failed.
-	Error         string `protobuf:"bytes,100,opt,name=error,proto3" json:"error,omitempty"`
+	Error string `protobuf:"bytes,100,opt,name=error,proto3" json:"error,omitempty"`
+	// It was asked for with force: the retention was not waited for.
+	Force         bool `protobuf:"varint,110,opt,name=force,proto3" json:"force,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4506,8 +4508,17 @@ func (x *CleanupRun) GetError() string {
 	return ""
 }
 
+func (x *CleanupRun) GetForce() bool {
+	if x != nil {
+		return x.Force
+	}
+	return false
+}
+
 type RunCleanupRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Delete the words that left the list and the unused files now, whatever the retention and the age of the files.
+	Force         bool `protobuf:"varint,10,opt,name=force,proto3" json:"force,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4540,6 +4551,13 @@ func (x *RunCleanupRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use RunCleanupRequest.ProtoReflect.Descriptor instead.
 func (*RunCleanupRequest) Descriptor() ([]byte, []int) {
 	return file_dictionary_v1_dictionary_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *RunCleanupRequest) GetForce() bool {
+	if x != nil {
+		return x.Force
+	}
+	return false
 }
 
 type RunCleanupResponse struct {
@@ -6172,7 +6190,7 @@ const file_dictionary_v1_dictionary_proto_rawDesc = "" +
 	" \x01(\v2\x1b.dictionary.v1.StorageQuotaR\x04used\x127\n" +
 	"\boverride\x18\x14 \x01(\v2\x1b.dictionary.v1.StorageQuotaR\boverride\x129\n" +
 	"\teffective\x18\x1e \x01(\v2\x1b.dictionary.v1.StorageQuotaR\teffective\x127\n" +
-	"\bprevious\x18( \x01(\v2\x1b.dictionary.v1.StorageQuotaR\bprevious\"\xa9\x02\n" +
+	"\bprevious\x18( \x01(\v2\x1b.dictionary.v1.StorageQuotaR\bprevious\"\xbf\x02\n" +
 	"\n" +
 	"CleanupRun\x12\x16\n" +
 	"\x06status\x18\n" +
@@ -6187,8 +6205,11 @@ const file_dictionary_v1_dictionary_proto_rawDesc = "" +
 	"\x05audio\x18F \x01(\x05R\x05audio\x12#\n" +
 	"\rorphan_images\x18P \x01(\x05R\forphanImages\x12!\n" +
 	"\forphan_audio\x18Z \x01(\x05R\vorphanAudio\x12\x14\n" +
-	"\x05error\x18d \x01(\tR\x05error\"\x13\n" +
-	"\x11RunCleanupRequest\"A\n" +
+	"\x05error\x18d \x01(\tR\x05error\x12\x14\n" +
+	"\x05force\x18n \x01(\bR\x05force\")\n" +
+	"\x11RunCleanupRequest\x12\x14\n" +
+	"\x05force\x18\n" +
+	" \x01(\bR\x05force\"A\n" +
 	"\x12RunCleanupResponse\x12+\n" +
 	"\x03run\x18\n" +
 	" \x01(\v2\x19.dictionary.v1.CleanupRunR\x03run\"\x19\n" +
