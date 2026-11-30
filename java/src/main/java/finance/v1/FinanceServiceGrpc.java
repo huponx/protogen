@@ -1,0 +1,6048 @@
+package finance.v1;
+
+import static io.grpc.MethodDescriptor.generateFullMethodName;
+
+/**
+ * <pre>
+ * FinanceService keeps the money of a workspace (personal or family): accounts, categories, transactions,
+ * transfers, budgets, debts and the reports on them. Every request names a workspace_id; the service checks the
+ * membership with the workspace service and then the access of the caller to each account. Amounts are int64 minor
+ * units of the currency of their account (the gateway sends int64 as a string); amounts of different currencies are
+ * never added. Balances are never stored: they come from immutable ledger entries.
+ * Safety contract of the writes: every create carries a required idempotency_key (a UUID); every update carries a
+ * required expected_version (ABORTED when stale); void, delete, archive and restore are idempotent by state; undo is
+ * accepted only inside the server-side grace period.
+ * </pre>
+ */
+@javax.annotation.Generated(
+    value = "by gRPC proto compiler (version 1.69.1)",
+    comments = "Source: finance/v1/finance.proto")
+@io.grpc.stub.annotations.GrpcGenerated
+public final class FinanceServiceGrpc {
+
+  private FinanceServiceGrpc() {}
+
+  public static final java.lang.String SERVICE_NAME = "finance.v1.FinanceService";
+
+  // Static method descriptors that strictly reflect the proto.
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListAccountsRequest,
+      finance.v1.Finance.ListAccountsResponse> getListAccountsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListAccounts",
+      requestType = finance.v1.Finance.ListAccountsRequest.class,
+      responseType = finance.v1.Finance.ListAccountsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListAccountsRequest,
+      finance.v1.Finance.ListAccountsResponse> getListAccountsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListAccountsRequest, finance.v1.Finance.ListAccountsResponse> getListAccountsMethod;
+    if ((getListAccountsMethod = FinanceServiceGrpc.getListAccountsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListAccountsMethod = FinanceServiceGrpc.getListAccountsMethod) == null) {
+          FinanceServiceGrpc.getListAccountsMethod = getListAccountsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListAccountsRequest, finance.v1.Finance.ListAccountsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListAccounts"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListAccountsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListAccountsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListAccounts"))
+              .build();
+        }
+      }
+    }
+    return getListAccountsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetAccountRequest,
+      finance.v1.Finance.GetAccountResponse> getGetAccountMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetAccount",
+      requestType = finance.v1.Finance.GetAccountRequest.class,
+      responseType = finance.v1.Finance.GetAccountResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetAccountRequest,
+      finance.v1.Finance.GetAccountResponse> getGetAccountMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetAccountRequest, finance.v1.Finance.GetAccountResponse> getGetAccountMethod;
+    if ((getGetAccountMethod = FinanceServiceGrpc.getGetAccountMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetAccountMethod = FinanceServiceGrpc.getGetAccountMethod) == null) {
+          FinanceServiceGrpc.getGetAccountMethod = getGetAccountMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetAccountRequest, finance.v1.Finance.GetAccountResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetAccount"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetAccountRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetAccountResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetAccount"))
+              .build();
+        }
+      }
+    }
+    return getGetAccountMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetAccountSummaryRequest,
+      finance.v1.Finance.GetAccountSummaryResponse> getGetAccountSummaryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetAccountSummary",
+      requestType = finance.v1.Finance.GetAccountSummaryRequest.class,
+      responseType = finance.v1.Finance.GetAccountSummaryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetAccountSummaryRequest,
+      finance.v1.Finance.GetAccountSummaryResponse> getGetAccountSummaryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetAccountSummaryRequest, finance.v1.Finance.GetAccountSummaryResponse> getGetAccountSummaryMethod;
+    if ((getGetAccountSummaryMethod = FinanceServiceGrpc.getGetAccountSummaryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetAccountSummaryMethod = FinanceServiceGrpc.getGetAccountSummaryMethod) == null) {
+          FinanceServiceGrpc.getGetAccountSummaryMethod = getGetAccountSummaryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetAccountSummaryRequest, finance.v1.Finance.GetAccountSummaryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetAccountSummary"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetAccountSummaryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetAccountSummaryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetAccountSummary"))
+              .build();
+        }
+      }
+    }
+    return getGetAccountSummaryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListAccountEntriesRequest,
+      finance.v1.Finance.ListAccountEntriesResponse> getListAccountEntriesMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListAccountEntries",
+      requestType = finance.v1.Finance.ListAccountEntriesRequest.class,
+      responseType = finance.v1.Finance.ListAccountEntriesResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListAccountEntriesRequest,
+      finance.v1.Finance.ListAccountEntriesResponse> getListAccountEntriesMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListAccountEntriesRequest, finance.v1.Finance.ListAccountEntriesResponse> getListAccountEntriesMethod;
+    if ((getListAccountEntriesMethod = FinanceServiceGrpc.getListAccountEntriesMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListAccountEntriesMethod = FinanceServiceGrpc.getListAccountEntriesMethod) == null) {
+          FinanceServiceGrpc.getListAccountEntriesMethod = getListAccountEntriesMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListAccountEntriesRequest, finance.v1.Finance.ListAccountEntriesResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListAccountEntries"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListAccountEntriesRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListAccountEntriesResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListAccountEntries"))
+              .build();
+        }
+      }
+    }
+    return getListAccountEntriesMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListAccountAccessRequest,
+      finance.v1.Finance.ListAccountAccessResponse> getListAccountAccessMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListAccountAccess",
+      requestType = finance.v1.Finance.ListAccountAccessRequest.class,
+      responseType = finance.v1.Finance.ListAccountAccessResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListAccountAccessRequest,
+      finance.v1.Finance.ListAccountAccessResponse> getListAccountAccessMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListAccountAccessRequest, finance.v1.Finance.ListAccountAccessResponse> getListAccountAccessMethod;
+    if ((getListAccountAccessMethod = FinanceServiceGrpc.getListAccountAccessMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListAccountAccessMethod = FinanceServiceGrpc.getListAccountAccessMethod) == null) {
+          FinanceServiceGrpc.getListAccountAccessMethod = getListAccountAccessMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListAccountAccessRequest, finance.v1.Finance.ListAccountAccessResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListAccountAccess"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListAccountAccessRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListAccountAccessResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListAccountAccess"))
+              .build();
+        }
+      }
+    }
+    return getListAccountAccessMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListCategoriesRequest,
+      finance.v1.Finance.ListCategoriesResponse> getListCategoriesMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListCategories",
+      requestType = finance.v1.Finance.ListCategoriesRequest.class,
+      responseType = finance.v1.Finance.ListCategoriesResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListCategoriesRequest,
+      finance.v1.Finance.ListCategoriesResponse> getListCategoriesMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListCategoriesRequest, finance.v1.Finance.ListCategoriesResponse> getListCategoriesMethod;
+    if ((getListCategoriesMethod = FinanceServiceGrpc.getListCategoriesMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListCategoriesMethod = FinanceServiceGrpc.getListCategoriesMethod) == null) {
+          FinanceServiceGrpc.getListCategoriesMethod = getListCategoriesMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListCategoriesRequest, finance.v1.Finance.ListCategoriesResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListCategories"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListCategoriesRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListCategoriesResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListCategories"))
+              .build();
+        }
+      }
+    }
+    return getListCategoriesMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionsRequest,
+      finance.v1.Finance.ListTransactionsResponse> getListTransactionsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListTransactions",
+      requestType = finance.v1.Finance.ListTransactionsRequest.class,
+      responseType = finance.v1.Finance.ListTransactionsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionsRequest,
+      finance.v1.Finance.ListTransactionsResponse> getListTransactionsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionsRequest, finance.v1.Finance.ListTransactionsResponse> getListTransactionsMethod;
+    if ((getListTransactionsMethod = FinanceServiceGrpc.getListTransactionsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListTransactionsMethod = FinanceServiceGrpc.getListTransactionsMethod) == null) {
+          FinanceServiceGrpc.getListTransactionsMethod = getListTransactionsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListTransactionsRequest, finance.v1.Finance.ListTransactionsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListTransactions"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListTransactionsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListTransactionsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListTransactions"))
+              .build();
+        }
+      }
+    }
+    return getListTransactionsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetTransactionRequest,
+      finance.v1.Finance.GetTransactionResponse> getGetTransactionMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetTransaction",
+      requestType = finance.v1.Finance.GetTransactionRequest.class,
+      responseType = finance.v1.Finance.GetTransactionResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetTransactionRequest,
+      finance.v1.Finance.GetTransactionResponse> getGetTransactionMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetTransactionRequest, finance.v1.Finance.GetTransactionResponse> getGetTransactionMethod;
+    if ((getGetTransactionMethod = FinanceServiceGrpc.getGetTransactionMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetTransactionMethod = FinanceServiceGrpc.getGetTransactionMethod) == null) {
+          FinanceServiceGrpc.getGetTransactionMethod = getGetTransactionMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetTransactionRequest, finance.v1.Finance.GetTransactionResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetTransaction"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetTransactionRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetTransactionResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetTransaction"))
+              .build();
+        }
+      }
+    }
+    return getGetTransactionMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListRefundsRequest,
+      finance.v1.Finance.ListRefundsResponse> getListRefundsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListRefunds",
+      requestType = finance.v1.Finance.ListRefundsRequest.class,
+      responseType = finance.v1.Finance.ListRefundsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListRefundsRequest,
+      finance.v1.Finance.ListRefundsResponse> getListRefundsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListRefundsRequest, finance.v1.Finance.ListRefundsResponse> getListRefundsMethod;
+    if ((getListRefundsMethod = FinanceServiceGrpc.getListRefundsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListRefundsMethod = FinanceServiceGrpc.getListRefundsMethod) == null) {
+          FinanceServiceGrpc.getListRefundsMethod = getListRefundsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListRefundsRequest, finance.v1.Finance.ListRefundsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListRefunds"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListRefundsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListRefundsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListRefunds"))
+              .build();
+        }
+      }
+    }
+    return getListRefundsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListBudgetsRequest,
+      finance.v1.Finance.ListBudgetsResponse> getListBudgetsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListBudgets",
+      requestType = finance.v1.Finance.ListBudgetsRequest.class,
+      responseType = finance.v1.Finance.ListBudgetsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListBudgetsRequest,
+      finance.v1.Finance.ListBudgetsResponse> getListBudgetsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListBudgetsRequest, finance.v1.Finance.ListBudgetsResponse> getListBudgetsMethod;
+    if ((getListBudgetsMethod = FinanceServiceGrpc.getListBudgetsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListBudgetsMethod = FinanceServiceGrpc.getListBudgetsMethod) == null) {
+          FinanceServiceGrpc.getListBudgetsMethod = getListBudgetsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListBudgetsRequest, finance.v1.Finance.ListBudgetsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListBudgets"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListBudgetsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListBudgetsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListBudgets"))
+              .build();
+        }
+      }
+    }
+    return getListBudgetsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListBudgetHistoryRequest,
+      finance.v1.Finance.ListBudgetHistoryResponse> getListBudgetHistoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListBudgetHistory",
+      requestType = finance.v1.Finance.ListBudgetHistoryRequest.class,
+      responseType = finance.v1.Finance.ListBudgetHistoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListBudgetHistoryRequest,
+      finance.v1.Finance.ListBudgetHistoryResponse> getListBudgetHistoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListBudgetHistoryRequest, finance.v1.Finance.ListBudgetHistoryResponse> getListBudgetHistoryMethod;
+    if ((getListBudgetHistoryMethod = FinanceServiceGrpc.getListBudgetHistoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListBudgetHistoryMethod = FinanceServiceGrpc.getListBudgetHistoryMethod) == null) {
+          FinanceServiceGrpc.getListBudgetHistoryMethod = getListBudgetHistoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListBudgetHistoryRequest, finance.v1.Finance.ListBudgetHistoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListBudgetHistory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListBudgetHistoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListBudgetHistoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListBudgetHistory"))
+              .build();
+        }
+      }
+    }
+    return getListBudgetHistoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListDebtsRequest,
+      finance.v1.Finance.ListDebtsResponse> getListDebtsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListDebts",
+      requestType = finance.v1.Finance.ListDebtsRequest.class,
+      responseType = finance.v1.Finance.ListDebtsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListDebtsRequest,
+      finance.v1.Finance.ListDebtsResponse> getListDebtsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListDebtsRequest, finance.v1.Finance.ListDebtsResponse> getListDebtsMethod;
+    if ((getListDebtsMethod = FinanceServiceGrpc.getListDebtsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListDebtsMethod = FinanceServiceGrpc.getListDebtsMethod) == null) {
+          FinanceServiceGrpc.getListDebtsMethod = getListDebtsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListDebtsRequest, finance.v1.Finance.ListDebtsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListDebts"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListDebtsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListDebtsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListDebts"))
+              .build();
+        }
+      }
+    }
+    return getListDebtsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetDebtRequest,
+      finance.v1.Finance.GetDebtResponse> getGetDebtMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetDebt",
+      requestType = finance.v1.Finance.GetDebtRequest.class,
+      responseType = finance.v1.Finance.GetDebtResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetDebtRequest,
+      finance.v1.Finance.GetDebtResponse> getGetDebtMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetDebtRequest, finance.v1.Finance.GetDebtResponse> getGetDebtMethod;
+    if ((getGetDebtMethod = FinanceServiceGrpc.getGetDebtMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetDebtMethod = FinanceServiceGrpc.getGetDebtMethod) == null) {
+          FinanceServiceGrpc.getGetDebtMethod = getGetDebtMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetDebtRequest, finance.v1.Finance.GetDebtResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetDebt"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetDebtRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetDebtResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetDebt"))
+              .build();
+        }
+      }
+    }
+    return getGetDebtMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListDebtPaymentsRequest,
+      finance.v1.Finance.ListDebtPaymentsResponse> getListDebtPaymentsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListDebtPayments",
+      requestType = finance.v1.Finance.ListDebtPaymentsRequest.class,
+      responseType = finance.v1.Finance.ListDebtPaymentsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListDebtPaymentsRequest,
+      finance.v1.Finance.ListDebtPaymentsResponse> getListDebtPaymentsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListDebtPaymentsRequest, finance.v1.Finance.ListDebtPaymentsResponse> getListDebtPaymentsMethod;
+    if ((getListDebtPaymentsMethod = FinanceServiceGrpc.getListDebtPaymentsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListDebtPaymentsMethod = FinanceServiceGrpc.getListDebtPaymentsMethod) == null) {
+          FinanceServiceGrpc.getListDebtPaymentsMethod = getListDebtPaymentsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListDebtPaymentsRequest, finance.v1.Finance.ListDebtPaymentsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListDebtPayments"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListDebtPaymentsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListDebtPaymentsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListDebtPayments"))
+              .build();
+        }
+      }
+    }
+    return getListDebtPaymentsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetQuickAddRequest,
+      finance.v1.Finance.GetQuickAddResponse> getGetQuickAddMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetQuickAdd",
+      requestType = finance.v1.Finance.GetQuickAddRequest.class,
+      responseType = finance.v1.Finance.GetQuickAddResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetQuickAddRequest,
+      finance.v1.Finance.GetQuickAddResponse> getGetQuickAddMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetQuickAddRequest, finance.v1.Finance.GetQuickAddResponse> getGetQuickAddMethod;
+    if ((getGetQuickAddMethod = FinanceServiceGrpc.getGetQuickAddMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetQuickAddMethod = FinanceServiceGrpc.getGetQuickAddMethod) == null) {
+          FinanceServiceGrpc.getGetQuickAddMethod = getGetQuickAddMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetQuickAddRequest, finance.v1.Finance.GetQuickAddResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetQuickAdd"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetQuickAddRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetQuickAddResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetQuickAdd"))
+              .build();
+        }
+      }
+    }
+    return getGetQuickAddMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetDashboardRequest,
+      finance.v1.Finance.GetDashboardResponse> getGetDashboardMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetDashboard",
+      requestType = finance.v1.Finance.GetDashboardRequest.class,
+      responseType = finance.v1.Finance.GetDashboardResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetDashboardRequest,
+      finance.v1.Finance.GetDashboardResponse> getGetDashboardMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetDashboardRequest, finance.v1.Finance.GetDashboardResponse> getGetDashboardMethod;
+    if ((getGetDashboardMethod = FinanceServiceGrpc.getGetDashboardMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetDashboardMethod = FinanceServiceGrpc.getGetDashboardMethod) == null) {
+          FinanceServiceGrpc.getGetDashboardMethod = getGetDashboardMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetDashboardRequest, finance.v1.Finance.GetDashboardResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetDashboard"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetDashboardRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetDashboardResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetDashboard"))
+              .build();
+        }
+      }
+    }
+    return getGetDashboardMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetReportRequest,
+      finance.v1.Finance.GetReportResponse> getGetReportMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetReport",
+      requestType = finance.v1.Finance.GetReportRequest.class,
+      responseType = finance.v1.Finance.GetReportResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetReportRequest,
+      finance.v1.Finance.GetReportResponse> getGetReportMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetReportRequest, finance.v1.Finance.GetReportResponse> getGetReportMethod;
+    if ((getGetReportMethod = FinanceServiceGrpc.getGetReportMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetReportMethod = FinanceServiceGrpc.getGetReportMethod) == null) {
+          FinanceServiceGrpc.getGetReportMethod = getGetReportMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetReportRequest, finance.v1.Finance.GetReportResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetReport"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetReportRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetReportResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetReport"))
+              .build();
+        }
+      }
+    }
+    return getGetReportMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListSavingsGoalsRequest,
+      finance.v1.Finance.ListSavingsGoalsResponse> getListSavingsGoalsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListSavingsGoals",
+      requestType = finance.v1.Finance.ListSavingsGoalsRequest.class,
+      responseType = finance.v1.Finance.ListSavingsGoalsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListSavingsGoalsRequest,
+      finance.v1.Finance.ListSavingsGoalsResponse> getListSavingsGoalsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListSavingsGoalsRequest, finance.v1.Finance.ListSavingsGoalsResponse> getListSavingsGoalsMethod;
+    if ((getListSavingsGoalsMethod = FinanceServiceGrpc.getListSavingsGoalsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListSavingsGoalsMethod = FinanceServiceGrpc.getListSavingsGoalsMethod) == null) {
+          FinanceServiceGrpc.getListSavingsGoalsMethod = getListSavingsGoalsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListSavingsGoalsRequest, finance.v1.Finance.ListSavingsGoalsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListSavingsGoals"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListSavingsGoalsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListSavingsGoalsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListSavingsGoals"))
+              .build();
+        }
+      }
+    }
+    return getListSavingsGoalsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetSavingsGoalRequest,
+      finance.v1.Finance.GetSavingsGoalResponse> getGetSavingsGoalMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetSavingsGoal",
+      requestType = finance.v1.Finance.GetSavingsGoalRequest.class,
+      responseType = finance.v1.Finance.GetSavingsGoalResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetSavingsGoalRequest,
+      finance.v1.Finance.GetSavingsGoalResponse> getGetSavingsGoalMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetSavingsGoalRequest, finance.v1.Finance.GetSavingsGoalResponse> getGetSavingsGoalMethod;
+    if ((getGetSavingsGoalMethod = FinanceServiceGrpc.getGetSavingsGoalMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetSavingsGoalMethod = FinanceServiceGrpc.getGetSavingsGoalMethod) == null) {
+          FinanceServiceGrpc.getGetSavingsGoalMethod = getGetSavingsGoalMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetSavingsGoalRequest, finance.v1.Finance.GetSavingsGoalResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetSavingsGoal"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetSavingsGoalRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetSavingsGoalResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetSavingsGoal"))
+              .build();
+        }
+      }
+    }
+    return getGetSavingsGoalMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListSavingsEntriesRequest,
+      finance.v1.Finance.ListSavingsEntriesResponse> getListSavingsEntriesMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListSavingsEntries",
+      requestType = finance.v1.Finance.ListSavingsEntriesRequest.class,
+      responseType = finance.v1.Finance.ListSavingsEntriesResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListSavingsEntriesRequest,
+      finance.v1.Finance.ListSavingsEntriesResponse> getListSavingsEntriesMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListSavingsEntriesRequest, finance.v1.Finance.ListSavingsEntriesResponse> getListSavingsEntriesMethod;
+    if ((getListSavingsEntriesMethod = FinanceServiceGrpc.getListSavingsEntriesMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListSavingsEntriesMethod = FinanceServiceGrpc.getListSavingsEntriesMethod) == null) {
+          FinanceServiceGrpc.getListSavingsEntriesMethod = getListSavingsEntriesMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListSavingsEntriesRequest, finance.v1.Finance.ListSavingsEntriesResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListSavingsEntries"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListSavingsEntriesRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListSavingsEntriesResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListSavingsEntries"))
+              .build();
+        }
+      }
+    }
+    return getListSavingsEntriesMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetSavingsReportRequest,
+      finance.v1.Finance.GetSavingsReportResponse> getGetSavingsReportMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetSavingsReport",
+      requestType = finance.v1.Finance.GetSavingsReportRequest.class,
+      responseType = finance.v1.Finance.GetSavingsReportResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetSavingsReportRequest,
+      finance.v1.Finance.GetSavingsReportResponse> getGetSavingsReportMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetSavingsReportRequest, finance.v1.Finance.GetSavingsReportResponse> getGetSavingsReportMethod;
+    if ((getGetSavingsReportMethod = FinanceServiceGrpc.getGetSavingsReportMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetSavingsReportMethod = FinanceServiceGrpc.getGetSavingsReportMethod) == null) {
+          FinanceServiceGrpc.getGetSavingsReportMethod = getGetSavingsReportMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetSavingsReportRequest, finance.v1.Finance.GetSavingsReportResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetSavingsReport"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetSavingsReportRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetSavingsReportResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetSavingsReport"))
+              .build();
+        }
+      }
+    }
+    return getGetSavingsReportMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.StreamEventsRequest,
+      finance.v1.Finance.StreamEventsResponse> getStreamEventsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "StreamEvents",
+      requestType = finance.v1.Finance.StreamEventsRequest.class,
+      responseType = finance.v1.Finance.StreamEventsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.StreamEventsRequest,
+      finance.v1.Finance.StreamEventsResponse> getStreamEventsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.StreamEventsRequest, finance.v1.Finance.StreamEventsResponse> getStreamEventsMethod;
+    if ((getStreamEventsMethod = FinanceServiceGrpc.getStreamEventsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getStreamEventsMethod = FinanceServiceGrpc.getStreamEventsMethod) == null) {
+          FinanceServiceGrpc.getStreamEventsMethod = getStreamEventsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.StreamEventsRequest, finance.v1.Finance.StreamEventsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "StreamEvents"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.StreamEventsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.StreamEventsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("StreamEvents"))
+              .build();
+        }
+      }
+    }
+    return getStreamEventsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetSettingsRequest,
+      finance.v1.Finance.GetSettingsResponse> getGetSettingsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetSettings",
+      requestType = finance.v1.Finance.GetSettingsRequest.class,
+      responseType = finance.v1.Finance.GetSettingsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetSettingsRequest,
+      finance.v1.Finance.GetSettingsResponse> getGetSettingsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetSettingsRequest, finance.v1.Finance.GetSettingsResponse> getGetSettingsMethod;
+    if ((getGetSettingsMethod = FinanceServiceGrpc.getGetSettingsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetSettingsMethod = FinanceServiceGrpc.getGetSettingsMethod) == null) {
+          FinanceServiceGrpc.getGetSettingsMethod = getGetSettingsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetSettingsRequest, finance.v1.Finance.GetSettingsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetSettings"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetSettingsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetSettingsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetSettings"))
+              .build();
+        }
+      }
+    }
+    return getGetSettingsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CreateAccountRequest,
+      finance.v1.Finance.CreateAccountResponse> getCreateAccountMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateAccount",
+      requestType = finance.v1.Finance.CreateAccountRequest.class,
+      responseType = finance.v1.Finance.CreateAccountResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CreateAccountRequest,
+      finance.v1.Finance.CreateAccountResponse> getCreateAccountMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CreateAccountRequest, finance.v1.Finance.CreateAccountResponse> getCreateAccountMethod;
+    if ((getCreateAccountMethod = FinanceServiceGrpc.getCreateAccountMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCreateAccountMethod = FinanceServiceGrpc.getCreateAccountMethod) == null) {
+          FinanceServiceGrpc.getCreateAccountMethod = getCreateAccountMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CreateAccountRequest, finance.v1.Finance.CreateAccountResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateAccount"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateAccountRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateAccountResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CreateAccount"))
+              .build();
+        }
+      }
+    }
+    return getCreateAccountMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UpdateAccountRequest,
+      finance.v1.Finance.UpdateAccountResponse> getUpdateAccountMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateAccount",
+      requestType = finance.v1.Finance.UpdateAccountRequest.class,
+      responseType = finance.v1.Finance.UpdateAccountResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UpdateAccountRequest,
+      finance.v1.Finance.UpdateAccountResponse> getUpdateAccountMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UpdateAccountRequest, finance.v1.Finance.UpdateAccountResponse> getUpdateAccountMethod;
+    if ((getUpdateAccountMethod = FinanceServiceGrpc.getUpdateAccountMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUpdateAccountMethod = FinanceServiceGrpc.getUpdateAccountMethod) == null) {
+          FinanceServiceGrpc.getUpdateAccountMethod = getUpdateAccountMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UpdateAccountRequest, finance.v1.Finance.UpdateAccountResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UpdateAccount"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateAccountRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateAccountResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UpdateAccount"))
+              .build();
+        }
+      }
+    }
+    return getUpdateAccountMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.AdjustAccountBalanceRequest,
+      finance.v1.Finance.AdjustAccountBalanceResponse> getAdjustAccountBalanceMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "AdjustAccountBalance",
+      requestType = finance.v1.Finance.AdjustAccountBalanceRequest.class,
+      responseType = finance.v1.Finance.AdjustAccountBalanceResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.AdjustAccountBalanceRequest,
+      finance.v1.Finance.AdjustAccountBalanceResponse> getAdjustAccountBalanceMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.AdjustAccountBalanceRequest, finance.v1.Finance.AdjustAccountBalanceResponse> getAdjustAccountBalanceMethod;
+    if ((getAdjustAccountBalanceMethod = FinanceServiceGrpc.getAdjustAccountBalanceMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getAdjustAccountBalanceMethod = FinanceServiceGrpc.getAdjustAccountBalanceMethod) == null) {
+          FinanceServiceGrpc.getAdjustAccountBalanceMethod = getAdjustAccountBalanceMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.AdjustAccountBalanceRequest, finance.v1.Finance.AdjustAccountBalanceResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "AdjustAccountBalance"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.AdjustAccountBalanceRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.AdjustAccountBalanceResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("AdjustAccountBalance"))
+              .build();
+        }
+      }
+    }
+    return getAdjustAccountBalanceMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.SetAccountAccessRequest,
+      finance.v1.Finance.SetAccountAccessResponse> getSetAccountAccessMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetAccountAccess",
+      requestType = finance.v1.Finance.SetAccountAccessRequest.class,
+      responseType = finance.v1.Finance.SetAccountAccessResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.SetAccountAccessRequest,
+      finance.v1.Finance.SetAccountAccessResponse> getSetAccountAccessMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.SetAccountAccessRequest, finance.v1.Finance.SetAccountAccessResponse> getSetAccountAccessMethod;
+    if ((getSetAccountAccessMethod = FinanceServiceGrpc.getSetAccountAccessMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getSetAccountAccessMethod = FinanceServiceGrpc.getSetAccountAccessMethod) == null) {
+          FinanceServiceGrpc.getSetAccountAccessMethod = getSetAccountAccessMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.SetAccountAccessRequest, finance.v1.Finance.SetAccountAccessResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetAccountAccess"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetAccountAccessRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetAccountAccessResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("SetAccountAccess"))
+              .build();
+        }
+      }
+    }
+    return getSetAccountAccessMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveAccountRequest,
+      finance.v1.Finance.ArchiveAccountResponse> getArchiveAccountMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ArchiveAccount",
+      requestType = finance.v1.Finance.ArchiveAccountRequest.class,
+      responseType = finance.v1.Finance.ArchiveAccountResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveAccountRequest,
+      finance.v1.Finance.ArchiveAccountResponse> getArchiveAccountMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveAccountRequest, finance.v1.Finance.ArchiveAccountResponse> getArchiveAccountMethod;
+    if ((getArchiveAccountMethod = FinanceServiceGrpc.getArchiveAccountMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getArchiveAccountMethod = FinanceServiceGrpc.getArchiveAccountMethod) == null) {
+          FinanceServiceGrpc.getArchiveAccountMethod = getArchiveAccountMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ArchiveAccountRequest, finance.v1.Finance.ArchiveAccountResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ArchiveAccount"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ArchiveAccountRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ArchiveAccountResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ArchiveAccount"))
+              .build();
+        }
+      }
+    }
+    return getArchiveAccountMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.RestoreAccountRequest,
+      finance.v1.Finance.RestoreAccountResponse> getRestoreAccountMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RestoreAccount",
+      requestType = finance.v1.Finance.RestoreAccountRequest.class,
+      responseType = finance.v1.Finance.RestoreAccountResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.RestoreAccountRequest,
+      finance.v1.Finance.RestoreAccountResponse> getRestoreAccountMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.RestoreAccountRequest, finance.v1.Finance.RestoreAccountResponse> getRestoreAccountMethod;
+    if ((getRestoreAccountMethod = FinanceServiceGrpc.getRestoreAccountMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getRestoreAccountMethod = FinanceServiceGrpc.getRestoreAccountMethod) == null) {
+          FinanceServiceGrpc.getRestoreAccountMethod = getRestoreAccountMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.RestoreAccountRequest, finance.v1.Finance.RestoreAccountResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RestoreAccount"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RestoreAccountRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RestoreAccountResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("RestoreAccount"))
+              .build();
+        }
+      }
+    }
+    return getRestoreAccountMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.DeleteAccountRequest,
+      finance.v1.Finance.DeleteAccountResponse> getDeleteAccountMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteAccount",
+      requestType = finance.v1.Finance.DeleteAccountRequest.class,
+      responseType = finance.v1.Finance.DeleteAccountResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.DeleteAccountRequest,
+      finance.v1.Finance.DeleteAccountResponse> getDeleteAccountMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.DeleteAccountRequest, finance.v1.Finance.DeleteAccountResponse> getDeleteAccountMethod;
+    if ((getDeleteAccountMethod = FinanceServiceGrpc.getDeleteAccountMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getDeleteAccountMethod = FinanceServiceGrpc.getDeleteAccountMethod) == null) {
+          FinanceServiceGrpc.getDeleteAccountMethod = getDeleteAccountMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.DeleteAccountRequest, finance.v1.Finance.DeleteAccountResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteAccount"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteAccountRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteAccountResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("DeleteAccount"))
+              .build();
+        }
+      }
+    }
+    return getDeleteAccountMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CreateCategoryRequest,
+      finance.v1.Finance.CreateCategoryResponse> getCreateCategoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateCategory",
+      requestType = finance.v1.Finance.CreateCategoryRequest.class,
+      responseType = finance.v1.Finance.CreateCategoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CreateCategoryRequest,
+      finance.v1.Finance.CreateCategoryResponse> getCreateCategoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CreateCategoryRequest, finance.v1.Finance.CreateCategoryResponse> getCreateCategoryMethod;
+    if ((getCreateCategoryMethod = FinanceServiceGrpc.getCreateCategoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCreateCategoryMethod = FinanceServiceGrpc.getCreateCategoryMethod) == null) {
+          FinanceServiceGrpc.getCreateCategoryMethod = getCreateCategoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CreateCategoryRequest, finance.v1.Finance.CreateCategoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateCategory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateCategoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateCategoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CreateCategory"))
+              .build();
+        }
+      }
+    }
+    return getCreateCategoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UpdateCategoryRequest,
+      finance.v1.Finance.UpdateCategoryResponse> getUpdateCategoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateCategory",
+      requestType = finance.v1.Finance.UpdateCategoryRequest.class,
+      responseType = finance.v1.Finance.UpdateCategoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UpdateCategoryRequest,
+      finance.v1.Finance.UpdateCategoryResponse> getUpdateCategoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UpdateCategoryRequest, finance.v1.Finance.UpdateCategoryResponse> getUpdateCategoryMethod;
+    if ((getUpdateCategoryMethod = FinanceServiceGrpc.getUpdateCategoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUpdateCategoryMethod = FinanceServiceGrpc.getUpdateCategoryMethod) == null) {
+          FinanceServiceGrpc.getUpdateCategoryMethod = getUpdateCategoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UpdateCategoryRequest, finance.v1.Finance.UpdateCategoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UpdateCategory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateCategoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateCategoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UpdateCategory"))
+              .build();
+        }
+      }
+    }
+    return getUpdateCategoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveCategoryRequest,
+      finance.v1.Finance.ArchiveCategoryResponse> getArchiveCategoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ArchiveCategory",
+      requestType = finance.v1.Finance.ArchiveCategoryRequest.class,
+      responseType = finance.v1.Finance.ArchiveCategoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveCategoryRequest,
+      finance.v1.Finance.ArchiveCategoryResponse> getArchiveCategoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveCategoryRequest, finance.v1.Finance.ArchiveCategoryResponse> getArchiveCategoryMethod;
+    if ((getArchiveCategoryMethod = FinanceServiceGrpc.getArchiveCategoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getArchiveCategoryMethod = FinanceServiceGrpc.getArchiveCategoryMethod) == null) {
+          FinanceServiceGrpc.getArchiveCategoryMethod = getArchiveCategoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ArchiveCategoryRequest, finance.v1.Finance.ArchiveCategoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ArchiveCategory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ArchiveCategoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ArchiveCategoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ArchiveCategory"))
+              .build();
+        }
+      }
+    }
+    return getArchiveCategoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.RestoreCategoryRequest,
+      finance.v1.Finance.RestoreCategoryResponse> getRestoreCategoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RestoreCategory",
+      requestType = finance.v1.Finance.RestoreCategoryRequest.class,
+      responseType = finance.v1.Finance.RestoreCategoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.RestoreCategoryRequest,
+      finance.v1.Finance.RestoreCategoryResponse> getRestoreCategoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.RestoreCategoryRequest, finance.v1.Finance.RestoreCategoryResponse> getRestoreCategoryMethod;
+    if ((getRestoreCategoryMethod = FinanceServiceGrpc.getRestoreCategoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getRestoreCategoryMethod = FinanceServiceGrpc.getRestoreCategoryMethod) == null) {
+          FinanceServiceGrpc.getRestoreCategoryMethod = getRestoreCategoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.RestoreCategoryRequest, finance.v1.Finance.RestoreCategoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RestoreCategory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RestoreCategoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RestoreCategoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("RestoreCategory"))
+              .build();
+        }
+      }
+    }
+    return getRestoreCategoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.DeleteCategoryRequest,
+      finance.v1.Finance.DeleteCategoryResponse> getDeleteCategoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteCategory",
+      requestType = finance.v1.Finance.DeleteCategoryRequest.class,
+      responseType = finance.v1.Finance.DeleteCategoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.DeleteCategoryRequest,
+      finance.v1.Finance.DeleteCategoryResponse> getDeleteCategoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.DeleteCategoryRequest, finance.v1.Finance.DeleteCategoryResponse> getDeleteCategoryMethod;
+    if ((getDeleteCategoryMethod = FinanceServiceGrpc.getDeleteCategoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getDeleteCategoryMethod = FinanceServiceGrpc.getDeleteCategoryMethod) == null) {
+          FinanceServiceGrpc.getDeleteCategoryMethod = getDeleteCategoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.DeleteCategoryRequest, finance.v1.Finance.DeleteCategoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteCategory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteCategoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteCategoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("DeleteCategory"))
+              .build();
+        }
+      }
+    }
+    return getDeleteCategoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ReassignCategoryRequest,
+      finance.v1.Finance.ReassignCategoryResponse> getReassignCategoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ReassignCategory",
+      requestType = finance.v1.Finance.ReassignCategoryRequest.class,
+      responseType = finance.v1.Finance.ReassignCategoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ReassignCategoryRequest,
+      finance.v1.Finance.ReassignCategoryResponse> getReassignCategoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ReassignCategoryRequest, finance.v1.Finance.ReassignCategoryResponse> getReassignCategoryMethod;
+    if ((getReassignCategoryMethod = FinanceServiceGrpc.getReassignCategoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getReassignCategoryMethod = FinanceServiceGrpc.getReassignCategoryMethod) == null) {
+          FinanceServiceGrpc.getReassignCategoryMethod = getReassignCategoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ReassignCategoryRequest, finance.v1.Finance.ReassignCategoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ReassignCategory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ReassignCategoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ReassignCategoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ReassignCategory"))
+              .build();
+        }
+      }
+    }
+    return getReassignCategoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.PreviewAccountMoveRequest,
+      finance.v1.Finance.PreviewAccountMoveResponse> getPreviewAccountMoveMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "PreviewAccountMove",
+      requestType = finance.v1.Finance.PreviewAccountMoveRequest.class,
+      responseType = finance.v1.Finance.PreviewAccountMoveResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.PreviewAccountMoveRequest,
+      finance.v1.Finance.PreviewAccountMoveResponse> getPreviewAccountMoveMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.PreviewAccountMoveRequest, finance.v1.Finance.PreviewAccountMoveResponse> getPreviewAccountMoveMethod;
+    if ((getPreviewAccountMoveMethod = FinanceServiceGrpc.getPreviewAccountMoveMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getPreviewAccountMoveMethod = FinanceServiceGrpc.getPreviewAccountMoveMethod) == null) {
+          FinanceServiceGrpc.getPreviewAccountMoveMethod = getPreviewAccountMoveMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.PreviewAccountMoveRequest, finance.v1.Finance.PreviewAccountMoveResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "PreviewAccountMove"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.PreviewAccountMoveRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.PreviewAccountMoveResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("PreviewAccountMove"))
+              .build();
+        }
+      }
+    }
+    return getPreviewAccountMoveMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.MoveAccountsRequest,
+      finance.v1.Finance.MoveAccountsResponse> getMoveAccountsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "MoveAccounts",
+      requestType = finance.v1.Finance.MoveAccountsRequest.class,
+      responseType = finance.v1.Finance.MoveAccountsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.MoveAccountsRequest,
+      finance.v1.Finance.MoveAccountsResponse> getMoveAccountsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.MoveAccountsRequest, finance.v1.Finance.MoveAccountsResponse> getMoveAccountsMethod;
+    if ((getMoveAccountsMethod = FinanceServiceGrpc.getMoveAccountsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getMoveAccountsMethod = FinanceServiceGrpc.getMoveAccountsMethod) == null) {
+          FinanceServiceGrpc.getMoveAccountsMethod = getMoveAccountsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.MoveAccountsRequest, finance.v1.Finance.MoveAccountsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "MoveAccounts"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.MoveAccountsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.MoveAccountsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("MoveAccounts"))
+              .build();
+        }
+      }
+    }
+    return getMoveAccountsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CreateTransactionRequest,
+      finance.v1.Finance.CreateTransactionResponse> getCreateTransactionMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateTransaction",
+      requestType = finance.v1.Finance.CreateTransactionRequest.class,
+      responseType = finance.v1.Finance.CreateTransactionResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CreateTransactionRequest,
+      finance.v1.Finance.CreateTransactionResponse> getCreateTransactionMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CreateTransactionRequest, finance.v1.Finance.CreateTransactionResponse> getCreateTransactionMethod;
+    if ((getCreateTransactionMethod = FinanceServiceGrpc.getCreateTransactionMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCreateTransactionMethod = FinanceServiceGrpc.getCreateTransactionMethod) == null) {
+          FinanceServiceGrpc.getCreateTransactionMethod = getCreateTransactionMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CreateTransactionRequest, finance.v1.Finance.CreateTransactionResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateTransaction"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateTransactionRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateTransactionResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CreateTransaction"))
+              .build();
+        }
+      }
+    }
+    return getCreateTransactionMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UpdateTransactionRequest,
+      finance.v1.Finance.UpdateTransactionResponse> getUpdateTransactionMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateTransaction",
+      requestType = finance.v1.Finance.UpdateTransactionRequest.class,
+      responseType = finance.v1.Finance.UpdateTransactionResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UpdateTransactionRequest,
+      finance.v1.Finance.UpdateTransactionResponse> getUpdateTransactionMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UpdateTransactionRequest, finance.v1.Finance.UpdateTransactionResponse> getUpdateTransactionMethod;
+    if ((getUpdateTransactionMethod = FinanceServiceGrpc.getUpdateTransactionMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUpdateTransactionMethod = FinanceServiceGrpc.getUpdateTransactionMethod) == null) {
+          FinanceServiceGrpc.getUpdateTransactionMethod = getUpdateTransactionMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UpdateTransactionRequest, finance.v1.Finance.UpdateTransactionResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UpdateTransaction"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateTransactionRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateTransactionResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UpdateTransaction"))
+              .build();
+        }
+      }
+    }
+    return getUpdateTransactionMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.DeleteTransactionRequest,
+      finance.v1.Finance.DeleteTransactionResponse> getDeleteTransactionMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteTransaction",
+      requestType = finance.v1.Finance.DeleteTransactionRequest.class,
+      responseType = finance.v1.Finance.DeleteTransactionResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.DeleteTransactionRequest,
+      finance.v1.Finance.DeleteTransactionResponse> getDeleteTransactionMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.DeleteTransactionRequest, finance.v1.Finance.DeleteTransactionResponse> getDeleteTransactionMethod;
+    if ((getDeleteTransactionMethod = FinanceServiceGrpc.getDeleteTransactionMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getDeleteTransactionMethod = FinanceServiceGrpc.getDeleteTransactionMethod) == null) {
+          FinanceServiceGrpc.getDeleteTransactionMethod = getDeleteTransactionMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.DeleteTransactionRequest, finance.v1.Finance.DeleteTransactionResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteTransaction"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteTransactionRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteTransactionResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("DeleteTransaction"))
+              .build();
+        }
+      }
+    }
+    return getDeleteTransactionMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UndoDeleteTransactionRequest,
+      finance.v1.Finance.UndoDeleteTransactionResponse> getUndoDeleteTransactionMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UndoDeleteTransaction",
+      requestType = finance.v1.Finance.UndoDeleteTransactionRequest.class,
+      responseType = finance.v1.Finance.UndoDeleteTransactionResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UndoDeleteTransactionRequest,
+      finance.v1.Finance.UndoDeleteTransactionResponse> getUndoDeleteTransactionMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UndoDeleteTransactionRequest, finance.v1.Finance.UndoDeleteTransactionResponse> getUndoDeleteTransactionMethod;
+    if ((getUndoDeleteTransactionMethod = FinanceServiceGrpc.getUndoDeleteTransactionMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUndoDeleteTransactionMethod = FinanceServiceGrpc.getUndoDeleteTransactionMethod) == null) {
+          FinanceServiceGrpc.getUndoDeleteTransactionMethod = getUndoDeleteTransactionMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UndoDeleteTransactionRequest, finance.v1.Finance.UndoDeleteTransactionResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UndoDeleteTransaction"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoDeleteTransactionRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoDeleteTransactionResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UndoDeleteTransaction"))
+              .build();
+        }
+      }
+    }
+    return getUndoDeleteTransactionMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CompleteTransactionRequest,
+      finance.v1.Finance.CompleteTransactionResponse> getCompleteTransactionMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CompleteTransaction",
+      requestType = finance.v1.Finance.CompleteTransactionRequest.class,
+      responseType = finance.v1.Finance.CompleteTransactionResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CompleteTransactionRequest,
+      finance.v1.Finance.CompleteTransactionResponse> getCompleteTransactionMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CompleteTransactionRequest, finance.v1.Finance.CompleteTransactionResponse> getCompleteTransactionMethod;
+    if ((getCompleteTransactionMethod = FinanceServiceGrpc.getCompleteTransactionMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCompleteTransactionMethod = FinanceServiceGrpc.getCompleteTransactionMethod) == null) {
+          FinanceServiceGrpc.getCompleteTransactionMethod = getCompleteTransactionMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CompleteTransactionRequest, finance.v1.Finance.CompleteTransactionResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CompleteTransaction"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CompleteTransactionRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CompleteTransactionResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CompleteTransaction"))
+              .build();
+        }
+      }
+    }
+    return getCompleteTransactionMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CreateRefundRequest,
+      finance.v1.Finance.CreateRefundResponse> getCreateRefundMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateRefund",
+      requestType = finance.v1.Finance.CreateRefundRequest.class,
+      responseType = finance.v1.Finance.CreateRefundResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CreateRefundRequest,
+      finance.v1.Finance.CreateRefundResponse> getCreateRefundMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CreateRefundRequest, finance.v1.Finance.CreateRefundResponse> getCreateRefundMethod;
+    if ((getCreateRefundMethod = FinanceServiceGrpc.getCreateRefundMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCreateRefundMethod = FinanceServiceGrpc.getCreateRefundMethod) == null) {
+          FinanceServiceGrpc.getCreateRefundMethod = getCreateRefundMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CreateRefundRequest, finance.v1.Finance.CreateRefundResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateRefund"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateRefundRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateRefundResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CreateRefund"))
+              .build();
+        }
+      }
+    }
+    return getCreateRefundMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CreateTransferRequest,
+      finance.v1.Finance.CreateTransferResponse> getCreateTransferMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateTransfer",
+      requestType = finance.v1.Finance.CreateTransferRequest.class,
+      responseType = finance.v1.Finance.CreateTransferResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CreateTransferRequest,
+      finance.v1.Finance.CreateTransferResponse> getCreateTransferMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CreateTransferRequest, finance.v1.Finance.CreateTransferResponse> getCreateTransferMethod;
+    if ((getCreateTransferMethod = FinanceServiceGrpc.getCreateTransferMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCreateTransferMethod = FinanceServiceGrpc.getCreateTransferMethod) == null) {
+          FinanceServiceGrpc.getCreateTransferMethod = getCreateTransferMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CreateTransferRequest, finance.v1.Finance.CreateTransferResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateTransfer"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateTransferRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateTransferResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CreateTransfer"))
+              .build();
+        }
+      }
+    }
+    return getCreateTransferMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UpdateTransferRequest,
+      finance.v1.Finance.UpdateTransferResponse> getUpdateTransferMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateTransfer",
+      requestType = finance.v1.Finance.UpdateTransferRequest.class,
+      responseType = finance.v1.Finance.UpdateTransferResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UpdateTransferRequest,
+      finance.v1.Finance.UpdateTransferResponse> getUpdateTransferMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UpdateTransferRequest, finance.v1.Finance.UpdateTransferResponse> getUpdateTransferMethod;
+    if ((getUpdateTransferMethod = FinanceServiceGrpc.getUpdateTransferMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUpdateTransferMethod = FinanceServiceGrpc.getUpdateTransferMethod) == null) {
+          FinanceServiceGrpc.getUpdateTransferMethod = getUpdateTransferMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UpdateTransferRequest, finance.v1.Finance.UpdateTransferResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UpdateTransfer"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateTransferRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateTransferResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UpdateTransfer"))
+              .build();
+        }
+      }
+    }
+    return getUpdateTransferMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.DeleteTransferRequest,
+      finance.v1.Finance.DeleteTransferResponse> getDeleteTransferMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteTransfer",
+      requestType = finance.v1.Finance.DeleteTransferRequest.class,
+      responseType = finance.v1.Finance.DeleteTransferResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.DeleteTransferRequest,
+      finance.v1.Finance.DeleteTransferResponse> getDeleteTransferMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.DeleteTransferRequest, finance.v1.Finance.DeleteTransferResponse> getDeleteTransferMethod;
+    if ((getDeleteTransferMethod = FinanceServiceGrpc.getDeleteTransferMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getDeleteTransferMethod = FinanceServiceGrpc.getDeleteTransferMethod) == null) {
+          FinanceServiceGrpc.getDeleteTransferMethod = getDeleteTransferMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.DeleteTransferRequest, finance.v1.Finance.DeleteTransferResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteTransfer"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteTransferRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteTransferResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("DeleteTransfer"))
+              .build();
+        }
+      }
+    }
+    return getDeleteTransferMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UndoDeleteTransferRequest,
+      finance.v1.Finance.UndoDeleteTransferResponse> getUndoDeleteTransferMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UndoDeleteTransfer",
+      requestType = finance.v1.Finance.UndoDeleteTransferRequest.class,
+      responseType = finance.v1.Finance.UndoDeleteTransferResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UndoDeleteTransferRequest,
+      finance.v1.Finance.UndoDeleteTransferResponse> getUndoDeleteTransferMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UndoDeleteTransferRequest, finance.v1.Finance.UndoDeleteTransferResponse> getUndoDeleteTransferMethod;
+    if ((getUndoDeleteTransferMethod = FinanceServiceGrpc.getUndoDeleteTransferMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUndoDeleteTransferMethod = FinanceServiceGrpc.getUndoDeleteTransferMethod) == null) {
+          FinanceServiceGrpc.getUndoDeleteTransferMethod = getUndoDeleteTransferMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UndoDeleteTransferRequest, finance.v1.Finance.UndoDeleteTransferResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UndoDeleteTransfer"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoDeleteTransferRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoDeleteTransferResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UndoDeleteTransfer"))
+              .build();
+        }
+      }
+    }
+    return getUndoDeleteTransferMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.SetWorkspaceBudgetRequest,
+      finance.v1.Finance.SetWorkspaceBudgetResponse> getSetWorkspaceBudgetMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetWorkspaceBudget",
+      requestType = finance.v1.Finance.SetWorkspaceBudgetRequest.class,
+      responseType = finance.v1.Finance.SetWorkspaceBudgetResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.SetWorkspaceBudgetRequest,
+      finance.v1.Finance.SetWorkspaceBudgetResponse> getSetWorkspaceBudgetMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.SetWorkspaceBudgetRequest, finance.v1.Finance.SetWorkspaceBudgetResponse> getSetWorkspaceBudgetMethod;
+    if ((getSetWorkspaceBudgetMethod = FinanceServiceGrpc.getSetWorkspaceBudgetMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getSetWorkspaceBudgetMethod = FinanceServiceGrpc.getSetWorkspaceBudgetMethod) == null) {
+          FinanceServiceGrpc.getSetWorkspaceBudgetMethod = getSetWorkspaceBudgetMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.SetWorkspaceBudgetRequest, finance.v1.Finance.SetWorkspaceBudgetResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetWorkspaceBudget"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetWorkspaceBudgetRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetWorkspaceBudgetResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("SetWorkspaceBudget"))
+              .build();
+        }
+      }
+    }
+    return getSetWorkspaceBudgetMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.SetCategoryBudgetRequest,
+      finance.v1.Finance.SetCategoryBudgetResponse> getSetCategoryBudgetMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetCategoryBudget",
+      requestType = finance.v1.Finance.SetCategoryBudgetRequest.class,
+      responseType = finance.v1.Finance.SetCategoryBudgetResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.SetCategoryBudgetRequest,
+      finance.v1.Finance.SetCategoryBudgetResponse> getSetCategoryBudgetMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.SetCategoryBudgetRequest, finance.v1.Finance.SetCategoryBudgetResponse> getSetCategoryBudgetMethod;
+    if ((getSetCategoryBudgetMethod = FinanceServiceGrpc.getSetCategoryBudgetMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getSetCategoryBudgetMethod = FinanceServiceGrpc.getSetCategoryBudgetMethod) == null) {
+          FinanceServiceGrpc.getSetCategoryBudgetMethod = getSetCategoryBudgetMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.SetCategoryBudgetRequest, finance.v1.Finance.SetCategoryBudgetResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetCategoryBudget"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetCategoryBudgetRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetCategoryBudgetResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("SetCategoryBudget"))
+              .build();
+        }
+      }
+    }
+    return getSetCategoryBudgetMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ClearBudgetRequest,
+      finance.v1.Finance.ClearBudgetResponse> getClearBudgetMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ClearBudget",
+      requestType = finance.v1.Finance.ClearBudgetRequest.class,
+      responseType = finance.v1.Finance.ClearBudgetResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ClearBudgetRequest,
+      finance.v1.Finance.ClearBudgetResponse> getClearBudgetMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ClearBudgetRequest, finance.v1.Finance.ClearBudgetResponse> getClearBudgetMethod;
+    if ((getClearBudgetMethod = FinanceServiceGrpc.getClearBudgetMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getClearBudgetMethod = FinanceServiceGrpc.getClearBudgetMethod) == null) {
+          FinanceServiceGrpc.getClearBudgetMethod = getClearBudgetMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ClearBudgetRequest, finance.v1.Finance.ClearBudgetResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ClearBudget"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ClearBudgetRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ClearBudgetResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ClearBudget"))
+              .build();
+        }
+      }
+    }
+    return getClearBudgetMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CreateDebtRequest,
+      finance.v1.Finance.CreateDebtResponse> getCreateDebtMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateDebt",
+      requestType = finance.v1.Finance.CreateDebtRequest.class,
+      responseType = finance.v1.Finance.CreateDebtResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CreateDebtRequest,
+      finance.v1.Finance.CreateDebtResponse> getCreateDebtMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CreateDebtRequest, finance.v1.Finance.CreateDebtResponse> getCreateDebtMethod;
+    if ((getCreateDebtMethod = FinanceServiceGrpc.getCreateDebtMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCreateDebtMethod = FinanceServiceGrpc.getCreateDebtMethod) == null) {
+          FinanceServiceGrpc.getCreateDebtMethod = getCreateDebtMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CreateDebtRequest, finance.v1.Finance.CreateDebtResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateDebt"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateDebtRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateDebtResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CreateDebt"))
+              .build();
+        }
+      }
+    }
+    return getCreateDebtMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UpdateDebtRequest,
+      finance.v1.Finance.UpdateDebtResponse> getUpdateDebtMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateDebt",
+      requestType = finance.v1.Finance.UpdateDebtRequest.class,
+      responseType = finance.v1.Finance.UpdateDebtResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UpdateDebtRequest,
+      finance.v1.Finance.UpdateDebtResponse> getUpdateDebtMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UpdateDebtRequest, finance.v1.Finance.UpdateDebtResponse> getUpdateDebtMethod;
+    if ((getUpdateDebtMethod = FinanceServiceGrpc.getUpdateDebtMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUpdateDebtMethod = FinanceServiceGrpc.getUpdateDebtMethod) == null) {
+          FinanceServiceGrpc.getUpdateDebtMethod = getUpdateDebtMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UpdateDebtRequest, finance.v1.Finance.UpdateDebtResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UpdateDebt"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateDebtRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateDebtResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UpdateDebt"))
+              .build();
+        }
+      }
+    }
+    return getUpdateDebtMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.VoidDebtRequest,
+      finance.v1.Finance.VoidDebtResponse> getVoidDebtMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "VoidDebt",
+      requestType = finance.v1.Finance.VoidDebtRequest.class,
+      responseType = finance.v1.Finance.VoidDebtResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.VoidDebtRequest,
+      finance.v1.Finance.VoidDebtResponse> getVoidDebtMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.VoidDebtRequest, finance.v1.Finance.VoidDebtResponse> getVoidDebtMethod;
+    if ((getVoidDebtMethod = FinanceServiceGrpc.getVoidDebtMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getVoidDebtMethod = FinanceServiceGrpc.getVoidDebtMethod) == null) {
+          FinanceServiceGrpc.getVoidDebtMethod = getVoidDebtMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.VoidDebtRequest, finance.v1.Finance.VoidDebtResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "VoidDebt"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.VoidDebtRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.VoidDebtResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("VoidDebt"))
+              .build();
+        }
+      }
+    }
+    return getVoidDebtMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UndoVoidDebtRequest,
+      finance.v1.Finance.UndoVoidDebtResponse> getUndoVoidDebtMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UndoVoidDebt",
+      requestType = finance.v1.Finance.UndoVoidDebtRequest.class,
+      responseType = finance.v1.Finance.UndoVoidDebtResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UndoVoidDebtRequest,
+      finance.v1.Finance.UndoVoidDebtResponse> getUndoVoidDebtMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UndoVoidDebtRequest, finance.v1.Finance.UndoVoidDebtResponse> getUndoVoidDebtMethod;
+    if ((getUndoVoidDebtMethod = FinanceServiceGrpc.getUndoVoidDebtMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUndoVoidDebtMethod = FinanceServiceGrpc.getUndoVoidDebtMethod) == null) {
+          FinanceServiceGrpc.getUndoVoidDebtMethod = getUndoVoidDebtMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UndoVoidDebtRequest, finance.v1.Finance.UndoVoidDebtResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UndoVoidDebt"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoVoidDebtRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoVoidDebtResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UndoVoidDebt"))
+              .build();
+        }
+      }
+    }
+    return getUndoVoidDebtMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.RecordDebtPaymentRequest,
+      finance.v1.Finance.RecordDebtPaymentResponse> getRecordDebtPaymentMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RecordDebtPayment",
+      requestType = finance.v1.Finance.RecordDebtPaymentRequest.class,
+      responseType = finance.v1.Finance.RecordDebtPaymentResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.RecordDebtPaymentRequest,
+      finance.v1.Finance.RecordDebtPaymentResponse> getRecordDebtPaymentMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.RecordDebtPaymentRequest, finance.v1.Finance.RecordDebtPaymentResponse> getRecordDebtPaymentMethod;
+    if ((getRecordDebtPaymentMethod = FinanceServiceGrpc.getRecordDebtPaymentMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getRecordDebtPaymentMethod = FinanceServiceGrpc.getRecordDebtPaymentMethod) == null) {
+          FinanceServiceGrpc.getRecordDebtPaymentMethod = getRecordDebtPaymentMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.RecordDebtPaymentRequest, finance.v1.Finance.RecordDebtPaymentResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RecordDebtPayment"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RecordDebtPaymentRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RecordDebtPaymentResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("RecordDebtPayment"))
+              .build();
+        }
+      }
+    }
+    return getRecordDebtPaymentMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.VoidDebtPaymentRequest,
+      finance.v1.Finance.VoidDebtPaymentResponse> getVoidDebtPaymentMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "VoidDebtPayment",
+      requestType = finance.v1.Finance.VoidDebtPaymentRequest.class,
+      responseType = finance.v1.Finance.VoidDebtPaymentResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.VoidDebtPaymentRequest,
+      finance.v1.Finance.VoidDebtPaymentResponse> getVoidDebtPaymentMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.VoidDebtPaymentRequest, finance.v1.Finance.VoidDebtPaymentResponse> getVoidDebtPaymentMethod;
+    if ((getVoidDebtPaymentMethod = FinanceServiceGrpc.getVoidDebtPaymentMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getVoidDebtPaymentMethod = FinanceServiceGrpc.getVoidDebtPaymentMethod) == null) {
+          FinanceServiceGrpc.getVoidDebtPaymentMethod = getVoidDebtPaymentMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.VoidDebtPaymentRequest, finance.v1.Finance.VoidDebtPaymentResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "VoidDebtPayment"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.VoidDebtPaymentRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.VoidDebtPaymentResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("VoidDebtPayment"))
+              .build();
+        }
+      }
+    }
+    return getVoidDebtPaymentMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UndoVoidDebtPaymentRequest,
+      finance.v1.Finance.UndoVoidDebtPaymentResponse> getUndoVoidDebtPaymentMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UndoVoidDebtPayment",
+      requestType = finance.v1.Finance.UndoVoidDebtPaymentRequest.class,
+      responseType = finance.v1.Finance.UndoVoidDebtPaymentResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UndoVoidDebtPaymentRequest,
+      finance.v1.Finance.UndoVoidDebtPaymentResponse> getUndoVoidDebtPaymentMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UndoVoidDebtPaymentRequest, finance.v1.Finance.UndoVoidDebtPaymentResponse> getUndoVoidDebtPaymentMethod;
+    if ((getUndoVoidDebtPaymentMethod = FinanceServiceGrpc.getUndoVoidDebtPaymentMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUndoVoidDebtPaymentMethod = FinanceServiceGrpc.getUndoVoidDebtPaymentMethod) == null) {
+          FinanceServiceGrpc.getUndoVoidDebtPaymentMethod = getUndoVoidDebtPaymentMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UndoVoidDebtPaymentRequest, finance.v1.Finance.UndoVoidDebtPaymentResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UndoVoidDebtPayment"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoVoidDebtPaymentRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoVoidDebtPaymentResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UndoVoidDebtPayment"))
+              .build();
+        }
+      }
+    }
+    return getUndoVoidDebtPaymentMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.AdjustDebtRequest,
+      finance.v1.Finance.AdjustDebtResponse> getAdjustDebtMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "AdjustDebt",
+      requestType = finance.v1.Finance.AdjustDebtRequest.class,
+      responseType = finance.v1.Finance.AdjustDebtResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.AdjustDebtRequest,
+      finance.v1.Finance.AdjustDebtResponse> getAdjustDebtMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.AdjustDebtRequest, finance.v1.Finance.AdjustDebtResponse> getAdjustDebtMethod;
+    if ((getAdjustDebtMethod = FinanceServiceGrpc.getAdjustDebtMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getAdjustDebtMethod = FinanceServiceGrpc.getAdjustDebtMethod) == null) {
+          FinanceServiceGrpc.getAdjustDebtMethod = getAdjustDebtMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.AdjustDebtRequest, finance.v1.Finance.AdjustDebtResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "AdjustDebt"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.AdjustDebtRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.AdjustDebtResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("AdjustDebt"))
+              .build();
+        }
+      }
+    }
+    return getAdjustDebtMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CreateSavingsGoalRequest,
+      finance.v1.Finance.CreateSavingsGoalResponse> getCreateSavingsGoalMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateSavingsGoal",
+      requestType = finance.v1.Finance.CreateSavingsGoalRequest.class,
+      responseType = finance.v1.Finance.CreateSavingsGoalResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CreateSavingsGoalRequest,
+      finance.v1.Finance.CreateSavingsGoalResponse> getCreateSavingsGoalMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CreateSavingsGoalRequest, finance.v1.Finance.CreateSavingsGoalResponse> getCreateSavingsGoalMethod;
+    if ((getCreateSavingsGoalMethod = FinanceServiceGrpc.getCreateSavingsGoalMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCreateSavingsGoalMethod = FinanceServiceGrpc.getCreateSavingsGoalMethod) == null) {
+          FinanceServiceGrpc.getCreateSavingsGoalMethod = getCreateSavingsGoalMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CreateSavingsGoalRequest, finance.v1.Finance.CreateSavingsGoalResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateSavingsGoal"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateSavingsGoalRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateSavingsGoalResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CreateSavingsGoal"))
+              .build();
+        }
+      }
+    }
+    return getCreateSavingsGoalMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UpdateSavingsGoalRequest,
+      finance.v1.Finance.UpdateSavingsGoalResponse> getUpdateSavingsGoalMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateSavingsGoal",
+      requestType = finance.v1.Finance.UpdateSavingsGoalRequest.class,
+      responseType = finance.v1.Finance.UpdateSavingsGoalResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UpdateSavingsGoalRequest,
+      finance.v1.Finance.UpdateSavingsGoalResponse> getUpdateSavingsGoalMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UpdateSavingsGoalRequest, finance.v1.Finance.UpdateSavingsGoalResponse> getUpdateSavingsGoalMethod;
+    if ((getUpdateSavingsGoalMethod = FinanceServiceGrpc.getUpdateSavingsGoalMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUpdateSavingsGoalMethod = FinanceServiceGrpc.getUpdateSavingsGoalMethod) == null) {
+          FinanceServiceGrpc.getUpdateSavingsGoalMethod = getUpdateSavingsGoalMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UpdateSavingsGoalRequest, finance.v1.Finance.UpdateSavingsGoalResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UpdateSavingsGoal"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateSavingsGoalRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateSavingsGoalResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UpdateSavingsGoal"))
+              .build();
+        }
+      }
+    }
+    return getUpdateSavingsGoalMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.SetSavingsGoalAccessRequest,
+      finance.v1.Finance.SetSavingsGoalAccessResponse> getSetSavingsGoalAccessMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetSavingsGoalAccess",
+      requestType = finance.v1.Finance.SetSavingsGoalAccessRequest.class,
+      responseType = finance.v1.Finance.SetSavingsGoalAccessResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.SetSavingsGoalAccessRequest,
+      finance.v1.Finance.SetSavingsGoalAccessResponse> getSetSavingsGoalAccessMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.SetSavingsGoalAccessRequest, finance.v1.Finance.SetSavingsGoalAccessResponse> getSetSavingsGoalAccessMethod;
+    if ((getSetSavingsGoalAccessMethod = FinanceServiceGrpc.getSetSavingsGoalAccessMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getSetSavingsGoalAccessMethod = FinanceServiceGrpc.getSetSavingsGoalAccessMethod) == null) {
+          FinanceServiceGrpc.getSetSavingsGoalAccessMethod = getSetSavingsGoalAccessMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.SetSavingsGoalAccessRequest, finance.v1.Finance.SetSavingsGoalAccessResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetSavingsGoalAccess"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetSavingsGoalAccessRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetSavingsGoalAccessResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("SetSavingsGoalAccess"))
+              .build();
+        }
+      }
+    }
+    return getSetSavingsGoalAccessMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveSavingsGoalRequest,
+      finance.v1.Finance.ArchiveSavingsGoalResponse> getArchiveSavingsGoalMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ArchiveSavingsGoal",
+      requestType = finance.v1.Finance.ArchiveSavingsGoalRequest.class,
+      responseType = finance.v1.Finance.ArchiveSavingsGoalResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveSavingsGoalRequest,
+      finance.v1.Finance.ArchiveSavingsGoalResponse> getArchiveSavingsGoalMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveSavingsGoalRequest, finance.v1.Finance.ArchiveSavingsGoalResponse> getArchiveSavingsGoalMethod;
+    if ((getArchiveSavingsGoalMethod = FinanceServiceGrpc.getArchiveSavingsGoalMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getArchiveSavingsGoalMethod = FinanceServiceGrpc.getArchiveSavingsGoalMethod) == null) {
+          FinanceServiceGrpc.getArchiveSavingsGoalMethod = getArchiveSavingsGoalMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ArchiveSavingsGoalRequest, finance.v1.Finance.ArchiveSavingsGoalResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ArchiveSavingsGoal"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ArchiveSavingsGoalRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ArchiveSavingsGoalResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ArchiveSavingsGoal"))
+              .build();
+        }
+      }
+    }
+    return getArchiveSavingsGoalMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.RestoreSavingsGoalRequest,
+      finance.v1.Finance.RestoreSavingsGoalResponse> getRestoreSavingsGoalMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RestoreSavingsGoal",
+      requestType = finance.v1.Finance.RestoreSavingsGoalRequest.class,
+      responseType = finance.v1.Finance.RestoreSavingsGoalResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.RestoreSavingsGoalRequest,
+      finance.v1.Finance.RestoreSavingsGoalResponse> getRestoreSavingsGoalMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.RestoreSavingsGoalRequest, finance.v1.Finance.RestoreSavingsGoalResponse> getRestoreSavingsGoalMethod;
+    if ((getRestoreSavingsGoalMethod = FinanceServiceGrpc.getRestoreSavingsGoalMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getRestoreSavingsGoalMethod = FinanceServiceGrpc.getRestoreSavingsGoalMethod) == null) {
+          FinanceServiceGrpc.getRestoreSavingsGoalMethod = getRestoreSavingsGoalMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.RestoreSavingsGoalRequest, finance.v1.Finance.RestoreSavingsGoalResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RestoreSavingsGoal"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RestoreSavingsGoalRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RestoreSavingsGoalResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("RestoreSavingsGoal"))
+              .build();
+        }
+      }
+    }
+    return getRestoreSavingsGoalMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.AddSavingsContributionRequest,
+      finance.v1.Finance.AddSavingsContributionResponse> getAddSavingsContributionMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "AddSavingsContribution",
+      requestType = finance.v1.Finance.AddSavingsContributionRequest.class,
+      responseType = finance.v1.Finance.AddSavingsContributionResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.AddSavingsContributionRequest,
+      finance.v1.Finance.AddSavingsContributionResponse> getAddSavingsContributionMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.AddSavingsContributionRequest, finance.v1.Finance.AddSavingsContributionResponse> getAddSavingsContributionMethod;
+    if ((getAddSavingsContributionMethod = FinanceServiceGrpc.getAddSavingsContributionMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getAddSavingsContributionMethod = FinanceServiceGrpc.getAddSavingsContributionMethod) == null) {
+          FinanceServiceGrpc.getAddSavingsContributionMethod = getAddSavingsContributionMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.AddSavingsContributionRequest, finance.v1.Finance.AddSavingsContributionResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "AddSavingsContribution"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.AddSavingsContributionRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.AddSavingsContributionResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("AddSavingsContribution"))
+              .build();
+        }
+      }
+    }
+    return getAddSavingsContributionMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.WithdrawSavingsRequest,
+      finance.v1.Finance.WithdrawSavingsResponse> getWithdrawSavingsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "WithdrawSavings",
+      requestType = finance.v1.Finance.WithdrawSavingsRequest.class,
+      responseType = finance.v1.Finance.WithdrawSavingsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.WithdrawSavingsRequest,
+      finance.v1.Finance.WithdrawSavingsResponse> getWithdrawSavingsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.WithdrawSavingsRequest, finance.v1.Finance.WithdrawSavingsResponse> getWithdrawSavingsMethod;
+    if ((getWithdrawSavingsMethod = FinanceServiceGrpc.getWithdrawSavingsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getWithdrawSavingsMethod = FinanceServiceGrpc.getWithdrawSavingsMethod) == null) {
+          FinanceServiceGrpc.getWithdrawSavingsMethod = getWithdrawSavingsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.WithdrawSavingsRequest, finance.v1.Finance.WithdrawSavingsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "WithdrawSavings"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.WithdrawSavingsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.WithdrawSavingsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("WithdrawSavings"))
+              .build();
+        }
+      }
+    }
+    return getWithdrawSavingsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UpdateSettingsRequest,
+      finance.v1.Finance.UpdateSettingsResponse> getUpdateSettingsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateSettings",
+      requestType = finance.v1.Finance.UpdateSettingsRequest.class,
+      responseType = finance.v1.Finance.UpdateSettingsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UpdateSettingsRequest,
+      finance.v1.Finance.UpdateSettingsResponse> getUpdateSettingsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UpdateSettingsRequest, finance.v1.Finance.UpdateSettingsResponse> getUpdateSettingsMethod;
+    if ((getUpdateSettingsMethod = FinanceServiceGrpc.getUpdateSettingsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUpdateSettingsMethod = FinanceServiceGrpc.getUpdateSettingsMethod) == null) {
+          FinanceServiceGrpc.getUpdateSettingsMethod = getUpdateSettingsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UpdateSettingsRequest, finance.v1.Finance.UpdateSettingsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UpdateSettings"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateSettingsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateSettingsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UpdateSettings"))
+              .build();
+        }
+      }
+    }
+    return getUpdateSettingsMethod;
+  }
+
+  /**
+   * Creates a new async stub that supports all call types for the service
+   */
+  public static FinanceServiceStub newStub(io.grpc.Channel channel) {
+    io.grpc.stub.AbstractStub.StubFactory<FinanceServiceStub> factory =
+      new io.grpc.stub.AbstractStub.StubFactory<FinanceServiceStub>() {
+        @java.lang.Override
+        public FinanceServiceStub newStub(io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+          return new FinanceServiceStub(channel, callOptions);
+        }
+      };
+    return FinanceServiceStub.newStub(factory, channel);
+  }
+
+  /**
+   * Creates a new blocking-style stub that supports unary and streaming output calls on the service
+   */
+  public static FinanceServiceBlockingStub newBlockingStub(
+      io.grpc.Channel channel) {
+    io.grpc.stub.AbstractStub.StubFactory<FinanceServiceBlockingStub> factory =
+      new io.grpc.stub.AbstractStub.StubFactory<FinanceServiceBlockingStub>() {
+        @java.lang.Override
+        public FinanceServiceBlockingStub newStub(io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+          return new FinanceServiceBlockingStub(channel, callOptions);
+        }
+      };
+    return FinanceServiceBlockingStub.newStub(factory, channel);
+  }
+
+  /**
+   * Creates a new ListenableFuture-style stub that supports unary calls on the service
+   */
+  public static FinanceServiceFutureStub newFutureStub(
+      io.grpc.Channel channel) {
+    io.grpc.stub.AbstractStub.StubFactory<FinanceServiceFutureStub> factory =
+      new io.grpc.stub.AbstractStub.StubFactory<FinanceServiceFutureStub>() {
+        @java.lang.Override
+        public FinanceServiceFutureStub newStub(io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+          return new FinanceServiceFutureStub(channel, callOptions);
+        }
+      };
+    return FinanceServiceFutureStub.newStub(factory, channel);
+  }
+
+  /**
+   * <pre>
+   * FinanceService keeps the money of a workspace (personal or family): accounts, categories, transactions,
+   * transfers, budgets, debts and the reports on them. Every request names a workspace_id; the service checks the
+   * membership with the workspace service and then the access of the caller to each account. Amounts are int64 minor
+   * units of the currency of their account (the gateway sends int64 as a string); amounts of different currencies are
+   * never added. Balances are never stored: they come from immutable ledger entries.
+   * Safety contract of the writes: every create carries a required idempotency_key (a UUID); every update carries a
+   * required expected_version (ABORTED when stale); void, delete, archive and restore are idempotent by state; undo is
+   * accepted only inside the server-side grace period.
+   * </pre>
+   */
+  public interface AsyncService {
+
+    /**
+     * <pre>
+     * ListAccounts lists the accounts the caller can access, balances computed from the ledger. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listAccounts(finance.v1.Finance.ListAccountsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListAccountsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListAccountsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetAccount returns one account with its balance, opening balance and what the caller may do on it. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getAccount(finance.v1.Finance.GetAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetAccountResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetAccountMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetAccountSummary returns the income, expense, net, transfers and adjustments of an account in a month (transfers are never income or expense). Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getAccountSummary(finance.v1.Finance.GetAccountSummaryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetAccountSummaryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetAccountSummaryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListAccountEntries lists the ledger history of one account, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listAccountEntries(finance.v1.Finance.ListAccountEntriesRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListAccountEntriesResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListAccountEntriesMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListAccountAccess lists who may use a private or restricted account (its owner and managers only). Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listAccountAccess(finance.v1.Finance.ListAccountAccessRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListAccountAccessResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListAccountAccessMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListCategories lists the categories, archived ones on request. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listCategories(finance.v1.Finance.ListCategoriesRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListCategoriesResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListCategoriesMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listTransactions(finance.v1.Finance.ListTransactionsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListTransactionsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetTransaction returns one transaction with its splits. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getTransaction(finance.v1.Finance.GetTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetTransactionResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetTransactionMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListRefunds lists the refunds of one purchase. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listRefunds(finance.v1.Finance.ListRefundsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListRefundsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListRefundsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListBudgets returns the budgets in force in a month (effective-dated rules) with spent and remaining. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listBudgets(finance.v1.Finance.ListBudgetsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListBudgetsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListBudgetsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListBudgetHistory lists every budget rule of the workspace or of a category with its period. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listBudgetHistory(finance.v1.Finance.ListBudgetHistoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListBudgetHistoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListBudgetHistoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListDebts lists the debts the caller can access. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listDebts(finance.v1.Finance.ListDebtsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListDebtsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListDebtsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetDebt returns one debt with outstanding, paid, interest and fee totals. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getDebt(finance.v1.Finance.GetDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetDebtResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetDebtMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListDebtPayments lists the payments of a debt. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listDebtPayments(finance.v1.Finance.ListDebtPaymentsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListDebtPaymentsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListDebtPaymentsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetQuickAdd returns what the quick add needs: categories and accounts in the order of the caller's own usage. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getQuickAdd(finance.v1.Finance.GetQuickAddRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetQuickAddResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetQuickAddMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetDashboard returns the balances, income, expense, budget usage and (family) the family block of a month. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getDashboard(finance.v1.Finance.GetDashboardRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetDashboardResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetDashboardMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetReport returns the analysis, cash flow and trends of a range. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getReport(finance.v1.Finance.GetReportRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetReportResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetReportMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListSavingsGoals lists the savings goals the caller can see, with progress, pace and whether they are underfunded. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listSavingsGoals(finance.v1.Finance.ListSavingsGoalsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListSavingsGoalsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListSavingsGoalsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetSavingsGoal returns one goal with its allocations per account. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getSavingsGoal(finance.v1.Finance.GetSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetSavingsGoalMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListSavingsEntries lists the contributions and withdrawals of a goal or an account, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listSavingsEntries(finance.v1.Finance.ListSavingsEntriesRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListSavingsEntriesResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListSavingsEntriesMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetSavingsReport returns the savings analytics of a range: totals, net contribution per month, goals per pace, savings rate. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getSavingsReport(finance.v1.Finance.GetSavingsReportRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetSavingsReportResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetSavingsReportMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * StreamEvents is the realtime channel of a workspace: the first message is `ready`, then one message per change
+     * made by any device or member (`entity` says what changed, a hint only: no data travels, the client reads again
+     * through the normal calls) and a heartbeat every 25 seconds. The client reconnects when the stream ends and reads
+     * again after `ready`, since messages are not kept while it is disconnected. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void streamEvents(finance.v1.Finance.StreamEventsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.StreamEventsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getStreamEventsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetSettings returns the settings of the workspace. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getSettings(finance.v1.Finance.GetSettingsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetSettingsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetSettingsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateAccount creates an account; the opening balance is posted to the ledger. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void createAccount(finance.v1.Finance.CreateAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateAccountResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCreateAccountMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateAccount changes the name or limit of an account (never the opening balance). Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void updateAccount(finance.v1.Finance.UpdateAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateAccountResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateAccountMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * AdjustAccountBalance posts an adjustment so the balance equals the real balance, with a required reason. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void adjustAccountBalance(finance.v1.Finance.AdjustAccountBalanceRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.AdjustAccountBalanceResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getAdjustAccountBalanceMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetAccountAccess sets the visibility, include-in-overview and grants of an account. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void setAccountAccess(finance.v1.Finance.SetAccountAccessRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetAccountAccessResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetAccountAccessMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ArchiveAccount archives an account with a zero balance (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void archiveAccount(finance.v1.Finance.ArchiveAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveAccountResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getArchiveAccountMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RestoreAccount restores an archived account (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void restoreAccount(finance.v1.Finance.RestoreAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreAccountResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRestoreAccountMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteAccount deletes an account that never had an entry. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void deleteAccount(finance.v1.Finance.DeleteAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteAccountResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDeleteAccountMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateCategory creates a category. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void createCategory(finance.v1.Finance.CreateCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateCategoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCreateCategoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateCategory changes the name, icon or colour of a category. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void updateCategory(finance.v1.Finance.UpdateCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateCategoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateCategoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ArchiveCategory archives a category and ends its budget rule from the current month (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void archiveCategory(finance.v1.Finance.ArchiveCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveCategoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getArchiveCategoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RestoreCategory restores an archived category (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void restoreCategory(finance.v1.Finance.RestoreCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreCategoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRestoreCategoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteCategory deletes a category that was never used. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void deleteCategory(finance.v1.Finance.DeleteCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteCategoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDeleteCategoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ReassignCategory merges the splits of a category into another of the same kind. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void reassignCategory(finance.v1.Finance.ReassignCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ReassignCategoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getReassignCategoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * PreviewAccountMove reads what moving accounts to another workspace would do: the group that moves together, the
+     * blockers, the counts and the category plan. Writes nothing. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void previewAccountMove(finance.v1.Finance.PreviewAccountMoveRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.PreviewAccountMoveResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getPreviewAccountMoveMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * MoveAccounts moves accounts, with their whole history and the accounts linked to them, to another workspace of the
+     * caller. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void moveAccounts(finance.v1.Finance.MoveAccountsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.MoveAccountsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getMoveAccountsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateTransaction records an income or expense with splits. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void createTransaction(finance.v1.Finance.CreateTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateTransactionResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCreateTransactionMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateTransaction changes a transaction; a money-affecting change posts reversals and new entries. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void updateTransaction(finance.v1.Finance.UpdateTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateTransactionResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateTransactionMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void deleteTransaction(finance.v1.Finance.DeleteTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteTransactionResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDeleteTransactionMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoDeleteTransaction reposts a voided transaction within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void undoDeleteTransaction(finance.v1.Finance.UndoDeleteTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoDeleteTransactionResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUndoDeleteTransactionMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CompleteTransaction posts a planned transaction (idempotent by state). Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void completeTransaction(finance.v1.Finance.CompleteTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CompleteTransactionResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCompleteTransactionMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateRefund records a refund linked to an expense. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void createRefund(finance.v1.Finance.CreateRefundRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateRefundResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCreateRefundMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateTransfer moves money between two accounts, with an optional fee. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void createTransfer(finance.v1.Finance.CreateTransferRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateTransferResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCreateTransferMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateTransfer changes a transfer. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void updateTransfer(finance.v1.Finance.UpdateTransferRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateTransferResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateTransferMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteTransfer voids a transfer (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void deleteTransfer(finance.v1.Finance.DeleteTransferRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteTransferResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDeleteTransferMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoDeleteTransfer reposts a voided transfer within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void undoDeleteTransfer(finance.v1.Finance.UndoDeleteTransferRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoDeleteTransferResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUndoDeleteTransferMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetWorkspaceBudget sets the workspace budget from a month on (a new effective-dated rule). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void setWorkspaceBudget(finance.v1.Finance.SetWorkspaceBudgetRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetWorkspaceBudgetResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetWorkspaceBudgetMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetCategoryBudget sets a category budget from a month on (a new effective-dated rule). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void setCategoryBudget(finance.v1.Finance.SetCategoryBudgetRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetCategoryBudgetResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetCategoryBudgetMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ClearBudget ends a budget rule from a month on. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void clearBudget(finance.v1.Finance.ClearBudgetRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ClearBudgetResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getClearBudgetMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateDebt opens a lend or borrow debt and posts its ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void createDebt(finance.v1.Finance.CreateDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateDebtResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCreateDebtMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateDebt changes the counterparty, due date or note. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void updateDebt(finance.v1.Finance.UpdateDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateDebtResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateDebtMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * VoidDebt voids a debt without payments (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void voidDebt(finance.v1.Finance.VoidDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.VoidDebtResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getVoidDebtMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoVoidDebt reopens a voided debt within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void undoVoidDebt(finance.v1.Finance.UndoVoidDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoVoidDebtResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUndoVoidDebtMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordDebtPayment records a payment (principal + interest + fee). Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void recordDebtPayment(finance.v1.Finance.RecordDebtPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RecordDebtPaymentResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRecordDebtPaymentMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * VoidDebtPayment voids a payment (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void voidDebtPayment(finance.v1.Finance.VoidDebtPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.VoidDebtPaymentResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getVoidDebtPaymentMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoVoidDebtPayment reposts a voided payment within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void undoVoidDebtPayment(finance.v1.Finance.UndoVoidDebtPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoVoidDebtPaymentResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUndoVoidDebtPaymentMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * AdjustDebt adjusts the outstanding principal with a required reason, no cash movement. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void adjustDebt(finance.v1.Finance.AdjustDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.AdjustDebtResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getAdjustDebtMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateSavingsGoal creates a savings goal. A goal is not an account: it holds allocations of money that sits in real accounts. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void createSavingsGoal(finance.v1.Finance.CreateSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCreateSavingsGoalMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateSavingsGoal changes the name, note, target, target date, monthly amount or reminder day. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void updateSavingsGoal(finance.v1.Finance.UpdateSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateSavingsGoalMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetSavingsGoalAccess sets the visibility and the grants of a goal. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void setSavingsGoalAccess(finance.v1.Finance.SetSavingsGoalAccessRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetSavingsGoalAccessResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetSavingsGoalAccessMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ArchiveSavingsGoal archives a goal without allocation (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void archiveSavingsGoal(finance.v1.Finance.ArchiveSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getArchiveSavingsGoalMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RestoreSavingsGoal restores an archived goal (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void restoreSavingsGoal(finance.v1.Finance.RestoreSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRestoreSavingsGoalMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * AddSavingsContribution allocates money of an account to a goal; it moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void addSavingsContribution(finance.v1.Finance.AddSavingsContributionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.AddSavingsContributionResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getAddSavingsContributionMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void withdrawSavings(finance.v1.Finance.WithdrawSavingsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.WithdrawSavingsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getWithdrawSavingsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
+     * </pre>
+     */
+    default void updateSettings(finance.v1.Finance.UpdateSettingsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateSettingsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateSettingsMethod(), responseObserver);
+    }
+  }
+
+  /**
+   * Base class for the server implementation of the service FinanceService.
+   * <pre>
+   * FinanceService keeps the money of a workspace (personal or family): accounts, categories, transactions,
+   * transfers, budgets, debts and the reports on them. Every request names a workspace_id; the service checks the
+   * membership with the workspace service and then the access of the caller to each account. Amounts are int64 minor
+   * units of the currency of their account (the gateway sends int64 as a string); amounts of different currencies are
+   * never added. Balances are never stored: they come from immutable ledger entries.
+   * Safety contract of the writes: every create carries a required idempotency_key (a UUID); every update carries a
+   * required expected_version (ABORTED when stale); void, delete, archive and restore are idempotent by state; undo is
+   * accepted only inside the server-side grace period.
+   * </pre>
+   */
+  public static abstract class FinanceServiceImplBase
+      implements io.grpc.BindableService, AsyncService {
+
+    @java.lang.Override public final io.grpc.ServerServiceDefinition bindService() {
+      return FinanceServiceGrpc.bindService(this);
+    }
+  }
+
+  /**
+   * A stub to allow clients to do asynchronous rpc calls to service FinanceService.
+   * <pre>
+   * FinanceService keeps the money of a workspace (personal or family): accounts, categories, transactions,
+   * transfers, budgets, debts and the reports on them. Every request names a workspace_id; the service checks the
+   * membership with the workspace service and then the access of the caller to each account. Amounts are int64 minor
+   * units of the currency of their account (the gateway sends int64 as a string); amounts of different currencies are
+   * never added. Balances are never stored: they come from immutable ledger entries.
+   * Safety contract of the writes: every create carries a required idempotency_key (a UUID); every update carries a
+   * required expected_version (ABORTED when stale); void, delete, archive and restore are idempotent by state; undo is
+   * accepted only inside the server-side grace period.
+   * </pre>
+   */
+  public static final class FinanceServiceStub
+      extends io.grpc.stub.AbstractAsyncStub<FinanceServiceStub> {
+    private FinanceServiceStub(
+        io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+      super(channel, callOptions);
+    }
+
+    @java.lang.Override
+    protected FinanceServiceStub build(
+        io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+      return new FinanceServiceStub(channel, callOptions);
+    }
+
+    /**
+     * <pre>
+     * ListAccounts lists the accounts the caller can access, balances computed from the ledger. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listAccounts(finance.v1.Finance.ListAccountsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListAccountsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListAccountsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetAccount returns one account with its balance, opening balance and what the caller may do on it. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getAccount(finance.v1.Finance.GetAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetAccountResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetAccountMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetAccountSummary returns the income, expense, net, transfers and adjustments of an account in a month (transfers are never income or expense). Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getAccountSummary(finance.v1.Finance.GetAccountSummaryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetAccountSummaryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetAccountSummaryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListAccountEntries lists the ledger history of one account, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listAccountEntries(finance.v1.Finance.ListAccountEntriesRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListAccountEntriesResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListAccountEntriesMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListAccountAccess lists who may use a private or restricted account (its owner and managers only). Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listAccountAccess(finance.v1.Finance.ListAccountAccessRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListAccountAccessResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListAccountAccessMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListCategories lists the categories, archived ones on request. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listCategories(finance.v1.Finance.ListCategoriesRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListCategoriesResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListCategoriesMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listTransactions(finance.v1.Finance.ListTransactionsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListTransactionsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetTransaction returns one transaction with its splits. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getTransaction(finance.v1.Finance.GetTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetTransactionResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetTransactionMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListRefunds lists the refunds of one purchase. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listRefunds(finance.v1.Finance.ListRefundsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListRefundsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListRefundsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListBudgets returns the budgets in force in a month (effective-dated rules) with spent and remaining. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listBudgets(finance.v1.Finance.ListBudgetsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListBudgetsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListBudgetsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListBudgetHistory lists every budget rule of the workspace or of a category with its period. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listBudgetHistory(finance.v1.Finance.ListBudgetHistoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListBudgetHistoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListBudgetHistoryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListDebts lists the debts the caller can access. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listDebts(finance.v1.Finance.ListDebtsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListDebtsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListDebtsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetDebt returns one debt with outstanding, paid, interest and fee totals. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getDebt(finance.v1.Finance.GetDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetDebtResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetDebtMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListDebtPayments lists the payments of a debt. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listDebtPayments(finance.v1.Finance.ListDebtPaymentsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListDebtPaymentsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListDebtPaymentsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetQuickAdd returns what the quick add needs: categories and accounts in the order of the caller's own usage. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getQuickAdd(finance.v1.Finance.GetQuickAddRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetQuickAddResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetQuickAddMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetDashboard returns the balances, income, expense, budget usage and (family) the family block of a month. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getDashboard(finance.v1.Finance.GetDashboardRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetDashboardResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetDashboardMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetReport returns the analysis, cash flow and trends of a range. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getReport(finance.v1.Finance.GetReportRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetReportResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetReportMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListSavingsGoals lists the savings goals the caller can see, with progress, pace and whether they are underfunded. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listSavingsGoals(finance.v1.Finance.ListSavingsGoalsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListSavingsGoalsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListSavingsGoalsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetSavingsGoal returns one goal with its allocations per account. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getSavingsGoal(finance.v1.Finance.GetSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetSavingsGoalMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListSavingsEntries lists the contributions and withdrawals of a goal or an account, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listSavingsEntries(finance.v1.Finance.ListSavingsEntriesRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListSavingsEntriesResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListSavingsEntriesMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetSavingsReport returns the savings analytics of a range: totals, net contribution per month, goals per pace, savings rate. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getSavingsReport(finance.v1.Finance.GetSavingsReportRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetSavingsReportResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetSavingsReportMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * StreamEvents is the realtime channel of a workspace: the first message is `ready`, then one message per change
+     * made by any device or member (`entity` says what changed, a hint only: no data travels, the client reads again
+     * through the normal calls) and a heartbeat every 25 seconds. The client reconnects when the stream ends and reads
+     * again after `ready`, since messages are not kept while it is disconnected. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void streamEvents(finance.v1.Finance.StreamEventsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.StreamEventsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncServerStreamingCall(
+          getChannel().newCall(getStreamEventsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetSettings returns the settings of the workspace. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getSettings(finance.v1.Finance.GetSettingsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetSettingsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetSettingsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateAccount creates an account; the opening balance is posted to the ledger. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void createAccount(finance.v1.Finance.CreateAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateAccountResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateAccountMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateAccount changes the name or limit of an account (never the opening balance). Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void updateAccount(finance.v1.Finance.UpdateAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateAccountResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateAccountMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * AdjustAccountBalance posts an adjustment so the balance equals the real balance, with a required reason. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void adjustAccountBalance(finance.v1.Finance.AdjustAccountBalanceRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.AdjustAccountBalanceResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getAdjustAccountBalanceMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetAccountAccess sets the visibility, include-in-overview and grants of an account. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void setAccountAccess(finance.v1.Finance.SetAccountAccessRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetAccountAccessResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSetAccountAccessMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ArchiveAccount archives an account with a zero balance (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void archiveAccount(finance.v1.Finance.ArchiveAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveAccountResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getArchiveAccountMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RestoreAccount restores an archived account (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void restoreAccount(finance.v1.Finance.RestoreAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreAccountResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRestoreAccountMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteAccount deletes an account that never had an entry. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void deleteAccount(finance.v1.Finance.DeleteAccountRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteAccountResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteAccountMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateCategory creates a category. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void createCategory(finance.v1.Finance.CreateCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateCategoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateCategoryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateCategory changes the name, icon or colour of a category. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void updateCategory(finance.v1.Finance.UpdateCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateCategoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateCategoryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ArchiveCategory archives a category and ends its budget rule from the current month (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void archiveCategory(finance.v1.Finance.ArchiveCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveCategoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getArchiveCategoryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RestoreCategory restores an archived category (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void restoreCategory(finance.v1.Finance.RestoreCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreCategoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRestoreCategoryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteCategory deletes a category that was never used. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void deleteCategory(finance.v1.Finance.DeleteCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteCategoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteCategoryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ReassignCategory merges the splits of a category into another of the same kind. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void reassignCategory(finance.v1.Finance.ReassignCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ReassignCategoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getReassignCategoryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * PreviewAccountMove reads what moving accounts to another workspace would do: the group that moves together, the
+     * blockers, the counts and the category plan. Writes nothing. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void previewAccountMove(finance.v1.Finance.PreviewAccountMoveRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.PreviewAccountMoveResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getPreviewAccountMoveMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * MoveAccounts moves accounts, with their whole history and the accounts linked to them, to another workspace of the
+     * caller. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void moveAccounts(finance.v1.Finance.MoveAccountsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.MoveAccountsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getMoveAccountsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateTransaction records an income or expense with splits. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void createTransaction(finance.v1.Finance.CreateTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateTransactionResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateTransactionMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateTransaction changes a transaction; a money-affecting change posts reversals and new entries. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void updateTransaction(finance.v1.Finance.UpdateTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateTransactionResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateTransactionMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void deleteTransaction(finance.v1.Finance.DeleteTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteTransactionResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteTransactionMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoDeleteTransaction reposts a voided transaction within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void undoDeleteTransaction(finance.v1.Finance.UndoDeleteTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoDeleteTransactionResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUndoDeleteTransactionMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CompleteTransaction posts a planned transaction (idempotent by state). Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void completeTransaction(finance.v1.Finance.CompleteTransactionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CompleteTransactionResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCompleteTransactionMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateRefund records a refund linked to an expense. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void createRefund(finance.v1.Finance.CreateRefundRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateRefundResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateRefundMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateTransfer moves money between two accounts, with an optional fee. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void createTransfer(finance.v1.Finance.CreateTransferRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateTransferResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateTransferMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateTransfer changes a transfer. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void updateTransfer(finance.v1.Finance.UpdateTransferRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateTransferResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateTransferMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteTransfer voids a transfer (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void deleteTransfer(finance.v1.Finance.DeleteTransferRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteTransferResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteTransferMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoDeleteTransfer reposts a voided transfer within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void undoDeleteTransfer(finance.v1.Finance.UndoDeleteTransferRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoDeleteTransferResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUndoDeleteTransferMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetWorkspaceBudget sets the workspace budget from a month on (a new effective-dated rule). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void setWorkspaceBudget(finance.v1.Finance.SetWorkspaceBudgetRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetWorkspaceBudgetResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSetWorkspaceBudgetMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetCategoryBudget sets a category budget from a month on (a new effective-dated rule). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void setCategoryBudget(finance.v1.Finance.SetCategoryBudgetRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetCategoryBudgetResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSetCategoryBudgetMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ClearBudget ends a budget rule from a month on. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void clearBudget(finance.v1.Finance.ClearBudgetRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ClearBudgetResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getClearBudgetMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateDebt opens a lend or borrow debt and posts its ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void createDebt(finance.v1.Finance.CreateDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateDebtResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateDebtMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateDebt changes the counterparty, due date or note. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void updateDebt(finance.v1.Finance.UpdateDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateDebtResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateDebtMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * VoidDebt voids a debt without payments (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void voidDebt(finance.v1.Finance.VoidDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.VoidDebtResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getVoidDebtMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoVoidDebt reopens a voided debt within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void undoVoidDebt(finance.v1.Finance.UndoVoidDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoVoidDebtResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUndoVoidDebtMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordDebtPayment records a payment (principal + interest + fee). Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void recordDebtPayment(finance.v1.Finance.RecordDebtPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RecordDebtPaymentResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRecordDebtPaymentMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * VoidDebtPayment voids a payment (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void voidDebtPayment(finance.v1.Finance.VoidDebtPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.VoidDebtPaymentResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getVoidDebtPaymentMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoVoidDebtPayment reposts a voided payment within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void undoVoidDebtPayment(finance.v1.Finance.UndoVoidDebtPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoVoidDebtPaymentResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUndoVoidDebtPaymentMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * AdjustDebt adjusts the outstanding principal with a required reason, no cash movement. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void adjustDebt(finance.v1.Finance.AdjustDebtRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.AdjustDebtResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getAdjustDebtMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateSavingsGoal creates a savings goal. A goal is not an account: it holds allocations of money that sits in real accounts. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void createSavingsGoal(finance.v1.Finance.CreateSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateSavingsGoalMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateSavingsGoal changes the name, note, target, target date, monthly amount or reminder day. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void updateSavingsGoal(finance.v1.Finance.UpdateSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateSavingsGoalMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetSavingsGoalAccess sets the visibility and the grants of a goal. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void setSavingsGoalAccess(finance.v1.Finance.SetSavingsGoalAccessRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetSavingsGoalAccessResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSetSavingsGoalAccessMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ArchiveSavingsGoal archives a goal without allocation (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void archiveSavingsGoal(finance.v1.Finance.ArchiveSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getArchiveSavingsGoalMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RestoreSavingsGoal restores an archived goal (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void restoreSavingsGoal(finance.v1.Finance.RestoreSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRestoreSavingsGoalMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * AddSavingsContribution allocates money of an account to a goal; it moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void addSavingsContribution(finance.v1.Finance.AddSavingsContributionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.AddSavingsContributionResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getAddSavingsContributionMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void withdrawSavings(finance.v1.Finance.WithdrawSavingsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.WithdrawSavingsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getWithdrawSavingsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
+     * </pre>
+     */
+    public void updateSettings(finance.v1.Finance.UpdateSettingsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateSettingsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateSettingsMethod(), getCallOptions()), request, responseObserver);
+    }
+  }
+
+  /**
+   * A stub to allow clients to do synchronous rpc calls to service FinanceService.
+   * <pre>
+   * FinanceService keeps the money of a workspace (personal or family): accounts, categories, transactions,
+   * transfers, budgets, debts and the reports on them. Every request names a workspace_id; the service checks the
+   * membership with the workspace service and then the access of the caller to each account. Amounts are int64 minor
+   * units of the currency of their account (the gateway sends int64 as a string); amounts of different currencies are
+   * never added. Balances are never stored: they come from immutable ledger entries.
+   * Safety contract of the writes: every create carries a required idempotency_key (a UUID); every update carries a
+   * required expected_version (ABORTED when stale); void, delete, archive and restore are idempotent by state; undo is
+   * accepted only inside the server-side grace period.
+   * </pre>
+   */
+  public static final class FinanceServiceBlockingStub
+      extends io.grpc.stub.AbstractBlockingStub<FinanceServiceBlockingStub> {
+    private FinanceServiceBlockingStub(
+        io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+      super(channel, callOptions);
+    }
+
+    @java.lang.Override
+    protected FinanceServiceBlockingStub build(
+        io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+      return new FinanceServiceBlockingStub(channel, callOptions);
+    }
+
+    /**
+     * <pre>
+     * ListAccounts lists the accounts the caller can access, balances computed from the ledger. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListAccountsResponse listAccounts(finance.v1.Finance.ListAccountsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListAccountsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetAccount returns one account with its balance, opening balance and what the caller may do on it. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetAccountResponse getAccount(finance.v1.Finance.GetAccountRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetAccountMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetAccountSummary returns the income, expense, net, transfers and adjustments of an account in a month (transfers are never income or expense). Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetAccountSummaryResponse getAccountSummary(finance.v1.Finance.GetAccountSummaryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetAccountSummaryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListAccountEntries lists the ledger history of one account, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListAccountEntriesResponse listAccountEntries(finance.v1.Finance.ListAccountEntriesRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListAccountEntriesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListAccountAccess lists who may use a private or restricted account (its owner and managers only). Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListAccountAccessResponse listAccountAccess(finance.v1.Finance.ListAccountAccessRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListAccountAccessMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListCategories lists the categories, archived ones on request. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListCategoriesResponse listCategories(finance.v1.Finance.ListCategoriesRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListCategoriesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListTransactionsResponse listTransactions(finance.v1.Finance.ListTransactionsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListTransactionsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetTransaction returns one transaction with its splits. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetTransactionResponse getTransaction(finance.v1.Finance.GetTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetTransactionMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListRefunds lists the refunds of one purchase. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListRefundsResponse listRefunds(finance.v1.Finance.ListRefundsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListRefundsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListBudgets returns the budgets in force in a month (effective-dated rules) with spent and remaining. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListBudgetsResponse listBudgets(finance.v1.Finance.ListBudgetsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListBudgetsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListBudgetHistory lists every budget rule of the workspace or of a category with its period. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListBudgetHistoryResponse listBudgetHistory(finance.v1.Finance.ListBudgetHistoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListBudgetHistoryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListDebts lists the debts the caller can access. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListDebtsResponse listDebts(finance.v1.Finance.ListDebtsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListDebtsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetDebt returns one debt with outstanding, paid, interest and fee totals. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetDebtResponse getDebt(finance.v1.Finance.GetDebtRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetDebtMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListDebtPayments lists the payments of a debt. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListDebtPaymentsResponse listDebtPayments(finance.v1.Finance.ListDebtPaymentsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListDebtPaymentsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetQuickAdd returns what the quick add needs: categories and accounts in the order of the caller's own usage. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetQuickAddResponse getQuickAdd(finance.v1.Finance.GetQuickAddRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetQuickAddMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetDashboard returns the balances, income, expense, budget usage and (family) the family block of a month. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetDashboardResponse getDashboard(finance.v1.Finance.GetDashboardRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetDashboardMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetReport returns the analysis, cash flow and trends of a range. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetReportResponse getReport(finance.v1.Finance.GetReportRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetReportMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListSavingsGoals lists the savings goals the caller can see, with progress, pace and whether they are underfunded. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListSavingsGoalsResponse listSavingsGoals(finance.v1.Finance.ListSavingsGoalsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListSavingsGoalsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetSavingsGoal returns one goal with its allocations per account. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetSavingsGoalResponse getSavingsGoal(finance.v1.Finance.GetSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetSavingsGoalMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListSavingsEntries lists the contributions and withdrawals of a goal or an account, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListSavingsEntriesResponse listSavingsEntries(finance.v1.Finance.ListSavingsEntriesRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListSavingsEntriesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetSavingsReport returns the savings analytics of a range: totals, net contribution per month, goals per pace, savings rate. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetSavingsReportResponse getSavingsReport(finance.v1.Finance.GetSavingsReportRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetSavingsReportMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * StreamEvents is the realtime channel of a workspace: the first message is `ready`, then one message per change
+     * made by any device or member (`entity` says what changed, a hint only: no data travels, the client reads again
+     * through the normal calls) and a heartbeat every 25 seconds. The client reconnects when the stream ends and reads
+     * again after `ready`, since messages are not kept while it is disconnected. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public java.util.Iterator<finance.v1.Finance.StreamEventsResponse> streamEvents(
+        finance.v1.Finance.StreamEventsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingServerStreamingCall(
+          getChannel(), getStreamEventsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetSettings returns the settings of the workspace. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetSettingsResponse getSettings(finance.v1.Finance.GetSettingsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetSettingsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CreateAccount creates an account; the opening balance is posted to the ledger. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CreateAccountResponse createAccount(finance.v1.Finance.CreateAccountRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateAccountMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateAccount changes the name or limit of an account (never the opening balance). Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UpdateAccountResponse updateAccount(finance.v1.Finance.UpdateAccountRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateAccountMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * AdjustAccountBalance posts an adjustment so the balance equals the real balance, with a required reason. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.AdjustAccountBalanceResponse adjustAccountBalance(finance.v1.Finance.AdjustAccountBalanceRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getAdjustAccountBalanceMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SetAccountAccess sets the visibility, include-in-overview and grants of an account. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.SetAccountAccessResponse setAccountAccess(finance.v1.Finance.SetAccountAccessRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSetAccountAccessMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ArchiveAccount archives an account with a zero balance (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.ArchiveAccountResponse archiveAccount(finance.v1.Finance.ArchiveAccountRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getArchiveAccountMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RestoreAccount restores an archived account (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.RestoreAccountResponse restoreAccount(finance.v1.Finance.RestoreAccountRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRestoreAccountMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteAccount deletes an account that never had an entry. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.DeleteAccountResponse deleteAccount(finance.v1.Finance.DeleteAccountRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteAccountMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CreateCategory creates a category. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CreateCategoryResponse createCategory(finance.v1.Finance.CreateCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateCategoryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateCategory changes the name, icon or colour of a category. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UpdateCategoryResponse updateCategory(finance.v1.Finance.UpdateCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateCategoryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ArchiveCategory archives a category and ends its budget rule from the current month (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.ArchiveCategoryResponse archiveCategory(finance.v1.Finance.ArchiveCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getArchiveCategoryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RestoreCategory restores an archived category (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.RestoreCategoryResponse restoreCategory(finance.v1.Finance.RestoreCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRestoreCategoryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteCategory deletes a category that was never used. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.DeleteCategoryResponse deleteCategory(finance.v1.Finance.DeleteCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteCategoryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ReassignCategory merges the splits of a category into another of the same kind. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.ReassignCategoryResponse reassignCategory(finance.v1.Finance.ReassignCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getReassignCategoryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * PreviewAccountMove reads what moving accounts to another workspace would do: the group that moves together, the
+     * blockers, the counts and the category plan. Writes nothing. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.PreviewAccountMoveResponse previewAccountMove(finance.v1.Finance.PreviewAccountMoveRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getPreviewAccountMoveMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * MoveAccounts moves accounts, with their whole history and the accounts linked to them, to another workspace of the
+     * caller. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.MoveAccountsResponse moveAccounts(finance.v1.Finance.MoveAccountsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getMoveAccountsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CreateTransaction records an income or expense with splits. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CreateTransactionResponse createTransaction(finance.v1.Finance.CreateTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateTransactionMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateTransaction changes a transaction; a money-affecting change posts reversals and new entries. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UpdateTransactionResponse updateTransaction(finance.v1.Finance.UpdateTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateTransactionMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.DeleteTransactionResponse deleteTransaction(finance.v1.Finance.DeleteTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteTransactionMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UndoDeleteTransaction reposts a voided transaction within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UndoDeleteTransactionResponse undoDeleteTransaction(finance.v1.Finance.UndoDeleteTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUndoDeleteTransactionMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CompleteTransaction posts a planned transaction (idempotent by state). Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CompleteTransactionResponse completeTransaction(finance.v1.Finance.CompleteTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCompleteTransactionMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CreateRefund records a refund linked to an expense. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CreateRefundResponse createRefund(finance.v1.Finance.CreateRefundRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateRefundMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CreateTransfer moves money between two accounts, with an optional fee. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CreateTransferResponse createTransfer(finance.v1.Finance.CreateTransferRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateTransferMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateTransfer changes a transfer. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UpdateTransferResponse updateTransfer(finance.v1.Finance.UpdateTransferRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateTransferMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteTransfer voids a transfer (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.DeleteTransferResponse deleteTransfer(finance.v1.Finance.DeleteTransferRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteTransferMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UndoDeleteTransfer reposts a voided transfer within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UndoDeleteTransferResponse undoDeleteTransfer(finance.v1.Finance.UndoDeleteTransferRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUndoDeleteTransferMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SetWorkspaceBudget sets the workspace budget from a month on (a new effective-dated rule). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.SetWorkspaceBudgetResponse setWorkspaceBudget(finance.v1.Finance.SetWorkspaceBudgetRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSetWorkspaceBudgetMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SetCategoryBudget sets a category budget from a month on (a new effective-dated rule). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.SetCategoryBudgetResponse setCategoryBudget(finance.v1.Finance.SetCategoryBudgetRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSetCategoryBudgetMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ClearBudget ends a budget rule from a month on. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.ClearBudgetResponse clearBudget(finance.v1.Finance.ClearBudgetRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getClearBudgetMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CreateDebt opens a lend or borrow debt and posts its ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CreateDebtResponse createDebt(finance.v1.Finance.CreateDebtRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateDebtMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateDebt changes the counterparty, due date or note. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UpdateDebtResponse updateDebt(finance.v1.Finance.UpdateDebtRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateDebtMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * VoidDebt voids a debt without payments (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.VoidDebtResponse voidDebt(finance.v1.Finance.VoidDebtRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getVoidDebtMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UndoVoidDebt reopens a voided debt within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UndoVoidDebtResponse undoVoidDebt(finance.v1.Finance.UndoVoidDebtRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUndoVoidDebtMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RecordDebtPayment records a payment (principal + interest + fee). Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.RecordDebtPaymentResponse recordDebtPayment(finance.v1.Finance.RecordDebtPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRecordDebtPaymentMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * VoidDebtPayment voids a payment (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.VoidDebtPaymentResponse voidDebtPayment(finance.v1.Finance.VoidDebtPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getVoidDebtPaymentMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UndoVoidDebtPayment reposts a voided payment within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UndoVoidDebtPaymentResponse undoVoidDebtPayment(finance.v1.Finance.UndoVoidDebtPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUndoVoidDebtPaymentMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * AdjustDebt adjusts the outstanding principal with a required reason, no cash movement. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.AdjustDebtResponse adjustDebt(finance.v1.Finance.AdjustDebtRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getAdjustDebtMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CreateSavingsGoal creates a savings goal. A goal is not an account: it holds allocations of money that sits in real accounts. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CreateSavingsGoalResponse createSavingsGoal(finance.v1.Finance.CreateSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateSavingsGoalMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateSavingsGoal changes the name, note, target, target date, monthly amount or reminder day. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UpdateSavingsGoalResponse updateSavingsGoal(finance.v1.Finance.UpdateSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateSavingsGoalMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SetSavingsGoalAccess sets the visibility and the grants of a goal. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.SetSavingsGoalAccessResponse setSavingsGoalAccess(finance.v1.Finance.SetSavingsGoalAccessRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSetSavingsGoalAccessMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ArchiveSavingsGoal archives a goal without allocation (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.ArchiveSavingsGoalResponse archiveSavingsGoal(finance.v1.Finance.ArchiveSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getArchiveSavingsGoalMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RestoreSavingsGoal restores an archived goal (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.RestoreSavingsGoalResponse restoreSavingsGoal(finance.v1.Finance.RestoreSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRestoreSavingsGoalMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * AddSavingsContribution allocates money of an account to a goal; it moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.AddSavingsContributionResponse addSavingsContribution(finance.v1.Finance.AddSavingsContributionRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getAddSavingsContributionMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.WithdrawSavingsResponse withdrawSavings(finance.v1.Finance.WithdrawSavingsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getWithdrawSavingsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UpdateSettingsResponse updateSettings(finance.v1.Finance.UpdateSettingsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateSettingsMethod(), getCallOptions(), request);
+    }
+  }
+
+  /**
+   * A stub to allow clients to do ListenableFuture-style rpc calls to service FinanceService.
+   * <pre>
+   * FinanceService keeps the money of a workspace (personal or family): accounts, categories, transactions,
+   * transfers, budgets, debts and the reports on them. Every request names a workspace_id; the service checks the
+   * membership with the workspace service and then the access of the caller to each account. Amounts are int64 minor
+   * units of the currency of their account (the gateway sends int64 as a string); amounts of different currencies are
+   * never added. Balances are never stored: they come from immutable ledger entries.
+   * Safety contract of the writes: every create carries a required idempotency_key (a UUID); every update carries a
+   * required expected_version (ABORTED when stale); void, delete, archive and restore are idempotent by state; undo is
+   * accepted only inside the server-side grace period.
+   * </pre>
+   */
+  public static final class FinanceServiceFutureStub
+      extends io.grpc.stub.AbstractFutureStub<FinanceServiceFutureStub> {
+    private FinanceServiceFutureStub(
+        io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+      super(channel, callOptions);
+    }
+
+    @java.lang.Override
+    protected FinanceServiceFutureStub build(
+        io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+      return new FinanceServiceFutureStub(channel, callOptions);
+    }
+
+    /**
+     * <pre>
+     * ListAccounts lists the accounts the caller can access, balances computed from the ledger. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListAccountsResponse> listAccounts(
+        finance.v1.Finance.ListAccountsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListAccountsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetAccount returns one account with its balance, opening balance and what the caller may do on it. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetAccountResponse> getAccount(
+        finance.v1.Finance.GetAccountRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetAccountMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetAccountSummary returns the income, expense, net, transfers and adjustments of an account in a month (transfers are never income or expense). Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetAccountSummaryResponse> getAccountSummary(
+        finance.v1.Finance.GetAccountSummaryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetAccountSummaryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListAccountEntries lists the ledger history of one account, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListAccountEntriesResponse> listAccountEntries(
+        finance.v1.Finance.ListAccountEntriesRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListAccountEntriesMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListAccountAccess lists who may use a private or restricted account (its owner and managers only). Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListAccountAccessResponse> listAccountAccess(
+        finance.v1.Finance.ListAccountAccessRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListAccountAccessMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListCategories lists the categories, archived ones on request. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListCategoriesResponse> listCategories(
+        finance.v1.Finance.ListCategoriesRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListCategoriesMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListTransactionsResponse> listTransactions(
+        finance.v1.Finance.ListTransactionsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListTransactionsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetTransaction returns one transaction with its splits. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetTransactionResponse> getTransaction(
+        finance.v1.Finance.GetTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetTransactionMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListRefunds lists the refunds of one purchase. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListRefundsResponse> listRefunds(
+        finance.v1.Finance.ListRefundsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListRefundsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListBudgets returns the budgets in force in a month (effective-dated rules) with spent and remaining. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListBudgetsResponse> listBudgets(
+        finance.v1.Finance.ListBudgetsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListBudgetsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListBudgetHistory lists every budget rule of the workspace or of a category with its period. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListBudgetHistoryResponse> listBudgetHistory(
+        finance.v1.Finance.ListBudgetHistoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListBudgetHistoryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListDebts lists the debts the caller can access. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListDebtsResponse> listDebts(
+        finance.v1.Finance.ListDebtsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListDebtsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetDebt returns one debt with outstanding, paid, interest and fee totals. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetDebtResponse> getDebt(
+        finance.v1.Finance.GetDebtRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetDebtMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListDebtPayments lists the payments of a debt. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListDebtPaymentsResponse> listDebtPayments(
+        finance.v1.Finance.ListDebtPaymentsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListDebtPaymentsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetQuickAdd returns what the quick add needs: categories and accounts in the order of the caller's own usage. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetQuickAddResponse> getQuickAdd(
+        finance.v1.Finance.GetQuickAddRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetQuickAddMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetDashboard returns the balances, income, expense, budget usage and (family) the family block of a month. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetDashboardResponse> getDashboard(
+        finance.v1.Finance.GetDashboardRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetDashboardMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetReport returns the analysis, cash flow and trends of a range. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetReportResponse> getReport(
+        finance.v1.Finance.GetReportRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetReportMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListSavingsGoals lists the savings goals the caller can see, with progress, pace and whether they are underfunded. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListSavingsGoalsResponse> listSavingsGoals(
+        finance.v1.Finance.ListSavingsGoalsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListSavingsGoalsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetSavingsGoal returns one goal with its allocations per account. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetSavingsGoalResponse> getSavingsGoal(
+        finance.v1.Finance.GetSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetSavingsGoalMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListSavingsEntries lists the contributions and withdrawals of a goal or an account, newest first. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListSavingsEntriesResponse> listSavingsEntries(
+        finance.v1.Finance.ListSavingsEntriesRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListSavingsEntriesMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetSavingsReport returns the savings analytics of a range: totals, net contribution per month, goals per pace, savings rate. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetSavingsReportResponse> getSavingsReport(
+        finance.v1.Finance.GetSavingsReportRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetSavingsReportMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetSettings returns the settings of the workspace. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetSettingsResponse> getSettings(
+        finance.v1.Finance.GetSettingsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetSettingsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CreateAccount creates an account; the opening balance is posted to the ledger. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CreateAccountResponse> createAccount(
+        finance.v1.Finance.CreateAccountRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateAccountMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateAccount changes the name or limit of an account (never the opening balance). Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UpdateAccountResponse> updateAccount(
+        finance.v1.Finance.UpdateAccountRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateAccountMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * AdjustAccountBalance posts an adjustment so the balance equals the real balance, with a required reason. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.AdjustAccountBalanceResponse> adjustAccountBalance(
+        finance.v1.Finance.AdjustAccountBalanceRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getAdjustAccountBalanceMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SetAccountAccess sets the visibility, include-in-overview and grants of an account. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.SetAccountAccessResponse> setAccountAccess(
+        finance.v1.Finance.SetAccountAccessRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSetAccountAccessMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ArchiveAccount archives an account with a zero balance (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ArchiveAccountResponse> archiveAccount(
+        finance.v1.Finance.ArchiveAccountRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getArchiveAccountMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RestoreAccount restores an archived account (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.RestoreAccountResponse> restoreAccount(
+        finance.v1.Finance.RestoreAccountRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRestoreAccountMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteAccount deletes an account that never had an entry. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.DeleteAccountResponse> deleteAccount(
+        finance.v1.Finance.DeleteAccountRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteAccountMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CreateCategory creates a category. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CreateCategoryResponse> createCategory(
+        finance.v1.Finance.CreateCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateCategoryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateCategory changes the name, icon or colour of a category. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UpdateCategoryResponse> updateCategory(
+        finance.v1.Finance.UpdateCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateCategoryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ArchiveCategory archives a category and ends its budget rule from the current month (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ArchiveCategoryResponse> archiveCategory(
+        finance.v1.Finance.ArchiveCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getArchiveCategoryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RestoreCategory restores an archived category (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.RestoreCategoryResponse> restoreCategory(
+        finance.v1.Finance.RestoreCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRestoreCategoryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteCategory deletes a category that was never used. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.DeleteCategoryResponse> deleteCategory(
+        finance.v1.Finance.DeleteCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteCategoryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ReassignCategory merges the splits of a category into another of the same kind. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ReassignCategoryResponse> reassignCategory(
+        finance.v1.Finance.ReassignCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getReassignCategoryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * PreviewAccountMove reads what moving accounts to another workspace would do: the group that moves together, the
+     * blockers, the counts and the category plan. Writes nothing. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.PreviewAccountMoveResponse> previewAccountMove(
+        finance.v1.Finance.PreviewAccountMoveRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getPreviewAccountMoveMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * MoveAccounts moves accounts, with their whole history and the accounts linked to them, to another workspace of the
+     * caller. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.MoveAccountsResponse> moveAccounts(
+        finance.v1.Finance.MoveAccountsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getMoveAccountsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CreateTransaction records an income or expense with splits. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CreateTransactionResponse> createTransaction(
+        finance.v1.Finance.CreateTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateTransactionMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateTransaction changes a transaction; a money-affecting change posts reversals and new entries. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UpdateTransactionResponse> updateTransaction(
+        finance.v1.Finance.UpdateTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateTransactionMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.DeleteTransactionResponse> deleteTransaction(
+        finance.v1.Finance.DeleteTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteTransactionMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UndoDeleteTransaction reposts a voided transaction within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UndoDeleteTransactionResponse> undoDeleteTransaction(
+        finance.v1.Finance.UndoDeleteTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUndoDeleteTransactionMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CompleteTransaction posts a planned transaction (idempotent by state). Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CompleteTransactionResponse> completeTransaction(
+        finance.v1.Finance.CompleteTransactionRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCompleteTransactionMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CreateRefund records a refund linked to an expense. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CreateRefundResponse> createRefund(
+        finance.v1.Finance.CreateRefundRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateRefundMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CreateTransfer moves money between two accounts, with an optional fee. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CreateTransferResponse> createTransfer(
+        finance.v1.Finance.CreateTransferRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateTransferMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateTransfer changes a transfer. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UpdateTransferResponse> updateTransfer(
+        finance.v1.Finance.UpdateTransferRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateTransferMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteTransfer voids a transfer (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.DeleteTransferResponse> deleteTransfer(
+        finance.v1.Finance.DeleteTransferRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteTransferMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UndoDeleteTransfer reposts a voided transfer within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UndoDeleteTransferResponse> undoDeleteTransfer(
+        finance.v1.Finance.UndoDeleteTransferRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUndoDeleteTransferMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SetWorkspaceBudget sets the workspace budget from a month on (a new effective-dated rule). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.SetWorkspaceBudgetResponse> setWorkspaceBudget(
+        finance.v1.Finance.SetWorkspaceBudgetRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSetWorkspaceBudgetMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SetCategoryBudget sets a category budget from a month on (a new effective-dated rule). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.SetCategoryBudgetResponse> setCategoryBudget(
+        finance.v1.Finance.SetCategoryBudgetRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSetCategoryBudgetMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ClearBudget ends a budget rule from a month on. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ClearBudgetResponse> clearBudget(
+        finance.v1.Finance.ClearBudgetRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getClearBudgetMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CreateDebt opens a lend or borrow debt and posts its ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CreateDebtResponse> createDebt(
+        finance.v1.Finance.CreateDebtRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateDebtMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateDebt changes the counterparty, due date or note. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UpdateDebtResponse> updateDebt(
+        finance.v1.Finance.UpdateDebtRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateDebtMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * VoidDebt voids a debt without payments (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.VoidDebtResponse> voidDebt(
+        finance.v1.Finance.VoidDebtRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getVoidDebtMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UndoVoidDebt reopens a voided debt within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UndoVoidDebtResponse> undoVoidDebt(
+        finance.v1.Finance.UndoVoidDebtRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUndoVoidDebtMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RecordDebtPayment records a payment (principal + interest + fee). Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.RecordDebtPaymentResponse> recordDebtPayment(
+        finance.v1.Finance.RecordDebtPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRecordDebtPaymentMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * VoidDebtPayment voids a payment (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.VoidDebtPaymentResponse> voidDebtPayment(
+        finance.v1.Finance.VoidDebtPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getVoidDebtPaymentMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UndoVoidDebtPayment reposts a voided payment within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UndoVoidDebtPaymentResponse> undoVoidDebtPayment(
+        finance.v1.Finance.UndoVoidDebtPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUndoVoidDebtPaymentMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * AdjustDebt adjusts the outstanding principal with a required reason, no cash movement. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.AdjustDebtResponse> adjustDebt(
+        finance.v1.Finance.AdjustDebtRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getAdjustDebtMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CreateSavingsGoal creates a savings goal. A goal is not an account: it holds allocations of money that sits in real accounts. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CreateSavingsGoalResponse> createSavingsGoal(
+        finance.v1.Finance.CreateSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateSavingsGoalMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateSavingsGoal changes the name, note, target, target date, monthly amount or reminder day. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UpdateSavingsGoalResponse> updateSavingsGoal(
+        finance.v1.Finance.UpdateSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateSavingsGoalMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SetSavingsGoalAccess sets the visibility and the grants of a goal. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.SetSavingsGoalAccessResponse> setSavingsGoalAccess(
+        finance.v1.Finance.SetSavingsGoalAccessRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSetSavingsGoalAccessMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ArchiveSavingsGoal archives a goal without allocation (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ArchiveSavingsGoalResponse> archiveSavingsGoal(
+        finance.v1.Finance.ArchiveSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getArchiveSavingsGoalMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RestoreSavingsGoal restores an archived goal (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.RestoreSavingsGoalResponse> restoreSavingsGoal(
+        finance.v1.Finance.RestoreSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRestoreSavingsGoalMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * AddSavingsContribution allocates money of an account to a goal; it moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.AddSavingsContributionResponse> addSavingsContribution(
+        finance.v1.Finance.AddSavingsContributionRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getAddSavingsContributionMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.WithdrawSavingsResponse> withdrawSavings(
+        finance.v1.Finance.WithdrawSavingsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getWithdrawSavingsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UpdateSettingsResponse> updateSettings(
+        finance.v1.Finance.UpdateSettingsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateSettingsMethod(), getCallOptions()), request);
+    }
+  }
+
+  private static final int METHODID_LIST_ACCOUNTS = 0;
+  private static final int METHODID_GET_ACCOUNT = 1;
+  private static final int METHODID_GET_ACCOUNT_SUMMARY = 2;
+  private static final int METHODID_LIST_ACCOUNT_ENTRIES = 3;
+  private static final int METHODID_LIST_ACCOUNT_ACCESS = 4;
+  private static final int METHODID_LIST_CATEGORIES = 5;
+  private static final int METHODID_LIST_TRANSACTIONS = 6;
+  private static final int METHODID_GET_TRANSACTION = 7;
+  private static final int METHODID_LIST_REFUNDS = 8;
+  private static final int METHODID_LIST_BUDGETS = 9;
+  private static final int METHODID_LIST_BUDGET_HISTORY = 10;
+  private static final int METHODID_LIST_DEBTS = 11;
+  private static final int METHODID_GET_DEBT = 12;
+  private static final int METHODID_LIST_DEBT_PAYMENTS = 13;
+  private static final int METHODID_GET_QUICK_ADD = 14;
+  private static final int METHODID_GET_DASHBOARD = 15;
+  private static final int METHODID_GET_REPORT = 16;
+  private static final int METHODID_LIST_SAVINGS_GOALS = 17;
+  private static final int METHODID_GET_SAVINGS_GOAL = 18;
+  private static final int METHODID_LIST_SAVINGS_ENTRIES = 19;
+  private static final int METHODID_GET_SAVINGS_REPORT = 20;
+  private static final int METHODID_STREAM_EVENTS = 21;
+  private static final int METHODID_GET_SETTINGS = 22;
+  private static final int METHODID_CREATE_ACCOUNT = 23;
+  private static final int METHODID_UPDATE_ACCOUNT = 24;
+  private static final int METHODID_ADJUST_ACCOUNT_BALANCE = 25;
+  private static final int METHODID_SET_ACCOUNT_ACCESS = 26;
+  private static final int METHODID_ARCHIVE_ACCOUNT = 27;
+  private static final int METHODID_RESTORE_ACCOUNT = 28;
+  private static final int METHODID_DELETE_ACCOUNT = 29;
+  private static final int METHODID_CREATE_CATEGORY = 30;
+  private static final int METHODID_UPDATE_CATEGORY = 31;
+  private static final int METHODID_ARCHIVE_CATEGORY = 32;
+  private static final int METHODID_RESTORE_CATEGORY = 33;
+  private static final int METHODID_DELETE_CATEGORY = 34;
+  private static final int METHODID_REASSIGN_CATEGORY = 35;
+  private static final int METHODID_PREVIEW_ACCOUNT_MOVE = 36;
+  private static final int METHODID_MOVE_ACCOUNTS = 37;
+  private static final int METHODID_CREATE_TRANSACTION = 38;
+  private static final int METHODID_UPDATE_TRANSACTION = 39;
+  private static final int METHODID_DELETE_TRANSACTION = 40;
+  private static final int METHODID_UNDO_DELETE_TRANSACTION = 41;
+  private static final int METHODID_COMPLETE_TRANSACTION = 42;
+  private static final int METHODID_CREATE_REFUND = 43;
+  private static final int METHODID_CREATE_TRANSFER = 44;
+  private static final int METHODID_UPDATE_TRANSFER = 45;
+  private static final int METHODID_DELETE_TRANSFER = 46;
+  private static final int METHODID_UNDO_DELETE_TRANSFER = 47;
+  private static final int METHODID_SET_WORKSPACE_BUDGET = 48;
+  private static final int METHODID_SET_CATEGORY_BUDGET = 49;
+  private static final int METHODID_CLEAR_BUDGET = 50;
+  private static final int METHODID_CREATE_DEBT = 51;
+  private static final int METHODID_UPDATE_DEBT = 52;
+  private static final int METHODID_VOID_DEBT = 53;
+  private static final int METHODID_UNDO_VOID_DEBT = 54;
+  private static final int METHODID_RECORD_DEBT_PAYMENT = 55;
+  private static final int METHODID_VOID_DEBT_PAYMENT = 56;
+  private static final int METHODID_UNDO_VOID_DEBT_PAYMENT = 57;
+  private static final int METHODID_ADJUST_DEBT = 58;
+  private static final int METHODID_CREATE_SAVINGS_GOAL = 59;
+  private static final int METHODID_UPDATE_SAVINGS_GOAL = 60;
+  private static final int METHODID_SET_SAVINGS_GOAL_ACCESS = 61;
+  private static final int METHODID_ARCHIVE_SAVINGS_GOAL = 62;
+  private static final int METHODID_RESTORE_SAVINGS_GOAL = 63;
+  private static final int METHODID_ADD_SAVINGS_CONTRIBUTION = 64;
+  private static final int METHODID_WITHDRAW_SAVINGS = 65;
+  private static final int METHODID_UPDATE_SETTINGS = 66;
+
+  private static final class MethodHandlers<Req, Resp> implements
+      io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
+      io.grpc.stub.ServerCalls.ServerStreamingMethod<Req, Resp>,
+      io.grpc.stub.ServerCalls.ClientStreamingMethod<Req, Resp>,
+      io.grpc.stub.ServerCalls.BidiStreamingMethod<Req, Resp> {
+    private final AsyncService serviceImpl;
+    private final int methodId;
+
+    MethodHandlers(AsyncService serviceImpl, int methodId) {
+      this.serviceImpl = serviceImpl;
+      this.methodId = methodId;
+    }
+
+    @java.lang.Override
+    @java.lang.SuppressWarnings("unchecked")
+    public void invoke(Req request, io.grpc.stub.StreamObserver<Resp> responseObserver) {
+      switch (methodId) {
+        case METHODID_LIST_ACCOUNTS:
+          serviceImpl.listAccounts((finance.v1.Finance.ListAccountsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListAccountsResponse>) responseObserver);
+          break;
+        case METHODID_GET_ACCOUNT:
+          serviceImpl.getAccount((finance.v1.Finance.GetAccountRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetAccountResponse>) responseObserver);
+          break;
+        case METHODID_GET_ACCOUNT_SUMMARY:
+          serviceImpl.getAccountSummary((finance.v1.Finance.GetAccountSummaryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetAccountSummaryResponse>) responseObserver);
+          break;
+        case METHODID_LIST_ACCOUNT_ENTRIES:
+          serviceImpl.listAccountEntries((finance.v1.Finance.ListAccountEntriesRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListAccountEntriesResponse>) responseObserver);
+          break;
+        case METHODID_LIST_ACCOUNT_ACCESS:
+          serviceImpl.listAccountAccess((finance.v1.Finance.ListAccountAccessRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListAccountAccessResponse>) responseObserver);
+          break;
+        case METHODID_LIST_CATEGORIES:
+          serviceImpl.listCategories((finance.v1.Finance.ListCategoriesRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListCategoriesResponse>) responseObserver);
+          break;
+        case METHODID_LIST_TRANSACTIONS:
+          serviceImpl.listTransactions((finance.v1.Finance.ListTransactionsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionsResponse>) responseObserver);
+          break;
+        case METHODID_GET_TRANSACTION:
+          serviceImpl.getTransaction((finance.v1.Finance.GetTransactionRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetTransactionResponse>) responseObserver);
+          break;
+        case METHODID_LIST_REFUNDS:
+          serviceImpl.listRefunds((finance.v1.Finance.ListRefundsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListRefundsResponse>) responseObserver);
+          break;
+        case METHODID_LIST_BUDGETS:
+          serviceImpl.listBudgets((finance.v1.Finance.ListBudgetsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListBudgetsResponse>) responseObserver);
+          break;
+        case METHODID_LIST_BUDGET_HISTORY:
+          serviceImpl.listBudgetHistory((finance.v1.Finance.ListBudgetHistoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListBudgetHistoryResponse>) responseObserver);
+          break;
+        case METHODID_LIST_DEBTS:
+          serviceImpl.listDebts((finance.v1.Finance.ListDebtsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListDebtsResponse>) responseObserver);
+          break;
+        case METHODID_GET_DEBT:
+          serviceImpl.getDebt((finance.v1.Finance.GetDebtRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetDebtResponse>) responseObserver);
+          break;
+        case METHODID_LIST_DEBT_PAYMENTS:
+          serviceImpl.listDebtPayments((finance.v1.Finance.ListDebtPaymentsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListDebtPaymentsResponse>) responseObserver);
+          break;
+        case METHODID_GET_QUICK_ADD:
+          serviceImpl.getQuickAdd((finance.v1.Finance.GetQuickAddRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetQuickAddResponse>) responseObserver);
+          break;
+        case METHODID_GET_DASHBOARD:
+          serviceImpl.getDashboard((finance.v1.Finance.GetDashboardRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetDashboardResponse>) responseObserver);
+          break;
+        case METHODID_GET_REPORT:
+          serviceImpl.getReport((finance.v1.Finance.GetReportRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetReportResponse>) responseObserver);
+          break;
+        case METHODID_LIST_SAVINGS_GOALS:
+          serviceImpl.listSavingsGoals((finance.v1.Finance.ListSavingsGoalsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListSavingsGoalsResponse>) responseObserver);
+          break;
+        case METHODID_GET_SAVINGS_GOAL:
+          serviceImpl.getSavingsGoal((finance.v1.Finance.GetSavingsGoalRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetSavingsGoalResponse>) responseObserver);
+          break;
+        case METHODID_LIST_SAVINGS_ENTRIES:
+          serviceImpl.listSavingsEntries((finance.v1.Finance.ListSavingsEntriesRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListSavingsEntriesResponse>) responseObserver);
+          break;
+        case METHODID_GET_SAVINGS_REPORT:
+          serviceImpl.getSavingsReport((finance.v1.Finance.GetSavingsReportRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetSavingsReportResponse>) responseObserver);
+          break;
+        case METHODID_STREAM_EVENTS:
+          serviceImpl.streamEvents((finance.v1.Finance.StreamEventsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.StreamEventsResponse>) responseObserver);
+          break;
+        case METHODID_GET_SETTINGS:
+          serviceImpl.getSettings((finance.v1.Finance.GetSettingsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetSettingsResponse>) responseObserver);
+          break;
+        case METHODID_CREATE_ACCOUNT:
+          serviceImpl.createAccount((finance.v1.Finance.CreateAccountRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CreateAccountResponse>) responseObserver);
+          break;
+        case METHODID_UPDATE_ACCOUNT:
+          serviceImpl.updateAccount((finance.v1.Finance.UpdateAccountRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateAccountResponse>) responseObserver);
+          break;
+        case METHODID_ADJUST_ACCOUNT_BALANCE:
+          serviceImpl.adjustAccountBalance((finance.v1.Finance.AdjustAccountBalanceRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.AdjustAccountBalanceResponse>) responseObserver);
+          break;
+        case METHODID_SET_ACCOUNT_ACCESS:
+          serviceImpl.setAccountAccess((finance.v1.Finance.SetAccountAccessRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.SetAccountAccessResponse>) responseObserver);
+          break;
+        case METHODID_ARCHIVE_ACCOUNT:
+          serviceImpl.archiveAccount((finance.v1.Finance.ArchiveAccountRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveAccountResponse>) responseObserver);
+          break;
+        case METHODID_RESTORE_ACCOUNT:
+          serviceImpl.restoreAccount((finance.v1.Finance.RestoreAccountRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreAccountResponse>) responseObserver);
+          break;
+        case METHODID_DELETE_ACCOUNT:
+          serviceImpl.deleteAccount((finance.v1.Finance.DeleteAccountRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteAccountResponse>) responseObserver);
+          break;
+        case METHODID_CREATE_CATEGORY:
+          serviceImpl.createCategory((finance.v1.Finance.CreateCategoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CreateCategoryResponse>) responseObserver);
+          break;
+        case METHODID_UPDATE_CATEGORY:
+          serviceImpl.updateCategory((finance.v1.Finance.UpdateCategoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateCategoryResponse>) responseObserver);
+          break;
+        case METHODID_ARCHIVE_CATEGORY:
+          serviceImpl.archiveCategory((finance.v1.Finance.ArchiveCategoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveCategoryResponse>) responseObserver);
+          break;
+        case METHODID_RESTORE_CATEGORY:
+          serviceImpl.restoreCategory((finance.v1.Finance.RestoreCategoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreCategoryResponse>) responseObserver);
+          break;
+        case METHODID_DELETE_CATEGORY:
+          serviceImpl.deleteCategory((finance.v1.Finance.DeleteCategoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteCategoryResponse>) responseObserver);
+          break;
+        case METHODID_REASSIGN_CATEGORY:
+          serviceImpl.reassignCategory((finance.v1.Finance.ReassignCategoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ReassignCategoryResponse>) responseObserver);
+          break;
+        case METHODID_PREVIEW_ACCOUNT_MOVE:
+          serviceImpl.previewAccountMove((finance.v1.Finance.PreviewAccountMoveRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.PreviewAccountMoveResponse>) responseObserver);
+          break;
+        case METHODID_MOVE_ACCOUNTS:
+          serviceImpl.moveAccounts((finance.v1.Finance.MoveAccountsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.MoveAccountsResponse>) responseObserver);
+          break;
+        case METHODID_CREATE_TRANSACTION:
+          serviceImpl.createTransaction((finance.v1.Finance.CreateTransactionRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CreateTransactionResponse>) responseObserver);
+          break;
+        case METHODID_UPDATE_TRANSACTION:
+          serviceImpl.updateTransaction((finance.v1.Finance.UpdateTransactionRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateTransactionResponse>) responseObserver);
+          break;
+        case METHODID_DELETE_TRANSACTION:
+          serviceImpl.deleteTransaction((finance.v1.Finance.DeleteTransactionRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteTransactionResponse>) responseObserver);
+          break;
+        case METHODID_UNDO_DELETE_TRANSACTION:
+          serviceImpl.undoDeleteTransaction((finance.v1.Finance.UndoDeleteTransactionRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UndoDeleteTransactionResponse>) responseObserver);
+          break;
+        case METHODID_COMPLETE_TRANSACTION:
+          serviceImpl.completeTransaction((finance.v1.Finance.CompleteTransactionRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CompleteTransactionResponse>) responseObserver);
+          break;
+        case METHODID_CREATE_REFUND:
+          serviceImpl.createRefund((finance.v1.Finance.CreateRefundRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CreateRefundResponse>) responseObserver);
+          break;
+        case METHODID_CREATE_TRANSFER:
+          serviceImpl.createTransfer((finance.v1.Finance.CreateTransferRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CreateTransferResponse>) responseObserver);
+          break;
+        case METHODID_UPDATE_TRANSFER:
+          serviceImpl.updateTransfer((finance.v1.Finance.UpdateTransferRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateTransferResponse>) responseObserver);
+          break;
+        case METHODID_DELETE_TRANSFER:
+          serviceImpl.deleteTransfer((finance.v1.Finance.DeleteTransferRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteTransferResponse>) responseObserver);
+          break;
+        case METHODID_UNDO_DELETE_TRANSFER:
+          serviceImpl.undoDeleteTransfer((finance.v1.Finance.UndoDeleteTransferRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UndoDeleteTransferResponse>) responseObserver);
+          break;
+        case METHODID_SET_WORKSPACE_BUDGET:
+          serviceImpl.setWorkspaceBudget((finance.v1.Finance.SetWorkspaceBudgetRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.SetWorkspaceBudgetResponse>) responseObserver);
+          break;
+        case METHODID_SET_CATEGORY_BUDGET:
+          serviceImpl.setCategoryBudget((finance.v1.Finance.SetCategoryBudgetRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.SetCategoryBudgetResponse>) responseObserver);
+          break;
+        case METHODID_CLEAR_BUDGET:
+          serviceImpl.clearBudget((finance.v1.Finance.ClearBudgetRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ClearBudgetResponse>) responseObserver);
+          break;
+        case METHODID_CREATE_DEBT:
+          serviceImpl.createDebt((finance.v1.Finance.CreateDebtRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CreateDebtResponse>) responseObserver);
+          break;
+        case METHODID_UPDATE_DEBT:
+          serviceImpl.updateDebt((finance.v1.Finance.UpdateDebtRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateDebtResponse>) responseObserver);
+          break;
+        case METHODID_VOID_DEBT:
+          serviceImpl.voidDebt((finance.v1.Finance.VoidDebtRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.VoidDebtResponse>) responseObserver);
+          break;
+        case METHODID_UNDO_VOID_DEBT:
+          serviceImpl.undoVoidDebt((finance.v1.Finance.UndoVoidDebtRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UndoVoidDebtResponse>) responseObserver);
+          break;
+        case METHODID_RECORD_DEBT_PAYMENT:
+          serviceImpl.recordDebtPayment((finance.v1.Finance.RecordDebtPaymentRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.RecordDebtPaymentResponse>) responseObserver);
+          break;
+        case METHODID_VOID_DEBT_PAYMENT:
+          serviceImpl.voidDebtPayment((finance.v1.Finance.VoidDebtPaymentRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.VoidDebtPaymentResponse>) responseObserver);
+          break;
+        case METHODID_UNDO_VOID_DEBT_PAYMENT:
+          serviceImpl.undoVoidDebtPayment((finance.v1.Finance.UndoVoidDebtPaymentRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UndoVoidDebtPaymentResponse>) responseObserver);
+          break;
+        case METHODID_ADJUST_DEBT:
+          serviceImpl.adjustDebt((finance.v1.Finance.AdjustDebtRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.AdjustDebtResponse>) responseObserver);
+          break;
+        case METHODID_CREATE_SAVINGS_GOAL:
+          serviceImpl.createSavingsGoal((finance.v1.Finance.CreateSavingsGoalRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CreateSavingsGoalResponse>) responseObserver);
+          break;
+        case METHODID_UPDATE_SAVINGS_GOAL:
+          serviceImpl.updateSavingsGoal((finance.v1.Finance.UpdateSavingsGoalRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateSavingsGoalResponse>) responseObserver);
+          break;
+        case METHODID_SET_SAVINGS_GOAL_ACCESS:
+          serviceImpl.setSavingsGoalAccess((finance.v1.Finance.SetSavingsGoalAccessRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.SetSavingsGoalAccessResponse>) responseObserver);
+          break;
+        case METHODID_ARCHIVE_SAVINGS_GOAL:
+          serviceImpl.archiveSavingsGoal((finance.v1.Finance.ArchiveSavingsGoalRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveSavingsGoalResponse>) responseObserver);
+          break;
+        case METHODID_RESTORE_SAVINGS_GOAL:
+          serviceImpl.restoreSavingsGoal((finance.v1.Finance.RestoreSavingsGoalRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreSavingsGoalResponse>) responseObserver);
+          break;
+        case METHODID_ADD_SAVINGS_CONTRIBUTION:
+          serviceImpl.addSavingsContribution((finance.v1.Finance.AddSavingsContributionRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.AddSavingsContributionResponse>) responseObserver);
+          break;
+        case METHODID_WITHDRAW_SAVINGS:
+          serviceImpl.withdrawSavings((finance.v1.Finance.WithdrawSavingsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.WithdrawSavingsResponse>) responseObserver);
+          break;
+        case METHODID_UPDATE_SETTINGS:
+          serviceImpl.updateSettings((finance.v1.Finance.UpdateSettingsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateSettingsResponse>) responseObserver);
+          break;
+        default:
+          throw new AssertionError();
+      }
+    }
+
+    @java.lang.Override
+    @java.lang.SuppressWarnings("unchecked")
+    public io.grpc.stub.StreamObserver<Req> invoke(
+        io.grpc.stub.StreamObserver<Resp> responseObserver) {
+      switch (methodId) {
+        default:
+          throw new AssertionError();
+      }
+    }
+  }
+
+  public static final io.grpc.ServerServiceDefinition bindService(AsyncService service) {
+    return io.grpc.ServerServiceDefinition.builder(getServiceDescriptor())
+        .addMethod(
+          getListAccountsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListAccountsRequest,
+              finance.v1.Finance.ListAccountsResponse>(
+                service, METHODID_LIST_ACCOUNTS)))
+        .addMethod(
+          getGetAccountMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetAccountRequest,
+              finance.v1.Finance.GetAccountResponse>(
+                service, METHODID_GET_ACCOUNT)))
+        .addMethod(
+          getGetAccountSummaryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetAccountSummaryRequest,
+              finance.v1.Finance.GetAccountSummaryResponse>(
+                service, METHODID_GET_ACCOUNT_SUMMARY)))
+        .addMethod(
+          getListAccountEntriesMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListAccountEntriesRequest,
+              finance.v1.Finance.ListAccountEntriesResponse>(
+                service, METHODID_LIST_ACCOUNT_ENTRIES)))
+        .addMethod(
+          getListAccountAccessMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListAccountAccessRequest,
+              finance.v1.Finance.ListAccountAccessResponse>(
+                service, METHODID_LIST_ACCOUNT_ACCESS)))
+        .addMethod(
+          getListCategoriesMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListCategoriesRequest,
+              finance.v1.Finance.ListCategoriesResponse>(
+                service, METHODID_LIST_CATEGORIES)))
+        .addMethod(
+          getListTransactionsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListTransactionsRequest,
+              finance.v1.Finance.ListTransactionsResponse>(
+                service, METHODID_LIST_TRANSACTIONS)))
+        .addMethod(
+          getGetTransactionMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetTransactionRequest,
+              finance.v1.Finance.GetTransactionResponse>(
+                service, METHODID_GET_TRANSACTION)))
+        .addMethod(
+          getListRefundsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListRefundsRequest,
+              finance.v1.Finance.ListRefundsResponse>(
+                service, METHODID_LIST_REFUNDS)))
+        .addMethod(
+          getListBudgetsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListBudgetsRequest,
+              finance.v1.Finance.ListBudgetsResponse>(
+                service, METHODID_LIST_BUDGETS)))
+        .addMethod(
+          getListBudgetHistoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListBudgetHistoryRequest,
+              finance.v1.Finance.ListBudgetHistoryResponse>(
+                service, METHODID_LIST_BUDGET_HISTORY)))
+        .addMethod(
+          getListDebtsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListDebtsRequest,
+              finance.v1.Finance.ListDebtsResponse>(
+                service, METHODID_LIST_DEBTS)))
+        .addMethod(
+          getGetDebtMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetDebtRequest,
+              finance.v1.Finance.GetDebtResponse>(
+                service, METHODID_GET_DEBT)))
+        .addMethod(
+          getListDebtPaymentsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListDebtPaymentsRequest,
+              finance.v1.Finance.ListDebtPaymentsResponse>(
+                service, METHODID_LIST_DEBT_PAYMENTS)))
+        .addMethod(
+          getGetQuickAddMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetQuickAddRequest,
+              finance.v1.Finance.GetQuickAddResponse>(
+                service, METHODID_GET_QUICK_ADD)))
+        .addMethod(
+          getGetDashboardMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetDashboardRequest,
+              finance.v1.Finance.GetDashboardResponse>(
+                service, METHODID_GET_DASHBOARD)))
+        .addMethod(
+          getGetReportMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetReportRequest,
+              finance.v1.Finance.GetReportResponse>(
+                service, METHODID_GET_REPORT)))
+        .addMethod(
+          getListSavingsGoalsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListSavingsGoalsRequest,
+              finance.v1.Finance.ListSavingsGoalsResponse>(
+                service, METHODID_LIST_SAVINGS_GOALS)))
+        .addMethod(
+          getGetSavingsGoalMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetSavingsGoalRequest,
+              finance.v1.Finance.GetSavingsGoalResponse>(
+                service, METHODID_GET_SAVINGS_GOAL)))
+        .addMethod(
+          getListSavingsEntriesMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListSavingsEntriesRequest,
+              finance.v1.Finance.ListSavingsEntriesResponse>(
+                service, METHODID_LIST_SAVINGS_ENTRIES)))
+        .addMethod(
+          getGetSavingsReportMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetSavingsReportRequest,
+              finance.v1.Finance.GetSavingsReportResponse>(
+                service, METHODID_GET_SAVINGS_REPORT)))
+        .addMethod(
+          getStreamEventsMethod(),
+          io.grpc.stub.ServerCalls.asyncServerStreamingCall(
+            new MethodHandlers<
+              finance.v1.Finance.StreamEventsRequest,
+              finance.v1.Finance.StreamEventsResponse>(
+                service, METHODID_STREAM_EVENTS)))
+        .addMethod(
+          getGetSettingsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetSettingsRequest,
+              finance.v1.Finance.GetSettingsResponse>(
+                service, METHODID_GET_SETTINGS)))
+        .addMethod(
+          getCreateAccountMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CreateAccountRequest,
+              finance.v1.Finance.CreateAccountResponse>(
+                service, METHODID_CREATE_ACCOUNT)))
+        .addMethod(
+          getUpdateAccountMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UpdateAccountRequest,
+              finance.v1.Finance.UpdateAccountResponse>(
+                service, METHODID_UPDATE_ACCOUNT)))
+        .addMethod(
+          getAdjustAccountBalanceMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.AdjustAccountBalanceRequest,
+              finance.v1.Finance.AdjustAccountBalanceResponse>(
+                service, METHODID_ADJUST_ACCOUNT_BALANCE)))
+        .addMethod(
+          getSetAccountAccessMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.SetAccountAccessRequest,
+              finance.v1.Finance.SetAccountAccessResponse>(
+                service, METHODID_SET_ACCOUNT_ACCESS)))
+        .addMethod(
+          getArchiveAccountMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ArchiveAccountRequest,
+              finance.v1.Finance.ArchiveAccountResponse>(
+                service, METHODID_ARCHIVE_ACCOUNT)))
+        .addMethod(
+          getRestoreAccountMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.RestoreAccountRequest,
+              finance.v1.Finance.RestoreAccountResponse>(
+                service, METHODID_RESTORE_ACCOUNT)))
+        .addMethod(
+          getDeleteAccountMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.DeleteAccountRequest,
+              finance.v1.Finance.DeleteAccountResponse>(
+                service, METHODID_DELETE_ACCOUNT)))
+        .addMethod(
+          getCreateCategoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CreateCategoryRequest,
+              finance.v1.Finance.CreateCategoryResponse>(
+                service, METHODID_CREATE_CATEGORY)))
+        .addMethod(
+          getUpdateCategoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UpdateCategoryRequest,
+              finance.v1.Finance.UpdateCategoryResponse>(
+                service, METHODID_UPDATE_CATEGORY)))
+        .addMethod(
+          getArchiveCategoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ArchiveCategoryRequest,
+              finance.v1.Finance.ArchiveCategoryResponse>(
+                service, METHODID_ARCHIVE_CATEGORY)))
+        .addMethod(
+          getRestoreCategoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.RestoreCategoryRequest,
+              finance.v1.Finance.RestoreCategoryResponse>(
+                service, METHODID_RESTORE_CATEGORY)))
+        .addMethod(
+          getDeleteCategoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.DeleteCategoryRequest,
+              finance.v1.Finance.DeleteCategoryResponse>(
+                service, METHODID_DELETE_CATEGORY)))
+        .addMethod(
+          getReassignCategoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ReassignCategoryRequest,
+              finance.v1.Finance.ReassignCategoryResponse>(
+                service, METHODID_REASSIGN_CATEGORY)))
+        .addMethod(
+          getPreviewAccountMoveMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.PreviewAccountMoveRequest,
+              finance.v1.Finance.PreviewAccountMoveResponse>(
+                service, METHODID_PREVIEW_ACCOUNT_MOVE)))
+        .addMethod(
+          getMoveAccountsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.MoveAccountsRequest,
+              finance.v1.Finance.MoveAccountsResponse>(
+                service, METHODID_MOVE_ACCOUNTS)))
+        .addMethod(
+          getCreateTransactionMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CreateTransactionRequest,
+              finance.v1.Finance.CreateTransactionResponse>(
+                service, METHODID_CREATE_TRANSACTION)))
+        .addMethod(
+          getUpdateTransactionMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UpdateTransactionRequest,
+              finance.v1.Finance.UpdateTransactionResponse>(
+                service, METHODID_UPDATE_TRANSACTION)))
+        .addMethod(
+          getDeleteTransactionMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.DeleteTransactionRequest,
+              finance.v1.Finance.DeleteTransactionResponse>(
+                service, METHODID_DELETE_TRANSACTION)))
+        .addMethod(
+          getUndoDeleteTransactionMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UndoDeleteTransactionRequest,
+              finance.v1.Finance.UndoDeleteTransactionResponse>(
+                service, METHODID_UNDO_DELETE_TRANSACTION)))
+        .addMethod(
+          getCompleteTransactionMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CompleteTransactionRequest,
+              finance.v1.Finance.CompleteTransactionResponse>(
+                service, METHODID_COMPLETE_TRANSACTION)))
+        .addMethod(
+          getCreateRefundMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CreateRefundRequest,
+              finance.v1.Finance.CreateRefundResponse>(
+                service, METHODID_CREATE_REFUND)))
+        .addMethod(
+          getCreateTransferMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CreateTransferRequest,
+              finance.v1.Finance.CreateTransferResponse>(
+                service, METHODID_CREATE_TRANSFER)))
+        .addMethod(
+          getUpdateTransferMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UpdateTransferRequest,
+              finance.v1.Finance.UpdateTransferResponse>(
+                service, METHODID_UPDATE_TRANSFER)))
+        .addMethod(
+          getDeleteTransferMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.DeleteTransferRequest,
+              finance.v1.Finance.DeleteTransferResponse>(
+                service, METHODID_DELETE_TRANSFER)))
+        .addMethod(
+          getUndoDeleteTransferMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UndoDeleteTransferRequest,
+              finance.v1.Finance.UndoDeleteTransferResponse>(
+                service, METHODID_UNDO_DELETE_TRANSFER)))
+        .addMethod(
+          getSetWorkspaceBudgetMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.SetWorkspaceBudgetRequest,
+              finance.v1.Finance.SetWorkspaceBudgetResponse>(
+                service, METHODID_SET_WORKSPACE_BUDGET)))
+        .addMethod(
+          getSetCategoryBudgetMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.SetCategoryBudgetRequest,
+              finance.v1.Finance.SetCategoryBudgetResponse>(
+                service, METHODID_SET_CATEGORY_BUDGET)))
+        .addMethod(
+          getClearBudgetMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ClearBudgetRequest,
+              finance.v1.Finance.ClearBudgetResponse>(
+                service, METHODID_CLEAR_BUDGET)))
+        .addMethod(
+          getCreateDebtMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CreateDebtRequest,
+              finance.v1.Finance.CreateDebtResponse>(
+                service, METHODID_CREATE_DEBT)))
+        .addMethod(
+          getUpdateDebtMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UpdateDebtRequest,
+              finance.v1.Finance.UpdateDebtResponse>(
+                service, METHODID_UPDATE_DEBT)))
+        .addMethod(
+          getVoidDebtMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.VoidDebtRequest,
+              finance.v1.Finance.VoidDebtResponse>(
+                service, METHODID_VOID_DEBT)))
+        .addMethod(
+          getUndoVoidDebtMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UndoVoidDebtRequest,
+              finance.v1.Finance.UndoVoidDebtResponse>(
+                service, METHODID_UNDO_VOID_DEBT)))
+        .addMethod(
+          getRecordDebtPaymentMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.RecordDebtPaymentRequest,
+              finance.v1.Finance.RecordDebtPaymentResponse>(
+                service, METHODID_RECORD_DEBT_PAYMENT)))
+        .addMethod(
+          getVoidDebtPaymentMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.VoidDebtPaymentRequest,
+              finance.v1.Finance.VoidDebtPaymentResponse>(
+                service, METHODID_VOID_DEBT_PAYMENT)))
+        .addMethod(
+          getUndoVoidDebtPaymentMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UndoVoidDebtPaymentRequest,
+              finance.v1.Finance.UndoVoidDebtPaymentResponse>(
+                service, METHODID_UNDO_VOID_DEBT_PAYMENT)))
+        .addMethod(
+          getAdjustDebtMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.AdjustDebtRequest,
+              finance.v1.Finance.AdjustDebtResponse>(
+                service, METHODID_ADJUST_DEBT)))
+        .addMethod(
+          getCreateSavingsGoalMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CreateSavingsGoalRequest,
+              finance.v1.Finance.CreateSavingsGoalResponse>(
+                service, METHODID_CREATE_SAVINGS_GOAL)))
+        .addMethod(
+          getUpdateSavingsGoalMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UpdateSavingsGoalRequest,
+              finance.v1.Finance.UpdateSavingsGoalResponse>(
+                service, METHODID_UPDATE_SAVINGS_GOAL)))
+        .addMethod(
+          getSetSavingsGoalAccessMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.SetSavingsGoalAccessRequest,
+              finance.v1.Finance.SetSavingsGoalAccessResponse>(
+                service, METHODID_SET_SAVINGS_GOAL_ACCESS)))
+        .addMethod(
+          getArchiveSavingsGoalMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ArchiveSavingsGoalRequest,
+              finance.v1.Finance.ArchiveSavingsGoalResponse>(
+                service, METHODID_ARCHIVE_SAVINGS_GOAL)))
+        .addMethod(
+          getRestoreSavingsGoalMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.RestoreSavingsGoalRequest,
+              finance.v1.Finance.RestoreSavingsGoalResponse>(
+                service, METHODID_RESTORE_SAVINGS_GOAL)))
+        .addMethod(
+          getAddSavingsContributionMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.AddSavingsContributionRequest,
+              finance.v1.Finance.AddSavingsContributionResponse>(
+                service, METHODID_ADD_SAVINGS_CONTRIBUTION)))
+        .addMethod(
+          getWithdrawSavingsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.WithdrawSavingsRequest,
+              finance.v1.Finance.WithdrawSavingsResponse>(
+                service, METHODID_WITHDRAW_SAVINGS)))
+        .addMethod(
+          getUpdateSettingsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UpdateSettingsRequest,
+              finance.v1.Finance.UpdateSettingsResponse>(
+                service, METHODID_UPDATE_SETTINGS)))
+        .build();
+  }
+
+  private static abstract class FinanceServiceBaseDescriptorSupplier
+      implements io.grpc.protobuf.ProtoFileDescriptorSupplier, io.grpc.protobuf.ProtoServiceDescriptorSupplier {
+    FinanceServiceBaseDescriptorSupplier() {}
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.FileDescriptor getFileDescriptor() {
+      return finance.v1.Finance.getDescriptor();
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.ServiceDescriptor getServiceDescriptor() {
+      return getFileDescriptor().findServiceByName("FinanceService");
+    }
+  }
+
+  private static final class FinanceServiceFileDescriptorSupplier
+      extends FinanceServiceBaseDescriptorSupplier {
+    FinanceServiceFileDescriptorSupplier() {}
+  }
+
+  private static final class FinanceServiceMethodDescriptorSupplier
+      extends FinanceServiceBaseDescriptorSupplier
+      implements io.grpc.protobuf.ProtoMethodDescriptorSupplier {
+    private final java.lang.String methodName;
+
+    FinanceServiceMethodDescriptorSupplier(java.lang.String methodName) {
+      this.methodName = methodName;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.MethodDescriptor getMethodDescriptor() {
+      return getServiceDescriptor().findMethodByName(methodName);
+    }
+  }
+
+  private static volatile io.grpc.ServiceDescriptor serviceDescriptor;
+
+  public static io.grpc.ServiceDescriptor getServiceDescriptor() {
+    io.grpc.ServiceDescriptor result = serviceDescriptor;
+    if (result == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        result = serviceDescriptor;
+        if (result == null) {
+          serviceDescriptor = result = io.grpc.ServiceDescriptor.newBuilder(SERVICE_NAME)
+              .setSchemaDescriptor(new FinanceServiceFileDescriptorSupplier())
+              .addMethod(getListAccountsMethod())
+              .addMethod(getGetAccountMethod())
+              .addMethod(getGetAccountSummaryMethod())
+              .addMethod(getListAccountEntriesMethod())
+              .addMethod(getListAccountAccessMethod())
+              .addMethod(getListCategoriesMethod())
+              .addMethod(getListTransactionsMethod())
+              .addMethod(getGetTransactionMethod())
+              .addMethod(getListRefundsMethod())
+              .addMethod(getListBudgetsMethod())
+              .addMethod(getListBudgetHistoryMethod())
+              .addMethod(getListDebtsMethod())
+              .addMethod(getGetDebtMethod())
+              .addMethod(getListDebtPaymentsMethod())
+              .addMethod(getGetQuickAddMethod())
+              .addMethod(getGetDashboardMethod())
+              .addMethod(getGetReportMethod())
+              .addMethod(getListSavingsGoalsMethod())
+              .addMethod(getGetSavingsGoalMethod())
+              .addMethod(getListSavingsEntriesMethod())
+              .addMethod(getGetSavingsReportMethod())
+              .addMethod(getStreamEventsMethod())
+              .addMethod(getGetSettingsMethod())
+              .addMethod(getCreateAccountMethod())
+              .addMethod(getUpdateAccountMethod())
+              .addMethod(getAdjustAccountBalanceMethod())
+              .addMethod(getSetAccountAccessMethod())
+              .addMethod(getArchiveAccountMethod())
+              .addMethod(getRestoreAccountMethod())
+              .addMethod(getDeleteAccountMethod())
+              .addMethod(getCreateCategoryMethod())
+              .addMethod(getUpdateCategoryMethod())
+              .addMethod(getArchiveCategoryMethod())
+              .addMethod(getRestoreCategoryMethod())
+              .addMethod(getDeleteCategoryMethod())
+              .addMethod(getReassignCategoryMethod())
+              .addMethod(getPreviewAccountMoveMethod())
+              .addMethod(getMoveAccountsMethod())
+              .addMethod(getCreateTransactionMethod())
+              .addMethod(getUpdateTransactionMethod())
+              .addMethod(getDeleteTransactionMethod())
+              .addMethod(getUndoDeleteTransactionMethod())
+              .addMethod(getCompleteTransactionMethod())
+              .addMethod(getCreateRefundMethod())
+              .addMethod(getCreateTransferMethod())
+              .addMethod(getUpdateTransferMethod())
+              .addMethod(getDeleteTransferMethod())
+              .addMethod(getUndoDeleteTransferMethod())
+              .addMethod(getSetWorkspaceBudgetMethod())
+              .addMethod(getSetCategoryBudgetMethod())
+              .addMethod(getClearBudgetMethod())
+              .addMethod(getCreateDebtMethod())
+              .addMethod(getUpdateDebtMethod())
+              .addMethod(getVoidDebtMethod())
+              .addMethod(getUndoVoidDebtMethod())
+              .addMethod(getRecordDebtPaymentMethod())
+              .addMethod(getVoidDebtPaymentMethod())
+              .addMethod(getUndoVoidDebtPaymentMethod())
+              .addMethod(getAdjustDebtMethod())
+              .addMethod(getCreateSavingsGoalMethod())
+              .addMethod(getUpdateSavingsGoalMethod())
+              .addMethod(getSetSavingsGoalAccessMethod())
+              .addMethod(getArchiveSavingsGoalMethod())
+              .addMethod(getRestoreSavingsGoalMethod())
+              .addMethod(getAddSavingsContributionMethod())
+              .addMethod(getWithdrawSavingsMethod())
+              .addMethod(getUpdateSettingsMethod())
+              .build();
+        }
+      }
+    }
+    return result;
+  }
+}

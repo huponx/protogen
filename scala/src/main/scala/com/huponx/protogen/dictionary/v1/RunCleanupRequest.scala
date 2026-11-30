@@ -5,14 +5,25 @@
 
 package com.huponx.protogen.dictionary.v1
 
+/** @param force
+  *   Delete the words that left the list and the unused files now, whatever the retention and the age of the files.
+  */
 @SerialVersionUID(0L)
 final case class RunCleanupRequest(
+    force: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[RunCleanupRequest] {
     @transient
     private[this] var __serializedSizeMemoized: _root_.scala.Int = 0
     private[this] def __computeSerializedSize(): _root_.scala.Int = {
       var __size = 0
+      
+      {
+        val __value = force
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(10, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -26,12 +37,31 @@ final case class RunCleanupRequest(
       
     }
     def writeTo(`_output__`: _root_.com.google.protobuf.CodedOutputStream): _root_.scala.Unit = {
+      {
+        val __v = force
+        if (__v != false) {
+          _output__.writeBool(10, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
+    def withForce(__v: _root_.scala.Boolean): RunCleanupRequest = copy(force = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
-    def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = throw new MatchError(__fieldNumber)
-    def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = throw new MatchError(__field)
+    def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
+      (__fieldNumber: @_root_.scala.unchecked) match {
+        case 10 => {
+          val __t = force
+          if (__t != false) __t else null
+        }
+      }
+    }
+    def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
+      _root_.scala.Predef.require(__field.containingMessage eq companion.scalaDescriptor)
+      (__field.number: @_root_.scala.unchecked) match {
+        case 10 => _root_.scalapb.descriptors.PBoolean(force)
+      }
+    }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
     def companion: com.huponx.protogen.dictionary.v1.RunCleanupRequest.type = com.huponx.protogen.dictionary.v1.RunCleanupRequest
     // @@protoc_insertion_point(GeneratedMessage[dictionary.v1.RunCleanupRequest])
@@ -40,12 +70,15 @@ final case class RunCleanupRequest(
 object RunCleanupRequest extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.dictionary.v1.RunCleanupRequest] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[com.huponx.protogen.dictionary.v1.RunCleanupRequest] = this
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): com.huponx.protogen.dictionary.v1.RunCleanupRequest = {
+    var __force: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
       _tag__ match {
         case 0 => _done__ = true
+        case 80 =>
+          __force = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -54,6 +87,7 @@ object RunCleanupRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
       }
     }
     com.huponx.protogen.dictionary.v1.RunCleanupRequest(
+        force = __force,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -61,6 +95,7 @@ object RunCleanupRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       com.huponx.protogen.dictionary.v1.RunCleanupRequest(
+        force = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -70,11 +105,16 @@ object RunCleanupRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = com.huponx.protogen.dictionary.v1.RunCleanupRequest(
+    force = false
   )
   implicit class RunCleanupRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.dictionary.v1.RunCleanupRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.dictionary.v1.RunCleanupRequest](_l) {
+    def force: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.force)((c_, f_) => c_.copy(force = f_))
   }
+  final val FORCE_FIELD_NUMBER = 10
   def of(
+    force: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.dictionary.v1.RunCleanupRequest = _root_.com.huponx.protogen.dictionary.v1.RunCleanupRequest(
+    force
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[dictionary.v1.RunCleanupRequest])
 }

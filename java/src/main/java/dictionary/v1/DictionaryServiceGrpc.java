@@ -1681,7 +1681,9 @@ public final class DictionaryServiceGrpc {
      * RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
      * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
      * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
-     * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+     * age) and the files without a row. With force it does not wait for the retention: the words that left the list
+     * are deleted however recently, and so are the unused files (those younger than an hour stay: an upload may be on
+     * its way to a word). When a cleanup (forced or not) is pending or running already, that one stays and its state
      * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
      * </pre>
      */
@@ -1692,8 +1694,8 @@ public final class DictionaryServiceGrpc {
 
     /**
      * <pre>
-     * GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
-     * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+     * GetCleanupStatus returns the latest cleanup an administrator asked for (forced or not): where it is, and what
+     * it deleted once done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
      * </pre>
      */
     default void getCleanupStatus(dictionary.v1.Dictionary.GetCleanupStatusRequest request,
@@ -2206,7 +2208,9 @@ public final class DictionaryServiceGrpc {
      * RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
      * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
      * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
-     * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+     * age) and the files without a row. With force it does not wait for the retention: the words that left the list
+     * are deleted however recently, and so are the unused files (those younger than an hour stay: an upload may be on
+     * its way to a word). When a cleanup (forced or not) is pending or running already, that one stays and its state
      * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
      * </pre>
      */
@@ -2218,8 +2222,8 @@ public final class DictionaryServiceGrpc {
 
     /**
      * <pre>
-     * GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
-     * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+     * GetCleanupStatus returns the latest cleanup an administrator asked for (forced or not): where it is, and what
+     * it deleted once done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
      * </pre>
      */
     public void getCleanupStatus(dictionary.v1.Dictionary.GetCleanupStatusRequest request,
@@ -2687,7 +2691,9 @@ public final class DictionaryServiceGrpc {
      * RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
      * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
      * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
-     * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+     * age) and the files without a row. With force it does not wait for the retention: the words that left the list
+     * are deleted however recently, and so are the unused files (those younger than an hour stay: an upload may be on
+     * its way to a word). When a cleanup (forced or not) is pending or running already, that one stays and its state
      * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
      * </pre>
      */
@@ -2698,8 +2704,8 @@ public final class DictionaryServiceGrpc {
 
     /**
      * <pre>
-     * GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
-     * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+     * GetCleanupStatus returns the latest cleanup an administrator asked for (forced or not): where it is, and what
+     * it deleted once done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
      * </pre>
      */
     public dictionary.v1.Dictionary.GetCleanupStatusResponse getCleanupStatus(dictionary.v1.Dictionary.GetCleanupStatusRequest request) {
@@ -3181,7 +3187,9 @@ public final class DictionaryServiceGrpc {
      * RunCleanup asks for the cleanup of dictionary-worker to run now instead of at its next tick, and returns at
      * once with the state of the request (pending): a worker takes it within seconds. It deletes the words that left
      * the list longer ago than the retention, the images and audio files no word uses (older than the unused file
-     * age) and the files without a row. When a cleanup is pending or running already, that one stays and its state
+     * age) and the files without a row. With force it does not wait for the retention: the words that left the list
+     * are deleted however recently, and so are the unused files (those younger than an hour stay: an upload may be on
+     * its way to a word). When a cleanup (forced or not) is pending or running already, that one stays and its state
      * is returned. Follow it with GetCleanupStatus. Permission: dictionary:settings:write.
      * </pre>
      */
@@ -3193,8 +3201,8 @@ public final class DictionaryServiceGrpc {
 
     /**
      * <pre>
-     * GetCleanupStatus returns the latest cleanup an administrator asked for: where it is, and what it deleted once
-     * done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
+     * GetCleanupStatus returns the latest cleanup an administrator asked for (forced or not): where it is, and what
+     * it deleted once done. An empty status means none was asked for yet. Permission: dictionary:settings:read.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<dictionary.v1.Dictionary.GetCleanupStatusResponse> getCleanupStatus(

@@ -16,6 +16,8 @@ package com.huponx.protogen.dictionary.v1
   *   word used, and files that had no row.
   * @param error
   *   Why it failed.
+  * @param force
+  *   It was asked for with force: the retention was not waited for.
   */
 @SerialVersionUID(0L)
 final case class CleanupRun(
@@ -29,6 +31,7 @@ final case class CleanupRun(
     orphanImages: _root_.scala.Int = 0,
     orphanAudio: _root_.scala.Int = 0,
     error: _root_.scala.Predef.String = "",
+    force: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[CleanupRun] {
     @transient
@@ -105,6 +108,13 @@ final case class CleanupRun(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(100, __value)
         }
       };
+      
+      {
+        val __value = force
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(110, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -178,6 +188,12 @@ final case class CleanupRun(
           _output__.writeString(100, __v)
         }
       };
+      {
+        val __v = force
+        if (__v != false) {
+          _output__.writeBool(110, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withStatus(__v: _root_.scala.Predef.String): CleanupRun = copy(status = __v)
@@ -190,6 +206,7 @@ final case class CleanupRun(
     def withOrphanImages(__v: _root_.scala.Int): CleanupRun = copy(orphanImages = __v)
     def withOrphanAudio(__v: _root_.scala.Int): CleanupRun = copy(orphanAudio = __v)
     def withError(__v: _root_.scala.Predef.String): CleanupRun = copy(error = __v)
+    def withForce(__v: _root_.scala.Boolean): CleanupRun = copy(force = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -234,6 +251,10 @@ final case class CleanupRun(
           val __t = error
           if (__t != "") __t else null
         }
+        case 110 => {
+          val __t = force
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -249,6 +270,7 @@ final case class CleanupRun(
         case 80 => _root_.scalapb.descriptors.PInt(orphanImages)
         case 90 => _root_.scalapb.descriptors.PInt(orphanAudio)
         case 100 => _root_.scalapb.descriptors.PString(error)
+        case 110 => _root_.scalapb.descriptors.PBoolean(force)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -269,6 +291,7 @@ object CleanupRun extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     var __orphanImages: _root_.scala.Int = 0
     var __orphanAudio: _root_.scala.Int = 0
     var __error: _root_.scala.Predef.String = ""
+    var __force: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -295,6 +318,8 @@ object CleanupRun extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
           __orphanAudio = _input__.readInt32()
         case 802 =>
           __error = _input__.readStringRequireUtf8()
+        case 880 =>
+          __force = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -313,6 +338,7 @@ object CleanupRun extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         orphanImages = __orphanImages,
         orphanAudio = __orphanAudio,
         error = __error,
+        force = __force,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -329,7 +355,8 @@ object CleanupRun extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         audio = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Int]).getOrElse(0),
         orphanImages = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Int]).getOrElse(0),
         orphanAudio = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Int]).getOrElse(0),
-        error = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        error = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        force = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -348,7 +375,8 @@ object CleanupRun extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     audio = 0,
     orphanImages = 0,
     orphanAudio = 0,
-    error = ""
+    error = "",
+    force = false
   )
   implicit class CleanupRunLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.dictionary.v1.CleanupRun]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.dictionary.v1.CleanupRun](_l) {
     def status: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.status)((c_, f_) => c_.copy(status = f_))
@@ -361,6 +389,7 @@ object CleanupRun extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     def orphanImages: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.orphanImages)((c_, f_) => c_.copy(orphanImages = f_))
     def orphanAudio: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.orphanAudio)((c_, f_) => c_.copy(orphanAudio = f_))
     def error: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.error)((c_, f_) => c_.copy(error = f_))
+    def force: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.force)((c_, f_) => c_.copy(force = f_))
   }
   final val STATUS_FIELD_NUMBER = 10
   final val REQUESTED_AT_FIELD_NUMBER = 20
@@ -372,6 +401,7 @@ object CleanupRun extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
   final val ORPHAN_IMAGES_FIELD_NUMBER = 80
   final val ORPHAN_AUDIO_FIELD_NUMBER = 90
   final val ERROR_FIELD_NUMBER = 100
+  final val FORCE_FIELD_NUMBER = 110
   def of(
     status: _root_.scala.Predef.String,
     requestedAt: _root_.scala.Long,
@@ -382,7 +412,8 @@ object CleanupRun extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     audio: _root_.scala.Int,
     orphanImages: _root_.scala.Int,
     orphanAudio: _root_.scala.Int,
-    error: _root_.scala.Predef.String
+    error: _root_.scala.Predef.String,
+    force: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.dictionary.v1.CleanupRun = _root_.com.huponx.protogen.dictionary.v1.CleanupRun(
     status,
     requestedAt,
@@ -393,7 +424,8 @@ object CleanupRun extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     audio,
     orphanImages,
     orphanAudio,
-    error
+    error,
+    force
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[dictionary.v1.CleanupRun])
 }
