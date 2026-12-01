@@ -11,6 +11,8 @@ package com.huponx.protogen.finance.v1
   *   For a credit card, the amount owed at the start.
   * @param visibility
   *   Unspecified = private. Ignored in a personal workspace.
+  * @param openedOn
+  *   YYYY-MM-DD, the day the account starts to be used; the opening entry is dated with it. Empty = today.
   */
 @SerialVersionUID(0L)
 final case class CreateAccountRequest(
@@ -24,6 +26,7 @@ final case class CreateAccountRequest(
     visibility: com.huponx.protogen.finance.v1.AccountVisibility = com.huponx.protogen.finance.v1.AccountVisibility.ACCOUNT_VISIBILITY_UNSPECIFIED,
     includeInOverview: _root_.scala.Boolean = false,
     grants: _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant] = _root_.scala.Seq.empty,
+    openedOn: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[CreateAccountRequest] {
     @transient
@@ -97,6 +100,13 @@ final case class CreateAccountRequest(
         val __value = __item
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       }
+      
+      {
+        val __value = openedOn
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(110, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -170,6 +180,12 @@ final case class CreateAccountRequest(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      {
+        val __v = openedOn
+        if (!__v.isEmpty) {
+          _output__.writeString(110, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): CreateAccountRequest = copy(workspaceId = __v)
@@ -185,6 +201,7 @@ final case class CreateAccountRequest(
     def addGrants(__vs: com.huponx.protogen.finance.v1.AccessGrant *): CreateAccountRequest = addAllGrants(__vs)
     def addAllGrants(__vs: Iterable[com.huponx.protogen.finance.v1.AccessGrant]): CreateAccountRequest = copy(grants = grants ++ __vs)
     def withGrants(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]): CreateAccountRequest = copy(grants = __v)
+    def withOpenedOn(__v: _root_.scala.Predef.String): CreateAccountRequest = copy(openedOn = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -226,6 +243,10 @@ final case class CreateAccountRequest(
           if (__t != false) __t else null
         }
         case 100 => grants
+        case 110 => {
+          val __t = openedOn
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -241,6 +262,7 @@ final case class CreateAccountRequest(
         case 80 => _root_.scalapb.descriptors.PEnum(visibility.scalaValueDescriptor)
         case 90 => _root_.scalapb.descriptors.PBoolean(includeInOverview)
         case 100 => _root_.scalapb.descriptors.PRepeated(grants.iterator.map(_.toPMessage).toVector)
+        case 110 => _root_.scalapb.descriptors.PString(openedOn)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -261,6 +283,7 @@ object CreateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
     var __visibility: com.huponx.protogen.finance.v1.AccountVisibility = com.huponx.protogen.finance.v1.AccountVisibility.ACCOUNT_VISIBILITY_UNSPECIFIED
     var __includeInOverview: _root_.scala.Boolean = false
     val __grants: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.AccessGrant] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.AccessGrant]
+    var __openedOn: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -287,6 +310,8 @@ object CreateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
           __includeInOverview = _input__.readBool()
         case 802 =>
           __grants += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.AccessGrant](_input__)
+        case 882 =>
+          __openedOn = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -305,6 +330,7 @@ object CreateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
         visibility = __visibility,
         includeInOverview = __includeInOverview,
         grants = __grants.result(),
+        openedOn = __openedOn,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -321,7 +347,8 @@ object CreateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
         creditLimitMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         visibility = com.huponx.protogen.finance.v1.AccountVisibility.fromValue(__fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scalapb.descriptors.EnumValueDescriptor]).getOrElse(com.huponx.protogen.finance.v1.AccountVisibility.ACCOUNT_VISIBILITY_UNSPECIFIED.scalaValueDescriptor).number),
         includeInOverview = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
-        grants = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]]).getOrElse(_root_.scala.Seq.empty)
+        grants = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]]).getOrElse(_root_.scala.Seq.empty),
+        openedOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -351,7 +378,8 @@ object CreateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
     creditLimitMinor = 0L,
     visibility = com.huponx.protogen.finance.v1.AccountVisibility.ACCOUNT_VISIBILITY_UNSPECIFIED,
     includeInOverview = false,
-    grants = _root_.scala.Seq.empty
+    grants = _root_.scala.Seq.empty,
+    openedOn = ""
   )
   implicit class CreateAccountRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.CreateAccountRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.CreateAccountRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
@@ -364,6 +392,7 @@ object CreateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
     def visibility: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.AccountVisibility] = field(_.visibility)((c_, f_) => c_.copy(visibility = f_))
     def includeInOverview: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.includeInOverview)((c_, f_) => c_.copy(includeInOverview = f_))
     def grants: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]] = field(_.grants)((c_, f_) => c_.copy(grants = f_))
+    def openedOn: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.openedOn)((c_, f_) => c_.copy(openedOn = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val IDEMPOTENCY_KEY_FIELD_NUMBER = 20
@@ -375,6 +404,7 @@ object CreateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
   final val VISIBILITY_FIELD_NUMBER = 80
   final val INCLUDE_IN_OVERVIEW_FIELD_NUMBER = 90
   final val GRANTS_FIELD_NUMBER = 100
+  final val OPENED_ON_FIELD_NUMBER = 110
   def of(
     workspaceId: _root_.scala.Predef.String,
     idempotencyKey: _root_.scala.Predef.String,
@@ -385,7 +415,8 @@ object CreateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
     creditLimitMinor: _root_.scala.Long,
     visibility: com.huponx.protogen.finance.v1.AccountVisibility,
     includeInOverview: _root_.scala.Boolean,
-    grants: _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]
+    grants: _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant],
+    openedOn: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.finance.v1.CreateAccountRequest = _root_.com.huponx.protogen.finance.v1.CreateAccountRequest(
     workspaceId,
     idempotencyKey,
@@ -396,7 +427,8 @@ object CreateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
     creditLimitMinor,
     visibility,
     includeInOverview,
-    grants
+    grants,
+    openedOn
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.CreateAccountRequest])
 }

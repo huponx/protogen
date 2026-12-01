@@ -667,6 +667,156 @@ object FinanceServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(65)))
       .build()
   
+  val METHOD_LIST_INSTALLMENT_PLANS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListInstallmentPlansRequest, com.huponx.protogen.finance.v1.ListInstallmentPlansResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ListInstallmentPlans"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListInstallmentPlansRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListInstallmentPlansResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(66)))
+      .build()
+  
+  val METHOD_GET_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetInstallmentPlanRequest, com.huponx.protogen.finance.v1.GetInstallmentPlanResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "GetInstallmentPlan"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetInstallmentPlanRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetInstallmentPlanResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(67)))
+      .build()
+  
+  val METHOD_LIST_LINKABLE_TRANSFERS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListLinkableTransfersRequest, com.huponx.protogen.finance.v1.ListLinkableTransfersResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ListLinkableTransfers"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListLinkableTransfersRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListLinkableTransfersResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(68)))
+      .build()
+  
+  val METHOD_PREVIEW_INSTALLMENT_SETTLEMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.PreviewInstallmentSettlementRequest, com.huponx.protogen.finance.v1.PreviewInstallmentSettlementResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "PreviewInstallmentSettlement"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.PreviewInstallmentSettlementRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.PreviewInstallmentSettlementResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(69)))
+      .build()
+  
+  val METHOD_CREATE_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest, com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "CreateInstallmentPlan"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(70)))
+      .build()
+  
+  val METHOD_UPDATE_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest, com.huponx.protogen.finance.v1.UpdateInstallmentPlanResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "UpdateInstallmentPlan"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateInstallmentPlanResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(71)))
+      .build()
+  
+  val METHOD_CANCEL_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CancelInstallmentPlanRequest, com.huponx.protogen.finance.v1.CancelInstallmentPlanResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "CancelInstallmentPlan"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CancelInstallmentPlanRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CancelInstallmentPlanResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(72)))
+      .build()
+  
+  val METHOD_MARK_INSTALLMENT_CHARGED: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.MarkInstallmentChargedRequest, com.huponx.protogen.finance.v1.MarkInstallmentChargedResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "MarkInstallmentCharged"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.MarkInstallmentChargedRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.MarkInstallmentChargedResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(73)))
+      .build()
+  
+  val METHOD_RECORD_INSTALLMENT_CHARGE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RecordInstallmentChargeRequest, com.huponx.protogen.finance.v1.RecordInstallmentChargeResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "RecordInstallmentCharge"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInstallmentChargeRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInstallmentChargeResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(74)))
+      .build()
+  
+  val METHOD_UNDO_INSTALLMENT_CHARGE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoInstallmentChargeRequest, com.huponx.protogen.finance.v1.UndoInstallmentChargeResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "UndoInstallmentCharge"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentChargeRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentChargeResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(75)))
+      .build()
+  
+  val METHOD_RECORD_INSTALLMENT_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RecordInstallmentPaymentRequest, com.huponx.protogen.finance.v1.RecordInstallmentPaymentResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "RecordInstallmentPayment"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInstallmentPaymentRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInstallmentPaymentResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(76)))
+      .build()
+  
+  val METHOD_UNDO_INSTALLMENT_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoInstallmentPaymentRequest, com.huponx.protogen.finance.v1.UndoInstallmentPaymentResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "UndoInstallmentPayment"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentPaymentRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentPaymentResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(77)))
+      .build()
+  
+  val METHOD_WAIVE_INSTALLMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.WaiveInstallmentRequest, com.huponx.protogen.finance.v1.WaiveInstallmentResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "WaiveInstallment"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.WaiveInstallmentRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.WaiveInstallmentResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(78)))
+      .build()
+  
+  val METHOD_SETTLE_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.SettleInstallmentPlanRequest, com.huponx.protogen.finance.v1.SettleInstallmentPlanResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "SettleInstallmentPlan"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SettleInstallmentPlanRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SettleInstallmentPlanResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(79)))
+      .build()
+  
+  val METHOD_UNDO_INSTALLMENT_SETTLEMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoInstallmentSettlementRequest, com.huponx.protogen.finance.v1.UndoInstallmentSettlementResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "UndoInstallmentSettlement"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentSettlementRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentSettlementResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(80)))
+      .build()
+  
   val METHOD_UPDATE_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateSettingsRequest, com.huponx.protogen.finance.v1.UpdateSettingsResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
@@ -674,7 +824,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateSettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateSettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(66)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(81)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
@@ -746,6 +896,21 @@ object FinanceServiceGrpc {
       .addMethod(METHOD_RESTORE_SAVINGS_GOAL)
       .addMethod(METHOD_ADD_SAVINGS_CONTRIBUTION)
       .addMethod(METHOD_WITHDRAW_SAVINGS)
+      .addMethod(METHOD_LIST_INSTALLMENT_PLANS)
+      .addMethod(METHOD_GET_INSTALLMENT_PLAN)
+      .addMethod(METHOD_LIST_LINKABLE_TRANSFERS)
+      .addMethod(METHOD_PREVIEW_INSTALLMENT_SETTLEMENT)
+      .addMethod(METHOD_CREATE_INSTALLMENT_PLAN)
+      .addMethod(METHOD_UPDATE_INSTALLMENT_PLAN)
+      .addMethod(METHOD_CANCEL_INSTALLMENT_PLAN)
+      .addMethod(METHOD_MARK_INSTALLMENT_CHARGED)
+      .addMethod(METHOD_RECORD_INSTALLMENT_CHARGE)
+      .addMethod(METHOD_UNDO_INSTALLMENT_CHARGE)
+      .addMethod(METHOD_RECORD_INSTALLMENT_PAYMENT)
+      .addMethod(METHOD_UNDO_INSTALLMENT_PAYMENT)
+      .addMethod(METHOD_WAIVE_INSTALLMENT)
+      .addMethod(METHOD_SETTLE_INSTALLMENT_PLAN)
+      .addMethod(METHOD_UNDO_INSTALLMENT_SETTLEMENT)
       .addMethod(METHOD_UPDATE_SETTINGS)
       .build()
   
@@ -964,6 +1129,51 @@ object FinanceServiceGrpc {
     /** WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
       */
     def withdrawSavings(request: com.huponx.protogen.finance.v1.WithdrawSavingsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.WithdrawSavingsResponse]
+    /** ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+      */
+    def listInstallmentPlans(request: com.huponx.protogen.finance.v1.ListInstallmentPlansRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListInstallmentPlansResponse]
+    /** GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+      */
+    def getInstallmentPlan(request: com.huponx.protogen.finance.v1.GetInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.GetInstallmentPlanResponse]
+    /** ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+      */
+    def listLinkableTransfers(request: com.huponx.protogen.finance.v1.ListLinkableTransfersRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListLinkableTransfersResponse]
+    /** PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+      */
+    def previewInstallmentSettlement(request: com.huponx.protogen.finance.v1.PreviewInstallmentSettlementRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.PreviewInstallmentSettlementResponse]
+    /** CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def createInstallmentPlan(request: com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse]
+    /** UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+      */
+    def updateInstallmentPlan(request: com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UpdateInstallmentPlanResponse]
+    /** CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+      */
+    def cancelInstallmentPlan(request: com.huponx.protogen.finance.v1.CancelInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CancelInstallmentPlanResponse]
+    /** MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+      */
+    def markInstallmentCharged(request: com.huponx.protogen.finance.v1.MarkInstallmentChargedRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.MarkInstallmentChargedResponse]
+    /** RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def recordInstallmentCharge(request: com.huponx.protogen.finance.v1.RecordInstallmentChargeRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.RecordInstallmentChargeResponse]
+    /** UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+      */
+    def undoInstallmentCharge(request: com.huponx.protogen.finance.v1.UndoInstallmentChargeRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UndoInstallmentChargeResponse]
+    /** RecordInstallmentPayment allocates (part of) a transfer bank -&gt; card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def recordInstallmentPayment(request: com.huponx.protogen.finance.v1.RecordInstallmentPaymentRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.RecordInstallmentPaymentResponse]
+    /** UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+      */
+    def undoInstallmentPayment(request: com.huponx.protogen.finance.v1.UndoInstallmentPaymentRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UndoInstallmentPaymentResponse]
+    /** WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+      */
+    def waiveInstallment(request: com.huponx.protogen.finance.v1.WaiveInstallmentRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.WaiveInstallmentResponse]
+    /** SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def settleInstallmentPlan(request: com.huponx.protogen.finance.v1.SettleInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.SettleInstallmentPlanResponse]
+    /** UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+      */
+    def undoInstallmentSettlement(request: com.huponx.protogen.finance.v1.UndoInstallmentSettlementRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UndoInstallmentSettlementResponse]
     /** UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
       */
     def updateSettings(request: com.huponx.protogen.finance.v1.UpdateSettingsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UpdateSettingsResponse]
@@ -1371,6 +1581,96 @@ object FinanceServiceGrpc {
             executionContext)
         }))
       .addMethod(
+        METHOD_LIST_INSTALLMENT_PLANS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListInstallmentPlansRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListInstallmentPlansResponse]) => {
+          serviceImpl.listInstallmentPlans(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_GET_INSTALLMENT_PLAN,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.GetInstallmentPlanRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.GetInstallmentPlanResponse]) => {
+          serviceImpl.getInstallmentPlan(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_LINKABLE_TRANSFERS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListLinkableTransfersRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListLinkableTransfersResponse]) => {
+          serviceImpl.listLinkableTransfers(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_PREVIEW_INSTALLMENT_SETTLEMENT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.PreviewInstallmentSettlementRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.PreviewInstallmentSettlementResponse]) => {
+          serviceImpl.previewInstallmentSettlement(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_CREATE_INSTALLMENT_PLAN,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse]) => {
+          serviceImpl.createInstallmentPlan(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_UPDATE_INSTALLMENT_PLAN,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.UpdateInstallmentPlanResponse]) => {
+          serviceImpl.updateInstallmentPlan(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_CANCEL_INSTALLMENT_PLAN,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.CancelInstallmentPlanRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.CancelInstallmentPlanResponse]) => {
+          serviceImpl.cancelInstallmentPlan(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_MARK_INSTALLMENT_CHARGED,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.MarkInstallmentChargedRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.MarkInstallmentChargedResponse]) => {
+          serviceImpl.markInstallmentCharged(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_RECORD_INSTALLMENT_CHARGE,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.RecordInstallmentChargeRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.RecordInstallmentChargeResponse]) => {
+          serviceImpl.recordInstallmentCharge(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_UNDO_INSTALLMENT_CHARGE,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.UndoInstallmentChargeRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.UndoInstallmentChargeResponse]) => {
+          serviceImpl.undoInstallmentCharge(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_RECORD_INSTALLMENT_PAYMENT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.RecordInstallmentPaymentRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.RecordInstallmentPaymentResponse]) => {
+          serviceImpl.recordInstallmentPayment(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_UNDO_INSTALLMENT_PAYMENT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.UndoInstallmentPaymentRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.UndoInstallmentPaymentResponse]) => {
+          serviceImpl.undoInstallmentPayment(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_WAIVE_INSTALLMENT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.WaiveInstallmentRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.WaiveInstallmentResponse]) => {
+          serviceImpl.waiveInstallment(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_SETTLE_INSTALLMENT_PLAN,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.SettleInstallmentPlanRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.SettleInstallmentPlanResponse]) => {
+          serviceImpl.settleInstallmentPlan(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_UNDO_INSTALLMENT_SETTLEMENT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.UndoInstallmentSettlementRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.UndoInstallmentSettlementResponse]) => {
+          serviceImpl.undoInstallmentSettlement(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
         METHOD_UPDATE_SETTINGS,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.UpdateSettingsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.UpdateSettingsResponse]) => {
           serviceImpl.updateSettings(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
@@ -1594,6 +1894,51 @@ object FinanceServiceGrpc {
     /** WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
       */
     def withdrawSavings(request: com.huponx.protogen.finance.v1.WithdrawSavingsRequest): com.huponx.protogen.finance.v1.WithdrawSavingsResponse
+    /** ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+      */
+    def listInstallmentPlans(request: com.huponx.protogen.finance.v1.ListInstallmentPlansRequest): com.huponx.protogen.finance.v1.ListInstallmentPlansResponse
+    /** GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+      */
+    def getInstallmentPlan(request: com.huponx.protogen.finance.v1.GetInstallmentPlanRequest): com.huponx.protogen.finance.v1.GetInstallmentPlanResponse
+    /** ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+      */
+    def listLinkableTransfers(request: com.huponx.protogen.finance.v1.ListLinkableTransfersRequest): com.huponx.protogen.finance.v1.ListLinkableTransfersResponse
+    /** PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+      */
+    def previewInstallmentSettlement(request: com.huponx.protogen.finance.v1.PreviewInstallmentSettlementRequest): com.huponx.protogen.finance.v1.PreviewInstallmentSettlementResponse
+    /** CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def createInstallmentPlan(request: com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest): com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse
+    /** UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+      */
+    def updateInstallmentPlan(request: com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest): com.huponx.protogen.finance.v1.UpdateInstallmentPlanResponse
+    /** CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+      */
+    def cancelInstallmentPlan(request: com.huponx.protogen.finance.v1.CancelInstallmentPlanRequest): com.huponx.protogen.finance.v1.CancelInstallmentPlanResponse
+    /** MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+      */
+    def markInstallmentCharged(request: com.huponx.protogen.finance.v1.MarkInstallmentChargedRequest): com.huponx.protogen.finance.v1.MarkInstallmentChargedResponse
+    /** RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def recordInstallmentCharge(request: com.huponx.protogen.finance.v1.RecordInstallmentChargeRequest): com.huponx.protogen.finance.v1.RecordInstallmentChargeResponse
+    /** UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+      */
+    def undoInstallmentCharge(request: com.huponx.protogen.finance.v1.UndoInstallmentChargeRequest): com.huponx.protogen.finance.v1.UndoInstallmentChargeResponse
+    /** RecordInstallmentPayment allocates (part of) a transfer bank -&gt; card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def recordInstallmentPayment(request: com.huponx.protogen.finance.v1.RecordInstallmentPaymentRequest): com.huponx.protogen.finance.v1.RecordInstallmentPaymentResponse
+    /** UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+      */
+    def undoInstallmentPayment(request: com.huponx.protogen.finance.v1.UndoInstallmentPaymentRequest): com.huponx.protogen.finance.v1.UndoInstallmentPaymentResponse
+    /** WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+      */
+    def waiveInstallment(request: com.huponx.protogen.finance.v1.WaiveInstallmentRequest): com.huponx.protogen.finance.v1.WaiveInstallmentResponse
+    /** SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def settleInstallmentPlan(request: com.huponx.protogen.finance.v1.SettleInstallmentPlanRequest): com.huponx.protogen.finance.v1.SettleInstallmentPlanResponse
+    /** UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+      */
+    def undoInstallmentSettlement(request: com.huponx.protogen.finance.v1.UndoInstallmentSettlementRequest): com.huponx.protogen.finance.v1.UndoInstallmentSettlementResponse
     /** UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
       */
     def updateSettings(request: com.huponx.protogen.finance.v1.UpdateSettingsRequest): com.huponx.protogen.finance.v1.UpdateSettingsResponse
@@ -1999,6 +2344,96 @@ object FinanceServiceGrpc {
       */
     override def withdrawSavings(request: com.huponx.protogen.finance.v1.WithdrawSavingsRequest): com.huponx.protogen.finance.v1.WithdrawSavingsResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_WITHDRAW_SAVINGS, options, request)
+    }
+    
+    /** ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+      */
+    override def listInstallmentPlans(request: com.huponx.protogen.finance.v1.ListInstallmentPlansRequest): com.huponx.protogen.finance.v1.ListInstallmentPlansResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_INSTALLMENT_PLANS, options, request)
+    }
+    
+    /** GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+      */
+    override def getInstallmentPlan(request: com.huponx.protogen.finance.v1.GetInstallmentPlanRequest): com.huponx.protogen.finance.v1.GetInstallmentPlanResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+      */
+    override def listLinkableTransfers(request: com.huponx.protogen.finance.v1.ListLinkableTransfersRequest): com.huponx.protogen.finance.v1.ListLinkableTransfersResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_LINKABLE_TRANSFERS, options, request)
+    }
+    
+    /** PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+      */
+    override def previewInstallmentSettlement(request: com.huponx.protogen.finance.v1.PreviewInstallmentSettlementRequest): com.huponx.protogen.finance.v1.PreviewInstallmentSettlementResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_PREVIEW_INSTALLMENT_SETTLEMENT, options, request)
+    }
+    
+    /** CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def createInstallmentPlan(request: com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest): com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_CREATE_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+      */
+    override def updateInstallmentPlan(request: com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest): com.huponx.protogen.finance.v1.UpdateInstallmentPlanResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_UPDATE_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+      */
+    override def cancelInstallmentPlan(request: com.huponx.protogen.finance.v1.CancelInstallmentPlanRequest): com.huponx.protogen.finance.v1.CancelInstallmentPlanResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_CANCEL_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+      */
+    override def markInstallmentCharged(request: com.huponx.protogen.finance.v1.MarkInstallmentChargedRequest): com.huponx.protogen.finance.v1.MarkInstallmentChargedResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_MARK_INSTALLMENT_CHARGED, options, request)
+    }
+    
+    /** RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def recordInstallmentCharge(request: com.huponx.protogen.finance.v1.RecordInstallmentChargeRequest): com.huponx.protogen.finance.v1.RecordInstallmentChargeResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RECORD_INSTALLMENT_CHARGE, options, request)
+    }
+    
+    /** UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+      */
+    override def undoInstallmentCharge(request: com.huponx.protogen.finance.v1.UndoInstallmentChargeRequest): com.huponx.protogen.finance.v1.UndoInstallmentChargeResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_UNDO_INSTALLMENT_CHARGE, options, request)
+    }
+    
+    /** RecordInstallmentPayment allocates (part of) a transfer bank -&gt; card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def recordInstallmentPayment(request: com.huponx.protogen.finance.v1.RecordInstallmentPaymentRequest): com.huponx.protogen.finance.v1.RecordInstallmentPaymentResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RECORD_INSTALLMENT_PAYMENT, options, request)
+    }
+    
+    /** UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+      */
+    override def undoInstallmentPayment(request: com.huponx.protogen.finance.v1.UndoInstallmentPaymentRequest): com.huponx.protogen.finance.v1.UndoInstallmentPaymentResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_UNDO_INSTALLMENT_PAYMENT, options, request)
+    }
+    
+    /** WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+      */
+    override def waiveInstallment(request: com.huponx.protogen.finance.v1.WaiveInstallmentRequest): com.huponx.protogen.finance.v1.WaiveInstallmentResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_WAIVE_INSTALLMENT, options, request)
+    }
+    
+    /** SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def settleInstallmentPlan(request: com.huponx.protogen.finance.v1.SettleInstallmentPlanRequest): com.huponx.protogen.finance.v1.SettleInstallmentPlanResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_SETTLE_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+      */
+    override def undoInstallmentSettlement(request: com.huponx.protogen.finance.v1.UndoInstallmentSettlementRequest): com.huponx.protogen.finance.v1.UndoInstallmentSettlementResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_UNDO_INSTALLMENT_SETTLEMENT, options, request)
     }
     
     /** UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
@@ -2410,6 +2845,96 @@ object FinanceServiceGrpc {
       */
     override def withdrawSavings(request: com.huponx.protogen.finance.v1.WithdrawSavingsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.WithdrawSavingsResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_WITHDRAW_SAVINGS, options, request)
+    }
+    
+    /** ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+      */
+    override def listInstallmentPlans(request: com.huponx.protogen.finance.v1.ListInstallmentPlansRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListInstallmentPlansResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_INSTALLMENT_PLANS, options, request)
+    }
+    
+    /** GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+      */
+    override def getInstallmentPlan(request: com.huponx.protogen.finance.v1.GetInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.GetInstallmentPlanResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+      */
+    override def listLinkableTransfers(request: com.huponx.protogen.finance.v1.ListLinkableTransfersRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListLinkableTransfersResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_LINKABLE_TRANSFERS, options, request)
+    }
+    
+    /** PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+      */
+    override def previewInstallmentSettlement(request: com.huponx.protogen.finance.v1.PreviewInstallmentSettlementRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.PreviewInstallmentSettlementResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_PREVIEW_INSTALLMENT_SETTLEMENT, options, request)
+    }
+    
+    /** CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def createInstallmentPlan(request: com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_CREATE_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+      */
+    override def updateInstallmentPlan(request: com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UpdateInstallmentPlanResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_UPDATE_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+      */
+    override def cancelInstallmentPlan(request: com.huponx.protogen.finance.v1.CancelInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CancelInstallmentPlanResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_CANCEL_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+      */
+    override def markInstallmentCharged(request: com.huponx.protogen.finance.v1.MarkInstallmentChargedRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.MarkInstallmentChargedResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_MARK_INSTALLMENT_CHARGED, options, request)
+    }
+    
+    /** RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def recordInstallmentCharge(request: com.huponx.protogen.finance.v1.RecordInstallmentChargeRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.RecordInstallmentChargeResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RECORD_INSTALLMENT_CHARGE, options, request)
+    }
+    
+    /** UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+      */
+    override def undoInstallmentCharge(request: com.huponx.protogen.finance.v1.UndoInstallmentChargeRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UndoInstallmentChargeResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_UNDO_INSTALLMENT_CHARGE, options, request)
+    }
+    
+    /** RecordInstallmentPayment allocates (part of) a transfer bank -&gt; card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def recordInstallmentPayment(request: com.huponx.protogen.finance.v1.RecordInstallmentPaymentRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.RecordInstallmentPaymentResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RECORD_INSTALLMENT_PAYMENT, options, request)
+    }
+    
+    /** UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+      */
+    override def undoInstallmentPayment(request: com.huponx.protogen.finance.v1.UndoInstallmentPaymentRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UndoInstallmentPaymentResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_UNDO_INSTALLMENT_PAYMENT, options, request)
+    }
+    
+    /** WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+      */
+    override def waiveInstallment(request: com.huponx.protogen.finance.v1.WaiveInstallmentRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.WaiveInstallmentResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_WAIVE_INSTALLMENT, options, request)
+    }
+    
+    /** SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def settleInstallmentPlan(request: com.huponx.protogen.finance.v1.SettleInstallmentPlanRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.SettleInstallmentPlanResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_SETTLE_INSTALLMENT_PLAN, options, request)
+    }
+    
+    /** UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+      */
+    override def undoInstallmentSettlement(request: com.huponx.protogen.finance.v1.UndoInstallmentSettlementRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UndoInstallmentSettlementResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_UNDO_INSTALLMENT_SETTLEMENT, options, request)
     }
     
     /** UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.

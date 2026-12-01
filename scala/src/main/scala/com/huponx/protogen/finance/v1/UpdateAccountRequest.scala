@@ -5,6 +5,9 @@
 
 package com.huponx.protogen.finance.v1
 
+/** @param type
+  *   Unspecified = unchanged. Between a credit card and an asset type only while the account is unused.
+  */
 @SerialVersionUID(0L)
 final case class UpdateAccountRequest(
     workspaceId: _root_.scala.Predef.String = "",
@@ -12,6 +15,7 @@ final case class UpdateAccountRequest(
     expectedVersion: _root_.scala.Long = 0L,
     name: _root_.scala.Predef.String = "",
     creditLimitMinor: _root_.scala.Long = 0L,
+    `type`: com.huponx.protogen.finance.v1.AccountType = com.huponx.protogen.finance.v1.AccountType.ACCOUNT_TYPE_UNSPECIFIED,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[UpdateAccountRequest] {
     @transient
@@ -51,6 +55,13 @@ final case class UpdateAccountRequest(
         val __value = creditLimitMinor
         if (__value != 0L) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(50, __value)
+        }
+      };
+      
+      {
+        val __value = `type`.value
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeEnumSize(60, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -96,6 +107,12 @@ final case class UpdateAccountRequest(
           _output__.writeInt64(50, __v)
         }
       };
+      {
+        val __v = `type`.value
+        if (__v != 0) {
+          _output__.writeEnum(60, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): UpdateAccountRequest = copy(workspaceId = __v)
@@ -103,6 +120,7 @@ final case class UpdateAccountRequest(
     def withExpectedVersion(__v: _root_.scala.Long): UpdateAccountRequest = copy(expectedVersion = __v)
     def withName(__v: _root_.scala.Predef.String): UpdateAccountRequest = copy(name = __v)
     def withCreditLimitMinor(__v: _root_.scala.Long): UpdateAccountRequest = copy(creditLimitMinor = __v)
+    def withType(__v: com.huponx.protogen.finance.v1.AccountType): UpdateAccountRequest = copy(`type` = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -127,6 +145,10 @@ final case class UpdateAccountRequest(
           val __t = creditLimitMinor
           if (__t != 0L) __t else null
         }
+        case 60 => {
+          val __t = `type`.javaValueDescriptor
+          if (__t.getNumber() != 0) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -137,6 +159,7 @@ final case class UpdateAccountRequest(
         case 30 => _root_.scalapb.descriptors.PLong(expectedVersion)
         case 40 => _root_.scalapb.descriptors.PString(name)
         case 50 => _root_.scalapb.descriptors.PLong(creditLimitMinor)
+        case 60 => _root_.scalapb.descriptors.PEnum(`type`.scalaValueDescriptor)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -152,6 +175,7 @@ object UpdateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
     var __expectedVersion: _root_.scala.Long = 0L
     var __name: _root_.scala.Predef.String = ""
     var __creditLimitMinor: _root_.scala.Long = 0L
+    var __type: com.huponx.protogen.finance.v1.AccountType = com.huponx.protogen.finance.v1.AccountType.ACCOUNT_TYPE_UNSPECIFIED
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -168,6 +192,8 @@ object UpdateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
           __name = _input__.readStringRequireUtf8()
         case 400 =>
           __creditLimitMinor = _input__.readInt64()
+        case 480 =>
+          __type = com.huponx.protogen.finance.v1.AccountType.fromValue(_input__.readEnum())
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -181,6 +207,7 @@ object UpdateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
         expectedVersion = __expectedVersion,
         name = __name,
         creditLimitMinor = __creditLimitMinor,
+        `type` = __type,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -192,7 +219,8 @@ object UpdateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
         accountId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         expectedVersion = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         name = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        creditLimitMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        creditLimitMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        `type` = com.huponx.protogen.finance.v1.AccountType.fromValue(__fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scalapb.descriptors.EnumValueDescriptor]).getOrElse(com.huponx.protogen.finance.v1.AccountType.ACCOUNT_TYPE_UNSPECIFIED.scalaValueDescriptor).number)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -200,13 +228,18 @@ object UpdateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
   def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(23)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
-  def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
+  def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = {
+    (__fieldNumber: @_root_.scala.unchecked) match {
+      case 60 => com.huponx.protogen.finance.v1.AccountType
+    }
+  }
   lazy val defaultInstance = com.huponx.protogen.finance.v1.UpdateAccountRequest(
     workspaceId = "",
     accountId = "",
     expectedVersion = 0L,
     name = "",
-    creditLimitMinor = 0L
+    creditLimitMinor = 0L,
+    `type` = com.huponx.protogen.finance.v1.AccountType.ACCOUNT_TYPE_UNSPECIFIED
   )
   implicit class UpdateAccountRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.UpdateAccountRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.UpdateAccountRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
@@ -214,24 +247,28 @@ object UpdateAccountRequest extends scalapb.GeneratedMessageCompanion[com.huponx
     def expectedVersion: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.expectedVersion)((c_, f_) => c_.copy(expectedVersion = f_))
     def name: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.name)((c_, f_) => c_.copy(name = f_))
     def creditLimitMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.creditLimitMinor)((c_, f_) => c_.copy(creditLimitMinor = f_))
+    def `type`: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.AccountType] = field(_.`type`)((c_, f_) => c_.copy(`type` = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val ACCOUNT_ID_FIELD_NUMBER = 20
   final val EXPECTED_VERSION_FIELD_NUMBER = 30
   final val NAME_FIELD_NUMBER = 40
   final val CREDIT_LIMIT_MINOR_FIELD_NUMBER = 50
+  final val TYPE_FIELD_NUMBER = 60
   def of(
     workspaceId: _root_.scala.Predef.String,
     accountId: _root_.scala.Predef.String,
     expectedVersion: _root_.scala.Long,
     name: _root_.scala.Predef.String,
-    creditLimitMinor: _root_.scala.Long
+    creditLimitMinor: _root_.scala.Long,
+    `type`: com.huponx.protogen.finance.v1.AccountType
   ): _root_.com.huponx.protogen.finance.v1.UpdateAccountRequest = _root_.com.huponx.protogen.finance.v1.UpdateAccountRequest(
     workspaceId,
     accountId,
     expectedVersion,
     name,
-    creditLimitMinor
+    creditLimitMinor,
+    `type`
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.UpdateAccountRequest])
 }

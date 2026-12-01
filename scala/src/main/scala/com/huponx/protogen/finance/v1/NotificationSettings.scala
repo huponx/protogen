@@ -19,6 +19,8 @@ package com.huponx.protogen.finance.v1
   *   a planned transaction is due or overdue
   * @param savings
   *   a savings goal reminder: monthly, deadline, overdue, behind, completed
+  * @param installments
+  *   an installment period is due or overdue
   */
 @SerialVersionUID(0L)
 final case class NotificationSettings(
@@ -28,6 +30,7 @@ final case class NotificationSettings(
     memberActivity: _root_.scala.Boolean = false,
     plannedDue: _root_.scala.Boolean = false,
     savings: _root_.scala.Boolean = false,
+    installments: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[NotificationSettings] {
     @transient
@@ -74,6 +77,13 @@ final case class NotificationSettings(
         val __value = savings
         if (__value != false) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(60, __value)
+        }
+      };
+      
+      {
+        val __value = installments
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(70, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -125,6 +135,12 @@ final case class NotificationSettings(
           _output__.writeBool(60, __v)
         }
       };
+      {
+        val __v = installments
+        if (__v != false) {
+          _output__.writeBool(70, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withBudget(__v: _root_.scala.Boolean): NotificationSettings = copy(budget = __v)
@@ -133,6 +149,7 @@ final case class NotificationSettings(
     def withMemberActivity(__v: _root_.scala.Boolean): NotificationSettings = copy(memberActivity = __v)
     def withPlannedDue(__v: _root_.scala.Boolean): NotificationSettings = copy(plannedDue = __v)
     def withSavings(__v: _root_.scala.Boolean): NotificationSettings = copy(savings = __v)
+    def withInstallments(__v: _root_.scala.Boolean): NotificationSettings = copy(installments = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -161,6 +178,10 @@ final case class NotificationSettings(
           val __t = savings
           if (__t != false) __t else null
         }
+        case 70 => {
+          val __t = installments
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -172,6 +193,7 @@ final case class NotificationSettings(
         case 40 => _root_.scalapb.descriptors.PBoolean(memberActivity)
         case 50 => _root_.scalapb.descriptors.PBoolean(plannedDue)
         case 60 => _root_.scalapb.descriptors.PBoolean(savings)
+        case 70 => _root_.scalapb.descriptors.PBoolean(installments)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -188,6 +210,7 @@ object NotificationSettings extends scalapb.GeneratedMessageCompanion[com.huponx
     var __memberActivity: _root_.scala.Boolean = false
     var __plannedDue: _root_.scala.Boolean = false
     var __savings: _root_.scala.Boolean = false
+    var __installments: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -206,6 +229,8 @@ object NotificationSettings extends scalapb.GeneratedMessageCompanion[com.huponx
           __plannedDue = _input__.readBool()
         case 480 =>
           __savings = _input__.readBool()
+        case 560 =>
+          __installments = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -220,6 +245,7 @@ object NotificationSettings extends scalapb.GeneratedMessageCompanion[com.huponx
         memberActivity = __memberActivity,
         plannedDue = __plannedDue,
         savings = __savings,
+        installments = __installments,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -232,12 +258,13 @@ object NotificationSettings extends scalapb.GeneratedMessageCompanion[com.huponx
         accountAccess = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         memberActivity = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         plannedDue = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
-        savings = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
+        savings = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
+        installments = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(129)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(129)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(130)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(130)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
@@ -247,7 +274,8 @@ object NotificationSettings extends scalapb.GeneratedMessageCompanion[com.huponx
     accountAccess = false,
     memberActivity = false,
     plannedDue = false,
-    savings = false
+    savings = false,
+    installments = false
   )
   implicit class NotificationSettingsLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.NotificationSettings]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.NotificationSettings](_l) {
     def budget: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.budget)((c_, f_) => c_.copy(budget = f_))
@@ -256,6 +284,7 @@ object NotificationSettings extends scalapb.GeneratedMessageCompanion[com.huponx
     def memberActivity: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.memberActivity)((c_, f_) => c_.copy(memberActivity = f_))
     def plannedDue: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.plannedDue)((c_, f_) => c_.copy(plannedDue = f_))
     def savings: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.savings)((c_, f_) => c_.copy(savings = f_))
+    def installments: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.installments)((c_, f_) => c_.copy(installments = f_))
   }
   final val BUDGET_FIELD_NUMBER = 10
   final val DEBT_DUE_FIELD_NUMBER = 20
@@ -263,20 +292,23 @@ object NotificationSettings extends scalapb.GeneratedMessageCompanion[com.huponx
   final val MEMBER_ACTIVITY_FIELD_NUMBER = 40
   final val PLANNED_DUE_FIELD_NUMBER = 50
   final val SAVINGS_FIELD_NUMBER = 60
+  final val INSTALLMENTS_FIELD_NUMBER = 70
   def of(
     budget: _root_.scala.Boolean,
     debtDue: _root_.scala.Boolean,
     accountAccess: _root_.scala.Boolean,
     memberActivity: _root_.scala.Boolean,
     plannedDue: _root_.scala.Boolean,
-    savings: _root_.scala.Boolean
+    savings: _root_.scala.Boolean,
+    installments: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.finance.v1.NotificationSettings = _root_.com.huponx.protogen.finance.v1.NotificationSettings(
     budget,
     debtDue,
     accountAccess,
     memberActivity,
     plannedDue,
-    savings
+    savings,
+    installments
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.NotificationSettings])
 }

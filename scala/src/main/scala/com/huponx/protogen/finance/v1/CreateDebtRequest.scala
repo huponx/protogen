@@ -5,6 +5,12 @@
 
 package com.huponx.protogen.finance.v1
 
+/** @param existing
+  *   A debt that existed before the app: principal_minor is what REMAINS, and no lend/borrow entry is posted (the money
+  *   moved before). The schedule is informational (reminders only, no ledger).
+  * @param paidBeforeMinor
+  *   Only with existing: the principal already paid back before the app (principal_minor is still what REMAINS).
+  */
 @SerialVersionUID(0L)
 final case class CreateDebtRequest(
     workspaceId: _root_.scala.Predef.String = "",
@@ -16,6 +22,9 @@ final case class CreateDebtRequest(
     openedOn: _root_.scala.Predef.String = "",
     dueOn: _root_.scala.Predef.String = "",
     note: _root_.scala.Predef.String = "",
+    existing: _root_.scala.Boolean = false,
+    schedule: _root_.scala.Seq[com.huponx.protogen.finance.v1.DebtScheduleRow] = _root_.scala.Seq.empty,
+    paidBeforeMinor: _root_.scala.Long = 0L,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[CreateDebtRequest] {
     @transient
@@ -85,6 +94,24 @@ final case class CreateDebtRequest(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(90, __value)
         }
       };
+      
+      {
+        val __value = existing
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(100, __value)
+        }
+      };
+      schedule.foreach { __item =>
+        val __value = __item
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      }
+      
+      {
+        val __value = paidBeforeMinor
+        if (__value != 0L) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(120, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -152,6 +179,24 @@ final case class CreateDebtRequest(
           _output__.writeString(90, __v)
         }
       };
+      {
+        val __v = existing
+        if (__v != false) {
+          _output__.writeBool(100, __v)
+        }
+      };
+      schedule.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(110, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
+      {
+        val __v = paidBeforeMinor
+        if (__v != 0L) {
+          _output__.writeInt64(120, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): CreateDebtRequest = copy(workspaceId = __v)
@@ -163,6 +208,12 @@ final case class CreateDebtRequest(
     def withOpenedOn(__v: _root_.scala.Predef.String): CreateDebtRequest = copy(openedOn = __v)
     def withDueOn(__v: _root_.scala.Predef.String): CreateDebtRequest = copy(dueOn = __v)
     def withNote(__v: _root_.scala.Predef.String): CreateDebtRequest = copy(note = __v)
+    def withExisting(__v: _root_.scala.Boolean): CreateDebtRequest = copy(existing = __v)
+    def clearSchedule = copy(schedule = _root_.scala.Seq.empty)
+    def addSchedule(__vs: com.huponx.protogen.finance.v1.DebtScheduleRow *): CreateDebtRequest = addAllSchedule(__vs)
+    def addAllSchedule(__vs: Iterable[com.huponx.protogen.finance.v1.DebtScheduleRow]): CreateDebtRequest = copy(schedule = schedule ++ __vs)
+    def withSchedule(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.DebtScheduleRow]): CreateDebtRequest = copy(schedule = __v)
+    def withPaidBeforeMinor(__v: _root_.scala.Long): CreateDebtRequest = copy(paidBeforeMinor = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -203,6 +254,15 @@ final case class CreateDebtRequest(
           val __t = note
           if (__t != "") __t else null
         }
+        case 100 => {
+          val __t = existing
+          if (__t != false) __t else null
+        }
+        case 110 => schedule
+        case 120 => {
+          val __t = paidBeforeMinor
+          if (__t != 0L) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -217,6 +277,9 @@ final case class CreateDebtRequest(
         case 70 => _root_.scalapb.descriptors.PString(openedOn)
         case 80 => _root_.scalapb.descriptors.PString(dueOn)
         case 90 => _root_.scalapb.descriptors.PString(note)
+        case 100 => _root_.scalapb.descriptors.PBoolean(existing)
+        case 110 => _root_.scalapb.descriptors.PRepeated(schedule.iterator.map(_.toPMessage).toVector)
+        case 120 => _root_.scalapb.descriptors.PLong(paidBeforeMinor)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -236,6 +299,9 @@ object CreateDebtRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     var __openedOn: _root_.scala.Predef.String = ""
     var __dueOn: _root_.scala.Predef.String = ""
     var __note: _root_.scala.Predef.String = ""
+    var __existing: _root_.scala.Boolean = false
+    val __schedule: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.DebtScheduleRow] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.DebtScheduleRow]
+    var __paidBeforeMinor: _root_.scala.Long = 0L
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -260,6 +326,12 @@ object CreateDebtRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
           __dueOn = _input__.readStringRequireUtf8()
         case 722 =>
           __note = _input__.readStringRequireUtf8()
+        case 800 =>
+          __existing = _input__.readBool()
+        case 882 =>
+          __schedule += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.DebtScheduleRow](_input__)
+        case 960 =>
+          __paidBeforeMinor = _input__.readInt64()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -277,6 +349,9 @@ object CreateDebtRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
         openedOn = __openedOn,
         dueOn = __dueOn,
         note = __note,
+        existing = __existing,
+        schedule = __schedule.result(),
+        paidBeforeMinor = __paidBeforeMinor,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -292,13 +367,22 @@ object CreateDebtRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
         accountId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         openedOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         dueOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        existing = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
+        schedule = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.DebtScheduleRow]]).getOrElse(_root_.scala.Seq.empty),
+        paidBeforeMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(120).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
   def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(99)
   def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(99)
-  def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
+  def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
+    var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
+    (__number: @_root_.scala.unchecked) match {
+      case 110 => __out = com.huponx.protogen.finance.v1.DebtScheduleRow
+    }
+    __out
+  }
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = {
     (__fieldNumber: @_root_.scala.unchecked) match {
@@ -314,7 +398,10 @@ object CreateDebtRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     accountId = "",
     openedOn = "",
     dueOn = "",
-    note = ""
+    note = "",
+    existing = false,
+    schedule = _root_.scala.Seq.empty,
+    paidBeforeMinor = 0L
   )
   implicit class CreateDebtRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.CreateDebtRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.CreateDebtRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
@@ -326,6 +413,9 @@ object CreateDebtRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     def openedOn: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.openedOn)((c_, f_) => c_.copy(openedOn = f_))
     def dueOn: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.dueOn)((c_, f_) => c_.copy(dueOn = f_))
     def note: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.note)((c_, f_) => c_.copy(note = f_))
+    def existing: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.existing)((c_, f_) => c_.copy(existing = f_))
+    def schedule: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.DebtScheduleRow]] = field(_.schedule)((c_, f_) => c_.copy(schedule = f_))
+    def paidBeforeMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.paidBeforeMinor)((c_, f_) => c_.copy(paidBeforeMinor = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val IDEMPOTENCY_KEY_FIELD_NUMBER = 20
@@ -336,6 +426,9 @@ object CreateDebtRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
   final val OPENED_ON_FIELD_NUMBER = 70
   final val DUE_ON_FIELD_NUMBER = 80
   final val NOTE_FIELD_NUMBER = 90
+  final val EXISTING_FIELD_NUMBER = 100
+  final val SCHEDULE_FIELD_NUMBER = 110
+  final val PAID_BEFORE_MINOR_FIELD_NUMBER = 120
   def of(
     workspaceId: _root_.scala.Predef.String,
     idempotencyKey: _root_.scala.Predef.String,
@@ -345,7 +438,10 @@ object CreateDebtRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     accountId: _root_.scala.Predef.String,
     openedOn: _root_.scala.Predef.String,
     dueOn: _root_.scala.Predef.String,
-    note: _root_.scala.Predef.String
+    note: _root_.scala.Predef.String,
+    existing: _root_.scala.Boolean,
+    schedule: _root_.scala.Seq[com.huponx.protogen.finance.v1.DebtScheduleRow],
+    paidBeforeMinor: _root_.scala.Long
   ): _root_.com.huponx.protogen.finance.v1.CreateDebtRequest = _root_.com.huponx.protogen.finance.v1.CreateDebtRequest(
     workspaceId,
     idempotencyKey,
@@ -355,7 +451,10 @@ object CreateDebtRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     accountId,
     openedOn,
     dueOn,
-    note
+    note,
+    existing,
+    schedule,
+    paidBeforeMinor
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.CreateDebtRequest])
 }

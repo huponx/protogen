@@ -19,73 +19,88 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	FinanceService_ListAccounts_FullMethodName           = "/finance.v1.FinanceService/ListAccounts"
-	FinanceService_GetAccount_FullMethodName             = "/finance.v1.FinanceService/GetAccount"
-	FinanceService_GetAccountSummary_FullMethodName      = "/finance.v1.FinanceService/GetAccountSummary"
-	FinanceService_ListAccountEntries_FullMethodName     = "/finance.v1.FinanceService/ListAccountEntries"
-	FinanceService_ListAccountAccess_FullMethodName      = "/finance.v1.FinanceService/ListAccountAccess"
-	FinanceService_ListCategories_FullMethodName         = "/finance.v1.FinanceService/ListCategories"
-	FinanceService_ListTransactions_FullMethodName       = "/finance.v1.FinanceService/ListTransactions"
-	FinanceService_GetTransaction_FullMethodName         = "/finance.v1.FinanceService/GetTransaction"
-	FinanceService_ListRefunds_FullMethodName            = "/finance.v1.FinanceService/ListRefunds"
-	FinanceService_ListBudgets_FullMethodName            = "/finance.v1.FinanceService/ListBudgets"
-	FinanceService_ListBudgetHistory_FullMethodName      = "/finance.v1.FinanceService/ListBudgetHistory"
-	FinanceService_ListDebts_FullMethodName              = "/finance.v1.FinanceService/ListDebts"
-	FinanceService_GetDebt_FullMethodName                = "/finance.v1.FinanceService/GetDebt"
-	FinanceService_ListDebtPayments_FullMethodName       = "/finance.v1.FinanceService/ListDebtPayments"
-	FinanceService_GetQuickAdd_FullMethodName            = "/finance.v1.FinanceService/GetQuickAdd"
-	FinanceService_GetDashboard_FullMethodName           = "/finance.v1.FinanceService/GetDashboard"
-	FinanceService_GetReport_FullMethodName              = "/finance.v1.FinanceService/GetReport"
-	FinanceService_ListSavingsGoals_FullMethodName       = "/finance.v1.FinanceService/ListSavingsGoals"
-	FinanceService_GetSavingsGoal_FullMethodName         = "/finance.v1.FinanceService/GetSavingsGoal"
-	FinanceService_ListSavingsEntries_FullMethodName     = "/finance.v1.FinanceService/ListSavingsEntries"
-	FinanceService_GetSavingsReport_FullMethodName       = "/finance.v1.FinanceService/GetSavingsReport"
-	FinanceService_StreamEvents_FullMethodName           = "/finance.v1.FinanceService/StreamEvents"
-	FinanceService_GetSettings_FullMethodName            = "/finance.v1.FinanceService/GetSettings"
-	FinanceService_CreateAccount_FullMethodName          = "/finance.v1.FinanceService/CreateAccount"
-	FinanceService_UpdateAccount_FullMethodName          = "/finance.v1.FinanceService/UpdateAccount"
-	FinanceService_AdjustAccountBalance_FullMethodName   = "/finance.v1.FinanceService/AdjustAccountBalance"
-	FinanceService_SetAccountAccess_FullMethodName       = "/finance.v1.FinanceService/SetAccountAccess"
-	FinanceService_ArchiveAccount_FullMethodName         = "/finance.v1.FinanceService/ArchiveAccount"
-	FinanceService_RestoreAccount_FullMethodName         = "/finance.v1.FinanceService/RestoreAccount"
-	FinanceService_DeleteAccount_FullMethodName          = "/finance.v1.FinanceService/DeleteAccount"
-	FinanceService_CreateCategory_FullMethodName         = "/finance.v1.FinanceService/CreateCategory"
-	FinanceService_UpdateCategory_FullMethodName         = "/finance.v1.FinanceService/UpdateCategory"
-	FinanceService_ArchiveCategory_FullMethodName        = "/finance.v1.FinanceService/ArchiveCategory"
-	FinanceService_RestoreCategory_FullMethodName        = "/finance.v1.FinanceService/RestoreCategory"
-	FinanceService_DeleteCategory_FullMethodName         = "/finance.v1.FinanceService/DeleteCategory"
-	FinanceService_ReassignCategory_FullMethodName       = "/finance.v1.FinanceService/ReassignCategory"
-	FinanceService_PreviewAccountMove_FullMethodName     = "/finance.v1.FinanceService/PreviewAccountMove"
-	FinanceService_MoveAccounts_FullMethodName           = "/finance.v1.FinanceService/MoveAccounts"
-	FinanceService_CreateTransaction_FullMethodName      = "/finance.v1.FinanceService/CreateTransaction"
-	FinanceService_UpdateTransaction_FullMethodName      = "/finance.v1.FinanceService/UpdateTransaction"
-	FinanceService_DeleteTransaction_FullMethodName      = "/finance.v1.FinanceService/DeleteTransaction"
-	FinanceService_UndoDeleteTransaction_FullMethodName  = "/finance.v1.FinanceService/UndoDeleteTransaction"
-	FinanceService_CompleteTransaction_FullMethodName    = "/finance.v1.FinanceService/CompleteTransaction"
-	FinanceService_CreateRefund_FullMethodName           = "/finance.v1.FinanceService/CreateRefund"
-	FinanceService_CreateTransfer_FullMethodName         = "/finance.v1.FinanceService/CreateTransfer"
-	FinanceService_UpdateTransfer_FullMethodName         = "/finance.v1.FinanceService/UpdateTransfer"
-	FinanceService_DeleteTransfer_FullMethodName         = "/finance.v1.FinanceService/DeleteTransfer"
-	FinanceService_UndoDeleteTransfer_FullMethodName     = "/finance.v1.FinanceService/UndoDeleteTransfer"
-	FinanceService_SetWorkspaceBudget_FullMethodName     = "/finance.v1.FinanceService/SetWorkspaceBudget"
-	FinanceService_SetCategoryBudget_FullMethodName      = "/finance.v1.FinanceService/SetCategoryBudget"
-	FinanceService_ClearBudget_FullMethodName            = "/finance.v1.FinanceService/ClearBudget"
-	FinanceService_CreateDebt_FullMethodName             = "/finance.v1.FinanceService/CreateDebt"
-	FinanceService_UpdateDebt_FullMethodName             = "/finance.v1.FinanceService/UpdateDebt"
-	FinanceService_VoidDebt_FullMethodName               = "/finance.v1.FinanceService/VoidDebt"
-	FinanceService_UndoVoidDebt_FullMethodName           = "/finance.v1.FinanceService/UndoVoidDebt"
-	FinanceService_RecordDebtPayment_FullMethodName      = "/finance.v1.FinanceService/RecordDebtPayment"
-	FinanceService_VoidDebtPayment_FullMethodName        = "/finance.v1.FinanceService/VoidDebtPayment"
-	FinanceService_UndoVoidDebtPayment_FullMethodName    = "/finance.v1.FinanceService/UndoVoidDebtPayment"
-	FinanceService_AdjustDebt_FullMethodName             = "/finance.v1.FinanceService/AdjustDebt"
-	FinanceService_CreateSavingsGoal_FullMethodName      = "/finance.v1.FinanceService/CreateSavingsGoal"
-	FinanceService_UpdateSavingsGoal_FullMethodName      = "/finance.v1.FinanceService/UpdateSavingsGoal"
-	FinanceService_SetSavingsGoalAccess_FullMethodName   = "/finance.v1.FinanceService/SetSavingsGoalAccess"
-	FinanceService_ArchiveSavingsGoal_FullMethodName     = "/finance.v1.FinanceService/ArchiveSavingsGoal"
-	FinanceService_RestoreSavingsGoal_FullMethodName     = "/finance.v1.FinanceService/RestoreSavingsGoal"
-	FinanceService_AddSavingsContribution_FullMethodName = "/finance.v1.FinanceService/AddSavingsContribution"
-	FinanceService_WithdrawSavings_FullMethodName        = "/finance.v1.FinanceService/WithdrawSavings"
-	FinanceService_UpdateSettings_FullMethodName         = "/finance.v1.FinanceService/UpdateSettings"
+	FinanceService_ListAccounts_FullMethodName                 = "/finance.v1.FinanceService/ListAccounts"
+	FinanceService_GetAccount_FullMethodName                   = "/finance.v1.FinanceService/GetAccount"
+	FinanceService_GetAccountSummary_FullMethodName            = "/finance.v1.FinanceService/GetAccountSummary"
+	FinanceService_ListAccountEntries_FullMethodName           = "/finance.v1.FinanceService/ListAccountEntries"
+	FinanceService_ListAccountAccess_FullMethodName            = "/finance.v1.FinanceService/ListAccountAccess"
+	FinanceService_ListCategories_FullMethodName               = "/finance.v1.FinanceService/ListCategories"
+	FinanceService_ListTransactions_FullMethodName             = "/finance.v1.FinanceService/ListTransactions"
+	FinanceService_GetTransaction_FullMethodName               = "/finance.v1.FinanceService/GetTransaction"
+	FinanceService_ListRefunds_FullMethodName                  = "/finance.v1.FinanceService/ListRefunds"
+	FinanceService_ListBudgets_FullMethodName                  = "/finance.v1.FinanceService/ListBudgets"
+	FinanceService_ListBudgetHistory_FullMethodName            = "/finance.v1.FinanceService/ListBudgetHistory"
+	FinanceService_ListDebts_FullMethodName                    = "/finance.v1.FinanceService/ListDebts"
+	FinanceService_GetDebt_FullMethodName                      = "/finance.v1.FinanceService/GetDebt"
+	FinanceService_ListDebtPayments_FullMethodName             = "/finance.v1.FinanceService/ListDebtPayments"
+	FinanceService_GetQuickAdd_FullMethodName                  = "/finance.v1.FinanceService/GetQuickAdd"
+	FinanceService_GetDashboard_FullMethodName                 = "/finance.v1.FinanceService/GetDashboard"
+	FinanceService_GetReport_FullMethodName                    = "/finance.v1.FinanceService/GetReport"
+	FinanceService_ListSavingsGoals_FullMethodName             = "/finance.v1.FinanceService/ListSavingsGoals"
+	FinanceService_GetSavingsGoal_FullMethodName               = "/finance.v1.FinanceService/GetSavingsGoal"
+	FinanceService_ListSavingsEntries_FullMethodName           = "/finance.v1.FinanceService/ListSavingsEntries"
+	FinanceService_GetSavingsReport_FullMethodName             = "/finance.v1.FinanceService/GetSavingsReport"
+	FinanceService_StreamEvents_FullMethodName                 = "/finance.v1.FinanceService/StreamEvents"
+	FinanceService_GetSettings_FullMethodName                  = "/finance.v1.FinanceService/GetSettings"
+	FinanceService_CreateAccount_FullMethodName                = "/finance.v1.FinanceService/CreateAccount"
+	FinanceService_UpdateAccount_FullMethodName                = "/finance.v1.FinanceService/UpdateAccount"
+	FinanceService_AdjustAccountBalance_FullMethodName         = "/finance.v1.FinanceService/AdjustAccountBalance"
+	FinanceService_SetAccountAccess_FullMethodName             = "/finance.v1.FinanceService/SetAccountAccess"
+	FinanceService_ArchiveAccount_FullMethodName               = "/finance.v1.FinanceService/ArchiveAccount"
+	FinanceService_RestoreAccount_FullMethodName               = "/finance.v1.FinanceService/RestoreAccount"
+	FinanceService_DeleteAccount_FullMethodName                = "/finance.v1.FinanceService/DeleteAccount"
+	FinanceService_CreateCategory_FullMethodName               = "/finance.v1.FinanceService/CreateCategory"
+	FinanceService_UpdateCategory_FullMethodName               = "/finance.v1.FinanceService/UpdateCategory"
+	FinanceService_ArchiveCategory_FullMethodName              = "/finance.v1.FinanceService/ArchiveCategory"
+	FinanceService_RestoreCategory_FullMethodName              = "/finance.v1.FinanceService/RestoreCategory"
+	FinanceService_DeleteCategory_FullMethodName               = "/finance.v1.FinanceService/DeleteCategory"
+	FinanceService_ReassignCategory_FullMethodName             = "/finance.v1.FinanceService/ReassignCategory"
+	FinanceService_PreviewAccountMove_FullMethodName           = "/finance.v1.FinanceService/PreviewAccountMove"
+	FinanceService_MoveAccounts_FullMethodName                 = "/finance.v1.FinanceService/MoveAccounts"
+	FinanceService_CreateTransaction_FullMethodName            = "/finance.v1.FinanceService/CreateTransaction"
+	FinanceService_UpdateTransaction_FullMethodName            = "/finance.v1.FinanceService/UpdateTransaction"
+	FinanceService_DeleteTransaction_FullMethodName            = "/finance.v1.FinanceService/DeleteTransaction"
+	FinanceService_UndoDeleteTransaction_FullMethodName        = "/finance.v1.FinanceService/UndoDeleteTransaction"
+	FinanceService_CompleteTransaction_FullMethodName          = "/finance.v1.FinanceService/CompleteTransaction"
+	FinanceService_CreateRefund_FullMethodName                 = "/finance.v1.FinanceService/CreateRefund"
+	FinanceService_CreateTransfer_FullMethodName               = "/finance.v1.FinanceService/CreateTransfer"
+	FinanceService_UpdateTransfer_FullMethodName               = "/finance.v1.FinanceService/UpdateTransfer"
+	FinanceService_DeleteTransfer_FullMethodName               = "/finance.v1.FinanceService/DeleteTransfer"
+	FinanceService_UndoDeleteTransfer_FullMethodName           = "/finance.v1.FinanceService/UndoDeleteTransfer"
+	FinanceService_SetWorkspaceBudget_FullMethodName           = "/finance.v1.FinanceService/SetWorkspaceBudget"
+	FinanceService_SetCategoryBudget_FullMethodName            = "/finance.v1.FinanceService/SetCategoryBudget"
+	FinanceService_ClearBudget_FullMethodName                  = "/finance.v1.FinanceService/ClearBudget"
+	FinanceService_CreateDebt_FullMethodName                   = "/finance.v1.FinanceService/CreateDebt"
+	FinanceService_UpdateDebt_FullMethodName                   = "/finance.v1.FinanceService/UpdateDebt"
+	FinanceService_VoidDebt_FullMethodName                     = "/finance.v1.FinanceService/VoidDebt"
+	FinanceService_UndoVoidDebt_FullMethodName                 = "/finance.v1.FinanceService/UndoVoidDebt"
+	FinanceService_RecordDebtPayment_FullMethodName            = "/finance.v1.FinanceService/RecordDebtPayment"
+	FinanceService_VoidDebtPayment_FullMethodName              = "/finance.v1.FinanceService/VoidDebtPayment"
+	FinanceService_UndoVoidDebtPayment_FullMethodName          = "/finance.v1.FinanceService/UndoVoidDebtPayment"
+	FinanceService_AdjustDebt_FullMethodName                   = "/finance.v1.FinanceService/AdjustDebt"
+	FinanceService_CreateSavingsGoal_FullMethodName            = "/finance.v1.FinanceService/CreateSavingsGoal"
+	FinanceService_UpdateSavingsGoal_FullMethodName            = "/finance.v1.FinanceService/UpdateSavingsGoal"
+	FinanceService_SetSavingsGoalAccess_FullMethodName         = "/finance.v1.FinanceService/SetSavingsGoalAccess"
+	FinanceService_ArchiveSavingsGoal_FullMethodName           = "/finance.v1.FinanceService/ArchiveSavingsGoal"
+	FinanceService_RestoreSavingsGoal_FullMethodName           = "/finance.v1.FinanceService/RestoreSavingsGoal"
+	FinanceService_AddSavingsContribution_FullMethodName       = "/finance.v1.FinanceService/AddSavingsContribution"
+	FinanceService_WithdrawSavings_FullMethodName              = "/finance.v1.FinanceService/WithdrawSavings"
+	FinanceService_ListInstallmentPlans_FullMethodName         = "/finance.v1.FinanceService/ListInstallmentPlans"
+	FinanceService_GetInstallmentPlan_FullMethodName           = "/finance.v1.FinanceService/GetInstallmentPlan"
+	FinanceService_ListLinkableTransfers_FullMethodName        = "/finance.v1.FinanceService/ListLinkableTransfers"
+	FinanceService_PreviewInstallmentSettlement_FullMethodName = "/finance.v1.FinanceService/PreviewInstallmentSettlement"
+	FinanceService_CreateInstallmentPlan_FullMethodName        = "/finance.v1.FinanceService/CreateInstallmentPlan"
+	FinanceService_UpdateInstallmentPlan_FullMethodName        = "/finance.v1.FinanceService/UpdateInstallmentPlan"
+	FinanceService_CancelInstallmentPlan_FullMethodName        = "/finance.v1.FinanceService/CancelInstallmentPlan"
+	FinanceService_MarkInstallmentCharged_FullMethodName       = "/finance.v1.FinanceService/MarkInstallmentCharged"
+	FinanceService_RecordInstallmentCharge_FullMethodName      = "/finance.v1.FinanceService/RecordInstallmentCharge"
+	FinanceService_UndoInstallmentCharge_FullMethodName        = "/finance.v1.FinanceService/UndoInstallmentCharge"
+	FinanceService_RecordInstallmentPayment_FullMethodName     = "/finance.v1.FinanceService/RecordInstallmentPayment"
+	FinanceService_UndoInstallmentPayment_FullMethodName       = "/finance.v1.FinanceService/UndoInstallmentPayment"
+	FinanceService_WaiveInstallment_FullMethodName             = "/finance.v1.FinanceService/WaiveInstallment"
+	FinanceService_SettleInstallmentPlan_FullMethodName        = "/finance.v1.FinanceService/SettleInstallmentPlan"
+	FinanceService_UndoInstallmentSettlement_FullMethodName    = "/finance.v1.FinanceService/UndoInstallmentSettlement"
+	FinanceService_UpdateSettings_FullMethodName               = "/finance.v1.FinanceService/UpdateSettings"
 )
 
 // FinanceServiceClient is the client API for FinanceService service.
@@ -239,6 +254,36 @@ type FinanceServiceClient interface {
 	AddSavingsContribution(ctx context.Context, in *AddSavingsContributionRequest, opts ...grpc.CallOption) (*AddSavingsContributionResponse, error)
 	// WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
 	WithdrawSavings(ctx context.Context, in *WithdrawSavingsRequest, opts ...grpc.CallOption) (*WithdrawSavingsResponse, error)
+	// ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+	ListInstallmentPlans(ctx context.Context, in *ListInstallmentPlansRequest, opts ...grpc.CallOption) (*ListInstallmentPlansResponse, error)
+	// GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+	GetInstallmentPlan(ctx context.Context, in *GetInstallmentPlanRequest, opts ...grpc.CallOption) (*GetInstallmentPlanResponse, error)
+	// ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+	ListLinkableTransfers(ctx context.Context, in *ListLinkableTransfersRequest, opts ...grpc.CallOption) (*ListLinkableTransfersResponse, error)
+	// PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+	PreviewInstallmentSettlement(ctx context.Context, in *PreviewInstallmentSettlementRequest, opts ...grpc.CallOption) (*PreviewInstallmentSettlementResponse, error)
+	// CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+	CreateInstallmentPlan(ctx context.Context, in *CreateInstallmentPlanRequest, opts ...grpc.CallOption) (*CreateInstallmentPlanResponse, error)
+	// UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+	UpdateInstallmentPlan(ctx context.Context, in *UpdateInstallmentPlanRequest, opts ...grpc.CallOption) (*UpdateInstallmentPlanResponse, error)
+	// CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+	CancelInstallmentPlan(ctx context.Context, in *CancelInstallmentPlanRequest, opts ...grpc.CallOption) (*CancelInstallmentPlanResponse, error)
+	// MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+	MarkInstallmentCharged(ctx context.Context, in *MarkInstallmentChargedRequest, opts ...grpc.CallOption) (*MarkInstallmentChargedResponse, error)
+	// RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+	RecordInstallmentCharge(ctx context.Context, in *RecordInstallmentChargeRequest, opts ...grpc.CallOption) (*RecordInstallmentChargeResponse, error)
+	// UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+	UndoInstallmentCharge(ctx context.Context, in *UndoInstallmentChargeRequest, opts ...grpc.CallOption) (*UndoInstallmentChargeResponse, error)
+	// RecordInstallmentPayment allocates (part of) a transfer bank -> card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+	RecordInstallmentPayment(ctx context.Context, in *RecordInstallmentPaymentRequest, opts ...grpc.CallOption) (*RecordInstallmentPaymentResponse, error)
+	// UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+	UndoInstallmentPayment(ctx context.Context, in *UndoInstallmentPaymentRequest, opts ...grpc.CallOption) (*UndoInstallmentPaymentResponse, error)
+	// WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+	WaiveInstallment(ctx context.Context, in *WaiveInstallmentRequest, opts ...grpc.CallOption) (*WaiveInstallmentResponse, error)
+	// SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+	SettleInstallmentPlan(ctx context.Context, in *SettleInstallmentPlanRequest, opts ...grpc.CallOption) (*SettleInstallmentPlanResponse, error)
+	// UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+	UndoInstallmentSettlement(ctx context.Context, in *UndoInstallmentSettlementRequest, opts ...grpc.CallOption) (*UndoInstallmentSettlementResponse, error)
 	// UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
 	UpdateSettings(ctx context.Context, in *UpdateSettingsRequest, opts ...grpc.CallOption) (*UpdateSettingsResponse, error)
 }
@@ -920,6 +965,156 @@ func (c *financeServiceClient) WithdrawSavings(ctx context.Context, in *Withdraw
 	return out, nil
 }
 
+func (c *financeServiceClient) ListInstallmentPlans(ctx context.Context, in *ListInstallmentPlansRequest, opts ...grpc.CallOption) (*ListInstallmentPlansResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListInstallmentPlansResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ListInstallmentPlans_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) GetInstallmentPlan(ctx context.Context, in *GetInstallmentPlanRequest, opts ...grpc.CallOption) (*GetInstallmentPlanResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInstallmentPlanResponse)
+	err := c.cc.Invoke(ctx, FinanceService_GetInstallmentPlan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) ListLinkableTransfers(ctx context.Context, in *ListLinkableTransfersRequest, opts ...grpc.CallOption) (*ListLinkableTransfersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListLinkableTransfersResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ListLinkableTransfers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) PreviewInstallmentSettlement(ctx context.Context, in *PreviewInstallmentSettlementRequest, opts ...grpc.CallOption) (*PreviewInstallmentSettlementResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PreviewInstallmentSettlementResponse)
+	err := c.cc.Invoke(ctx, FinanceService_PreviewInstallmentSettlement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) CreateInstallmentPlan(ctx context.Context, in *CreateInstallmentPlanRequest, opts ...grpc.CallOption) (*CreateInstallmentPlanResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateInstallmentPlanResponse)
+	err := c.cc.Invoke(ctx, FinanceService_CreateInstallmentPlan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) UpdateInstallmentPlan(ctx context.Context, in *UpdateInstallmentPlanRequest, opts ...grpc.CallOption) (*UpdateInstallmentPlanResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateInstallmentPlanResponse)
+	err := c.cc.Invoke(ctx, FinanceService_UpdateInstallmentPlan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) CancelInstallmentPlan(ctx context.Context, in *CancelInstallmentPlanRequest, opts ...grpc.CallOption) (*CancelInstallmentPlanResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelInstallmentPlanResponse)
+	err := c.cc.Invoke(ctx, FinanceService_CancelInstallmentPlan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) MarkInstallmentCharged(ctx context.Context, in *MarkInstallmentChargedRequest, opts ...grpc.CallOption) (*MarkInstallmentChargedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MarkInstallmentChargedResponse)
+	err := c.cc.Invoke(ctx, FinanceService_MarkInstallmentCharged_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) RecordInstallmentCharge(ctx context.Context, in *RecordInstallmentChargeRequest, opts ...grpc.CallOption) (*RecordInstallmentChargeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordInstallmentChargeResponse)
+	err := c.cc.Invoke(ctx, FinanceService_RecordInstallmentCharge_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) UndoInstallmentCharge(ctx context.Context, in *UndoInstallmentChargeRequest, opts ...grpc.CallOption) (*UndoInstallmentChargeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UndoInstallmentChargeResponse)
+	err := c.cc.Invoke(ctx, FinanceService_UndoInstallmentCharge_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) RecordInstallmentPayment(ctx context.Context, in *RecordInstallmentPaymentRequest, opts ...grpc.CallOption) (*RecordInstallmentPaymentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordInstallmentPaymentResponse)
+	err := c.cc.Invoke(ctx, FinanceService_RecordInstallmentPayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) UndoInstallmentPayment(ctx context.Context, in *UndoInstallmentPaymentRequest, opts ...grpc.CallOption) (*UndoInstallmentPaymentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UndoInstallmentPaymentResponse)
+	err := c.cc.Invoke(ctx, FinanceService_UndoInstallmentPayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) WaiveInstallment(ctx context.Context, in *WaiveInstallmentRequest, opts ...grpc.CallOption) (*WaiveInstallmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WaiveInstallmentResponse)
+	err := c.cc.Invoke(ctx, FinanceService_WaiveInstallment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) SettleInstallmentPlan(ctx context.Context, in *SettleInstallmentPlanRequest, opts ...grpc.CallOption) (*SettleInstallmentPlanResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SettleInstallmentPlanResponse)
+	err := c.cc.Invoke(ctx, FinanceService_SettleInstallmentPlan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) UndoInstallmentSettlement(ctx context.Context, in *UndoInstallmentSettlementRequest, opts ...grpc.CallOption) (*UndoInstallmentSettlementResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UndoInstallmentSettlementResponse)
+	err := c.cc.Invoke(ctx, FinanceService_UndoInstallmentSettlement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *financeServiceClient) UpdateSettings(ctx context.Context, in *UpdateSettingsRequest, opts ...grpc.CallOption) (*UpdateSettingsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateSettingsResponse)
@@ -1081,6 +1276,36 @@ type FinanceServiceServer interface {
 	AddSavingsContribution(context.Context, *AddSavingsContributionRequest) (*AddSavingsContributionResponse, error)
 	// WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
 	WithdrawSavings(context.Context, *WithdrawSavingsRequest) (*WithdrawSavingsResponse, error)
+	// ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+	ListInstallmentPlans(context.Context, *ListInstallmentPlansRequest) (*ListInstallmentPlansResponse, error)
+	// GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+	GetInstallmentPlan(context.Context, *GetInstallmentPlanRequest) (*GetInstallmentPlanResponse, error)
+	// ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+	ListLinkableTransfers(context.Context, *ListLinkableTransfersRequest) (*ListLinkableTransfersResponse, error)
+	// PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+	PreviewInstallmentSettlement(context.Context, *PreviewInstallmentSettlementRequest) (*PreviewInstallmentSettlementResponse, error)
+	// CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+	CreateInstallmentPlan(context.Context, *CreateInstallmentPlanRequest) (*CreateInstallmentPlanResponse, error)
+	// UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+	UpdateInstallmentPlan(context.Context, *UpdateInstallmentPlanRequest) (*UpdateInstallmentPlanResponse, error)
+	// CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+	CancelInstallmentPlan(context.Context, *CancelInstallmentPlanRequest) (*CancelInstallmentPlanResponse, error)
+	// MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+	MarkInstallmentCharged(context.Context, *MarkInstallmentChargedRequest) (*MarkInstallmentChargedResponse, error)
+	// RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+	RecordInstallmentCharge(context.Context, *RecordInstallmentChargeRequest) (*RecordInstallmentChargeResponse, error)
+	// UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+	UndoInstallmentCharge(context.Context, *UndoInstallmentChargeRequest) (*UndoInstallmentChargeResponse, error)
+	// RecordInstallmentPayment allocates (part of) a transfer bank -> card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+	RecordInstallmentPayment(context.Context, *RecordInstallmentPaymentRequest) (*RecordInstallmentPaymentResponse, error)
+	// UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+	UndoInstallmentPayment(context.Context, *UndoInstallmentPaymentRequest) (*UndoInstallmentPaymentResponse, error)
+	// WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+	WaiveInstallment(context.Context, *WaiveInstallmentRequest) (*WaiveInstallmentResponse, error)
+	// SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+	SettleInstallmentPlan(context.Context, *SettleInstallmentPlanRequest) (*SettleInstallmentPlanResponse, error)
+	// UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+	UndoInstallmentSettlement(context.Context, *UndoInstallmentSettlementRequest) (*UndoInstallmentSettlementResponse, error)
 	// UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
 	UpdateSettings(context.Context, *UpdateSettingsRequest) (*UpdateSettingsResponse, error)
 	mustEmbedUnimplementedFinanceServiceServer()
@@ -1290,6 +1515,51 @@ func (UnimplementedFinanceServiceServer) AddSavingsContribution(context.Context,
 }
 func (UnimplementedFinanceServiceServer) WithdrawSavings(context.Context, *WithdrawSavingsRequest) (*WithdrawSavingsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method WithdrawSavings not implemented")
+}
+func (UnimplementedFinanceServiceServer) ListInstallmentPlans(context.Context, *ListInstallmentPlansRequest) (*ListInstallmentPlansResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListInstallmentPlans not implemented")
+}
+func (UnimplementedFinanceServiceServer) GetInstallmentPlan(context.Context, *GetInstallmentPlanRequest) (*GetInstallmentPlanResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetInstallmentPlan not implemented")
+}
+func (UnimplementedFinanceServiceServer) ListLinkableTransfers(context.Context, *ListLinkableTransfersRequest) (*ListLinkableTransfersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListLinkableTransfers not implemented")
+}
+func (UnimplementedFinanceServiceServer) PreviewInstallmentSettlement(context.Context, *PreviewInstallmentSettlementRequest) (*PreviewInstallmentSettlementResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PreviewInstallmentSettlement not implemented")
+}
+func (UnimplementedFinanceServiceServer) CreateInstallmentPlan(context.Context, *CreateInstallmentPlanRequest) (*CreateInstallmentPlanResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateInstallmentPlan not implemented")
+}
+func (UnimplementedFinanceServiceServer) UpdateInstallmentPlan(context.Context, *UpdateInstallmentPlanRequest) (*UpdateInstallmentPlanResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateInstallmentPlan not implemented")
+}
+func (UnimplementedFinanceServiceServer) CancelInstallmentPlan(context.Context, *CancelInstallmentPlanRequest) (*CancelInstallmentPlanResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CancelInstallmentPlan not implemented")
+}
+func (UnimplementedFinanceServiceServer) MarkInstallmentCharged(context.Context, *MarkInstallmentChargedRequest) (*MarkInstallmentChargedResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MarkInstallmentCharged not implemented")
+}
+func (UnimplementedFinanceServiceServer) RecordInstallmentCharge(context.Context, *RecordInstallmentChargeRequest) (*RecordInstallmentChargeResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RecordInstallmentCharge not implemented")
+}
+func (UnimplementedFinanceServiceServer) UndoInstallmentCharge(context.Context, *UndoInstallmentChargeRequest) (*UndoInstallmentChargeResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UndoInstallmentCharge not implemented")
+}
+func (UnimplementedFinanceServiceServer) RecordInstallmentPayment(context.Context, *RecordInstallmentPaymentRequest) (*RecordInstallmentPaymentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RecordInstallmentPayment not implemented")
+}
+func (UnimplementedFinanceServiceServer) UndoInstallmentPayment(context.Context, *UndoInstallmentPaymentRequest) (*UndoInstallmentPaymentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UndoInstallmentPayment not implemented")
+}
+func (UnimplementedFinanceServiceServer) WaiveInstallment(context.Context, *WaiveInstallmentRequest) (*WaiveInstallmentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method WaiveInstallment not implemented")
+}
+func (UnimplementedFinanceServiceServer) SettleInstallmentPlan(context.Context, *SettleInstallmentPlanRequest) (*SettleInstallmentPlanResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SettleInstallmentPlan not implemented")
+}
+func (UnimplementedFinanceServiceServer) UndoInstallmentSettlement(context.Context, *UndoInstallmentSettlementRequest) (*UndoInstallmentSettlementResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UndoInstallmentSettlement not implemented")
 }
 func (UnimplementedFinanceServiceServer) UpdateSettings(context.Context, *UpdateSettingsRequest) (*UpdateSettingsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateSettings not implemented")
@@ -2496,6 +2766,276 @@ func _FinanceService_WithdrawSavings_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FinanceService_ListInstallmentPlans_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListInstallmentPlansRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ListInstallmentPlans(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ListInstallmentPlans_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ListInstallmentPlans(ctx, req.(*ListInstallmentPlansRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_GetInstallmentPlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInstallmentPlanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).GetInstallmentPlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_GetInstallmentPlan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).GetInstallmentPlan(ctx, req.(*GetInstallmentPlanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_ListLinkableTransfers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListLinkableTransfersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ListLinkableTransfers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ListLinkableTransfers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ListLinkableTransfers(ctx, req.(*ListLinkableTransfersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_PreviewInstallmentSettlement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewInstallmentSettlementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).PreviewInstallmentSettlement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_PreviewInstallmentSettlement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).PreviewInstallmentSettlement(ctx, req.(*PreviewInstallmentSettlementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_CreateInstallmentPlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateInstallmentPlanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).CreateInstallmentPlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_CreateInstallmentPlan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).CreateInstallmentPlan(ctx, req.(*CreateInstallmentPlanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_UpdateInstallmentPlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateInstallmentPlanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).UpdateInstallmentPlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_UpdateInstallmentPlan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).UpdateInstallmentPlan(ctx, req.(*UpdateInstallmentPlanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_CancelInstallmentPlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelInstallmentPlanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).CancelInstallmentPlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_CancelInstallmentPlan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).CancelInstallmentPlan(ctx, req.(*CancelInstallmentPlanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_MarkInstallmentCharged_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MarkInstallmentChargedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).MarkInstallmentCharged(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_MarkInstallmentCharged_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).MarkInstallmentCharged(ctx, req.(*MarkInstallmentChargedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_RecordInstallmentCharge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordInstallmentChargeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).RecordInstallmentCharge(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_RecordInstallmentCharge_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).RecordInstallmentCharge(ctx, req.(*RecordInstallmentChargeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_UndoInstallmentCharge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UndoInstallmentChargeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).UndoInstallmentCharge(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_UndoInstallmentCharge_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).UndoInstallmentCharge(ctx, req.(*UndoInstallmentChargeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_RecordInstallmentPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordInstallmentPaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).RecordInstallmentPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_RecordInstallmentPayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).RecordInstallmentPayment(ctx, req.(*RecordInstallmentPaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_UndoInstallmentPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UndoInstallmentPaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).UndoInstallmentPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_UndoInstallmentPayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).UndoInstallmentPayment(ctx, req.(*UndoInstallmentPaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_WaiveInstallment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WaiveInstallmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).WaiveInstallment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_WaiveInstallment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).WaiveInstallment(ctx, req.(*WaiveInstallmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_SettleInstallmentPlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SettleInstallmentPlanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).SettleInstallmentPlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_SettleInstallmentPlan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).SettleInstallmentPlan(ctx, req.(*SettleInstallmentPlanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_UndoInstallmentSettlement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UndoInstallmentSettlementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).UndoInstallmentSettlement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_UndoInstallmentSettlement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).UndoInstallmentSettlement(ctx, req.(*UndoInstallmentSettlementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _FinanceService_UpdateSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdateSettingsRequest)
 	if err := dec(in); err != nil {
@@ -2780,6 +3320,66 @@ var FinanceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "WithdrawSavings",
 			Handler:    _FinanceService_WithdrawSavings_Handler,
+		},
+		{
+			MethodName: "ListInstallmentPlans",
+			Handler:    _FinanceService_ListInstallmentPlans_Handler,
+		},
+		{
+			MethodName: "GetInstallmentPlan",
+			Handler:    _FinanceService_GetInstallmentPlan_Handler,
+		},
+		{
+			MethodName: "ListLinkableTransfers",
+			Handler:    _FinanceService_ListLinkableTransfers_Handler,
+		},
+		{
+			MethodName: "PreviewInstallmentSettlement",
+			Handler:    _FinanceService_PreviewInstallmentSettlement_Handler,
+		},
+		{
+			MethodName: "CreateInstallmentPlan",
+			Handler:    _FinanceService_CreateInstallmentPlan_Handler,
+		},
+		{
+			MethodName: "UpdateInstallmentPlan",
+			Handler:    _FinanceService_UpdateInstallmentPlan_Handler,
+		},
+		{
+			MethodName: "CancelInstallmentPlan",
+			Handler:    _FinanceService_CancelInstallmentPlan_Handler,
+		},
+		{
+			MethodName: "MarkInstallmentCharged",
+			Handler:    _FinanceService_MarkInstallmentCharged_Handler,
+		},
+		{
+			MethodName: "RecordInstallmentCharge",
+			Handler:    _FinanceService_RecordInstallmentCharge_Handler,
+		},
+		{
+			MethodName: "UndoInstallmentCharge",
+			Handler:    _FinanceService_UndoInstallmentCharge_Handler,
+		},
+		{
+			MethodName: "RecordInstallmentPayment",
+			Handler:    _FinanceService_RecordInstallmentPayment_Handler,
+		},
+		{
+			MethodName: "UndoInstallmentPayment",
+			Handler:    _FinanceService_UndoInstallmentPayment_Handler,
+		},
+		{
+			MethodName: "WaiveInstallment",
+			Handler:    _FinanceService_WaiveInstallment_Handler,
+		},
+		{
+			MethodName: "SettleInstallmentPlan",
+			Handler:    _FinanceService_SettleInstallmentPlan_Handler,
+		},
+		{
+			MethodName: "UndoInstallmentSettlement",
+			Handler:    _FinanceService_UndoInstallmentSettlement_Handler,
 		},
 		{
 			MethodName: "UpdateSettings",
