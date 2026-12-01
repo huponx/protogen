@@ -2071,6 +2071,471 @@ public final class FinanceServiceGrpc {
     return getWithdrawSavingsMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListInstallmentPlansRequest,
+      finance.v1.Finance.ListInstallmentPlansResponse> getListInstallmentPlansMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListInstallmentPlans",
+      requestType = finance.v1.Finance.ListInstallmentPlansRequest.class,
+      responseType = finance.v1.Finance.ListInstallmentPlansResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListInstallmentPlansRequest,
+      finance.v1.Finance.ListInstallmentPlansResponse> getListInstallmentPlansMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListInstallmentPlansRequest, finance.v1.Finance.ListInstallmentPlansResponse> getListInstallmentPlansMethod;
+    if ((getListInstallmentPlansMethod = FinanceServiceGrpc.getListInstallmentPlansMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListInstallmentPlansMethod = FinanceServiceGrpc.getListInstallmentPlansMethod) == null) {
+          FinanceServiceGrpc.getListInstallmentPlansMethod = getListInstallmentPlansMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListInstallmentPlansRequest, finance.v1.Finance.ListInstallmentPlansResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListInstallmentPlans"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListInstallmentPlansRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListInstallmentPlansResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListInstallmentPlans"))
+              .build();
+        }
+      }
+    }
+    return getListInstallmentPlansMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetInstallmentPlanRequest,
+      finance.v1.Finance.GetInstallmentPlanResponse> getGetInstallmentPlanMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetInstallmentPlan",
+      requestType = finance.v1.Finance.GetInstallmentPlanRequest.class,
+      responseType = finance.v1.Finance.GetInstallmentPlanResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetInstallmentPlanRequest,
+      finance.v1.Finance.GetInstallmentPlanResponse> getGetInstallmentPlanMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetInstallmentPlanRequest, finance.v1.Finance.GetInstallmentPlanResponse> getGetInstallmentPlanMethod;
+    if ((getGetInstallmentPlanMethod = FinanceServiceGrpc.getGetInstallmentPlanMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetInstallmentPlanMethod = FinanceServiceGrpc.getGetInstallmentPlanMethod) == null) {
+          FinanceServiceGrpc.getGetInstallmentPlanMethod = getGetInstallmentPlanMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetInstallmentPlanRequest, finance.v1.Finance.GetInstallmentPlanResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetInstallmentPlan"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetInstallmentPlanRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetInstallmentPlanResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetInstallmentPlan"))
+              .build();
+        }
+      }
+    }
+    return getGetInstallmentPlanMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListLinkableTransfersRequest,
+      finance.v1.Finance.ListLinkableTransfersResponse> getListLinkableTransfersMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListLinkableTransfers",
+      requestType = finance.v1.Finance.ListLinkableTransfersRequest.class,
+      responseType = finance.v1.Finance.ListLinkableTransfersResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListLinkableTransfersRequest,
+      finance.v1.Finance.ListLinkableTransfersResponse> getListLinkableTransfersMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListLinkableTransfersRequest, finance.v1.Finance.ListLinkableTransfersResponse> getListLinkableTransfersMethod;
+    if ((getListLinkableTransfersMethod = FinanceServiceGrpc.getListLinkableTransfersMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListLinkableTransfersMethod = FinanceServiceGrpc.getListLinkableTransfersMethod) == null) {
+          FinanceServiceGrpc.getListLinkableTransfersMethod = getListLinkableTransfersMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListLinkableTransfersRequest, finance.v1.Finance.ListLinkableTransfersResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListLinkableTransfers"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListLinkableTransfersRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListLinkableTransfersResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListLinkableTransfers"))
+              .build();
+        }
+      }
+    }
+    return getListLinkableTransfersMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.PreviewInstallmentSettlementRequest,
+      finance.v1.Finance.PreviewInstallmentSettlementResponse> getPreviewInstallmentSettlementMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "PreviewInstallmentSettlement",
+      requestType = finance.v1.Finance.PreviewInstallmentSettlementRequest.class,
+      responseType = finance.v1.Finance.PreviewInstallmentSettlementResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.PreviewInstallmentSettlementRequest,
+      finance.v1.Finance.PreviewInstallmentSettlementResponse> getPreviewInstallmentSettlementMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.PreviewInstallmentSettlementRequest, finance.v1.Finance.PreviewInstallmentSettlementResponse> getPreviewInstallmentSettlementMethod;
+    if ((getPreviewInstallmentSettlementMethod = FinanceServiceGrpc.getPreviewInstallmentSettlementMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getPreviewInstallmentSettlementMethod = FinanceServiceGrpc.getPreviewInstallmentSettlementMethod) == null) {
+          FinanceServiceGrpc.getPreviewInstallmentSettlementMethod = getPreviewInstallmentSettlementMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.PreviewInstallmentSettlementRequest, finance.v1.Finance.PreviewInstallmentSettlementResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "PreviewInstallmentSettlement"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.PreviewInstallmentSettlementRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.PreviewInstallmentSettlementResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("PreviewInstallmentSettlement"))
+              .build();
+        }
+      }
+    }
+    return getPreviewInstallmentSettlementMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CreateInstallmentPlanRequest,
+      finance.v1.Finance.CreateInstallmentPlanResponse> getCreateInstallmentPlanMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateInstallmentPlan",
+      requestType = finance.v1.Finance.CreateInstallmentPlanRequest.class,
+      responseType = finance.v1.Finance.CreateInstallmentPlanResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CreateInstallmentPlanRequest,
+      finance.v1.Finance.CreateInstallmentPlanResponse> getCreateInstallmentPlanMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CreateInstallmentPlanRequest, finance.v1.Finance.CreateInstallmentPlanResponse> getCreateInstallmentPlanMethod;
+    if ((getCreateInstallmentPlanMethod = FinanceServiceGrpc.getCreateInstallmentPlanMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCreateInstallmentPlanMethod = FinanceServiceGrpc.getCreateInstallmentPlanMethod) == null) {
+          FinanceServiceGrpc.getCreateInstallmentPlanMethod = getCreateInstallmentPlanMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CreateInstallmentPlanRequest, finance.v1.Finance.CreateInstallmentPlanResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateInstallmentPlan"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateInstallmentPlanRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CreateInstallmentPlanResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CreateInstallmentPlan"))
+              .build();
+        }
+      }
+    }
+    return getCreateInstallmentPlanMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UpdateInstallmentPlanRequest,
+      finance.v1.Finance.UpdateInstallmentPlanResponse> getUpdateInstallmentPlanMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateInstallmentPlan",
+      requestType = finance.v1.Finance.UpdateInstallmentPlanRequest.class,
+      responseType = finance.v1.Finance.UpdateInstallmentPlanResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UpdateInstallmentPlanRequest,
+      finance.v1.Finance.UpdateInstallmentPlanResponse> getUpdateInstallmentPlanMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UpdateInstallmentPlanRequest, finance.v1.Finance.UpdateInstallmentPlanResponse> getUpdateInstallmentPlanMethod;
+    if ((getUpdateInstallmentPlanMethod = FinanceServiceGrpc.getUpdateInstallmentPlanMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUpdateInstallmentPlanMethod = FinanceServiceGrpc.getUpdateInstallmentPlanMethod) == null) {
+          FinanceServiceGrpc.getUpdateInstallmentPlanMethod = getUpdateInstallmentPlanMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UpdateInstallmentPlanRequest, finance.v1.Finance.UpdateInstallmentPlanResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UpdateInstallmentPlan"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateInstallmentPlanRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UpdateInstallmentPlanResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UpdateInstallmentPlan"))
+              .build();
+        }
+      }
+    }
+    return getUpdateInstallmentPlanMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CancelInstallmentPlanRequest,
+      finance.v1.Finance.CancelInstallmentPlanResponse> getCancelInstallmentPlanMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CancelInstallmentPlan",
+      requestType = finance.v1.Finance.CancelInstallmentPlanRequest.class,
+      responseType = finance.v1.Finance.CancelInstallmentPlanResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CancelInstallmentPlanRequest,
+      finance.v1.Finance.CancelInstallmentPlanResponse> getCancelInstallmentPlanMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CancelInstallmentPlanRequest, finance.v1.Finance.CancelInstallmentPlanResponse> getCancelInstallmentPlanMethod;
+    if ((getCancelInstallmentPlanMethod = FinanceServiceGrpc.getCancelInstallmentPlanMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCancelInstallmentPlanMethod = FinanceServiceGrpc.getCancelInstallmentPlanMethod) == null) {
+          FinanceServiceGrpc.getCancelInstallmentPlanMethod = getCancelInstallmentPlanMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CancelInstallmentPlanRequest, finance.v1.Finance.CancelInstallmentPlanResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CancelInstallmentPlan"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CancelInstallmentPlanRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CancelInstallmentPlanResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CancelInstallmentPlan"))
+              .build();
+        }
+      }
+    }
+    return getCancelInstallmentPlanMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.MarkInstallmentChargedRequest,
+      finance.v1.Finance.MarkInstallmentChargedResponse> getMarkInstallmentChargedMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "MarkInstallmentCharged",
+      requestType = finance.v1.Finance.MarkInstallmentChargedRequest.class,
+      responseType = finance.v1.Finance.MarkInstallmentChargedResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.MarkInstallmentChargedRequest,
+      finance.v1.Finance.MarkInstallmentChargedResponse> getMarkInstallmentChargedMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.MarkInstallmentChargedRequest, finance.v1.Finance.MarkInstallmentChargedResponse> getMarkInstallmentChargedMethod;
+    if ((getMarkInstallmentChargedMethod = FinanceServiceGrpc.getMarkInstallmentChargedMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getMarkInstallmentChargedMethod = FinanceServiceGrpc.getMarkInstallmentChargedMethod) == null) {
+          FinanceServiceGrpc.getMarkInstallmentChargedMethod = getMarkInstallmentChargedMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.MarkInstallmentChargedRequest, finance.v1.Finance.MarkInstallmentChargedResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "MarkInstallmentCharged"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.MarkInstallmentChargedRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.MarkInstallmentChargedResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("MarkInstallmentCharged"))
+              .build();
+        }
+      }
+    }
+    return getMarkInstallmentChargedMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.RecordInstallmentChargeRequest,
+      finance.v1.Finance.RecordInstallmentChargeResponse> getRecordInstallmentChargeMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RecordInstallmentCharge",
+      requestType = finance.v1.Finance.RecordInstallmentChargeRequest.class,
+      responseType = finance.v1.Finance.RecordInstallmentChargeResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.RecordInstallmentChargeRequest,
+      finance.v1.Finance.RecordInstallmentChargeResponse> getRecordInstallmentChargeMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.RecordInstallmentChargeRequest, finance.v1.Finance.RecordInstallmentChargeResponse> getRecordInstallmentChargeMethod;
+    if ((getRecordInstallmentChargeMethod = FinanceServiceGrpc.getRecordInstallmentChargeMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getRecordInstallmentChargeMethod = FinanceServiceGrpc.getRecordInstallmentChargeMethod) == null) {
+          FinanceServiceGrpc.getRecordInstallmentChargeMethod = getRecordInstallmentChargeMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.RecordInstallmentChargeRequest, finance.v1.Finance.RecordInstallmentChargeResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RecordInstallmentCharge"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RecordInstallmentChargeRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RecordInstallmentChargeResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("RecordInstallmentCharge"))
+              .build();
+        }
+      }
+    }
+    return getRecordInstallmentChargeMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UndoInstallmentChargeRequest,
+      finance.v1.Finance.UndoInstallmentChargeResponse> getUndoInstallmentChargeMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UndoInstallmentCharge",
+      requestType = finance.v1.Finance.UndoInstallmentChargeRequest.class,
+      responseType = finance.v1.Finance.UndoInstallmentChargeResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UndoInstallmentChargeRequest,
+      finance.v1.Finance.UndoInstallmentChargeResponse> getUndoInstallmentChargeMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UndoInstallmentChargeRequest, finance.v1.Finance.UndoInstallmentChargeResponse> getUndoInstallmentChargeMethod;
+    if ((getUndoInstallmentChargeMethod = FinanceServiceGrpc.getUndoInstallmentChargeMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUndoInstallmentChargeMethod = FinanceServiceGrpc.getUndoInstallmentChargeMethod) == null) {
+          FinanceServiceGrpc.getUndoInstallmentChargeMethod = getUndoInstallmentChargeMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UndoInstallmentChargeRequest, finance.v1.Finance.UndoInstallmentChargeResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UndoInstallmentCharge"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoInstallmentChargeRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoInstallmentChargeResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UndoInstallmentCharge"))
+              .build();
+        }
+      }
+    }
+    return getUndoInstallmentChargeMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.RecordInstallmentPaymentRequest,
+      finance.v1.Finance.RecordInstallmentPaymentResponse> getRecordInstallmentPaymentMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RecordInstallmentPayment",
+      requestType = finance.v1.Finance.RecordInstallmentPaymentRequest.class,
+      responseType = finance.v1.Finance.RecordInstallmentPaymentResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.RecordInstallmentPaymentRequest,
+      finance.v1.Finance.RecordInstallmentPaymentResponse> getRecordInstallmentPaymentMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.RecordInstallmentPaymentRequest, finance.v1.Finance.RecordInstallmentPaymentResponse> getRecordInstallmentPaymentMethod;
+    if ((getRecordInstallmentPaymentMethod = FinanceServiceGrpc.getRecordInstallmentPaymentMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getRecordInstallmentPaymentMethod = FinanceServiceGrpc.getRecordInstallmentPaymentMethod) == null) {
+          FinanceServiceGrpc.getRecordInstallmentPaymentMethod = getRecordInstallmentPaymentMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.RecordInstallmentPaymentRequest, finance.v1.Finance.RecordInstallmentPaymentResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RecordInstallmentPayment"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RecordInstallmentPaymentRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RecordInstallmentPaymentResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("RecordInstallmentPayment"))
+              .build();
+        }
+      }
+    }
+    return getRecordInstallmentPaymentMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UndoInstallmentPaymentRequest,
+      finance.v1.Finance.UndoInstallmentPaymentResponse> getUndoInstallmentPaymentMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UndoInstallmentPayment",
+      requestType = finance.v1.Finance.UndoInstallmentPaymentRequest.class,
+      responseType = finance.v1.Finance.UndoInstallmentPaymentResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UndoInstallmentPaymentRequest,
+      finance.v1.Finance.UndoInstallmentPaymentResponse> getUndoInstallmentPaymentMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UndoInstallmentPaymentRequest, finance.v1.Finance.UndoInstallmentPaymentResponse> getUndoInstallmentPaymentMethod;
+    if ((getUndoInstallmentPaymentMethod = FinanceServiceGrpc.getUndoInstallmentPaymentMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUndoInstallmentPaymentMethod = FinanceServiceGrpc.getUndoInstallmentPaymentMethod) == null) {
+          FinanceServiceGrpc.getUndoInstallmentPaymentMethod = getUndoInstallmentPaymentMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UndoInstallmentPaymentRequest, finance.v1.Finance.UndoInstallmentPaymentResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UndoInstallmentPayment"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoInstallmentPaymentRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoInstallmentPaymentResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UndoInstallmentPayment"))
+              .build();
+        }
+      }
+    }
+    return getUndoInstallmentPaymentMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.WaiveInstallmentRequest,
+      finance.v1.Finance.WaiveInstallmentResponse> getWaiveInstallmentMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "WaiveInstallment",
+      requestType = finance.v1.Finance.WaiveInstallmentRequest.class,
+      responseType = finance.v1.Finance.WaiveInstallmentResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.WaiveInstallmentRequest,
+      finance.v1.Finance.WaiveInstallmentResponse> getWaiveInstallmentMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.WaiveInstallmentRequest, finance.v1.Finance.WaiveInstallmentResponse> getWaiveInstallmentMethod;
+    if ((getWaiveInstallmentMethod = FinanceServiceGrpc.getWaiveInstallmentMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getWaiveInstallmentMethod = FinanceServiceGrpc.getWaiveInstallmentMethod) == null) {
+          FinanceServiceGrpc.getWaiveInstallmentMethod = getWaiveInstallmentMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.WaiveInstallmentRequest, finance.v1.Finance.WaiveInstallmentResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "WaiveInstallment"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.WaiveInstallmentRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.WaiveInstallmentResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("WaiveInstallment"))
+              .build();
+        }
+      }
+    }
+    return getWaiveInstallmentMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.SettleInstallmentPlanRequest,
+      finance.v1.Finance.SettleInstallmentPlanResponse> getSettleInstallmentPlanMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SettleInstallmentPlan",
+      requestType = finance.v1.Finance.SettleInstallmentPlanRequest.class,
+      responseType = finance.v1.Finance.SettleInstallmentPlanResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.SettleInstallmentPlanRequest,
+      finance.v1.Finance.SettleInstallmentPlanResponse> getSettleInstallmentPlanMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.SettleInstallmentPlanRequest, finance.v1.Finance.SettleInstallmentPlanResponse> getSettleInstallmentPlanMethod;
+    if ((getSettleInstallmentPlanMethod = FinanceServiceGrpc.getSettleInstallmentPlanMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getSettleInstallmentPlanMethod = FinanceServiceGrpc.getSettleInstallmentPlanMethod) == null) {
+          FinanceServiceGrpc.getSettleInstallmentPlanMethod = getSettleInstallmentPlanMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.SettleInstallmentPlanRequest, finance.v1.Finance.SettleInstallmentPlanResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SettleInstallmentPlan"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SettleInstallmentPlanRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SettleInstallmentPlanResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("SettleInstallmentPlan"))
+              .build();
+        }
+      }
+    }
+    return getSettleInstallmentPlanMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UndoInstallmentSettlementRequest,
+      finance.v1.Finance.UndoInstallmentSettlementResponse> getUndoInstallmentSettlementMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UndoInstallmentSettlement",
+      requestType = finance.v1.Finance.UndoInstallmentSettlementRequest.class,
+      responseType = finance.v1.Finance.UndoInstallmentSettlementResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UndoInstallmentSettlementRequest,
+      finance.v1.Finance.UndoInstallmentSettlementResponse> getUndoInstallmentSettlementMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UndoInstallmentSettlementRequest, finance.v1.Finance.UndoInstallmentSettlementResponse> getUndoInstallmentSettlementMethod;
+    if ((getUndoInstallmentSettlementMethod = FinanceServiceGrpc.getUndoInstallmentSettlementMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUndoInstallmentSettlementMethod = FinanceServiceGrpc.getUndoInstallmentSettlementMethod) == null) {
+          FinanceServiceGrpc.getUndoInstallmentSettlementMethod = getUndoInstallmentSettlementMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UndoInstallmentSettlementRequest, finance.v1.Finance.UndoInstallmentSettlementResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UndoInstallmentSettlement"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoInstallmentSettlementRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UndoInstallmentSettlementResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UndoInstallmentSettlement"))
+              .build();
+        }
+      }
+    }
+    return getUndoInstallmentSettlementMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UpdateSettingsRequest,
       finance.v1.Finance.UpdateSettingsResponse> getUpdateSettingsMethod;
 
@@ -2823,6 +3288,156 @@ public final class FinanceServiceGrpc {
     default void withdrawSavings(finance.v1.Finance.WithdrawSavingsRequest request,
         io.grpc.stub.StreamObserver<finance.v1.Finance.WithdrawSavingsResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getWithdrawSavingsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listInstallmentPlans(finance.v1.Finance.ListInstallmentPlansRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListInstallmentPlansResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListInstallmentPlansMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getInstallmentPlan(finance.v1.Finance.GetInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetInstallmentPlanMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listLinkableTransfers(finance.v1.Finance.ListLinkableTransfersRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListLinkableTransfersResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListLinkableTransfersMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void previewInstallmentSettlement(finance.v1.Finance.PreviewInstallmentSettlementRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.PreviewInstallmentSettlementResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getPreviewInstallmentSettlementMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void createInstallmentPlan(finance.v1.Finance.CreateInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCreateInstallmentPlanMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void updateInstallmentPlan(finance.v1.Finance.UpdateInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateInstallmentPlanMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void cancelInstallmentPlan(finance.v1.Finance.CancelInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CancelInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCancelInstallmentPlanMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void markInstallmentCharged(finance.v1.Finance.MarkInstallmentChargedRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.MarkInstallmentChargedResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getMarkInstallmentChargedMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void recordInstallmentCharge(finance.v1.Finance.RecordInstallmentChargeRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RecordInstallmentChargeResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRecordInstallmentChargeMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void undoInstallmentCharge(finance.v1.Finance.UndoInstallmentChargeRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoInstallmentChargeResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUndoInstallmentChargeMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordInstallmentPayment allocates (part of) a transfer bank -&gt; card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void recordInstallmentPayment(finance.v1.Finance.RecordInstallmentPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RecordInstallmentPaymentResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRecordInstallmentPaymentMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void undoInstallmentPayment(finance.v1.Finance.UndoInstallmentPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoInstallmentPaymentResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUndoInstallmentPaymentMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void waiveInstallment(finance.v1.Finance.WaiveInstallmentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.WaiveInstallmentResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getWaiveInstallmentMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void settleInstallmentPlan(finance.v1.Finance.SettleInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SettleInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSettleInstallmentPlanMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void undoInstallmentSettlement(finance.v1.Finance.UndoInstallmentSettlementRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoInstallmentSettlementResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUndoInstallmentSettlementMethod(), responseObserver);
     }
 
     /**
@@ -3616,6 +4231,171 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listInstallmentPlans(finance.v1.Finance.ListInstallmentPlansRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListInstallmentPlansResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListInstallmentPlansMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getInstallmentPlan(finance.v1.Finance.GetInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetInstallmentPlanMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listLinkableTransfers(finance.v1.Finance.ListLinkableTransfersRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListLinkableTransfersResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListLinkableTransfersMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void previewInstallmentSettlement(finance.v1.Finance.PreviewInstallmentSettlementRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.PreviewInstallmentSettlementResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getPreviewInstallmentSettlementMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void createInstallmentPlan(finance.v1.Finance.CreateInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CreateInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateInstallmentPlanMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void updateInstallmentPlan(finance.v1.Finance.UpdateInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateInstallmentPlanMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void cancelInstallmentPlan(finance.v1.Finance.CancelInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CancelInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCancelInstallmentPlanMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void markInstallmentCharged(finance.v1.Finance.MarkInstallmentChargedRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.MarkInstallmentChargedResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getMarkInstallmentChargedMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void recordInstallmentCharge(finance.v1.Finance.RecordInstallmentChargeRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RecordInstallmentChargeResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRecordInstallmentChargeMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void undoInstallmentCharge(finance.v1.Finance.UndoInstallmentChargeRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoInstallmentChargeResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUndoInstallmentChargeMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordInstallmentPayment allocates (part of) a transfer bank -&gt; card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void recordInstallmentPayment(finance.v1.Finance.RecordInstallmentPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RecordInstallmentPaymentResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRecordInstallmentPaymentMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void undoInstallmentPayment(finance.v1.Finance.UndoInstallmentPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoInstallmentPaymentResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUndoInstallmentPaymentMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void waiveInstallment(finance.v1.Finance.WaiveInstallmentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.WaiveInstallmentResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getWaiveInstallmentMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void settleInstallmentPlan(finance.v1.Finance.SettleInstallmentPlanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SettleInstallmentPlanResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSettleInstallmentPlanMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void undoInstallmentSettlement(finance.v1.Finance.UndoInstallmentSettlementRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UndoInstallmentSettlementResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUndoInstallmentSettlementMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
      * </pre>
      */
@@ -4316,6 +5096,156 @@ public final class FinanceServiceGrpc {
     public finance.v1.Finance.WithdrawSavingsResponse withdrawSavings(finance.v1.Finance.WithdrawSavingsRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getWithdrawSavingsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListInstallmentPlansResponse listInstallmentPlans(finance.v1.Finance.ListInstallmentPlansRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListInstallmentPlansMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetInstallmentPlanResponse getInstallmentPlan(finance.v1.Finance.GetInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetInstallmentPlanMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListLinkableTransfersResponse listLinkableTransfers(finance.v1.Finance.ListLinkableTransfersRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListLinkableTransfersMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.PreviewInstallmentSettlementResponse previewInstallmentSettlement(finance.v1.Finance.PreviewInstallmentSettlementRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getPreviewInstallmentSettlementMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CreateInstallmentPlanResponse createInstallmentPlan(finance.v1.Finance.CreateInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateInstallmentPlanMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UpdateInstallmentPlanResponse updateInstallmentPlan(finance.v1.Finance.UpdateInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateInstallmentPlanMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CancelInstallmentPlanResponse cancelInstallmentPlan(finance.v1.Finance.CancelInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCancelInstallmentPlanMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.MarkInstallmentChargedResponse markInstallmentCharged(finance.v1.Finance.MarkInstallmentChargedRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getMarkInstallmentChargedMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.RecordInstallmentChargeResponse recordInstallmentCharge(finance.v1.Finance.RecordInstallmentChargeRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRecordInstallmentChargeMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UndoInstallmentChargeResponse undoInstallmentCharge(finance.v1.Finance.UndoInstallmentChargeRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUndoInstallmentChargeMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RecordInstallmentPayment allocates (part of) a transfer bank -&gt; card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.RecordInstallmentPaymentResponse recordInstallmentPayment(finance.v1.Finance.RecordInstallmentPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRecordInstallmentPaymentMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UndoInstallmentPaymentResponse undoInstallmentPayment(finance.v1.Finance.UndoInstallmentPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUndoInstallmentPaymentMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.WaiveInstallmentResponse waiveInstallment(finance.v1.Finance.WaiveInstallmentRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getWaiveInstallmentMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.SettleInstallmentPlanResponse settleInstallmentPlan(finance.v1.Finance.SettleInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSettleInstallmentPlanMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UndoInstallmentSettlementResponse undoInstallmentSettlement(finance.v1.Finance.UndoInstallmentSettlementRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUndoInstallmentSettlementMethod(), getCallOptions(), request);
     }
 
     /**
@@ -5074,6 +6004,171 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListInstallmentPlansResponse> listInstallmentPlans(
+        finance.v1.Finance.ListInstallmentPlansRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListInstallmentPlansMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetInstallmentPlanResponse> getInstallmentPlan(
+        finance.v1.Finance.GetInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetInstallmentPlanMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListLinkableTransfers lists the posted transfers into the card of a plan with what of each is allocated. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListLinkableTransfersResponse> listLinkableTransfers(
+        finance.v1.Finance.ListLinkableTransfersRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListLinkableTransfersMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * PreviewInstallmentSettlement reads what an early settlement would close; it suggests no amount. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.PreviewInstallmentSettlementResponse> previewInstallmentSettlement(
+        finance.v1.Finance.PreviewInstallmentSettlementRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getPreviewInstallmentSettlementMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CreateInstallmentPlan creates a plan and its whole schedule (metadata: it posts no entry itself). Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CreateInstallmentPlanResponse> createInstallmentPlan(
+        finance.v1.Finance.CreateInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateInstallmentPlanMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UpdateInstallmentPlan changes the name and the note. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UpdateInstallmentPlanResponse> updateInstallmentPlan(
+        finance.v1.Finance.UpdateInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateInstallmentPlanMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CancelInstallmentPlan cancels a plan: its open periods are cancelled, nothing is deleted or reversed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CancelInstallmentPlanResponse> cancelInstallmentPlan(
+        finance.v1.Finance.CancelInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCancelInstallmentPlanMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * MarkInstallmentCharged marks that the bank/merchant charged a period (bank conversion, full upfront). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.MarkInstallmentChargedResponse> markInstallmentCharged(
+        finance.v1.Finance.MarkInstallmentChargedRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getMarkInstallmentChargedMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RecordInstallmentCharge records a real merchant charge of a monthly_charges period: it posts one expense. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.RecordInstallmentChargeResponse> recordInstallmentCharge(
+        finance.v1.Finance.RecordInstallmentChargeRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRecordInstallmentChargeMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentCharge voids the expense of a charge through the plan and returns the period to planned. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UndoInstallmentChargeResponse> undoInstallmentCharge(
+        finance.v1.Finance.UndoInstallmentChargeRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUndoInstallmentChargeMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RecordInstallmentPayment allocates (part of) a transfer bank -&gt; card to periods; the transfer is created or linked. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.RecordInstallmentPaymentResponse> recordInstallmentPayment(
+        finance.v1.Finance.RecordInstallmentPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRecordInstallmentPaymentMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentPayment voids one allocation; the transfer stays as an ordinary repayment. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UndoInstallmentPaymentResponse> undoInstallmentPayment(
+        finance.v1.Finance.UndoInstallmentPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUndoInstallmentPaymentMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * WaiveInstallment forgives the remaining part of a period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.WaiveInstallmentResponse> waiveInstallment(
+        finance.v1.Finance.WaiveInstallmentRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getWaiveInstallmentMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SettleInstallmentPlan settles a plan early; every amount is explicit. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.SettleInstallmentPlanResponse> settleInstallmentPlan(
+        finance.v1.Finance.SettleInstallmentPlanRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSettleInstallmentPlanMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * UndoInstallmentSettlement reverses a settlement within the undo grace period. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UndoInstallmentSettlementResponse> undoInstallmentSettlement(
+        finance.v1.Finance.UndoInstallmentSettlementRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUndoInstallmentSettlementMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
      * </pre>
      */
@@ -5150,7 +6245,22 @@ public final class FinanceServiceGrpc {
   private static final int METHODID_RESTORE_SAVINGS_GOAL = 63;
   private static final int METHODID_ADD_SAVINGS_CONTRIBUTION = 64;
   private static final int METHODID_WITHDRAW_SAVINGS = 65;
-  private static final int METHODID_UPDATE_SETTINGS = 66;
+  private static final int METHODID_LIST_INSTALLMENT_PLANS = 66;
+  private static final int METHODID_GET_INSTALLMENT_PLAN = 67;
+  private static final int METHODID_LIST_LINKABLE_TRANSFERS = 68;
+  private static final int METHODID_PREVIEW_INSTALLMENT_SETTLEMENT = 69;
+  private static final int METHODID_CREATE_INSTALLMENT_PLAN = 70;
+  private static final int METHODID_UPDATE_INSTALLMENT_PLAN = 71;
+  private static final int METHODID_CANCEL_INSTALLMENT_PLAN = 72;
+  private static final int METHODID_MARK_INSTALLMENT_CHARGED = 73;
+  private static final int METHODID_RECORD_INSTALLMENT_CHARGE = 74;
+  private static final int METHODID_UNDO_INSTALLMENT_CHARGE = 75;
+  private static final int METHODID_RECORD_INSTALLMENT_PAYMENT = 76;
+  private static final int METHODID_UNDO_INSTALLMENT_PAYMENT = 77;
+  private static final int METHODID_WAIVE_INSTALLMENT = 78;
+  private static final int METHODID_SETTLE_INSTALLMENT_PLAN = 79;
+  private static final int METHODID_UNDO_INSTALLMENT_SETTLEMENT = 80;
+  private static final int METHODID_UPDATE_SETTINGS = 81;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -5432,6 +6542,66 @@ public final class FinanceServiceGrpc {
         case METHODID_WITHDRAW_SAVINGS:
           serviceImpl.withdrawSavings((finance.v1.Finance.WithdrawSavingsRequest) request,
               (io.grpc.stub.StreamObserver<finance.v1.Finance.WithdrawSavingsResponse>) responseObserver);
+          break;
+        case METHODID_LIST_INSTALLMENT_PLANS:
+          serviceImpl.listInstallmentPlans((finance.v1.Finance.ListInstallmentPlansRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListInstallmentPlansResponse>) responseObserver);
+          break;
+        case METHODID_GET_INSTALLMENT_PLAN:
+          serviceImpl.getInstallmentPlan((finance.v1.Finance.GetInstallmentPlanRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetInstallmentPlanResponse>) responseObserver);
+          break;
+        case METHODID_LIST_LINKABLE_TRANSFERS:
+          serviceImpl.listLinkableTransfers((finance.v1.Finance.ListLinkableTransfersRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListLinkableTransfersResponse>) responseObserver);
+          break;
+        case METHODID_PREVIEW_INSTALLMENT_SETTLEMENT:
+          serviceImpl.previewInstallmentSettlement((finance.v1.Finance.PreviewInstallmentSettlementRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.PreviewInstallmentSettlementResponse>) responseObserver);
+          break;
+        case METHODID_CREATE_INSTALLMENT_PLAN:
+          serviceImpl.createInstallmentPlan((finance.v1.Finance.CreateInstallmentPlanRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CreateInstallmentPlanResponse>) responseObserver);
+          break;
+        case METHODID_UPDATE_INSTALLMENT_PLAN:
+          serviceImpl.updateInstallmentPlan((finance.v1.Finance.UpdateInstallmentPlanRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateInstallmentPlanResponse>) responseObserver);
+          break;
+        case METHODID_CANCEL_INSTALLMENT_PLAN:
+          serviceImpl.cancelInstallmentPlan((finance.v1.Finance.CancelInstallmentPlanRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CancelInstallmentPlanResponse>) responseObserver);
+          break;
+        case METHODID_MARK_INSTALLMENT_CHARGED:
+          serviceImpl.markInstallmentCharged((finance.v1.Finance.MarkInstallmentChargedRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.MarkInstallmentChargedResponse>) responseObserver);
+          break;
+        case METHODID_RECORD_INSTALLMENT_CHARGE:
+          serviceImpl.recordInstallmentCharge((finance.v1.Finance.RecordInstallmentChargeRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.RecordInstallmentChargeResponse>) responseObserver);
+          break;
+        case METHODID_UNDO_INSTALLMENT_CHARGE:
+          serviceImpl.undoInstallmentCharge((finance.v1.Finance.UndoInstallmentChargeRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UndoInstallmentChargeResponse>) responseObserver);
+          break;
+        case METHODID_RECORD_INSTALLMENT_PAYMENT:
+          serviceImpl.recordInstallmentPayment((finance.v1.Finance.RecordInstallmentPaymentRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.RecordInstallmentPaymentResponse>) responseObserver);
+          break;
+        case METHODID_UNDO_INSTALLMENT_PAYMENT:
+          serviceImpl.undoInstallmentPayment((finance.v1.Finance.UndoInstallmentPaymentRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UndoInstallmentPaymentResponse>) responseObserver);
+          break;
+        case METHODID_WAIVE_INSTALLMENT:
+          serviceImpl.waiveInstallment((finance.v1.Finance.WaiveInstallmentRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.WaiveInstallmentResponse>) responseObserver);
+          break;
+        case METHODID_SETTLE_INSTALLMENT_PLAN:
+          serviceImpl.settleInstallmentPlan((finance.v1.Finance.SettleInstallmentPlanRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.SettleInstallmentPlanResponse>) responseObserver);
+          break;
+        case METHODID_UNDO_INSTALLMENT_SETTLEMENT:
+          serviceImpl.undoInstallmentSettlement((finance.v1.Finance.UndoInstallmentSettlementRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UndoInstallmentSettlementResponse>) responseObserver);
           break;
         case METHODID_UPDATE_SETTINGS:
           serviceImpl.updateSettings((finance.v1.Finance.UpdateSettingsRequest) request,
@@ -5918,6 +7088,111 @@ public final class FinanceServiceGrpc {
               finance.v1.Finance.WithdrawSavingsResponse>(
                 service, METHODID_WITHDRAW_SAVINGS)))
         .addMethod(
+          getListInstallmentPlansMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListInstallmentPlansRequest,
+              finance.v1.Finance.ListInstallmentPlansResponse>(
+                service, METHODID_LIST_INSTALLMENT_PLANS)))
+        .addMethod(
+          getGetInstallmentPlanMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetInstallmentPlanRequest,
+              finance.v1.Finance.GetInstallmentPlanResponse>(
+                service, METHODID_GET_INSTALLMENT_PLAN)))
+        .addMethod(
+          getListLinkableTransfersMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListLinkableTransfersRequest,
+              finance.v1.Finance.ListLinkableTransfersResponse>(
+                service, METHODID_LIST_LINKABLE_TRANSFERS)))
+        .addMethod(
+          getPreviewInstallmentSettlementMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.PreviewInstallmentSettlementRequest,
+              finance.v1.Finance.PreviewInstallmentSettlementResponse>(
+                service, METHODID_PREVIEW_INSTALLMENT_SETTLEMENT)))
+        .addMethod(
+          getCreateInstallmentPlanMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CreateInstallmentPlanRequest,
+              finance.v1.Finance.CreateInstallmentPlanResponse>(
+                service, METHODID_CREATE_INSTALLMENT_PLAN)))
+        .addMethod(
+          getUpdateInstallmentPlanMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UpdateInstallmentPlanRequest,
+              finance.v1.Finance.UpdateInstallmentPlanResponse>(
+                service, METHODID_UPDATE_INSTALLMENT_PLAN)))
+        .addMethod(
+          getCancelInstallmentPlanMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CancelInstallmentPlanRequest,
+              finance.v1.Finance.CancelInstallmentPlanResponse>(
+                service, METHODID_CANCEL_INSTALLMENT_PLAN)))
+        .addMethod(
+          getMarkInstallmentChargedMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.MarkInstallmentChargedRequest,
+              finance.v1.Finance.MarkInstallmentChargedResponse>(
+                service, METHODID_MARK_INSTALLMENT_CHARGED)))
+        .addMethod(
+          getRecordInstallmentChargeMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.RecordInstallmentChargeRequest,
+              finance.v1.Finance.RecordInstallmentChargeResponse>(
+                service, METHODID_RECORD_INSTALLMENT_CHARGE)))
+        .addMethod(
+          getUndoInstallmentChargeMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UndoInstallmentChargeRequest,
+              finance.v1.Finance.UndoInstallmentChargeResponse>(
+                service, METHODID_UNDO_INSTALLMENT_CHARGE)))
+        .addMethod(
+          getRecordInstallmentPaymentMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.RecordInstallmentPaymentRequest,
+              finance.v1.Finance.RecordInstallmentPaymentResponse>(
+                service, METHODID_RECORD_INSTALLMENT_PAYMENT)))
+        .addMethod(
+          getUndoInstallmentPaymentMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UndoInstallmentPaymentRequest,
+              finance.v1.Finance.UndoInstallmentPaymentResponse>(
+                service, METHODID_UNDO_INSTALLMENT_PAYMENT)))
+        .addMethod(
+          getWaiveInstallmentMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.WaiveInstallmentRequest,
+              finance.v1.Finance.WaiveInstallmentResponse>(
+                service, METHODID_WAIVE_INSTALLMENT)))
+        .addMethod(
+          getSettleInstallmentPlanMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.SettleInstallmentPlanRequest,
+              finance.v1.Finance.SettleInstallmentPlanResponse>(
+                service, METHODID_SETTLE_INSTALLMENT_PLAN)))
+        .addMethod(
+          getUndoInstallmentSettlementMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UndoInstallmentSettlementRequest,
+              finance.v1.Finance.UndoInstallmentSettlementResponse>(
+                service, METHODID_UNDO_INSTALLMENT_SETTLEMENT)))
+        .addMethod(
           getUpdateSettingsMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -6038,6 +7313,21 @@ public final class FinanceServiceGrpc {
               .addMethod(getRestoreSavingsGoalMethod())
               .addMethod(getAddSavingsContributionMethod())
               .addMethod(getWithdrawSavingsMethod())
+              .addMethod(getListInstallmentPlansMethod())
+              .addMethod(getGetInstallmentPlanMethod())
+              .addMethod(getListLinkableTransfersMethod())
+              .addMethod(getPreviewInstallmentSettlementMethod())
+              .addMethod(getCreateInstallmentPlanMethod())
+              .addMethod(getUpdateInstallmentPlanMethod())
+              .addMethod(getCancelInstallmentPlanMethod())
+              .addMethod(getMarkInstallmentChargedMethod())
+              .addMethod(getRecordInstallmentChargeMethod())
+              .addMethod(getUndoInstallmentChargeMethod())
+              .addMethod(getRecordInstallmentPaymentMethod())
+              .addMethod(getUndoInstallmentPaymentMethod())
+              .addMethod(getWaiveInstallmentMethod())
+              .addMethod(getSettleInstallmentPlanMethod())
+              .addMethod(getUndoInstallmentSettlementMethod())
               .addMethod(getUpdateSettingsMethod())
               .build();
         }

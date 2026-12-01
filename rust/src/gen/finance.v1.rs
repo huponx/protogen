@@ -259,6 +259,10 @@ pub struct Debt {
     pub status: i32,
     #[prost(int64, tag="150")]
     pub version: i64,
+    /// Principal already paid (or collected) before the app; shown only, not in the ledger nor in outstanding_minor.
+    /// The original principal is principal_minor + paid_before_minor.
+    #[prost(int64, tag="160")]
+    pub paid_before_minor: i64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -423,6 +427,9 @@ pub struct CreateAccountRequest {
     pub include_in_overview: bool,
     #[prost(message, repeated, tag="100")]
     pub grants: ::prost::alloc::vec::Vec<AccessGrant>,
+    /// YYYY-MM-DD, the day the account starts to be used; the opening entry is dated with it. Empty = today.
+    #[prost(string, tag="110")]
+    pub opened_on: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -445,6 +452,9 @@ pub struct UpdateAccountRequest {
     pub name: ::prost::alloc::string::String,
     #[prost(int64, tag="50")]
     pub credit_limit_minor: i64,
+    /// Unspecified = unchanged. Between a credit card and an asset type only while the account is unused.
+    #[prost(enumeration="AccountType", tag="60")]
+    pub r#type: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1291,6 +1301,23 @@ pub struct CreateDebtRequest {
     pub due_on: ::prost::alloc::string::String,
     #[prost(string, tag="90")]
     pub note: ::prost::alloc::string::String,
+    /// A debt that existed before the app: principal_minor is what REMAINS, and no lend/borrow entry is posted (the money
+    /// moved before). The schedule is informational (reminders only, no ledger).
+    #[prost(bool, tag="100")]
+    pub existing: bool,
+    #[prost(message, repeated, tag="110")]
+    pub schedule: ::prost::alloc::vec::Vec<DebtScheduleRow>,
+    /// Only with existing: the principal already paid back before the app (principal_minor is still what REMAINS).
+    #[prost(int64, tag="120")]
+    pub paid_before_minor: i64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DebtScheduleRow {
+    #[prost(string, tag="10")]
+    pub due_on: ::prost::alloc::string::String,
+    #[prost(int64, tag="20")]
+    pub principal_minor: i64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1680,6 +1707,9 @@ pub struct NotificationSettings {
     /// a savings goal reminder: monthly, deadline, overdue, behind, completed
     #[prost(bool, tag="60")]
     pub savings: bool,
+    /// an installment period is due or overdue
+    #[prost(bool, tag="70")]
+    pub installments: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1739,7 +1769,7 @@ pub struct StreamEventsResponse {
     pub ready: bool,
     #[prost(bool, tag="20")]
     pub heartbeat: bool,
-    /// What changed: accounts | ledger | categories | budgets | debts | savings | settings. Empty for ready and heartbeat.
+    /// What changed: accounts | ledger | categories | budgets | debts | savings | installments | settings. Empty for ready and heartbeat.
     #[prost(string, tag="30")]
     pub entity: ::prost::alloc::string::String,
 }
@@ -2138,6 +2168,643 @@ pub struct GetSavingsReportRequest {
 pub struct GetSavingsReportResponse {
     #[prost(message, optional, tag="10")]
     pub report: ::core::option::Option<SavingsReport>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InstallmentAllocation {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub plan_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub period_id: ::prost::alloc::string::String,
+    /// The transfer (bank -> card) this part of is applied to the period.
+    #[prost(string, tag="40")]
+    pub transaction_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="50")]
+    pub amount_minor: i64,
+    #[prost(string, tag="60")]
+    pub created_at: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InstallmentPeriod {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub plan_id: ::prost::alloc::string::String,
+    #[prost(int32, tag="30")]
+    pub seq: i32,
+    #[prost(string, tag="40")]
+    pub due_on: ::prost::alloc::string::String,
+    #[prost(int64, tag="50")]
+    pub principal_minor: i64,
+    #[prost(int64, tag="60")]
+    pub interest_minor: i64,
+    #[prost(int64, tag="70")]
+    pub fee_minor: i64,
+    #[prost(int64, tag="80")]
+    pub amount_due_minor: i64,
+    #[prost(int64, tag="90")]
+    pub paid_minor: i64,
+    #[prost(int64, tag="100")]
+    pub waived_minor: i64,
+    /// amount_due - paid - waived for a period that is still open, 0 otherwise.
+    #[prost(int64, tag="110")]
+    pub remaining_minor: i64,
+    #[prost(enumeration="InstallmentPeriodStatus", tag="120")]
+    pub status: i32,
+    /// Derived from the due date and today of the workspace; only for planned / charged / partially_paid periods.
+    #[prost(bool, tag="130")]
+    pub due: bool,
+    #[prost(bool, tag="140")]
+    pub overdue: bool,
+    /// A period of an imported plan that was paid before the app (no payment rows, no entries).
+    #[prost(bool, tag="150")]
+    pub historical: bool,
+    #[prost(string, tag="160")]
+    pub charged_on: ::prost::alloc::string::String,
+    #[prost(string, tag="170")]
+    pub charge_transaction_id: ::prost::alloc::string::String,
+    #[prost(string, tag="180")]
+    pub accrual_transaction_id: ::prost::alloc::string::String,
+    #[prost(message, repeated, tag="190")]
+    pub allocations: ::prost::alloc::vec::Vec<InstallmentAllocation>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InstallmentSettlement {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub plan_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub settled_on: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub principal_settled_minor: i64,
+    #[prost(int64, tag="50")]
+    pub principal_waived_minor: i64,
+    #[prost(int64, tag="60")]
+    pub interest_billed_minor: i64,
+    #[prost(int64, tag="70")]
+    pub interest_waived_minor: i64,
+    #[prost(int64, tag="80")]
+    pub fee_minor: i64,
+    #[prost(enumeration="InstallmentFeeTreatment", tag="90")]
+    pub fee_treatment: i32,
+    #[prost(int64, tag="100")]
+    pub actual_settlement_minor: i64,
+    #[prost(string, tag="110")]
+    pub transfer_transaction_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="120")]
+    pub transfer_allocated_minor: i64,
+    #[prost(string, tag="130")]
+    pub interest_expense_transaction_id: ::prost::alloc::string::String,
+    #[prost(string, tag="140")]
+    pub fee_expense_transaction_id: ::prost::alloc::string::String,
+    /// The principal forgiven (principal_waived) is NOT adjusted in the ledger: this is the amount a balance adjustment of
+    /// the card would need, so the UI can link it.
+    #[prost(int64, tag="150")]
+    pub balance_adjustment_needed_minor: i64,
+    /// True inside the undo grace period.
+    #[prost(bool, tag="160")]
+    pub can_undo: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InstallmentPlan {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub charge_account_id: ::prost::alloc::string::String,
+    #[prost(enumeration="InstallmentPlanType", tag="40")]
+    pub plan_type: i32,
+    #[prost(enumeration="InstallmentCollectionMethod", tag="50")]
+    pub collection_method: i32,
+    #[prost(string, tag="60")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(string, tag="70")]
+    pub currency: ::prost::alloc::string::String,
+    #[prost(int64, tag="80")]
+    pub principal_minor: i64,
+    #[prost(int64, tag="90")]
+    pub interest_total_minor: i64,
+    #[prost(int32, tag="100")]
+    pub interest_bps: i32,
+    #[prost(int64, tag="110")]
+    pub fee_minor: i64,
+    #[prost(enumeration="InstallmentFeeKind", tag="120")]
+    pub fee_kind: i32,
+    #[prost(enumeration="InstallmentFeeTreatment", tag="130")]
+    pub fee_treatment: i32,
+    #[prost(int32, tag="140")]
+    pub installment_count: i32,
+    #[prost(string, tag="150")]
+    pub first_due_on: ::prost::alloc::string::String,
+    #[prost(string, tag="160")]
+    pub original_transaction_id: ::prost::alloc::string::String,
+    #[prost(string, tag="170")]
+    pub fee_transaction_id: ::prost::alloc::string::String,
+    #[prost(bool, tag="180")]
+    pub imported: bool,
+    #[prost(int64, tag="190")]
+    pub opening_remaining_minor: i64,
+    #[prost(int32, tag="200")]
+    pub paid_count_at_import: i32,
+    #[prost(enumeration="InstallmentPlanStatus", tag="210")]
+    pub status: i32,
+    #[prost(string, tag="220")]
+    pub note: ::prost::alloc::string::String,
+    #[prost(int64, tag="230")]
+    pub version: i64,
+    /// Derived live values: periods paid, waived or historical (shows 2/6); principal of the periods not yet paid/waived/
+    /// cancelled/historical (a partly paid period keeps its full principal until it is fully paid or waived).
+    #[prost(int32, tag="240")]
+    pub progress_done: i32,
+    #[prost(int64, tag="250")]
+    pub remaining_principal_minor: i64,
+    /// The earliest open period.
+    #[prost(string, tag="260")]
+    pub next_due_on: ::prost::alloc::string::String,
+    #[prost(int64, tag="270")]
+    pub next_due_minor: i64,
+    #[prost(int32, tag="280")]
+    pub overdue_count: i32,
+    #[prost(message, repeated, tag="290")]
+    pub periods: ::prost::alloc::vec::Vec<InstallmentPeriod>,
+    #[prost(message, optional, tag="300")]
+    pub settlement: ::core::option::Option<InstallmentSettlement>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListInstallmentPlansRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    /// Empty = every card the caller can see.
+    #[prost(string, tag="20")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(enumeration="InstallmentPlanStatus", tag="30")]
+    pub status: i32,
+    #[prost(int32, tag="40")]
+    pub page_size: i32,
+    #[prost(string, tag="50")]
+    pub page_token: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListInstallmentPlansResponse {
+    #[prost(message, repeated, tag="10")]
+    pub plans: ::prost::alloc::vec::Vec<InstallmentPlan>,
+    #[prost(string, tag="20")]
+    pub next_page_token: ::prost::alloc::string::String,
+    /// Only with account_id: the breakdown of what the card owes. total = installment + regular = the balance.
+    #[prost(int64, tag="30")]
+    pub installment_owed_minor: i64,
+    #[prost(int64, tag="40")]
+    pub regular_owed_minor: i64,
+    #[prost(int64, tag="50")]
+    pub total_owed_minor: i64,
+    #[prost(int64, tag="60")]
+    pub credit_limit_minor: i64,
+    #[prost(int64, tag="70")]
+    pub available_minor: i64,
+    /// Periods of monthly_charges plans not charged yet: committed, not owed.
+    #[prost(int64, tag="80")]
+    pub future_committed_minor: i64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetInstallmentPlanRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub plan_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetInstallmentPlanResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CreatePurchase {
+    #[prost(string, tag="10")]
+    pub category_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub occurred_on: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub note: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CreateInstallmentPlanRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    /// The credit card the plan belongs to.
+    #[prost(string, tag="30")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(enumeration="InstallmentPlanType", tag="40")]
+    pub plan_type: i32,
+    /// merchant only.
+    #[prost(enumeration="InstallmentCollectionMethod", tag="50")]
+    pub collection_method: i32,
+    /// merchant + monthly_charges only (required there): the account the merchant debits on each charge: this card, or an
+    /// unarchived bank / wallet / cash account in the same currency.
+    #[prost(string, tag="60")]
+    pub charge_account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="70")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(int64, tag="80")]
+    pub principal_minor: i64,
+    #[prost(int64, tag="90")]
+    pub interest_total_minor: i64,
+    #[prost(int32, tag="100")]
+    pub interest_bps: i32,
+    #[prost(int64, tag="110")]
+    pub fee_minor: i64,
+    #[prost(enumeration="InstallmentFeeKind", tag="120")]
+    pub fee_kind: i32,
+    #[prost(enumeration="InstallmentFeeTreatment", tag="130")]
+    pub fee_treatment: i32,
+    #[prost(int32, tag="140")]
+    pub installment_count: i32,
+    /// The due date of the first period; for an imported plan the due date of the first period NOT paid yet.
+    #[prost(string, tag="150")]
+    pub first_due_on: ::prost::alloc::string::String,
+    /// bank_conversion: the posted expense of the card that is converted (required unless imported). merchant full_upfront:
+    /// an existing purchase to link, or create_purchase.
+    #[prost(string, tag="160")]
+    pub original_transaction_id: ::prost::alloc::string::String,
+    /// merchant full_upfront only: create the purchase expense (principal) on the card.
+    #[prost(message, optional, tag="170")]
+    pub create_purchase: ::core::option::Option<CreatePurchase>,
+    /// Import of a plan that started before the app.
+    #[prost(bool, tag="180")]
+    pub imported: bool,
+    #[prost(int32, tag="190")]
+    pub paid_count: i32,
+    /// What is left of the principal (typed; wins over principal - paid_count x installment).
+    #[prost(int64, tag="200")]
+    pub remaining_principal_minor: i64,
+    /// The account an interest/fee expense is paid from (paid_from_bank); for charged_to_card the card is used.
+    #[prost(string, tag="210")]
+    pub fee_account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="220")]
+    pub fee_category_id: ::prost::alloc::string::String,
+    #[prost(string, tag="230")]
+    pub note: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CreateInstallmentPlanResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(bool, tag="20")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UpdateInstallmentPlanRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub plan_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="30")]
+    pub expected_version: i64,
+    #[prost(string, tag="40")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(string, tag="50")]
+    pub note: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UpdateInstallmentPlanResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CancelInstallmentPlanRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub plan_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CancelInstallmentPlanResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MarkInstallmentChargedRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub period_id: ::prost::alloc::string::String,
+    /// Empty = today.
+    #[prost(string, tag="30")]
+    pub charged_on: ::prost::alloc::string::String,
+    /// Category of the interest/fee expense (included_in_installment); empty = the default.
+    #[prost(string, tag="40")]
+    pub category_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MarkInstallmentChargedResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RecordInstallmentChargeRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub period_id: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub charged_on: ::prost::alloc::string::String,
+    /// Default and only accepted value: the amount due of the period.
+    #[prost(int64, tag="50")]
+    pub amount_minor: i64,
+    #[prost(string, tag="60")]
+    pub category_id: ::prost::alloc::string::String,
+    /// Default = the plan's charge_account_id.
+    #[prost(string, tag="70")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="80")]
+    pub note: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RecordInstallmentChargeResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(string, tag="20")]
+    pub transaction_id: ::prost::alloc::string::String,
+    #[prost(bool, tag="30")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UndoInstallmentChargeRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub period_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UndoInstallmentChargeResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InstallmentTransferSource {
+    /// The account the money comes from.
+    #[prost(string, tag="10")]
+    pub from_account_id: ::prost::alloc::string::String,
+    /// 0 = the sum of the allocations; more = the extra is an ordinary card repayment.
+    #[prost(int64, tag="20")]
+    pub transfer_amount_minor: i64,
+    #[prost(string, tag="30")]
+    pub paid_on: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub note: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InstallmentAllocationInput {
+    #[prost(string, tag="10")]
+    pub period_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="20")]
+    pub amount_minor: i64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RecordInstallmentPaymentRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="25")]
+    pub plan_id: ::prost::alloc::string::String,
+    #[prost(message, repeated, tag="50")]
+    pub allocations: ::prost::alloc::vec::Vec<InstallmentAllocationInput>,
+    #[prost(oneof="record_installment_payment_request::Source", tags="30, 40")]
+    pub source: ::core::option::Option<record_installment_payment_request::Source>,
+}
+/// Nested message and enum types in `RecordInstallmentPaymentRequest`.
+pub mod record_installment_payment_request {
+    #[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Source {
+        #[prost(message, tag="30")]
+        Create(super::InstallmentTransferSource),
+        #[prost(string, tag="40")]
+        ExistingTransactionId(::prost::alloc::string::String),
+    }
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RecordInstallmentPaymentResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(message, repeated, tag="20")]
+    pub allocations: ::prost::alloc::vec::Vec<InstallmentAllocation>,
+    #[prost(string, tag="30")]
+    pub transaction_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub transfer_amount_minor: i64,
+    #[prost(int64, tag="50")]
+    pub allocated_total_minor: i64,
+    /// The part of the transfer applied to no period: an ordinary repayment of the card.
+    #[prost(int64, tag="60")]
+    pub unallocated_minor: i64,
+    #[prost(bool, tag="70")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UndoInstallmentPaymentRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub payment_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UndoInstallmentPaymentResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct WaiveInstallmentRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub period_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct WaiveInstallmentResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct LinkableTransfer {
+    #[prost(string, tag="10")]
+    pub transaction_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub occurred_on: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub from_account_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub amount_minor: i64,
+    #[prost(int64, tag="50")]
+    pub allocated_minor: i64,
+    #[prost(int64, tag="60")]
+    pub unallocated_minor: i64,
+    #[prost(string, tag="70")]
+    pub note: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListLinkableTransfersRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub plan_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListLinkableTransfersResponse {
+    #[prost(message, repeated, tag="10")]
+    pub transfers: ::prost::alloc::vec::Vec<LinkableTransfer>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PreviewInstallmentSettlementRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub plan_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub settled_on: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct PreviewInstallmentSettlementResponse {
+    #[prost(int64, tag="10")]
+    pub remaining_principal_minor: i64,
+    /// Interest of the periods not charged yet (what an early settlement can still save).
+    #[prost(int64, tag="20")]
+    pub remaining_future_interest_minor: i64,
+    #[prost(int32, tag="30")]
+    pub open_period_count: i32,
+    /// Charged and not paid (information; already on the card).
+    #[prost(int64, tag="40")]
+    pub charged_unpaid_minor: i64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SettlementPayment {
+    /// The account the money comes from.
+    #[prost(string, tag="10")]
+    pub funding_account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub paid_on: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub note: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SettleInstallmentPlanRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub plan_id: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub settled_on: ::prost::alloc::string::String,
+    /// 0 = the whole remaining principal; less leaves principal_waived (the ledger is not adjusted).
+    #[prost(int64, tag="50")]
+    pub principal_settled_minor: i64,
+    /// What the bank still charges as interest (an expense on the card).
+    #[prost(int64, tag="60")]
+    pub interest_billed_minor: i64,
+    /// Interest forgiven (recorded, posts nothing); at most the remaining future interest.
+    #[prost(int64, tag="70")]
+    pub interest_waived_minor: i64,
+    #[prost(int64, tag="80")]
+    pub settlement_fee_minor: i64,
+    /// CHARGED_TO_CARD or PAID_FROM_BANK.
+    #[prost(enumeration="InstallmentFeeTreatment", tag="90")]
+    pub settlement_fee_treatment: i32,
+    /// The total the bank demands: must equal principal_settled + interest_billed + settlement_fee.
+    #[prost(int64, tag="100")]
+    pub actual_settlement_minor: i64,
+    #[prost(string, tag="130")]
+    pub category_id: ::prost::alloc::string::String,
+    #[prost(oneof="settle_installment_plan_request::Payment", tags="110, 120")]
+    pub payment: ::core::option::Option<settle_installment_plan_request::Payment>,
+}
+/// Nested message and enum types in `SettleInstallmentPlanRequest`.
+pub mod settle_installment_plan_request {
+    #[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Payment {
+        #[prost(message, tag="110")]
+        Create(super::SettlementPayment),
+        #[prost(string, tag="120")]
+        ExistingTransactionId(::prost::alloc::string::String),
+    }
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SettleInstallmentPlanResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(message, optional, tag="20")]
+    pub settlement: ::core::option::Option<InstallmentSettlement>,
+    #[prost(bool, tag="30")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UndoInstallmentSettlementRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub plan_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UndoInstallmentSettlementResponse {
+    #[prost(message, optional, tag="10")]
+    pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
@@ -2614,6 +3281,203 @@ impl SavingsEntryKind {
             "SAVINGS_ENTRY_KIND_UNSPECIFIED" => Some(Self::Unspecified),
             "SAVINGS_ENTRY_KIND_CONTRIBUTION" => Some(Self::Contribution),
             "SAVINGS_ENTRY_KIND_WITHDRAWAL" => Some(Self::Withdrawal),
+            _ => None,
+        }
+    }
+}
+// ---- installments ----
+//
+// A plan is metadata + a schedule: it never posts a ledger entry. Only real transactions move balances (see V64).
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum InstallmentPlanType {
+    Unspecified = 0,
+    BankConversion = 1,
+    Merchant = 2,
+}
+impl InstallmentPlanType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            InstallmentPlanType::Unspecified => "INSTALLMENT_PLAN_TYPE_UNSPECIFIED",
+            InstallmentPlanType::BankConversion => "INSTALLMENT_PLAN_TYPE_BANK_CONVERSION",
+            InstallmentPlanType::Merchant => "INSTALLMENT_PLAN_TYPE_MERCHANT",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "INSTALLMENT_PLAN_TYPE_UNSPECIFIED" => Some(Self::Unspecified),
+            "INSTALLMENT_PLAN_TYPE_BANK_CONVERSION" => Some(Self::BankConversion),
+            "INSTALLMENT_PLAN_TYPE_MERCHANT" => Some(Self::Merchant),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum InstallmentCollectionMethod {
+    Unspecified = 0,
+    FullUpfront = 1,
+    MonthlyCharges = 2,
+}
+impl InstallmentCollectionMethod {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            InstallmentCollectionMethod::Unspecified => "INSTALLMENT_COLLECTION_METHOD_UNSPECIFIED",
+            InstallmentCollectionMethod::FullUpfront => "INSTALLMENT_COLLECTION_METHOD_FULL_UPFRONT",
+            InstallmentCollectionMethod::MonthlyCharges => "INSTALLMENT_COLLECTION_METHOD_MONTHLY_CHARGES",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "INSTALLMENT_COLLECTION_METHOD_UNSPECIFIED" => Some(Self::Unspecified),
+            "INSTALLMENT_COLLECTION_METHOD_FULL_UPFRONT" => Some(Self::FullUpfront),
+            "INSTALLMENT_COLLECTION_METHOD_MONTHLY_CHARGES" => Some(Self::MonthlyCharges),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum InstallmentFeeKind {
+    Unspecified = 0,
+    Conversion = 1,
+    Merchant = 2,
+}
+impl InstallmentFeeKind {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            InstallmentFeeKind::Unspecified => "INSTALLMENT_FEE_KIND_UNSPECIFIED",
+            InstallmentFeeKind::Conversion => "INSTALLMENT_FEE_KIND_CONVERSION",
+            InstallmentFeeKind::Merchant => "INSTALLMENT_FEE_KIND_MERCHANT",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "INSTALLMENT_FEE_KIND_UNSPECIFIED" => Some(Self::Unspecified),
+            "INSTALLMENT_FEE_KIND_CONVERSION" => Some(Self::Conversion),
+            "INSTALLMENT_FEE_KIND_MERCHANT" => Some(Self::Merchant),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum InstallmentFeeTreatment {
+    Unspecified = 0,
+    ChargedToCard = 1,
+    PaidFromBank = 2,
+    IncludedInInstallment = 3,
+}
+impl InstallmentFeeTreatment {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            InstallmentFeeTreatment::Unspecified => "INSTALLMENT_FEE_TREATMENT_UNSPECIFIED",
+            InstallmentFeeTreatment::ChargedToCard => "INSTALLMENT_FEE_TREATMENT_CHARGED_TO_CARD",
+            InstallmentFeeTreatment::PaidFromBank => "INSTALLMENT_FEE_TREATMENT_PAID_FROM_BANK",
+            InstallmentFeeTreatment::IncludedInInstallment => "INSTALLMENT_FEE_TREATMENT_INCLUDED_IN_INSTALLMENT",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "INSTALLMENT_FEE_TREATMENT_UNSPECIFIED" => Some(Self::Unspecified),
+            "INSTALLMENT_FEE_TREATMENT_CHARGED_TO_CARD" => Some(Self::ChargedToCard),
+            "INSTALLMENT_FEE_TREATMENT_PAID_FROM_BANK" => Some(Self::PaidFromBank),
+            "INSTALLMENT_FEE_TREATMENT_INCLUDED_IN_INSTALLMENT" => Some(Self::IncludedInInstallment),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum InstallmentPlanStatus {
+    Unspecified = 0,
+    Active = 1,
+    Settled = 2,
+    Cancelled = 3,
+}
+impl InstallmentPlanStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            InstallmentPlanStatus::Unspecified => "INSTALLMENT_PLAN_STATUS_UNSPECIFIED",
+            InstallmentPlanStatus::Active => "INSTALLMENT_PLAN_STATUS_ACTIVE",
+            InstallmentPlanStatus::Settled => "INSTALLMENT_PLAN_STATUS_SETTLED",
+            InstallmentPlanStatus::Cancelled => "INSTALLMENT_PLAN_STATUS_CANCELLED",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "INSTALLMENT_PLAN_STATUS_UNSPECIFIED" => Some(Self::Unspecified),
+            "INSTALLMENT_PLAN_STATUS_ACTIVE" => Some(Self::Active),
+            "INSTALLMENT_PLAN_STATUS_SETTLED" => Some(Self::Settled),
+            "INSTALLMENT_PLAN_STATUS_CANCELLED" => Some(Self::Cancelled),
+            _ => None,
+        }
+    }
+}
+/// The stored status of a period; due / overdue are derived flags of InstallmentPeriod.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum InstallmentPeriodStatus {
+    Unspecified = 0,
+    Planned = 1,
+    Charged = 2,
+    PartiallyPaid = 3,
+    Paid = 4,
+    Waived = 5,
+    Cancelled = 6,
+}
+impl InstallmentPeriodStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            InstallmentPeriodStatus::Unspecified => "INSTALLMENT_PERIOD_STATUS_UNSPECIFIED",
+            InstallmentPeriodStatus::Planned => "INSTALLMENT_PERIOD_STATUS_PLANNED",
+            InstallmentPeriodStatus::Charged => "INSTALLMENT_PERIOD_STATUS_CHARGED",
+            InstallmentPeriodStatus::PartiallyPaid => "INSTALLMENT_PERIOD_STATUS_PARTIALLY_PAID",
+            InstallmentPeriodStatus::Paid => "INSTALLMENT_PERIOD_STATUS_PAID",
+            InstallmentPeriodStatus::Waived => "INSTALLMENT_PERIOD_STATUS_WAIVED",
+            InstallmentPeriodStatus::Cancelled => "INSTALLMENT_PERIOD_STATUS_CANCELLED",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "INSTALLMENT_PERIOD_STATUS_UNSPECIFIED" => Some(Self::Unspecified),
+            "INSTALLMENT_PERIOD_STATUS_PLANNED" => Some(Self::Planned),
+            "INSTALLMENT_PERIOD_STATUS_CHARGED" => Some(Self::Charged),
+            "INSTALLMENT_PERIOD_STATUS_PARTIALLY_PAID" => Some(Self::PartiallyPaid),
+            "INSTALLMENT_PERIOD_STATUS_PAID" => Some(Self::Paid),
+            "INSTALLMENT_PERIOD_STATUS_WAIVED" => Some(Self::Waived),
+            "INSTALLMENT_PERIOD_STATUS_CANCELLED" => Some(Self::Cancelled),
             _ => None,
         }
     }

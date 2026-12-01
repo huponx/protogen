@@ -5,6 +5,10 @@
 
 package com.huponx.protogen.finance.v1
 
+/** @param paidBeforeMinor
+  *   Principal already paid (or collected) before the app; shown only, not in the ledger nor in outstanding_minor.
+  *   The original principal is principal_minor + paid_before_minor.
+  */
 @SerialVersionUID(0L)
 final case class Debt(
     id: _root_.scala.Predef.String = "",
@@ -22,6 +26,7 @@ final case class Debt(
     feeMinor: _root_.scala.Long = 0L,
     status: com.huponx.protogen.finance.v1.DebtStatus = com.huponx.protogen.finance.v1.DebtStatus.DEBT_STATUS_UNSPECIFIED,
     version: _root_.scala.Long = 0L,
+    paidBeforeMinor: _root_.scala.Long = 0L,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Debt] {
     @transient
@@ -133,6 +138,13 @@ final case class Debt(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(150, __value)
         }
       };
+      
+      {
+        val __value = paidBeforeMinor
+        if (__value != 0L) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(160, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -236,6 +248,12 @@ final case class Debt(
           _output__.writeInt64(150, __v)
         }
       };
+      {
+        val __v = paidBeforeMinor
+        if (__v != 0L) {
+          _output__.writeInt64(160, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): Debt = copy(id = __v)
@@ -253,6 +271,7 @@ final case class Debt(
     def withFeeMinor(__v: _root_.scala.Long): Debt = copy(feeMinor = __v)
     def withStatus(__v: com.huponx.protogen.finance.v1.DebtStatus): Debt = copy(status = __v)
     def withVersion(__v: _root_.scala.Long): Debt = copy(version = __v)
+    def withPaidBeforeMinor(__v: _root_.scala.Long): Debt = copy(paidBeforeMinor = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -317,6 +336,10 @@ final case class Debt(
           val __t = version
           if (__t != 0L) __t else null
         }
+        case 160 => {
+          val __t = paidBeforeMinor
+          if (__t != 0L) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -337,6 +360,7 @@ final case class Debt(
         case 130 => _root_.scalapb.descriptors.PLong(feeMinor)
         case 140 => _root_.scalapb.descriptors.PEnum(status.scalaValueDescriptor)
         case 150 => _root_.scalapb.descriptors.PLong(version)
+        case 160 => _root_.scalapb.descriptors.PLong(paidBeforeMinor)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -362,6 +386,7 @@ object Debt extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.financ
     var __feeMinor: _root_.scala.Long = 0L
     var __status: com.huponx.protogen.finance.v1.DebtStatus = com.huponx.protogen.finance.v1.DebtStatus.DEBT_STATUS_UNSPECIFIED
     var __version: _root_.scala.Long = 0L
+    var __paidBeforeMinor: _root_.scala.Long = 0L
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -398,6 +423,8 @@ object Debt extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.financ
           __status = com.huponx.protogen.finance.v1.DebtStatus.fromValue(_input__.readEnum())
         case 1200 =>
           __version = _input__.readInt64()
+        case 1280 =>
+          __paidBeforeMinor = _input__.readInt64()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -421,6 +448,7 @@ object Debt extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.financ
         feeMinor = __feeMinor,
         status = __status,
         version = __version,
+        paidBeforeMinor = __paidBeforeMinor,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -442,7 +470,8 @@ object Debt extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.financ
         interestMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(120).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         feeMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(130).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         status = com.huponx.protogen.finance.v1.DebtStatus.fromValue(__fieldsMap.get(scalaDescriptor.findFieldByNumber(140).get).map(_.as[_root_.scalapb.descriptors.EnumValueDescriptor]).getOrElse(com.huponx.protogen.finance.v1.DebtStatus.DEBT_STATUS_UNSPECIFIED.scalaValueDescriptor).number),
-        version = __fieldsMap.get(scalaDescriptor.findFieldByNumber(150).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        version = __fieldsMap.get(scalaDescriptor.findFieldByNumber(150).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        paidBeforeMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(160).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -471,7 +500,8 @@ object Debt extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.financ
     interestMinor = 0L,
     feeMinor = 0L,
     status = com.huponx.protogen.finance.v1.DebtStatus.DEBT_STATUS_UNSPECIFIED,
-    version = 0L
+    version = 0L,
+    paidBeforeMinor = 0L
   )
   implicit class DebtLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.Debt]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.Debt](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -489,6 +519,7 @@ object Debt extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.financ
     def feeMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.feeMinor)((c_, f_) => c_.copy(feeMinor = f_))
     def status: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.DebtStatus] = field(_.status)((c_, f_) => c_.copy(status = f_))
     def version: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.version)((c_, f_) => c_.copy(version = f_))
+    def paidBeforeMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.paidBeforeMinor)((c_, f_) => c_.copy(paidBeforeMinor = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val KIND_FIELD_NUMBER = 20
@@ -505,6 +536,7 @@ object Debt extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.financ
   final val FEE_MINOR_FIELD_NUMBER = 130
   final val STATUS_FIELD_NUMBER = 140
   final val VERSION_FIELD_NUMBER = 150
+  final val PAID_BEFORE_MINOR_FIELD_NUMBER = 160
   def of(
     id: _root_.scala.Predef.String,
     kind: com.huponx.protogen.finance.v1.DebtKind,
@@ -520,7 +552,8 @@ object Debt extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.financ
     interestMinor: _root_.scala.Long,
     feeMinor: _root_.scala.Long,
     status: com.huponx.protogen.finance.v1.DebtStatus,
-    version: _root_.scala.Long
+    version: _root_.scala.Long,
+    paidBeforeMinor: _root_.scala.Long
   ): _root_.com.huponx.protogen.finance.v1.Debt = _root_.com.huponx.protogen.finance.v1.Debt(
     id,
     kind,
@@ -536,7 +569,8 @@ object Debt extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.financ
     interestMinor,
     feeMinor,
     status,
-    version
+    version,
+    paidBeforeMinor
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.Debt])
 }
