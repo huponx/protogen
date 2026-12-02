@@ -485,6 +485,161 @@ public final class WorkspaceServiceGrpc {
     return getAcceptInviteMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest,
+      workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse> getGetWorkspaceLimitsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetWorkspaceLimits",
+      requestType = workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest,
+      workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse> getGetWorkspaceLimitsMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest, workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse> getGetWorkspaceLimitsMethod;
+    if ((getGetWorkspaceLimitsMethod = WorkspaceServiceGrpc.getGetWorkspaceLimitsMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getGetWorkspaceLimitsMethod = WorkspaceServiceGrpc.getGetWorkspaceLimitsMethod) == null) {
+          WorkspaceServiceGrpc.getGetWorkspaceLimitsMethod = getGetWorkspaceLimitsMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest, workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetWorkspaceLimits"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("GetWorkspaceLimits"))
+              .build();
+        }
+      }
+    }
+    return getGetWorkspaceLimitsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest,
+      workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse> getSetWorkspaceLimitsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetWorkspaceLimits",
+      requestType = workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest,
+      workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse> getSetWorkspaceLimitsMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest, workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse> getSetWorkspaceLimitsMethod;
+    if ((getSetWorkspaceLimitsMethod = WorkspaceServiceGrpc.getSetWorkspaceLimitsMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getSetWorkspaceLimitsMethod = WorkspaceServiceGrpc.getSetWorkspaceLimitsMethod) == null) {
+          WorkspaceServiceGrpc.getSetWorkspaceLimitsMethod = getSetWorkspaceLimitsMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest, workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetWorkspaceLimits"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("SetWorkspaceLimits"))
+              .build();
+        }
+      }
+    }
+    return getSetWorkspaceLimitsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest,
+      workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse> getListUserLimitsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListUserLimits",
+      requestType = workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest,
+      workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse> getListUserLimitsMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest, workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse> getListUserLimitsMethod;
+    if ((getListUserLimitsMethod = WorkspaceServiceGrpc.getListUserLimitsMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getListUserLimitsMethod = WorkspaceServiceGrpc.getListUserLimitsMethod) == null) {
+          WorkspaceServiceGrpc.getListUserLimitsMethod = getListUserLimitsMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest, workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListUserLimits"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("ListUserLimits"))
+              .build();
+        }
+      }
+    }
+    return getListUserLimitsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.GetUserLimitRequest,
+      workspace.v1.WorkspaceOuterClass.GetUserLimitResponse> getGetUserLimitMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetUserLimit",
+      requestType = workspace.v1.WorkspaceOuterClass.GetUserLimitRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.GetUserLimitResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.GetUserLimitRequest,
+      workspace.v1.WorkspaceOuterClass.GetUserLimitResponse> getGetUserLimitMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.GetUserLimitRequest, workspace.v1.WorkspaceOuterClass.GetUserLimitResponse> getGetUserLimitMethod;
+    if ((getGetUserLimitMethod = WorkspaceServiceGrpc.getGetUserLimitMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getGetUserLimitMethod = WorkspaceServiceGrpc.getGetUserLimitMethod) == null) {
+          WorkspaceServiceGrpc.getGetUserLimitMethod = getGetUserLimitMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.GetUserLimitRequest, workspace.v1.WorkspaceOuterClass.GetUserLimitResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetUserLimit"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.GetUserLimitRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.GetUserLimitResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("GetUserLimit"))
+              .build();
+        }
+      }
+    }
+    return getGetUserLimitMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.SetUserLimitRequest,
+      workspace.v1.WorkspaceOuterClass.SetUserLimitResponse> getSetUserLimitMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetUserLimit",
+      requestType = workspace.v1.WorkspaceOuterClass.SetUserLimitRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.SetUserLimitResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.SetUserLimitRequest,
+      workspace.v1.WorkspaceOuterClass.SetUserLimitResponse> getSetUserLimitMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.SetUserLimitRequest, workspace.v1.WorkspaceOuterClass.SetUserLimitResponse> getSetUserLimitMethod;
+    if ((getSetUserLimitMethod = WorkspaceServiceGrpc.getSetUserLimitMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getSetUserLimitMethod = WorkspaceServiceGrpc.getSetUserLimitMethod) == null) {
+          WorkspaceServiceGrpc.getSetUserLimitMethod = getSetUserLimitMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.SetUserLimitRequest, workspace.v1.WorkspaceOuterClass.SetUserLimitResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetUserLimit"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.SetUserLimitRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.SetUserLimitResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("SetUserLimit"))
+              .build();
+        }
+      }
+    }
+    return getSetUserLimitMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -698,6 +853,60 @@ public final class WorkspaceServiceGrpc {
     default void acceptInvite(workspace.v1.WorkspaceOuterClass.AcceptInviteRequest request,
         io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.AcceptInviteResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getAcceptInviteMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+     * service starts with. Permission: workspace:limits:read.
+     * </pre>
+     */
+    default void getWorkspaceLimits(workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetWorkspaceLimitsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+     * limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+     * </pre>
+     */
+    default void setWorkspaceLimits(workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetWorkspaceLimitsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+     * </pre>
+     */
+    default void listUserLimits(workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListUserLimitsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+     * Permission: workspace:limits:read.
+     * </pre>
+     */
+    default void getUserLimit(workspace.v1.WorkspaceOuterClass.GetUserLimitRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.GetUserLimitResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetUserLimitMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+     * workspace:limits:write.
+     * </pre>
+     */
+    default void setUserLimit(workspace.v1.WorkspaceOuterClass.SetUserLimitRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.SetUserLimitResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetUserLimitMethod(), responseObserver);
     }
   }
 
@@ -914,6 +1123,65 @@ public final class WorkspaceServiceGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getAcceptInviteMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     * <pre>
+     * GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+     * service starts with. Permission: workspace:limits:read.
+     * </pre>
+     */
+    public void getWorkspaceLimits(workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetWorkspaceLimitsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+     * limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+     * </pre>
+     */
+    public void setWorkspaceLimits(workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSetWorkspaceLimitsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+     * </pre>
+     */
+    public void listUserLimits(workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListUserLimitsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+     * Permission: workspace:limits:read.
+     * </pre>
+     */
+    public void getUserLimit(workspace.v1.WorkspaceOuterClass.GetUserLimitRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.GetUserLimitResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetUserLimitMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+     * workspace:limits:write.
+     * </pre>
+     */
+    public void setUserLimit(workspace.v1.WorkspaceOuterClass.SetUserLimitRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.SetUserLimitResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSetUserLimitMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -1097,6 +1365,60 @@ public final class WorkspaceServiceGrpc {
     public workspace.v1.WorkspaceOuterClass.AcceptInviteResponse acceptInvite(workspace.v1.WorkspaceOuterClass.AcceptInviteRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getAcceptInviteMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+     * service starts with. Permission: workspace:limits:read.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse getWorkspaceLimits(workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetWorkspaceLimitsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+     * limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse setWorkspaceLimits(workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSetWorkspaceLimitsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse listUserLimits(workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListUserLimitsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+     * Permission: workspace:limits:read.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.GetUserLimitResponse getUserLimit(workspace.v1.WorkspaceOuterClass.GetUserLimitRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetUserLimitMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+     * workspace:limits:write.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.SetUserLimitResponse setUserLimit(workspace.v1.WorkspaceOuterClass.SetUserLimitRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSetUserLimitMethod(), getCallOptions(), request);
     }
   }
 
@@ -1297,6 +1619,65 @@ public final class WorkspaceServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getAcceptInviteMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+     * service starts with. Permission: workspace:limits:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse> getWorkspaceLimits(
+        workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetWorkspaceLimitsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+     * limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse> setWorkspaceLimits(
+        workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSetWorkspaceLimitsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse> listUserLimits(
+        workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListUserLimitsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+     * Permission: workspace:limits:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.GetUserLimitResponse> getUserLimit(
+        workspace.v1.WorkspaceOuterClass.GetUserLimitRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetUserLimitMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+     * workspace:limits:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.SetUserLimitResponse> setUserLimit(
+        workspace.v1.WorkspaceOuterClass.SetUserLimitRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSetUserLimitMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_LIST_WORKSPACES = 0;
@@ -1314,6 +1695,11 @@ public final class WorkspaceServiceGrpc {
   private static final int METHODID_REVOKE_INVITE = 12;
   private static final int METHODID_RESEND_INVITE = 13;
   private static final int METHODID_ACCEPT_INVITE = 14;
+  private static final int METHODID_GET_WORKSPACE_LIMITS = 15;
+  private static final int METHODID_SET_WORKSPACE_LIMITS = 16;
+  private static final int METHODID_LIST_USER_LIMITS = 17;
+  private static final int METHODID_GET_USER_LIMIT = 18;
+  private static final int METHODID_SET_USER_LIMIT = 19;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -1391,6 +1777,26 @@ public final class WorkspaceServiceGrpc {
         case METHODID_ACCEPT_INVITE:
           serviceImpl.acceptInvite((workspace.v1.WorkspaceOuterClass.AcceptInviteRequest) request,
               (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.AcceptInviteResponse>) responseObserver);
+          break;
+        case METHODID_GET_WORKSPACE_LIMITS:
+          serviceImpl.getWorkspaceLimits((workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse>) responseObserver);
+          break;
+        case METHODID_SET_WORKSPACE_LIMITS:
+          serviceImpl.setWorkspaceLimits((workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse>) responseObserver);
+          break;
+        case METHODID_LIST_USER_LIMITS:
+          serviceImpl.listUserLimits((workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse>) responseObserver);
+          break;
+        case METHODID_GET_USER_LIMIT:
+          serviceImpl.getUserLimit((workspace.v1.WorkspaceOuterClass.GetUserLimitRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.GetUserLimitResponse>) responseObserver);
+          break;
+        case METHODID_SET_USER_LIMIT:
+          serviceImpl.setUserLimit((workspace.v1.WorkspaceOuterClass.SetUserLimitRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.SetUserLimitResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -1515,6 +1921,41 @@ public final class WorkspaceServiceGrpc {
               workspace.v1.WorkspaceOuterClass.AcceptInviteRequest,
               workspace.v1.WorkspaceOuterClass.AcceptInviteResponse>(
                 service, METHODID_ACCEPT_INVITE)))
+        .addMethod(
+          getGetWorkspaceLimitsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest,
+              workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse>(
+                service, METHODID_GET_WORKSPACE_LIMITS)))
+        .addMethod(
+          getSetWorkspaceLimitsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest,
+              workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse>(
+                service, METHODID_SET_WORKSPACE_LIMITS)))
+        .addMethod(
+          getListUserLimitsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest,
+              workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse>(
+                service, METHODID_LIST_USER_LIMITS)))
+        .addMethod(
+          getGetUserLimitMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.GetUserLimitRequest,
+              workspace.v1.WorkspaceOuterClass.GetUserLimitResponse>(
+                service, METHODID_GET_USER_LIMIT)))
+        .addMethod(
+          getSetUserLimitMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.SetUserLimitRequest,
+              workspace.v1.WorkspaceOuterClass.SetUserLimitResponse>(
+                service, METHODID_SET_USER_LIMIT)))
         .build();
   }
 
@@ -1578,6 +2019,11 @@ public final class WorkspaceServiceGrpc {
               .addMethod(getRevokeInviteMethod())
               .addMethod(getResendInviteMethod())
               .addMethod(getAcceptInviteMethod())
+              .addMethod(getGetWorkspaceLimitsMethod())
+              .addMethod(getSetWorkspaceLimitsMethod())
+              .addMethod(getListUserLimitsMethod())
+              .addMethod(getGetUserLimitMethod())
+              .addMethod(getSetUserLimitMethod())
               .build();
         }
       }

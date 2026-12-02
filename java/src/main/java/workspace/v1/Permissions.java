@@ -35,14 +35,20 @@ public final class Permissions {
   static {
     java.lang.String[] descriptorData = {
       "\n\036workspace/v1/permissions.proto\022\014worksp" +
-      "ace.v1\032\026authz/v1/options.protoB\376\001Z3githu" +
+      "ace.v1\032\026authz/v1/options.protoB\346\003Z3githu" +
       "b.com/huponx/protogen/workspace/v1;works" +
-      "pacev1\312\363\030\304\001RbR\030workspace:workspace:read\242" +
+      "pacev1\312\363\030\254\003RbR\030workspace:workspace:read\242" +
       "\001ESee the workspaces the user belongs to" +
       ", their members and invitationsR^R\031works" +
       "pace:workspace:write\242\001@Create workspaces" +
       ", invite and manage members, accept invi" +
-      "tationsb\006proto3"
+      "tationsRzR\025workspace:limits:read\242\001`See h" +
+      "ow many workspaces a user may be in: the" +
+      " limit for everybody and the limits of s" +
+      "ingle usersRjR\026workspace:limits:write\242\001O" +
+      "Change how many workspaces a user may be" +
+      " in, for everybody and for single usersb" +
+      "\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

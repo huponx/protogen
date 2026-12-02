@@ -240,6 +240,114 @@ pub mod finance_service_client {
                 .insert(GrpcMethod::new("finance.v1.FinanceService", "ListCategories"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn list_system_categories(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListSystemCategoriesRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListSystemCategoriesResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/ListSystemCategories",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("finance.v1.FinanceService", "ListSystemCategories"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn put_system_category(
+            &mut self,
+            request: impl tonic::IntoRequest<super::PutSystemCategoryRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::PutSystemCategoryResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/PutSystemCategory",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("finance.v1.FinanceService", "PutSystemCategory"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn archive_system_category(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ArchiveSystemCategoryRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ArchiveSystemCategoryResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/ArchiveSystemCategory",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("finance.v1.FinanceService", "ArchiveSystemCategory"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn restore_system_category(
+            &mut self,
+            request: impl tonic::IntoRequest<super::RestoreSystemCategoryRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::RestoreSystemCategoryResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/RestoreSystemCategory",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("finance.v1.FinanceService", "RestoreSystemCategory"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn list_transactions(
             &mut self,
             request: impl tonic::IntoRequest<super::ListTransactionsRequest>,
@@ -1114,6 +1222,63 @@ pub mod finance_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn list_transaction_events(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListTransactionEventsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListTransactionEventsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/ListTransactionEvents",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("finance.v1.FinanceService", "ListTransactionEvents"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn list_transactions_by_source(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListTransactionsBySourceRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListTransactionsBySourceResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/ListTransactionsBySource",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "finance.v1.FinanceService",
+                        "ListTransactionsBySource",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn delete_transaction(
             &mut self,
             request: impl tonic::IntoRequest<super::DeleteTransactionRequest>,
@@ -1795,6 +1960,85 @@ pub mod finance_service_client {
                 .insert(GrpcMethod::new("finance.v1.FinanceService", "WithdrawSavings"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn use_savings(
+            &mut self,
+            request: impl tonic::IntoRequest<super::UseSavingsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::UseSavingsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/UseSavings",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("finance.v1.FinanceService", "UseSavings"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn mark_savings_goal_used(
+            &mut self,
+            request: impl tonic::IntoRequest<super::MarkSavingsGoalUsedRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::MarkSavingsGoalUsedResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/MarkSavingsGoalUsed",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("finance.v1.FinanceService", "MarkSavingsGoalUsed"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn reopen_savings_goal(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ReopenSavingsGoalRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ReopenSavingsGoalResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/ReopenSavingsGoal",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("finance.v1.FinanceService", "ReopenSavingsGoal"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn list_installment_plans(
             &mut self,
             request: impl tonic::IntoRequest<super::ListInstallmentPlansRequest>,
@@ -2294,6 +2538,34 @@ pub mod finance_service_server {
             tonic::Response<super::ListCategoriesResponse>,
             tonic::Status,
         >;
+        async fn list_system_categories(
+            &self,
+            request: tonic::Request<super::ListSystemCategoriesRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListSystemCategoriesResponse>,
+            tonic::Status,
+        >;
+        async fn put_system_category(
+            &self,
+            request: tonic::Request<super::PutSystemCategoryRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::PutSystemCategoryResponse>,
+            tonic::Status,
+        >;
+        async fn archive_system_category(
+            &self,
+            request: tonic::Request<super::ArchiveSystemCategoryRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ArchiveSystemCategoryResponse>,
+            tonic::Status,
+        >;
+        async fn restore_system_category(
+            &self,
+            request: tonic::Request<super::RestoreSystemCategoryRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::RestoreSystemCategoryResponse>,
+            tonic::Status,
+        >;
         async fn list_transactions(
             &self,
             request: tonic::Request<super::ListTransactionsRequest>,
@@ -2535,6 +2807,20 @@ pub mod finance_service_server {
             tonic::Response<super::UpdateTransactionResponse>,
             tonic::Status,
         >;
+        async fn list_transaction_events(
+            &self,
+            request: tonic::Request<super::ListTransactionEventsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListTransactionEventsResponse>,
+            tonic::Status,
+        >;
+        async fn list_transactions_by_source(
+            &self,
+            request: tonic::Request<super::ListTransactionsBySourceRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListTransactionsBySourceResponse>,
+            tonic::Status,
+        >;
         async fn delete_transaction(
             &self,
             request: tonic::Request<super::DeleteTransactionRequest>,
@@ -2715,6 +3001,27 @@ pub mod finance_service_server {
             request: tonic::Request<super::WithdrawSavingsRequest>,
         ) -> std::result::Result<
             tonic::Response<super::WithdrawSavingsResponse>,
+            tonic::Status,
+        >;
+        async fn use_savings(
+            &self,
+            request: tonic::Request<super::UseSavingsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::UseSavingsResponse>,
+            tonic::Status,
+        >;
+        async fn mark_savings_goal_used(
+            &self,
+            request: tonic::Request<super::MarkSavingsGoalUsedRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::MarkSavingsGoalUsedResponse>,
+            tonic::Status,
+        >;
+        async fn reopen_savings_goal(
+            &self,
+            request: tonic::Request<super::ReopenSavingsGoalRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ReopenSavingsGoalResponse>,
             tonic::Status,
         >;
         async fn list_installment_plans(
@@ -3165,6 +3472,199 @@ pub mod finance_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = ListCategoriesSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/ListSystemCategories" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListSystemCategoriesSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::ListSystemCategoriesRequest>
+                    for ListSystemCategoriesSvc<T> {
+                        type Response = super::ListSystemCategoriesResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListSystemCategoriesRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::list_system_categories(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListSystemCategoriesSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/PutSystemCategory" => {
+                    #[allow(non_camel_case_types)]
+                    struct PutSystemCategorySvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::PutSystemCategoryRequest>
+                    for PutSystemCategorySvc<T> {
+                        type Response = super::PutSystemCategoryResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::PutSystemCategoryRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::put_system_category(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = PutSystemCategorySvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/ArchiveSystemCategory" => {
+                    #[allow(non_camel_case_types)]
+                    struct ArchiveSystemCategorySvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::ArchiveSystemCategoryRequest>
+                    for ArchiveSystemCategorySvc<T> {
+                        type Response = super::ArchiveSystemCategoryResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ArchiveSystemCategoryRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::archive_system_category(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ArchiveSystemCategorySvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/RestoreSystemCategory" => {
+                    #[allow(non_camel_case_types)]
+                    struct RestoreSystemCategorySvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::RestoreSystemCategoryRequest>
+                    for RestoreSystemCategorySvc<T> {
+                        type Response = super::RestoreSystemCategoryResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::RestoreSystemCategoryRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::restore_system_category(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = RestoreSystemCategorySvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
@@ -4735,6 +5235,106 @@ pub mod finance_service_server {
                     };
                     Box::pin(fut)
                 }
+                "/finance.v1.FinanceService/ListTransactionEvents" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListTransactionEventsSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::ListTransactionEventsRequest>
+                    for ListTransactionEventsSvc<T> {
+                        type Response = super::ListTransactionEventsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListTransactionEventsRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::list_transaction_events(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListTransactionEventsSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/ListTransactionsBySource" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListTransactionsBySourceSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::ListTransactionsBySourceRequest>
+                    for ListTransactionsBySourceSvc<T> {
+                        type Response = super::ListTransactionsBySourceResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                super::ListTransactionsBySourceRequest,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::list_transactions_by_source(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListTransactionsBySourceSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
                 "/finance.v1.FinanceService/DeleteTransaction" => {
                     #[allow(non_camel_case_types)]
                     struct DeleteTransactionSvc<T: FinanceService>(pub Arc<T>);
@@ -5921,6 +6521,146 @@ pub mod finance_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = WithdrawSavingsSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/UseSavings" => {
+                    #[allow(non_camel_case_types)]
+                    struct UseSavingsSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::UseSavingsRequest>
+                    for UseSavingsSvc<T> {
+                        type Response = super::UseSavingsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::UseSavingsRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::use_savings(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = UseSavingsSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/MarkSavingsGoalUsed" => {
+                    #[allow(non_camel_case_types)]
+                    struct MarkSavingsGoalUsedSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::MarkSavingsGoalUsedRequest>
+                    for MarkSavingsGoalUsedSvc<T> {
+                        type Response = super::MarkSavingsGoalUsedResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::MarkSavingsGoalUsedRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::mark_savings_goal_used(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = MarkSavingsGoalUsedSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/ReopenSavingsGoal" => {
+                    #[allow(non_camel_case_types)]
+                    struct ReopenSavingsGoalSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::ReopenSavingsGoalRequest>
+                    for ReopenSavingsGoalSvc<T> {
+                        type Response = super::ReopenSavingsGoalResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ReopenSavingsGoalRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::reopen_savings_goal(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ReopenSavingsGoalSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

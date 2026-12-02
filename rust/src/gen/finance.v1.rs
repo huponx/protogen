@@ -80,9 +80,47 @@ pub struct Category {
     /// Stable key of a category every workspace starts with (food, transfer_fee...); empty for a user's own.
     #[prost(string, tag="80")]
     pub system_key: ::prost::alloc::string::String,
-    /// Names per language (lowercase two-letter code), written by users; name is the default and the fallback.
+    /// Names per language (lowercase two-letter code), written by users; name is the default and the fallback. For a
+    /// system category (system_key set) they are the names this workspace gave it.
     #[prost(map="string, string", tag="90")]
     pub names: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    /// A system category: shared by every workspace, kept by an administrator. A workspace can hide it and name it per
+    /// language, nothing else. These are the names the administrator gave it (names above override them).
+    #[prost(map="string, string", tag="100")]
+    pub system_names: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    /// A system category the server needs (transfer fee, loan interest...): a workspace cannot hide or merge it.
+    #[prost(bool, tag="110")]
+    pub protected: bool,
+}
+/// A system category as the administrator sees it.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SystemCategory {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    /// Stable key; fixed once created.
+    #[prost(string, tag="20")]
+    pub key: ::prost::alloc::string::String,
+    #[prost(enumeration="CategoryKind", tag="30")]
+    pub kind: i32,
+    #[prost(string, tag="40")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(string, tag="50")]
+    pub icon: ::prost::alloc::string::String,
+    #[prost(string, tag="60")]
+    pub colour: ::prost::alloc::string::String,
+    #[prost(map="string, string", tag="70")]
+    pub names: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    #[prost(int32, tag="80")]
+    pub position: i32,
+    /// The server finds it by its key (transfer fee, loan interest...): it cannot be retired.
+    #[prost(bool, tag="90")]
+    pub protected: bool,
+    /// Retired: no workspace can pick it for a new transaction, history keeps showing it.
+    #[prost(bool, tag="100")]
+    pub archived: bool,
+    #[prost(int64, tag="110")]
+    pub version: i64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -159,6 +197,22 @@ pub struct Transaction {
     /// When a planned transaction was completed (empty otherwise).
     #[prost(message, optional, tag="260")]
     pub completed_at: ::core::option::Option<::prost_types::Timestamp>,
+    /// The goals whose money this expense or transfer uses.
+    #[prost(message, repeated, tag="270")]
+    pub savings_uses: ::prost::alloc::vec::Vec<SavingsUse>,
+    /// What created the transaction outside finance (a bill payment); immutable. Unset for a transaction typed in finance.
+    #[prost(message, optional, tag="280")]
+    pub source: ::core::option::Option<TransactionSource>,
+}
+/// TransactionSource links a transaction to the record of another service that caused it (type BILL_PAYMENT, id the
+/// uuid of the bill payment). One active transaction per (workspace, type, id).
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct TransactionSource {
+    #[prost(string, tag="10")]
+    pub r#type: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub id: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -294,6 +348,9 @@ pub struct DebtPayment {
     pub voided: bool,
     #[prost(int64, tag="130")]
     pub version: i64,
+    /// The goals whose money this payment uses.
+    #[prost(message, repeated, tag="140")]
+    pub savings_uses: ::prost::alloc::vec::Vec<SavingsUse>,
 }
 // ---- accounts ----
 
@@ -558,6 +615,73 @@ pub struct DeleteAccountResponse {
 }
 // ---- categories ----
 
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct ListSystemCategoriesRequest {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListSystemCategoriesResponse {
+    #[prost(message, repeated, tag="10")]
+    pub categories: ::prost::alloc::vec::Vec<SystemCategory>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PutSystemCategoryRequest {
+    /// [a-z][a-z0-9_]{1,31}
+    #[prost(string, tag="10")]
+    pub key: ::prost::alloc::string::String,
+    /// Needed to create; ignored for an existing one (a category never changes kind).
+    #[prost(enumeration="CategoryKind", tag="20")]
+    pub kind: i32,
+    #[prost(string, tag="30")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub icon: ::prost::alloc::string::String,
+    #[prost(string, tag="50")]
+    pub colour: ::prost::alloc::string::String,
+    #[prost(map="string, string", tag="60")]
+    pub names: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    #[prost(int32, tag="70")]
+    pub position: i32,
+    /// 0 creates (the key must be new); otherwise the version being changed.
+    #[prost(int64, tag="80")]
+    pub expected_version: i64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PutSystemCategoryResponse {
+    #[prost(message, optional, tag="10")]
+    pub category: ::core::option::Option<SystemCategory>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ArchiveSystemCategoryRequest {
+    #[prost(string, tag="10")]
+    pub key: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ArchiveSystemCategoryResponse {
+    #[prost(message, optional, tag="10")]
+    pub category: ::core::option::Option<SystemCategory>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RestoreSystemCategoryRequest {
+    #[prost(string, tag="10")]
+    pub key: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RestoreSystemCategoryResponse {
+    #[prost(message, optional, tag="10")]
+    pub category: ::core::option::Option<SystemCategory>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
+}
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListCategoriesRequest {
@@ -887,6 +1011,12 @@ pub struct CreateTransactionRequest {
     /// One to 20 splits adding up to amount_minor.
     #[prost(message, repeated, tag="90")]
     pub splits: ::prost::alloc::vec::Vec<Split>,
+    /// Optional, expenses only: the money of a goal this expense uses.
+    #[prost(message, optional, tag="100")]
+    pub savings_use: ::core::option::Option<SavingsUseInput>,
+    /// Optional: the record of another service this transaction is the money of (see TransactionSource).
+    #[prost(message, optional, tag="110")]
+    pub source: ::core::option::Option<TransactionSource>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1070,6 +1200,9 @@ pub struct CreateTransferRequest {
     pub paid_by: ::prost::alloc::string::String,
     #[prost(message, optional, tag="90")]
     pub fee: ::core::option::Option<TransferFee>,
+    /// Optional: the money of a goal this transfer uses.
+    #[prost(message, optional, tag="100")]
+    pub savings_use: ::core::option::Option<SavingsUseInput>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1407,6 +1540,9 @@ pub struct RecordDebtPaymentRequest {
     pub fee_category_id: ::prost::alloc::string::String,
     #[prost(string, tag="110")]
     pub note: ::prost::alloc::string::String,
+    /// Optional, debts I owe only: the money of a goal this payment uses.
+    #[prost(message, optional, tag="120")]
+    pub savings_use: ::core::option::Option<SavingsUseInput>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1721,6 +1857,9 @@ pub struct Settings {
     /// IANA name; decides what "today" is for the workspace.
     #[prost(string, tag="30")]
     pub timezone: ::prost::alloc::string::String,
+    /// ISO 3166-1 alpha-2: the country whose days off move an installment date (guessed from the time zone and the currency until chosen).
+    #[prost(string, tag="40")]
+    pub country: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1748,6 +1887,9 @@ pub struct UpdateSettingsRequest {
     /// empty = unchanged
     #[prost(string, tag="40")]
     pub timezone: ::prost::alloc::string::String,
+    /// empty = unchanged
+    #[prost(string, tag="50")]
+    pub country: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1846,6 +1988,9 @@ pub struct SavingsGoal {
     /// Only for the one who can manage the goal.
     #[prost(message, repeated, tag="250")]
     pub grants: ::prost::alloc::vec::Vec<AccessGrant>,
+    /// Set when the goal is used (status USED).
+    #[prost(message, optional, tag="260")]
+    pub used_at: ::core::option::Option<::prost_types::Timestamp>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1873,6 +2018,40 @@ pub struct SavingsEntry {
     pub created_by: ::prost::alloc::string::String,
     #[prost(message, optional, tag="110")]
     pub created_at: ::core::option::Option<::prost_types::Timestamp>,
+    /// USE / UNUSE: the expense or transfer, or the debt payment, that used the money (exactly one is set).
+    #[prost(string, tag="120")]
+    pub transaction_id: ::prost::alloc::string::String,
+    #[prost(string, tag="130")]
+    pub debt_payment_id: ::prost::alloc::string::String,
+    /// The withdrawal made when the goal was marked as used, for the part that was not used.
+    #[prost(bool, tag="140")]
+    pub closing: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SavingsUseInput {
+    #[prost(string, tag="10")]
+    pub goal_id: ::prost::alloc::string::String,
+    /// How much of the goal the expense, transfer or payment uses (at most what the goal holds on its account and what it costs).
+    #[prost(int64, tag="20")]
+    pub amount_minor: i64,
+    /// Also mark the goal as used once it is recorded.
+    #[prost(bool, tag="30")]
+    pub mark_used: bool,
+    /// With mark_used: give back what the goal still holds (otherwise it keeps it).
+    #[prost(bool, tag="40")]
+    pub release_unused: bool,
+}
+/// What a goal gave to an expense, a transfer or a debt payment. goal_name is empty when the caller cannot see the goal.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SavingsUse {
+    #[prost(string, tag="10")]
+    pub goal_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub goal_name: ::prost::alloc::string::String,
+    #[prost(int64, tag="30")]
+    pub amount_minor: i64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1920,21 +2099,40 @@ pub struct SavingsReport {
 pub struct ListSavingsGoalsRequest {
     #[prost(string, tag="10")]
     pub workspace_id: ::prost::alloc::string::String,
-    /// 1 = include the archived goals (an int32: a query string has no bool).
+    /// 1 = include the archived goals (an int32: a query string has no bool). Ignored with a group.
     #[prost(int32, tag="20")]
     pub include_archived: i32,
+    #[prost(enumeration="SavingsGroup", tag="30")]
+    pub group: i32,
+    /// With the used or archived group only.
+    #[prost(int32, tag="40")]
+    pub page_size: i32,
+    #[prost(string, tag="50")]
+    pub page_token: ::prost::alloc::string::String,
+    /// 1 = leave out the goals that hold nothing (the used group: the rest was given back).
+    #[prost(int32, tag="60")]
+    pub hide_empty: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListSavingsGoalsResponse {
     #[prost(message, repeated, tag="10")]
     pub goals: ::prost::alloc::vec::Vec<SavingsGoal>,
-    /// Allocated to the active goals, per currency.
+    /// Allocated to the goals that are not archived, per currency (with a group: all of them, not only this page).
     #[prost(message, repeated, tag="20")]
     pub allocated: ::prost::alloc::vec::Vec<Money>,
     /// Today in the time zone of the workspace.
     #[prost(string, tag="30")]
     pub today: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub next_page_token: ::prost::alloc::string::String,
+    /// With a group: how many goals the caller sees that are used, used and holding nothing, and archived.
+    #[prost(int32, tag="50")]
+    pub used_count: i32,
+    #[prost(int32, tag="60")]
+    pub used_empty_count: i32,
+    #[prost(int32, tag="70")]
+    pub archived_count: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -2127,6 +2325,73 @@ pub struct WithdrawSavingsResponse {
     pub entry: ::core::option::Option<SavingsEntry>,
     #[prost(bool, tag="30")]
     pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UseSavingsRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub goal_id: ::prost::alloc::string::String,
+    /// Exactly one: the expense or transfer, or the debt payment.
+    #[prost(string, tag="40")]
+    pub transaction_id: ::prost::alloc::string::String,
+    #[prost(string, tag="50")]
+    pub debt_payment_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="60")]
+    pub amount_minor: i64,
+    #[prost(bool, tag="70")]
+    pub mark_used: bool,
+    #[prost(bool, tag="80")]
+    pub release_unused: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UseSavingsResponse {
+    #[prost(message, optional, tag="10")]
+    pub goal: ::core::option::Option<SavingsGoal>,
+    #[prost(message, optional, tag="20")]
+    pub entry: ::core::option::Option<SavingsEntry>,
+    #[prost(bool, tag="30")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MarkSavingsGoalUsedRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub goal_id: ::prost::alloc::string::String,
+    #[prost(bool, tag="40")]
+    pub release_unused: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MarkSavingsGoalUsedResponse {
+    #[prost(message, optional, tag="10")]
+    pub goal: ::core::option::Option<SavingsGoal>,
+    #[prost(bool, tag="20")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ReopenSavingsGoalRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub goal_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ReopenSavingsGoalResponse {
+    #[prost(message, optional, tag="10")]
+    pub goal: ::core::option::Option<SavingsGoal>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -2336,6 +2601,9 @@ pub struct InstallmentPlan {
     pub periods: ::prost::alloc::vec::Vec<InstallmentPeriod>,
     #[prost(message, optional, tag="300")]
     pub settlement: ::core::option::Option<InstallmentSettlement>,
+    /// Each due date that falls on a weekly day off or a holiday of the workspace's country is moved to the next working day.
+    #[prost(bool, tag="310")]
+    pub next_business_day: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -2458,6 +2726,9 @@ pub struct CreateInstallmentPlanRequest {
     pub fee_category_id: ::prost::alloc::string::String,
     #[prost(string, tag="230")]
     pub note: ::prost::alloc::string::String,
+    /// Move a due date that is not a working day to the next one (default off; calendar of the country of the workspace).
+    #[prost(bool, tag="240")]
+    pub next_business_day: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -2466,6 +2737,9 @@ pub struct CreateInstallmentPlanResponse {
     pub plan: ::core::option::Option<InstallmentPlan>,
     #[prost(bool, tag="20")]
     pub replayed: bool,
+    /// True when the calendar has no days for a year of the schedule: only the weekly days off were known.
+    #[prost(bool, tag="30")]
+    pub calendar_incomplete: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -2480,12 +2754,17 @@ pub struct UpdateInstallmentPlanRequest {
     pub name: ::prost::alloc::string::String,
     #[prost(string, tag="50")]
     pub note: ::prost::alloc::string::String,
+    /// Absent: unchanged. A change recomputes the due dates of the periods that are not paid, charged or historical.
+    #[prost(bool, optional, tag="60")]
+    pub next_business_day: ::core::option::Option<bool>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct UpdateInstallmentPlanResponse {
     #[prost(message, optional, tag="10")]
     pub plan: ::core::option::Option<InstallmentPlan>,
+    #[prost(bool, tag="20")]
+    pub calendar_incomplete: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -2805,6 +3084,90 @@ pub struct UndoInstallmentSettlementResponse {
     pub plan: ::core::option::Option<InstallmentPlan>,
     #[prost(bool, tag="20")]
     pub already_applied: bool,
+}
+/// TransactionSnapshot is a transaction of a source as it was at an event, or as it is now.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct TransactionSnapshot {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub transaction_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(enumeration="TransactionType", tag="40")]
+    pub r#type: i32,
+    #[prost(int64, tag="50")]
+    pub amount_minor: i64,
+    #[prost(string, tag="60")]
+    pub currency: ::prost::alloc::string::String,
+    #[prost(string, tag="70")]
+    pub occurred_on: ::prost::alloc::string::String,
+    /// false while the transaction is voided.
+    #[prost(bool, tag="80")]
+    pub active: bool,
+    /// Who made the change this event records (empty in a state read by ListTransactionsBySource).
+    #[prost(string, tag="90")]
+    pub actor_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct TransactionEvent {
+    #[prost(int64, tag="10")]
+    pub id: i64,
+    #[prost(enumeration="TransactionEventKind", tag="20")]
+    pub kind: i32,
+    #[prost(message, optional, tag="30")]
+    pub source: ::core::option::Option<TransactionSource>,
+    #[prost(message, optional, tag="40")]
+    pub snapshot: ::core::option::Option<TransactionSnapshot>,
+    #[prost(message, optional, tag="50")]
+    pub created_at: ::core::option::Option<::prost_types::Timestamp>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct ListTransactionEventsRequest {
+    #[prost(int64, tag="10")]
+    pub after_id: i64,
+    /// 1 to 500, default 200.
+    #[prost(int32, tag="20")]
+    pub limit: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListTransactionEventsResponse {
+    #[prost(message, repeated, tag="10")]
+    pub events: ::prost::alloc::vec::Vec<TransactionEvent>,
+    /// The ids still kept; both are the highest id ever issued when no event is kept (so they never go back). A reader
+    /// whose cursor is below min_available_id - 1 lost events, one above max_available_id saw a database that was reset.
+    #[prost(int64, tag="20")]
+    pub min_available_id: i64,
+    #[prost(int64, tag="30")]
+    pub max_available_id: i64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SourceTransaction {
+    #[prost(message, optional, tag="10")]
+    pub source: ::core::option::Option<TransactionSource>,
+    #[prost(message, optional, tag="20")]
+    pub snapshot: ::core::option::Option<TransactionSnapshot>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListTransactionsBySourceRequest {
+    #[prost(string, tag="10")]
+    pub source_type: ::prost::alloc::string::String,
+    /// At most 100.
+    #[prost(string, repeated, tag="20")]
+    pub source_ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListTransactionsBySourceResponse {
+    /// Only the sources that have a transaction.
+    #[prost(message, repeated, tag="10")]
+    pub transactions: ::prost::alloc::vec::Vec<SourceTransaction>,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
@@ -3193,6 +3556,8 @@ pub enum SavingsStatus {
     Active = 1,
     Completed = 2,
     Archived = 3,
+    /// The goal did its job: its money was spent, moved or used to pay a debt, and the person confirmed it.
+    Used = 4,
 }
 impl SavingsStatus {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -3205,6 +3570,7 @@ impl SavingsStatus {
             SavingsStatus::Active => "SAVINGS_STATUS_ACTIVE",
             SavingsStatus::Completed => "SAVINGS_STATUS_COMPLETED",
             SavingsStatus::Archived => "SAVINGS_STATUS_ARCHIVED",
+            SavingsStatus::Used => "SAVINGS_STATUS_USED",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -3214,6 +3580,7 @@ impl SavingsStatus {
             "SAVINGS_STATUS_ACTIVE" => Some(Self::Active),
             "SAVINGS_STATUS_COMPLETED" => Some(Self::Completed),
             "SAVINGS_STATUS_ARCHIVED" => Some(Self::Archived),
+            "SAVINGS_STATUS_USED" => Some(Self::Used),
             _ => None,
         }
     }
@@ -3262,6 +3629,10 @@ pub enum SavingsEntryKind {
     Unspecified = 0,
     Contribution = 1,
     Withdrawal = 2,
+    /// Money of the goal used by an expense, a transfer or a debt payment (see transaction_id / debt_payment_id).
+    Use = 3,
+    /// What a use gave back when its expense, transfer or payment was voided.
+    Unuse = 4,
 }
 impl SavingsEntryKind {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -3273,6 +3644,8 @@ impl SavingsEntryKind {
             SavingsEntryKind::Unspecified => "SAVINGS_ENTRY_KIND_UNSPECIFIED",
             SavingsEntryKind::Contribution => "SAVINGS_ENTRY_KIND_CONTRIBUTION",
             SavingsEntryKind::Withdrawal => "SAVINGS_ENTRY_KIND_WITHDRAWAL",
+            SavingsEntryKind::Use => "SAVINGS_ENTRY_KIND_USE",
+            SavingsEntryKind::Unuse => "SAVINGS_ENTRY_KIND_UNUSE",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -3281,6 +3654,44 @@ impl SavingsEntryKind {
             "SAVINGS_ENTRY_KIND_UNSPECIFIED" => Some(Self::Unspecified),
             "SAVINGS_ENTRY_KIND_CONTRIBUTION" => Some(Self::Contribution),
             "SAVINGS_ENTRY_KIND_WITHDRAWAL" => Some(Self::Withdrawal),
+            "SAVINGS_ENTRY_KIND_USE" => Some(Self::Use),
+            "SAVINGS_ENTRY_KIND_UNUSE" => Some(Self::Unuse),
+            _ => None,
+        }
+    }
+}
+/// Which goals a list is about. Unspecified: the goals as they were before groups (every one, archived ones only with include_archived).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum SavingsGroup {
+    Unspecified = 0,
+    /// Neither used nor archived (not paged).
+    Active = 1,
+    /// Used and not archived, the one used last first (paged).
+    Used = 2,
+    /// Archived, the one archived last first (paged).
+    Archived = 3,
+}
+impl SavingsGroup {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            SavingsGroup::Unspecified => "SAVINGS_GROUP_UNSPECIFIED",
+            SavingsGroup::Active => "SAVINGS_GROUP_ACTIVE",
+            SavingsGroup::Used => "SAVINGS_GROUP_USED",
+            SavingsGroup::Archived => "SAVINGS_GROUP_ARCHIVED",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "SAVINGS_GROUP_UNSPECIFIED" => Some(Self::Unspecified),
+            "SAVINGS_GROUP_ACTIVE" => Some(Self::Active),
+            "SAVINGS_GROUP_USED" => Some(Self::Used),
+            "SAVINGS_GROUP_ARCHIVED" => Some(Self::Archived),
             _ => None,
         }
     }
@@ -3478,6 +3889,38 @@ impl InstallmentPeriodStatus {
             "INSTALLMENT_PERIOD_STATUS_PAID" => Some(Self::Paid),
             "INSTALLMENT_PERIOD_STATUS_WAIVED" => Some(Self::Waived),
             "INSTALLMENT_PERIOD_STATUS_CANCELLED" => Some(Self::Cancelled),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum TransactionEventKind {
+    Unspecified = 0,
+    Created = 1,
+    Voided = 2,
+    Restored = 3,
+}
+impl TransactionEventKind {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            TransactionEventKind::Unspecified => "TRANSACTION_EVENT_KIND_UNSPECIFIED",
+            TransactionEventKind::Created => "TRANSACTION_EVENT_KIND_CREATED",
+            TransactionEventKind::Voided => "TRANSACTION_EVENT_KIND_VOIDED",
+            TransactionEventKind::Restored => "TRANSACTION_EVENT_KIND_RESTORED",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "TRANSACTION_EVENT_KIND_UNSPECIFIED" => Some(Self::Unspecified),
+            "TRANSACTION_EVENT_KIND_CREATED" => Some(Self::Created),
+            "TRANSACTION_EVENT_KIND_VOIDED" => Some(Self::Voided),
+            "TRANSACTION_EVENT_KIND_RESTORED" => Some(Self::Restored),
             _ => None,
         }
     }

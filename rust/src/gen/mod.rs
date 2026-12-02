@@ -13,6 +13,20 @@ pub mod bill {
         // @@protoc_insertion_point(bill.v1)
     }
 }
+pub mod billing {
+    // @@protoc_insertion_point(attribute:billing.v1)
+    pub mod v1 {
+        include!("billing.v1.rs");
+        // @@protoc_insertion_point(billing.v1)
+    }
+}
+pub mod calendar {
+    // @@protoc_insertion_point(attribute:calendar.v1)
+    pub mod v1 {
+        include!("calendar.v1.rs");
+        // @@protoc_insertion_point(calendar.v1)
+    }
+}
 pub mod courier {
     // @@protoc_insertion_point(attribute:courier.v1)
     pub mod v1 {

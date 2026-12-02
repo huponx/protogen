@@ -26,7 +26,7 @@ var File_finance_v1_permissions_proto protoreflect.FileDescriptor
 const file_finance_v1_permissions_proto_rawDesc = "" +
 	"\n" +
 	"\x1cfinance/v1/permissions.proto\x12\n" +
-	"finance.v1\x1a\x16authz/v1/options.protoB\xd8\x03\xca\xf3\x18\xb4\x02RtR\x13finance:ledger:read\xa2\x01\\See accounts, transactions, budgets, debts and reports of the workspaces the user belongs toRjR\x14finance:ledger:write\xa2\x01QRecord transactions, transfers and debts, manage accounts, categories and budgetsRPR\x16finance:settings:write\xa2\x015Change the settings of a finance workspace (currency)\n" +
+	"finance.v1\x1a\x16authz/v1/options.protoB\xc6\x05\xca\xf3\x18\xa2\x04RtR\x13finance:ledger:read\xa2\x01\\See accounts, transactions, budgets, debts and reports of the workspaces the user belongs toRjR\x14finance:ledger:write\xa2\x01QRecord transactions, transfers and debts, manage accounts, categories and budgetsRPR\x16finance:settings:write\xa2\x015Change the settings of a finance workspace (currency)RpR\x14finance:system:write\xa2\x01WManage the system categories that every workspace shares (add, rename, restyle, retire)RzR\x12finance:event:read\xa2\x01cRead the events of the transactions that another service keeps a record of (service role, internal)\n" +
 	"\x0ecom.finance.v1B\x10PermissionsProtoP\x01Z2github.com/huponx/protogen/go/finance/v1;financev1\xa2\x02\x03FXX\xaa\x02\n" +
 	"Finance.V1\xca\x02\n" +
 	"Finance\\V1\xe2\x02\x16Finance\\V1\\GPBMetadata\xea\x02\vFinance::V1b\x06proto3"

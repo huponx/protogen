@@ -25,7 +25,7 @@ var File_workspace_v1_permissions_proto protoreflect.FileDescriptor
 
 const file_workspace_v1_permissions_proto_rawDesc = "" +
 	"\n" +
-	"\x1eworkspace/v1/permissions.proto\x12\fworkspace.v1\x1a\x16authz/v1/options.protoB\xf6\x02\xca\xf3\x18\xc4\x01RbR\x18workspace:workspace:read\xa2\x01ESee the workspaces the user belongs to, their members and invitationsR^R\x19workspace:workspace:write\xa2\x01@Create workspaces, invite and manage members, accept invitations\n" +
+	"\x1eworkspace/v1/permissions.proto\x12\fworkspace.v1\x1a\x16authz/v1/options.protoB\xde\x04\xca\xf3\x18\xac\x03RbR\x18workspace:workspace:read\xa2\x01ESee the workspaces the user belongs to, their members and invitationsR^R\x19workspace:workspace:write\xa2\x01@Create workspaces, invite and manage members, accept invitationsRzR\x15workspace:limits:read\xa2\x01`See how many workspaces a user may be in: the limit for everybody and the limits of single usersRjR\x16workspace:limits:write\xa2\x01OChange how many workspaces a user may be in, for everybody and for single users\n" +
 	"\x10com.workspace.v1B\x10PermissionsProtoP\x01Z6github.com/huponx/protogen/go/workspace/v1;workspacev1\xa2\x02\x03WXX\xaa\x02\fWorkspace.V1\xca\x02\fWorkspace\\V1\xe2\x02\x18Workspace\\V1\\GPBMetadata\xea\x02\rWorkspace::V1b\x06proto3"
 
 var file_workspace_v1_permissions_proto_goTypes = []any{}
