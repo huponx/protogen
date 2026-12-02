@@ -35,16 +35,22 @@ public final class Permissions {
   static {
     java.lang.String[] descriptorData = {
       "\n\034finance/v1/permissions.proto\022\nfinance." +
-      "v1\032\026authz/v1/options.protoB\352\002Z/github.co" +
+      "v1\032\026authz/v1/options.protoB\330\004Z/github.co" +
       "m/huponx/protogen/finance/v1;financev1\312\363" +
-      "\030\264\002RtR\023finance:ledger:read\242\001\\See account" +
+      "\030\242\004RtR\023finance:ledger:read\242\001\\See account" +
       "s, transactions, budgets, debts and repo" +
       "rts of the workspaces the user belongs t" +
       "oRjR\024finance:ledger:write\242\001QRecord trans" +
       "actions, transfers and debts, manage acc" +
       "ounts, categories and budgetsRPR\026finance" +
       ":settings:write\242\0015Change the settings of" +
-      " a finance workspace (currency)b\006proto3"
+      " a finance workspace (currency)RpR\024finan" +
+      "ce:system:write\242\001WManage the system cate" +
+      "gories that every workspace shares (add," +
+      " rename, restyle, retire)RzR\022finance:eve" +
+      "nt:read\242\001cRead the events of the transac" +
+      "tions that another service keeps a recor" +
+      "d of (service role, internal)b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

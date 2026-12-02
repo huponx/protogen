@@ -252,6 +252,104 @@ pub struct AcceptInviteResponse {
     #[prost(message, optional, tag="10")]
     pub workspace: ::core::option::Option<Workspace>,
 }
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct GetWorkspaceLimitsRequest {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct GetWorkspaceLimitsResponse {
+    /// The limit set for everybody; 0 when none is set.
+    #[prost(int32, tag="10")]
+    pub max_families: i32,
+    /// What applies while none is set (the start-up setting of the service).
+    #[prost(int32, tag="20")]
+    pub default_max_families: i32,
+    /// The limit in effect for a user without a limit of their own.
+    #[prost(int32, tag="30")]
+    pub effective_max_families: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct SetWorkspaceLimitsRequest {
+    /// 1 to 100; 0 removes the limit for everybody.
+    #[prost(int32, tag="10")]
+    pub max_families: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct SetWorkspaceLimitsResponse {
+    #[prost(int32, tag="10")]
+    pub max_families: i32,
+    #[prost(int32, tag="20")]
+    pub default_max_families: i32,
+    #[prost(int32, tag="30")]
+    pub effective_max_families: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UserLimit {
+    #[prost(string, tag="10")]
+    pub user_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub email: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub name: ::prost::alloc::string::String,
+    /// The limit set for this user; 0 when none.
+    #[prost(int32, tag="40")]
+    pub max_families: i32,
+    /// The family workspaces the user is in now.
+    #[prost(int32, tag="50")]
+    pub used: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListUserLimitsRequest {
+    #[prost(int32, tag="10")]
+    pub page_size: i32,
+    #[prost(string, tag="20")]
+    pub page_token: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListUserLimitsResponse {
+    #[prost(message, repeated, tag="10")]
+    pub limits: ::prost::alloc::vec::Vec<UserLimit>,
+    #[prost(string, tag="20")]
+    pub next_page_token: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetUserLimitRequest {
+    #[prost(string, tag="10")]
+    pub user_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetUserLimitResponse {
+    #[prost(message, optional, tag="10")]
+    pub limit: ::core::option::Option<UserLimit>,
+    /// The limit in effect: the one of the user, else the one for everybody, else the start-up setting.
+    #[prost(int32, tag="20")]
+    pub effective_max_families: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetUserLimitRequest {
+    #[prost(string, tag="10")]
+    pub user_id: ::prost::alloc::string::String,
+    /// 1 to 100; 0 removes the limit of this user.
+    #[prost(int32, tag="20")]
+    pub max_families: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetUserLimitResponse {
+    #[prost(message, optional, tag="10")]
+    pub limit: ::core::option::Option<UserLimit>,
+    #[prost(int32, tag="20")]
+    pub effective_max_families: i32,
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum WorkspaceKind {

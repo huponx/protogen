@@ -19,21 +19,26 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	WorkspaceService_ListWorkspaces_FullMethodName    = "/workspace.v1.WorkspaceService/ListWorkspaces"
-	WorkspaceService_GetMembership_FullMethodName     = "/workspace.v1.WorkspaceService/GetMembership"
-	WorkspaceService_CreateWorkspace_FullMethodName   = "/workspace.v1.WorkspaceService/CreateWorkspace"
-	WorkspaceService_UpdateWorkspace_FullMethodName   = "/workspace.v1.WorkspaceService/UpdateWorkspace"
-	WorkspaceService_DeleteWorkspace_FullMethodName   = "/workspace.v1.WorkspaceService/DeleteWorkspace"
-	WorkspaceService_ListMembers_FullMethodName       = "/workspace.v1.WorkspaceService/ListMembers"
-	WorkspaceService_UpdateMemberRole_FullMethodName  = "/workspace.v1.WorkspaceService/UpdateMemberRole"
-	WorkspaceService_TransferOwnership_FullMethodName = "/workspace.v1.WorkspaceService/TransferOwnership"
-	WorkspaceService_RemoveMember_FullMethodName      = "/workspace.v1.WorkspaceService/RemoveMember"
-	WorkspaceService_LeaveWorkspace_FullMethodName    = "/workspace.v1.WorkspaceService/LeaveWorkspace"
-	WorkspaceService_CreateInvite_FullMethodName      = "/workspace.v1.WorkspaceService/CreateInvite"
-	WorkspaceService_ListInvites_FullMethodName       = "/workspace.v1.WorkspaceService/ListInvites"
-	WorkspaceService_RevokeInvite_FullMethodName      = "/workspace.v1.WorkspaceService/RevokeInvite"
-	WorkspaceService_ResendInvite_FullMethodName      = "/workspace.v1.WorkspaceService/ResendInvite"
-	WorkspaceService_AcceptInvite_FullMethodName      = "/workspace.v1.WorkspaceService/AcceptInvite"
+	WorkspaceService_ListWorkspaces_FullMethodName     = "/workspace.v1.WorkspaceService/ListWorkspaces"
+	WorkspaceService_GetMembership_FullMethodName      = "/workspace.v1.WorkspaceService/GetMembership"
+	WorkspaceService_CreateWorkspace_FullMethodName    = "/workspace.v1.WorkspaceService/CreateWorkspace"
+	WorkspaceService_UpdateWorkspace_FullMethodName    = "/workspace.v1.WorkspaceService/UpdateWorkspace"
+	WorkspaceService_DeleteWorkspace_FullMethodName    = "/workspace.v1.WorkspaceService/DeleteWorkspace"
+	WorkspaceService_ListMembers_FullMethodName        = "/workspace.v1.WorkspaceService/ListMembers"
+	WorkspaceService_UpdateMemberRole_FullMethodName   = "/workspace.v1.WorkspaceService/UpdateMemberRole"
+	WorkspaceService_TransferOwnership_FullMethodName  = "/workspace.v1.WorkspaceService/TransferOwnership"
+	WorkspaceService_RemoveMember_FullMethodName       = "/workspace.v1.WorkspaceService/RemoveMember"
+	WorkspaceService_LeaveWorkspace_FullMethodName     = "/workspace.v1.WorkspaceService/LeaveWorkspace"
+	WorkspaceService_CreateInvite_FullMethodName       = "/workspace.v1.WorkspaceService/CreateInvite"
+	WorkspaceService_ListInvites_FullMethodName        = "/workspace.v1.WorkspaceService/ListInvites"
+	WorkspaceService_RevokeInvite_FullMethodName       = "/workspace.v1.WorkspaceService/RevokeInvite"
+	WorkspaceService_ResendInvite_FullMethodName       = "/workspace.v1.WorkspaceService/ResendInvite"
+	WorkspaceService_AcceptInvite_FullMethodName       = "/workspace.v1.WorkspaceService/AcceptInvite"
+	WorkspaceService_GetWorkspaceLimits_FullMethodName = "/workspace.v1.WorkspaceService/GetWorkspaceLimits"
+	WorkspaceService_SetWorkspaceLimits_FullMethodName = "/workspace.v1.WorkspaceService/SetWorkspaceLimits"
+	WorkspaceService_ListUserLimits_FullMethodName     = "/workspace.v1.WorkspaceService/ListUserLimits"
+	WorkspaceService_GetUserLimit_FullMethodName       = "/workspace.v1.WorkspaceService/GetUserLimit"
+	WorkspaceService_SetUserLimit_FullMethodName       = "/workspace.v1.WorkspaceService/SetUserLimit"
 )
 
 // WorkspaceServiceClient is the client API for WorkspaceService service.
@@ -86,6 +91,20 @@ type WorkspaceServiceClient interface {
 	// account with that email; every other case answers NOT_FOUND like an unknown or expired token. Accepting while
 	// already a member answers OK. Permission: workspace:workspace:write.
 	AcceptInvite(ctx context.Context, in *AcceptInviteRequest, opts ...grpc.CallOption) (*AcceptInviteResponse, error)
+	// GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+	// service starts with. Permission: workspace:limits:read.
+	GetWorkspaceLimits(ctx context.Context, in *GetWorkspaceLimitsRequest, opts ...grpc.CallOption) (*GetWorkspaceLimitsResponse, error)
+	// SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+	// limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+	SetWorkspaceLimits(ctx context.Context, in *SetWorkspaceLimitsRequest, opts ...grpc.CallOption) (*SetWorkspaceLimitsResponse, error)
+	// ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+	ListUserLimits(ctx context.Context, in *ListUserLimitsRequest, opts ...grpc.CallOption) (*ListUserLimitsResponse, error)
+	// GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+	// Permission: workspace:limits:read.
+	GetUserLimit(ctx context.Context, in *GetUserLimitRequest, opts ...grpc.CallOption) (*GetUserLimitResponse, error)
+	// SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+	// workspace:limits:write.
+	SetUserLimit(ctx context.Context, in *SetUserLimitRequest, opts ...grpc.CallOption) (*SetUserLimitResponse, error)
 }
 
 type workspaceServiceClient struct {
@@ -246,6 +265,56 @@ func (c *workspaceServiceClient) AcceptInvite(ctx context.Context, in *AcceptInv
 	return out, nil
 }
 
+func (c *workspaceServiceClient) GetWorkspaceLimits(ctx context.Context, in *GetWorkspaceLimitsRequest, opts ...grpc.CallOption) (*GetWorkspaceLimitsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetWorkspaceLimitsResponse)
+	err := c.cc.Invoke(ctx, WorkspaceService_GetWorkspaceLimits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workspaceServiceClient) SetWorkspaceLimits(ctx context.Context, in *SetWorkspaceLimitsRequest, opts ...grpc.CallOption) (*SetWorkspaceLimitsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetWorkspaceLimitsResponse)
+	err := c.cc.Invoke(ctx, WorkspaceService_SetWorkspaceLimits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workspaceServiceClient) ListUserLimits(ctx context.Context, in *ListUserLimitsRequest, opts ...grpc.CallOption) (*ListUserLimitsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListUserLimitsResponse)
+	err := c.cc.Invoke(ctx, WorkspaceService_ListUserLimits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workspaceServiceClient) GetUserLimit(ctx context.Context, in *GetUserLimitRequest, opts ...grpc.CallOption) (*GetUserLimitResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserLimitResponse)
+	err := c.cc.Invoke(ctx, WorkspaceService_GetUserLimit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workspaceServiceClient) SetUserLimit(ctx context.Context, in *SetUserLimitRequest, opts ...grpc.CallOption) (*SetUserLimitResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetUserLimitResponse)
+	err := c.cc.Invoke(ctx, WorkspaceService_SetUserLimit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // WorkspaceServiceServer is the server API for WorkspaceService service.
 // All implementations must embed UnimplementedWorkspaceServiceServer
 // for forward compatibility.
@@ -296,6 +365,20 @@ type WorkspaceServiceServer interface {
 	// account with that email; every other case answers NOT_FOUND like an unknown or expired token. Accepting while
 	// already a member answers OK. Permission: workspace:workspace:write.
 	AcceptInvite(context.Context, *AcceptInviteRequest) (*AcceptInviteResponse, error)
+	// GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+	// service starts with. Permission: workspace:limits:read.
+	GetWorkspaceLimits(context.Context, *GetWorkspaceLimitsRequest) (*GetWorkspaceLimitsResponse, error)
+	// SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+	// limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+	SetWorkspaceLimits(context.Context, *SetWorkspaceLimitsRequest) (*SetWorkspaceLimitsResponse, error)
+	// ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+	ListUserLimits(context.Context, *ListUserLimitsRequest) (*ListUserLimitsResponse, error)
+	// GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+	// Permission: workspace:limits:read.
+	GetUserLimit(context.Context, *GetUserLimitRequest) (*GetUserLimitResponse, error)
+	// SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+	// workspace:limits:write.
+	SetUserLimit(context.Context, *SetUserLimitRequest) (*SetUserLimitResponse, error)
 	mustEmbedUnimplementedWorkspaceServiceServer()
 }
 
@@ -350,6 +433,21 @@ func (UnimplementedWorkspaceServiceServer) ResendInvite(context.Context, *Resend
 }
 func (UnimplementedWorkspaceServiceServer) AcceptInvite(context.Context, *AcceptInviteRequest) (*AcceptInviteResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AcceptInvite not implemented")
+}
+func (UnimplementedWorkspaceServiceServer) GetWorkspaceLimits(context.Context, *GetWorkspaceLimitsRequest) (*GetWorkspaceLimitsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetWorkspaceLimits not implemented")
+}
+func (UnimplementedWorkspaceServiceServer) SetWorkspaceLimits(context.Context, *SetWorkspaceLimitsRequest) (*SetWorkspaceLimitsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetWorkspaceLimits not implemented")
+}
+func (UnimplementedWorkspaceServiceServer) ListUserLimits(context.Context, *ListUserLimitsRequest) (*ListUserLimitsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListUserLimits not implemented")
+}
+func (UnimplementedWorkspaceServiceServer) GetUserLimit(context.Context, *GetUserLimitRequest) (*GetUserLimitResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserLimit not implemented")
+}
+func (UnimplementedWorkspaceServiceServer) SetUserLimit(context.Context, *SetUserLimitRequest) (*SetUserLimitResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetUserLimit not implemented")
 }
 func (UnimplementedWorkspaceServiceServer) mustEmbedUnimplementedWorkspaceServiceServer() {}
 func (UnimplementedWorkspaceServiceServer) testEmbeddedByValue()                          {}
@@ -642,6 +740,96 @@ func _WorkspaceService_AcceptInvite_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WorkspaceService_GetWorkspaceLimits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetWorkspaceLimitsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkspaceServiceServer).GetWorkspaceLimits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkspaceService_GetWorkspaceLimits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkspaceServiceServer).GetWorkspaceLimits(ctx, req.(*GetWorkspaceLimitsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkspaceService_SetWorkspaceLimits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetWorkspaceLimitsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkspaceServiceServer).SetWorkspaceLimits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkspaceService_SetWorkspaceLimits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkspaceServiceServer).SetWorkspaceLimits(ctx, req.(*SetWorkspaceLimitsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkspaceService_ListUserLimits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListUserLimitsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkspaceServiceServer).ListUserLimits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkspaceService_ListUserLimits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkspaceServiceServer).ListUserLimits(ctx, req.(*ListUserLimitsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkspaceService_GetUserLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserLimitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkspaceServiceServer).GetUserLimit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkspaceService_GetUserLimit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkspaceServiceServer).GetUserLimit(ctx, req.(*GetUserLimitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkspaceService_SetUserLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetUserLimitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkspaceServiceServer).SetUserLimit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkspaceService_SetUserLimit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkspaceServiceServer).SetUserLimit(ctx, req.(*SetUserLimitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // WorkspaceService_ServiceDesc is the grpc.ServiceDesc for WorkspaceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -708,6 +896,26 @@ var WorkspaceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AcceptInvite",
 			Handler:    _WorkspaceService_AcceptInvite_Handler,
+		},
+		{
+			MethodName: "GetWorkspaceLimits",
+			Handler:    _WorkspaceService_GetWorkspaceLimits_Handler,
+		},
+		{
+			MethodName: "SetWorkspaceLimits",
+			Handler:    _WorkspaceService_SetWorkspaceLimits_Handler,
+		},
+		{
+			MethodName: "ListUserLimits",
+			Handler:    _WorkspaceService_ListUserLimits_Handler,
+		},
+		{
+			MethodName: "GetUserLimit",
+			Handler:    _WorkspaceService_GetUserLimit_Handler,
+		},
+		{
+			MethodName: "SetUserLimit",
+			Handler:    _WorkspaceService_SetUserLimit_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

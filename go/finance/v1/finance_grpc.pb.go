@@ -25,6 +25,10 @@ const (
 	FinanceService_ListAccountEntries_FullMethodName           = "/finance.v1.FinanceService/ListAccountEntries"
 	FinanceService_ListAccountAccess_FullMethodName            = "/finance.v1.FinanceService/ListAccountAccess"
 	FinanceService_ListCategories_FullMethodName               = "/finance.v1.FinanceService/ListCategories"
+	FinanceService_ListSystemCategories_FullMethodName         = "/finance.v1.FinanceService/ListSystemCategories"
+	FinanceService_PutSystemCategory_FullMethodName            = "/finance.v1.FinanceService/PutSystemCategory"
+	FinanceService_ArchiveSystemCategory_FullMethodName        = "/finance.v1.FinanceService/ArchiveSystemCategory"
+	FinanceService_RestoreSystemCategory_FullMethodName        = "/finance.v1.FinanceService/RestoreSystemCategory"
 	FinanceService_ListTransactions_FullMethodName             = "/finance.v1.FinanceService/ListTransactions"
 	FinanceService_GetTransaction_FullMethodName               = "/finance.v1.FinanceService/GetTransaction"
 	FinanceService_ListRefunds_FullMethodName                  = "/finance.v1.FinanceService/ListRefunds"
@@ -59,6 +63,8 @@ const (
 	FinanceService_MoveAccounts_FullMethodName                 = "/finance.v1.FinanceService/MoveAccounts"
 	FinanceService_CreateTransaction_FullMethodName            = "/finance.v1.FinanceService/CreateTransaction"
 	FinanceService_UpdateTransaction_FullMethodName            = "/finance.v1.FinanceService/UpdateTransaction"
+	FinanceService_ListTransactionEvents_FullMethodName        = "/finance.v1.FinanceService/ListTransactionEvents"
+	FinanceService_ListTransactionsBySource_FullMethodName     = "/finance.v1.FinanceService/ListTransactionsBySource"
 	FinanceService_DeleteTransaction_FullMethodName            = "/finance.v1.FinanceService/DeleteTransaction"
 	FinanceService_UndoDeleteTransaction_FullMethodName        = "/finance.v1.FinanceService/UndoDeleteTransaction"
 	FinanceService_CompleteTransaction_FullMethodName          = "/finance.v1.FinanceService/CompleteTransaction"
@@ -85,6 +91,9 @@ const (
 	FinanceService_RestoreSavingsGoal_FullMethodName           = "/finance.v1.FinanceService/RestoreSavingsGoal"
 	FinanceService_AddSavingsContribution_FullMethodName       = "/finance.v1.FinanceService/AddSavingsContribution"
 	FinanceService_WithdrawSavings_FullMethodName              = "/finance.v1.FinanceService/WithdrawSavings"
+	FinanceService_UseSavings_FullMethodName                   = "/finance.v1.FinanceService/UseSavings"
+	FinanceService_MarkSavingsGoalUsed_FullMethodName          = "/finance.v1.FinanceService/MarkSavingsGoalUsed"
+	FinanceService_ReopenSavingsGoal_FullMethodName            = "/finance.v1.FinanceService/ReopenSavingsGoal"
 	FinanceService_ListInstallmentPlans_FullMethodName         = "/finance.v1.FinanceService/ListInstallmentPlans"
 	FinanceService_GetInstallmentPlan_FullMethodName           = "/finance.v1.FinanceService/GetInstallmentPlan"
 	FinanceService_ListLinkableTransfers_FullMethodName        = "/finance.v1.FinanceService/ListLinkableTransfers"
@@ -129,6 +138,16 @@ type FinanceServiceClient interface {
 	ListAccountAccess(ctx context.Context, in *ListAccountAccessRequest, opts ...grpc.CallOption) (*ListAccountAccessResponse, error)
 	// ListCategories lists the categories, archived ones on request. Permission: finance:ledger:read.
 	ListCategories(ctx context.Context, in *ListCategoriesRequest, opts ...grpc.CallOption) (*ListCategoriesResponse, error)
+	// ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+	ListSystemCategories(ctx context.Context, in *ListSystemCategoriesRequest, opts ...grpc.CallOption) (*ListSystemCategoriesResponse, error)
+	// PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+	// kind. Permission: finance:system:write.
+	PutSystemCategory(ctx context.Context, in *PutSystemCategoryRequest, opts ...grpc.CallOption) (*PutSystemCategoryResponse, error)
+	// ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+	// finance:system:write.
+	ArchiveSystemCategory(ctx context.Context, in *ArchiveSystemCategoryRequest, opts ...grpc.CallOption) (*ArchiveSystemCategoryResponse, error)
+	// RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+	RestoreSystemCategory(ctx context.Context, in *RestoreSystemCategoryRequest, opts ...grpc.CallOption) (*RestoreSystemCategoryResponse, error)
 	// ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
 	ListTransactions(ctx context.Context, in *ListTransactionsRequest, opts ...grpc.CallOption) (*ListTransactionsResponse, error)
 	// GetTransaction returns one transaction with its splits. Permission: finance:ledger:read.
@@ -202,6 +221,13 @@ type FinanceServiceClient interface {
 	CreateTransaction(ctx context.Context, in *CreateTransactionRequest, opts ...grpc.CallOption) (*CreateTransactionResponse, error)
 	// UpdateTransaction changes a transaction; a money-affecting change posts reversals and new entries. Needs expected_version. Permission: finance:ledger:write.
 	UpdateTransaction(ctx context.Context, in *UpdateTransactionRequest, opts ...grpc.CallOption) (*UpdateTransactionResponse, error)
+	// ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+	// id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+	// keep a record of those transactions. Permission: finance:event:read.
+	ListTransactionEvents(ctx context.Context, in *ListTransactionEventsRequest, opts ...grpc.CallOption) (*ListTransactionEventsResponse, error)
+	// ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+	// Internal, same permission as ListTransactionEvents.
+	ListTransactionsBySource(ctx context.Context, in *ListTransactionsBySourceRequest, opts ...grpc.CallOption) (*ListTransactionsBySourceResponse, error)
 	// DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
 	DeleteTransaction(ctx context.Context, in *DeleteTransactionRequest, opts ...grpc.CallOption) (*DeleteTransactionResponse, error)
 	// UndoDeleteTransaction reposts a voided transaction within the undo grace period. Permission: finance:ledger:write.
@@ -254,6 +280,12 @@ type FinanceServiceClient interface {
 	AddSavingsContribution(ctx context.Context, in *AddSavingsContributionRequest, opts ...grpc.CallOption) (*AddSavingsContributionResponse, error)
 	// WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
 	WithdrawSavings(ctx context.Context, in *WithdrawSavingsRequest, opts ...grpc.CallOption) (*WithdrawSavingsResponse, error)
+	// UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+	UseSavings(ctx context.Context, in *UseSavingsRequest, opts ...grpc.CallOption) (*UseSavingsResponse, error)
+	// MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+	MarkSavingsGoalUsed(ctx context.Context, in *MarkSavingsGoalUsedRequest, opts ...grpc.CallOption) (*MarkSavingsGoalUsedResponse, error)
+	// ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+	ReopenSavingsGoal(ctx context.Context, in *ReopenSavingsGoalRequest, opts ...grpc.CallOption) (*ReopenSavingsGoalResponse, error)
 	// ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
 	ListInstallmentPlans(ctx context.Context, in *ListInstallmentPlansRequest, opts ...grpc.CallOption) (*ListInstallmentPlansResponse, error)
 	// GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
@@ -350,6 +382,46 @@ func (c *financeServiceClient) ListCategories(ctx context.Context, in *ListCateg
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListCategoriesResponse)
 	err := c.cc.Invoke(ctx, FinanceService_ListCategories_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) ListSystemCategories(ctx context.Context, in *ListSystemCategoriesRequest, opts ...grpc.CallOption) (*ListSystemCategoriesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSystemCategoriesResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ListSystemCategories_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) PutSystemCategory(ctx context.Context, in *PutSystemCategoryRequest, opts ...grpc.CallOption) (*PutSystemCategoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PutSystemCategoryResponse)
+	err := c.cc.Invoke(ctx, FinanceService_PutSystemCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) ArchiveSystemCategory(ctx context.Context, in *ArchiveSystemCategoryRequest, opts ...grpc.CallOption) (*ArchiveSystemCategoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArchiveSystemCategoryResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ArchiveSystemCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) RestoreSystemCategory(ctx context.Context, in *RestoreSystemCategoryRequest, opts ...grpc.CallOption) (*RestoreSystemCategoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RestoreSystemCategoryResponse)
+	err := c.cc.Invoke(ctx, FinanceService_RestoreSystemCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -705,6 +777,26 @@ func (c *financeServiceClient) UpdateTransaction(ctx context.Context, in *Update
 	return out, nil
 }
 
+func (c *financeServiceClient) ListTransactionEvents(ctx context.Context, in *ListTransactionEventsRequest, opts ...grpc.CallOption) (*ListTransactionEventsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListTransactionEventsResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ListTransactionEvents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) ListTransactionsBySource(ctx context.Context, in *ListTransactionsBySourceRequest, opts ...grpc.CallOption) (*ListTransactionsBySourceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListTransactionsBySourceResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ListTransactionsBySource_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *financeServiceClient) DeleteTransaction(ctx context.Context, in *DeleteTransactionRequest, opts ...grpc.CallOption) (*DeleteTransactionResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeleteTransactionResponse)
@@ -965,6 +1057,36 @@ func (c *financeServiceClient) WithdrawSavings(ctx context.Context, in *Withdraw
 	return out, nil
 }
 
+func (c *financeServiceClient) UseSavings(ctx context.Context, in *UseSavingsRequest, opts ...grpc.CallOption) (*UseSavingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UseSavingsResponse)
+	err := c.cc.Invoke(ctx, FinanceService_UseSavings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) MarkSavingsGoalUsed(ctx context.Context, in *MarkSavingsGoalUsedRequest, opts ...grpc.CallOption) (*MarkSavingsGoalUsedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MarkSavingsGoalUsedResponse)
+	err := c.cc.Invoke(ctx, FinanceService_MarkSavingsGoalUsed_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) ReopenSavingsGoal(ctx context.Context, in *ReopenSavingsGoalRequest, opts ...grpc.CallOption) (*ReopenSavingsGoalResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReopenSavingsGoalResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ReopenSavingsGoal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *financeServiceClient) ListInstallmentPlans(ctx context.Context, in *ListInstallmentPlansRequest, opts ...grpc.CallOption) (*ListInstallmentPlansResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListInstallmentPlansResponse)
@@ -1151,6 +1273,16 @@ type FinanceServiceServer interface {
 	ListAccountAccess(context.Context, *ListAccountAccessRequest) (*ListAccountAccessResponse, error)
 	// ListCategories lists the categories, archived ones on request. Permission: finance:ledger:read.
 	ListCategories(context.Context, *ListCategoriesRequest) (*ListCategoriesResponse, error)
+	// ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+	ListSystemCategories(context.Context, *ListSystemCategoriesRequest) (*ListSystemCategoriesResponse, error)
+	// PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+	// kind. Permission: finance:system:write.
+	PutSystemCategory(context.Context, *PutSystemCategoryRequest) (*PutSystemCategoryResponse, error)
+	// ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+	// finance:system:write.
+	ArchiveSystemCategory(context.Context, *ArchiveSystemCategoryRequest) (*ArchiveSystemCategoryResponse, error)
+	// RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+	RestoreSystemCategory(context.Context, *RestoreSystemCategoryRequest) (*RestoreSystemCategoryResponse, error)
 	// ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
 	ListTransactions(context.Context, *ListTransactionsRequest) (*ListTransactionsResponse, error)
 	// GetTransaction returns one transaction with its splits. Permission: finance:ledger:read.
@@ -1224,6 +1356,13 @@ type FinanceServiceServer interface {
 	CreateTransaction(context.Context, *CreateTransactionRequest) (*CreateTransactionResponse, error)
 	// UpdateTransaction changes a transaction; a money-affecting change posts reversals and new entries. Needs expected_version. Permission: finance:ledger:write.
 	UpdateTransaction(context.Context, *UpdateTransactionRequest) (*UpdateTransactionResponse, error)
+	// ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+	// id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+	// keep a record of those transactions. Permission: finance:event:read.
+	ListTransactionEvents(context.Context, *ListTransactionEventsRequest) (*ListTransactionEventsResponse, error)
+	// ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+	// Internal, same permission as ListTransactionEvents.
+	ListTransactionsBySource(context.Context, *ListTransactionsBySourceRequest) (*ListTransactionsBySourceResponse, error)
 	// DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
 	DeleteTransaction(context.Context, *DeleteTransactionRequest) (*DeleteTransactionResponse, error)
 	// UndoDeleteTransaction reposts a voided transaction within the undo grace period. Permission: finance:ledger:write.
@@ -1276,6 +1415,12 @@ type FinanceServiceServer interface {
 	AddSavingsContribution(context.Context, *AddSavingsContributionRequest) (*AddSavingsContributionResponse, error)
 	// WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
 	WithdrawSavings(context.Context, *WithdrawSavingsRequest) (*WithdrawSavingsResponse, error)
+	// UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+	UseSavings(context.Context, *UseSavingsRequest) (*UseSavingsResponse, error)
+	// MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+	MarkSavingsGoalUsed(context.Context, *MarkSavingsGoalUsedRequest) (*MarkSavingsGoalUsedResponse, error)
+	// ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+	ReopenSavingsGoal(context.Context, *ReopenSavingsGoalRequest) (*ReopenSavingsGoalResponse, error)
 	// ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
 	ListInstallmentPlans(context.Context, *ListInstallmentPlansRequest) (*ListInstallmentPlansResponse, error)
 	// GetInstallmentPlan returns one plan with its periods, allocations and settlement. Permission: finance:ledger:read.
@@ -1335,6 +1480,18 @@ func (UnimplementedFinanceServiceServer) ListAccountAccess(context.Context, *Lis
 }
 func (UnimplementedFinanceServiceServer) ListCategories(context.Context, *ListCategoriesRequest) (*ListCategoriesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListCategories not implemented")
+}
+func (UnimplementedFinanceServiceServer) ListSystemCategories(context.Context, *ListSystemCategoriesRequest) (*ListSystemCategoriesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListSystemCategories not implemented")
+}
+func (UnimplementedFinanceServiceServer) PutSystemCategory(context.Context, *PutSystemCategoryRequest) (*PutSystemCategoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PutSystemCategory not implemented")
+}
+func (UnimplementedFinanceServiceServer) ArchiveSystemCategory(context.Context, *ArchiveSystemCategoryRequest) (*ArchiveSystemCategoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ArchiveSystemCategory not implemented")
+}
+func (UnimplementedFinanceServiceServer) RestoreSystemCategory(context.Context, *RestoreSystemCategoryRequest) (*RestoreSystemCategoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RestoreSystemCategory not implemented")
 }
 func (UnimplementedFinanceServiceServer) ListTransactions(context.Context, *ListTransactionsRequest) (*ListTransactionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTransactions not implemented")
@@ -1438,6 +1595,12 @@ func (UnimplementedFinanceServiceServer) CreateTransaction(context.Context, *Cre
 func (UnimplementedFinanceServiceServer) UpdateTransaction(context.Context, *UpdateTransactionRequest) (*UpdateTransactionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateTransaction not implemented")
 }
+func (UnimplementedFinanceServiceServer) ListTransactionEvents(context.Context, *ListTransactionEventsRequest) (*ListTransactionEventsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListTransactionEvents not implemented")
+}
+func (UnimplementedFinanceServiceServer) ListTransactionsBySource(context.Context, *ListTransactionsBySourceRequest) (*ListTransactionsBySourceResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListTransactionsBySource not implemented")
+}
 func (UnimplementedFinanceServiceServer) DeleteTransaction(context.Context, *DeleteTransactionRequest) (*DeleteTransactionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteTransaction not implemented")
 }
@@ -1515,6 +1678,15 @@ func (UnimplementedFinanceServiceServer) AddSavingsContribution(context.Context,
 }
 func (UnimplementedFinanceServiceServer) WithdrawSavings(context.Context, *WithdrawSavingsRequest) (*WithdrawSavingsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method WithdrawSavings not implemented")
+}
+func (UnimplementedFinanceServiceServer) UseSavings(context.Context, *UseSavingsRequest) (*UseSavingsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UseSavings not implemented")
+}
+func (UnimplementedFinanceServiceServer) MarkSavingsGoalUsed(context.Context, *MarkSavingsGoalUsedRequest) (*MarkSavingsGoalUsedResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MarkSavingsGoalUsed not implemented")
+}
+func (UnimplementedFinanceServiceServer) ReopenSavingsGoal(context.Context, *ReopenSavingsGoalRequest) (*ReopenSavingsGoalResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReopenSavingsGoal not implemented")
 }
 func (UnimplementedFinanceServiceServer) ListInstallmentPlans(context.Context, *ListInstallmentPlansRequest) (*ListInstallmentPlansResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListInstallmentPlans not implemented")
@@ -1689,6 +1861,78 @@ func _FinanceService_ListCategories_Handler(srv interface{}, ctx context.Context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(FinanceServiceServer).ListCategories(ctx, req.(*ListCategoriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_ListSystemCategories_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSystemCategoriesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ListSystemCategories(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ListSystemCategories_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ListSystemCategories(ctx, req.(*ListSystemCategoriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_PutSystemCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PutSystemCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).PutSystemCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_PutSystemCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).PutSystemCategory(ctx, req.(*PutSystemCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_ArchiveSystemCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArchiveSystemCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ArchiveSystemCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ArchiveSystemCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ArchiveSystemCategory(ctx, req.(*ArchiveSystemCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_RestoreSystemCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreSystemCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).RestoreSystemCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_RestoreSystemCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).RestoreSystemCategory(ctx, req.(*RestoreSystemCategoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2298,6 +2542,42 @@ func _FinanceService_UpdateTransaction_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FinanceService_ListTransactionEvents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTransactionEventsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ListTransactionEvents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ListTransactionEvents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ListTransactionEvents(ctx, req.(*ListTransactionEventsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_ListTransactionsBySource_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTransactionsBySourceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ListTransactionsBySource(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ListTransactionsBySource_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ListTransactionsBySource(ctx, req.(*ListTransactionsBySourceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _FinanceService_DeleteTransaction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteTransactionRequest)
 	if err := dec(in); err != nil {
@@ -2766,6 +3046,60 @@ func _FinanceService_WithdrawSavings_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FinanceService_UseSavings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UseSavingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).UseSavings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_UseSavings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).UseSavings(ctx, req.(*UseSavingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_MarkSavingsGoalUsed_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MarkSavingsGoalUsedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).MarkSavingsGoalUsed(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_MarkSavingsGoalUsed_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).MarkSavingsGoalUsed(ctx, req.(*MarkSavingsGoalUsedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_ReopenSavingsGoal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReopenSavingsGoalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ReopenSavingsGoal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ReopenSavingsGoal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ReopenSavingsGoal(ctx, req.(*ReopenSavingsGoalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _FinanceService_ListInstallmentPlans_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListInstallmentPlansRequest)
 	if err := dec(in); err != nil {
@@ -3086,6 +3420,22 @@ var FinanceService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _FinanceService_ListCategories_Handler,
 		},
 		{
+			MethodName: "ListSystemCategories",
+			Handler:    _FinanceService_ListSystemCategories_Handler,
+		},
+		{
+			MethodName: "PutSystemCategory",
+			Handler:    _FinanceService_PutSystemCategory_Handler,
+		},
+		{
+			MethodName: "ArchiveSystemCategory",
+			Handler:    _FinanceService_ArchiveSystemCategory_Handler,
+		},
+		{
+			MethodName: "RestoreSystemCategory",
+			Handler:    _FinanceService_RestoreSystemCategory_Handler,
+		},
+		{
 			MethodName: "ListTransactions",
 			Handler:    _FinanceService_ListTransactions_Handler,
 		},
@@ -3218,6 +3568,14 @@ var FinanceService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _FinanceService_UpdateTransaction_Handler,
 		},
 		{
+			MethodName: "ListTransactionEvents",
+			Handler:    _FinanceService_ListTransactionEvents_Handler,
+		},
+		{
+			MethodName: "ListTransactionsBySource",
+			Handler:    _FinanceService_ListTransactionsBySource_Handler,
+		},
+		{
 			MethodName: "DeleteTransaction",
 			Handler:    _FinanceService_DeleteTransaction_Handler,
 		},
@@ -3320,6 +3678,18 @@ var FinanceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "WithdrawSavings",
 			Handler:    _FinanceService_WithdrawSavings_Handler,
+		},
+		{
+			MethodName: "UseSavings",
+			Handler:    _FinanceService_UseSavings_Handler,
+		},
+		{
+			MethodName: "MarkSavingsGoalUsed",
+			Handler:    _FinanceService_MarkSavingsGoalUsed_Handler,
+		},
+		{
+			MethodName: "ReopenSavingsGoal",
+			Handler:    _FinanceService_ReopenSavingsGoal_Handler,
 		},
 		{
 			MethodName: "ListInstallmentPlans",

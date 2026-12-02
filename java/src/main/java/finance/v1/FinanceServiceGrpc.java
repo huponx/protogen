@@ -211,6 +211,130 @@ public final class FinanceServiceGrpc {
     return getListCategoriesMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListSystemCategoriesRequest,
+      finance.v1.Finance.ListSystemCategoriesResponse> getListSystemCategoriesMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListSystemCategories",
+      requestType = finance.v1.Finance.ListSystemCategoriesRequest.class,
+      responseType = finance.v1.Finance.ListSystemCategoriesResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListSystemCategoriesRequest,
+      finance.v1.Finance.ListSystemCategoriesResponse> getListSystemCategoriesMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListSystemCategoriesRequest, finance.v1.Finance.ListSystemCategoriesResponse> getListSystemCategoriesMethod;
+    if ((getListSystemCategoriesMethod = FinanceServiceGrpc.getListSystemCategoriesMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListSystemCategoriesMethod = FinanceServiceGrpc.getListSystemCategoriesMethod) == null) {
+          FinanceServiceGrpc.getListSystemCategoriesMethod = getListSystemCategoriesMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListSystemCategoriesRequest, finance.v1.Finance.ListSystemCategoriesResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListSystemCategories"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListSystemCategoriesRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListSystemCategoriesResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListSystemCategories"))
+              .build();
+        }
+      }
+    }
+    return getListSystemCategoriesMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.PutSystemCategoryRequest,
+      finance.v1.Finance.PutSystemCategoryResponse> getPutSystemCategoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "PutSystemCategory",
+      requestType = finance.v1.Finance.PutSystemCategoryRequest.class,
+      responseType = finance.v1.Finance.PutSystemCategoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.PutSystemCategoryRequest,
+      finance.v1.Finance.PutSystemCategoryResponse> getPutSystemCategoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.PutSystemCategoryRequest, finance.v1.Finance.PutSystemCategoryResponse> getPutSystemCategoryMethod;
+    if ((getPutSystemCategoryMethod = FinanceServiceGrpc.getPutSystemCategoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getPutSystemCategoryMethod = FinanceServiceGrpc.getPutSystemCategoryMethod) == null) {
+          FinanceServiceGrpc.getPutSystemCategoryMethod = getPutSystemCategoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.PutSystemCategoryRequest, finance.v1.Finance.PutSystemCategoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "PutSystemCategory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.PutSystemCategoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.PutSystemCategoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("PutSystemCategory"))
+              .build();
+        }
+      }
+    }
+    return getPutSystemCategoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveSystemCategoryRequest,
+      finance.v1.Finance.ArchiveSystemCategoryResponse> getArchiveSystemCategoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ArchiveSystemCategory",
+      requestType = finance.v1.Finance.ArchiveSystemCategoryRequest.class,
+      responseType = finance.v1.Finance.ArchiveSystemCategoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveSystemCategoryRequest,
+      finance.v1.Finance.ArchiveSystemCategoryResponse> getArchiveSystemCategoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ArchiveSystemCategoryRequest, finance.v1.Finance.ArchiveSystemCategoryResponse> getArchiveSystemCategoryMethod;
+    if ((getArchiveSystemCategoryMethod = FinanceServiceGrpc.getArchiveSystemCategoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getArchiveSystemCategoryMethod = FinanceServiceGrpc.getArchiveSystemCategoryMethod) == null) {
+          FinanceServiceGrpc.getArchiveSystemCategoryMethod = getArchiveSystemCategoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ArchiveSystemCategoryRequest, finance.v1.Finance.ArchiveSystemCategoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ArchiveSystemCategory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ArchiveSystemCategoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ArchiveSystemCategoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ArchiveSystemCategory"))
+              .build();
+        }
+      }
+    }
+    return getArchiveSystemCategoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.RestoreSystemCategoryRequest,
+      finance.v1.Finance.RestoreSystemCategoryResponse> getRestoreSystemCategoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RestoreSystemCategory",
+      requestType = finance.v1.Finance.RestoreSystemCategoryRequest.class,
+      responseType = finance.v1.Finance.RestoreSystemCategoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.RestoreSystemCategoryRequest,
+      finance.v1.Finance.RestoreSystemCategoryResponse> getRestoreSystemCategoryMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.RestoreSystemCategoryRequest, finance.v1.Finance.RestoreSystemCategoryResponse> getRestoreSystemCategoryMethod;
+    if ((getRestoreSystemCategoryMethod = FinanceServiceGrpc.getRestoreSystemCategoryMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getRestoreSystemCategoryMethod = FinanceServiceGrpc.getRestoreSystemCategoryMethod) == null) {
+          FinanceServiceGrpc.getRestoreSystemCategoryMethod = getRestoreSystemCategoryMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.RestoreSystemCategoryRequest, finance.v1.Finance.RestoreSystemCategoryResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RestoreSystemCategory"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RestoreSystemCategoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RestoreSystemCategoryResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("RestoreSystemCategory"))
+              .build();
+        }
+      }
+    }
+    return getRestoreSystemCategoryMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionsRequest,
       finance.v1.Finance.ListTransactionsResponse> getListTransactionsMethod;
 
@@ -1265,6 +1389,68 @@ public final class FinanceServiceGrpc {
     return getUpdateTransactionMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionEventsRequest,
+      finance.v1.Finance.ListTransactionEventsResponse> getListTransactionEventsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListTransactionEvents",
+      requestType = finance.v1.Finance.ListTransactionEventsRequest.class,
+      responseType = finance.v1.Finance.ListTransactionEventsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionEventsRequest,
+      finance.v1.Finance.ListTransactionEventsResponse> getListTransactionEventsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionEventsRequest, finance.v1.Finance.ListTransactionEventsResponse> getListTransactionEventsMethod;
+    if ((getListTransactionEventsMethod = FinanceServiceGrpc.getListTransactionEventsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListTransactionEventsMethod = FinanceServiceGrpc.getListTransactionEventsMethod) == null) {
+          FinanceServiceGrpc.getListTransactionEventsMethod = getListTransactionEventsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListTransactionEventsRequest, finance.v1.Finance.ListTransactionEventsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListTransactionEvents"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListTransactionEventsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListTransactionEventsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListTransactionEvents"))
+              .build();
+        }
+      }
+    }
+    return getListTransactionEventsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionsBySourceRequest,
+      finance.v1.Finance.ListTransactionsBySourceResponse> getListTransactionsBySourceMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListTransactionsBySource",
+      requestType = finance.v1.Finance.ListTransactionsBySourceRequest.class,
+      responseType = finance.v1.Finance.ListTransactionsBySourceResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionsBySourceRequest,
+      finance.v1.Finance.ListTransactionsBySourceResponse> getListTransactionsBySourceMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListTransactionsBySourceRequest, finance.v1.Finance.ListTransactionsBySourceResponse> getListTransactionsBySourceMethod;
+    if ((getListTransactionsBySourceMethod = FinanceServiceGrpc.getListTransactionsBySourceMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListTransactionsBySourceMethod = FinanceServiceGrpc.getListTransactionsBySourceMethod) == null) {
+          FinanceServiceGrpc.getListTransactionsBySourceMethod = getListTransactionsBySourceMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListTransactionsBySourceRequest, finance.v1.Finance.ListTransactionsBySourceResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListTransactionsBySource"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListTransactionsBySourceRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListTransactionsBySourceResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListTransactionsBySource"))
+              .build();
+        }
+      }
+    }
+    return getListTransactionsBySourceMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.DeleteTransactionRequest,
       finance.v1.Finance.DeleteTransactionResponse> getDeleteTransactionMethod;
 
@@ -2071,6 +2257,99 @@ public final class FinanceServiceGrpc {
     return getWithdrawSavingsMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.UseSavingsRequest,
+      finance.v1.Finance.UseSavingsResponse> getUseSavingsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UseSavings",
+      requestType = finance.v1.Finance.UseSavingsRequest.class,
+      responseType = finance.v1.Finance.UseSavingsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.UseSavingsRequest,
+      finance.v1.Finance.UseSavingsResponse> getUseSavingsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.UseSavingsRequest, finance.v1.Finance.UseSavingsResponse> getUseSavingsMethod;
+    if ((getUseSavingsMethod = FinanceServiceGrpc.getUseSavingsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getUseSavingsMethod = FinanceServiceGrpc.getUseSavingsMethod) == null) {
+          FinanceServiceGrpc.getUseSavingsMethod = getUseSavingsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.UseSavingsRequest, finance.v1.Finance.UseSavingsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UseSavings"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UseSavingsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.UseSavingsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("UseSavings"))
+              .build();
+        }
+      }
+    }
+    return getUseSavingsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.MarkSavingsGoalUsedRequest,
+      finance.v1.Finance.MarkSavingsGoalUsedResponse> getMarkSavingsGoalUsedMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "MarkSavingsGoalUsed",
+      requestType = finance.v1.Finance.MarkSavingsGoalUsedRequest.class,
+      responseType = finance.v1.Finance.MarkSavingsGoalUsedResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.MarkSavingsGoalUsedRequest,
+      finance.v1.Finance.MarkSavingsGoalUsedResponse> getMarkSavingsGoalUsedMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.MarkSavingsGoalUsedRequest, finance.v1.Finance.MarkSavingsGoalUsedResponse> getMarkSavingsGoalUsedMethod;
+    if ((getMarkSavingsGoalUsedMethod = FinanceServiceGrpc.getMarkSavingsGoalUsedMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getMarkSavingsGoalUsedMethod = FinanceServiceGrpc.getMarkSavingsGoalUsedMethod) == null) {
+          FinanceServiceGrpc.getMarkSavingsGoalUsedMethod = getMarkSavingsGoalUsedMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.MarkSavingsGoalUsedRequest, finance.v1.Finance.MarkSavingsGoalUsedResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "MarkSavingsGoalUsed"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.MarkSavingsGoalUsedRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.MarkSavingsGoalUsedResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("MarkSavingsGoalUsed"))
+              .build();
+        }
+      }
+    }
+    return getMarkSavingsGoalUsedMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ReopenSavingsGoalRequest,
+      finance.v1.Finance.ReopenSavingsGoalResponse> getReopenSavingsGoalMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ReopenSavingsGoal",
+      requestType = finance.v1.Finance.ReopenSavingsGoalRequest.class,
+      responseType = finance.v1.Finance.ReopenSavingsGoalResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ReopenSavingsGoalRequest,
+      finance.v1.Finance.ReopenSavingsGoalResponse> getReopenSavingsGoalMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ReopenSavingsGoalRequest, finance.v1.Finance.ReopenSavingsGoalResponse> getReopenSavingsGoalMethod;
+    if ((getReopenSavingsGoalMethod = FinanceServiceGrpc.getReopenSavingsGoalMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getReopenSavingsGoalMethod = FinanceServiceGrpc.getReopenSavingsGoalMethod) == null) {
+          FinanceServiceGrpc.getReopenSavingsGoalMethod = getReopenSavingsGoalMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ReopenSavingsGoalRequest, finance.v1.Finance.ReopenSavingsGoalResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ReopenSavingsGoal"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ReopenSavingsGoalRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ReopenSavingsGoalResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ReopenSavingsGoal"))
+              .build();
+        }
+      }
+    }
+    return getReopenSavingsGoalMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListInstallmentPlansRequest,
       finance.v1.Finance.ListInstallmentPlansResponse> getListInstallmentPlansMethod;
 
@@ -2687,6 +2966,48 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+     * </pre>
+     */
+    default void listSystemCategories(finance.v1.Finance.ListSystemCategoriesRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListSystemCategoriesResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListSystemCategoriesMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+     * kind. Permission: finance:system:write.
+     * </pre>
+     */
+    default void putSystemCategory(finance.v1.Finance.PutSystemCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.PutSystemCategoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getPutSystemCategoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+     * finance:system:write.
+     * </pre>
+     */
+    default void archiveSystemCategory(finance.v1.Finance.ArchiveSystemCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveSystemCategoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getArchiveSystemCategoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+     * </pre>
+     */
+    default void restoreSystemCategory(finance.v1.Finance.RestoreSystemCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreSystemCategoryResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRestoreSystemCategoryMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
      * </pre>
      */
@@ -3032,6 +3353,29 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+     * id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+     * keep a record of those transactions. Permission: finance:event:read.
+     * </pre>
+     */
+    default void listTransactionEvents(finance.v1.Finance.ListTransactionEventsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionEventsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListTransactionEventsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+     * Internal, same permission as ListTransactionEvents.
+     * </pre>
+     */
+    default void listTransactionsBySource(finance.v1.Finance.ListTransactionsBySourceRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionsBySourceResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListTransactionsBySourceMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
      * </pre>
      */
@@ -3288,6 +3632,36 @@ public final class FinanceServiceGrpc {
     default void withdrawSavings(finance.v1.Finance.WithdrawSavingsRequest request,
         io.grpc.stub.StreamObserver<finance.v1.Finance.WithdrawSavingsResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getWithdrawSavingsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void useSavings(finance.v1.Finance.UseSavingsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UseSavingsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUseSavingsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void markSavingsGoalUsed(finance.v1.Finance.MarkSavingsGoalUsedRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.MarkSavingsGoalUsedResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getMarkSavingsGoalUsedMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void reopenSavingsGoal(finance.v1.Finance.ReopenSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ReopenSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getReopenSavingsGoalMethod(), responseObserver);
     }
 
     /**
@@ -3562,6 +3936,52 @@ public final class FinanceServiceGrpc {
         io.grpc.stub.StreamObserver<finance.v1.Finance.ListCategoriesResponse> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getListCategoriesMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+     * </pre>
+     */
+    public void listSystemCategories(finance.v1.Finance.ListSystemCategoriesRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListSystemCategoriesResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListSystemCategoriesMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+     * kind. Permission: finance:system:write.
+     * </pre>
+     */
+    public void putSystemCategory(finance.v1.Finance.PutSystemCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.PutSystemCategoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getPutSystemCategoryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+     * finance:system:write.
+     * </pre>
+     */
+    public void archiveSystemCategory(finance.v1.Finance.ArchiveSystemCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveSystemCategoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getArchiveSystemCategoryMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+     * </pre>
+     */
+    public void restoreSystemCategory(finance.v1.Finance.RestoreSystemCategoryRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreSystemCategoryResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRestoreSystemCategoryMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
@@ -3945,6 +4365,31 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+     * id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+     * keep a record of those transactions. Permission: finance:event:read.
+     * </pre>
+     */
+    public void listTransactionEvents(finance.v1.Finance.ListTransactionEventsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionEventsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListTransactionEventsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+     * Internal, same permission as ListTransactionEvents.
+     * </pre>
+     */
+    public void listTransactionsBySource(finance.v1.Finance.ListTransactionsBySourceRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionsBySourceResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListTransactionsBySourceMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
      * </pre>
      */
@@ -4231,6 +4676,39 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void useSavings(finance.v1.Finance.UseSavingsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.UseSavingsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUseSavingsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void markSavingsGoalUsed(finance.v1.Finance.MarkSavingsGoalUsedRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.MarkSavingsGoalUsedResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getMarkSavingsGoalUsedMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void reopenSavingsGoal(finance.v1.Finance.ReopenSavingsGoalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ReopenSavingsGoalResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getReopenSavingsGoalMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
      * </pre>
      */
@@ -4490,6 +4968,48 @@ public final class FinanceServiceGrpc {
     public finance.v1.Finance.ListCategoriesResponse listCategories(finance.v1.Finance.ListCategoriesRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getListCategoriesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+     * </pre>
+     */
+    public finance.v1.Finance.ListSystemCategoriesResponse listSystemCategories(finance.v1.Finance.ListSystemCategoriesRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListSystemCategoriesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+     * kind. Permission: finance:system:write.
+     * </pre>
+     */
+    public finance.v1.Finance.PutSystemCategoryResponse putSystemCategory(finance.v1.Finance.PutSystemCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getPutSystemCategoryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+     * finance:system:write.
+     * </pre>
+     */
+    public finance.v1.Finance.ArchiveSystemCategoryResponse archiveSystemCategory(finance.v1.Finance.ArchiveSystemCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getArchiveSystemCategoryMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+     * </pre>
+     */
+    public finance.v1.Finance.RestoreSystemCategoryResponse restoreSystemCategory(finance.v1.Finance.RestoreSystemCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRestoreSystemCategoryMethod(), getCallOptions(), request);
     }
 
     /**
@@ -4840,6 +5360,29 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+     * id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+     * keep a record of those transactions. Permission: finance:event:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListTransactionEventsResponse listTransactionEvents(finance.v1.Finance.ListTransactionEventsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListTransactionEventsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+     * Internal, same permission as ListTransactionEvents.
+     * </pre>
+     */
+    public finance.v1.Finance.ListTransactionsBySourceResponse listTransactionsBySource(finance.v1.Finance.ListTransactionsBySourceRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListTransactionsBySourceMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
      * </pre>
      */
@@ -5100,6 +5643,36 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.UseSavingsResponse useSavings(finance.v1.Finance.UseSavingsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUseSavingsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.MarkSavingsGoalUsedResponse markSavingsGoalUsed(finance.v1.Finance.MarkSavingsGoalUsedRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getMarkSavingsGoalUsedMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.ReopenSavingsGoalResponse reopenSavingsGoal(finance.v1.Finance.ReopenSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getReopenSavingsGoalMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
      * </pre>
      */
@@ -5349,6 +5922,52 @@ public final class FinanceServiceGrpc {
         finance.v1.Finance.ListCategoriesRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getListCategoriesMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListSystemCategoriesResponse> listSystemCategories(
+        finance.v1.Finance.ListSystemCategoriesRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListSystemCategoriesMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+     * kind. Permission: finance:system:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.PutSystemCategoryResponse> putSystemCategory(
+        finance.v1.Finance.PutSystemCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getPutSystemCategoryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+     * finance:system:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ArchiveSystemCategoryResponse> archiveSystemCategory(
+        finance.v1.Finance.ArchiveSystemCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getArchiveSystemCategoryMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.RestoreSystemCategoryResponse> restoreSystemCategory(
+        finance.v1.Finance.RestoreSystemCategoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRestoreSystemCategoryMethod(), getCallOptions()), request);
     }
 
     /**
@@ -5718,6 +6337,31 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+     * id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+     * keep a record of those transactions. Permission: finance:event:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListTransactionEventsResponse> listTransactionEvents(
+        finance.v1.Finance.ListTransactionEventsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListTransactionEventsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+     * Internal, same permission as ListTransactionEvents.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListTransactionsBySourceResponse> listTransactionsBySource(
+        finance.v1.Finance.ListTransactionsBySourceRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListTransactionsBySourceMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
      * </pre>
      */
@@ -6004,6 +6648,39 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.UseSavingsResponse> useSavings(
+        finance.v1.Finance.UseSavingsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUseSavingsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.MarkSavingsGoalUsedResponse> markSavingsGoalUsed(
+        finance.v1.Finance.MarkSavingsGoalUsedRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getMarkSavingsGoalUsedMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ReopenSavingsGoalResponse> reopenSavingsGoal(
+        finance.v1.Finance.ReopenSavingsGoalRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getReopenSavingsGoalMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
      * </pre>
      */
@@ -6185,82 +6862,91 @@ public final class FinanceServiceGrpc {
   private static final int METHODID_LIST_ACCOUNT_ENTRIES = 3;
   private static final int METHODID_LIST_ACCOUNT_ACCESS = 4;
   private static final int METHODID_LIST_CATEGORIES = 5;
-  private static final int METHODID_LIST_TRANSACTIONS = 6;
-  private static final int METHODID_GET_TRANSACTION = 7;
-  private static final int METHODID_LIST_REFUNDS = 8;
-  private static final int METHODID_LIST_BUDGETS = 9;
-  private static final int METHODID_LIST_BUDGET_HISTORY = 10;
-  private static final int METHODID_LIST_DEBTS = 11;
-  private static final int METHODID_GET_DEBT = 12;
-  private static final int METHODID_LIST_DEBT_PAYMENTS = 13;
-  private static final int METHODID_GET_QUICK_ADD = 14;
-  private static final int METHODID_GET_DASHBOARD = 15;
-  private static final int METHODID_GET_REPORT = 16;
-  private static final int METHODID_LIST_SAVINGS_GOALS = 17;
-  private static final int METHODID_GET_SAVINGS_GOAL = 18;
-  private static final int METHODID_LIST_SAVINGS_ENTRIES = 19;
-  private static final int METHODID_GET_SAVINGS_REPORT = 20;
-  private static final int METHODID_STREAM_EVENTS = 21;
-  private static final int METHODID_GET_SETTINGS = 22;
-  private static final int METHODID_CREATE_ACCOUNT = 23;
-  private static final int METHODID_UPDATE_ACCOUNT = 24;
-  private static final int METHODID_ADJUST_ACCOUNT_BALANCE = 25;
-  private static final int METHODID_SET_ACCOUNT_ACCESS = 26;
-  private static final int METHODID_ARCHIVE_ACCOUNT = 27;
-  private static final int METHODID_RESTORE_ACCOUNT = 28;
-  private static final int METHODID_DELETE_ACCOUNT = 29;
-  private static final int METHODID_CREATE_CATEGORY = 30;
-  private static final int METHODID_UPDATE_CATEGORY = 31;
-  private static final int METHODID_ARCHIVE_CATEGORY = 32;
-  private static final int METHODID_RESTORE_CATEGORY = 33;
-  private static final int METHODID_DELETE_CATEGORY = 34;
-  private static final int METHODID_REASSIGN_CATEGORY = 35;
-  private static final int METHODID_PREVIEW_ACCOUNT_MOVE = 36;
-  private static final int METHODID_MOVE_ACCOUNTS = 37;
-  private static final int METHODID_CREATE_TRANSACTION = 38;
-  private static final int METHODID_UPDATE_TRANSACTION = 39;
-  private static final int METHODID_DELETE_TRANSACTION = 40;
-  private static final int METHODID_UNDO_DELETE_TRANSACTION = 41;
-  private static final int METHODID_COMPLETE_TRANSACTION = 42;
-  private static final int METHODID_CREATE_REFUND = 43;
-  private static final int METHODID_CREATE_TRANSFER = 44;
-  private static final int METHODID_UPDATE_TRANSFER = 45;
-  private static final int METHODID_DELETE_TRANSFER = 46;
-  private static final int METHODID_UNDO_DELETE_TRANSFER = 47;
-  private static final int METHODID_SET_WORKSPACE_BUDGET = 48;
-  private static final int METHODID_SET_CATEGORY_BUDGET = 49;
-  private static final int METHODID_CLEAR_BUDGET = 50;
-  private static final int METHODID_CREATE_DEBT = 51;
-  private static final int METHODID_UPDATE_DEBT = 52;
-  private static final int METHODID_VOID_DEBT = 53;
-  private static final int METHODID_UNDO_VOID_DEBT = 54;
-  private static final int METHODID_RECORD_DEBT_PAYMENT = 55;
-  private static final int METHODID_VOID_DEBT_PAYMENT = 56;
-  private static final int METHODID_UNDO_VOID_DEBT_PAYMENT = 57;
-  private static final int METHODID_ADJUST_DEBT = 58;
-  private static final int METHODID_CREATE_SAVINGS_GOAL = 59;
-  private static final int METHODID_UPDATE_SAVINGS_GOAL = 60;
-  private static final int METHODID_SET_SAVINGS_GOAL_ACCESS = 61;
-  private static final int METHODID_ARCHIVE_SAVINGS_GOAL = 62;
-  private static final int METHODID_RESTORE_SAVINGS_GOAL = 63;
-  private static final int METHODID_ADD_SAVINGS_CONTRIBUTION = 64;
-  private static final int METHODID_WITHDRAW_SAVINGS = 65;
-  private static final int METHODID_LIST_INSTALLMENT_PLANS = 66;
-  private static final int METHODID_GET_INSTALLMENT_PLAN = 67;
-  private static final int METHODID_LIST_LINKABLE_TRANSFERS = 68;
-  private static final int METHODID_PREVIEW_INSTALLMENT_SETTLEMENT = 69;
-  private static final int METHODID_CREATE_INSTALLMENT_PLAN = 70;
-  private static final int METHODID_UPDATE_INSTALLMENT_PLAN = 71;
-  private static final int METHODID_CANCEL_INSTALLMENT_PLAN = 72;
-  private static final int METHODID_MARK_INSTALLMENT_CHARGED = 73;
-  private static final int METHODID_RECORD_INSTALLMENT_CHARGE = 74;
-  private static final int METHODID_UNDO_INSTALLMENT_CHARGE = 75;
-  private static final int METHODID_RECORD_INSTALLMENT_PAYMENT = 76;
-  private static final int METHODID_UNDO_INSTALLMENT_PAYMENT = 77;
-  private static final int METHODID_WAIVE_INSTALLMENT = 78;
-  private static final int METHODID_SETTLE_INSTALLMENT_PLAN = 79;
-  private static final int METHODID_UNDO_INSTALLMENT_SETTLEMENT = 80;
-  private static final int METHODID_UPDATE_SETTINGS = 81;
+  private static final int METHODID_LIST_SYSTEM_CATEGORIES = 6;
+  private static final int METHODID_PUT_SYSTEM_CATEGORY = 7;
+  private static final int METHODID_ARCHIVE_SYSTEM_CATEGORY = 8;
+  private static final int METHODID_RESTORE_SYSTEM_CATEGORY = 9;
+  private static final int METHODID_LIST_TRANSACTIONS = 10;
+  private static final int METHODID_GET_TRANSACTION = 11;
+  private static final int METHODID_LIST_REFUNDS = 12;
+  private static final int METHODID_LIST_BUDGETS = 13;
+  private static final int METHODID_LIST_BUDGET_HISTORY = 14;
+  private static final int METHODID_LIST_DEBTS = 15;
+  private static final int METHODID_GET_DEBT = 16;
+  private static final int METHODID_LIST_DEBT_PAYMENTS = 17;
+  private static final int METHODID_GET_QUICK_ADD = 18;
+  private static final int METHODID_GET_DASHBOARD = 19;
+  private static final int METHODID_GET_REPORT = 20;
+  private static final int METHODID_LIST_SAVINGS_GOALS = 21;
+  private static final int METHODID_GET_SAVINGS_GOAL = 22;
+  private static final int METHODID_LIST_SAVINGS_ENTRIES = 23;
+  private static final int METHODID_GET_SAVINGS_REPORT = 24;
+  private static final int METHODID_STREAM_EVENTS = 25;
+  private static final int METHODID_GET_SETTINGS = 26;
+  private static final int METHODID_CREATE_ACCOUNT = 27;
+  private static final int METHODID_UPDATE_ACCOUNT = 28;
+  private static final int METHODID_ADJUST_ACCOUNT_BALANCE = 29;
+  private static final int METHODID_SET_ACCOUNT_ACCESS = 30;
+  private static final int METHODID_ARCHIVE_ACCOUNT = 31;
+  private static final int METHODID_RESTORE_ACCOUNT = 32;
+  private static final int METHODID_DELETE_ACCOUNT = 33;
+  private static final int METHODID_CREATE_CATEGORY = 34;
+  private static final int METHODID_UPDATE_CATEGORY = 35;
+  private static final int METHODID_ARCHIVE_CATEGORY = 36;
+  private static final int METHODID_RESTORE_CATEGORY = 37;
+  private static final int METHODID_DELETE_CATEGORY = 38;
+  private static final int METHODID_REASSIGN_CATEGORY = 39;
+  private static final int METHODID_PREVIEW_ACCOUNT_MOVE = 40;
+  private static final int METHODID_MOVE_ACCOUNTS = 41;
+  private static final int METHODID_CREATE_TRANSACTION = 42;
+  private static final int METHODID_UPDATE_TRANSACTION = 43;
+  private static final int METHODID_LIST_TRANSACTION_EVENTS = 44;
+  private static final int METHODID_LIST_TRANSACTIONS_BY_SOURCE = 45;
+  private static final int METHODID_DELETE_TRANSACTION = 46;
+  private static final int METHODID_UNDO_DELETE_TRANSACTION = 47;
+  private static final int METHODID_COMPLETE_TRANSACTION = 48;
+  private static final int METHODID_CREATE_REFUND = 49;
+  private static final int METHODID_CREATE_TRANSFER = 50;
+  private static final int METHODID_UPDATE_TRANSFER = 51;
+  private static final int METHODID_DELETE_TRANSFER = 52;
+  private static final int METHODID_UNDO_DELETE_TRANSFER = 53;
+  private static final int METHODID_SET_WORKSPACE_BUDGET = 54;
+  private static final int METHODID_SET_CATEGORY_BUDGET = 55;
+  private static final int METHODID_CLEAR_BUDGET = 56;
+  private static final int METHODID_CREATE_DEBT = 57;
+  private static final int METHODID_UPDATE_DEBT = 58;
+  private static final int METHODID_VOID_DEBT = 59;
+  private static final int METHODID_UNDO_VOID_DEBT = 60;
+  private static final int METHODID_RECORD_DEBT_PAYMENT = 61;
+  private static final int METHODID_VOID_DEBT_PAYMENT = 62;
+  private static final int METHODID_UNDO_VOID_DEBT_PAYMENT = 63;
+  private static final int METHODID_ADJUST_DEBT = 64;
+  private static final int METHODID_CREATE_SAVINGS_GOAL = 65;
+  private static final int METHODID_UPDATE_SAVINGS_GOAL = 66;
+  private static final int METHODID_SET_SAVINGS_GOAL_ACCESS = 67;
+  private static final int METHODID_ARCHIVE_SAVINGS_GOAL = 68;
+  private static final int METHODID_RESTORE_SAVINGS_GOAL = 69;
+  private static final int METHODID_ADD_SAVINGS_CONTRIBUTION = 70;
+  private static final int METHODID_WITHDRAW_SAVINGS = 71;
+  private static final int METHODID_USE_SAVINGS = 72;
+  private static final int METHODID_MARK_SAVINGS_GOAL_USED = 73;
+  private static final int METHODID_REOPEN_SAVINGS_GOAL = 74;
+  private static final int METHODID_LIST_INSTALLMENT_PLANS = 75;
+  private static final int METHODID_GET_INSTALLMENT_PLAN = 76;
+  private static final int METHODID_LIST_LINKABLE_TRANSFERS = 77;
+  private static final int METHODID_PREVIEW_INSTALLMENT_SETTLEMENT = 78;
+  private static final int METHODID_CREATE_INSTALLMENT_PLAN = 79;
+  private static final int METHODID_UPDATE_INSTALLMENT_PLAN = 80;
+  private static final int METHODID_CANCEL_INSTALLMENT_PLAN = 81;
+  private static final int METHODID_MARK_INSTALLMENT_CHARGED = 82;
+  private static final int METHODID_RECORD_INSTALLMENT_CHARGE = 83;
+  private static final int METHODID_UNDO_INSTALLMENT_CHARGE = 84;
+  private static final int METHODID_RECORD_INSTALLMENT_PAYMENT = 85;
+  private static final int METHODID_UNDO_INSTALLMENT_PAYMENT = 86;
+  private static final int METHODID_WAIVE_INSTALLMENT = 87;
+  private static final int METHODID_SETTLE_INSTALLMENT_PLAN = 88;
+  private static final int METHODID_UNDO_INSTALLMENT_SETTLEMENT = 89;
+  private static final int METHODID_UPDATE_SETTINGS = 90;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -6302,6 +6988,22 @@ public final class FinanceServiceGrpc {
         case METHODID_LIST_CATEGORIES:
           serviceImpl.listCategories((finance.v1.Finance.ListCategoriesRequest) request,
               (io.grpc.stub.StreamObserver<finance.v1.Finance.ListCategoriesResponse>) responseObserver);
+          break;
+        case METHODID_LIST_SYSTEM_CATEGORIES:
+          serviceImpl.listSystemCategories((finance.v1.Finance.ListSystemCategoriesRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListSystemCategoriesResponse>) responseObserver);
+          break;
+        case METHODID_PUT_SYSTEM_CATEGORY:
+          serviceImpl.putSystemCategory((finance.v1.Finance.PutSystemCategoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.PutSystemCategoryResponse>) responseObserver);
+          break;
+        case METHODID_ARCHIVE_SYSTEM_CATEGORY:
+          serviceImpl.archiveSystemCategory((finance.v1.Finance.ArchiveSystemCategoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ArchiveSystemCategoryResponse>) responseObserver);
+          break;
+        case METHODID_RESTORE_SYSTEM_CATEGORY:
+          serviceImpl.restoreSystemCategory((finance.v1.Finance.RestoreSystemCategoryRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.RestoreSystemCategoryResponse>) responseObserver);
           break;
         case METHODID_LIST_TRANSACTIONS:
           serviceImpl.listTransactions((finance.v1.Finance.ListTransactionsRequest) request,
@@ -6439,6 +7141,14 @@ public final class FinanceServiceGrpc {
           serviceImpl.updateTransaction((finance.v1.Finance.UpdateTransactionRequest) request,
               (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateTransactionResponse>) responseObserver);
           break;
+        case METHODID_LIST_TRANSACTION_EVENTS:
+          serviceImpl.listTransactionEvents((finance.v1.Finance.ListTransactionEventsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionEventsResponse>) responseObserver);
+          break;
+        case METHODID_LIST_TRANSACTIONS_BY_SOURCE:
+          serviceImpl.listTransactionsBySource((finance.v1.Finance.ListTransactionsBySourceRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionsBySourceResponse>) responseObserver);
+          break;
         case METHODID_DELETE_TRANSACTION:
           serviceImpl.deleteTransaction((finance.v1.Finance.DeleteTransactionRequest) request,
               (io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteTransactionResponse>) responseObserver);
@@ -6542,6 +7252,18 @@ public final class FinanceServiceGrpc {
         case METHODID_WITHDRAW_SAVINGS:
           serviceImpl.withdrawSavings((finance.v1.Finance.WithdrawSavingsRequest) request,
               (io.grpc.stub.StreamObserver<finance.v1.Finance.WithdrawSavingsResponse>) responseObserver);
+          break;
+        case METHODID_USE_SAVINGS:
+          serviceImpl.useSavings((finance.v1.Finance.UseSavingsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.UseSavingsResponse>) responseObserver);
+          break;
+        case METHODID_MARK_SAVINGS_GOAL_USED:
+          serviceImpl.markSavingsGoalUsed((finance.v1.Finance.MarkSavingsGoalUsedRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.MarkSavingsGoalUsedResponse>) responseObserver);
+          break;
+        case METHODID_REOPEN_SAVINGS_GOAL:
+          serviceImpl.reopenSavingsGoal((finance.v1.Finance.ReopenSavingsGoalRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ReopenSavingsGoalResponse>) responseObserver);
           break;
         case METHODID_LIST_INSTALLMENT_PLANS:
           serviceImpl.listInstallmentPlans((finance.v1.Finance.ListInstallmentPlansRequest) request,
@@ -6667,6 +7389,34 @@ public final class FinanceServiceGrpc {
               finance.v1.Finance.ListCategoriesRequest,
               finance.v1.Finance.ListCategoriesResponse>(
                 service, METHODID_LIST_CATEGORIES)))
+        .addMethod(
+          getListSystemCategoriesMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListSystemCategoriesRequest,
+              finance.v1.Finance.ListSystemCategoriesResponse>(
+                service, METHODID_LIST_SYSTEM_CATEGORIES)))
+        .addMethod(
+          getPutSystemCategoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.PutSystemCategoryRequest,
+              finance.v1.Finance.PutSystemCategoryResponse>(
+                service, METHODID_PUT_SYSTEM_CATEGORY)))
+        .addMethod(
+          getArchiveSystemCategoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ArchiveSystemCategoryRequest,
+              finance.v1.Finance.ArchiveSystemCategoryResponse>(
+                service, METHODID_ARCHIVE_SYSTEM_CATEGORY)))
+        .addMethod(
+          getRestoreSystemCategoryMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.RestoreSystemCategoryRequest,
+              finance.v1.Finance.RestoreSystemCategoryResponse>(
+                service, METHODID_RESTORE_SYSTEM_CATEGORY)))
         .addMethod(
           getListTransactionsMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -6906,6 +7656,20 @@ public final class FinanceServiceGrpc {
               finance.v1.Finance.UpdateTransactionResponse>(
                 service, METHODID_UPDATE_TRANSACTION)))
         .addMethod(
+          getListTransactionEventsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListTransactionEventsRequest,
+              finance.v1.Finance.ListTransactionEventsResponse>(
+                service, METHODID_LIST_TRANSACTION_EVENTS)))
+        .addMethod(
+          getListTransactionsBySourceMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListTransactionsBySourceRequest,
+              finance.v1.Finance.ListTransactionsBySourceResponse>(
+                service, METHODID_LIST_TRANSACTIONS_BY_SOURCE)))
+        .addMethod(
           getDeleteTransactionMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -7088,6 +7852,27 @@ public final class FinanceServiceGrpc {
               finance.v1.Finance.WithdrawSavingsResponse>(
                 service, METHODID_WITHDRAW_SAVINGS)))
         .addMethod(
+          getUseSavingsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.UseSavingsRequest,
+              finance.v1.Finance.UseSavingsResponse>(
+                service, METHODID_USE_SAVINGS)))
+        .addMethod(
+          getMarkSavingsGoalUsedMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.MarkSavingsGoalUsedRequest,
+              finance.v1.Finance.MarkSavingsGoalUsedResponse>(
+                service, METHODID_MARK_SAVINGS_GOAL_USED)))
+        .addMethod(
+          getReopenSavingsGoalMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ReopenSavingsGoalRequest,
+              finance.v1.Finance.ReopenSavingsGoalResponse>(
+                service, METHODID_REOPEN_SAVINGS_GOAL)))
+        .addMethod(
           getListInstallmentPlansMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -7253,6 +8038,10 @@ public final class FinanceServiceGrpc {
               .addMethod(getListAccountEntriesMethod())
               .addMethod(getListAccountAccessMethod())
               .addMethod(getListCategoriesMethod())
+              .addMethod(getListSystemCategoriesMethod())
+              .addMethod(getPutSystemCategoryMethod())
+              .addMethod(getArchiveSystemCategoryMethod())
+              .addMethod(getRestoreSystemCategoryMethod())
               .addMethod(getListTransactionsMethod())
               .addMethod(getGetTransactionMethod())
               .addMethod(getListRefundsMethod())
@@ -7287,6 +8076,8 @@ public final class FinanceServiceGrpc {
               .addMethod(getMoveAccountsMethod())
               .addMethod(getCreateTransactionMethod())
               .addMethod(getUpdateTransactionMethod())
+              .addMethod(getListTransactionEventsMethod())
+              .addMethod(getListTransactionsBySourceMethod())
               .addMethod(getDeleteTransactionMethod())
               .addMethod(getUndoDeleteTransactionMethod())
               .addMethod(getCompleteTransactionMethod())
@@ -7313,6 +8104,9 @@ public final class FinanceServiceGrpc {
               .addMethod(getRestoreSavingsGoalMethod())
               .addMethod(getAddSavingsContributionMethod())
               .addMethod(getWithdrawSavingsMethod())
+              .addMethod(getUseSavingsMethod())
+              .addMethod(getMarkSavingsGoalUsedMethod())
+              .addMethod(getReopenSavingsGoalMethod())
               .addMethod(getListInstallmentPlansMethod())
               .addMethod(getGetInstallmentPlanMethod())
               .addMethod(getListLinkableTransfersMethod())

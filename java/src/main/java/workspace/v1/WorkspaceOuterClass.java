@@ -21653,6 +21653,6907 @@ public final class WorkspaceOuterClass {
 
   }
 
+  public interface GetWorkspaceLimitsRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.GetWorkspaceLimitsRequest)
+      com.google.protobuf.MessageOrBuilder {
+  }
+  /**
+   * Protobuf type {@code workspace.v1.GetWorkspaceLimitsRequest}
+   */
+  public static final class GetWorkspaceLimitsRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.GetWorkspaceLimitsRequest)
+      GetWorkspaceLimitsRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        GetWorkspaceLimitsRequest.class.getName());
+    }
+    // Use GetWorkspaceLimitsRequest.newBuilder() to construct.
+    private GetWorkspaceLimitsRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetWorkspaceLimitsRequest() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest.class, workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest.Builder.class);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest other = (workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest) obj;
+
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.GetWorkspaceLimitsRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.GetWorkspaceLimitsRequest)
+        workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest.class, workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest build() {
+        workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest buildPartial() {
+        workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest result = new workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest(this);
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest other) {
+        if (other == workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest.getDefaultInstance()) return this;
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.GetWorkspaceLimitsRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.GetWorkspaceLimitsRequest)
+    private static final workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetWorkspaceLimitsRequest>
+        PARSER = new com.google.protobuf.AbstractParser<GetWorkspaceLimitsRequest>() {
+      @java.lang.Override
+      public GetWorkspaceLimitsRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetWorkspaceLimitsRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetWorkspaceLimitsRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GetWorkspaceLimitsResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.GetWorkspaceLimitsResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * The limit set for everybody; 0 when none is set.
+     * </pre>
+     *
+     * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    int getMaxFamilies();
+
+    /**
+     * <pre>
+     * What applies while none is set (the start-up setting of the service).
+     * </pre>
+     *
+     * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+     * @return The defaultMaxFamilies.
+     */
+    int getDefaultMaxFamilies();
+
+    /**
+     * <pre>
+     * The limit in effect for a user without a limit of their own.
+     * </pre>
+     *
+     * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+     * @return The effectiveMaxFamilies.
+     */
+    int getEffectiveMaxFamilies();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.GetWorkspaceLimitsResponse}
+   */
+  public static final class GetWorkspaceLimitsResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.GetWorkspaceLimitsResponse)
+      GetWorkspaceLimitsResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        GetWorkspaceLimitsResponse.class.getName());
+    }
+    // Use GetWorkspaceLimitsResponse.newBuilder() to construct.
+    private GetWorkspaceLimitsResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetWorkspaceLimitsResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse.class, workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse.Builder.class);
+    }
+
+    public static final int MAX_FAMILIES_FIELD_NUMBER = 10;
+    private int maxFamilies_ = 0;
+    /**
+     * <pre>
+     * The limit set for everybody; 0 when none is set.
+     * </pre>
+     *
+     * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    @java.lang.Override
+    public int getMaxFamilies() {
+      return maxFamilies_;
+    }
+
+    public static final int DEFAULT_MAX_FAMILIES_FIELD_NUMBER = 20;
+    private int defaultMaxFamilies_ = 0;
+    /**
+     * <pre>
+     * What applies while none is set (the start-up setting of the service).
+     * </pre>
+     *
+     * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+     * @return The defaultMaxFamilies.
+     */
+    @java.lang.Override
+    public int getDefaultMaxFamilies() {
+      return defaultMaxFamilies_;
+    }
+
+    public static final int EFFECTIVE_MAX_FAMILIES_FIELD_NUMBER = 30;
+    private int effectiveMaxFamilies_ = 0;
+    /**
+     * <pre>
+     * The limit in effect for a user without a limit of their own.
+     * </pre>
+     *
+     * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+     * @return The effectiveMaxFamilies.
+     */
+    @java.lang.Override
+    public int getEffectiveMaxFamilies() {
+      return effectiveMaxFamilies_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (maxFamilies_ != 0) {
+        output.writeInt32(10, maxFamilies_);
+      }
+      if (defaultMaxFamilies_ != 0) {
+        output.writeInt32(20, defaultMaxFamilies_);
+      }
+      if (effectiveMaxFamilies_ != 0) {
+        output.writeInt32(30, effectiveMaxFamilies_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (maxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(10, maxFamilies_);
+      }
+      if (defaultMaxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(20, defaultMaxFamilies_);
+      }
+      if (effectiveMaxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(30, effectiveMaxFamilies_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse other = (workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse) obj;
+
+      if (getMaxFamilies()
+          != other.getMaxFamilies()) return false;
+      if (getDefaultMaxFamilies()
+          != other.getDefaultMaxFamilies()) return false;
+      if (getEffectiveMaxFamilies()
+          != other.getEffectiveMaxFamilies()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getMaxFamilies();
+      hash = (37 * hash) + DEFAULT_MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getDefaultMaxFamilies();
+      hash = (37 * hash) + EFFECTIVE_MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getEffectiveMaxFamilies();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.GetWorkspaceLimitsResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.GetWorkspaceLimitsResponse)
+        workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse.class, workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        maxFamilies_ = 0;
+        defaultMaxFamilies_ = 0;
+        effectiveMaxFamilies_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetWorkspaceLimitsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse build() {
+        workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse buildPartial() {
+        workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse result = new workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.maxFamilies_ = maxFamilies_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.defaultMaxFamilies_ = defaultMaxFamilies_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.effectiveMaxFamilies_ = effectiveMaxFamilies_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse other) {
+        if (other == workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse.getDefaultInstance()) return this;
+        if (other.getMaxFamilies() != 0) {
+          setMaxFamilies(other.getMaxFamilies());
+        }
+        if (other.getDefaultMaxFamilies() != 0) {
+          setDefaultMaxFamilies(other.getDefaultMaxFamilies());
+        }
+        if (other.getEffectiveMaxFamilies() != 0) {
+          setEffectiveMaxFamilies(other.getEffectiveMaxFamilies());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 80: {
+                maxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 80
+              case 160: {
+                defaultMaxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
+              case 240: {
+                effectiveMaxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 240
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int maxFamilies_ ;
+      /**
+       * <pre>
+       * The limit set for everybody; 0 when none is set.
+       * </pre>
+       *
+       * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+       * @return The maxFamilies.
+       */
+      @java.lang.Override
+      public int getMaxFamilies() {
+        return maxFamilies_;
+      }
+      /**
+       * <pre>
+       * The limit set for everybody; 0 when none is set.
+       * </pre>
+       *
+       * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+       * @param value The maxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxFamilies(int value) {
+
+        maxFamilies_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The limit set for everybody; 0 when none is set.
+       * </pre>
+       *
+       * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        maxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int defaultMaxFamilies_ ;
+      /**
+       * <pre>
+       * What applies while none is set (the start-up setting of the service).
+       * </pre>
+       *
+       * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+       * @return The defaultMaxFamilies.
+       */
+      @java.lang.Override
+      public int getDefaultMaxFamilies() {
+        return defaultMaxFamilies_;
+      }
+      /**
+       * <pre>
+       * What applies while none is set (the start-up setting of the service).
+       * </pre>
+       *
+       * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+       * @param value The defaultMaxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDefaultMaxFamilies(int value) {
+
+        defaultMaxFamilies_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What applies while none is set (the start-up setting of the service).
+       * </pre>
+       *
+       * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDefaultMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        defaultMaxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int effectiveMaxFamilies_ ;
+      /**
+       * <pre>
+       * The limit in effect for a user without a limit of their own.
+       * </pre>
+       *
+       * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+       * @return The effectiveMaxFamilies.
+       */
+      @java.lang.Override
+      public int getEffectiveMaxFamilies() {
+        return effectiveMaxFamilies_;
+      }
+      /**
+       * <pre>
+       * The limit in effect for a user without a limit of their own.
+       * </pre>
+       *
+       * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+       * @param value The effectiveMaxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEffectiveMaxFamilies(int value) {
+
+        effectiveMaxFamilies_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The limit in effect for a user without a limit of their own.
+       * </pre>
+       *
+       * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEffectiveMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        effectiveMaxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.GetWorkspaceLimitsResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.GetWorkspaceLimitsResponse)
+    private static final workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetWorkspaceLimitsResponse>
+        PARSER = new com.google.protobuf.AbstractParser<GetWorkspaceLimitsResponse>() {
+      @java.lang.Override
+      public GetWorkspaceLimitsResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetWorkspaceLimitsResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetWorkspaceLimitsResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.GetWorkspaceLimitsResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SetWorkspaceLimitsRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.SetWorkspaceLimitsRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * 1 to 100; 0 removes the limit for everybody.
+     * </pre>
+     *
+     * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    int getMaxFamilies();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.SetWorkspaceLimitsRequest}
+   */
+  public static final class SetWorkspaceLimitsRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.SetWorkspaceLimitsRequest)
+      SetWorkspaceLimitsRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        SetWorkspaceLimitsRequest.class.getName());
+    }
+    // Use SetWorkspaceLimitsRequest.newBuilder() to construct.
+    private SetWorkspaceLimitsRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private SetWorkspaceLimitsRequest() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest.class, workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest.Builder.class);
+    }
+
+    public static final int MAX_FAMILIES_FIELD_NUMBER = 10;
+    private int maxFamilies_ = 0;
+    /**
+     * <pre>
+     * 1 to 100; 0 removes the limit for everybody.
+     * </pre>
+     *
+     * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    @java.lang.Override
+    public int getMaxFamilies() {
+      return maxFamilies_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (maxFamilies_ != 0) {
+        output.writeInt32(10, maxFamilies_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (maxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(10, maxFamilies_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest other = (workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest) obj;
+
+      if (getMaxFamilies()
+          != other.getMaxFamilies()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getMaxFamilies();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.SetWorkspaceLimitsRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.SetWorkspaceLimitsRequest)
+        workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest.class, workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        maxFamilies_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest build() {
+        workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest buildPartial() {
+        workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest result = new workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.maxFamilies_ = maxFamilies_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest other) {
+        if (other == workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest.getDefaultInstance()) return this;
+        if (other.getMaxFamilies() != 0) {
+          setMaxFamilies(other.getMaxFamilies());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 80: {
+                maxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 80
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int maxFamilies_ ;
+      /**
+       * <pre>
+       * 1 to 100; 0 removes the limit for everybody.
+       * </pre>
+       *
+       * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+       * @return The maxFamilies.
+       */
+      @java.lang.Override
+      public int getMaxFamilies() {
+        return maxFamilies_;
+      }
+      /**
+       * <pre>
+       * 1 to 100; 0 removes the limit for everybody.
+       * </pre>
+       *
+       * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+       * @param value The maxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxFamilies(int value) {
+
+        maxFamilies_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 to 100; 0 removes the limit for everybody.
+       * </pre>
+       *
+       * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        maxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.SetWorkspaceLimitsRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.SetWorkspaceLimitsRequest)
+    private static final workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SetWorkspaceLimitsRequest>
+        PARSER = new com.google.protobuf.AbstractParser<SetWorkspaceLimitsRequest>() {
+      @java.lang.Override
+      public SetWorkspaceLimitsRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<SetWorkspaceLimitsRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetWorkspaceLimitsRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SetWorkspaceLimitsResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.SetWorkspaceLimitsResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    int getMaxFamilies();
+
+    /**
+     * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+     * @return The defaultMaxFamilies.
+     */
+    int getDefaultMaxFamilies();
+
+    /**
+     * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+     * @return The effectiveMaxFamilies.
+     */
+    int getEffectiveMaxFamilies();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.SetWorkspaceLimitsResponse}
+   */
+  public static final class SetWorkspaceLimitsResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.SetWorkspaceLimitsResponse)
+      SetWorkspaceLimitsResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        SetWorkspaceLimitsResponse.class.getName());
+    }
+    // Use SetWorkspaceLimitsResponse.newBuilder() to construct.
+    private SetWorkspaceLimitsResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private SetWorkspaceLimitsResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse.class, workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse.Builder.class);
+    }
+
+    public static final int MAX_FAMILIES_FIELD_NUMBER = 10;
+    private int maxFamilies_ = 0;
+    /**
+     * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    @java.lang.Override
+    public int getMaxFamilies() {
+      return maxFamilies_;
+    }
+
+    public static final int DEFAULT_MAX_FAMILIES_FIELD_NUMBER = 20;
+    private int defaultMaxFamilies_ = 0;
+    /**
+     * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+     * @return The defaultMaxFamilies.
+     */
+    @java.lang.Override
+    public int getDefaultMaxFamilies() {
+      return defaultMaxFamilies_;
+    }
+
+    public static final int EFFECTIVE_MAX_FAMILIES_FIELD_NUMBER = 30;
+    private int effectiveMaxFamilies_ = 0;
+    /**
+     * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+     * @return The effectiveMaxFamilies.
+     */
+    @java.lang.Override
+    public int getEffectiveMaxFamilies() {
+      return effectiveMaxFamilies_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (maxFamilies_ != 0) {
+        output.writeInt32(10, maxFamilies_);
+      }
+      if (defaultMaxFamilies_ != 0) {
+        output.writeInt32(20, defaultMaxFamilies_);
+      }
+      if (effectiveMaxFamilies_ != 0) {
+        output.writeInt32(30, effectiveMaxFamilies_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (maxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(10, maxFamilies_);
+      }
+      if (defaultMaxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(20, defaultMaxFamilies_);
+      }
+      if (effectiveMaxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(30, effectiveMaxFamilies_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse other = (workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse) obj;
+
+      if (getMaxFamilies()
+          != other.getMaxFamilies()) return false;
+      if (getDefaultMaxFamilies()
+          != other.getDefaultMaxFamilies()) return false;
+      if (getEffectiveMaxFamilies()
+          != other.getEffectiveMaxFamilies()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getMaxFamilies();
+      hash = (37 * hash) + DEFAULT_MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getDefaultMaxFamilies();
+      hash = (37 * hash) + EFFECTIVE_MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getEffectiveMaxFamilies();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.SetWorkspaceLimitsResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.SetWorkspaceLimitsResponse)
+        workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse.class, workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        maxFamilies_ = 0;
+        defaultMaxFamilies_ = 0;
+        effectiveMaxFamilies_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetWorkspaceLimitsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse build() {
+        workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse buildPartial() {
+        workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse result = new workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.maxFamilies_ = maxFamilies_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.defaultMaxFamilies_ = defaultMaxFamilies_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.effectiveMaxFamilies_ = effectiveMaxFamilies_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse other) {
+        if (other == workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse.getDefaultInstance()) return this;
+        if (other.getMaxFamilies() != 0) {
+          setMaxFamilies(other.getMaxFamilies());
+        }
+        if (other.getDefaultMaxFamilies() != 0) {
+          setDefaultMaxFamilies(other.getDefaultMaxFamilies());
+        }
+        if (other.getEffectiveMaxFamilies() != 0) {
+          setEffectiveMaxFamilies(other.getEffectiveMaxFamilies());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 80: {
+                maxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 80
+              case 160: {
+                defaultMaxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
+              case 240: {
+                effectiveMaxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 240
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int maxFamilies_ ;
+      /**
+       * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+       * @return The maxFamilies.
+       */
+      @java.lang.Override
+      public int getMaxFamilies() {
+        return maxFamilies_;
+      }
+      /**
+       * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+       * @param value The maxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxFamilies(int value) {
+
+        maxFamilies_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 max_families = 10 [json_name = "maxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        maxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int defaultMaxFamilies_ ;
+      /**
+       * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+       * @return The defaultMaxFamilies.
+       */
+      @java.lang.Override
+      public int getDefaultMaxFamilies() {
+        return defaultMaxFamilies_;
+      }
+      /**
+       * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+       * @param value The defaultMaxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDefaultMaxFamilies(int value) {
+
+        defaultMaxFamilies_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 default_max_families = 20 [json_name = "defaultMaxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDefaultMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        defaultMaxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int effectiveMaxFamilies_ ;
+      /**
+       * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+       * @return The effectiveMaxFamilies.
+       */
+      @java.lang.Override
+      public int getEffectiveMaxFamilies() {
+        return effectiveMaxFamilies_;
+      }
+      /**
+       * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+       * @param value The effectiveMaxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEffectiveMaxFamilies(int value) {
+
+        effectiveMaxFamilies_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 effective_max_families = 30 [json_name = "effectiveMaxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEffectiveMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        effectiveMaxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.SetWorkspaceLimitsResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.SetWorkspaceLimitsResponse)
+    private static final workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SetWorkspaceLimitsResponse>
+        PARSER = new com.google.protobuf.AbstractParser<SetWorkspaceLimitsResponse>() {
+      @java.lang.Override
+      public SetWorkspaceLimitsResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<SetWorkspaceLimitsResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetWorkspaceLimitsResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.SetWorkspaceLimitsResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface UserLimitOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.UserLimit)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    java.lang.String getUserId();
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    com.google.protobuf.ByteString
+        getUserIdBytes();
+
+    /**
+     * <code>string email = 20 [json_name = "email"];</code>
+     * @return The email.
+     */
+    java.lang.String getEmail();
+    /**
+     * <code>string email = 20 [json_name = "email"];</code>
+     * @return The bytes for email.
+     */
+    com.google.protobuf.ByteString
+        getEmailBytes();
+
+    /**
+     * <code>string name = 30 [json_name = "name"];</code>
+     * @return The name.
+     */
+    java.lang.String getName();
+    /**
+     * <code>string name = 30 [json_name = "name"];</code>
+     * @return The bytes for name.
+     */
+    com.google.protobuf.ByteString
+        getNameBytes();
+
+    /**
+     * <pre>
+     * The limit set for this user; 0 when none.
+     * </pre>
+     *
+     * <code>int32 max_families = 40 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    int getMaxFamilies();
+
+    /**
+     * <pre>
+     * The family workspaces the user is in now.
+     * </pre>
+     *
+     * <code>int32 used = 50 [json_name = "used"];</code>
+     * @return The used.
+     */
+    int getUsed();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.UserLimit}
+   */
+  public static final class UserLimit extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.UserLimit)
+      UserLimitOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        UserLimit.class.getName());
+    }
+    // Use UserLimit.newBuilder() to construct.
+    private UserLimit(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private UserLimit() {
+      userId_ = "";
+      email_ = "";
+      name_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_UserLimit_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_UserLimit_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.UserLimit.class, workspace.v1.WorkspaceOuterClass.UserLimit.Builder.class);
+    }
+
+    public static final int USER_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object userId_ = "";
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    @java.lang.Override
+    public java.lang.String getUserId() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        userId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUserIdBytes() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        userId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int EMAIL_FIELD_NUMBER = 20;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object email_ = "";
+    /**
+     * <code>string email = 20 [json_name = "email"];</code>
+     * @return The email.
+     */
+    @java.lang.Override
+    public java.lang.String getEmail() {
+      java.lang.Object ref = email_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        email_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string email = 20 [json_name = "email"];</code>
+     * @return The bytes for email.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getEmailBytes() {
+      java.lang.Object ref = email_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        email_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int NAME_FIELD_NUMBER = 30;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object name_ = "";
+    /**
+     * <code>string name = 30 [json_name = "name"];</code>
+     * @return The name.
+     */
+    @java.lang.Override
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        name_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string name = 30 [json_name = "name"];</code>
+     * @return The bytes for name.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int MAX_FAMILIES_FIELD_NUMBER = 40;
+    private int maxFamilies_ = 0;
+    /**
+     * <pre>
+     * The limit set for this user; 0 when none.
+     * </pre>
+     *
+     * <code>int32 max_families = 40 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    @java.lang.Override
+    public int getMaxFamilies() {
+      return maxFamilies_;
+    }
+
+    public static final int USED_FIELD_NUMBER = 50;
+    private int used_ = 0;
+    /**
+     * <pre>
+     * The family workspaces the user is in now.
+     * </pre>
+     *
+     * <code>int32 used = 50 [json_name = "used"];</code>
+     * @return The used.
+     */
+    @java.lang.Override
+    public int getUsed() {
+      return used_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, userId_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(email_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 20, email_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 30, name_);
+      }
+      if (maxFamilies_ != 0) {
+        output.writeInt32(40, maxFamilies_);
+      }
+      if (used_ != 0) {
+        output.writeInt32(50, used_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, userId_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(email_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(20, email_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(30, name_);
+      }
+      if (maxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(40, maxFamilies_);
+      }
+      if (used_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(50, used_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.UserLimit)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.UserLimit other = (workspace.v1.WorkspaceOuterClass.UserLimit) obj;
+
+      if (!getUserId()
+          .equals(other.getUserId())) return false;
+      if (!getEmail()
+          .equals(other.getEmail())) return false;
+      if (!getName()
+          .equals(other.getName())) return false;
+      if (getMaxFamilies()
+          != other.getMaxFamilies()) return false;
+      if (getUsed()
+          != other.getUsed()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + USER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getUserId().hashCode();
+      hash = (37 * hash) + EMAIL_FIELD_NUMBER;
+      hash = (53 * hash) + getEmail().hashCode();
+      hash = (37 * hash) + NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getName().hashCode();
+      hash = (37 * hash) + MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getMaxFamilies();
+      hash = (37 * hash) + USED_FIELD_NUMBER;
+      hash = (53 * hash) + getUsed();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.UserLimit parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.UserLimit prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.UserLimit}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.UserLimit)
+        workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_UserLimit_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_UserLimit_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.UserLimit.class, workspace.v1.WorkspaceOuterClass.UserLimit.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.UserLimit.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        userId_ = "";
+        email_ = "";
+        name_ = "";
+        maxFamilies_ = 0;
+        used_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_UserLimit_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.UserLimit getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.UserLimit build() {
+        workspace.v1.WorkspaceOuterClass.UserLimit result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.UserLimit buildPartial() {
+        workspace.v1.WorkspaceOuterClass.UserLimit result = new workspace.v1.WorkspaceOuterClass.UserLimit(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.UserLimit result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.userId_ = userId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.email_ = email_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.name_ = name_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.maxFamilies_ = maxFamilies_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.used_ = used_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.UserLimit) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.UserLimit)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.UserLimit other) {
+        if (other == workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance()) return this;
+        if (!other.getUserId().isEmpty()) {
+          userId_ = other.userId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getEmail().isEmpty()) {
+          email_ = other.email_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (!other.getName().isEmpty()) {
+          name_ = other.name_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        if (other.getMaxFamilies() != 0) {
+          setMaxFamilies(other.getMaxFamilies());
+        }
+        if (other.getUsed() != 0) {
+          setUsed(other.getUsed());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                userId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 162: {
+                email_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 162
+              case 242: {
+                name_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 242
+              case 320: {
+                maxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 320
+              case 400: {
+                used_ = input.readInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 400
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object userId_ = "";
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The userId.
+       */
+      public java.lang.String getUserId() {
+        java.lang.Object ref = userId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          userId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The bytes for userId.
+       */
+      public com.google.protobuf.ByteString
+          getUserIdBytes() {
+        java.lang.Object ref = userId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          userId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUserId() {
+        userId_ = getDefaultInstance().getUserId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The bytes for userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object email_ = "";
+      /**
+       * <code>string email = 20 [json_name = "email"];</code>
+       * @return The email.
+       */
+      public java.lang.String getEmail() {
+        java.lang.Object ref = email_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          email_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string email = 20 [json_name = "email"];</code>
+       * @return The bytes for email.
+       */
+      public com.google.protobuf.ByteString
+          getEmailBytes() {
+        java.lang.Object ref = email_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          email_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string email = 20 [json_name = "email"];</code>
+       * @param value The email to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEmail(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        email_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string email = 20 [json_name = "email"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEmail() {
+        email_ = getDefaultInstance().getEmail();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string email = 20 [json_name = "email"];</code>
+       * @param value The bytes for email to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEmailBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        email_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object name_ = "";
+      /**
+       * <code>string name = 30 [json_name = "name"];</code>
+       * @return The name.
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          name_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string name = 30 [json_name = "name"];</code>
+       * @return The bytes for name.
+       */
+      public com.google.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string name = 30 [json_name = "name"];</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        name_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 30 [json_name = "name"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearName() {
+        name_ = getDefaultInstance().getName();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 30 [json_name = "name"];</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        name_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      private int maxFamilies_ ;
+      /**
+       * <pre>
+       * The limit set for this user; 0 when none.
+       * </pre>
+       *
+       * <code>int32 max_families = 40 [json_name = "maxFamilies"];</code>
+       * @return The maxFamilies.
+       */
+      @java.lang.Override
+      public int getMaxFamilies() {
+        return maxFamilies_;
+      }
+      /**
+       * <pre>
+       * The limit set for this user; 0 when none.
+       * </pre>
+       *
+       * <code>int32 max_families = 40 [json_name = "maxFamilies"];</code>
+       * @param value The maxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxFamilies(int value) {
+
+        maxFamilies_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The limit set for this user; 0 when none.
+       * </pre>
+       *
+       * <code>int32 max_families = 40 [json_name = "maxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        maxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int used_ ;
+      /**
+       * <pre>
+       * The family workspaces the user is in now.
+       * </pre>
+       *
+       * <code>int32 used = 50 [json_name = "used"];</code>
+       * @return The used.
+       */
+      @java.lang.Override
+      public int getUsed() {
+        return used_;
+      }
+      /**
+       * <pre>
+       * The family workspaces the user is in now.
+       * </pre>
+       *
+       * <code>int32 used = 50 [json_name = "used"];</code>
+       * @param value The used to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUsed(int value) {
+
+        used_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The family workspaces the user is in now.
+       * </pre>
+       *
+       * <code>int32 used = 50 [json_name = "used"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUsed() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        used_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.UserLimit)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.UserLimit)
+    private static final workspace.v1.WorkspaceOuterClass.UserLimit DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.UserLimit();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.UserLimit getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<UserLimit>
+        PARSER = new com.google.protobuf.AbstractParser<UserLimit>() {
+      @java.lang.Override
+      public UserLimit parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<UserLimit> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UserLimit> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.UserLimit getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ListUserLimitsRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.ListUserLimitsRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>int32 page_size = 10 [json_name = "pageSize"];</code>
+     * @return The pageSize.
+     */
+    int getPageSize();
+
+    /**
+     * <code>string page_token = 20 [json_name = "pageToken"];</code>
+     * @return The pageToken.
+     */
+    java.lang.String getPageToken();
+    /**
+     * <code>string page_token = 20 [json_name = "pageToken"];</code>
+     * @return The bytes for pageToken.
+     */
+    com.google.protobuf.ByteString
+        getPageTokenBytes();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.ListUserLimitsRequest}
+   */
+  public static final class ListUserLimitsRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.ListUserLimitsRequest)
+      ListUserLimitsRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ListUserLimitsRequest.class.getName());
+    }
+    // Use ListUserLimitsRequest.newBuilder() to construct.
+    private ListUserLimitsRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ListUserLimitsRequest() {
+      pageToken_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest.class, workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest.Builder.class);
+    }
+
+    public static final int PAGE_SIZE_FIELD_NUMBER = 10;
+    private int pageSize_ = 0;
+    /**
+     * <code>int32 page_size = 10 [json_name = "pageSize"];</code>
+     * @return The pageSize.
+     */
+    @java.lang.Override
+    public int getPageSize() {
+      return pageSize_;
+    }
+
+    public static final int PAGE_TOKEN_FIELD_NUMBER = 20;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object pageToken_ = "";
+    /**
+     * <code>string page_token = 20 [json_name = "pageToken"];</code>
+     * @return The pageToken.
+     */
+    @java.lang.Override
+    public java.lang.String getPageToken() {
+      java.lang.Object ref = pageToken_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        pageToken_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string page_token = 20 [json_name = "pageToken"];</code>
+     * @return The bytes for pageToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getPageTokenBytes() {
+      java.lang.Object ref = pageToken_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        pageToken_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (pageSize_ != 0) {
+        output.writeInt32(10, pageSize_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(pageToken_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 20, pageToken_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (pageSize_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(10, pageSize_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(pageToken_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(20, pageToken_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest other = (workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest) obj;
+
+      if (getPageSize()
+          != other.getPageSize()) return false;
+      if (!getPageToken()
+          .equals(other.getPageToken())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + PAGE_SIZE_FIELD_NUMBER;
+      hash = (53 * hash) + getPageSize();
+      hash = (37 * hash) + PAGE_TOKEN_FIELD_NUMBER;
+      hash = (53 * hash) + getPageToken().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.ListUserLimitsRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.ListUserLimitsRequest)
+        workspace.v1.WorkspaceOuterClass.ListUserLimitsRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest.class, workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        pageSize_ = 0;
+        pageToken_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest build() {
+        workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest buildPartial() {
+        workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest result = new workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.pageSize_ = pageSize_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.pageToken_ = pageToken_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest other) {
+        if (other == workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest.getDefaultInstance()) return this;
+        if (other.getPageSize() != 0) {
+          setPageSize(other.getPageSize());
+        }
+        if (!other.getPageToken().isEmpty()) {
+          pageToken_ = other.pageToken_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 80: {
+                pageSize_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 80
+              case 162: {
+                pageToken_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 162
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int pageSize_ ;
+      /**
+       * <code>int32 page_size = 10 [json_name = "pageSize"];</code>
+       * @return The pageSize.
+       */
+      @java.lang.Override
+      public int getPageSize() {
+        return pageSize_;
+      }
+      /**
+       * <code>int32 page_size = 10 [json_name = "pageSize"];</code>
+       * @param value The pageSize to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPageSize(int value) {
+
+        pageSize_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 page_size = 10 [json_name = "pageSize"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPageSize() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        pageSize_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object pageToken_ = "";
+      /**
+       * <code>string page_token = 20 [json_name = "pageToken"];</code>
+       * @return The pageToken.
+       */
+      public java.lang.String getPageToken() {
+        java.lang.Object ref = pageToken_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          pageToken_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string page_token = 20 [json_name = "pageToken"];</code>
+       * @return The bytes for pageToken.
+       */
+      public com.google.protobuf.ByteString
+          getPageTokenBytes() {
+        java.lang.Object ref = pageToken_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          pageToken_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string page_token = 20 [json_name = "pageToken"];</code>
+       * @param value The pageToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPageToken(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        pageToken_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string page_token = 20 [json_name = "pageToken"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPageToken() {
+        pageToken_ = getDefaultInstance().getPageToken();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string page_token = 20 [json_name = "pageToken"];</code>
+       * @param value The bytes for pageToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPageTokenBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        pageToken_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.ListUserLimitsRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.ListUserLimitsRequest)
+    private static final workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ListUserLimitsRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ListUserLimitsRequest>() {
+      @java.lang.Override
+      public ListUserLimitsRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ListUserLimitsRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ListUserLimitsRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.ListUserLimitsRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ListUserLimitsResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.ListUserLimitsResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    java.util.List<workspace.v1.WorkspaceOuterClass.UserLimit> 
+        getLimitsList();
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    workspace.v1.WorkspaceOuterClass.UserLimit getLimits(int index);
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    int getLimitsCount();
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    java.util.List<? extends workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder> 
+        getLimitsOrBuilderList();
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder getLimitsOrBuilder(
+        int index);
+
+    /**
+     * <code>string next_page_token = 20 [json_name = "nextPageToken"];</code>
+     * @return The nextPageToken.
+     */
+    java.lang.String getNextPageToken();
+    /**
+     * <code>string next_page_token = 20 [json_name = "nextPageToken"];</code>
+     * @return The bytes for nextPageToken.
+     */
+    com.google.protobuf.ByteString
+        getNextPageTokenBytes();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.ListUserLimitsResponse}
+   */
+  public static final class ListUserLimitsResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.ListUserLimitsResponse)
+      ListUserLimitsResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ListUserLimitsResponse.class.getName());
+    }
+    // Use ListUserLimitsResponse.newBuilder() to construct.
+    private ListUserLimitsResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ListUserLimitsResponse() {
+      limits_ = java.util.Collections.emptyList();
+      nextPageToken_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse.class, workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse.Builder.class);
+    }
+
+    public static final int LIMITS_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private java.util.List<workspace.v1.WorkspaceOuterClass.UserLimit> limits_;
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<workspace.v1.WorkspaceOuterClass.UserLimit> getLimitsList() {
+      return limits_;
+    }
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder> 
+        getLimitsOrBuilderList() {
+      return limits_;
+    }
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    @java.lang.Override
+    public int getLimitsCount() {
+      return limits_.size();
+    }
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.UserLimit getLimits(int index) {
+      return limits_.get(index);
+    }
+    /**
+     * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+     */
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder getLimitsOrBuilder(
+        int index) {
+      return limits_.get(index);
+    }
+
+    public static final int NEXT_PAGE_TOKEN_FIELD_NUMBER = 20;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object nextPageToken_ = "";
+    /**
+     * <code>string next_page_token = 20 [json_name = "nextPageToken"];</code>
+     * @return The nextPageToken.
+     */
+    @java.lang.Override
+    public java.lang.String getNextPageToken() {
+      java.lang.Object ref = nextPageToken_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        nextPageToken_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string next_page_token = 20 [json_name = "nextPageToken"];</code>
+     * @return The bytes for nextPageToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getNextPageTokenBytes() {
+      java.lang.Object ref = nextPageToken_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        nextPageToken_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < limits_.size(); i++) {
+        output.writeMessage(10, limits_.get(i));
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(nextPageToken_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 20, nextPageToken_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < limits_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(10, limits_.get(i));
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(nextPageToken_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(20, nextPageToken_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse other = (workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse) obj;
+
+      if (!getLimitsList()
+          .equals(other.getLimitsList())) return false;
+      if (!getNextPageToken()
+          .equals(other.getNextPageToken())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getLimitsCount() > 0) {
+        hash = (37 * hash) + LIMITS_FIELD_NUMBER;
+        hash = (53 * hash) + getLimitsList().hashCode();
+      }
+      hash = (37 * hash) + NEXT_PAGE_TOKEN_FIELD_NUMBER;
+      hash = (53 * hash) + getNextPageToken().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.ListUserLimitsResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.ListUserLimitsResponse)
+        workspace.v1.WorkspaceOuterClass.ListUserLimitsResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse.class, workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (limitsBuilder_ == null) {
+          limits_ = java.util.Collections.emptyList();
+        } else {
+          limits_ = null;
+          limitsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        nextPageToken_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ListUserLimitsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse build() {
+        workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse buildPartial() {
+        workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse result = new workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse result) {
+        if (limitsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            limits_ = java.util.Collections.unmodifiableList(limits_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.limits_ = limits_;
+        } else {
+          result.limits_ = limitsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.nextPageToken_ = nextPageToken_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse other) {
+        if (other == workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse.getDefaultInstance()) return this;
+        if (limitsBuilder_ == null) {
+          if (!other.limits_.isEmpty()) {
+            if (limits_.isEmpty()) {
+              limits_ = other.limits_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureLimitsIsMutable();
+              limits_.addAll(other.limits_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.limits_.isEmpty()) {
+            if (limitsBuilder_.isEmpty()) {
+              limitsBuilder_.dispose();
+              limitsBuilder_ = null;
+              limits_ = other.limits_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              limitsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getLimitsFieldBuilder() : null;
+            } else {
+              limitsBuilder_.addAllMessages(other.limits_);
+            }
+          }
+        }
+        if (!other.getNextPageToken().isEmpty()) {
+          nextPageToken_ = other.nextPageToken_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                workspace.v1.WorkspaceOuterClass.UserLimit m =
+                    input.readMessage(
+                        workspace.v1.WorkspaceOuterClass.UserLimit.parser(),
+                        extensionRegistry);
+                if (limitsBuilder_ == null) {
+                  ensureLimitsIsMutable();
+                  limits_.add(m);
+                } else {
+                  limitsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 82
+              case 162: {
+                nextPageToken_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 162
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<workspace.v1.WorkspaceOuterClass.UserLimit> limits_ =
+        java.util.Collections.emptyList();
+      private void ensureLimitsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          limits_ = new java.util.ArrayList<workspace.v1.WorkspaceOuterClass.UserLimit>(limits_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          workspace.v1.WorkspaceOuterClass.UserLimit, workspace.v1.WorkspaceOuterClass.UserLimit.Builder, workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder> limitsBuilder_;
+
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public java.util.List<workspace.v1.WorkspaceOuterClass.UserLimit> getLimitsList() {
+        if (limitsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(limits_);
+        } else {
+          return limitsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public int getLimitsCount() {
+        if (limitsBuilder_ == null) {
+          return limits_.size();
+        } else {
+          return limitsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimit getLimits(int index) {
+        if (limitsBuilder_ == null) {
+          return limits_.get(index);
+        } else {
+          return limitsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public Builder setLimits(
+          int index, workspace.v1.WorkspaceOuterClass.UserLimit value) {
+        if (limitsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureLimitsIsMutable();
+          limits_.set(index, value);
+          onChanged();
+        } else {
+          limitsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public Builder setLimits(
+          int index, workspace.v1.WorkspaceOuterClass.UserLimit.Builder builderForValue) {
+        if (limitsBuilder_ == null) {
+          ensureLimitsIsMutable();
+          limits_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          limitsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public Builder addLimits(workspace.v1.WorkspaceOuterClass.UserLimit value) {
+        if (limitsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureLimitsIsMutable();
+          limits_.add(value);
+          onChanged();
+        } else {
+          limitsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public Builder addLimits(
+          int index, workspace.v1.WorkspaceOuterClass.UserLimit value) {
+        if (limitsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureLimitsIsMutable();
+          limits_.add(index, value);
+          onChanged();
+        } else {
+          limitsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public Builder addLimits(
+          workspace.v1.WorkspaceOuterClass.UserLimit.Builder builderForValue) {
+        if (limitsBuilder_ == null) {
+          ensureLimitsIsMutable();
+          limits_.add(builderForValue.build());
+          onChanged();
+        } else {
+          limitsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public Builder addLimits(
+          int index, workspace.v1.WorkspaceOuterClass.UserLimit.Builder builderForValue) {
+        if (limitsBuilder_ == null) {
+          ensureLimitsIsMutable();
+          limits_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          limitsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public Builder addAllLimits(
+          java.lang.Iterable<? extends workspace.v1.WorkspaceOuterClass.UserLimit> values) {
+        if (limitsBuilder_ == null) {
+          ensureLimitsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, limits_);
+          onChanged();
+        } else {
+          limitsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public Builder clearLimits() {
+        if (limitsBuilder_ == null) {
+          limits_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          limitsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public Builder removeLimits(int index) {
+        if (limitsBuilder_ == null) {
+          ensureLimitsIsMutable();
+          limits_.remove(index);
+          onChanged();
+        } else {
+          limitsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimit.Builder getLimitsBuilder(
+          int index) {
+        return getLimitsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder getLimitsOrBuilder(
+          int index) {
+        if (limitsBuilder_ == null) {
+          return limits_.get(index);  } else {
+          return limitsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public java.util.List<? extends workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder> 
+           getLimitsOrBuilderList() {
+        if (limitsBuilder_ != null) {
+          return limitsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(limits_);
+        }
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimit.Builder addLimitsBuilder() {
+        return getLimitsFieldBuilder().addBuilder(
+            workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimit.Builder addLimitsBuilder(
+          int index) {
+        return getLimitsFieldBuilder().addBuilder(
+            index, workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .workspace.v1.UserLimit limits = 10 [json_name = "limits"];</code>
+       */
+      public java.util.List<workspace.v1.WorkspaceOuterClass.UserLimit.Builder> 
+           getLimitsBuilderList() {
+        return getLimitsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          workspace.v1.WorkspaceOuterClass.UserLimit, workspace.v1.WorkspaceOuterClass.UserLimit.Builder, workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder> 
+          getLimitsFieldBuilder() {
+        if (limitsBuilder_ == null) {
+          limitsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              workspace.v1.WorkspaceOuterClass.UserLimit, workspace.v1.WorkspaceOuterClass.UserLimit.Builder, workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder>(
+                  limits_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          limits_ = null;
+        }
+        return limitsBuilder_;
+      }
+
+      private java.lang.Object nextPageToken_ = "";
+      /**
+       * <code>string next_page_token = 20 [json_name = "nextPageToken"];</code>
+       * @return The nextPageToken.
+       */
+      public java.lang.String getNextPageToken() {
+        java.lang.Object ref = nextPageToken_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          nextPageToken_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string next_page_token = 20 [json_name = "nextPageToken"];</code>
+       * @return The bytes for nextPageToken.
+       */
+      public com.google.protobuf.ByteString
+          getNextPageTokenBytes() {
+        java.lang.Object ref = nextPageToken_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          nextPageToken_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string next_page_token = 20 [json_name = "nextPageToken"];</code>
+       * @param value The nextPageToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNextPageToken(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        nextPageToken_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string next_page_token = 20 [json_name = "nextPageToken"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearNextPageToken() {
+        nextPageToken_ = getDefaultInstance().getNextPageToken();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string next_page_token = 20 [json_name = "nextPageToken"];</code>
+       * @param value The bytes for nextPageToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNextPageTokenBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        nextPageToken_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.ListUserLimitsResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.ListUserLimitsResponse)
+    private static final workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ListUserLimitsResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ListUserLimitsResponse>() {
+      @java.lang.Override
+      public ListUserLimitsResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ListUserLimitsResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ListUserLimitsResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.ListUserLimitsResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GetUserLimitRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.GetUserLimitRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    java.lang.String getUserId();
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    com.google.protobuf.ByteString
+        getUserIdBytes();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.GetUserLimitRequest}
+   */
+  public static final class GetUserLimitRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.GetUserLimitRequest)
+      GetUserLimitRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        GetUserLimitRequest.class.getName());
+    }
+    // Use GetUserLimitRequest.newBuilder() to construct.
+    private GetUserLimitRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetUserLimitRequest() {
+      userId_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.GetUserLimitRequest.class, workspace.v1.WorkspaceOuterClass.GetUserLimitRequest.Builder.class);
+    }
+
+    public static final int USER_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object userId_ = "";
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    @java.lang.Override
+    public java.lang.String getUserId() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        userId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUserIdBytes() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        userId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, userId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, userId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.GetUserLimitRequest)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.GetUserLimitRequest other = (workspace.v1.WorkspaceOuterClass.GetUserLimitRequest) obj;
+
+      if (!getUserId()
+          .equals(other.getUserId())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + USER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getUserId().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.GetUserLimitRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.GetUserLimitRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.GetUserLimitRequest)
+        workspace.v1.WorkspaceOuterClass.GetUserLimitRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.GetUserLimitRequest.class, workspace.v1.WorkspaceOuterClass.GetUserLimitRequest.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.GetUserLimitRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        userId_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetUserLimitRequest getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.GetUserLimitRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetUserLimitRequest build() {
+        workspace.v1.WorkspaceOuterClass.GetUserLimitRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetUserLimitRequest buildPartial() {
+        workspace.v1.WorkspaceOuterClass.GetUserLimitRequest result = new workspace.v1.WorkspaceOuterClass.GetUserLimitRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.GetUserLimitRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.userId_ = userId_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.GetUserLimitRequest) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.GetUserLimitRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.GetUserLimitRequest other) {
+        if (other == workspace.v1.WorkspaceOuterClass.GetUserLimitRequest.getDefaultInstance()) return this;
+        if (!other.getUserId().isEmpty()) {
+          userId_ = other.userId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                userId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object userId_ = "";
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The userId.
+       */
+      public java.lang.String getUserId() {
+        java.lang.Object ref = userId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          userId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The bytes for userId.
+       */
+      public com.google.protobuf.ByteString
+          getUserIdBytes() {
+        java.lang.Object ref = userId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          userId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUserId() {
+        userId_ = getDefaultInstance().getUserId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The bytes for userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.GetUserLimitRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.GetUserLimitRequest)
+    private static final workspace.v1.WorkspaceOuterClass.GetUserLimitRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.GetUserLimitRequest();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetUserLimitRequest>
+        PARSER = new com.google.protobuf.AbstractParser<GetUserLimitRequest>() {
+      @java.lang.Override
+      public GetUserLimitRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetUserLimitRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetUserLimitRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.GetUserLimitRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GetUserLimitResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.GetUserLimitResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     * @return Whether the limit field is set.
+     */
+    boolean hasLimit();
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     * @return The limit.
+     */
+    workspace.v1.WorkspaceOuterClass.UserLimit getLimit();
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     */
+    workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder getLimitOrBuilder();
+
+    /**
+     * <pre>
+     * The limit in effect: the one of the user, else the one for everybody, else the start-up setting.
+     * </pre>
+     *
+     * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+     * @return The effectiveMaxFamilies.
+     */
+    int getEffectiveMaxFamilies();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.GetUserLimitResponse}
+   */
+  public static final class GetUserLimitResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.GetUserLimitResponse)
+      GetUserLimitResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        GetUserLimitResponse.class.getName());
+    }
+    // Use GetUserLimitResponse.newBuilder() to construct.
+    private GetUserLimitResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetUserLimitResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.GetUserLimitResponse.class, workspace.v1.WorkspaceOuterClass.GetUserLimitResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int LIMIT_FIELD_NUMBER = 10;
+    private workspace.v1.WorkspaceOuterClass.UserLimit limit_;
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     * @return Whether the limit field is set.
+     */
+    @java.lang.Override
+    public boolean hasLimit() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     * @return The limit.
+     */
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.UserLimit getLimit() {
+      return limit_ == null ? workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance() : limit_;
+    }
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     */
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder getLimitOrBuilder() {
+      return limit_ == null ? workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance() : limit_;
+    }
+
+    public static final int EFFECTIVE_MAX_FAMILIES_FIELD_NUMBER = 20;
+    private int effectiveMaxFamilies_ = 0;
+    /**
+     * <pre>
+     * The limit in effect: the one of the user, else the one for everybody, else the start-up setting.
+     * </pre>
+     *
+     * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+     * @return The effectiveMaxFamilies.
+     */
+    @java.lang.Override
+    public int getEffectiveMaxFamilies() {
+      return effectiveMaxFamilies_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(10, getLimit());
+      }
+      if (effectiveMaxFamilies_ != 0) {
+        output.writeInt32(20, effectiveMaxFamilies_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(10, getLimit());
+      }
+      if (effectiveMaxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(20, effectiveMaxFamilies_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.GetUserLimitResponse)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.GetUserLimitResponse other = (workspace.v1.WorkspaceOuterClass.GetUserLimitResponse) obj;
+
+      if (hasLimit() != other.hasLimit()) return false;
+      if (hasLimit()) {
+        if (!getLimit()
+            .equals(other.getLimit())) return false;
+      }
+      if (getEffectiveMaxFamilies()
+          != other.getEffectiveMaxFamilies()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasLimit()) {
+        hash = (37 * hash) + LIMIT_FIELD_NUMBER;
+        hash = (53 * hash) + getLimit().hashCode();
+      }
+      hash = (37 * hash) + EFFECTIVE_MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getEffectiveMaxFamilies();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.GetUserLimitResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.GetUserLimitResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.GetUserLimitResponse)
+        workspace.v1.WorkspaceOuterClass.GetUserLimitResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.GetUserLimitResponse.class, workspace.v1.WorkspaceOuterClass.GetUserLimitResponse.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.GetUserLimitResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage
+                .alwaysUseFieldBuilders) {
+          getLimitFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        limit_ = null;
+        if (limitBuilder_ != null) {
+          limitBuilder_.dispose();
+          limitBuilder_ = null;
+        }
+        effectiveMaxFamilies_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_GetUserLimitResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetUserLimitResponse getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.GetUserLimitResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetUserLimitResponse build() {
+        workspace.v1.WorkspaceOuterClass.GetUserLimitResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.GetUserLimitResponse buildPartial() {
+        workspace.v1.WorkspaceOuterClass.GetUserLimitResponse result = new workspace.v1.WorkspaceOuterClass.GetUserLimitResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.GetUserLimitResponse result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.limit_ = limitBuilder_ == null
+              ? limit_
+              : limitBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.effectiveMaxFamilies_ = effectiveMaxFamilies_;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.GetUserLimitResponse) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.GetUserLimitResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.GetUserLimitResponse other) {
+        if (other == workspace.v1.WorkspaceOuterClass.GetUserLimitResponse.getDefaultInstance()) return this;
+        if (other.hasLimit()) {
+          mergeLimit(other.getLimit());
+        }
+        if (other.getEffectiveMaxFamilies() != 0) {
+          setEffectiveMaxFamilies(other.getEffectiveMaxFamilies());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                input.readMessage(
+                    getLimitFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 160: {
+                effectiveMaxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private workspace.v1.WorkspaceOuterClass.UserLimit limit_;
+      private com.google.protobuf.SingleFieldBuilder<
+          workspace.v1.WorkspaceOuterClass.UserLimit, workspace.v1.WorkspaceOuterClass.UserLimit.Builder, workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder> limitBuilder_;
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       * @return Whether the limit field is set.
+       */
+      public boolean hasLimit() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       * @return The limit.
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimit getLimit() {
+        if (limitBuilder_ == null) {
+          return limit_ == null ? workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance() : limit_;
+        } else {
+          return limitBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public Builder setLimit(workspace.v1.WorkspaceOuterClass.UserLimit value) {
+        if (limitBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          limit_ = value;
+        } else {
+          limitBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public Builder setLimit(
+          workspace.v1.WorkspaceOuterClass.UserLimit.Builder builderForValue) {
+        if (limitBuilder_ == null) {
+          limit_ = builderForValue.build();
+        } else {
+          limitBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public Builder mergeLimit(workspace.v1.WorkspaceOuterClass.UserLimit value) {
+        if (limitBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0) &&
+            limit_ != null &&
+            limit_ != workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance()) {
+            getLimitBuilder().mergeFrom(value);
+          } else {
+            limit_ = value;
+          }
+        } else {
+          limitBuilder_.mergeFrom(value);
+        }
+        if (limit_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public Builder clearLimit() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        limit_ = null;
+        if (limitBuilder_ != null) {
+          limitBuilder_.dispose();
+          limitBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimit.Builder getLimitBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getLimitFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder getLimitOrBuilder() {
+        if (limitBuilder_ != null) {
+          return limitBuilder_.getMessageOrBuilder();
+        } else {
+          return limit_ == null ?
+              workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance() : limit_;
+        }
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          workspace.v1.WorkspaceOuterClass.UserLimit, workspace.v1.WorkspaceOuterClass.UserLimit.Builder, workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder> 
+          getLimitFieldBuilder() {
+        if (limitBuilder_ == null) {
+          limitBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              workspace.v1.WorkspaceOuterClass.UserLimit, workspace.v1.WorkspaceOuterClass.UserLimit.Builder, workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder>(
+                  getLimit(),
+                  getParentForChildren(),
+                  isClean());
+          limit_ = null;
+        }
+        return limitBuilder_;
+      }
+
+      private int effectiveMaxFamilies_ ;
+      /**
+       * <pre>
+       * The limit in effect: the one of the user, else the one for everybody, else the start-up setting.
+       * </pre>
+       *
+       * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+       * @return The effectiveMaxFamilies.
+       */
+      @java.lang.Override
+      public int getEffectiveMaxFamilies() {
+        return effectiveMaxFamilies_;
+      }
+      /**
+       * <pre>
+       * The limit in effect: the one of the user, else the one for everybody, else the start-up setting.
+       * </pre>
+       *
+       * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+       * @param value The effectiveMaxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEffectiveMaxFamilies(int value) {
+
+        effectiveMaxFamilies_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The limit in effect: the one of the user, else the one for everybody, else the start-up setting.
+       * </pre>
+       *
+       * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEffectiveMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        effectiveMaxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.GetUserLimitResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.GetUserLimitResponse)
+    private static final workspace.v1.WorkspaceOuterClass.GetUserLimitResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.GetUserLimitResponse();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.GetUserLimitResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetUserLimitResponse>
+        PARSER = new com.google.protobuf.AbstractParser<GetUserLimitResponse>() {
+      @java.lang.Override
+      public GetUserLimitResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetUserLimitResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetUserLimitResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.GetUserLimitResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SetUserLimitRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.SetUserLimitRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    java.lang.String getUserId();
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    com.google.protobuf.ByteString
+        getUserIdBytes();
+
+    /**
+     * <pre>
+     * 1 to 100; 0 removes the limit of this user.
+     * </pre>
+     *
+     * <code>int32 max_families = 20 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    int getMaxFamilies();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.SetUserLimitRequest}
+   */
+  public static final class SetUserLimitRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.SetUserLimitRequest)
+      SetUserLimitRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        SetUserLimitRequest.class.getName());
+    }
+    // Use SetUserLimitRequest.newBuilder() to construct.
+    private SetUserLimitRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private SetUserLimitRequest() {
+      userId_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.SetUserLimitRequest.class, workspace.v1.WorkspaceOuterClass.SetUserLimitRequest.Builder.class);
+    }
+
+    public static final int USER_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object userId_ = "";
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    @java.lang.Override
+    public java.lang.String getUserId() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        userId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUserIdBytes() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        userId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int MAX_FAMILIES_FIELD_NUMBER = 20;
+    private int maxFamilies_ = 0;
+    /**
+     * <pre>
+     * 1 to 100; 0 removes the limit of this user.
+     * </pre>
+     *
+     * <code>int32 max_families = 20 [json_name = "maxFamilies"];</code>
+     * @return The maxFamilies.
+     */
+    @java.lang.Override
+    public int getMaxFamilies() {
+      return maxFamilies_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, userId_);
+      }
+      if (maxFamilies_ != 0) {
+        output.writeInt32(20, maxFamilies_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, userId_);
+      }
+      if (maxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(20, maxFamilies_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.SetUserLimitRequest)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.SetUserLimitRequest other = (workspace.v1.WorkspaceOuterClass.SetUserLimitRequest) obj;
+
+      if (!getUserId()
+          .equals(other.getUserId())) return false;
+      if (getMaxFamilies()
+          != other.getMaxFamilies()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + USER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getUserId().hashCode();
+      hash = (37 * hash) + MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getMaxFamilies();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.SetUserLimitRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.SetUserLimitRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.SetUserLimitRequest)
+        workspace.v1.WorkspaceOuterClass.SetUserLimitRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.SetUserLimitRequest.class, workspace.v1.WorkspaceOuterClass.SetUserLimitRequest.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.SetUserLimitRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        userId_ = "";
+        maxFamilies_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetUserLimitRequest getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.SetUserLimitRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetUserLimitRequest build() {
+        workspace.v1.WorkspaceOuterClass.SetUserLimitRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetUserLimitRequest buildPartial() {
+        workspace.v1.WorkspaceOuterClass.SetUserLimitRequest result = new workspace.v1.WorkspaceOuterClass.SetUserLimitRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.SetUserLimitRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.userId_ = userId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.maxFamilies_ = maxFamilies_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.SetUserLimitRequest) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.SetUserLimitRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.SetUserLimitRequest other) {
+        if (other == workspace.v1.WorkspaceOuterClass.SetUserLimitRequest.getDefaultInstance()) return this;
+        if (!other.getUserId().isEmpty()) {
+          userId_ = other.userId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (other.getMaxFamilies() != 0) {
+          setMaxFamilies(other.getMaxFamilies());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                userId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 160: {
+                maxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object userId_ = "";
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The userId.
+       */
+      public java.lang.String getUserId() {
+        java.lang.Object ref = userId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          userId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The bytes for userId.
+       */
+      public com.google.protobuf.ByteString
+          getUserIdBytes() {
+        java.lang.Object ref = userId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          userId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUserId() {
+        userId_ = getDefaultInstance().getUserId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The bytes for userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private int maxFamilies_ ;
+      /**
+       * <pre>
+       * 1 to 100; 0 removes the limit of this user.
+       * </pre>
+       *
+       * <code>int32 max_families = 20 [json_name = "maxFamilies"];</code>
+       * @return The maxFamilies.
+       */
+      @java.lang.Override
+      public int getMaxFamilies() {
+        return maxFamilies_;
+      }
+      /**
+       * <pre>
+       * 1 to 100; 0 removes the limit of this user.
+       * </pre>
+       *
+       * <code>int32 max_families = 20 [json_name = "maxFamilies"];</code>
+       * @param value The maxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxFamilies(int value) {
+
+        maxFamilies_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 to 100; 0 removes the limit of this user.
+       * </pre>
+       *
+       * <code>int32 max_families = 20 [json_name = "maxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        maxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.SetUserLimitRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.SetUserLimitRequest)
+    private static final workspace.v1.WorkspaceOuterClass.SetUserLimitRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.SetUserLimitRequest();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SetUserLimitRequest>
+        PARSER = new com.google.protobuf.AbstractParser<SetUserLimitRequest>() {
+      @java.lang.Override
+      public SetUserLimitRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<SetUserLimitRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetUserLimitRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.SetUserLimitRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SetUserLimitResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.SetUserLimitResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     * @return Whether the limit field is set.
+     */
+    boolean hasLimit();
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     * @return The limit.
+     */
+    workspace.v1.WorkspaceOuterClass.UserLimit getLimit();
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     */
+    workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder getLimitOrBuilder();
+
+    /**
+     * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+     * @return The effectiveMaxFamilies.
+     */
+    int getEffectiveMaxFamilies();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.SetUserLimitResponse}
+   */
+  public static final class SetUserLimitResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.SetUserLimitResponse)
+      SetUserLimitResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        SetUserLimitResponse.class.getName());
+    }
+    // Use SetUserLimitResponse.newBuilder() to construct.
+    private SetUserLimitResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private SetUserLimitResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.SetUserLimitResponse.class, workspace.v1.WorkspaceOuterClass.SetUserLimitResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int LIMIT_FIELD_NUMBER = 10;
+    private workspace.v1.WorkspaceOuterClass.UserLimit limit_;
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     * @return Whether the limit field is set.
+     */
+    @java.lang.Override
+    public boolean hasLimit() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     * @return The limit.
+     */
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.UserLimit getLimit() {
+      return limit_ == null ? workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance() : limit_;
+    }
+    /**
+     * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+     */
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder getLimitOrBuilder() {
+      return limit_ == null ? workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance() : limit_;
+    }
+
+    public static final int EFFECTIVE_MAX_FAMILIES_FIELD_NUMBER = 20;
+    private int effectiveMaxFamilies_ = 0;
+    /**
+     * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+     * @return The effectiveMaxFamilies.
+     */
+    @java.lang.Override
+    public int getEffectiveMaxFamilies() {
+      return effectiveMaxFamilies_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(10, getLimit());
+      }
+      if (effectiveMaxFamilies_ != 0) {
+        output.writeInt32(20, effectiveMaxFamilies_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(10, getLimit());
+      }
+      if (effectiveMaxFamilies_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(20, effectiveMaxFamilies_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.SetUserLimitResponse)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.SetUserLimitResponse other = (workspace.v1.WorkspaceOuterClass.SetUserLimitResponse) obj;
+
+      if (hasLimit() != other.hasLimit()) return false;
+      if (hasLimit()) {
+        if (!getLimit()
+            .equals(other.getLimit())) return false;
+      }
+      if (getEffectiveMaxFamilies()
+          != other.getEffectiveMaxFamilies()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasLimit()) {
+        hash = (37 * hash) + LIMIT_FIELD_NUMBER;
+        hash = (53 * hash) + getLimit().hashCode();
+      }
+      hash = (37 * hash) + EFFECTIVE_MAX_FAMILIES_FIELD_NUMBER;
+      hash = (53 * hash) + getEffectiveMaxFamilies();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.SetUserLimitResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.SetUserLimitResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.SetUserLimitResponse)
+        workspace.v1.WorkspaceOuterClass.SetUserLimitResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.SetUserLimitResponse.class, workspace.v1.WorkspaceOuterClass.SetUserLimitResponse.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.SetUserLimitResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage
+                .alwaysUseFieldBuilders) {
+          getLimitFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        limit_ = null;
+        if (limitBuilder_ != null) {
+          limitBuilder_.dispose();
+          limitBuilder_ = null;
+        }
+        effectiveMaxFamilies_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_SetUserLimitResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetUserLimitResponse getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.SetUserLimitResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetUserLimitResponse build() {
+        workspace.v1.WorkspaceOuterClass.SetUserLimitResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.SetUserLimitResponse buildPartial() {
+        workspace.v1.WorkspaceOuterClass.SetUserLimitResponse result = new workspace.v1.WorkspaceOuterClass.SetUserLimitResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.SetUserLimitResponse result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.limit_ = limitBuilder_ == null
+              ? limit_
+              : limitBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.effectiveMaxFamilies_ = effectiveMaxFamilies_;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.SetUserLimitResponse) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.SetUserLimitResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.SetUserLimitResponse other) {
+        if (other == workspace.v1.WorkspaceOuterClass.SetUserLimitResponse.getDefaultInstance()) return this;
+        if (other.hasLimit()) {
+          mergeLimit(other.getLimit());
+        }
+        if (other.getEffectiveMaxFamilies() != 0) {
+          setEffectiveMaxFamilies(other.getEffectiveMaxFamilies());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                input.readMessage(
+                    getLimitFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 160: {
+                effectiveMaxFamilies_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private workspace.v1.WorkspaceOuterClass.UserLimit limit_;
+      private com.google.protobuf.SingleFieldBuilder<
+          workspace.v1.WorkspaceOuterClass.UserLimit, workspace.v1.WorkspaceOuterClass.UserLimit.Builder, workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder> limitBuilder_;
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       * @return Whether the limit field is set.
+       */
+      public boolean hasLimit() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       * @return The limit.
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimit getLimit() {
+        if (limitBuilder_ == null) {
+          return limit_ == null ? workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance() : limit_;
+        } else {
+          return limitBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public Builder setLimit(workspace.v1.WorkspaceOuterClass.UserLimit value) {
+        if (limitBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          limit_ = value;
+        } else {
+          limitBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public Builder setLimit(
+          workspace.v1.WorkspaceOuterClass.UserLimit.Builder builderForValue) {
+        if (limitBuilder_ == null) {
+          limit_ = builderForValue.build();
+        } else {
+          limitBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public Builder mergeLimit(workspace.v1.WorkspaceOuterClass.UserLimit value) {
+        if (limitBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0) &&
+            limit_ != null &&
+            limit_ != workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance()) {
+            getLimitBuilder().mergeFrom(value);
+          } else {
+            limit_ = value;
+          }
+        } else {
+          limitBuilder_.mergeFrom(value);
+        }
+        if (limit_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public Builder clearLimit() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        limit_ = null;
+        if (limitBuilder_ != null) {
+          limitBuilder_.dispose();
+          limitBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimit.Builder getLimitBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getLimitFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      public workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder getLimitOrBuilder() {
+        if (limitBuilder_ != null) {
+          return limitBuilder_.getMessageOrBuilder();
+        } else {
+          return limit_ == null ?
+              workspace.v1.WorkspaceOuterClass.UserLimit.getDefaultInstance() : limit_;
+        }
+      }
+      /**
+       * <code>.workspace.v1.UserLimit limit = 10 [json_name = "limit"];</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          workspace.v1.WorkspaceOuterClass.UserLimit, workspace.v1.WorkspaceOuterClass.UserLimit.Builder, workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder> 
+          getLimitFieldBuilder() {
+        if (limitBuilder_ == null) {
+          limitBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              workspace.v1.WorkspaceOuterClass.UserLimit, workspace.v1.WorkspaceOuterClass.UserLimit.Builder, workspace.v1.WorkspaceOuterClass.UserLimitOrBuilder>(
+                  getLimit(),
+                  getParentForChildren(),
+                  isClean());
+          limit_ = null;
+        }
+        return limitBuilder_;
+      }
+
+      private int effectiveMaxFamilies_ ;
+      /**
+       * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+       * @return The effectiveMaxFamilies.
+       */
+      @java.lang.Override
+      public int getEffectiveMaxFamilies() {
+        return effectiveMaxFamilies_;
+      }
+      /**
+       * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+       * @param value The effectiveMaxFamilies to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEffectiveMaxFamilies(int value) {
+
+        effectiveMaxFamilies_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 effective_max_families = 20 [json_name = "effectiveMaxFamilies"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEffectiveMaxFamilies() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        effectiveMaxFamilies_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.SetUserLimitResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.SetUserLimitResponse)
+    private static final workspace.v1.WorkspaceOuterClass.SetUserLimitResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.SetUserLimitResponse();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.SetUserLimitResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SetUserLimitResponse>
+        PARSER = new com.google.protobuf.AbstractParser<SetUserLimitResponse>() {
+      @java.lang.Override
+      public SetUserLimitResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<SetUserLimitResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetUserLimitResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.SetUserLimitResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_workspace_v1_Workspace_descriptor;
   private static final 
@@ -21818,6 +28719,61 @@ public final class WorkspaceOuterClass {
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_workspace_v1_AcceptInviteResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_GetWorkspaceLimitsRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_GetWorkspaceLimitsRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_GetWorkspaceLimitsResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_GetWorkspaceLimitsResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_SetWorkspaceLimitsRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_SetWorkspaceLimitsRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_SetWorkspaceLimitsResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_SetWorkspaceLimitsResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_UserLimit_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_UserLimit_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_ListUserLimitsRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_ListUserLimitsRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_ListUserLimitsResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_ListUserLimitsResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_GetUserLimitRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_GetUserLimitRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_GetUserLimitResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_GetUserLimitResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_SetUserLimitRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_SetUserLimitRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_SetUserLimitResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_SetUserLimitResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -21900,66 +28856,110 @@ public final class WorkspaceOuterClass {
       "\006invite\022\022\n\004link\030\024 \001(\tR\004link\"+\n\023AcceptInv" +
       "iteRequest\022\024\n\005token\030\n \001(\tR\005token\"M\n\024Acce" +
       "ptInviteResponse\0225\n\tworkspace\030\n \001(\0132\027.wo" +
-      "rkspace.v1.WorkspaceR\tworkspace*g\n\rWorks" +
-      "paceKind\022\036\n\032WORKSPACE_KIND_UNSPECIFIED\020\000" +
-      "\022\033\n\027WORKSPACE_KIND_PERSONAL\020\001\022\031\n\025WORKSPA" +
-      "CE_KIND_FAMILY\020\002*~\n\rWorkspaceRole\022\036\n\032WOR" +
-      "KSPACE_ROLE_UNSPECIFIED\020\000\022\030\n\024WORKSPACE_R" +
-      "OLE_OWNER\020\001\022\030\n\024WORKSPACE_ROLE_ADMIN\020\002\022\031\n" +
-      "\025WORKSPACE_ROLE_MEMBER\020\003*\232\001\n\014InviteStatu" +
-      "s\022\035\n\031INVITE_STATUS_UNSPECIFIED\020\000\022\031\n\025INVI" +
-      "TE_STATUS_PENDING\020\001\022\032\n\026INVITE_STATUS_ACC" +
-      "EPTED\020\002\022\031\n\025INVITE_STATUS_REVOKED\020\003\022\031\n\025IN" +
-      "VITE_STATUS_EXPIRED\020\0042\327\016\n\020WorkspaceServi" +
-      "ce\022{\n\016ListWorkspaces\022#.workspace.v1.List" +
-      "WorkspacesRequest\032$.workspace.v1.ListWor" +
-      "kspacesResponse\"\036\322\363\030\032R\030workspace:workspa" +
-      "ce:read\022x\n\rGetMembership\022\".workspace.v1." +
-      "GetMembershipRequest\032#.workspace.v1.GetM" +
-      "embershipResponse\"\036\322\363\030\032R\030workspace:works" +
-      "pace:read\022\177\n\017CreateWorkspace\022$.workspace" +
-      ".v1.CreateWorkspaceRequest\032%.workspace.v" +
-      "1.CreateWorkspaceResponse\"\037\322\363\030\033R\031workspa" +
-      "ce:workspace:write\022\177\n\017UpdateWorkspace\022$." +
-      "workspace.v1.UpdateWorkspaceRequest\032%.wo" +
-      "rkspace.v1.UpdateWorkspaceResponse\"\037\322\363\030\033" +
-      "R\031workspace:workspace:write\022\177\n\017DeleteWor" +
-      "kspace\022$.workspace.v1.DeleteWorkspaceReq" +
-      "uest\032%.workspace.v1.DeleteWorkspaceRespo" +
-      "nse\"\037\322\363\030\033R\031workspace:workspace:write\022r\n\013" +
-      "ListMembers\022 .workspace.v1.ListMembersRe" +
-      "quest\032!.workspace.v1.ListMembersResponse" +
-      "\"\036\322\363\030\032R\030workspace:workspace:read\022\202\001\n\020Upd" +
-      "ateMemberRole\022%.workspace.v1.UpdateMembe" +
-      "rRoleRequest\032&.workspace.v1.UpdateMember" +
-      "RoleResponse\"\037\322\363\030\033R\031workspace:workspace:" +
-      "write\022\205\001\n\021TransferOwnership\022&.workspace." +
-      "v1.TransferOwnershipRequest\032\'.workspace." +
-      "v1.TransferOwnershipResponse\"\037\322\363\030\033R\031work" +
-      "space:workspace:write\022v\n\014RemoveMember\022!." +
-      "workspace.v1.RemoveMemberRequest\032\".works" +
-      "pace.v1.RemoveMemberResponse\"\037\322\363\030\033R\031work" +
-      "space:workspace:write\022|\n\016LeaveWorkspace\022" +
-      "#.workspace.v1.LeaveWorkspaceRequest\032$.w" +
-      "orkspace.v1.LeaveWorkspaceResponse\"\037\322\363\030\033" +
-      "R\031workspace:workspace:write\022v\n\014CreateInv" +
-      "ite\022!.workspace.v1.CreateInviteRequest\032\"" +
-      ".workspace.v1.CreateInviteResponse\"\037\322\363\030\033" +
-      "R\031workspace:workspace:write\022r\n\013ListInvit" +
-      "es\022 .workspace.v1.ListInvitesRequest\032!.w" +
-      "orkspace.v1.ListInvitesResponse\"\036\322\363\030\032R\030w" +
-      "orkspace:workspace:read\022v\n\014RevokeInvite\022" +
-      "!.workspace.v1.RevokeInviteRequest\032\".wor" +
-      "kspace.v1.RevokeInviteResponse\"\037\322\363\030\033R\031wo" +
-      "rkspace:workspace:write\022v\n\014ResendInvite\022" +
-      "!.workspace.v1.ResendInviteRequest\032\".wor" +
-      "kspace.v1.ResendInviteResponse\"\037\322\363\030\033R\031wo" +
-      "rkspace:workspace:write\022v\n\014AcceptInvite\022" +
-      "!.workspace.v1.AcceptInviteRequest\032\".wor" +
-      "kspace.v1.AcceptInviteResponse\"\037\322\363\030\033R\031wo" +
-      "rkspace:workspace:writeB5Z3github.com/hu" +
-      "ponx/protogen/workspace/v1;workspacev1b\006" +
-      "proto3"
+      "rkspace.v1.WorkspaceR\tworkspace\"\033\n\031GetWo" +
+      "rkspaceLimitsRequest\"\247\001\n\032GetWorkspaceLim" +
+      "itsResponse\022!\n\014max_families\030\n \001(\005R\013maxFa" +
+      "milies\0220\n\024default_max_families\030\024 \001(\005R\022de" +
+      "faultMaxFamilies\0224\n\026effective_max_famili" +
+      "es\030\036 \001(\005R\024effectiveMaxFamilies\">\n\031SetWor" +
+      "kspaceLimitsRequest\022!\n\014max_families\030\n \001(" +
+      "\005R\013maxFamilies\"\247\001\n\032SetWorkspaceLimitsRes" +
+      "ponse\022!\n\014max_families\030\n \001(\005R\013maxFamilies" +
+      "\0220\n\024default_max_families\030\024 \001(\005R\022defaultM" +
+      "axFamilies\0224\n\026effective_max_families\030\036 \001" +
+      "(\005R\024effectiveMaxFamilies\"\205\001\n\tUserLimit\022\027" +
+      "\n\007user_id\030\n \001(\tR\006userId\022\024\n\005email\030\024 \001(\tR\005" +
+      "email\022\022\n\004name\030\036 \001(\tR\004name\022!\n\014max_familie" +
+      "s\030( \001(\005R\013maxFamilies\022\022\n\004used\0302 \001(\005R\004used" +
+      "\"S\n\025ListUserLimitsRequest\022\033\n\tpage_size\030\n" +
+      " \001(\005R\010pageSize\022\035\n\npage_token\030\024 \001(\tR\tpage" +
+      "Token\"q\n\026ListUserLimitsResponse\022/\n\006limit" +
+      "s\030\n \003(\0132\027.workspace.v1.UserLimitR\006limits" +
+      "\022&\n\017next_page_token\030\024 \001(\tR\rnextPageToken" +
+      "\".\n\023GetUserLimitRequest\022\027\n\007user_id\030\n \001(\t" +
+      "R\006userId\"{\n\024GetUserLimitResponse\022-\n\005limi" +
+      "t\030\n \001(\0132\027.workspace.v1.UserLimitR\005limit\022" +
+      "4\n\026effective_max_families\030\024 \001(\005R\024effecti" +
+      "veMaxFamilies\"Q\n\023SetUserLimitRequest\022\027\n\007" +
+      "user_id\030\n \001(\tR\006userId\022!\n\014max_families\030\024 " +
+      "\001(\005R\013maxFamilies\"{\n\024SetUserLimitResponse" +
+      "\022-\n\005limit\030\n \001(\0132\027.workspace.v1.UserLimit" +
+      "R\005limit\0224\n\026effective_max_families\030\024 \001(\005R" +
+      "\024effectiveMaxFamilies*g\n\rWorkspaceKind\022\036" +
+      "\n\032WORKSPACE_KIND_UNSPECIFIED\020\000\022\033\n\027WORKSP" +
+      "ACE_KIND_PERSONAL\020\001\022\031\n\025WORKSPACE_KIND_FA" +
+      "MILY\020\002*~\n\rWorkspaceRole\022\036\n\032WORKSPACE_ROL" +
+      "E_UNSPECIFIED\020\000\022\030\n\024WORKSPACE_ROLE_OWNER\020" +
+      "\001\022\030\n\024WORKSPACE_ROLE_ADMIN\020\002\022\031\n\025WORKSPACE" +
+      "_ROLE_MEMBER\020\003*\232\001\n\014InviteStatus\022\035\n\031INVIT" +
+      "E_STATUS_UNSPECIFIED\020\000\022\031\n\025INVITE_STATUS_" +
+      "PENDING\020\001\022\032\n\026INVITE_STATUS_ACCEPTED\020\002\022\031\n" +
+      "\025INVITE_STATUS_REVOKED\020\003\022\031\n\025INVITE_STATU" +
+      "S_EXPIRED\020\0042\311\023\n\020WorkspaceService\022{\n\016List" +
+      "Workspaces\022#.workspace.v1.ListWorkspaces" +
+      "Request\032$.workspace.v1.ListWorkspacesRes" +
+      "ponse\"\036\322\363\030\032R\030workspace:workspace:read\022x\n" +
+      "\rGetMembership\022\".workspace.v1.GetMembers" +
+      "hipRequest\032#.workspace.v1.GetMembershipR" +
+      "esponse\"\036\322\363\030\032R\030workspace:workspace:read\022" +
+      "\177\n\017CreateWorkspace\022$.workspace.v1.Create" +
+      "WorkspaceRequest\032%.workspace.v1.CreateWo" +
+      "rkspaceResponse\"\037\322\363\030\033R\031workspace:workspa" +
+      "ce:write\022\177\n\017UpdateWorkspace\022$.workspace." +
+      "v1.UpdateWorkspaceRequest\032%.workspace.v1" +
+      ".UpdateWorkspaceResponse\"\037\322\363\030\033R\031workspac" +
+      "e:workspace:write\022\177\n\017DeleteWorkspace\022$.w" +
+      "orkspace.v1.DeleteWorkspaceRequest\032%.wor" +
+      "kspace.v1.DeleteWorkspaceResponse\"\037\322\363\030\033R" +
+      "\031workspace:workspace:write\022r\n\013ListMember" +
+      "s\022 .workspace.v1.ListMembersRequest\032!.wo" +
+      "rkspace.v1.ListMembersResponse\"\036\322\363\030\032R\030wo" +
+      "rkspace:workspace:read\022\202\001\n\020UpdateMemberR" +
+      "ole\022%.workspace.v1.UpdateMemberRoleReque" +
+      "st\032&.workspace.v1.UpdateMemberRoleRespon" +
+      "se\"\037\322\363\030\033R\031workspace:workspace:write\022\205\001\n\021" +
+      "TransferOwnership\022&.workspace.v1.Transfe" +
+      "rOwnershipRequest\032\'.workspace.v1.Transfe" +
+      "rOwnershipResponse\"\037\322\363\030\033R\031workspace:work" +
+      "space:write\022v\n\014RemoveMember\022!.workspace." +
+      "v1.RemoveMemberRequest\032\".workspace.v1.Re" +
+      "moveMemberResponse\"\037\322\363\030\033R\031workspace:work" +
+      "space:write\022|\n\016LeaveWorkspace\022#.workspac" +
+      "e.v1.LeaveWorkspaceRequest\032$.workspace.v" +
+      "1.LeaveWorkspaceResponse\"\037\322\363\030\033R\031workspac" +
+      "e:workspace:write\022v\n\014CreateInvite\022!.work" +
+      "space.v1.CreateInviteRequest\032\".workspace" +
+      ".v1.CreateInviteResponse\"\037\322\363\030\033R\031workspac" +
+      "e:workspace:write\022r\n\013ListInvites\022 .works" +
+      "pace.v1.ListInvitesRequest\032!.workspace.v" +
+      "1.ListInvitesResponse\"\036\322\363\030\032R\030workspace:w" +
+      "orkspace:read\022v\n\014RevokeInvite\022!.workspac" +
+      "e.v1.RevokeInviteRequest\032\".workspace.v1." +
+      "RevokeInviteResponse\"\037\322\363\030\033R\031workspace:wo" +
+      "rkspace:write\022v\n\014ResendInvite\022!.workspac" +
+      "e.v1.ResendInviteRequest\032\".workspace.v1." +
+      "ResendInviteResponse\"\037\322\363\030\033R\031workspace:wo" +
+      "rkspace:write\022v\n\014AcceptInvite\022!.workspac" +
+      "e.v1.AcceptInviteRequest\032\".workspace.v1." +
+      "AcceptInviteResponse\"\037\322\363\030\033R\031workspace:wo" +
+      "rkspace:write\022\204\001\n\022GetWorkspaceLimits\022\'.w" +
+      "orkspace.v1.GetWorkspaceLimitsRequest\032(." +
+      "workspace.v1.GetWorkspaceLimitsResponse\"" +
+      "\033\322\363\030\027R\025workspace:limits:read\022\205\001\n\022SetWork" +
+      "spaceLimits\022\'.workspace.v1.SetWorkspaceL" +
+      "imitsRequest\032(.workspace.v1.SetWorkspace" +
+      "LimitsResponse\"\034\322\363\030\030R\026workspace:limits:w" +
+      "rite\022x\n\016ListUserLimits\022#.workspace.v1.Li" +
+      "stUserLimitsRequest\032$.workspace.v1.ListU" +
+      "serLimitsResponse\"\033\322\363\030\027R\025workspace:limit" +
+      "s:read\022r\n\014GetUserLimit\022!.workspace.v1.Ge" +
+      "tUserLimitRequest\032\".workspace.v1.GetUser" +
+      "LimitResponse\"\033\322\363\030\027R\025workspace:limits:re" +
+      "ad\022s\n\014SetUserLimit\022!.workspace.v1.SetUse" +
+      "rLimitRequest\032\".workspace.v1.SetUserLimi" +
+      "tResponse\"\034\322\363\030\030R\026workspace:limits:writeB" +
+      "5Z3github.com/huponx/protogen/workspace/" +
+      "v1;workspacev1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -22165,6 +29165,72 @@ public final class WorkspaceOuterClass {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_AcceptInviteResponse_descriptor,
         new java.lang.String[] { "Workspace", });
+    internal_static_workspace_v1_GetWorkspaceLimitsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(33);
+    internal_static_workspace_v1_GetWorkspaceLimitsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_GetWorkspaceLimitsRequest_descriptor,
+        new java.lang.String[] { });
+    internal_static_workspace_v1_GetWorkspaceLimitsResponse_descriptor =
+      getDescriptor().getMessageTypes().get(34);
+    internal_static_workspace_v1_GetWorkspaceLimitsResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_GetWorkspaceLimitsResponse_descriptor,
+        new java.lang.String[] { "MaxFamilies", "DefaultMaxFamilies", "EffectiveMaxFamilies", });
+    internal_static_workspace_v1_SetWorkspaceLimitsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(35);
+    internal_static_workspace_v1_SetWorkspaceLimitsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_SetWorkspaceLimitsRequest_descriptor,
+        new java.lang.String[] { "MaxFamilies", });
+    internal_static_workspace_v1_SetWorkspaceLimitsResponse_descriptor =
+      getDescriptor().getMessageTypes().get(36);
+    internal_static_workspace_v1_SetWorkspaceLimitsResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_SetWorkspaceLimitsResponse_descriptor,
+        new java.lang.String[] { "MaxFamilies", "DefaultMaxFamilies", "EffectiveMaxFamilies", });
+    internal_static_workspace_v1_UserLimit_descriptor =
+      getDescriptor().getMessageTypes().get(37);
+    internal_static_workspace_v1_UserLimit_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_UserLimit_descriptor,
+        new java.lang.String[] { "UserId", "Email", "Name", "MaxFamilies", "Used", });
+    internal_static_workspace_v1_ListUserLimitsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(38);
+    internal_static_workspace_v1_ListUserLimitsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_ListUserLimitsRequest_descriptor,
+        new java.lang.String[] { "PageSize", "PageToken", });
+    internal_static_workspace_v1_ListUserLimitsResponse_descriptor =
+      getDescriptor().getMessageTypes().get(39);
+    internal_static_workspace_v1_ListUserLimitsResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_ListUserLimitsResponse_descriptor,
+        new java.lang.String[] { "Limits", "NextPageToken", });
+    internal_static_workspace_v1_GetUserLimitRequest_descriptor =
+      getDescriptor().getMessageTypes().get(40);
+    internal_static_workspace_v1_GetUserLimitRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_GetUserLimitRequest_descriptor,
+        new java.lang.String[] { "UserId", });
+    internal_static_workspace_v1_GetUserLimitResponse_descriptor =
+      getDescriptor().getMessageTypes().get(41);
+    internal_static_workspace_v1_GetUserLimitResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_GetUserLimitResponse_descriptor,
+        new java.lang.String[] { "Limit", "EffectiveMaxFamilies", });
+    internal_static_workspace_v1_SetUserLimitRequest_descriptor =
+      getDescriptor().getMessageTypes().get(42);
+    internal_static_workspace_v1_SetUserLimitRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_SetUserLimitRequest_descriptor,
+        new java.lang.String[] { "UserId", "MaxFamilies", });
+    internal_static_workspace_v1_SetUserLimitResponse_descriptor =
+      getDescriptor().getMessageTypes().get(43);
+    internal_static_workspace_v1_SetUserLimitResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_SetUserLimitResponse_descriptor,
+        new java.lang.String[] { "Limit", "EffectiveMaxFamilies", });
     descriptor.resolveAllFeaturesImmutable();
     authz.v1.Options.getDescriptor();
     com.google.protobuf.TimestampProto.getDescriptor();
