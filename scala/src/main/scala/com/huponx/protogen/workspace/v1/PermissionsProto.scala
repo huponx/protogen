@@ -12,13 +12,16 @@ object PermissionsProto extends _root_.scalapb.GeneratedFileObject {
   lazy val messagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   private lazy val ProtoBytes: _root_.scala.Array[Byte] =
       scalapb.Encoding.fromBase64(scala.collection.immutable.Seq(
-  """Ch53b3Jrc3BhY2UvdjEvcGVybWlzc2lvbnMucHJvdG8SDHdvcmtzcGFjZS52MRoWYXV0aHovdjEvb3B0aW9ucy5wcm90b0KDA
-  wogY29tLmh1cG9ueC5wcm90b2dlbi53b3Jrc3BhY2UudjFCEFBlcm1pc3Npb25zUHJvdG9QAVozZ2l0aHViLmNvbS9odXBvbngvc
+  """Ch53b3Jrc3BhY2UvdjEvcGVybWlzc2lvbnMucHJvdG8SDHdvcmtzcGFjZS52MRoWYXV0aHovdjEvb3B0aW9ucy5wcm90b0LrB
+  AogY29tLmh1cG9ueC5wcm90b2dlbi53b3Jrc3BhY2UudjFCEFBlcm1pc3Npb25zUHJvdG9QAVozZ2l0aHViLmNvbS9odXBvbngvc
   HJvdG9nZW4vd29ya3NwYWNlL3YxO3dvcmtzcGFjZXYxogIDV1hYqgIMV29ya3NwYWNlLlYxygIMV29ya3NwYWNlXFYx4gIYV29ya
-  3NwYWNlXFYxXEdQQk1ldGFkYXRh6gINV29ya3NwYWNlOjpWMcrzGMQBUmJSGHdvcmtzcGFjZTp3b3Jrc3BhY2U6cmVhZKIBRVNlZ
+  3NwYWNlXFYxXEdQQk1ldGFkYXRh6gINV29ya3NwYWNlOjpWMcrzGKwDUmJSGHdvcmtzcGFjZTp3b3Jrc3BhY2U6cmVhZKIBRVNlZ
   SB0aGUgd29ya3NwYWNlcyB0aGUgdXNlciBiZWxvbmdzIHRvLCB0aGVpciBtZW1iZXJzIGFuZCBpbnZpdGF0aW9uc1JeUhl3b3Jrc
   3BhY2U6d29ya3NwYWNlOndyaXRlogFAQ3JlYXRlIHdvcmtzcGFjZXMsIGludml0ZSBhbmQgbWFuYWdlIG1lbWJlcnMsIGFjY2Vwd
-  CBpbnZpdGF0aW9uc2IGcHJvdG8z"""
+  CBpbnZpdGF0aW9uc1J6UhV3b3Jrc3BhY2U6bGltaXRzOnJlYWSiAWBTZWUgaG93IG1hbnkgd29ya3NwYWNlcyBhIHVzZXIgbWF5I
+  GJlIGluOiB0aGUgbGltaXQgZm9yIGV2ZXJ5Ym9keSBhbmQgdGhlIGxpbWl0cyBvZiBzaW5nbGUgdXNlcnNSalIWd29ya3NwYWNlO
+  mxpbWl0czp3cml0ZaIBT0NoYW5nZSBob3cgbWFueSB3b3Jrc3BhY2VzIGEgdXNlciBtYXkgYmUgaW4sIGZvciBldmVyeWJvZHkgY
+  W5kIGZvciBzaW5nbGUgdXNlcnNiBnByb3RvMw=="""
       ).mkString)
   lazy val scalaDescriptor: _root_.scalapb.descriptors.FileDescriptor = {
     val scalaProto = com.google.protobuf.descriptor.FileDescriptorProto.parseFrom(ProtoBytes)

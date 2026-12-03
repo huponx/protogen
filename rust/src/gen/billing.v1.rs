@@ -865,7 +865,7 @@ pub struct UpdateTemplateRequest {
     #[prost(bool, tag="150")]
     pub clear_end_on: bool,
     #[prost(bool, tag="160")]
-    pub clear_default_discount: bool,
+    pub unset_default_discount: bool,
     /// Cancel the future periods with no payment and generate them again by the new rule and amount.
     #[prost(bool, tag="170")]
     pub regenerate_future: bool,

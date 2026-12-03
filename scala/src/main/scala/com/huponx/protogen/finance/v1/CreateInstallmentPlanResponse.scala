@@ -5,10 +5,14 @@
 
 package com.huponx.protogen.finance.v1
 
+/** @param calendarIncomplete
+  *   True when the calendar has no days for a year of the schedule: only the weekly days off were known.
+  */
 @SerialVersionUID(0L)
 final case class CreateInstallmentPlanResponse(
     plan: _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentPlan] = _root_.scala.None,
     replayed: _root_.scala.Boolean = false,
+    calendarIncomplete: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[CreateInstallmentPlanResponse] {
     @transient
@@ -24,6 +28,13 @@ final case class CreateInstallmentPlanResponse(
         val __value = replayed
         if (__value != false) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(20, __value)
+        }
+      };
+      
+      {
+        val __value = calendarIncomplete
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(30, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -51,12 +62,19 @@ final case class CreateInstallmentPlanResponse(
           _output__.writeBool(20, __v)
         }
       };
+      {
+        val __v = calendarIncomplete
+        if (__v != false) {
+          _output__.writeBool(30, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def getPlan: com.huponx.protogen.finance.v1.InstallmentPlan = plan.getOrElse(com.huponx.protogen.finance.v1.InstallmentPlan.defaultInstance)
     def clearPlan: CreateInstallmentPlanResponse = copy(plan = _root_.scala.None)
     def withPlan(__v: com.huponx.protogen.finance.v1.InstallmentPlan): CreateInstallmentPlanResponse = copy(plan = Option(__v))
     def withReplayed(__v: _root_.scala.Boolean): CreateInstallmentPlanResponse = copy(replayed = __v)
+    def withCalendarIncomplete(__v: _root_.scala.Boolean): CreateInstallmentPlanResponse = copy(calendarIncomplete = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -66,6 +84,10 @@ final case class CreateInstallmentPlanResponse(
           val __t = replayed
           if (__t != false) __t else null
         }
+        case 30 => {
+          val __t = calendarIncomplete
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -73,6 +95,7 @@ final case class CreateInstallmentPlanResponse(
       (__field.number: @_root_.scala.unchecked) match {
         case 10 => plan.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
         case 20 => _root_.scalapb.descriptors.PBoolean(replayed)
+        case 30 => _root_.scalapb.descriptors.PBoolean(calendarIncomplete)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -85,6 +108,7 @@ object CreateInstallmentPlanResponse extends scalapb.GeneratedMessageCompanion[c
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse = {
     var __plan: _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentPlan] = _root_.scala.None
     var __replayed: _root_.scala.Boolean = false
+    var __calendarIncomplete: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -95,6 +119,8 @@ object CreateInstallmentPlanResponse extends scalapb.GeneratedMessageCompanion[c
           __plan = _root_.scala.Option(__plan.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.InstallmentPlan](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case 160 =>
           __replayed = _input__.readBool()
+        case 240 =>
+          __calendarIncomplete = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -105,6 +131,7 @@ object CreateInstallmentPlanResponse extends scalapb.GeneratedMessageCompanion[c
     com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse(
         plan = __plan,
         replayed = __replayed,
+        calendarIncomplete = __calendarIncomplete,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -113,12 +140,13 @@ object CreateInstallmentPlanResponse extends scalapb.GeneratedMessageCompanion[c
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse(
         plan = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentPlan]]),
-        replayed = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
+        replayed = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
+        calendarIncomplete = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(175)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(175)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(193)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(193)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -130,21 +158,26 @@ object CreateInstallmentPlanResponse extends scalapb.GeneratedMessageCompanion[c
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse(
     plan = _root_.scala.None,
-    replayed = false
+    replayed = false,
+    calendarIncomplete = false
   )
   implicit class CreateInstallmentPlanResponseLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse](_l) {
     def plan: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.InstallmentPlan] = field(_.getPlan)((c_, f_) => c_.copy(plan = _root_.scala.Option(f_)))
     def optionalPlan: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentPlan]] = field(_.plan)((c_, f_) => c_.copy(plan = f_))
     def replayed: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.replayed)((c_, f_) => c_.copy(replayed = f_))
+    def calendarIncomplete: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.calendarIncomplete)((c_, f_) => c_.copy(calendarIncomplete = f_))
   }
   final val PLAN_FIELD_NUMBER = 10
   final val REPLAYED_FIELD_NUMBER = 20
+  final val CALENDAR_INCOMPLETE_FIELD_NUMBER = 30
   def of(
     plan: _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentPlan],
-    replayed: _root_.scala.Boolean
+    replayed: _root_.scala.Boolean,
+    calendarIncomplete: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse = _root_.com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse(
     plan,
-    replayed
+    replayed,
+    calendarIncomplete
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.CreateInstallmentPlanResponse])
 }

@@ -64388,10 +64388,10 @@ public final class Billing {
     boolean getClearEndOn();
 
     /**
-     * <code>bool clear_default_discount = 160 [json_name = "clearDefaultDiscount"];</code>
-     * @return The clearDefaultDiscount.
+     * <code>bool unset_default_discount = 160 [json_name = "unsetDefaultDiscount"];</code>
+     * @return The unsetDefaultDiscount.
      */
-    boolean getClearDefaultDiscount();
+    boolean getUnsetDefaultDiscount();
 
     /**
      * <pre>
@@ -65014,15 +65014,15 @@ public final class Billing {
       return clearEndOn_;
     }
 
-    public static final int CLEAR_DEFAULT_DISCOUNT_FIELD_NUMBER = 160;
-    private boolean clearDefaultDiscount_ = false;
+    public static final int UNSET_DEFAULT_DISCOUNT_FIELD_NUMBER = 160;
+    private boolean unsetDefaultDiscount_ = false;
     /**
-     * <code>bool clear_default_discount = 160 [json_name = "clearDefaultDiscount"];</code>
-     * @return The clearDefaultDiscount.
+     * <code>bool unset_default_discount = 160 [json_name = "unsetDefaultDiscount"];</code>
+     * @return The unsetDefaultDiscount.
      */
     @java.lang.Override
-    public boolean getClearDefaultDiscount() {
-      return clearDefaultDiscount_;
+    public boolean getUnsetDefaultDiscount() {
+      return unsetDefaultDiscount_;
     }
 
     public static final int REGENERATE_FUTURE_FIELD_NUMBER = 170;
@@ -65206,8 +65206,8 @@ public final class Billing {
       if (clearEndOn_ != false) {
         output.writeBool(150, clearEndOn_);
       }
-      if (clearDefaultDiscount_ != false) {
-        output.writeBool(160, clearDefaultDiscount_);
+      if (unsetDefaultDiscount_ != false) {
+        output.writeBool(160, unsetDefaultDiscount_);
       }
       if (regenerateFuture_ != false) {
         output.writeBool(170, regenerateFuture_);
@@ -65283,9 +65283,9 @@ public final class Billing {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(150, clearEndOn_);
       }
-      if (clearDefaultDiscount_ != false) {
+      if (unsetDefaultDiscount_ != false) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(160, clearDefaultDiscount_);
+          .computeBoolSize(160, unsetDefaultDiscount_);
       }
       if (regenerateFuture_ != false) {
         size += com.google.protobuf.CodedOutputStream
@@ -65358,8 +65358,8 @@ public final class Billing {
           .equals(other.getEndOn())) return false;
       if (getClearEndOn()
           != other.getClearEndOn()) return false;
-      if (getClearDefaultDiscount()
-          != other.getClearDefaultDiscount()) return false;
+      if (getUnsetDefaultDiscount()
+          != other.getUnsetDefaultDiscount()) return false;
       if (getRegenerateFuture()
           != other.getRegenerateFuture()) return false;
       if (getRepriceOpenInstances()
@@ -65418,9 +65418,9 @@ public final class Billing {
       hash = (37 * hash) + CLEAR_END_ON_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getClearEndOn());
-      hash = (37 * hash) + CLEAR_DEFAULT_DISCOUNT_FIELD_NUMBER;
+      hash = (37 * hash) + UNSET_DEFAULT_DISCOUNT_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getClearDefaultDiscount());
+          getUnsetDefaultDiscount());
       hash = (37 * hash) + REGENERATE_FUTURE_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getRegenerateFuture());
@@ -65599,7 +65599,7 @@ public final class Billing {
         }
         endOn_ = "";
         clearEndOn_ = false;
-        clearDefaultDiscount_ = false;
+        unsetDefaultDiscount_ = false;
         regenerateFuture_ = false;
         repriceOpenInstances_ = false;
         preview_ = false;
@@ -65710,7 +65710,7 @@ public final class Billing {
           result.clearEndOn_ = clearEndOn_;
         }
         if (((from_bitField0_ & 0x00008000) != 0)) {
-          result.clearDefaultDiscount_ = clearDefaultDiscount_;
+          result.unsetDefaultDiscount_ = unsetDefaultDiscount_;
         }
         if (((from_bitField0_ & 0x00010000) != 0)) {
           result.regenerateFuture_ = regenerateFuture_;
@@ -65804,8 +65804,8 @@ public final class Billing {
         if (other.getClearEndOn() != false) {
           setClearEndOn(other.getClearEndOn());
         }
-        if (other.getClearDefaultDiscount() != false) {
-          setClearDefaultDiscount(other.getClearDefaultDiscount());
+        if (other.getUnsetDefaultDiscount() != false) {
+          setUnsetDefaultDiscount(other.getUnsetDefaultDiscount());
         }
         if (other.getRegenerateFuture() != false) {
           setRegenerateFuture(other.getRegenerateFuture());
@@ -65951,7 +65951,7 @@ public final class Billing {
                 break;
               } // case 1200
               case 1280: {
-                clearDefaultDiscount_ = input.readBool();
+                unsetDefaultDiscount_ = input.readBool();
                 bitField0_ |= 0x00008000;
                 break;
               } // case 1280
@@ -67099,34 +67099,34 @@ public final class Billing {
         return this;
       }
 
-      private boolean clearDefaultDiscount_ ;
+      private boolean unsetDefaultDiscount_ ;
       /**
-       * <code>bool clear_default_discount = 160 [json_name = "clearDefaultDiscount"];</code>
-       * @return The clearDefaultDiscount.
+       * <code>bool unset_default_discount = 160 [json_name = "unsetDefaultDiscount"];</code>
+       * @return The unsetDefaultDiscount.
        */
       @java.lang.Override
-      public boolean getClearDefaultDiscount() {
-        return clearDefaultDiscount_;
+      public boolean getUnsetDefaultDiscount() {
+        return unsetDefaultDiscount_;
       }
       /**
-       * <code>bool clear_default_discount = 160 [json_name = "clearDefaultDiscount"];</code>
-       * @param value The clearDefaultDiscount to set.
+       * <code>bool unset_default_discount = 160 [json_name = "unsetDefaultDiscount"];</code>
+       * @param value The unsetDefaultDiscount to set.
        * @return This builder for chaining.
        */
-      public Builder setClearDefaultDiscount(boolean value) {
+      public Builder setUnsetDefaultDiscount(boolean value) {
 
-        clearDefaultDiscount_ = value;
+        unsetDefaultDiscount_ = value;
         bitField0_ |= 0x00008000;
         onChanged();
         return this;
       }
       /**
-       * <code>bool clear_default_discount = 160 [json_name = "clearDefaultDiscount"];</code>
+       * <code>bool unset_default_discount = 160 [json_name = "unsetDefaultDiscount"];</code>
        * @return This builder for chaining.
        */
-      public Builder clearClearDefaultDiscount() {
+      public Builder clearUnsetDefaultDiscount() {
         bitField0_ = (bitField0_ & ~0x00008000);
-        clearDefaultDiscount_ = false;
+        unsetDefaultDiscount_ = false;
         onChanged();
         return this;
       }
@@ -96295,8 +96295,8 @@ public final class Billing {
       "ling.v1.DiscountR\017defaultDiscount\0227\n\nrec" +
       "urrence\030\202\001 \001(\0132\026.billing.v1.RecurrenceR\n" +
       "recurrence\022\026\n\006end_on\030\214\001 \001(\tR\005endOn\022!\n\014cl" +
-      "ear_end_on\030\226\001 \001(\010R\nclearEndOn\0225\n\026clear_d" +
-      "efault_discount\030\240\001 \001(\010R\024clearDefaultDisc" +
+      "ear_end_on\030\226\001 \001(\010R\nclearEndOn\0225\n\026unset_d" +
+      "efault_discount\030\240\001 \001(\010R\024unsetDefaultDisc" +
       "ount\022,\n\021regenerate_future\030\252\001 \001(\010R\020regene" +
       "rateFuture\0225\n\026reprice_open_instances\030\264\001 " +
       "\001(\010R\024repriceOpenInstances\022\031\n\007preview\030\276\001 " +
@@ -96846,7 +96846,7 @@ public final class Billing {
     internal_static_billing_v1_UpdateTemplateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_UpdateTemplateRequest_descriptor,
-        new java.lang.String[] { "WorkspaceId", "TemplateId", "ExpectedVersion", "IdempotencyKey", "Name", "Note", "FinanceCategoryId", "Counterparty", "AssigneeId", "DefaultAccountId", "AmountMinor", "DefaultDiscount", "Recurrence", "EndOn", "ClearEndOn", "ClearDefaultDiscount", "RegenerateFuture", "RepriceOpenInstances", "Preview", "Items", "ReplaceItems", });
+        new java.lang.String[] { "WorkspaceId", "TemplateId", "ExpectedVersion", "IdempotencyKey", "Name", "Note", "FinanceCategoryId", "Counterparty", "AssigneeId", "DefaultAccountId", "AmountMinor", "DefaultDiscount", "Recurrence", "EndOn", "ClearEndOn", "UnsetDefaultDiscount", "RegenerateFuture", "RepriceOpenInstances", "Preview", "Items", "ReplaceItems", });
     internal_static_billing_v1_RepriceResult_descriptor =
       getDescriptor().getMessageTypes().get(56);
     internal_static_billing_v1_RepriceResult_fieldAccessorTable = new

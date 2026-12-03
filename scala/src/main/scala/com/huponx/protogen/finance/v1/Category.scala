@@ -8,7 +8,13 @@ package com.huponx.protogen.finance.v1
 /** @param systemKey
   *   Stable key of a category every workspace starts with (food, transfer_fee...); empty for a user's own.
   * @param names
-  *   Names per language (lowercase two-letter code), written by users; name is the default and the fallback.
+  *   Names per language (lowercase two-letter code), written by users; name is the default and the fallback. For a
+  *   system category (system_key set) they are the names this workspace gave it.
+  * @param systemNames
+  *   A system category: shared by every workspace, kept by an administrator. A workspace can hide it and name it per
+  *   language, nothing else. These are the names the administrator gave it (names above override them).
+  * @param protected
+  *   A system category the server needs (transfer fee, loan interest...): a workspace cannot hide or merge it.
   */
 @SerialVersionUID(0L)
 final case class Category(
@@ -21,6 +27,8 @@ final case class Category(
     version: _root_.scala.Long = 0L,
     systemKey: _root_.scala.Predef.String = "",
     names: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String] = _root_.scala.collection.immutable.Map.empty,
+    systemNames: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String] = _root_.scala.collection.immutable.Map.empty,
+    `protected`: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Category] {
     @transient
@@ -87,6 +95,17 @@ final case class Category(
         val __value = com.huponx.protogen.finance.v1.Category._typemapper_names.toBase(__item)
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       }
+      systemNames.foreach { __item =>
+        val __value = com.huponx.protogen.finance.v1.Category._typemapper_systemNames.toBase(__item)
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      }
+      
+      {
+        val __value = `protected`
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(110, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -154,6 +173,18 @@ final case class Category(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      systemNames.foreach { __v =>
+        val __m = com.huponx.protogen.finance.v1.Category._typemapper_systemNames.toBase(__v)
+        _output__.writeTag(100, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
+      {
+        val __v = `protected`
+        if (__v != false) {
+          _output__.writeBool(110, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): Category = copy(id = __v)
@@ -168,6 +199,11 @@ final case class Category(
     def addNames(__vs: (_root_.scala.Predef.String, _root_.scala.Predef.String) *): Category = addAllNames(__vs)
     def addAllNames(__vs: Iterable[(_root_.scala.Predef.String, _root_.scala.Predef.String)]): Category = copy(names = names ++ __vs)
     def withNames(__v: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]): Category = copy(names = __v)
+    def clearSystemNames = copy(systemNames = _root_.scala.collection.immutable.Map.empty)
+    def addSystemNames(__vs: (_root_.scala.Predef.String, _root_.scala.Predef.String) *): Category = addAllSystemNames(__vs)
+    def addAllSystemNames(__vs: Iterable[(_root_.scala.Predef.String, _root_.scala.Predef.String)]): Category = copy(systemNames = systemNames ++ __vs)
+    def withSystemNames(__v: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]): Category = copy(systemNames = __v)
+    def withProtected(__v: _root_.scala.Boolean): Category = copy(`protected` = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -205,6 +241,11 @@ final case class Category(
           if (__t != "") __t else null
         }
         case 90 => names.iterator.map(com.huponx.protogen.finance.v1.Category._typemapper_names.toBase(_)).toSeq
+        case 100 => systemNames.iterator.map(com.huponx.protogen.finance.v1.Category._typemapper_systemNames.toBase(_)).toSeq
+        case 110 => {
+          val __t = `protected`
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -219,6 +260,8 @@ final case class Category(
         case 70 => _root_.scalapb.descriptors.PLong(version)
         case 80 => _root_.scalapb.descriptors.PString(systemKey)
         case 90 => _root_.scalapb.descriptors.PRepeated(names.iterator.map(com.huponx.protogen.finance.v1.Category._typemapper_names.toBase(_).toPMessage).toVector)
+        case 100 => _root_.scalapb.descriptors.PRepeated(systemNames.iterator.map(com.huponx.protogen.finance.v1.Category._typemapper_systemNames.toBase(_).toPMessage).toVector)
+        case 110 => _root_.scalapb.descriptors.PBoolean(`protected`)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -238,6 +281,8 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
     var __version: _root_.scala.Long = 0L
     var __systemKey: _root_.scala.Predef.String = ""
     val __names: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.scala.Predef.String), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]] = _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scala.Predef.String]
+    val __systemNames: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.scala.Predef.String), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]] = _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scala.Predef.String]
+    var __protected: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -262,6 +307,10 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
           __systemKey = _input__.readStringRequireUtf8()
         case 722 =>
           __names += com.huponx.protogen.finance.v1.Category._typemapper_names.toCustom(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.Category.NamesEntry](_input__))
+        case 802 =>
+          __systemNames += com.huponx.protogen.finance.v1.Category._typemapper_systemNames.toCustom(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.Category.SystemNamesEntry](_input__))
+        case 880 =>
+          __protected = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -279,6 +328,8 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
         version = __version,
         systemKey = __systemKey,
         names = __names.result(),
+        systemNames = __systemNames.result(),
+        `protected` = __protected,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -294,7 +345,9 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
         archived = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         version = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         systemKey = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        names = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.Category.NamesEntry]]).getOrElse(_root_.scala.Seq.empty).iterator.map(com.huponx.protogen.finance.v1.Category._typemapper_names.toCustom(_)).toMap
+        names = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.Category.NamesEntry]]).getOrElse(_root_.scala.Seq.empty).iterator.map(com.huponx.protogen.finance.v1.Category._typemapper_names.toCustom(_)).toMap,
+        systemNames = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.Category.SystemNamesEntry]]).getOrElse(_root_.scala.Seq.empty).iterator.map(com.huponx.protogen.finance.v1.Category._typemapper_systemNames.toCustom(_)).toMap,
+        `protected` = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -304,12 +357,14 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
       case 90 => __out = com.huponx.protogen.finance.v1.Category.NamesEntry
+      case 100 => __out = com.huponx.protogen.finance.v1.Category.SystemNamesEntry
     }
     __out
   }
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] =
     Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]](
-      _root_.com.huponx.protogen.finance.v1.Category.NamesEntry
+      _root_.com.huponx.protogen.finance.v1.Category.NamesEntry,
+      _root_.com.huponx.protogen.finance.v1.Category.SystemNamesEntry
     )
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = {
     (__fieldNumber: @_root_.scala.unchecked) match {
@@ -325,7 +380,9 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
     archived = false,
     version = 0L,
     systemKey = "",
-    names = _root_.scala.collection.immutable.Map.empty
+    names = _root_.scala.collection.immutable.Map.empty,
+    systemNames = _root_.scala.collection.immutable.Map.empty,
+    `protected` = false
   )
   @SerialVersionUID(0L)
   final case class NamesEntry(
@@ -471,6 +528,150 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
     // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.Category.NamesEntry])
   }
   
+  @SerialVersionUID(0L)
+  final case class SystemNamesEntry(
+      key: _root_.scala.Predef.String = "",
+      value: _root_.scala.Predef.String = "",
+      unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
+      ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[SystemNamesEntry] {
+      @transient
+      private[this] var __serializedSizeMemoized: _root_.scala.Int = 0
+      private[this] def __computeSerializedSize(): _root_.scala.Int = {
+        var __size = 0
+        
+        {
+          val __value = key
+          if (!__value.isEmpty) {
+            __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(1, __value)
+          }
+        };
+        
+        {
+          val __value = value
+          if (!__value.isEmpty) {
+            __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(2, __value)
+          }
+        };
+        __size += unknownFields.serializedSize
+        __size
+      }
+      override def serializedSize: _root_.scala.Int = {
+        var __size = __serializedSizeMemoized
+        if (__size == 0) {
+          __size = __computeSerializedSize() + 1
+          __serializedSizeMemoized = __size
+        }
+        __size - 1
+        
+      }
+      def writeTo(`_output__`: _root_.com.google.protobuf.CodedOutputStream): _root_.scala.Unit = {
+        {
+          val __v = key
+          if (!__v.isEmpty) {
+            _output__.writeString(1, __v)
+          }
+        };
+        {
+          val __v = value
+          if (!__v.isEmpty) {
+            _output__.writeString(2, __v)
+          }
+        };
+        unknownFields.writeTo(_output__)
+      }
+      def withKey(__v: _root_.scala.Predef.String): SystemNamesEntry = copy(key = __v)
+      def withValue(__v: _root_.scala.Predef.String): SystemNamesEntry = copy(value = __v)
+      def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
+      def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
+      def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
+        (__fieldNumber: @_root_.scala.unchecked) match {
+          case 1 => {
+            val __t = key
+            if (__t != "") __t else null
+          }
+          case 2 => {
+            val __t = value
+            if (__t != "") __t else null
+          }
+        }
+      }
+      def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
+        _root_.scala.Predef.require(__field.containingMessage eq companion.scalaDescriptor)
+        (__field.number: @_root_.scala.unchecked) match {
+          case 1 => _root_.scalapb.descriptors.PString(key)
+          case 2 => _root_.scalapb.descriptors.PString(value)
+        }
+      }
+      def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
+      def companion: com.huponx.protogen.finance.v1.Category.SystemNamesEntry.type = com.huponx.protogen.finance.v1.Category.SystemNamesEntry
+      // @@protoc_insertion_point(GeneratedMessage[finance.v1.Category.SystemNamesEntry])
+  }
+  
+  object SystemNamesEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.finance.v1.Category.SystemNamesEntry] {
+    implicit def messageCompanion: scalapb.GeneratedMessageCompanion[com.huponx.protogen.finance.v1.Category.SystemNamesEntry] = this
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): com.huponx.protogen.finance.v1.Category.SystemNamesEntry = {
+      var __key: _root_.scala.Predef.String = ""
+      var __value: _root_.scala.Predef.String = ""
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+      var _done__ = false
+      while (!_done__) {
+        val _tag__ = _input__.readTag()
+        _tag__ match {
+          case 0 => _done__ = true
+          case 10 =>
+            __key = _input__.readStringRequireUtf8()
+          case 18 =>
+            __value = _input__.readStringRequireUtf8()
+          case tag =>
+            if (_unknownFields__ == null) {
+              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+            }
+            _unknownFields__.parseField(tag, _input__)
+        }
+      }
+      com.huponx.protogen.finance.v1.Category.SystemNamesEntry(
+          key = __key,
+          value = __value,
+          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+      )
+    }
+    implicit def messageReads: _root_.scalapb.descriptors.Reads[com.huponx.protogen.finance.v1.Category.SystemNamesEntry] = _root_.scalapb.descriptors.Reads{
+      case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
+        _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
+        com.huponx.protogen.finance.v1.Category.SystemNamesEntry(
+          key = __fieldsMap.get(scalaDescriptor.findFieldByNumber(1).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+          value = __fieldsMap.get(scalaDescriptor.findFieldByNumber(2).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        )
+      case _ => throw new RuntimeException("Expected PMessage")
+    }
+    def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = com.huponx.protogen.finance.v1.Category.javaDescriptor.getNestedTypes().get(1)
+    def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = com.huponx.protogen.finance.v1.Category.scalaDescriptor.nestedMessages(1)
+    def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
+    lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
+    def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
+    lazy val defaultInstance = com.huponx.protogen.finance.v1.Category.SystemNamesEntry(
+      key = "",
+      value = ""
+    )
+    implicit class SystemNamesEntryLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.Category.SystemNamesEntry]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.Category.SystemNamesEntry](_l) {
+      def key: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.key)((c_, f_) => c_.copy(key = f_))
+      def value: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.value)((c_, f_) => c_.copy(value = f_))
+    }
+    final val KEY_FIELD_NUMBER = 1
+    final val VALUE_FIELD_NUMBER = 2
+    @transient
+    implicit val keyValueMapper: _root_.scalapb.TypeMapper[com.huponx.protogen.finance.v1.Category.SystemNamesEntry, (_root_.scala.Predef.String, _root_.scala.Predef.String)] =
+      _root_.scalapb.TypeMapper[com.huponx.protogen.finance.v1.Category.SystemNamesEntry, (_root_.scala.Predef.String, _root_.scala.Predef.String)](__m => (__m.key, __m.value))(__p => com.huponx.protogen.finance.v1.Category.SystemNamesEntry(__p._1, __p._2))
+    def of(
+      key: _root_.scala.Predef.String,
+      value: _root_.scala.Predef.String
+    ): _root_.com.huponx.protogen.finance.v1.Category.SystemNamesEntry = _root_.com.huponx.protogen.finance.v1.Category.SystemNamesEntry(
+      key,
+      value
+    )
+    // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.Category.SystemNamesEntry])
+  }
+  
   implicit class CategoryLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.Category]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.Category](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
     def kind: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.CategoryKind] = field(_.kind)((c_, f_) => c_.copy(kind = f_))
@@ -481,6 +682,8 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
     def version: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.version)((c_, f_) => c_.copy(version = f_))
     def systemKey: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.systemKey)((c_, f_) => c_.copy(systemKey = f_))
     def names: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]] = field(_.names)((c_, f_) => c_.copy(names = f_))
+    def systemNames: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]] = field(_.systemNames)((c_, f_) => c_.copy(systemNames = f_))
+    def `protected`: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.`protected`)((c_, f_) => c_.copy(`protected` = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val KIND_FIELD_NUMBER = 20
@@ -491,8 +694,12 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
   final val VERSION_FIELD_NUMBER = 70
   final val SYSTEM_KEY_FIELD_NUMBER = 80
   final val NAMES_FIELD_NUMBER = 90
+  final val SYSTEM_NAMES_FIELD_NUMBER = 100
+  final val PROTECTED_FIELD_NUMBER = 110
   @transient
   private[v1] val _typemapper_names: _root_.scalapb.TypeMapper[com.huponx.protogen.finance.v1.Category.NamesEntry, (_root_.scala.Predef.String, _root_.scala.Predef.String)] = implicitly[_root_.scalapb.TypeMapper[com.huponx.protogen.finance.v1.Category.NamesEntry, (_root_.scala.Predef.String, _root_.scala.Predef.String)]]
+  @transient
+  private[v1] val _typemapper_systemNames: _root_.scalapb.TypeMapper[com.huponx.protogen.finance.v1.Category.SystemNamesEntry, (_root_.scala.Predef.String, _root_.scala.Predef.String)] = implicitly[_root_.scalapb.TypeMapper[com.huponx.protogen.finance.v1.Category.SystemNamesEntry, (_root_.scala.Predef.String, _root_.scala.Predef.String)]]
   def of(
     id: _root_.scala.Predef.String,
     kind: com.huponx.protogen.finance.v1.CategoryKind,
@@ -502,7 +709,9 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
     archived: _root_.scala.Boolean,
     version: _root_.scala.Long,
     systemKey: _root_.scala.Predef.String,
-    names: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]
+    names: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String],
+    systemNames: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String],
+    `protected`: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.finance.v1.Category = _root_.com.huponx.protogen.finance.v1.Category(
     id,
     kind,
@@ -512,7 +721,9 @@ object Category extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
     archived,
     version,
     systemKey,
-    names
+    names,
+    systemNames,
+    `protected`
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.Category])
 }

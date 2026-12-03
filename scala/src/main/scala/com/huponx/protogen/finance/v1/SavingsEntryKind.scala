@@ -11,6 +11,8 @@ sealed abstract class SavingsEntryKind(val value: _root_.scala.Int) extends _roo
   def isSavingsEntryKindUnspecified: _root_.scala.Boolean = false
   def isSavingsEntryKindContribution: _root_.scala.Boolean = false
   def isSavingsEntryKindWithdrawal: _root_.scala.Boolean = false
+  def isSavingsEntryKindUse: _root_.scala.Boolean = false
+  def isSavingsEntryKindUnuse: _root_.scala.Boolean = false
   def companion: _root_.scalapb.GeneratedEnumCompanion[SavingsEntryKind] = com.huponx.protogen.finance.v1.SavingsEntryKind
   final def asRecognized: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsEntryKind.Recognized] = if (isUnrecognized) _root_.scala.None else _root_.scala.Some(this.asInstanceOf[com.huponx.protogen.finance.v1.SavingsEntryKind.Recognized])
 }
@@ -40,13 +42,33 @@ object SavingsEntryKind extends _root_.scalapb.GeneratedEnumCompanion[SavingsEnt
     override def isSavingsEntryKindWithdrawal: _root_.scala.Boolean = true
   }
   
+  /** Money of the goal used by an expense, a transfer or a debt payment (see transaction_id / debt_payment_id).
+    */
+  @SerialVersionUID(0L)
+  case object SAVINGS_ENTRY_KIND_USE extends SavingsEntryKind(3) with SavingsEntryKind.Recognized {
+    val index = 3
+    val name = "SAVINGS_ENTRY_KIND_USE"
+    override def isSavingsEntryKindUse: _root_.scala.Boolean = true
+  }
+  
+  /** What a use gave back when its expense, transfer or payment was voided.
+    */
+  @SerialVersionUID(0L)
+  case object SAVINGS_ENTRY_KIND_UNUSE extends SavingsEntryKind(4) with SavingsEntryKind.Recognized {
+    val index = 4
+    val name = "SAVINGS_ENTRY_KIND_UNUSE"
+    override def isSavingsEntryKindUnuse: _root_.scala.Boolean = true
+  }
+  
   @SerialVersionUID(0L)
   final case class Unrecognized(unrecognizedValue: _root_.scala.Int) extends SavingsEntryKind(unrecognizedValue) with _root_.scalapb.UnrecognizedEnum
-  lazy val values: scala.collection.immutable.Seq[ValueType] = scala.collection.immutable.Seq(SAVINGS_ENTRY_KIND_UNSPECIFIED, SAVINGS_ENTRY_KIND_CONTRIBUTION, SAVINGS_ENTRY_KIND_WITHDRAWAL)
+  lazy val values: scala.collection.immutable.Seq[ValueType] = scala.collection.immutable.Seq(SAVINGS_ENTRY_KIND_UNSPECIFIED, SAVINGS_ENTRY_KIND_CONTRIBUTION, SAVINGS_ENTRY_KIND_WITHDRAWAL, SAVINGS_ENTRY_KIND_USE, SAVINGS_ENTRY_KIND_UNUSE)
   def fromValue(__value: _root_.scala.Int): SavingsEntryKind = __value match {
     case 0 => SAVINGS_ENTRY_KIND_UNSPECIFIED
     case 1 => SAVINGS_ENTRY_KIND_CONTRIBUTION
     case 2 => SAVINGS_ENTRY_KIND_WITHDRAWAL
+    case 3 => SAVINGS_ENTRY_KIND_USE
+    case 4 => SAVINGS_ENTRY_KIND_UNUSE
     case __other => Unrecognized(__other)
   }
   def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(13)

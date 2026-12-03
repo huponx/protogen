@@ -157,6 +157,56 @@ object WorkspaceServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(14)))
       .build()
   
+  val METHOD_GET_WORKSPACE_LIMITS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.GetWorkspaceLimitsRequest, com.huponx.protogen.workspace.v1.GetWorkspaceLimitsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "GetWorkspaceLimits"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetWorkspaceLimitsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetWorkspaceLimitsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(15)))
+      .build()
+  
+  val METHOD_SET_WORKSPACE_LIMITS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.SetWorkspaceLimitsRequest, com.huponx.protogen.workspace.v1.SetWorkspaceLimitsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "SetWorkspaceLimits"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.SetWorkspaceLimitsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.SetWorkspaceLimitsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(16)))
+      .build()
+  
+  val METHOD_LIST_USER_LIMITS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.ListUserLimitsRequest, com.huponx.protogen.workspace.v1.ListUserLimitsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "ListUserLimits"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListUserLimitsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListUserLimitsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(17)))
+      .build()
+  
+  val METHOD_GET_USER_LIMIT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.GetUserLimitRequest, com.huponx.protogen.workspace.v1.GetUserLimitResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "GetUserLimit"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetUserLimitRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetUserLimitResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(18)))
+      .build()
+  
+  val METHOD_SET_USER_LIMIT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.SetUserLimitRequest, com.huponx.protogen.workspace.v1.SetUserLimitResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "SetUserLimit"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.SetUserLimitRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.SetUserLimitResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
+      .build()
+  
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
     _root_.io.grpc.ServiceDescriptor.newBuilder("workspace.v1.WorkspaceService")
       .setSchemaDescriptor(new _root_.scalapb.grpc.ConcreteProtoFileDescriptorSupplier(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor))
@@ -175,6 +225,11 @@ object WorkspaceServiceGrpc {
       .addMethod(METHOD_REVOKE_INVITE)
       .addMethod(METHOD_RESEND_INVITE)
       .addMethod(METHOD_ACCEPT_INVITE)
+      .addMethod(METHOD_GET_WORKSPACE_LIMITS)
+      .addMethod(METHOD_SET_WORKSPACE_LIMITS)
+      .addMethod(METHOD_LIST_USER_LIMITS)
+      .addMethod(METHOD_GET_USER_LIMIT)
+      .addMethod(METHOD_SET_USER_LIMIT)
       .build()
   
   /** WorkspaceService owns workspaces (personal and family), their members and invitations. It knows nothing about
@@ -240,6 +295,25 @@ object WorkspaceServiceGrpc {
       * already a member answers OK. Permission: workspace:workspace:write.
       */
     def acceptInvite(request: com.huponx.protogen.workspace.v1.AcceptInviteRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.AcceptInviteResponse]
+    /** GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+      * service starts with. Permission: workspace:limits:read.
+      */
+    def getWorkspaceLimits(request: com.huponx.protogen.workspace.v1.GetWorkspaceLimitsRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.GetWorkspaceLimitsResponse]
+    /** SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+      * limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+      */
+    def setWorkspaceLimits(request: com.huponx.protogen.workspace.v1.SetWorkspaceLimitsRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.SetWorkspaceLimitsResponse]
+    /** ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+      */
+    def listUserLimits(request: com.huponx.protogen.workspace.v1.ListUserLimitsRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.ListUserLimitsResponse]
+    /** GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+      * Permission: workspace:limits:read.
+      */
+    def getUserLimit(request: com.huponx.protogen.workspace.v1.GetUserLimitRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.GetUserLimitResponse]
+    /** SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+      * workspace:limits:write.
+      */
+    def setUserLimit(request: com.huponx.protogen.workspace.v1.SetUserLimitRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.SetUserLimitResponse]
   }
   
   object WorkspaceService extends _root_.scalapb.grpc.ServiceCompanion[WorkspaceService] {
@@ -338,6 +412,36 @@ object WorkspaceServiceGrpc {
           serviceImpl.acceptInvite(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
+      .addMethod(
+        METHOD_GET_WORKSPACE_LIMITS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.GetWorkspaceLimitsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.GetWorkspaceLimitsResponse]) => {
+          serviceImpl.getWorkspaceLimits(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_SET_WORKSPACE_LIMITS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.SetWorkspaceLimitsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.SetWorkspaceLimitsResponse]) => {
+          serviceImpl.setWorkspaceLimits(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_USER_LIMITS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.ListUserLimitsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.ListUserLimitsResponse]) => {
+          serviceImpl.listUserLimits(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_GET_USER_LIMIT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.GetUserLimitRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.GetUserLimitResponse]) => {
+          serviceImpl.getUserLimit(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_SET_USER_LIMIT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.SetUserLimitRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.SetUserLimitResponse]) => {
+          serviceImpl.setUserLimit(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
       .build()
   }
   
@@ -404,6 +508,25 @@ object WorkspaceServiceGrpc {
       * already a member answers OK. Permission: workspace:workspace:write.
       */
     def acceptInvite(request: com.huponx.protogen.workspace.v1.AcceptInviteRequest): com.huponx.protogen.workspace.v1.AcceptInviteResponse
+    /** GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+      * service starts with. Permission: workspace:limits:read.
+      */
+    def getWorkspaceLimits(request: com.huponx.protogen.workspace.v1.GetWorkspaceLimitsRequest): com.huponx.protogen.workspace.v1.GetWorkspaceLimitsResponse
+    /** SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+      * limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+      */
+    def setWorkspaceLimits(request: com.huponx.protogen.workspace.v1.SetWorkspaceLimitsRequest): com.huponx.protogen.workspace.v1.SetWorkspaceLimitsResponse
+    /** ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+      */
+    def listUserLimits(request: com.huponx.protogen.workspace.v1.ListUserLimitsRequest): com.huponx.protogen.workspace.v1.ListUserLimitsResponse
+    /** GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+      * Permission: workspace:limits:read.
+      */
+    def getUserLimit(request: com.huponx.protogen.workspace.v1.GetUserLimitRequest): com.huponx.protogen.workspace.v1.GetUserLimitResponse
+    /** SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+      * workspace:limits:write.
+      */
+    def setUserLimit(request: com.huponx.protogen.workspace.v1.SetUserLimitRequest): com.huponx.protogen.workspace.v1.SetUserLimitResponse
   }
   
   class WorkspaceServiceBlockingStub(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions = _root_.io.grpc.CallOptions.DEFAULT) extends _root_.io.grpc.stub.AbstractStub[WorkspaceServiceBlockingStub](channel, options) with WorkspaceServiceBlockingClient {
@@ -507,6 +630,40 @@ object WorkspaceServiceGrpc {
       */
     override def acceptInvite(request: com.huponx.protogen.workspace.v1.AcceptInviteRequest): com.huponx.protogen.workspace.v1.AcceptInviteResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_ACCEPT_INVITE, options, request)
+    }
+    
+    /** GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+      * service starts with. Permission: workspace:limits:read.
+      */
+    override def getWorkspaceLimits(request: com.huponx.protogen.workspace.v1.GetWorkspaceLimitsRequest): com.huponx.protogen.workspace.v1.GetWorkspaceLimitsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_WORKSPACE_LIMITS, options, request)
+    }
+    
+    /** SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+      * limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+      */
+    override def setWorkspaceLimits(request: com.huponx.protogen.workspace.v1.SetWorkspaceLimitsRequest): com.huponx.protogen.workspace.v1.SetWorkspaceLimitsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_SET_WORKSPACE_LIMITS, options, request)
+    }
+    
+    /** ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+      */
+    override def listUserLimits(request: com.huponx.protogen.workspace.v1.ListUserLimitsRequest): com.huponx.protogen.workspace.v1.ListUserLimitsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_USER_LIMITS, options, request)
+    }
+    
+    /** GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+      * Permission: workspace:limits:read.
+      */
+    override def getUserLimit(request: com.huponx.protogen.workspace.v1.GetUserLimitRequest): com.huponx.protogen.workspace.v1.GetUserLimitResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_USER_LIMIT, options, request)
+    }
+    
+    /** SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+      * workspace:limits:write.
+      */
+    override def setUserLimit(request: com.huponx.protogen.workspace.v1.SetUserLimitRequest): com.huponx.protogen.workspace.v1.SetUserLimitResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_SET_USER_LIMIT, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): WorkspaceServiceBlockingStub = new WorkspaceServiceBlockingStub(channel, options)
@@ -613,6 +770,40 @@ object WorkspaceServiceGrpc {
       */
     override def acceptInvite(request: com.huponx.protogen.workspace.v1.AcceptInviteRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.AcceptInviteResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_ACCEPT_INVITE, options, request)
+    }
+    
+    /** GetWorkspaceLimits returns the most family workspaces a user may be in: the value set for everybody and the one the
+      * service starts with. Permission: workspace:limits:read.
+      */
+    override def getWorkspaceLimits(request: com.huponx.protogen.workspace.v1.GetWorkspaceLimitsRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.GetWorkspaceLimitsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_WORKSPACE_LIMITS, options, request)
+    }
+    
+    /** SetWorkspaceLimits sets the limit for everybody (0 removes it: the value the service starts with applies). A lower
+      * limit never removes a workspace a user is already in; it only stops the next one. Permission: workspace:limits:write.
+      */
+    override def setWorkspaceLimits(request: com.huponx.protogen.workspace.v1.SetWorkspaceLimitsRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.SetWorkspaceLimitsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_SET_WORKSPACE_LIMITS, options, request)
+    }
+    
+    /** ListUserLimits lists the users that have a limit of their own. Permission: workspace:limits:read.
+      */
+    override def listUserLimits(request: com.huponx.protogen.workspace.v1.ListUserLimitsRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.ListUserLimitsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_USER_LIMITS, options, request)
+    }
+    
+    /** GetUserLimit returns the family workspaces a user is in, the limit set for them and the limit in effect.
+      * Permission: workspace:limits:read.
+      */
+    override def getUserLimit(request: com.huponx.protogen.workspace.v1.GetUserLimitRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.GetUserLimitResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_USER_LIMIT, options, request)
+    }
+    
+    /** SetUserLimit sets the limit of one user (0 removes it: the limit for everybody applies). Permission:
+      * workspace:limits:write.
+      */
+    override def setUserLimit(request: com.huponx.protogen.workspace.v1.SetUserLimitRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.SetUserLimitResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_SET_USER_LIMIT, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): WorkspaceServiceStub = new WorkspaceServiceStub(channel, options)

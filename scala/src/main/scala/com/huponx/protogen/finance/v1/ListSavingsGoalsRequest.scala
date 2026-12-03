@@ -6,12 +6,20 @@
 package com.huponx.protogen.finance.v1
 
 /** @param includeArchived
-  *   1 = include the archived goals (an int32: a query string has no bool).
+  *   1 = include the archived goals (an int32: a query string has no bool). Ignored with a group.
+  * @param pageSize
+  *   With the used or archived group only.
+  * @param hideEmpty
+  *   1 = leave out the goals that hold nothing (the used group: the rest was given back).
   */
 @SerialVersionUID(0L)
 final case class ListSavingsGoalsRequest(
     workspaceId: _root_.scala.Predef.String = "",
     includeArchived: _root_.scala.Int = 0,
+    group: com.huponx.protogen.finance.v1.SavingsGroup = com.huponx.protogen.finance.v1.SavingsGroup.SAVINGS_GROUP_UNSPECIFIED,
+    pageSize: _root_.scala.Int = 0,
+    pageToken: _root_.scala.Predef.String = "",
+    hideEmpty: _root_.scala.Int = 0,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[ListSavingsGoalsRequest] {
     @transient
@@ -30,6 +38,34 @@ final case class ListSavingsGoalsRequest(
         val __value = includeArchived
         if (__value != 0) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(20, __value)
+        }
+      };
+      
+      {
+        val __value = group.value
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeEnumSize(30, __value)
+        }
+      };
+      
+      {
+        val __value = pageSize
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(40, __value)
+        }
+      };
+      
+      {
+        val __value = pageToken
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(50, __value)
+        }
+      };
+      
+      {
+        val __value = hideEmpty
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(60, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -57,10 +93,38 @@ final case class ListSavingsGoalsRequest(
           _output__.writeInt32(20, __v)
         }
       };
+      {
+        val __v = group.value
+        if (__v != 0) {
+          _output__.writeEnum(30, __v)
+        }
+      };
+      {
+        val __v = pageSize
+        if (__v != 0) {
+          _output__.writeInt32(40, __v)
+        }
+      };
+      {
+        val __v = pageToken
+        if (!__v.isEmpty) {
+          _output__.writeString(50, __v)
+        }
+      };
+      {
+        val __v = hideEmpty
+        if (__v != 0) {
+          _output__.writeInt32(60, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): ListSavingsGoalsRequest = copy(workspaceId = __v)
     def withIncludeArchived(__v: _root_.scala.Int): ListSavingsGoalsRequest = copy(includeArchived = __v)
+    def withGroup(__v: com.huponx.protogen.finance.v1.SavingsGroup): ListSavingsGoalsRequest = copy(group = __v)
+    def withPageSize(__v: _root_.scala.Int): ListSavingsGoalsRequest = copy(pageSize = __v)
+    def withPageToken(__v: _root_.scala.Predef.String): ListSavingsGoalsRequest = copy(pageToken = __v)
+    def withHideEmpty(__v: _root_.scala.Int): ListSavingsGoalsRequest = copy(hideEmpty = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -73,6 +137,22 @@ final case class ListSavingsGoalsRequest(
           val __t = includeArchived
           if (__t != 0) __t else null
         }
+        case 30 => {
+          val __t = group.javaValueDescriptor
+          if (__t.getNumber() != 0) __t else null
+        }
+        case 40 => {
+          val __t = pageSize
+          if (__t != 0) __t else null
+        }
+        case 50 => {
+          val __t = pageToken
+          if (__t != "") __t else null
+        }
+        case 60 => {
+          val __t = hideEmpty
+          if (__t != 0) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -80,6 +160,10 @@ final case class ListSavingsGoalsRequest(
       (__field.number: @_root_.scala.unchecked) match {
         case 10 => _root_.scalapb.descriptors.PString(workspaceId)
         case 20 => _root_.scalapb.descriptors.PInt(includeArchived)
+        case 30 => _root_.scalapb.descriptors.PEnum(group.scalaValueDescriptor)
+        case 40 => _root_.scalapb.descriptors.PInt(pageSize)
+        case 50 => _root_.scalapb.descriptors.PString(pageToken)
+        case 60 => _root_.scalapb.descriptors.PInt(hideEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -92,6 +176,10 @@ object ListSavingsGoalsRequest extends scalapb.GeneratedMessageCompanion[com.hup
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): com.huponx.protogen.finance.v1.ListSavingsGoalsRequest = {
     var __workspaceId: _root_.scala.Predef.String = ""
     var __includeArchived: _root_.scala.Int = 0
+    var __group: com.huponx.protogen.finance.v1.SavingsGroup = com.huponx.protogen.finance.v1.SavingsGroup.SAVINGS_GROUP_UNSPECIFIED
+    var __pageSize: _root_.scala.Int = 0
+    var __pageToken: _root_.scala.Predef.String = ""
+    var __hideEmpty: _root_.scala.Int = 0
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -102,6 +190,14 @@ object ListSavingsGoalsRequest extends scalapb.GeneratedMessageCompanion[com.hup
           __workspaceId = _input__.readStringRequireUtf8()
         case 160 =>
           __includeArchived = _input__.readInt32()
+        case 240 =>
+          __group = com.huponx.protogen.finance.v1.SavingsGroup.fromValue(_input__.readEnum())
+        case 320 =>
+          __pageSize = _input__.readInt32()
+        case 402 =>
+          __pageToken = _input__.readStringRequireUtf8()
+        case 480 =>
+          __hideEmpty = _input__.readInt32()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -112,6 +208,10 @@ object ListSavingsGoalsRequest extends scalapb.GeneratedMessageCompanion[com.hup
     com.huponx.protogen.finance.v1.ListSavingsGoalsRequest(
         workspaceId = __workspaceId,
         includeArchived = __includeArchived,
+        group = __group,
+        pageSize = __pageSize,
+        pageToken = __pageToken,
+        hideEmpty = __hideEmpty,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -120,31 +220,59 @@ object ListSavingsGoalsRequest extends scalapb.GeneratedMessageCompanion[com.hup
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       com.huponx.protogen.finance.v1.ListSavingsGoalsRequest(
         workspaceId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        includeArchived = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Int]).getOrElse(0)
+        includeArchived = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        group = com.huponx.protogen.finance.v1.SavingsGroup.fromValue(__fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scalapb.descriptors.EnumValueDescriptor]).getOrElse(com.huponx.protogen.finance.v1.SavingsGroup.SAVINGS_GROUP_UNSPECIFIED.scalaValueDescriptor).number),
+        pageSize = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        pageToken = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        hideEmpty = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Int]).getOrElse(0)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(143)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(143)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(155)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(155)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
-  def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
+  def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = {
+    (__fieldNumber: @_root_.scala.unchecked) match {
+      case 30 => com.huponx.protogen.finance.v1.SavingsGroup
+    }
+  }
   lazy val defaultInstance = com.huponx.protogen.finance.v1.ListSavingsGoalsRequest(
     workspaceId = "",
-    includeArchived = 0
+    includeArchived = 0,
+    group = com.huponx.protogen.finance.v1.SavingsGroup.SAVINGS_GROUP_UNSPECIFIED,
+    pageSize = 0,
+    pageToken = "",
+    hideEmpty = 0
   )
   implicit class ListSavingsGoalsRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.ListSavingsGoalsRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.ListSavingsGoalsRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
     def includeArchived: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.includeArchived)((c_, f_) => c_.copy(includeArchived = f_))
+    def group: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.SavingsGroup] = field(_.group)((c_, f_) => c_.copy(group = f_))
+    def pageSize: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.pageSize)((c_, f_) => c_.copy(pageSize = f_))
+    def pageToken: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.pageToken)((c_, f_) => c_.copy(pageToken = f_))
+    def hideEmpty: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.hideEmpty)((c_, f_) => c_.copy(hideEmpty = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val INCLUDE_ARCHIVED_FIELD_NUMBER = 20
+  final val GROUP_FIELD_NUMBER = 30
+  final val PAGE_SIZE_FIELD_NUMBER = 40
+  final val PAGE_TOKEN_FIELD_NUMBER = 50
+  final val HIDE_EMPTY_FIELD_NUMBER = 60
   def of(
     workspaceId: _root_.scala.Predef.String,
-    includeArchived: _root_.scala.Int
+    includeArchived: _root_.scala.Int,
+    group: com.huponx.protogen.finance.v1.SavingsGroup,
+    pageSize: _root_.scala.Int,
+    pageToken: _root_.scala.Predef.String,
+    hideEmpty: _root_.scala.Int
   ): _root_.com.huponx.protogen.finance.v1.ListSavingsGoalsRequest = _root_.com.huponx.protogen.finance.v1.ListSavingsGoalsRequest(
     workspaceId,
-    includeArchived
+    includeArchived,
+    group,
+    pageSize,
+    pageToken,
+    hideEmpty
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.ListSavingsGoalsRequest])
 }

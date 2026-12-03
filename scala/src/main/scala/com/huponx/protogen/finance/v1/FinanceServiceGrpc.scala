@@ -67,6 +67,46 @@ object FinanceServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(5)))
       .build()
   
+  val METHOD_LIST_SYSTEM_CATEGORIES: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListSystemCategoriesRequest, com.huponx.protogen.finance.v1.ListSystemCategoriesResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ListSystemCategories"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListSystemCategoriesRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListSystemCategoriesResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(6)))
+      .build()
+  
+  val METHOD_PUT_SYSTEM_CATEGORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.PutSystemCategoryRequest, com.huponx.protogen.finance.v1.PutSystemCategoryResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "PutSystemCategory"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.PutSystemCategoryRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.PutSystemCategoryResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(7)))
+      .build()
+  
+  val METHOD_ARCHIVE_SYSTEM_CATEGORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ArchiveSystemCategoryRequest, com.huponx.protogen.finance.v1.ArchiveSystemCategoryResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ArchiveSystemCategory"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ArchiveSystemCategoryRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ArchiveSystemCategoryResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(8)))
+      .build()
+  
+  val METHOD_RESTORE_SYSTEM_CATEGORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RestoreSystemCategoryRequest, com.huponx.protogen.finance.v1.RestoreSystemCategoryResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "RestoreSystemCategory"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RestoreSystemCategoryRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RestoreSystemCategoryResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(9)))
+      .build()
+  
   val METHOD_LIST_TRANSACTIONS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListTransactionsRequest, com.huponx.protogen.finance.v1.ListTransactionsResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
@@ -74,7 +114,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListTransactionsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListTransactionsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(6)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(10)))
       .build()
   
   val METHOD_GET_TRANSACTION: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetTransactionRequest, com.huponx.protogen.finance.v1.GetTransactionResponse] =
@@ -84,7 +124,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetTransactionRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetTransactionResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(7)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(11)))
       .build()
   
   val METHOD_LIST_REFUNDS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListRefundsRequest, com.huponx.protogen.finance.v1.ListRefundsResponse] =
@@ -94,7 +134,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListRefundsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListRefundsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(8)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(12)))
       .build()
   
   val METHOD_LIST_BUDGETS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListBudgetsRequest, com.huponx.protogen.finance.v1.ListBudgetsResponse] =
@@ -104,7 +144,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListBudgetsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListBudgetsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(9)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(13)))
       .build()
   
   val METHOD_LIST_BUDGET_HISTORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListBudgetHistoryRequest, com.huponx.protogen.finance.v1.ListBudgetHistoryResponse] =
@@ -114,7 +154,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListBudgetHistoryRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListBudgetHistoryResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(10)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(14)))
       .build()
   
   val METHOD_LIST_DEBTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListDebtsRequest, com.huponx.protogen.finance.v1.ListDebtsResponse] =
@@ -124,7 +164,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListDebtsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListDebtsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(11)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(15)))
       .build()
   
   val METHOD_GET_DEBT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetDebtRequest, com.huponx.protogen.finance.v1.GetDebtResponse] =
@@ -134,7 +174,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetDebtRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetDebtResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(12)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(16)))
       .build()
   
   val METHOD_LIST_DEBT_PAYMENTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListDebtPaymentsRequest, com.huponx.protogen.finance.v1.ListDebtPaymentsResponse] =
@@ -144,7 +184,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListDebtPaymentsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListDebtPaymentsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(13)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(17)))
       .build()
   
   val METHOD_GET_QUICK_ADD: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetQuickAddRequest, com.huponx.protogen.finance.v1.GetQuickAddResponse] =
@@ -154,7 +194,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetQuickAddRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetQuickAddResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(14)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(18)))
       .build()
   
   val METHOD_GET_DASHBOARD: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetDashboardRequest, com.huponx.protogen.finance.v1.GetDashboardResponse] =
@@ -164,7 +204,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetDashboardRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetDashboardResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(15)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
       .build()
   
   val METHOD_GET_REPORT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetReportRequest, com.huponx.protogen.finance.v1.GetReportResponse] =
@@ -174,7 +214,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetReportRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetReportResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(16)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
       .build()
   
   val METHOD_LIST_SAVINGS_GOALS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListSavingsGoalsRequest, com.huponx.protogen.finance.v1.ListSavingsGoalsResponse] =
@@ -184,7 +224,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListSavingsGoalsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListSavingsGoalsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(17)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(21)))
       .build()
   
   val METHOD_GET_SAVINGS_GOAL: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetSavingsGoalRequest, com.huponx.protogen.finance.v1.GetSavingsGoalResponse] =
@@ -194,7 +234,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetSavingsGoalRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetSavingsGoalResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(18)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(22)))
       .build()
   
   val METHOD_LIST_SAVINGS_ENTRIES: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListSavingsEntriesRequest, com.huponx.protogen.finance.v1.ListSavingsEntriesResponse] =
@@ -204,7 +244,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListSavingsEntriesRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListSavingsEntriesResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(23)))
       .build()
   
   val METHOD_GET_SAVINGS_REPORT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetSavingsReportRequest, com.huponx.protogen.finance.v1.GetSavingsReportResponse] =
@@ -214,7 +254,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetSavingsReportRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetSavingsReportResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(24)))
       .build()
   
   val METHOD_STREAM_EVENTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.StreamEventsRequest, com.huponx.protogen.finance.v1.StreamEventsResponse] =
@@ -224,7 +264,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.StreamEventsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.StreamEventsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(21)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(25)))
       .build()
   
   val METHOD_GET_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetSettingsRequest, com.huponx.protogen.finance.v1.GetSettingsResponse] =
@@ -234,7 +274,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetSettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetSettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(22)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(26)))
       .build()
   
   val METHOD_CREATE_ACCOUNT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CreateAccountRequest, com.huponx.protogen.finance.v1.CreateAccountResponse] =
@@ -244,7 +284,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateAccountRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateAccountResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(23)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(27)))
       .build()
   
   val METHOD_UPDATE_ACCOUNT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateAccountRequest, com.huponx.protogen.finance.v1.UpdateAccountResponse] =
@@ -254,7 +294,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateAccountRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateAccountResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(24)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(28)))
       .build()
   
   val METHOD_ADJUST_ACCOUNT_BALANCE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.AdjustAccountBalanceRequest, com.huponx.protogen.finance.v1.AdjustAccountBalanceResponse] =
@@ -264,7 +304,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.AdjustAccountBalanceRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.AdjustAccountBalanceResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(25)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(29)))
       .build()
   
   val METHOD_SET_ACCOUNT_ACCESS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.SetAccountAccessRequest, com.huponx.protogen.finance.v1.SetAccountAccessResponse] =
@@ -274,7 +314,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetAccountAccessRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetAccountAccessResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(26)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(30)))
       .build()
   
   val METHOD_ARCHIVE_ACCOUNT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ArchiveAccountRequest, com.huponx.protogen.finance.v1.ArchiveAccountResponse] =
@@ -284,7 +324,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ArchiveAccountRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ArchiveAccountResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(27)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(31)))
       .build()
   
   val METHOD_RESTORE_ACCOUNT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RestoreAccountRequest, com.huponx.protogen.finance.v1.RestoreAccountResponse] =
@@ -294,7 +334,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RestoreAccountRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RestoreAccountResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(28)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(32)))
       .build()
   
   val METHOD_DELETE_ACCOUNT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.DeleteAccountRequest, com.huponx.protogen.finance.v1.DeleteAccountResponse] =
@@ -304,7 +344,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DeleteAccountRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DeleteAccountResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(29)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(33)))
       .build()
   
   val METHOD_CREATE_CATEGORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CreateCategoryRequest, com.huponx.protogen.finance.v1.CreateCategoryResponse] =
@@ -314,7 +354,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateCategoryRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateCategoryResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(30)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(34)))
       .build()
   
   val METHOD_UPDATE_CATEGORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateCategoryRequest, com.huponx.protogen.finance.v1.UpdateCategoryResponse] =
@@ -324,7 +364,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateCategoryRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateCategoryResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(31)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(35)))
       .build()
   
   val METHOD_ARCHIVE_CATEGORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ArchiveCategoryRequest, com.huponx.protogen.finance.v1.ArchiveCategoryResponse] =
@@ -334,7 +374,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ArchiveCategoryRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ArchiveCategoryResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(32)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(36)))
       .build()
   
   val METHOD_RESTORE_CATEGORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RestoreCategoryRequest, com.huponx.protogen.finance.v1.RestoreCategoryResponse] =
@@ -344,7 +384,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RestoreCategoryRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RestoreCategoryResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(33)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(37)))
       .build()
   
   val METHOD_DELETE_CATEGORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.DeleteCategoryRequest, com.huponx.protogen.finance.v1.DeleteCategoryResponse] =
@@ -354,7 +394,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DeleteCategoryRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DeleteCategoryResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(34)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(38)))
       .build()
   
   val METHOD_REASSIGN_CATEGORY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ReassignCategoryRequest, com.huponx.protogen.finance.v1.ReassignCategoryResponse] =
@@ -364,7 +404,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ReassignCategoryRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ReassignCategoryResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(35)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(39)))
       .build()
   
   val METHOD_PREVIEW_ACCOUNT_MOVE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.PreviewAccountMoveRequest, com.huponx.protogen.finance.v1.PreviewAccountMoveResponse] =
@@ -374,7 +414,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.PreviewAccountMoveRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.PreviewAccountMoveResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(36)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(40)))
       .build()
   
   val METHOD_MOVE_ACCOUNTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.MoveAccountsRequest, com.huponx.protogen.finance.v1.MoveAccountsResponse] =
@@ -384,7 +424,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.MoveAccountsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.MoveAccountsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(37)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(41)))
       .build()
   
   val METHOD_CREATE_TRANSACTION: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CreateTransactionRequest, com.huponx.protogen.finance.v1.CreateTransactionResponse] =
@@ -394,7 +434,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateTransactionRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateTransactionResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(38)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(42)))
       .build()
   
   val METHOD_UPDATE_TRANSACTION: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateTransactionRequest, com.huponx.protogen.finance.v1.UpdateTransactionResponse] =
@@ -404,7 +444,27 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateTransactionRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateTransactionResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(39)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(43)))
+      .build()
+  
+  val METHOD_LIST_TRANSACTION_EVENTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListTransactionEventsRequest, com.huponx.protogen.finance.v1.ListTransactionEventsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ListTransactionEvents"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListTransactionEventsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListTransactionEventsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(44)))
+      .build()
+  
+  val METHOD_LIST_TRANSACTIONS_BY_SOURCE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListTransactionsBySourceRequest, com.huponx.protogen.finance.v1.ListTransactionsBySourceResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ListTransactionsBySource"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListTransactionsBySourceRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListTransactionsBySourceResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(45)))
       .build()
   
   val METHOD_DELETE_TRANSACTION: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.DeleteTransactionRequest, com.huponx.protogen.finance.v1.DeleteTransactionResponse] =
@@ -414,7 +474,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DeleteTransactionRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DeleteTransactionResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(40)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(46)))
       .build()
   
   val METHOD_UNDO_DELETE_TRANSACTION: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoDeleteTransactionRequest, com.huponx.protogen.finance.v1.UndoDeleteTransactionResponse] =
@@ -424,7 +484,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoDeleteTransactionRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoDeleteTransactionResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(41)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(47)))
       .build()
   
   val METHOD_COMPLETE_TRANSACTION: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CompleteTransactionRequest, com.huponx.protogen.finance.v1.CompleteTransactionResponse] =
@@ -434,7 +494,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CompleteTransactionRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CompleteTransactionResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(42)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(48)))
       .build()
   
   val METHOD_CREATE_REFUND: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CreateRefundRequest, com.huponx.protogen.finance.v1.CreateRefundResponse] =
@@ -444,7 +504,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateRefundRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateRefundResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(43)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(49)))
       .build()
   
   val METHOD_CREATE_TRANSFER: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CreateTransferRequest, com.huponx.protogen.finance.v1.CreateTransferResponse] =
@@ -454,7 +514,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateTransferRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateTransferResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(44)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(50)))
       .build()
   
   val METHOD_UPDATE_TRANSFER: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateTransferRequest, com.huponx.protogen.finance.v1.UpdateTransferResponse] =
@@ -464,7 +524,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateTransferRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateTransferResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(45)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(51)))
       .build()
   
   val METHOD_DELETE_TRANSFER: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.DeleteTransferRequest, com.huponx.protogen.finance.v1.DeleteTransferResponse] =
@@ -474,7 +534,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DeleteTransferRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DeleteTransferResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(46)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(52)))
       .build()
   
   val METHOD_UNDO_DELETE_TRANSFER: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoDeleteTransferRequest, com.huponx.protogen.finance.v1.UndoDeleteTransferResponse] =
@@ -484,7 +544,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoDeleteTransferRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoDeleteTransferResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(47)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(53)))
       .build()
   
   val METHOD_SET_WORKSPACE_BUDGET: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.SetWorkspaceBudgetRequest, com.huponx.protogen.finance.v1.SetWorkspaceBudgetResponse] =
@@ -494,7 +554,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetWorkspaceBudgetRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetWorkspaceBudgetResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(48)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(54)))
       .build()
   
   val METHOD_SET_CATEGORY_BUDGET: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.SetCategoryBudgetRequest, com.huponx.protogen.finance.v1.SetCategoryBudgetResponse] =
@@ -504,7 +564,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetCategoryBudgetRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetCategoryBudgetResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(49)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(55)))
       .build()
   
   val METHOD_CLEAR_BUDGET: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ClearBudgetRequest, com.huponx.protogen.finance.v1.ClearBudgetResponse] =
@@ -514,7 +574,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ClearBudgetRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ClearBudgetResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(50)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(56)))
       .build()
   
   val METHOD_CREATE_DEBT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CreateDebtRequest, com.huponx.protogen.finance.v1.CreateDebtResponse] =
@@ -524,7 +584,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateDebtRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateDebtResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(51)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(57)))
       .build()
   
   val METHOD_UPDATE_DEBT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateDebtRequest, com.huponx.protogen.finance.v1.UpdateDebtResponse] =
@@ -534,7 +594,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateDebtRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateDebtResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(52)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(58)))
       .build()
   
   val METHOD_VOID_DEBT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.VoidDebtRequest, com.huponx.protogen.finance.v1.VoidDebtResponse] =
@@ -544,7 +604,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.VoidDebtRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.VoidDebtResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(53)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(59)))
       .build()
   
   val METHOD_UNDO_VOID_DEBT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoVoidDebtRequest, com.huponx.protogen.finance.v1.UndoVoidDebtResponse] =
@@ -554,7 +614,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoVoidDebtRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoVoidDebtResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(54)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(60)))
       .build()
   
   val METHOD_RECORD_DEBT_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RecordDebtPaymentRequest, com.huponx.protogen.finance.v1.RecordDebtPaymentResponse] =
@@ -564,7 +624,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordDebtPaymentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordDebtPaymentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(55)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(61)))
       .build()
   
   val METHOD_VOID_DEBT_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.VoidDebtPaymentRequest, com.huponx.protogen.finance.v1.VoidDebtPaymentResponse] =
@@ -574,7 +634,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.VoidDebtPaymentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.VoidDebtPaymentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(56)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(62)))
       .build()
   
   val METHOD_UNDO_VOID_DEBT_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoVoidDebtPaymentRequest, com.huponx.protogen.finance.v1.UndoVoidDebtPaymentResponse] =
@@ -584,7 +644,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoVoidDebtPaymentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoVoidDebtPaymentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(57)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(63)))
       .build()
   
   val METHOD_ADJUST_DEBT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.AdjustDebtRequest, com.huponx.protogen.finance.v1.AdjustDebtResponse] =
@@ -594,7 +654,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.AdjustDebtRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.AdjustDebtResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(58)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(64)))
       .build()
   
   val METHOD_CREATE_SAVINGS_GOAL: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CreateSavingsGoalRequest, com.huponx.protogen.finance.v1.CreateSavingsGoalResponse] =
@@ -604,7 +664,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateSavingsGoalRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateSavingsGoalResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(59)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(65)))
       .build()
   
   val METHOD_UPDATE_SAVINGS_GOAL: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateSavingsGoalRequest, com.huponx.protogen.finance.v1.UpdateSavingsGoalResponse] =
@@ -614,7 +674,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateSavingsGoalRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateSavingsGoalResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(60)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(66)))
       .build()
   
   val METHOD_SET_SAVINGS_GOAL_ACCESS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.SetSavingsGoalAccessRequest, com.huponx.protogen.finance.v1.SetSavingsGoalAccessResponse] =
@@ -624,7 +684,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetSavingsGoalAccessRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetSavingsGoalAccessResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(61)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(67)))
       .build()
   
   val METHOD_ARCHIVE_SAVINGS_GOAL: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ArchiveSavingsGoalRequest, com.huponx.protogen.finance.v1.ArchiveSavingsGoalResponse] =
@@ -634,7 +694,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ArchiveSavingsGoalRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ArchiveSavingsGoalResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(62)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(68)))
       .build()
   
   val METHOD_RESTORE_SAVINGS_GOAL: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RestoreSavingsGoalRequest, com.huponx.protogen.finance.v1.RestoreSavingsGoalResponse] =
@@ -644,7 +704,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RestoreSavingsGoalRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RestoreSavingsGoalResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(63)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(69)))
       .build()
   
   val METHOD_ADD_SAVINGS_CONTRIBUTION: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.AddSavingsContributionRequest, com.huponx.protogen.finance.v1.AddSavingsContributionResponse] =
@@ -654,7 +714,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.AddSavingsContributionRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.AddSavingsContributionResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(64)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(70)))
       .build()
   
   val METHOD_WITHDRAW_SAVINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.WithdrawSavingsRequest, com.huponx.protogen.finance.v1.WithdrawSavingsResponse] =
@@ -664,7 +724,37 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.WithdrawSavingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.WithdrawSavingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(65)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(71)))
+      .build()
+  
+  val METHOD_USE_SAVINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UseSavingsRequest, com.huponx.protogen.finance.v1.UseSavingsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "UseSavings"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UseSavingsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UseSavingsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(72)))
+      .build()
+  
+  val METHOD_MARK_SAVINGS_GOAL_USED: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.MarkSavingsGoalUsedRequest, com.huponx.protogen.finance.v1.MarkSavingsGoalUsedResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "MarkSavingsGoalUsed"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.MarkSavingsGoalUsedRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.MarkSavingsGoalUsedResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(73)))
+      .build()
+  
+  val METHOD_REOPEN_SAVINGS_GOAL: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ReopenSavingsGoalRequest, com.huponx.protogen.finance.v1.ReopenSavingsGoalResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ReopenSavingsGoal"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ReopenSavingsGoalRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ReopenSavingsGoalResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(74)))
       .build()
   
   val METHOD_LIST_INSTALLMENT_PLANS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListInstallmentPlansRequest, com.huponx.protogen.finance.v1.ListInstallmentPlansResponse] =
@@ -674,7 +764,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListInstallmentPlansRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListInstallmentPlansResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(66)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(75)))
       .build()
   
   val METHOD_GET_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetInstallmentPlanRequest, com.huponx.protogen.finance.v1.GetInstallmentPlanResponse] =
@@ -684,7 +774,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetInstallmentPlanRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetInstallmentPlanResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(67)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(76)))
       .build()
   
   val METHOD_LIST_LINKABLE_TRANSFERS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListLinkableTransfersRequest, com.huponx.protogen.finance.v1.ListLinkableTransfersResponse] =
@@ -694,7 +784,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListLinkableTransfersRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListLinkableTransfersResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(68)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(77)))
       .build()
   
   val METHOD_PREVIEW_INSTALLMENT_SETTLEMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.PreviewInstallmentSettlementRequest, com.huponx.protogen.finance.v1.PreviewInstallmentSettlementResponse] =
@@ -704,7 +794,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.PreviewInstallmentSettlementRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.PreviewInstallmentSettlementResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(69)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(78)))
       .build()
   
   val METHOD_CREATE_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest, com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse] =
@@ -714,7 +804,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CreateInstallmentPlanResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(70)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(79)))
       .build()
   
   val METHOD_UPDATE_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest, com.huponx.protogen.finance.v1.UpdateInstallmentPlanResponse] =
@@ -724,7 +814,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateInstallmentPlanResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(71)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(80)))
       .build()
   
   val METHOD_CANCEL_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CancelInstallmentPlanRequest, com.huponx.protogen.finance.v1.CancelInstallmentPlanResponse] =
@@ -734,7 +824,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CancelInstallmentPlanRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CancelInstallmentPlanResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(72)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(81)))
       .build()
   
   val METHOD_MARK_INSTALLMENT_CHARGED: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.MarkInstallmentChargedRequest, com.huponx.protogen.finance.v1.MarkInstallmentChargedResponse] =
@@ -744,7 +834,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.MarkInstallmentChargedRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.MarkInstallmentChargedResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(73)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(82)))
       .build()
   
   val METHOD_RECORD_INSTALLMENT_CHARGE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RecordInstallmentChargeRequest, com.huponx.protogen.finance.v1.RecordInstallmentChargeResponse] =
@@ -754,7 +844,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInstallmentChargeRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInstallmentChargeResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(74)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(83)))
       .build()
   
   val METHOD_UNDO_INSTALLMENT_CHARGE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoInstallmentChargeRequest, com.huponx.protogen.finance.v1.UndoInstallmentChargeResponse] =
@@ -764,7 +854,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentChargeRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentChargeResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(75)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(84)))
       .build()
   
   val METHOD_RECORD_INSTALLMENT_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RecordInstallmentPaymentRequest, com.huponx.protogen.finance.v1.RecordInstallmentPaymentResponse] =
@@ -774,7 +864,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInstallmentPaymentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInstallmentPaymentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(76)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(85)))
       .build()
   
   val METHOD_UNDO_INSTALLMENT_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoInstallmentPaymentRequest, com.huponx.protogen.finance.v1.UndoInstallmentPaymentResponse] =
@@ -784,7 +874,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentPaymentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentPaymentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(77)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(86)))
       .build()
   
   val METHOD_WAIVE_INSTALLMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.WaiveInstallmentRequest, com.huponx.protogen.finance.v1.WaiveInstallmentResponse] =
@@ -794,7 +884,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.WaiveInstallmentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.WaiveInstallmentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(78)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(87)))
       .build()
   
   val METHOD_SETTLE_INSTALLMENT_PLAN: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.SettleInstallmentPlanRequest, com.huponx.protogen.finance.v1.SettleInstallmentPlanResponse] =
@@ -804,7 +894,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SettleInstallmentPlanRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SettleInstallmentPlanResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(79)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(88)))
       .build()
   
   val METHOD_UNDO_INSTALLMENT_SETTLEMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UndoInstallmentSettlementRequest, com.huponx.protogen.finance.v1.UndoInstallmentSettlementResponse] =
@@ -814,7 +904,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentSettlementRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UndoInstallmentSettlementResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(80)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(89)))
       .build()
   
   val METHOD_UPDATE_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.UpdateSettingsRequest, com.huponx.protogen.finance.v1.UpdateSettingsResponse] =
@@ -824,7 +914,7 @@ object FinanceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateSettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.UpdateSettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(81)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(90)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
@@ -836,6 +926,10 @@ object FinanceServiceGrpc {
       .addMethod(METHOD_LIST_ACCOUNT_ENTRIES)
       .addMethod(METHOD_LIST_ACCOUNT_ACCESS)
       .addMethod(METHOD_LIST_CATEGORIES)
+      .addMethod(METHOD_LIST_SYSTEM_CATEGORIES)
+      .addMethod(METHOD_PUT_SYSTEM_CATEGORY)
+      .addMethod(METHOD_ARCHIVE_SYSTEM_CATEGORY)
+      .addMethod(METHOD_RESTORE_SYSTEM_CATEGORY)
       .addMethod(METHOD_LIST_TRANSACTIONS)
       .addMethod(METHOD_GET_TRANSACTION)
       .addMethod(METHOD_LIST_REFUNDS)
@@ -870,6 +964,8 @@ object FinanceServiceGrpc {
       .addMethod(METHOD_MOVE_ACCOUNTS)
       .addMethod(METHOD_CREATE_TRANSACTION)
       .addMethod(METHOD_UPDATE_TRANSACTION)
+      .addMethod(METHOD_LIST_TRANSACTION_EVENTS)
+      .addMethod(METHOD_LIST_TRANSACTIONS_BY_SOURCE)
       .addMethod(METHOD_DELETE_TRANSACTION)
       .addMethod(METHOD_UNDO_DELETE_TRANSACTION)
       .addMethod(METHOD_COMPLETE_TRANSACTION)
@@ -896,6 +992,9 @@ object FinanceServiceGrpc {
       .addMethod(METHOD_RESTORE_SAVINGS_GOAL)
       .addMethod(METHOD_ADD_SAVINGS_CONTRIBUTION)
       .addMethod(METHOD_WITHDRAW_SAVINGS)
+      .addMethod(METHOD_USE_SAVINGS)
+      .addMethod(METHOD_MARK_SAVINGS_GOAL_USED)
+      .addMethod(METHOD_REOPEN_SAVINGS_GOAL)
       .addMethod(METHOD_LIST_INSTALLMENT_PLANS)
       .addMethod(METHOD_GET_INSTALLMENT_PLAN)
       .addMethod(METHOD_LIST_LINKABLE_TRANSFERS)
@@ -944,6 +1043,20 @@ object FinanceServiceGrpc {
     /** ListCategories lists the categories, archived ones on request. Permission: finance:ledger:read.
       */
     def listCategories(request: com.huponx.protogen.finance.v1.ListCategoriesRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListCategoriesResponse]
+    /** ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+      */
+    def listSystemCategories(request: com.huponx.protogen.finance.v1.ListSystemCategoriesRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListSystemCategoriesResponse]
+    /** PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+      * kind. Permission: finance:system:write.
+      */
+    def putSystemCategory(request: com.huponx.protogen.finance.v1.PutSystemCategoryRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.PutSystemCategoryResponse]
+    /** ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+      * finance:system:write.
+      */
+    def archiveSystemCategory(request: com.huponx.protogen.finance.v1.ArchiveSystemCategoryRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ArchiveSystemCategoryResponse]
+    /** RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+      */
+    def restoreSystemCategory(request: com.huponx.protogen.finance.v1.RestoreSystemCategoryRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.RestoreSystemCategoryResponse]
     /** ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
       */
     def listTransactions(request: com.huponx.protogen.finance.v1.ListTransactionsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListTransactionsResponse]
@@ -1051,6 +1164,15 @@ object FinanceServiceGrpc {
     /** UpdateTransaction changes a transaction; a money-affecting change posts reversals and new entries. Needs expected_version. Permission: finance:ledger:write.
       */
     def updateTransaction(request: com.huponx.protogen.finance.v1.UpdateTransactionRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UpdateTransactionResponse]
+    /** ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+      * id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+      * keep a record of those transactions. Permission: finance:event:read.
+      */
+    def listTransactionEvents(request: com.huponx.protogen.finance.v1.ListTransactionEventsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListTransactionEventsResponse]
+    /** ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+      * Internal, same permission as ListTransactionEvents.
+      */
+    def listTransactionsBySource(request: com.huponx.protogen.finance.v1.ListTransactionsBySourceRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListTransactionsBySourceResponse]
     /** DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
       */
     def deleteTransaction(request: com.huponx.protogen.finance.v1.DeleteTransactionRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.DeleteTransactionResponse]
@@ -1129,6 +1251,15 @@ object FinanceServiceGrpc {
     /** WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
       */
     def withdrawSavings(request: com.huponx.protogen.finance.v1.WithdrawSavingsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.WithdrawSavingsResponse]
+    /** UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def useSavings(request: com.huponx.protogen.finance.v1.UseSavingsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UseSavingsResponse]
+    /** MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def markSavingsGoalUsed(request: com.huponx.protogen.finance.v1.MarkSavingsGoalUsedRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.MarkSavingsGoalUsedResponse]
+    /** ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+      */
+    def reopenSavingsGoal(request: com.huponx.protogen.finance.v1.ReopenSavingsGoalRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ReopenSavingsGoalResponse]
     /** ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
       */
     def listInstallmentPlans(request: com.huponx.protogen.finance.v1.ListInstallmentPlansRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListInstallmentPlansResponse]
@@ -1219,6 +1350,30 @@ object FinanceServiceGrpc {
         METHOD_LIST_CATEGORIES,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListCategoriesRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListCategoriesResponse]) => {
           serviceImpl.listCategories(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_SYSTEM_CATEGORIES,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListSystemCategoriesRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListSystemCategoriesResponse]) => {
+          serviceImpl.listSystemCategories(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_PUT_SYSTEM_CATEGORY,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.PutSystemCategoryRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.PutSystemCategoryResponse]) => {
+          serviceImpl.putSystemCategory(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_ARCHIVE_SYSTEM_CATEGORY,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ArchiveSystemCategoryRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ArchiveSystemCategoryResponse]) => {
+          serviceImpl.archiveSystemCategory(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_RESTORE_SYSTEM_CATEGORY,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.RestoreSystemCategoryRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.RestoreSystemCategoryResponse]) => {
+          serviceImpl.restoreSystemCategory(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
       .addMethod(
@@ -1425,6 +1580,18 @@ object FinanceServiceGrpc {
             executionContext)
         }))
       .addMethod(
+        METHOD_LIST_TRANSACTION_EVENTS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListTransactionEventsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListTransactionEventsResponse]) => {
+          serviceImpl.listTransactionEvents(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_TRANSACTIONS_BY_SOURCE,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListTransactionsBySourceRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListTransactionsBySourceResponse]) => {
+          serviceImpl.listTransactionsBySource(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
         METHOD_DELETE_TRANSACTION,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.DeleteTransactionRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.DeleteTransactionResponse]) => {
           serviceImpl.deleteTransaction(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
@@ -1581,6 +1748,24 @@ object FinanceServiceGrpc {
             executionContext)
         }))
       .addMethod(
+        METHOD_USE_SAVINGS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.UseSavingsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.UseSavingsResponse]) => {
+          serviceImpl.useSavings(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_MARK_SAVINGS_GOAL_USED,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.MarkSavingsGoalUsedRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.MarkSavingsGoalUsedResponse]) => {
+          serviceImpl.markSavingsGoalUsed(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_REOPEN_SAVINGS_GOAL,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ReopenSavingsGoalRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ReopenSavingsGoalResponse]) => {
+          serviceImpl.reopenSavingsGoal(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
         METHOD_LIST_INSTALLMENT_PLANS,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListInstallmentPlansRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListInstallmentPlansResponse]) => {
           serviceImpl.listInstallmentPlans(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
@@ -1709,6 +1894,20 @@ object FinanceServiceGrpc {
     /** ListCategories lists the categories, archived ones on request. Permission: finance:ledger:read.
       */
     def listCategories(request: com.huponx.protogen.finance.v1.ListCategoriesRequest): com.huponx.protogen.finance.v1.ListCategoriesResponse
+    /** ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+      */
+    def listSystemCategories(request: com.huponx.protogen.finance.v1.ListSystemCategoriesRequest): com.huponx.protogen.finance.v1.ListSystemCategoriesResponse
+    /** PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+      * kind. Permission: finance:system:write.
+      */
+    def putSystemCategory(request: com.huponx.protogen.finance.v1.PutSystemCategoryRequest): com.huponx.protogen.finance.v1.PutSystemCategoryResponse
+    /** ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+      * finance:system:write.
+      */
+    def archiveSystemCategory(request: com.huponx.protogen.finance.v1.ArchiveSystemCategoryRequest): com.huponx.protogen.finance.v1.ArchiveSystemCategoryResponse
+    /** RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+      */
+    def restoreSystemCategory(request: com.huponx.protogen.finance.v1.RestoreSystemCategoryRequest): com.huponx.protogen.finance.v1.RestoreSystemCategoryResponse
     /** ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
       */
     def listTransactions(request: com.huponx.protogen.finance.v1.ListTransactionsRequest): com.huponx.protogen.finance.v1.ListTransactionsResponse
@@ -1816,6 +2015,15 @@ object FinanceServiceGrpc {
     /** UpdateTransaction changes a transaction; a money-affecting change posts reversals and new entries. Needs expected_version. Permission: finance:ledger:write.
       */
     def updateTransaction(request: com.huponx.protogen.finance.v1.UpdateTransactionRequest): com.huponx.protogen.finance.v1.UpdateTransactionResponse
+    /** ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+      * id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+      * keep a record of those transactions. Permission: finance:event:read.
+      */
+    def listTransactionEvents(request: com.huponx.protogen.finance.v1.ListTransactionEventsRequest): com.huponx.protogen.finance.v1.ListTransactionEventsResponse
+    /** ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+      * Internal, same permission as ListTransactionEvents.
+      */
+    def listTransactionsBySource(request: com.huponx.protogen.finance.v1.ListTransactionsBySourceRequest): com.huponx.protogen.finance.v1.ListTransactionsBySourceResponse
     /** DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
       */
     def deleteTransaction(request: com.huponx.protogen.finance.v1.DeleteTransactionRequest): com.huponx.protogen.finance.v1.DeleteTransactionResponse
@@ -1894,6 +2102,15 @@ object FinanceServiceGrpc {
     /** WithdrawSavings releases money allocated on an account back to it; it moves no money. Needs idempotency_key. Permission: finance:ledger:write.
       */
     def withdrawSavings(request: com.huponx.protogen.finance.v1.WithdrawSavingsRequest): com.huponx.protogen.finance.v1.WithdrawSavingsResponse
+    /** UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def useSavings(request: com.huponx.protogen.finance.v1.UseSavingsRequest): com.huponx.protogen.finance.v1.UseSavingsResponse
+    /** MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def markSavingsGoalUsed(request: com.huponx.protogen.finance.v1.MarkSavingsGoalUsedRequest): com.huponx.protogen.finance.v1.MarkSavingsGoalUsedResponse
+    /** ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+      */
+    def reopenSavingsGoal(request: com.huponx.protogen.finance.v1.ReopenSavingsGoalRequest): com.huponx.protogen.finance.v1.ReopenSavingsGoalResponse
     /** ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
       */
     def listInstallmentPlans(request: com.huponx.protogen.finance.v1.ListInstallmentPlansRequest): com.huponx.protogen.finance.v1.ListInstallmentPlansResponse
@@ -1979,6 +2196,32 @@ object FinanceServiceGrpc {
       */
     override def listCategories(request: com.huponx.protogen.finance.v1.ListCategoriesRequest): com.huponx.protogen.finance.v1.ListCategoriesResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_CATEGORIES, options, request)
+    }
+    
+    /** ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+      */
+    override def listSystemCategories(request: com.huponx.protogen.finance.v1.ListSystemCategoriesRequest): com.huponx.protogen.finance.v1.ListSystemCategoriesResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_SYSTEM_CATEGORIES, options, request)
+    }
+    
+    /** PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+      * kind. Permission: finance:system:write.
+      */
+    override def putSystemCategory(request: com.huponx.protogen.finance.v1.PutSystemCategoryRequest): com.huponx.protogen.finance.v1.PutSystemCategoryResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_PUT_SYSTEM_CATEGORY, options, request)
+    }
+    
+    /** ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+      * finance:system:write.
+      */
+    override def archiveSystemCategory(request: com.huponx.protogen.finance.v1.ArchiveSystemCategoryRequest): com.huponx.protogen.finance.v1.ArchiveSystemCategoryResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_ARCHIVE_SYSTEM_CATEGORY, options, request)
+    }
+    
+    /** RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+      */
+    override def restoreSystemCategory(request: com.huponx.protogen.finance.v1.RestoreSystemCategoryRequest): com.huponx.protogen.finance.v1.RestoreSystemCategoryResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RESTORE_SYSTEM_CATEGORY, options, request)
     }
     
     /** ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
@@ -2190,6 +2433,21 @@ object FinanceServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_UPDATE_TRANSACTION, options, request)
     }
     
+    /** ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+      * id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+      * keep a record of those transactions. Permission: finance:event:read.
+      */
+    override def listTransactionEvents(request: com.huponx.protogen.finance.v1.ListTransactionEventsRequest): com.huponx.protogen.finance.v1.ListTransactionEventsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_TRANSACTION_EVENTS, options, request)
+    }
+    
+    /** ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+      * Internal, same permission as ListTransactionEvents.
+      */
+    override def listTransactionsBySource(request: com.huponx.protogen.finance.v1.ListTransactionsBySourceRequest): com.huponx.protogen.finance.v1.ListTransactionsBySourceResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_TRANSACTIONS_BY_SOURCE, options, request)
+    }
+    
     /** DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
       */
     override def deleteTransaction(request: com.huponx.protogen.finance.v1.DeleteTransactionRequest): com.huponx.protogen.finance.v1.DeleteTransactionResponse = {
@@ -2346,6 +2604,24 @@ object FinanceServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_WITHDRAW_SAVINGS, options, request)
     }
     
+    /** UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def useSavings(request: com.huponx.protogen.finance.v1.UseSavingsRequest): com.huponx.protogen.finance.v1.UseSavingsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_USE_SAVINGS, options, request)
+    }
+    
+    /** MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def markSavingsGoalUsed(request: com.huponx.protogen.finance.v1.MarkSavingsGoalUsedRequest): com.huponx.protogen.finance.v1.MarkSavingsGoalUsedResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_MARK_SAVINGS_GOAL_USED, options, request)
+    }
+    
+    /** ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+      */
+    override def reopenSavingsGoal(request: com.huponx.protogen.finance.v1.ReopenSavingsGoalRequest): com.huponx.protogen.finance.v1.ReopenSavingsGoalResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_REOPEN_SAVINGS_GOAL, options, request)
+    }
+    
     /** ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.
       */
     override def listInstallmentPlans(request: com.huponx.protogen.finance.v1.ListInstallmentPlansRequest): com.huponx.protogen.finance.v1.ListInstallmentPlansResponse = {
@@ -2480,6 +2756,32 @@ object FinanceServiceGrpc {
       */
     override def listCategories(request: com.huponx.protogen.finance.v1.ListCategoriesRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListCategoriesResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_CATEGORIES, options, request)
+    }
+    
+    /** ListSystemCategories lists the system categories every workspace shares. Permission: finance:system:write.
+      */
+    override def listSystemCategories(request: com.huponx.protogen.finance.v1.ListSystemCategoriesRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListSystemCategoriesResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_SYSTEM_CATEGORIES, options, request)
+    }
+    
+    /** PutSystemCategory creates a system category (version 0) or changes one by its key. A protected one keeps its
+      * kind. Permission: finance:system:write.
+      */
+    override def putSystemCategory(request: com.huponx.protogen.finance.v1.PutSystemCategoryRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.PutSystemCategoryResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_PUT_SYSTEM_CATEGORY, options, request)
+    }
+    
+    /** ArchiveSystemCategory retires a system category (not a protected one). Idempotent by state. Permission:
+      * finance:system:write.
+      */
+    override def archiveSystemCategory(request: com.huponx.protogen.finance.v1.ArchiveSystemCategoryRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ArchiveSystemCategoryResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_ARCHIVE_SYSTEM_CATEGORY, options, request)
+    }
+    
+    /** RestoreSystemCategory brings a retired system category back. Idempotent by state. Permission: finance:system:write.
+      */
+    override def restoreSystemCategory(request: com.huponx.protogen.finance.v1.RestoreSystemCategoryRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.RestoreSystemCategoryResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RESTORE_SYSTEM_CATEGORY, options, request)
     }
     
     /** ListTransactions lists transactions of the accounts the caller can access, filtered, newest first. Permission: finance:ledger:read.
@@ -2691,6 +2993,21 @@ object FinanceServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_UPDATE_TRANSACTION, options, request)
     }
     
+    /** ListTransactionEvents lists what happened to the transactions that have a source (created, voided, restored), in
+      * id order after after_id. Internal (no gateway route): the service role finance_event_reader of the services that
+      * keep a record of those transactions. Permission: finance:event:read.
+      */
+    override def listTransactionEvents(request: com.huponx.protogen.finance.v1.ListTransactionEventsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListTransactionEventsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_TRANSACTION_EVENTS, options, request)
+    }
+    
+    /** ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
+      * Internal, same permission as ListTransactionEvents.
+      */
+    override def listTransactionsBySource(request: com.huponx.protogen.finance.v1.ListTransactionsBySourceRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListTransactionsBySourceResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_TRANSACTIONS_BY_SOURCE, options, request)
+    }
+    
     /** DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
       */
     override def deleteTransaction(request: com.huponx.protogen.finance.v1.DeleteTransactionRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.DeleteTransactionResponse] = {
@@ -2845,6 +3162,24 @@ object FinanceServiceGrpc {
       */
     override def withdrawSavings(request: com.huponx.protogen.finance.v1.WithdrawSavingsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.WithdrawSavingsResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_WITHDRAW_SAVINGS, options, request)
+    }
+    
+    /** UseSavings links an expense, a transfer or a debt payment that exists to a goal: the goal gives that much of its money to it. It moves no money and posts no ledger entry. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def useSavings(request: com.huponx.protogen.finance.v1.UseSavingsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UseSavingsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_USE_SAVINGS, options, request)
+    }
+    
+    /** MarkSavingsGoalUsed confirms the goal did its job; release_unused gives back what it still holds. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def markSavingsGoalUsed(request: com.huponx.protogen.finance.v1.MarkSavingsGoalUsedRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.MarkSavingsGoalUsedResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_MARK_SAVINGS_GOAL_USED, options, request)
+    }
+    
+    /** ReopenSavingsGoal takes a goal back from used (idempotent by state). Permission: finance:ledger:write.
+      */
+    override def reopenSavingsGoal(request: com.huponx.protogen.finance.v1.ReopenSavingsGoalRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ReopenSavingsGoalResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_REOPEN_SAVINGS_GOAL, options, request)
     }
     
     /** ListInstallmentPlans lists the installment plans of the cards the caller can see (by account / status) with the card's installment breakdown. Permission: finance:ledger:read.

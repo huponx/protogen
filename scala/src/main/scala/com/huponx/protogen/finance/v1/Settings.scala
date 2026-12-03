@@ -7,12 +7,15 @@ package com.huponx.protogen.finance.v1
 
 /** @param timezone
   *   IANA name; decides what "today" is for the workspace.
+  * @param country
+  *   ISO 3166-1 alpha-2: the country whose days off move an installment date (guessed from the time zone and the currency until chosen).
   */
 @SerialVersionUID(0L)
 final case class Settings(
     currency: _root_.scala.Predef.String = "",
     notifications: _root_.scala.Option[com.huponx.protogen.finance.v1.NotificationSettings] = _root_.scala.None,
     timezone: _root_.scala.Predef.String = "",
+    country: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Settings] {
     @transient
@@ -35,6 +38,13 @@ final case class Settings(
         val __value = timezone
         if (!__value.isEmpty) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(30, __value)
+        }
+      };
+      
+      {
+        val __value = country
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(40, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -68,6 +78,12 @@ final case class Settings(
           _output__.writeString(30, __v)
         }
       };
+      {
+        val __v = country
+        if (!__v.isEmpty) {
+          _output__.writeString(40, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withCurrency(__v: _root_.scala.Predef.String): Settings = copy(currency = __v)
@@ -75,6 +91,7 @@ final case class Settings(
     def clearNotifications: Settings = copy(notifications = _root_.scala.None)
     def withNotifications(__v: com.huponx.protogen.finance.v1.NotificationSettings): Settings = copy(notifications = Option(__v))
     def withTimezone(__v: _root_.scala.Predef.String): Settings = copy(timezone = __v)
+    def withCountry(__v: _root_.scala.Predef.String): Settings = copy(country = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -88,6 +105,10 @@ final case class Settings(
           val __t = timezone
           if (__t != "") __t else null
         }
+        case 40 => {
+          val __t = country
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -96,6 +117,7 @@ final case class Settings(
         case 10 => _root_.scalapb.descriptors.PString(currency)
         case 20 => notifications.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
         case 30 => _root_.scalapb.descriptors.PString(timezone)
+        case 40 => _root_.scalapb.descriptors.PString(country)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -109,6 +131,7 @@ object Settings extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
     var __currency: _root_.scala.Predef.String = ""
     var __notifications: _root_.scala.Option[com.huponx.protogen.finance.v1.NotificationSettings] = _root_.scala.None
     var __timezone: _root_.scala.Predef.String = ""
+    var __country: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -121,6 +144,8 @@ object Settings extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
           __notifications = _root_.scala.Option(__notifications.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.NotificationSettings](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case 242 =>
           __timezone = _input__.readStringRequireUtf8()
+        case 322 =>
+          __country = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -132,6 +157,7 @@ object Settings extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
         currency = __currency,
         notifications = __notifications,
         timezone = __timezone,
+        country = __country,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -141,12 +167,13 @@ object Settings extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
       com.huponx.protogen.finance.v1.Settings(
         currency = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         notifications = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.NotificationSettings]]),
-        timezone = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        timezone = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        country = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(131)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(131)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(141)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(141)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -159,25 +186,30 @@ object Settings extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fi
   lazy val defaultInstance = com.huponx.protogen.finance.v1.Settings(
     currency = "",
     notifications = _root_.scala.None,
-    timezone = ""
+    timezone = "",
+    country = ""
   )
   implicit class SettingsLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.Settings]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.Settings](_l) {
     def currency: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.currency)((c_, f_) => c_.copy(currency = f_))
     def notifications: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.NotificationSettings] = field(_.getNotifications)((c_, f_) => c_.copy(notifications = _root_.scala.Option(f_)))
     def optionalNotifications: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.NotificationSettings]] = field(_.notifications)((c_, f_) => c_.copy(notifications = f_))
     def timezone: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.timezone)((c_, f_) => c_.copy(timezone = f_))
+    def country: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.country)((c_, f_) => c_.copy(country = f_))
   }
   final val CURRENCY_FIELD_NUMBER = 10
   final val NOTIFICATIONS_FIELD_NUMBER = 20
   final val TIMEZONE_FIELD_NUMBER = 30
+  final val COUNTRY_FIELD_NUMBER = 40
   def of(
     currency: _root_.scala.Predef.String,
     notifications: _root_.scala.Option[com.huponx.protogen.finance.v1.NotificationSettings],
-    timezone: _root_.scala.Predef.String
+    timezone: _root_.scala.Predef.String,
+    country: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.finance.v1.Settings = _root_.com.huponx.protogen.finance.v1.Settings(
     currency,
     notifications,
-    timezone
+    timezone,
+    country
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.Settings])
 }

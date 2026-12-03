@@ -6,15 +6,21 @@
 package com.huponx.protogen.finance.v1
 
 /** @param allocated
-  *   Allocated to the active goals, per currency.
+  *   Allocated to the goals that are not archived, per currency (with a group: all of them, not only this page).
   * @param today
   *   Today in the time zone of the workspace.
+  * @param usedCount
+  *   With a group: how many goals the caller sees that are used, used and holding nothing, and archived.
   */
 @SerialVersionUID(0L)
 final case class ListSavingsGoalsResponse(
     goals: _root_.scala.Seq[com.huponx.protogen.finance.v1.SavingsGoal] = _root_.scala.Seq.empty,
     allocated: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money] = _root_.scala.Seq.empty,
     today: _root_.scala.Predef.String = "",
+    nextPageToken: _root_.scala.Predef.String = "",
+    usedCount: _root_.scala.Int = 0,
+    usedEmptyCount: _root_.scala.Int = 0,
+    archivedCount: _root_.scala.Int = 0,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[ListSavingsGoalsResponse] {
     @transient
@@ -34,6 +40,34 @@ final case class ListSavingsGoalsResponse(
         val __value = today
         if (!__value.isEmpty) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(30, __value)
+        }
+      };
+      
+      {
+        val __value = nextPageToken
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(40, __value)
+        }
+      };
+      
+      {
+        val __value = usedCount
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(50, __value)
+        }
+      };
+      
+      {
+        val __value = usedEmptyCount
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(60, __value)
+        }
+      };
+      
+      {
+        val __value = archivedCount
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(70, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -67,6 +101,30 @@ final case class ListSavingsGoalsResponse(
           _output__.writeString(30, __v)
         }
       };
+      {
+        val __v = nextPageToken
+        if (!__v.isEmpty) {
+          _output__.writeString(40, __v)
+        }
+      };
+      {
+        val __v = usedCount
+        if (__v != 0) {
+          _output__.writeInt32(50, __v)
+        }
+      };
+      {
+        val __v = usedEmptyCount
+        if (__v != 0) {
+          _output__.writeInt32(60, __v)
+        }
+      };
+      {
+        val __v = archivedCount
+        if (__v != 0) {
+          _output__.writeInt32(70, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def clearGoals = copy(goals = _root_.scala.Seq.empty)
@@ -78,6 +136,10 @@ final case class ListSavingsGoalsResponse(
     def addAllAllocated(__vs: Iterable[com.huponx.protogen.finance.v1.Money]): ListSavingsGoalsResponse = copy(allocated = allocated ++ __vs)
     def withAllocated(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money]): ListSavingsGoalsResponse = copy(allocated = __v)
     def withToday(__v: _root_.scala.Predef.String): ListSavingsGoalsResponse = copy(today = __v)
+    def withNextPageToken(__v: _root_.scala.Predef.String): ListSavingsGoalsResponse = copy(nextPageToken = __v)
+    def withUsedCount(__v: _root_.scala.Int): ListSavingsGoalsResponse = copy(usedCount = __v)
+    def withUsedEmptyCount(__v: _root_.scala.Int): ListSavingsGoalsResponse = copy(usedEmptyCount = __v)
+    def withArchivedCount(__v: _root_.scala.Int): ListSavingsGoalsResponse = copy(archivedCount = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -88,6 +150,22 @@ final case class ListSavingsGoalsResponse(
           val __t = today
           if (__t != "") __t else null
         }
+        case 40 => {
+          val __t = nextPageToken
+          if (__t != "") __t else null
+        }
+        case 50 => {
+          val __t = usedCount
+          if (__t != 0) __t else null
+        }
+        case 60 => {
+          val __t = usedEmptyCount
+          if (__t != 0) __t else null
+        }
+        case 70 => {
+          val __t = archivedCount
+          if (__t != 0) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -96,6 +174,10 @@ final case class ListSavingsGoalsResponse(
         case 10 => _root_.scalapb.descriptors.PRepeated(goals.iterator.map(_.toPMessage).toVector)
         case 20 => _root_.scalapb.descriptors.PRepeated(allocated.iterator.map(_.toPMessage).toVector)
         case 30 => _root_.scalapb.descriptors.PString(today)
+        case 40 => _root_.scalapb.descriptors.PString(nextPageToken)
+        case 50 => _root_.scalapb.descriptors.PInt(usedCount)
+        case 60 => _root_.scalapb.descriptors.PInt(usedEmptyCount)
+        case 70 => _root_.scalapb.descriptors.PInt(archivedCount)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -109,6 +191,10 @@ object ListSavingsGoalsResponse extends scalapb.GeneratedMessageCompanion[com.hu
     val __goals: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.SavingsGoal] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.SavingsGoal]
     val __allocated: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.Money] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.Money]
     var __today: _root_.scala.Predef.String = ""
+    var __nextPageToken: _root_.scala.Predef.String = ""
+    var __usedCount: _root_.scala.Int = 0
+    var __usedEmptyCount: _root_.scala.Int = 0
+    var __archivedCount: _root_.scala.Int = 0
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -121,6 +207,14 @@ object ListSavingsGoalsResponse extends scalapb.GeneratedMessageCompanion[com.hu
           __allocated += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.Money](_input__)
         case 242 =>
           __today = _input__.readStringRequireUtf8()
+        case 322 =>
+          __nextPageToken = _input__.readStringRequireUtf8()
+        case 400 =>
+          __usedCount = _input__.readInt32()
+        case 480 =>
+          __usedEmptyCount = _input__.readInt32()
+        case 560 =>
+          __archivedCount = _input__.readInt32()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -132,6 +226,10 @@ object ListSavingsGoalsResponse extends scalapb.GeneratedMessageCompanion[com.hu
         goals = __goals.result(),
         allocated = __allocated.result(),
         today = __today,
+        nextPageToken = __nextPageToken,
+        usedCount = __usedCount,
+        usedEmptyCount = __usedEmptyCount,
+        archivedCount = __archivedCount,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -141,12 +239,16 @@ object ListSavingsGoalsResponse extends scalapb.GeneratedMessageCompanion[com.hu
       com.huponx.protogen.finance.v1.ListSavingsGoalsResponse(
         goals = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.SavingsGoal]]).getOrElse(_root_.scala.Seq.empty),
         allocated = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.Money]]).getOrElse(_root_.scala.Seq.empty),
-        today = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        today = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        nextPageToken = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        usedCount = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        usedEmptyCount = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        archivedCount = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Int]).getOrElse(0)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(144)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(144)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(156)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(156)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -160,24 +262,44 @@ object ListSavingsGoalsResponse extends scalapb.GeneratedMessageCompanion[com.hu
   lazy val defaultInstance = com.huponx.protogen.finance.v1.ListSavingsGoalsResponse(
     goals = _root_.scala.Seq.empty,
     allocated = _root_.scala.Seq.empty,
-    today = ""
+    today = "",
+    nextPageToken = "",
+    usedCount = 0,
+    usedEmptyCount = 0,
+    archivedCount = 0
   )
   implicit class ListSavingsGoalsResponseLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.ListSavingsGoalsResponse]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.ListSavingsGoalsResponse](_l) {
     def goals: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.SavingsGoal]] = field(_.goals)((c_, f_) => c_.copy(goals = f_))
     def allocated: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.Money]] = field(_.allocated)((c_, f_) => c_.copy(allocated = f_))
     def today: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.today)((c_, f_) => c_.copy(today = f_))
+    def nextPageToken: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.nextPageToken)((c_, f_) => c_.copy(nextPageToken = f_))
+    def usedCount: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.usedCount)((c_, f_) => c_.copy(usedCount = f_))
+    def usedEmptyCount: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.usedEmptyCount)((c_, f_) => c_.copy(usedEmptyCount = f_))
+    def archivedCount: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.archivedCount)((c_, f_) => c_.copy(archivedCount = f_))
   }
   final val GOALS_FIELD_NUMBER = 10
   final val ALLOCATED_FIELD_NUMBER = 20
   final val TODAY_FIELD_NUMBER = 30
+  final val NEXT_PAGE_TOKEN_FIELD_NUMBER = 40
+  final val USED_COUNT_FIELD_NUMBER = 50
+  final val USED_EMPTY_COUNT_FIELD_NUMBER = 60
+  final val ARCHIVED_COUNT_FIELD_NUMBER = 70
   def of(
     goals: _root_.scala.Seq[com.huponx.protogen.finance.v1.SavingsGoal],
     allocated: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money],
-    today: _root_.scala.Predef.String
+    today: _root_.scala.Predef.String,
+    nextPageToken: _root_.scala.Predef.String,
+    usedCount: _root_.scala.Int,
+    usedEmptyCount: _root_.scala.Int,
+    archivedCount: _root_.scala.Int
   ): _root_.com.huponx.protogen.finance.v1.ListSavingsGoalsResponse = _root_.com.huponx.protogen.finance.v1.ListSavingsGoalsResponse(
     goals,
     allocated,
-    today
+    today,
+    nextPageToken,
+    usedCount,
+    usedEmptyCount,
+    archivedCount
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.ListSavingsGoalsResponse])
 }

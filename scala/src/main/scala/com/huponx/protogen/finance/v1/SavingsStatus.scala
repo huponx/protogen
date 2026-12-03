@@ -12,6 +12,7 @@ sealed abstract class SavingsStatus(val value: _root_.scala.Int) extends _root_.
   def isSavingsStatusActive: _root_.scala.Boolean = false
   def isSavingsStatusCompleted: _root_.scala.Boolean = false
   def isSavingsStatusArchived: _root_.scala.Boolean = false
+  def isSavingsStatusUsed: _root_.scala.Boolean = false
   def companion: _root_.scalapb.GeneratedEnumCompanion[SavingsStatus] = com.huponx.protogen.finance.v1.SavingsStatus
   final def asRecognized: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsStatus.Recognized] = if (isUnrecognized) _root_.scala.None else _root_.scala.Some(this.asInstanceOf[com.huponx.protogen.finance.v1.SavingsStatus.Recognized])
 }
@@ -48,14 +49,24 @@ object SavingsStatus extends _root_.scalapb.GeneratedEnumCompanion[SavingsStatus
     override def isSavingsStatusArchived: _root_.scala.Boolean = true
   }
   
+  /** The goal did its job: its money was spent, moved or used to pay a debt, and the person confirmed it.
+    */
+  @SerialVersionUID(0L)
+  case object SAVINGS_STATUS_USED extends SavingsStatus(4) with SavingsStatus.Recognized {
+    val index = 4
+    val name = "SAVINGS_STATUS_USED"
+    override def isSavingsStatusUsed: _root_.scala.Boolean = true
+  }
+  
   @SerialVersionUID(0L)
   final case class Unrecognized(unrecognizedValue: _root_.scala.Int) extends SavingsStatus(unrecognizedValue) with _root_.scalapb.UnrecognizedEnum
-  lazy val values: scala.collection.immutable.Seq[ValueType] = scala.collection.immutable.Seq(SAVINGS_STATUS_UNSPECIFIED, SAVINGS_STATUS_ACTIVE, SAVINGS_STATUS_COMPLETED, SAVINGS_STATUS_ARCHIVED)
+  lazy val values: scala.collection.immutable.Seq[ValueType] = scala.collection.immutable.Seq(SAVINGS_STATUS_UNSPECIFIED, SAVINGS_STATUS_ACTIVE, SAVINGS_STATUS_COMPLETED, SAVINGS_STATUS_ARCHIVED, SAVINGS_STATUS_USED)
   def fromValue(__value: _root_.scala.Int): SavingsStatus = __value match {
     case 0 => SAVINGS_STATUS_UNSPECIFIED
     case 1 => SAVINGS_STATUS_ACTIVE
     case 2 => SAVINGS_STATUS_COMPLETED
     case 3 => SAVINGS_STATUS_ARCHIVED
+    case 4 => SAVINGS_STATUS_USED
     case __other => Unrecognized(__other)
   }
   def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(11)

@@ -4340,7 +4340,7 @@ type UpdateTemplateRequest struct {
 	Recurrence           *Recurrence `protobuf:"bytes,130,opt,name=recurrence,proto3" json:"recurrence,omitempty"`
 	EndOn                string      `protobuf:"bytes,140,opt,name=end_on,json=endOn,proto3" json:"end_on,omitempty"`
 	ClearEndOn           bool        `protobuf:"varint,150,opt,name=clear_end_on,json=clearEndOn,proto3" json:"clear_end_on,omitempty"`
-	ClearDefaultDiscount bool        `protobuf:"varint,160,opt,name=clear_default_discount,json=clearDefaultDiscount,proto3" json:"clear_default_discount,omitempty"`
+	UnsetDefaultDiscount bool        `protobuf:"varint,160,opt,name=unset_default_discount,json=unsetDefaultDiscount,proto3" json:"unset_default_discount,omitempty"`
 	// Cancel the future periods with no payment and generate them again by the new rule and amount.
 	RegenerateFuture bool `protobuf:"varint,170,opt,name=regenerate_future,json=regenerateFuture,proto3" json:"regenerate_future,omitempty"`
 	// Re-price the open periods nobody touched.
@@ -4490,9 +4490,9 @@ func (x *UpdateTemplateRequest) GetClearEndOn() bool {
 	return false
 }
 
-func (x *UpdateTemplateRequest) GetClearDefaultDiscount() bool {
+func (x *UpdateTemplateRequest) GetUnsetDefaultDiscount() bool {
 	if x != nil {
-		return x.ClearDefaultDiscount
+		return x.UnsetDefaultDiscount
 	}
 	return false
 }
@@ -6956,7 +6956,7 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\x06end_on\x18\x8c\x01 \x01(\tR\x05endOn\x12!\n" +
 	"\fclear_end_on\x18\x96\x01 \x01(\bR\n" +
 	"clearEndOn\x125\n" +
-	"\x16clear_default_discount\x18\xa0\x01 \x01(\bR\x14clearDefaultDiscount\x12,\n" +
+	"\x16unset_default_discount\x18\xa0\x01 \x01(\bR\x14unsetDefaultDiscount\x12,\n" +
 	"\x11regenerate_future\x18\xaa\x01 \x01(\bR\x10regenerateFuture\x125\n" +
 	"\x16reprice_open_instances\x18\xb4\x01 \x01(\bR\x14repriceOpenInstances\x12\x19\n" +
 	"\apreview\x18\xbe\x01 \x01(\bR\apreview\x12+\n" +

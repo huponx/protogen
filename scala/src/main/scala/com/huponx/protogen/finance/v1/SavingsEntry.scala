@@ -7,6 +7,10 @@ package com.huponx.protogen.finance.v1
 
 /** @param accountId
   *   Empty when masked.
+  * @param transactionId
+  *   USE / UNUSE: the expense or transfer, or the debt payment, that used the money (exactly one is set).
+  * @param closing
+  *   The withdrawal made when the goal was marked as used, for the part that was not used.
   */
 @SerialVersionUID(0L)
 final case class SavingsEntry(
@@ -21,6 +25,9 @@ final case class SavingsEntry(
     note: _root_.scala.Predef.String = "",
     createdBy: _root_.scala.Predef.String = "",
     createdAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp] = _root_.scala.None,
+    transactionId: _root_.scala.Predef.String = "",
+    debtPaymentId: _root_.scala.Predef.String = "",
+    closing: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[SavingsEntry] {
     @transient
@@ -101,6 +108,27 @@ final case class SavingsEntry(
         val __value = createdAt.get
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       };
+      
+      {
+        val __value = transactionId
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(120, __value)
+        }
+      };
+      
+      {
+        val __value = debtPaymentId
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(130, __value)
+        }
+      };
+      
+      {
+        val __value = closing
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(140, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -180,6 +208,24 @@ final case class SavingsEntry(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      {
+        val __v = transactionId
+        if (!__v.isEmpty) {
+          _output__.writeString(120, __v)
+        }
+      };
+      {
+        val __v = debtPaymentId
+        if (!__v.isEmpty) {
+          _output__.writeString(130, __v)
+        }
+      };
+      {
+        val __v = closing
+        if (__v != false) {
+          _output__.writeBool(140, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): SavingsEntry = copy(id = __v)
@@ -195,6 +241,9 @@ final case class SavingsEntry(
     def getCreatedAt: com.google.protobuf.timestamp.Timestamp = createdAt.getOrElse(com.google.protobuf.timestamp.Timestamp.defaultInstance)
     def clearCreatedAt: SavingsEntry = copy(createdAt = _root_.scala.None)
     def withCreatedAt(__v: com.google.protobuf.timestamp.Timestamp): SavingsEntry = copy(createdAt = Option(__v))
+    def withTransactionId(__v: _root_.scala.Predef.String): SavingsEntry = copy(transactionId = __v)
+    def withDebtPaymentId(__v: _root_.scala.Predef.String): SavingsEntry = copy(debtPaymentId = __v)
+    def withClosing(__v: _root_.scala.Boolean): SavingsEntry = copy(closing = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -240,6 +289,18 @@ final case class SavingsEntry(
           if (__t != "") __t else null
         }
         case 110 => createdAt.orNull
+        case 120 => {
+          val __t = transactionId
+          if (__t != "") __t else null
+        }
+        case 130 => {
+          val __t = debtPaymentId
+          if (__t != "") __t else null
+        }
+        case 140 => {
+          val __t = closing
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -256,6 +317,9 @@ final case class SavingsEntry(
         case 90 => _root_.scalapb.descriptors.PString(note)
         case 100 => _root_.scalapb.descriptors.PString(createdBy)
         case 110 => createdAt.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 120 => _root_.scalapb.descriptors.PString(transactionId)
+        case 130 => _root_.scalapb.descriptors.PString(debtPaymentId)
+        case 140 => _root_.scalapb.descriptors.PBoolean(closing)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -277,6 +341,9 @@ object SavingsEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     var __note: _root_.scala.Predef.String = ""
     var __createdBy: _root_.scala.Predef.String = ""
     var __createdAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp] = _root_.scala.None
+    var __transactionId: _root_.scala.Predef.String = ""
+    var __debtPaymentId: _root_.scala.Predef.String = ""
+    var __closing: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -305,6 +372,12 @@ object SavingsEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
           __createdBy = _input__.readStringRequireUtf8()
         case 882 =>
           __createdAt = _root_.scala.Option(__createdAt.fold(_root_.scalapb.LiteParser.readMessage[com.google.protobuf.timestamp.Timestamp](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 962 =>
+          __transactionId = _input__.readStringRequireUtf8()
+        case 1042 =>
+          __debtPaymentId = _input__.readStringRequireUtf8()
+        case 1120 =>
+          __closing = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -324,6 +397,9 @@ object SavingsEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
         note = __note,
         createdBy = __createdBy,
         createdAt = __createdAt,
+        transactionId = __transactionId,
+        debtPaymentId = __debtPaymentId,
+        closing = __closing,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -341,12 +417,15 @@ object SavingsEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
         occurredOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         createdBy = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        createdAt = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).flatMap(_.as[_root_.scala.Option[com.google.protobuf.timestamp.Timestamp]])
+        createdAt = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).flatMap(_.as[_root_.scala.Option[com.google.protobuf.timestamp.Timestamp]]),
+        transactionId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(120).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        debtPaymentId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(130).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        closing = __fieldsMap.get(scalaDescriptor.findFieldByNumber(140).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(140)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(140)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(150)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(150)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -371,7 +450,10 @@ object SavingsEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     occurredOn = "",
     note = "",
     createdBy = "",
-    createdAt = _root_.scala.None
+    createdAt = _root_.scala.None,
+    transactionId = "",
+    debtPaymentId = "",
+    closing = false
   )
   implicit class SavingsEntryLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.SavingsEntry]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.SavingsEntry](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -386,6 +468,9 @@ object SavingsEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     def createdBy: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.createdBy)((c_, f_) => c_.copy(createdBy = f_))
     def createdAt: _root_.scalapb.lenses.Lens[UpperPB, com.google.protobuf.timestamp.Timestamp] = field(_.getCreatedAt)((c_, f_) => c_.copy(createdAt = _root_.scala.Option(f_)))
     def optionalCreatedAt: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.google.protobuf.timestamp.Timestamp]] = field(_.createdAt)((c_, f_) => c_.copy(createdAt = f_))
+    def transactionId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.transactionId)((c_, f_) => c_.copy(transactionId = f_))
+    def debtPaymentId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.debtPaymentId)((c_, f_) => c_.copy(debtPaymentId = f_))
+    def closing: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.closing)((c_, f_) => c_.copy(closing = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val GOAL_ID_FIELD_NUMBER = 20
@@ -398,6 +483,9 @@ object SavingsEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
   final val NOTE_FIELD_NUMBER = 90
   final val CREATED_BY_FIELD_NUMBER = 100
   final val CREATED_AT_FIELD_NUMBER = 110
+  final val TRANSACTION_ID_FIELD_NUMBER = 120
+  final val DEBT_PAYMENT_ID_FIELD_NUMBER = 130
+  final val CLOSING_FIELD_NUMBER = 140
   def of(
     id: _root_.scala.Predef.String,
     goalId: _root_.scala.Predef.String,
@@ -409,7 +497,10 @@ object SavingsEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     occurredOn: _root_.scala.Predef.String,
     note: _root_.scala.Predef.String,
     createdBy: _root_.scala.Predef.String,
-    createdAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp]
+    createdAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp],
+    transactionId: _root_.scala.Predef.String,
+    debtPaymentId: _root_.scala.Predef.String,
+    closing: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.finance.v1.SavingsEntry = _root_.com.huponx.protogen.finance.v1.SavingsEntry(
     id,
     goalId,
@@ -421,7 +512,10 @@ object SavingsEntry extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     occurredOn,
     note,
     createdBy,
-    createdAt
+    createdAt,
+    transactionId,
+    debtPaymentId,
+    closing
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.SavingsEntry])
 }
