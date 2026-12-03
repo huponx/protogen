@@ -21,6 +21,8 @@ package com.huponx.protogen.finance.v1
   *   The accounts of the goal hold less than all the goals claim on them.
   * @param grants
   *   Only for the one who can manage the goal.
+  * @param usedAt
+  *   Set when the goal is used (status USED).
   */
 @SerialVersionUID(0L)
 final case class SavingsGoal(
@@ -49,6 +51,7 @@ final case class SavingsGoal(
     version: _root_.scala.Long = 0L,
     status: com.huponx.protogen.finance.v1.SavingsStatus = com.huponx.protogen.finance.v1.SavingsStatus.SAVINGS_STATUS_UNSPECIFIED,
     grants: _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant] = _root_.scala.Seq.empty,
+    usedAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp] = _root_.scala.None,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[SavingsGoal] {
     @transient
@@ -221,6 +224,10 @@ final case class SavingsGoal(
         val __value = __item
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       }
+      if (usedAt.isDefined) {
+        val __value = usedAt.get
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -384,6 +391,12 @@ final case class SavingsGoal(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      usedAt.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(260, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): SavingsGoal = copy(id = __v)
@@ -419,6 +432,9 @@ final case class SavingsGoal(
     def addGrants(__vs: com.huponx.protogen.finance.v1.AccessGrant *): SavingsGoal = addAllGrants(__vs)
     def addAllGrants(__vs: Iterable[com.huponx.protogen.finance.v1.AccessGrant]): SavingsGoal = copy(grants = grants ++ __vs)
     def withGrants(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]): SavingsGoal = copy(grants = __v)
+    def getUsedAt: com.google.protobuf.timestamp.Timestamp = usedAt.getOrElse(com.google.protobuf.timestamp.Timestamp.defaultInstance)
+    def clearUsedAt: SavingsGoal = copy(usedAt = _root_.scala.None)
+    def withUsedAt(__v: com.google.protobuf.timestamp.Timestamp): SavingsGoal = copy(usedAt = Option(__v))
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -514,6 +530,7 @@ final case class SavingsGoal(
           if (__t.getNumber() != 0) __t else null
         }
         case 250 => grants
+        case 260 => usedAt.orNull
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -544,6 +561,7 @@ final case class SavingsGoal(
         case 230 => _root_.scalapb.descriptors.PLong(version)
         case 240 => _root_.scalapb.descriptors.PEnum(status.scalaValueDescriptor)
         case 250 => _root_.scalapb.descriptors.PRepeated(grants.iterator.map(_.toPMessage).toVector)
+        case 260 => usedAt.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -579,6 +597,7 @@ object SavingsGoal extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
     var __version: _root_.scala.Long = 0L
     var __status: com.huponx.protogen.finance.v1.SavingsStatus = com.huponx.protogen.finance.v1.SavingsStatus.SAVINGS_STATUS_UNSPECIFIED
     val __grants: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.AccessGrant] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.AccessGrant]
+    var __usedAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp] = _root_.scala.None
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -635,6 +654,8 @@ object SavingsGoal extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
           __status = com.huponx.protogen.finance.v1.SavingsStatus.fromValue(_input__.readEnum())
         case 2002 =>
           __grants += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.AccessGrant](_input__)
+        case 2082 =>
+          __usedAt = _root_.scala.Option(__usedAt.fold(_root_.scalapb.LiteParser.readMessage[com.google.protobuf.timestamp.Timestamp](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -668,6 +689,7 @@ object SavingsGoal extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
         version = __version,
         status = __status,
         grants = __grants.result(),
+        usedAt = __usedAt,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -699,18 +721,20 @@ object SavingsGoal extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
         archived = __fieldsMap.get(scalaDescriptor.findFieldByNumber(220).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         version = __fieldsMap.get(scalaDescriptor.findFieldByNumber(230).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         status = com.huponx.protogen.finance.v1.SavingsStatus.fromValue(__fieldsMap.get(scalaDescriptor.findFieldByNumber(240).get).map(_.as[_root_.scalapb.descriptors.EnumValueDescriptor]).getOrElse(com.huponx.protogen.finance.v1.SavingsStatus.SAVINGS_STATUS_UNSPECIFIED.scalaValueDescriptor).number),
-        grants = __fieldsMap.get(scalaDescriptor.findFieldByNumber(250).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]]).getOrElse(_root_.scala.Seq.empty)
+        grants = __fieldsMap.get(scalaDescriptor.findFieldByNumber(250).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]]).getOrElse(_root_.scala.Seq.empty),
+        usedAt = __fieldsMap.get(scalaDescriptor.findFieldByNumber(260).get).flatMap(_.as[_root_.scala.Option[com.google.protobuf.timestamp.Timestamp]])
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(139)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(139)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(149)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(149)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
       case 180 => __out = com.huponx.protogen.finance.v1.SavingsAllocation
       case 210 => __out = com.google.protobuf.timestamp.Timestamp
       case 250 => __out = com.huponx.protogen.finance.v1.AccessGrant
+      case 260 => __out = com.google.protobuf.timestamp.Timestamp
     }
     __out
   }
@@ -747,7 +771,8 @@ object SavingsGoal extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
     archived = false,
     version = 0L,
     status = com.huponx.protogen.finance.v1.SavingsStatus.SAVINGS_STATUS_UNSPECIFIED,
-    grants = _root_.scala.Seq.empty
+    grants = _root_.scala.Seq.empty,
+    usedAt = _root_.scala.None
   )
   implicit class SavingsGoalLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.SavingsGoal]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.SavingsGoal](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -776,6 +801,8 @@ object SavingsGoal extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
     def version: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.version)((c_, f_) => c_.copy(version = f_))
     def status: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.SavingsStatus] = field(_.status)((c_, f_) => c_.copy(status = f_))
     def grants: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]] = field(_.grants)((c_, f_) => c_.copy(grants = f_))
+    def usedAt: _root_.scalapb.lenses.Lens[UpperPB, com.google.protobuf.timestamp.Timestamp] = field(_.getUsedAt)((c_, f_) => c_.copy(usedAt = _root_.scala.Option(f_)))
+    def optionalUsedAt: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.google.protobuf.timestamp.Timestamp]] = field(_.usedAt)((c_, f_) => c_.copy(usedAt = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val NAME_FIELD_NUMBER = 20
@@ -802,6 +829,7 @@ object SavingsGoal extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
   final val VERSION_FIELD_NUMBER = 230
   final val STATUS_FIELD_NUMBER = 240
   final val GRANTS_FIELD_NUMBER = 250
+  final val USED_AT_FIELD_NUMBER = 260
   def of(
     id: _root_.scala.Predef.String,
     name: _root_.scala.Predef.String,
@@ -827,7 +855,8 @@ object SavingsGoal extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
     archived: _root_.scala.Boolean,
     version: _root_.scala.Long,
     status: com.huponx.protogen.finance.v1.SavingsStatus,
-    grants: _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant]
+    grants: _root_.scala.Seq[com.huponx.protogen.finance.v1.AccessGrant],
+    usedAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp]
   ): _root_.com.huponx.protogen.finance.v1.SavingsGoal = _root_.com.huponx.protogen.finance.v1.SavingsGoal(
     id,
     name,
@@ -853,7 +882,8 @@ object SavingsGoal extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
     archived,
     version,
     status,
-    grants
+    grants,
+    usedAt
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.SavingsGoal])
 }

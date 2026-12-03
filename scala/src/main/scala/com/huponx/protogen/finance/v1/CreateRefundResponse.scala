@@ -117,8 +117,8 @@ object CreateRefundResponse extends scalapb.GeneratedMessageCompanion[com.huponx
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(73)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(73)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(83)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(83)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {

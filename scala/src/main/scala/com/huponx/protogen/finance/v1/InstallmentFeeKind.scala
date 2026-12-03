@@ -49,6 +49,6 @@ object InstallmentFeeKind extends _root_.scalapb.GeneratedEnumCompanion[Installm
     case 2 => INSTALLMENT_FEE_KIND_MERCHANT
     case __other => Unrecognized(__other)
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(16)
-  def scalaDescriptor: _root_.scalapb.descriptors.EnumDescriptor = FinanceProto.scalaDescriptor.enums(16)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(17)
+  def scalaDescriptor: _root_.scalapb.descriptors.EnumDescriptor = FinanceProto.scalaDescriptor.enums(17)
 }

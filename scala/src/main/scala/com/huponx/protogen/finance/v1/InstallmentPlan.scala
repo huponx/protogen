@@ -10,6 +10,8 @@ package com.huponx.protogen.finance.v1
   *   cancelled/historical (a partly paid period keeps its full principal until it is fully paid or waived).
   * @param nextDueOn
   *   The earliest open period.
+  * @param nextBusinessDay
+  *   Each due date that falls on a weekly day off or a holiday of the workspace's country is moved to the next working day.
   */
 @SerialVersionUID(0L)
 final case class InstallmentPlan(
@@ -43,6 +45,7 @@ final case class InstallmentPlan(
     overdueCount: _root_.scala.Int = 0,
     periods: _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentPeriod] = _root_.scala.Seq.empty,
     settlement: _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentSettlement] = _root_.scala.None,
+    nextBusinessDay: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[InstallmentPlan] {
     @transient
@@ -253,6 +256,13 @@ final case class InstallmentPlan(
         val __value = settlement.get
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       };
+      
+      {
+        val __value = nextBusinessDay
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(310, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -446,6 +456,12 @@ final case class InstallmentPlan(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      {
+        val __v = nextBusinessDay
+        if (__v != false) {
+          _output__.writeBool(310, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): InstallmentPlan = copy(id = __v)
@@ -483,6 +499,7 @@ final case class InstallmentPlan(
     def getSettlement: com.huponx.protogen.finance.v1.InstallmentSettlement = settlement.getOrElse(com.huponx.protogen.finance.v1.InstallmentSettlement.defaultInstance)
     def clearSettlement: InstallmentPlan = copy(settlement = _root_.scala.None)
     def withSettlement(__v: com.huponx.protogen.finance.v1.InstallmentSettlement): InstallmentPlan = copy(settlement = Option(__v))
+    def withNextBusinessDay(__v: _root_.scala.Boolean): InstallmentPlan = copy(nextBusinessDay = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -601,6 +618,10 @@ final case class InstallmentPlan(
         }
         case 290 => periods
         case 300 => settlement.orNull
+        case 310 => {
+          val __t = nextBusinessDay
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -636,6 +657,7 @@ final case class InstallmentPlan(
         case 280 => _root_.scalapb.descriptors.PInt(overdueCount)
         case 290 => _root_.scalapb.descriptors.PRepeated(periods.iterator.map(_.toPMessage).toVector)
         case 300 => settlement.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 310 => _root_.scalapb.descriptors.PBoolean(nextBusinessDay)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -676,6 +698,7 @@ object InstallmentPlan extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     var __overdueCount: _root_.scala.Int = 0
     val __periods: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.InstallmentPeriod] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.InstallmentPeriod]
     var __settlement: _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentSettlement] = _root_.scala.None
+    var __nextBusinessDay: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -742,6 +765,8 @@ object InstallmentPlan extends scalapb.GeneratedMessageCompanion[com.huponx.prot
           __periods += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.InstallmentPeriod](_input__)
         case 2402 =>
           __settlement = _root_.scala.Option(__settlement.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.InstallmentSettlement](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 2480 =>
+          __nextBusinessDay = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -780,6 +805,7 @@ object InstallmentPlan extends scalapb.GeneratedMessageCompanion[com.huponx.prot
         overdueCount = __overdueCount,
         periods = __periods.result(),
         settlement = __settlement,
+        nextBusinessDay = __nextBusinessDay,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -816,12 +842,13 @@ object InstallmentPlan extends scalapb.GeneratedMessageCompanion[com.huponx.prot
         nextDueMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(270).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         overdueCount = __fieldsMap.get(scalaDescriptor.findFieldByNumber(280).get).map(_.as[_root_.scala.Int]).getOrElse(0),
         periods = __fieldsMap.get(scalaDescriptor.findFieldByNumber(290).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentPeriod]]).getOrElse(_root_.scala.Seq.empty),
-        settlement = __fieldsMap.get(scalaDescriptor.findFieldByNumber(300).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentSettlement]])
+        settlement = __fieldsMap.get(scalaDescriptor.findFieldByNumber(300).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentSettlement]]),
+        nextBusinessDay = __fieldsMap.get(scalaDescriptor.findFieldByNumber(310).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(168)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(168)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(186)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(186)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -870,7 +897,8 @@ object InstallmentPlan extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     nextDueMinor = 0L,
     overdueCount = 0,
     periods = _root_.scala.Seq.empty,
-    settlement = _root_.scala.None
+    settlement = _root_.scala.None,
+    nextBusinessDay = false
   )
   implicit class InstallmentPlanLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.InstallmentPlan]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.InstallmentPlan](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -904,6 +932,7 @@ object InstallmentPlan extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     def periods: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentPeriod]] = field(_.periods)((c_, f_) => c_.copy(periods = f_))
     def settlement: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.InstallmentSettlement] = field(_.getSettlement)((c_, f_) => c_.copy(settlement = _root_.scala.Option(f_)))
     def optionalSettlement: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentSettlement]] = field(_.settlement)((c_, f_) => c_.copy(settlement = f_))
+    def nextBusinessDay: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.nextBusinessDay)((c_, f_) => c_.copy(nextBusinessDay = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val ACCOUNT_ID_FIELD_NUMBER = 20
@@ -935,6 +964,7 @@ object InstallmentPlan extends scalapb.GeneratedMessageCompanion[com.huponx.prot
   final val OVERDUE_COUNT_FIELD_NUMBER = 280
   final val PERIODS_FIELD_NUMBER = 290
   final val SETTLEMENT_FIELD_NUMBER = 300
+  final val NEXT_BUSINESS_DAY_FIELD_NUMBER = 310
   def of(
     id: _root_.scala.Predef.String,
     accountId: _root_.scala.Predef.String,
@@ -965,7 +995,8 @@ object InstallmentPlan extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     nextDueMinor: _root_.scala.Long,
     overdueCount: _root_.scala.Int,
     periods: _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentPeriod],
-    settlement: _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentSettlement]
+    settlement: _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentSettlement],
+    nextBusinessDay: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.finance.v1.InstallmentPlan = _root_.com.huponx.protogen.finance.v1.InstallmentPlan(
     id,
     accountId,
@@ -996,7 +1027,8 @@ object InstallmentPlan extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     nextDueMinor,
     overdueCount,
     periods,
-    settlement
+    settlement,
+    nextBusinessDay
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.InstallmentPlan])
 }

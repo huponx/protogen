@@ -5,6 +5,9 @@
 
 package com.huponx.protogen.finance.v1
 
+/** @param savingsUse
+  *   Optional: the money of a goal this transfer uses.
+  */
 @SerialVersionUID(0L)
 final case class CreateTransferRequest(
     workspaceId: _root_.scala.Predef.String = "",
@@ -16,6 +19,7 @@ final case class CreateTransferRequest(
     note: _root_.scala.Predef.String = "",
     paidBy: _root_.scala.Predef.String = "",
     fee: _root_.scala.Option[com.huponx.protogen.finance.v1.TransferFee] = _root_.scala.None,
+    savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput] = _root_.scala.None,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[CreateTransferRequest] {
     @transient
@@ -80,6 +84,10 @@ final case class CreateTransferRequest(
       };
       if (fee.isDefined) {
         val __value = fee.get
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
+      if (savingsUse.isDefined) {
+        val __value = savingsUse.get
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       };
       __size += unknownFields.serializedSize
@@ -149,6 +157,12 @@ final case class CreateTransferRequest(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      savingsUse.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(100, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): CreateTransferRequest = copy(workspaceId = __v)
@@ -162,6 +176,9 @@ final case class CreateTransferRequest(
     def getFee: com.huponx.protogen.finance.v1.TransferFee = fee.getOrElse(com.huponx.protogen.finance.v1.TransferFee.defaultInstance)
     def clearFee: CreateTransferRequest = copy(fee = _root_.scala.None)
     def withFee(__v: com.huponx.protogen.finance.v1.TransferFee): CreateTransferRequest = copy(fee = Option(__v))
+    def getSavingsUse: com.huponx.protogen.finance.v1.SavingsUseInput = savingsUse.getOrElse(com.huponx.protogen.finance.v1.SavingsUseInput.defaultInstance)
+    def clearSavingsUse: CreateTransferRequest = copy(savingsUse = _root_.scala.None)
+    def withSavingsUse(__v: com.huponx.protogen.finance.v1.SavingsUseInput): CreateTransferRequest = copy(savingsUse = Option(__v))
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -199,6 +216,7 @@ final case class CreateTransferRequest(
           if (__t != "") __t else null
         }
         case 90 => fee.orNull
+        case 100 => savingsUse.orNull
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -213,6 +231,7 @@ final case class CreateTransferRequest(
         case 70 => _root_.scalapb.descriptors.PString(note)
         case 80 => _root_.scalapb.descriptors.PString(paidBy)
         case 90 => fee.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 100 => savingsUse.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -232,6 +251,7 @@ object CreateTransferRequest extends scalapb.GeneratedMessageCompanion[com.hupon
     var __note: _root_.scala.Predef.String = ""
     var __paidBy: _root_.scala.Predef.String = ""
     var __fee: _root_.scala.Option[com.huponx.protogen.finance.v1.TransferFee] = _root_.scala.None
+    var __savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput] = _root_.scala.None
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -256,6 +276,8 @@ object CreateTransferRequest extends scalapb.GeneratedMessageCompanion[com.hupon
           __paidBy = _input__.readStringRequireUtf8()
         case 722 =>
           __fee = _root_.scala.Option(__fee.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.TransferFee](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 802 =>
+          __savingsUse = _root_.scala.Option(__savingsUse.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.SavingsUseInput](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -273,6 +295,7 @@ object CreateTransferRequest extends scalapb.GeneratedMessageCompanion[com.hupon
         note = __note,
         paidBy = __paidBy,
         fee = __fee,
+        savingsUse = __savingsUse,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -288,16 +311,18 @@ object CreateTransferRequest extends scalapb.GeneratedMessageCompanion[com.hupon
         occurredOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         paidBy = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        fee = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.TransferFee]])
+        fee = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.TransferFee]]),
+        savingsUse = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]])
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(77)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(77)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(87)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(87)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
       case 90 => __out = com.huponx.protogen.finance.v1.TransferFee
+      case 100 => __out = com.huponx.protogen.finance.v1.SavingsUseInput
     }
     __out
   }
@@ -312,7 +337,8 @@ object CreateTransferRequest extends scalapb.GeneratedMessageCompanion[com.hupon
     occurredOn = "",
     note = "",
     paidBy = "",
-    fee = _root_.scala.None
+    fee = _root_.scala.None,
+    savingsUse = _root_.scala.None
   )
   implicit class CreateTransferRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.CreateTransferRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.CreateTransferRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
@@ -325,6 +351,8 @@ object CreateTransferRequest extends scalapb.GeneratedMessageCompanion[com.hupon
     def paidBy: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.paidBy)((c_, f_) => c_.copy(paidBy = f_))
     def fee: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.TransferFee] = field(_.getFee)((c_, f_) => c_.copy(fee = _root_.scala.Option(f_)))
     def optionalFee: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.TransferFee]] = field(_.fee)((c_, f_) => c_.copy(fee = f_))
+    def savingsUse: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.SavingsUseInput] = field(_.getSavingsUse)((c_, f_) => c_.copy(savingsUse = _root_.scala.Option(f_)))
+    def optionalSavingsUse: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]] = field(_.savingsUse)((c_, f_) => c_.copy(savingsUse = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val IDEMPOTENCY_KEY_FIELD_NUMBER = 20
@@ -335,6 +363,7 @@ object CreateTransferRequest extends scalapb.GeneratedMessageCompanion[com.hupon
   final val NOTE_FIELD_NUMBER = 70
   final val PAID_BY_FIELD_NUMBER = 80
   final val FEE_FIELD_NUMBER = 90
+  final val SAVINGS_USE_FIELD_NUMBER = 100
   def of(
     workspaceId: _root_.scala.Predef.String,
     idempotencyKey: _root_.scala.Predef.String,
@@ -344,7 +373,8 @@ object CreateTransferRequest extends scalapb.GeneratedMessageCompanion[com.hupon
     occurredOn: _root_.scala.Predef.String,
     note: _root_.scala.Predef.String,
     paidBy: _root_.scala.Predef.String,
-    fee: _root_.scala.Option[com.huponx.protogen.finance.v1.TransferFee]
+    fee: _root_.scala.Option[com.huponx.protogen.finance.v1.TransferFee],
+    savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]
   ): _root_.com.huponx.protogen.finance.v1.CreateTransferRequest = _root_.com.huponx.protogen.finance.v1.CreateTransferRequest(
     workspaceId,
     idempotencyKey,
@@ -354,7 +384,8 @@ object CreateTransferRequest extends scalapb.GeneratedMessageCompanion[com.hupon
     occurredOn,
     note,
     paidBy,
-    fee
+    fee,
+    savingsUse
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.CreateTransferRequest])
 }

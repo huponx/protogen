@@ -5,6 +5,9 @@
 
 package com.huponx.protogen.finance.v1
 
+/** @param nextBusinessDay
+  *   Absent: unchanged. A change recomputes the due dates of the periods that are not paid, charged or historical.
+  */
 @SerialVersionUID(0L)
 final case class UpdateInstallmentPlanRequest(
     workspaceId: _root_.scala.Predef.String = "",
@@ -12,6 +15,7 @@ final case class UpdateInstallmentPlanRequest(
     expectedVersion: _root_.scala.Long = 0L,
     name: _root_.scala.Predef.String = "",
     note: _root_.scala.Predef.String = "",
+    nextBusinessDay: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[UpdateInstallmentPlanRequest] {
     @transient
@@ -52,6 +56,10 @@ final case class UpdateInstallmentPlanRequest(
         if (!__value.isEmpty) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(50, __value)
         }
+      };
+      if (nextBusinessDay.isDefined) {
+        val __value = nextBusinessDay.get
+        __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(60, __value)
       };
       __size += unknownFields.serializedSize
       __size
@@ -96,6 +104,10 @@ final case class UpdateInstallmentPlanRequest(
           _output__.writeString(50, __v)
         }
       };
+      nextBusinessDay.foreach { __v =>
+        val __m = __v
+        _output__.writeBool(60, __m)
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): UpdateInstallmentPlanRequest = copy(workspaceId = __v)
@@ -103,6 +115,9 @@ final case class UpdateInstallmentPlanRequest(
     def withExpectedVersion(__v: _root_.scala.Long): UpdateInstallmentPlanRequest = copy(expectedVersion = __v)
     def withName(__v: _root_.scala.Predef.String): UpdateInstallmentPlanRequest = copy(name = __v)
     def withNote(__v: _root_.scala.Predef.String): UpdateInstallmentPlanRequest = copy(note = __v)
+    def getNextBusinessDay: _root_.scala.Boolean = nextBusinessDay.getOrElse(false)
+    def clearNextBusinessDay: UpdateInstallmentPlanRequest = copy(nextBusinessDay = _root_.scala.None)
+    def withNextBusinessDay(__v: _root_.scala.Boolean): UpdateInstallmentPlanRequest = copy(nextBusinessDay = Option(__v))
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -127,6 +142,7 @@ final case class UpdateInstallmentPlanRequest(
           val __t = note
           if (__t != "") __t else null
         }
+        case 60 => nextBusinessDay.orNull
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -137,6 +153,7 @@ final case class UpdateInstallmentPlanRequest(
         case 30 => _root_.scalapb.descriptors.PLong(expectedVersion)
         case 40 => _root_.scalapb.descriptors.PString(name)
         case 50 => _root_.scalapb.descriptors.PString(note)
+        case 60 => nextBusinessDay.map(_root_.scalapb.descriptors.PBoolean(_)).getOrElse(_root_.scalapb.descriptors.PEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -152,6 +169,7 @@ object UpdateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
     var __expectedVersion: _root_.scala.Long = 0L
     var __name: _root_.scala.Predef.String = ""
     var __note: _root_.scala.Predef.String = ""
+    var __nextBusinessDay: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -168,6 +186,8 @@ object UpdateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
           __name = _input__.readStringRequireUtf8()
         case 402 =>
           __note = _input__.readStringRequireUtf8()
+        case 480 =>
+          __nextBusinessDay = _root_.scala.Option(_input__.readBool())
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -181,6 +201,7 @@ object UpdateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
         expectedVersion = __expectedVersion,
         name = __name,
         note = __note,
+        nextBusinessDay = __nextBusinessDay,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -192,12 +213,13 @@ object UpdateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
         planId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         expectedVersion = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         name = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        nextBusinessDay = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).flatMap(_.as[_root_.scala.Option[_root_.scala.Boolean]])
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(176)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(176)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(194)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(194)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
@@ -206,7 +228,8 @@ object UpdateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
     planId = "",
     expectedVersion = 0L,
     name = "",
-    note = ""
+    note = "",
+    nextBusinessDay = _root_.scala.None
   )
   implicit class UpdateInstallmentPlanRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
@@ -214,24 +237,29 @@ object UpdateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
     def expectedVersion: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.expectedVersion)((c_, f_) => c_.copy(expectedVersion = f_))
     def name: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.name)((c_, f_) => c_.copy(name = f_))
     def note: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.note)((c_, f_) => c_.copy(note = f_))
+    def nextBusinessDay: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getNextBusinessDay)((c_, f_) => c_.copy(nextBusinessDay = _root_.scala.Option(f_)))
+    def optionalNextBusinessDay: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.nextBusinessDay)((c_, f_) => c_.copy(nextBusinessDay = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val PLAN_ID_FIELD_NUMBER = 20
   final val EXPECTED_VERSION_FIELD_NUMBER = 30
   final val NAME_FIELD_NUMBER = 40
   final val NOTE_FIELD_NUMBER = 50
+  final val NEXT_BUSINESS_DAY_FIELD_NUMBER = 60
   def of(
     workspaceId: _root_.scala.Predef.String,
     planId: _root_.scala.Predef.String,
     expectedVersion: _root_.scala.Long,
     name: _root_.scala.Predef.String,
-    note: _root_.scala.Predef.String
+    note: _root_.scala.Predef.String,
+    nextBusinessDay: _root_.scala.Option[_root_.scala.Boolean]
   ): _root_.com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest = _root_.com.huponx.protogen.finance.v1.UpdateInstallmentPlanRequest(
     workspaceId,
     planId,
     expectedVersion,
     name,
-    note
+    note,
+    nextBusinessDay
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.UpdateInstallmentPlanRequest])
 }

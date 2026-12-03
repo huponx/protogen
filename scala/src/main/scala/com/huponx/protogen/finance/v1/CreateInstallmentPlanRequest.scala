@@ -25,6 +25,8 @@ package com.huponx.protogen.finance.v1
   *   What is left of the principal (typed; wins over principal - paid_count x installment).
   * @param feeAccountId
   *   The account an interest/fee expense is paid from (paid_from_bank); for charged_to_card the card is used.
+  * @param nextBusinessDay
+  *   Move a due date that is not a working day to the next one (default off; calendar of the country of the workspace).
   */
 @SerialVersionUID(0L)
 final case class CreateInstallmentPlanRequest(
@@ -51,6 +53,7 @@ final case class CreateInstallmentPlanRequest(
     feeAccountId: _root_.scala.Predef.String = "",
     feeCategoryId: _root_.scala.Predef.String = "",
     note: _root_.scala.Predef.String = "",
+    nextBusinessDay: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[CreateInstallmentPlanRequest] {
     @transient
@@ -215,6 +218,13 @@ final case class CreateInstallmentPlanRequest(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(230, __value)
         }
       };
+      
+      {
+        val __value = nextBusinessDay
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(240, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -366,6 +376,12 @@ final case class CreateInstallmentPlanRequest(
           _output__.writeString(230, __v)
         }
       };
+      {
+        val __v = nextBusinessDay
+        if (__v != false) {
+          _output__.writeBool(240, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): CreateInstallmentPlanRequest = copy(workspaceId = __v)
@@ -393,6 +409,7 @@ final case class CreateInstallmentPlanRequest(
     def withFeeAccountId(__v: _root_.scala.Predef.String): CreateInstallmentPlanRequest = copy(feeAccountId = __v)
     def withFeeCategoryId(__v: _root_.scala.Predef.String): CreateInstallmentPlanRequest = copy(feeCategoryId = __v)
     def withNote(__v: _root_.scala.Predef.String): CreateInstallmentPlanRequest = copy(note = __v)
+    def withNextBusinessDay(__v: _root_.scala.Boolean): CreateInstallmentPlanRequest = copy(nextBusinessDay = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -486,6 +503,10 @@ final case class CreateInstallmentPlanRequest(
           val __t = note
           if (__t != "") __t else null
         }
+        case 240 => {
+          val __t = nextBusinessDay
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -514,6 +535,7 @@ final case class CreateInstallmentPlanRequest(
         case 210 => _root_.scalapb.descriptors.PString(feeAccountId)
         case 220 => _root_.scalapb.descriptors.PString(feeCategoryId)
         case 230 => _root_.scalapb.descriptors.PString(note)
+        case 240 => _root_.scalapb.descriptors.PBoolean(nextBusinessDay)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -547,6 +569,7 @@ object CreateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
     var __feeAccountId: _root_.scala.Predef.String = ""
     var __feeCategoryId: _root_.scala.Predef.String = ""
     var __note: _root_.scala.Predef.String = ""
+    var __nextBusinessDay: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -599,6 +622,8 @@ object CreateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
           __feeCategoryId = _input__.readStringRequireUtf8()
         case 1842 =>
           __note = _input__.readStringRequireUtf8()
+        case 1920 =>
+          __nextBusinessDay = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -630,6 +655,7 @@ object CreateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
         feeAccountId = __feeAccountId,
         feeCategoryId = __feeCategoryId,
         note = __note,
+        nextBusinessDay = __nextBusinessDay,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -659,12 +685,13 @@ object CreateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
         remainingPrincipalMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(200).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         feeAccountId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(210).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         feeCategoryId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(220).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(230).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(230).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        nextBusinessDay = __fieldsMap.get(scalaDescriptor.findFieldByNumber(240).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(174)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(174)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(192)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(192)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -704,7 +731,8 @@ object CreateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
     remainingPrincipalMinor = 0L,
     feeAccountId = "",
     feeCategoryId = "",
-    note = ""
+    note = "",
+    nextBusinessDay = false
   )
   implicit class CreateInstallmentPlanRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
@@ -731,6 +759,7 @@ object CreateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
     def feeAccountId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.feeAccountId)((c_, f_) => c_.copy(feeAccountId = f_))
     def feeCategoryId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.feeCategoryId)((c_, f_) => c_.copy(feeCategoryId = f_))
     def note: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.note)((c_, f_) => c_.copy(note = f_))
+    def nextBusinessDay: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.nextBusinessDay)((c_, f_) => c_.copy(nextBusinessDay = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val IDEMPOTENCY_KEY_FIELD_NUMBER = 20
@@ -755,6 +784,7 @@ object CreateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
   final val FEE_ACCOUNT_ID_FIELD_NUMBER = 210
   final val FEE_CATEGORY_ID_FIELD_NUMBER = 220
   final val NOTE_FIELD_NUMBER = 230
+  final val NEXT_BUSINESS_DAY_FIELD_NUMBER = 240
   def of(
     workspaceId: _root_.scala.Predef.String,
     idempotencyKey: _root_.scala.Predef.String,
@@ -778,7 +808,8 @@ object CreateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
     remainingPrincipalMinor: _root_.scala.Long,
     feeAccountId: _root_.scala.Predef.String,
     feeCategoryId: _root_.scala.Predef.String,
-    note: _root_.scala.Predef.String
+    note: _root_.scala.Predef.String,
+    nextBusinessDay: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest = _root_.com.huponx.protogen.finance.v1.CreateInstallmentPlanRequest(
     workspaceId,
     idempotencyKey,
@@ -802,7 +833,8 @@ object CreateInstallmentPlanRequest extends scalapb.GeneratedMessageCompanion[co
     remainingPrincipalMinor,
     feeAccountId,
     feeCategoryId,
-    note
+    note,
+    nextBusinessDay
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.CreateInstallmentPlanRequest])
 }

@@ -7,6 +7,8 @@ package com.huponx.protogen.finance.v1
 
 /** @param interestCategoryId
   *   Empty = the default "Loan interest" / "Interest received" category.
+  * @param savingsUse
+  *   Optional, debts I owe only: the money of a goal this payment uses.
   */
 @SerialVersionUID(0L)
 final case class RecordDebtPaymentRequest(
@@ -21,6 +23,7 @@ final case class RecordDebtPaymentRequest(
     interestCategoryId: _root_.scala.Predef.String = "",
     feeCategoryId: _root_.scala.Predef.String = "",
     note: _root_.scala.Predef.String = "",
+    savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput] = _root_.scala.None,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[RecordDebtPaymentRequest] {
     @transient
@@ -104,6 +107,10 @@ final case class RecordDebtPaymentRequest(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(110, __value)
         }
       };
+      if (savingsUse.isDefined) {
+        val __value = savingsUse.get
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -183,6 +190,12 @@ final case class RecordDebtPaymentRequest(
           _output__.writeString(110, __v)
         }
       };
+      savingsUse.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(120, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): RecordDebtPaymentRequest = copy(workspaceId = __v)
@@ -196,6 +209,9 @@ final case class RecordDebtPaymentRequest(
     def withInterestCategoryId(__v: _root_.scala.Predef.String): RecordDebtPaymentRequest = copy(interestCategoryId = __v)
     def withFeeCategoryId(__v: _root_.scala.Predef.String): RecordDebtPaymentRequest = copy(feeCategoryId = __v)
     def withNote(__v: _root_.scala.Predef.String): RecordDebtPaymentRequest = copy(note = __v)
+    def getSavingsUse: com.huponx.protogen.finance.v1.SavingsUseInput = savingsUse.getOrElse(com.huponx.protogen.finance.v1.SavingsUseInput.defaultInstance)
+    def clearSavingsUse: RecordDebtPaymentRequest = copy(savingsUse = _root_.scala.None)
+    def withSavingsUse(__v: com.huponx.protogen.finance.v1.SavingsUseInput): RecordDebtPaymentRequest = copy(savingsUse = Option(__v))
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -244,6 +260,7 @@ final case class RecordDebtPaymentRequest(
           val __t = note
           if (__t != "") __t else null
         }
+        case 120 => savingsUse.orNull
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -260,6 +277,7 @@ final case class RecordDebtPaymentRequest(
         case 90 => _root_.scalapb.descriptors.PString(interestCategoryId)
         case 100 => _root_.scalapb.descriptors.PString(feeCategoryId)
         case 110 => _root_.scalapb.descriptors.PString(note)
+        case 120 => savingsUse.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -281,6 +299,7 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     var __interestCategoryId: _root_.scala.Predef.String = ""
     var __feeCategoryId: _root_.scala.Predef.String = ""
     var __note: _root_.scala.Predef.String = ""
+    var __savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput] = _root_.scala.None
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -309,6 +328,8 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
           __feeCategoryId = _input__.readStringRequireUtf8()
         case 882 =>
           __note = _input__.readStringRequireUtf8()
+        case 962 =>
+          __savingsUse = _root_.scala.Option(__savingsUse.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.SavingsUseInput](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -328,6 +349,7 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
         interestCategoryId = __interestCategoryId,
         feeCategoryId = __feeCategoryId,
         note = __note,
+        savingsUse = __savingsUse,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -345,13 +367,20 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
         feeMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         interestCategoryId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         feeCategoryId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        savingsUse = __fieldsMap.get(scalaDescriptor.findFieldByNumber(120).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]])
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(108)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(108)
-  def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(118)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(118)
+  def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
+    var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
+    (__number: @_root_.scala.unchecked) match {
+      case 120 => __out = com.huponx.protogen.finance.v1.SavingsUseInput
+    }
+    __out
+  }
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = com.huponx.protogen.finance.v1.RecordDebtPaymentRequest(
@@ -365,7 +394,8 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     feeMinor = 0L,
     interestCategoryId = "",
     feeCategoryId = "",
-    note = ""
+    note = "",
+    savingsUse = _root_.scala.None
   )
   implicit class RecordDebtPaymentRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.RecordDebtPaymentRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.RecordDebtPaymentRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
@@ -379,6 +409,8 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     def interestCategoryId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.interestCategoryId)((c_, f_) => c_.copy(interestCategoryId = f_))
     def feeCategoryId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.feeCategoryId)((c_, f_) => c_.copy(feeCategoryId = f_))
     def note: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.note)((c_, f_) => c_.copy(note = f_))
+    def savingsUse: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.SavingsUseInput] = field(_.getSavingsUse)((c_, f_) => c_.copy(savingsUse = _root_.scala.Option(f_)))
+    def optionalSavingsUse: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]] = field(_.savingsUse)((c_, f_) => c_.copy(savingsUse = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val DEBT_ID_FIELD_NUMBER = 20
@@ -391,6 +423,7 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
   final val INTEREST_CATEGORY_ID_FIELD_NUMBER = 90
   final val FEE_CATEGORY_ID_FIELD_NUMBER = 100
   final val NOTE_FIELD_NUMBER = 110
+  final val SAVINGS_USE_FIELD_NUMBER = 120
   def of(
     workspaceId: _root_.scala.Predef.String,
     debtId: _root_.scala.Predef.String,
@@ -402,7 +435,8 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     feeMinor: _root_.scala.Long,
     interestCategoryId: _root_.scala.Predef.String,
     feeCategoryId: _root_.scala.Predef.String,
-    note: _root_.scala.Predef.String
+    note: _root_.scala.Predef.String,
+    savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]
   ): _root_.com.huponx.protogen.finance.v1.RecordDebtPaymentRequest = _root_.com.huponx.protogen.finance.v1.RecordDebtPaymentRequest(
     workspaceId,
     debtId,
@@ -414,7 +448,8 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     feeMinor,
     interestCategoryId,
     feeCategoryId,
-    note
+    note,
+    savingsUse
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.RecordDebtPaymentRequest])
 }

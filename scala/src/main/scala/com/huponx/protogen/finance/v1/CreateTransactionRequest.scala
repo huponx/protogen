@@ -11,6 +11,10 @@ package com.huponx.protogen.finance.v1
   *   Empty = the caller.
   * @param splits
   *   One to 20 splits adding up to amount_minor.
+  * @param savingsUse
+  *   Optional, expenses only: the money of a goal this expense uses.
+  * @param source
+  *   Optional: the record of another service this transaction is the money of (see TransactionSource).
   */
 @SerialVersionUID(0L)
 final case class CreateTransactionRequest(
@@ -23,6 +27,8 @@ final case class CreateTransactionRequest(
     note: _root_.scala.Predef.String = "",
     paidBy: _root_.scala.Predef.String = "",
     splits: _root_.scala.Seq[com.huponx.protogen.finance.v1.Split] = _root_.scala.Seq.empty,
+    savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput] = _root_.scala.None,
+    source: _root_.scala.Option[com.huponx.protogen.finance.v1.TransactionSource] = _root_.scala.None,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[CreateTransactionRequest] {
     @transient
@@ -89,6 +95,14 @@ final case class CreateTransactionRequest(
         val __value = __item
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       }
+      if (savingsUse.isDefined) {
+        val __value = savingsUse.get
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
+      if (source.isDefined) {
+        val __value = source.get
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -156,6 +170,18 @@ final case class CreateTransactionRequest(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      savingsUse.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(100, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
+      source.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(110, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): CreateTransactionRequest = copy(workspaceId = __v)
@@ -170,6 +196,12 @@ final case class CreateTransactionRequest(
     def addSplits(__vs: com.huponx.protogen.finance.v1.Split *): CreateTransactionRequest = addAllSplits(__vs)
     def addAllSplits(__vs: Iterable[com.huponx.protogen.finance.v1.Split]): CreateTransactionRequest = copy(splits = splits ++ __vs)
     def withSplits(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.Split]): CreateTransactionRequest = copy(splits = __v)
+    def getSavingsUse: com.huponx.protogen.finance.v1.SavingsUseInput = savingsUse.getOrElse(com.huponx.protogen.finance.v1.SavingsUseInput.defaultInstance)
+    def clearSavingsUse: CreateTransactionRequest = copy(savingsUse = _root_.scala.None)
+    def withSavingsUse(__v: com.huponx.protogen.finance.v1.SavingsUseInput): CreateTransactionRequest = copy(savingsUse = Option(__v))
+    def getSource: com.huponx.protogen.finance.v1.TransactionSource = source.getOrElse(com.huponx.protogen.finance.v1.TransactionSource.defaultInstance)
+    def clearSource: CreateTransactionRequest = copy(source = _root_.scala.None)
+    def withSource(__v: com.huponx.protogen.finance.v1.TransactionSource): CreateTransactionRequest = copy(source = Option(__v))
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -207,6 +239,8 @@ final case class CreateTransactionRequest(
           if (__t != "") __t else null
         }
         case 90 => splits
+        case 100 => savingsUse.orNull
+        case 110 => source.orNull
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -221,6 +255,8 @@ final case class CreateTransactionRequest(
         case 70 => _root_.scalapb.descriptors.PString(note)
         case 80 => _root_.scalapb.descriptors.PString(paidBy)
         case 90 => _root_.scalapb.descriptors.PRepeated(splits.iterator.map(_.toPMessage).toVector)
+        case 100 => savingsUse.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 110 => source.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -240,6 +276,8 @@ object CreateTransactionRequest extends scalapb.GeneratedMessageCompanion[com.hu
     var __note: _root_.scala.Predef.String = ""
     var __paidBy: _root_.scala.Predef.String = ""
     val __splits: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.Split] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.Split]
+    var __savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput] = _root_.scala.None
+    var __source: _root_.scala.Option[com.huponx.protogen.finance.v1.TransactionSource] = _root_.scala.None
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -264,6 +302,10 @@ object CreateTransactionRequest extends scalapb.GeneratedMessageCompanion[com.hu
           __paidBy = _input__.readStringRequireUtf8()
         case 722 =>
           __splits += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.Split](_input__)
+        case 802 =>
+          __savingsUse = _root_.scala.Option(__savingsUse.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.SavingsUseInput](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 882 =>
+          __source = _root_.scala.Option(__source.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.TransactionSource](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -281,6 +323,8 @@ object CreateTransactionRequest extends scalapb.GeneratedMessageCompanion[com.hu
         note = __note,
         paidBy = __paidBy,
         splits = __splits.result(),
+        savingsUse = __savingsUse,
+        source = __source,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -296,16 +340,20 @@ object CreateTransactionRequest extends scalapb.GeneratedMessageCompanion[com.hu
         occurredOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         paidBy = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        splits = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.Split]]).getOrElse(_root_.scala.Seq.empty)
+        splits = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.Split]]).getOrElse(_root_.scala.Seq.empty),
+        savingsUse = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]]),
+        source = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.TransactionSource]])
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(62)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(62)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(72)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(72)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
       case 90 => __out = com.huponx.protogen.finance.v1.Split
+      case 100 => __out = com.huponx.protogen.finance.v1.SavingsUseInput
+      case 110 => __out = com.huponx.protogen.finance.v1.TransactionSource
     }
     __out
   }
@@ -324,7 +372,9 @@ object CreateTransactionRequest extends scalapb.GeneratedMessageCompanion[com.hu
     occurredOn = "",
     note = "",
     paidBy = "",
-    splits = _root_.scala.Seq.empty
+    splits = _root_.scala.Seq.empty,
+    savingsUse = _root_.scala.None,
+    source = _root_.scala.None
   )
   implicit class CreateTransactionRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.CreateTransactionRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.CreateTransactionRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
@@ -336,6 +386,10 @@ object CreateTransactionRequest extends scalapb.GeneratedMessageCompanion[com.hu
     def note: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.note)((c_, f_) => c_.copy(note = f_))
     def paidBy: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.paidBy)((c_, f_) => c_.copy(paidBy = f_))
     def splits: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.Split]] = field(_.splits)((c_, f_) => c_.copy(splits = f_))
+    def savingsUse: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.SavingsUseInput] = field(_.getSavingsUse)((c_, f_) => c_.copy(savingsUse = _root_.scala.Option(f_)))
+    def optionalSavingsUse: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]] = field(_.savingsUse)((c_, f_) => c_.copy(savingsUse = f_))
+    def source: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.TransactionSource] = field(_.getSource)((c_, f_) => c_.copy(source = _root_.scala.Option(f_)))
+    def optionalSource: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.TransactionSource]] = field(_.source)((c_, f_) => c_.copy(source = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val IDEMPOTENCY_KEY_FIELD_NUMBER = 20
@@ -346,6 +400,8 @@ object CreateTransactionRequest extends scalapb.GeneratedMessageCompanion[com.hu
   final val NOTE_FIELD_NUMBER = 70
   final val PAID_BY_FIELD_NUMBER = 80
   final val SPLITS_FIELD_NUMBER = 90
+  final val SAVINGS_USE_FIELD_NUMBER = 100
+  final val SOURCE_FIELD_NUMBER = 110
   def of(
     workspaceId: _root_.scala.Predef.String,
     idempotencyKey: _root_.scala.Predef.String,
@@ -355,7 +411,9 @@ object CreateTransactionRequest extends scalapb.GeneratedMessageCompanion[com.hu
     occurredOn: _root_.scala.Predef.String,
     note: _root_.scala.Predef.String,
     paidBy: _root_.scala.Predef.String,
-    splits: _root_.scala.Seq[com.huponx.protogen.finance.v1.Split]
+    splits: _root_.scala.Seq[com.huponx.protogen.finance.v1.Split],
+    savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput],
+    source: _root_.scala.Option[com.huponx.protogen.finance.v1.TransactionSource]
   ): _root_.com.huponx.protogen.finance.v1.CreateTransactionRequest = _root_.com.huponx.protogen.finance.v1.CreateTransactionRequest(
     workspaceId,
     idempotencyKey,
@@ -365,7 +423,9 @@ object CreateTransactionRequest extends scalapb.GeneratedMessageCompanion[com.hu
     occurredOn,
     note,
     paidBy,
-    splits
+    splits,
+    savingsUse,
+    source
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.CreateTransactionRequest])
 }
