@@ -251,8 +251,14 @@ type Bill struct {
 	CancelReason        string                 `protobuf:"bytes,260,opt,name=cancel_reason,json=cancelReason,proto3" json:"cancel_reason,omitempty"`
 	CanWrite            bool                   `protobuf:"varint,270,opt,name=can_write,json=canWrite,proto3" json:"can_write,omitempty"`
 	// The line items (GetBill, create and update only; a list carries item_count).
-	Items         []*LineItem `protobuf:"bytes,280,rep,name=items,proto3" json:"items,omitempty"`
-	ItemCount     int32       `protobuf:"varint,290,opt,name=item_count,json=itemCount,proto3" json:"item_count,omitempty"`
+	Items     []*LineItem `protobuf:"bytes,280,rep,name=items,proto3" json:"items,omitempty"`
+	ItemCount int32       `protobuf:"varint,290,opt,name=item_count,json=itemCount,proto3" json:"item_count,omitempty"`
+	// The latest paid_on (YYYY-MM-DD) of the valid payments; empty when there is none.
+	LastPaidOn string `protobuf:"bytes,300,opt,name=last_paid_on,json=lastPaidOn,proto3" json:"last_paid_on,omitempty"`
+	// manual | template | integration: where the bill came from.
+	Source string `protobuf:"bytes,310,opt,name=source,proto3" json:"source,omitempty"`
+	// For an imported bill, the name of the provider it came from (empty when unknown).
+	SourceLabel   string `protobuf:"bytes,320,opt,name=source_label,json=sourceLabel,proto3" json:"source_label,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -488,6 +494,27 @@ func (x *Bill) GetItemCount() int32 {
 		return x.ItemCount
 	}
 	return 0
+}
+
+func (x *Bill) GetLastPaidOn() string {
+	if x != nil {
+		return x.LastPaidOn
+	}
+	return ""
+}
+
+func (x *Bill) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *Bill) GetSourceLabel() string {
+	if x != nil {
+		return x.SourceLabel
+	}
+	return ""
 }
 
 type Payment struct {
@@ -6470,7 +6497,7 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\x11unit_amount_minor\x18\x1e \x01(\x03R\x0funitAmountMinor\x12\x1a\n" +
 	"\bquantity\x18( \x01(\x05R\bquantity\x12!\n" +
 	"\famount_minor\x182 \x01(\x03R\vamountMinor\x12.\n" +
-	"\x13finance_category_id\x18< \x01(\tR\x11financeCategoryId\"\xc8\a\n" +
+	"\x13finance_category_id\x18< \x01(\tR\x11financeCategoryId\"\xa8\b\n" +
 	"\x04Bill\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x1f\n" +
@@ -6508,7 +6535,11 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\tcan_write\x18\x8e\x02 \x01(\bR\bcanWrite\x12+\n" +
 	"\x05items\x18\x98\x02 \x03(\v2\x14.billing.v1.LineItemR\x05items\x12\x1e\n" +
 	"\n" +
-	"item_count\x18\xa2\x02 \x01(\x05R\titemCount\"\xfc\x03\n" +
+	"item_count\x18\xa2\x02 \x01(\x05R\titemCount\x12!\n" +
+	"\flast_paid_on\x18\xac\x02 \x01(\tR\n" +
+	"lastPaidOn\x12\x17\n" +
+	"\x06source\x18\xb6\x02 \x01(\tR\x06source\x12\"\n" +
+	"\fsource_label\x18\xc0\x02 \x01(\tR\vsourceLabel\"\xfc\x03\n" +
 	"\aPayment\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x17\n" +

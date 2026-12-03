@@ -55,6 +55,13 @@ pub mod identity {
         // @@protoc_insertion_point(identity.v1)
     }
 }
+pub mod integration {
+    // @@protoc_insertion_point(attribute:integration.v1)
+    pub mod v1 {
+        include!("integration.v1.rs");
+        // @@protoc_insertion_point(integration.v1)
+    }
+}
 pub mod ping {
     // @@protoc_insertion_point(attribute:ping.v1)
     pub mod v1 {

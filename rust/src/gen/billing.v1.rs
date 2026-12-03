@@ -104,6 +104,15 @@ pub struct Bill {
     pub items: ::prost::alloc::vec::Vec<LineItem>,
     #[prost(int32, tag="290")]
     pub item_count: i32,
+    /// The latest paid_on (YYYY-MM-DD) of the valid payments; empty when there is none.
+    #[prost(string, tag="300")]
+    pub last_paid_on: ::prost::alloc::string::String,
+    /// manual | template | integration: where the bill came from.
+    #[prost(string, tag="310")]
+    pub source: ::prost::alloc::string::String,
+    /// For an imported bill, the name of the provider it came from (empty when unknown).
+    #[prost(string, tag="320")]
+    pub source_label: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
