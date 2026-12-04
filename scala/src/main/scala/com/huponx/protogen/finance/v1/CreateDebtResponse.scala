@@ -9,6 +9,7 @@ package com.huponx.protogen.finance.v1
 final case class CreateDebtResponse(
     debt: _root_.scala.Option[com.huponx.protogen.finance.v1.Debt] = _root_.scala.None,
     replayed: _root_.scala.Boolean = false,
+    calendarIncomplete: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[CreateDebtResponse] {
     @transient
@@ -24,6 +25,13 @@ final case class CreateDebtResponse(
         val __value = replayed
         if (__value != false) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(20, __value)
+        }
+      };
+      
+      {
+        val __value = calendarIncomplete
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(30, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -51,12 +59,19 @@ final case class CreateDebtResponse(
           _output__.writeBool(20, __v)
         }
       };
+      {
+        val __v = calendarIncomplete
+        if (__v != false) {
+          _output__.writeBool(30, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def getDebt: com.huponx.protogen.finance.v1.Debt = debt.getOrElse(com.huponx.protogen.finance.v1.Debt.defaultInstance)
     def clearDebt: CreateDebtResponse = copy(debt = _root_.scala.None)
     def withDebt(__v: com.huponx.protogen.finance.v1.Debt): CreateDebtResponse = copy(debt = Option(__v))
     def withReplayed(__v: _root_.scala.Boolean): CreateDebtResponse = copy(replayed = __v)
+    def withCalendarIncomplete(__v: _root_.scala.Boolean): CreateDebtResponse = copy(calendarIncomplete = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -66,6 +81,10 @@ final case class CreateDebtResponse(
           val __t = replayed
           if (__t != false) __t else null
         }
+        case 30 => {
+          val __t = calendarIncomplete
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -73,6 +92,7 @@ final case class CreateDebtResponse(
       (__field.number: @_root_.scala.unchecked) match {
         case 10 => debt.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
         case 20 => _root_.scalapb.descriptors.PBoolean(replayed)
+        case 30 => _root_.scalapb.descriptors.PBoolean(calendarIncomplete)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -85,6 +105,7 @@ object CreateDebtResponse extends scalapb.GeneratedMessageCompanion[com.huponx.p
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): com.huponx.protogen.finance.v1.CreateDebtResponse = {
     var __debt: _root_.scala.Option[com.huponx.protogen.finance.v1.Debt] = _root_.scala.None
     var __replayed: _root_.scala.Boolean = false
+    var __calendarIncomplete: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -95,6 +116,8 @@ object CreateDebtResponse extends scalapb.GeneratedMessageCompanion[com.huponx.p
           __debt = _root_.scala.Option(__debt.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.Debt](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case 160 =>
           __replayed = _input__.readBool()
+        case 240 =>
+          __calendarIncomplete = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -105,6 +128,7 @@ object CreateDebtResponse extends scalapb.GeneratedMessageCompanion[com.huponx.p
     com.huponx.protogen.finance.v1.CreateDebtResponse(
         debt = __debt,
         replayed = __replayed,
+        calendarIncomplete = __calendarIncomplete,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -113,12 +137,13 @@ object CreateDebtResponse extends scalapb.GeneratedMessageCompanion[com.huponx.p
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       com.huponx.protogen.finance.v1.CreateDebtResponse(
         debt = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.Debt]]),
-        replayed = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
+        replayed = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
+        calendarIncomplete = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(111)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(111)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(119)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(119)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -130,21 +155,26 @@ object CreateDebtResponse extends scalapb.GeneratedMessageCompanion[com.huponx.p
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = com.huponx.protogen.finance.v1.CreateDebtResponse(
     debt = _root_.scala.None,
-    replayed = false
+    replayed = false,
+    calendarIncomplete = false
   )
   implicit class CreateDebtResponseLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.CreateDebtResponse]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.CreateDebtResponse](_l) {
     def debt: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.Debt] = field(_.getDebt)((c_, f_) => c_.copy(debt = _root_.scala.Option(f_)))
     def optionalDebt: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.Debt]] = field(_.debt)((c_, f_) => c_.copy(debt = f_))
     def replayed: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.replayed)((c_, f_) => c_.copy(replayed = f_))
+    def calendarIncomplete: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.calendarIncomplete)((c_, f_) => c_.copy(calendarIncomplete = f_))
   }
   final val DEBT_FIELD_NUMBER = 10
   final val REPLAYED_FIELD_NUMBER = 20
+  final val CALENDAR_INCOMPLETE_FIELD_NUMBER = 30
   def of(
     debt: _root_.scala.Option[com.huponx.protogen.finance.v1.Debt],
-    replayed: _root_.scala.Boolean
+    replayed: _root_.scala.Boolean,
+    calendarIncomplete: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.finance.v1.CreateDebtResponse = _root_.com.huponx.protogen.finance.v1.CreateDebtResponse(
     debt,
-    replayed
+    replayed,
+    calendarIncomplete
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.CreateDebtResponse])
 }

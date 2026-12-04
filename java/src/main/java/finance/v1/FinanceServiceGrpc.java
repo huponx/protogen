@@ -2040,6 +2040,161 @@ public final class FinanceServiceGrpc {
     return getAdjustDebtMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ConvertDebtToLoanRequest,
+      finance.v1.Finance.ConvertDebtToLoanResponse> getConvertDebtToLoanMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ConvertDebtToLoan",
+      requestType = finance.v1.Finance.ConvertDebtToLoanRequest.class,
+      responseType = finance.v1.Finance.ConvertDebtToLoanResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ConvertDebtToLoanRequest,
+      finance.v1.Finance.ConvertDebtToLoanResponse> getConvertDebtToLoanMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ConvertDebtToLoanRequest, finance.v1.Finance.ConvertDebtToLoanResponse> getConvertDebtToLoanMethod;
+    if ((getConvertDebtToLoanMethod = FinanceServiceGrpc.getConvertDebtToLoanMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getConvertDebtToLoanMethod = FinanceServiceGrpc.getConvertDebtToLoanMethod) == null) {
+          FinanceServiceGrpc.getConvertDebtToLoanMethod = getConvertDebtToLoanMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ConvertDebtToLoanRequest, finance.v1.Finance.ConvertDebtToLoanResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ConvertDebtToLoan"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ConvertDebtToLoanRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ConvertDebtToLoanResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ConvertDebtToLoan"))
+              .build();
+        }
+      }
+    }
+    return getConvertDebtToLoanMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.RemoveDebtLoanRequest,
+      finance.v1.Finance.RemoveDebtLoanResponse> getRemoveDebtLoanMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RemoveDebtLoan",
+      requestType = finance.v1.Finance.RemoveDebtLoanRequest.class,
+      responseType = finance.v1.Finance.RemoveDebtLoanResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.RemoveDebtLoanRequest,
+      finance.v1.Finance.RemoveDebtLoanResponse> getRemoveDebtLoanMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.RemoveDebtLoanRequest, finance.v1.Finance.RemoveDebtLoanResponse> getRemoveDebtLoanMethod;
+    if ((getRemoveDebtLoanMethod = FinanceServiceGrpc.getRemoveDebtLoanMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getRemoveDebtLoanMethod = FinanceServiceGrpc.getRemoveDebtLoanMethod) == null) {
+          FinanceServiceGrpc.getRemoveDebtLoanMethod = getRemoveDebtLoanMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.RemoveDebtLoanRequest, finance.v1.Finance.RemoveDebtLoanResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RemoveDebtLoan"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RemoveDebtLoanRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RemoveDebtLoanResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("RemoveDebtLoan"))
+              .build();
+        }
+      }
+    }
+    return getRemoveDebtLoanMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.SetDebtRateRequest,
+      finance.v1.Finance.SetDebtRateResponse> getSetDebtRateMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetDebtRate",
+      requestType = finance.v1.Finance.SetDebtRateRequest.class,
+      responseType = finance.v1.Finance.SetDebtRateResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.SetDebtRateRequest,
+      finance.v1.Finance.SetDebtRateResponse> getSetDebtRateMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.SetDebtRateRequest, finance.v1.Finance.SetDebtRateResponse> getSetDebtRateMethod;
+    if ((getSetDebtRateMethod = FinanceServiceGrpc.getSetDebtRateMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getSetDebtRateMethod = FinanceServiceGrpc.getSetDebtRateMethod) == null) {
+          FinanceServiceGrpc.getSetDebtRateMethod = getSetDebtRateMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.SetDebtRateRequest, finance.v1.Finance.SetDebtRateResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetDebtRate"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetDebtRateRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetDebtRateResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("SetDebtRate"))
+              .build();
+        }
+      }
+    }
+    return getSetDebtRateMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.DeleteDebtRateRequest,
+      finance.v1.Finance.DeleteDebtRateResponse> getDeleteDebtRateMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteDebtRate",
+      requestType = finance.v1.Finance.DeleteDebtRateRequest.class,
+      responseType = finance.v1.Finance.DeleteDebtRateResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.DeleteDebtRateRequest,
+      finance.v1.Finance.DeleteDebtRateResponse> getDeleteDebtRateMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.DeleteDebtRateRequest, finance.v1.Finance.DeleteDebtRateResponse> getDeleteDebtRateMethod;
+    if ((getDeleteDebtRateMethod = FinanceServiceGrpc.getDeleteDebtRateMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getDeleteDebtRateMethod = FinanceServiceGrpc.getDeleteDebtRateMethod) == null) {
+          FinanceServiceGrpc.getDeleteDebtRateMethod = getDeleteDebtRateMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.DeleteDebtRateRequest, finance.v1.Finance.DeleteDebtRateResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteDebtRate"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteDebtRateRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DeleteDebtRateResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("DeleteDebtRate"))
+              .build();
+        }
+      }
+    }
+    return getDeleteDebtRateMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.PreviewDebtScheduleRequest,
+      finance.v1.Finance.PreviewDebtScheduleResponse> getPreviewDebtScheduleMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "PreviewDebtSchedule",
+      requestType = finance.v1.Finance.PreviewDebtScheduleRequest.class,
+      responseType = finance.v1.Finance.PreviewDebtScheduleResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.PreviewDebtScheduleRequest,
+      finance.v1.Finance.PreviewDebtScheduleResponse> getPreviewDebtScheduleMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.PreviewDebtScheduleRequest, finance.v1.Finance.PreviewDebtScheduleResponse> getPreviewDebtScheduleMethod;
+    if ((getPreviewDebtScheduleMethod = FinanceServiceGrpc.getPreviewDebtScheduleMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getPreviewDebtScheduleMethod = FinanceServiceGrpc.getPreviewDebtScheduleMethod) == null) {
+          FinanceServiceGrpc.getPreviewDebtScheduleMethod = getPreviewDebtScheduleMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.PreviewDebtScheduleRequest, finance.v1.Finance.PreviewDebtScheduleResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "PreviewDebtSchedule"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.PreviewDebtScheduleRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.PreviewDebtScheduleResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("PreviewDebtSchedule"))
+              .build();
+        }
+      }
+    }
+    return getPreviewDebtScheduleMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CreateSavingsGoalRequest,
       finance.v1.Finance.CreateSavingsGoalResponse> getCreateSavingsGoalMethod;
 
@@ -3566,6 +3721,56 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ConvertDebtToLoan turns a debt into a loan paid monthly; its earlier payments stay as history. Needs expected_version and idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void convertDebtToLoan(finance.v1.Finance.ConvertDebtToLoanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ConvertDebtToLoanResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getConvertDebtToLoanMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RemoveDebtLoan drops the loan terms of a debt and its generated schedule; every payment is kept. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void removeDebtLoan(finance.v1.Finance.RemoveDebtLoanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RemoveDebtLoanResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRemoveDebtLoanMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetDebtRate adds (or changes the one of the same day) a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void setDebtRate(finance.v1.Finance.SetDebtRateRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetDebtRateResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetDebtRateMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteDebtRate removes a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void deleteDebtRate(finance.v1.Finance.DeleteDebtRateRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteDebtRateResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDeleteDebtRateMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * PreviewDebtSchedule computes the schedule of loan terms without saving anything. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void previewDebtSchedule(finance.v1.Finance.PreviewDebtScheduleRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.PreviewDebtScheduleResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getPreviewDebtScheduleMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * CreateSavingsGoal creates a savings goal. A goal is not an account: it holds allocations of money that sits in real accounts. Needs idempotency_key. Permission: finance:ledger:write.
      * </pre>
      */
@@ -4599,6 +4804,61 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ConvertDebtToLoan turns a debt into a loan paid monthly; its earlier payments stay as history. Needs expected_version and idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void convertDebtToLoan(finance.v1.Finance.ConvertDebtToLoanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ConvertDebtToLoanResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getConvertDebtToLoanMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RemoveDebtLoan drops the loan terms of a debt and its generated schedule; every payment is kept. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void removeDebtLoan(finance.v1.Finance.RemoveDebtLoanRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RemoveDebtLoanResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRemoveDebtLoanMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetDebtRate adds (or changes the one of the same day) a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void setDebtRate(finance.v1.Finance.SetDebtRateRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetDebtRateResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSetDebtRateMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DeleteDebtRate removes a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void deleteDebtRate(finance.v1.Finance.DeleteDebtRateRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteDebtRateResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteDebtRateMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * PreviewDebtSchedule computes the schedule of loan terms without saving anything. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void previewDebtSchedule(finance.v1.Finance.PreviewDebtScheduleRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.PreviewDebtScheduleResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getPreviewDebtScheduleMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * CreateSavingsGoal creates a savings goal. A goal is not an account: it holds allocations of money that sits in real accounts. Needs idempotency_key. Permission: finance:ledger:write.
      * </pre>
      */
@@ -5569,6 +5829,56 @@ public final class FinanceServiceGrpc {
     public finance.v1.Finance.AdjustDebtResponse adjustDebt(finance.v1.Finance.AdjustDebtRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getAdjustDebtMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ConvertDebtToLoan turns a debt into a loan paid monthly; its earlier payments stay as history. Needs expected_version and idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.ConvertDebtToLoanResponse convertDebtToLoan(finance.v1.Finance.ConvertDebtToLoanRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getConvertDebtToLoanMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RemoveDebtLoan drops the loan terms of a debt and its generated schedule; every payment is kept. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.RemoveDebtLoanResponse removeDebtLoan(finance.v1.Finance.RemoveDebtLoanRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRemoveDebtLoanMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SetDebtRate adds (or changes the one of the same day) a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.SetDebtRateResponse setDebtRate(finance.v1.Finance.SetDebtRateRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSetDebtRateMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteDebtRate removes a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.DeleteDebtRateResponse deleteDebtRate(finance.v1.Finance.DeleteDebtRateRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteDebtRateMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * PreviewDebtSchedule computes the schedule of loan terms without saving anything. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.PreviewDebtScheduleResponse previewDebtSchedule(finance.v1.Finance.PreviewDebtScheduleRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getPreviewDebtScheduleMethod(), getCallOptions(), request);
     }
 
     /**
@@ -6571,6 +6881,61 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ConvertDebtToLoan turns a debt into a loan paid monthly; its earlier payments stay as history. Needs expected_version and idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ConvertDebtToLoanResponse> convertDebtToLoan(
+        finance.v1.Finance.ConvertDebtToLoanRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getConvertDebtToLoanMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RemoveDebtLoan drops the loan terms of a debt and its generated schedule; every payment is kept. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.RemoveDebtLoanResponse> removeDebtLoan(
+        finance.v1.Finance.RemoveDebtLoanRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRemoveDebtLoanMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SetDebtRate adds (or changes the one of the same day) a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.SetDebtRateResponse> setDebtRate(
+        finance.v1.Finance.SetDebtRateRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSetDebtRateMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * DeleteDebtRate removes a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.DeleteDebtRateResponse> deleteDebtRate(
+        finance.v1.Finance.DeleteDebtRateRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteDebtRateMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * PreviewDebtSchedule computes the schedule of loan terms without saving anything. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.PreviewDebtScheduleResponse> previewDebtSchedule(
+        finance.v1.Finance.PreviewDebtScheduleRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getPreviewDebtScheduleMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * CreateSavingsGoal creates a savings goal. A goal is not an account: it holds allocations of money that sits in real accounts. Needs idempotency_key. Permission: finance:ledger:write.
      * </pre>
      */
@@ -6921,32 +7286,37 @@ public final class FinanceServiceGrpc {
   private static final int METHODID_VOID_DEBT_PAYMENT = 62;
   private static final int METHODID_UNDO_VOID_DEBT_PAYMENT = 63;
   private static final int METHODID_ADJUST_DEBT = 64;
-  private static final int METHODID_CREATE_SAVINGS_GOAL = 65;
-  private static final int METHODID_UPDATE_SAVINGS_GOAL = 66;
-  private static final int METHODID_SET_SAVINGS_GOAL_ACCESS = 67;
-  private static final int METHODID_ARCHIVE_SAVINGS_GOAL = 68;
-  private static final int METHODID_RESTORE_SAVINGS_GOAL = 69;
-  private static final int METHODID_ADD_SAVINGS_CONTRIBUTION = 70;
-  private static final int METHODID_WITHDRAW_SAVINGS = 71;
-  private static final int METHODID_USE_SAVINGS = 72;
-  private static final int METHODID_MARK_SAVINGS_GOAL_USED = 73;
-  private static final int METHODID_REOPEN_SAVINGS_GOAL = 74;
-  private static final int METHODID_LIST_INSTALLMENT_PLANS = 75;
-  private static final int METHODID_GET_INSTALLMENT_PLAN = 76;
-  private static final int METHODID_LIST_LINKABLE_TRANSFERS = 77;
-  private static final int METHODID_PREVIEW_INSTALLMENT_SETTLEMENT = 78;
-  private static final int METHODID_CREATE_INSTALLMENT_PLAN = 79;
-  private static final int METHODID_UPDATE_INSTALLMENT_PLAN = 80;
-  private static final int METHODID_CANCEL_INSTALLMENT_PLAN = 81;
-  private static final int METHODID_MARK_INSTALLMENT_CHARGED = 82;
-  private static final int METHODID_RECORD_INSTALLMENT_CHARGE = 83;
-  private static final int METHODID_UNDO_INSTALLMENT_CHARGE = 84;
-  private static final int METHODID_RECORD_INSTALLMENT_PAYMENT = 85;
-  private static final int METHODID_UNDO_INSTALLMENT_PAYMENT = 86;
-  private static final int METHODID_WAIVE_INSTALLMENT = 87;
-  private static final int METHODID_SETTLE_INSTALLMENT_PLAN = 88;
-  private static final int METHODID_UNDO_INSTALLMENT_SETTLEMENT = 89;
-  private static final int METHODID_UPDATE_SETTINGS = 90;
+  private static final int METHODID_CONVERT_DEBT_TO_LOAN = 65;
+  private static final int METHODID_REMOVE_DEBT_LOAN = 66;
+  private static final int METHODID_SET_DEBT_RATE = 67;
+  private static final int METHODID_DELETE_DEBT_RATE = 68;
+  private static final int METHODID_PREVIEW_DEBT_SCHEDULE = 69;
+  private static final int METHODID_CREATE_SAVINGS_GOAL = 70;
+  private static final int METHODID_UPDATE_SAVINGS_GOAL = 71;
+  private static final int METHODID_SET_SAVINGS_GOAL_ACCESS = 72;
+  private static final int METHODID_ARCHIVE_SAVINGS_GOAL = 73;
+  private static final int METHODID_RESTORE_SAVINGS_GOAL = 74;
+  private static final int METHODID_ADD_SAVINGS_CONTRIBUTION = 75;
+  private static final int METHODID_WITHDRAW_SAVINGS = 76;
+  private static final int METHODID_USE_SAVINGS = 77;
+  private static final int METHODID_MARK_SAVINGS_GOAL_USED = 78;
+  private static final int METHODID_REOPEN_SAVINGS_GOAL = 79;
+  private static final int METHODID_LIST_INSTALLMENT_PLANS = 80;
+  private static final int METHODID_GET_INSTALLMENT_PLAN = 81;
+  private static final int METHODID_LIST_LINKABLE_TRANSFERS = 82;
+  private static final int METHODID_PREVIEW_INSTALLMENT_SETTLEMENT = 83;
+  private static final int METHODID_CREATE_INSTALLMENT_PLAN = 84;
+  private static final int METHODID_UPDATE_INSTALLMENT_PLAN = 85;
+  private static final int METHODID_CANCEL_INSTALLMENT_PLAN = 86;
+  private static final int METHODID_MARK_INSTALLMENT_CHARGED = 87;
+  private static final int METHODID_RECORD_INSTALLMENT_CHARGE = 88;
+  private static final int METHODID_UNDO_INSTALLMENT_CHARGE = 89;
+  private static final int METHODID_RECORD_INSTALLMENT_PAYMENT = 90;
+  private static final int METHODID_UNDO_INSTALLMENT_PAYMENT = 91;
+  private static final int METHODID_WAIVE_INSTALLMENT = 92;
+  private static final int METHODID_SETTLE_INSTALLMENT_PLAN = 93;
+  private static final int METHODID_UNDO_INSTALLMENT_SETTLEMENT = 94;
+  private static final int METHODID_UPDATE_SETTINGS = 95;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -7224,6 +7594,26 @@ public final class FinanceServiceGrpc {
         case METHODID_ADJUST_DEBT:
           serviceImpl.adjustDebt((finance.v1.Finance.AdjustDebtRequest) request,
               (io.grpc.stub.StreamObserver<finance.v1.Finance.AdjustDebtResponse>) responseObserver);
+          break;
+        case METHODID_CONVERT_DEBT_TO_LOAN:
+          serviceImpl.convertDebtToLoan((finance.v1.Finance.ConvertDebtToLoanRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ConvertDebtToLoanResponse>) responseObserver);
+          break;
+        case METHODID_REMOVE_DEBT_LOAN:
+          serviceImpl.removeDebtLoan((finance.v1.Finance.RemoveDebtLoanRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.RemoveDebtLoanResponse>) responseObserver);
+          break;
+        case METHODID_SET_DEBT_RATE:
+          serviceImpl.setDebtRate((finance.v1.Finance.SetDebtRateRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.SetDebtRateResponse>) responseObserver);
+          break;
+        case METHODID_DELETE_DEBT_RATE:
+          serviceImpl.deleteDebtRate((finance.v1.Finance.DeleteDebtRateRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.DeleteDebtRateResponse>) responseObserver);
+          break;
+        case METHODID_PREVIEW_DEBT_SCHEDULE:
+          serviceImpl.previewDebtSchedule((finance.v1.Finance.PreviewDebtScheduleRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.PreviewDebtScheduleResponse>) responseObserver);
           break;
         case METHODID_CREATE_SAVINGS_GOAL:
           serviceImpl.createSavingsGoal((finance.v1.Finance.CreateSavingsGoalRequest) request,
@@ -7803,6 +8193,41 @@ public final class FinanceServiceGrpc {
               finance.v1.Finance.AdjustDebtResponse>(
                 service, METHODID_ADJUST_DEBT)))
         .addMethod(
+          getConvertDebtToLoanMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ConvertDebtToLoanRequest,
+              finance.v1.Finance.ConvertDebtToLoanResponse>(
+                service, METHODID_CONVERT_DEBT_TO_LOAN)))
+        .addMethod(
+          getRemoveDebtLoanMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.RemoveDebtLoanRequest,
+              finance.v1.Finance.RemoveDebtLoanResponse>(
+                service, METHODID_REMOVE_DEBT_LOAN)))
+        .addMethod(
+          getSetDebtRateMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.SetDebtRateRequest,
+              finance.v1.Finance.SetDebtRateResponse>(
+                service, METHODID_SET_DEBT_RATE)))
+        .addMethod(
+          getDeleteDebtRateMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.DeleteDebtRateRequest,
+              finance.v1.Finance.DeleteDebtRateResponse>(
+                service, METHODID_DELETE_DEBT_RATE)))
+        .addMethod(
+          getPreviewDebtScheduleMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.PreviewDebtScheduleRequest,
+              finance.v1.Finance.PreviewDebtScheduleResponse>(
+                service, METHODID_PREVIEW_DEBT_SCHEDULE)))
+        .addMethod(
           getCreateSavingsGoalMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -8097,6 +8522,11 @@ public final class FinanceServiceGrpc {
               .addMethod(getVoidDebtPaymentMethod())
               .addMethod(getUndoVoidDebtPaymentMethod())
               .addMethod(getAdjustDebtMethod())
+              .addMethod(getConvertDebtToLoanMethod())
+              .addMethod(getRemoveDebtLoanMethod())
+              .addMethod(getSetDebtRateMethod())
+              .addMethod(getDeleteDebtRateMethod())
+              .addMethod(getPreviewDebtScheduleMethod())
               .addMethod(getCreateSavingsGoalMethod())
               .addMethod(getUpdateSavingsGoalMethod())
               .addMethod(getSetSavingsGoalAccessMethod())

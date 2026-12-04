@@ -58,6 +58,6 @@ object TransactionEventKind extends _root_.scalapb.GeneratedEnumCompanion[Transa
     case 3 => TRANSACTION_EVENT_KIND_RESTORED
     case __other => Unrecognized(__other)
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(21)
-  def scalaDescriptor: _root_.scalapb.descriptors.EnumDescriptor = FinanceProto.scalaDescriptor.enums(21)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(24)
+  def scalaDescriptor: _root_.scalapb.descriptors.EnumDescriptor = FinanceProto.scalaDescriptor.enums(24)
 }

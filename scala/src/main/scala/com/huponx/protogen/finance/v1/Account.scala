@@ -14,6 +14,12 @@ package com.huponx.protogen.finance.v1
   * @param allocatedMinor
   *   What the goals of the workspace hold on this account (the total only, no goal names), and what is left of the balance.
   *   An asset account only; both 0 for a card.
+  * @param paymentDueDay
+  *   Credit card only: the day of the month the payment is due (1..31, 0 = not set), and whether a due date on a day off moves
+  *   to the next working day.
+  * @param statementDay
+  *   Credit card with a payment due day only: the day of the month the statement closes (1..31, 0 = not set) and how many days the
+  *   bank closes it earlier (negative) or later (positive) than that day, -7..7.
   */
 @SerialVersionUID(0L)
 final case class Account(
@@ -34,6 +40,10 @@ final case class Account(
     version: _root_.scala.Long = 0L,
     allocatedMinor: _root_.scala.Long = 0L,
     availableMinor: _root_.scala.Long = 0L,
+    paymentDueDay: _root_.scala.Int = 0,
+    paymentDueNextBusinessDay: _root_.scala.Boolean = false,
+    statementDay: _root_.scala.Int = 0,
+    statementOffsetDays: _root_.scala.Int = 0,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Account] {
     @transient
@@ -159,6 +169,34 @@ final case class Account(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(170, __value)
         }
       };
+      
+      {
+        val __value = paymentDueDay
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(180, __value)
+        }
+      };
+      
+      {
+        val __value = paymentDueNextBusinessDay
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(190, __value)
+        }
+      };
+      
+      {
+        val __value = statementDay
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(200, __value)
+        }
+      };
+      
+      {
+        val __value = statementOffsetDays
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(210, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -274,6 +312,30 @@ final case class Account(
           _output__.writeInt64(170, __v)
         }
       };
+      {
+        val __v = paymentDueDay
+        if (__v != 0) {
+          _output__.writeInt32(180, __v)
+        }
+      };
+      {
+        val __v = paymentDueNextBusinessDay
+        if (__v != false) {
+          _output__.writeBool(190, __v)
+        }
+      };
+      {
+        val __v = statementDay
+        if (__v != 0) {
+          _output__.writeInt32(200, __v)
+        }
+      };
+      {
+        val __v = statementOffsetDays
+        if (__v != 0) {
+          _output__.writeInt32(210, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): Account = copy(id = __v)
@@ -293,6 +355,10 @@ final case class Account(
     def withVersion(__v: _root_.scala.Long): Account = copy(version = __v)
     def withAllocatedMinor(__v: _root_.scala.Long): Account = copy(allocatedMinor = __v)
     def withAvailableMinor(__v: _root_.scala.Long): Account = copy(availableMinor = __v)
+    def withPaymentDueDay(__v: _root_.scala.Int): Account = copy(paymentDueDay = __v)
+    def withPaymentDueNextBusinessDay(__v: _root_.scala.Boolean): Account = copy(paymentDueNextBusinessDay = __v)
+    def withStatementDay(__v: _root_.scala.Int): Account = copy(statementDay = __v)
+    def withStatementOffsetDays(__v: _root_.scala.Int): Account = copy(statementOffsetDays = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -365,6 +431,22 @@ final case class Account(
           val __t = availableMinor
           if (__t != 0L) __t else null
         }
+        case 180 => {
+          val __t = paymentDueDay
+          if (__t != 0) __t else null
+        }
+        case 190 => {
+          val __t = paymentDueNextBusinessDay
+          if (__t != false) __t else null
+        }
+        case 200 => {
+          val __t = statementDay
+          if (__t != 0) __t else null
+        }
+        case 210 => {
+          val __t = statementOffsetDays
+          if (__t != 0) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -387,6 +469,10 @@ final case class Account(
         case 150 => _root_.scalapb.descriptors.PLong(version)
         case 160 => _root_.scalapb.descriptors.PLong(allocatedMinor)
         case 170 => _root_.scalapb.descriptors.PLong(availableMinor)
+        case 180 => _root_.scalapb.descriptors.PInt(paymentDueDay)
+        case 190 => _root_.scalapb.descriptors.PBoolean(paymentDueNextBusinessDay)
+        case 200 => _root_.scalapb.descriptors.PInt(statementDay)
+        case 210 => _root_.scalapb.descriptors.PInt(statementOffsetDays)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -414,6 +500,10 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     var __version: _root_.scala.Long = 0L
     var __allocatedMinor: _root_.scala.Long = 0L
     var __availableMinor: _root_.scala.Long = 0L
+    var __paymentDueDay: _root_.scala.Int = 0
+    var __paymentDueNextBusinessDay: _root_.scala.Boolean = false
+    var __statementDay: _root_.scala.Int = 0
+    var __statementOffsetDays: _root_.scala.Int = 0
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -454,6 +544,14 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
           __allocatedMinor = _input__.readInt64()
         case 1360 =>
           __availableMinor = _input__.readInt64()
+        case 1440 =>
+          __paymentDueDay = _input__.readInt32()
+        case 1520 =>
+          __paymentDueNextBusinessDay = _input__.readBool()
+        case 1600 =>
+          __statementDay = _input__.readInt32()
+        case 1680 =>
+          __statementOffsetDays = _input__.readInt32()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -479,6 +577,10 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
         version = __version,
         allocatedMinor = __allocatedMinor,
         availableMinor = __availableMinor,
+        paymentDueDay = __paymentDueDay,
+        paymentDueNextBusinessDay = __paymentDueNextBusinessDay,
+        statementDay = __statementDay,
+        statementOffsetDays = __statementOffsetDays,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -502,7 +604,11 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
         canManage = __fieldsMap.get(scalaDescriptor.findFieldByNumber(140).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         version = __fieldsMap.get(scalaDescriptor.findFieldByNumber(150).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         allocatedMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(160).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
-        availableMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(170).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        availableMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(170).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        paymentDueDay = __fieldsMap.get(scalaDescriptor.findFieldByNumber(180).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        paymentDueNextBusinessDay = __fieldsMap.get(scalaDescriptor.findFieldByNumber(190).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
+        statementDay = __fieldsMap.get(scalaDescriptor.findFieldByNumber(200).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        statementOffsetDays = __fieldsMap.get(scalaDescriptor.findFieldByNumber(210).get).map(_.as[_root_.scala.Int]).getOrElse(0)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -533,7 +639,11 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     canManage = false,
     version = 0L,
     allocatedMinor = 0L,
-    availableMinor = 0L
+    availableMinor = 0L,
+    paymentDueDay = 0,
+    paymentDueNextBusinessDay = false,
+    statementDay = 0,
+    statementOffsetDays = 0
   )
   implicit class AccountLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.Account]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.Account](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -553,6 +663,10 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     def version: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.version)((c_, f_) => c_.copy(version = f_))
     def allocatedMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.allocatedMinor)((c_, f_) => c_.copy(allocatedMinor = f_))
     def availableMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.availableMinor)((c_, f_) => c_.copy(availableMinor = f_))
+    def paymentDueDay: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.paymentDueDay)((c_, f_) => c_.copy(paymentDueDay = f_))
+    def paymentDueNextBusinessDay: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.paymentDueNextBusinessDay)((c_, f_) => c_.copy(paymentDueNextBusinessDay = f_))
+    def statementDay: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.statementDay)((c_, f_) => c_.copy(statementDay = f_))
+    def statementOffsetDays: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.statementOffsetDays)((c_, f_) => c_.copy(statementOffsetDays = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val NAME_FIELD_NUMBER = 20
@@ -571,6 +685,10 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
   final val VERSION_FIELD_NUMBER = 150
   final val ALLOCATED_MINOR_FIELD_NUMBER = 160
   final val AVAILABLE_MINOR_FIELD_NUMBER = 170
+  final val PAYMENT_DUE_DAY_FIELD_NUMBER = 180
+  final val PAYMENT_DUE_NEXT_BUSINESS_DAY_FIELD_NUMBER = 190
+  final val STATEMENT_DAY_FIELD_NUMBER = 200
+  final val STATEMENT_OFFSET_DAYS_FIELD_NUMBER = 210
   def of(
     id: _root_.scala.Predef.String,
     name: _root_.scala.Predef.String,
@@ -588,7 +706,11 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     canManage: _root_.scala.Boolean,
     version: _root_.scala.Long,
     allocatedMinor: _root_.scala.Long,
-    availableMinor: _root_.scala.Long
+    availableMinor: _root_.scala.Long,
+    paymentDueDay: _root_.scala.Int,
+    paymentDueNextBusinessDay: _root_.scala.Boolean,
+    statementDay: _root_.scala.Int,
+    statementOffsetDays: _root_.scala.Int
   ): _root_.com.huponx.protogen.finance.v1.Account = _root_.com.huponx.protogen.finance.v1.Account(
     id,
     name,
@@ -606,7 +728,11 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     canManage,
     version,
     allocatedMinor,
-    availableMinor
+    availableMinor,
+    paymentDueDay,
+    paymentDueNextBusinessDay,
+    statementDay,
+    statementOffsetDays
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.Account])
 }

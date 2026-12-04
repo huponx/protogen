@@ -51,6 +51,18 @@ pub struct Account {
     pub allocated_minor: i64,
     #[prost(int64, tag="170")]
     pub available_minor: i64,
+    /// Credit card only: the day of the month the payment is due (1..31, 0 = not set), and whether a due date on a day off moves
+    /// to the next working day.
+    #[prost(int32, tag="180")]
+    pub payment_due_day: i32,
+    #[prost(bool, tag="190")]
+    pub payment_due_next_business_day: bool,
+    /// Credit card with a payment due day only: the day of the month the statement closes (1..31, 0 = not set) and how many days the
+    /// bank closes it earlier (negative) or later (positive) than that day, -7..7.
+    #[prost(int32, tag="200")]
+    pub statement_day: i32,
+    #[prost(int32, tag="210")]
+    pub statement_offset_days: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -280,6 +292,199 @@ pub struct BudgetRule {
     #[prost(string, tag="50")]
     pub effective_to: ::prost::alloc::string::String,
 }
+/// A change of the interest rate of a loan from a day on.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RateStep {
+    #[prost(string, tag="10")]
+    pub effective_on: ::prost::alloc::string::String,
+    /// Yearly rate in basis points: 1050 = 10.5%.
+    #[prost(int32, tag="20")]
+    pub rate_bps: i32,
+}
+/// The terms of a loan paid monthly. The schedule is derived from them and the payments; it is only a suggestion for the
+/// payment form (the user can type other amounts).
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct LoanTerms {
+    #[prost(enumeration="LoanMethod", tag="10")]
+    pub method: i32,
+    /// Initial yearly rate in basis points; the later ones are rate_steps.
+    #[prost(int32, tag="20")]
+    pub rate_bps: i32,
+    /// Number of periods, the grace ones included.
+    #[prost(int32, tag="30")]
+    pub term_months: i32,
+    #[prost(string, tag="40")]
+    pub first_due_on: ::prost::alloc::string::String,
+    /// The first periods that pay interest only.
+    #[prost(int32, tag="50")]
+    pub grace_months: i32,
+    /// A fee of every period.
+    #[prost(int64, tag="60")]
+    pub period_fee_minor: i64,
+    /// Fee of a prepayment, in basis points of the principal prepaid.
+    #[prost(int32, tag="70")]
+    pub prepay_fee_bps: i32,
+    /// Move a due date on a weekend or a public holiday to the next working day.
+    #[prost(bool, tag="80")]
+    pub next_business_day: bool,
+    /// A loan that existed before the app: the periods already paid.
+    #[prost(int32, tag="90")]
+    pub paid_periods: i32,
+    /// The default effect of a partial prepayment (never OFFSET for a flat loan).
+    #[prost(enumeration="PrepayEffect", tag="100")]
+    pub prepay_mode: i32,
+    /// The interest of the first period is by the days between the day the money was lent and the first due date.
+    #[prost(bool, tag="110")]
+    pub prorate_first_period: bool,
+    /// The account the payments come from by default.
+    #[prost(string, tag="120")]
+    pub pay_account_id: ::prost::alloc::string::String,
+    /// The rate changes known when the loan is created.
+    #[prost(message, repeated, tag="130")]
+    pub rate_steps: ::prost::alloc::vec::Vec<RateStep>,
+    /// The balance the bank reports (a loan that existed before the app).
+    #[prost(int64, optional, tag="140")]
+    pub opening_remaining_minor: ::core::option::Option<i64>,
+    /// A loan that existed before the app, entered by its original contract: the first paid_periods periods are history
+    /// and the principal of the schedule is the original one. Otherwise only the remaining balance is known and the
+    /// schedule starts now (its periods are numbered from paid_periods + 1).
+    #[prost(bool, tag="150")]
+    pub from_contract: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DebtPeriod {
+    #[prost(int32, tag="10")]
+    pub seq: i32,
+    #[prost(string, tag="20")]
+    pub due_on: ::prost::alloc::string::String,
+    #[prost(int64, tag="30")]
+    pub principal_minor: i64,
+    #[prost(int64, tag="40")]
+    pub interest_minor: i64,
+    #[prost(int64, tag="50")]
+    pub fee_minor: i64,
+    /// principal + interest + fee of the period.
+    #[prost(int64, tag="60")]
+    pub amount_due_minor: i64,
+    #[prost(enumeration="DebtPeriodStatus", tag="70")]
+    pub status: i32,
+    /// The first period not done: the one a payment is for.
+    #[prost(bool, tag="80")]
+    pub due: bool,
+    #[prost(bool, tag="90")]
+    pub overdue: bool,
+    /// A period of the contract that was paid before the app.
+    #[prost(bool, tag="100")]
+    pub historical: bool,
+    #[prost(int64, tag="110")]
+    pub paid_principal_minor: i64,
+}
+/// What it costs to settle a loan today.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PayoffQuote {
+    #[prost(int64, tag="10")]
+    pub principal_minor: i64,
+    #[prost(int64, tag="20")]
+    pub accrued_interest_minor: i64,
+    #[prost(int64, tag="30")]
+    pub prepay_fee_minor: i64,
+    #[prost(int64, tag="40")]
+    pub total_minor: i64,
+    #[prost(string, tag="50")]
+    pub as_of: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct ScheduleTotals {
+    #[prost(int64, tag="10")]
+    pub principal_minor: i64,
+    #[prost(int64, tag="20")]
+    pub interest_minor: i64,
+    #[prost(int64, tag="30")]
+    pub fee_minor: i64,
+    #[prost(int64, tag="40")]
+    pub total_minor: i64,
+}
+/// The next thing to pay of an open debt: a period of its loan, else its due date.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DebtDue {
+    #[prost(string, tag="10")]
+    pub debt_id: ::prost::alloc::string::String,
+    #[prost(enumeration="DebtKind", tag="20")]
+    pub kind: i32,
+    #[prost(string, tag="30")]
+    pub counterparty: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub currency: ::prost::alloc::string::String,
+    #[prost(string, tag="50")]
+    pub due_on: ::prost::alloc::string::String,
+    /// principal + interest + fee of the period, or the outstanding amount of a debt without a loan.
+    #[prost(int64, tag="60")]
+    pub amount_due_minor: i64,
+    /// "5/240" for a loan.
+    #[prost(string, tag="70")]
+    pub period: ::prost::alloc::string::String,
+    #[prost(bool, tag="80")]
+    pub overdue: bool,
+}
+/// The next unpaid period of an active installment plan.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InstallmentDue {
+    #[prost(string, tag="10")]
+    pub plan_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub plan_name: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub account_name: ::prost::alloc::string::String,
+    #[prost(string, tag="50")]
+    pub currency: ::prost::alloc::string::String,
+    #[prost(string, tag="60")]
+    pub due_on: ::prost::alloc::string::String,
+    /// amount due - paid - waived of the period.
+    #[prost(int64, tag="70")]
+    pub remaining_minor: i64,
+    /// "2/6".
+    #[prost(string, tag="80")]
+    pub period: ::prost::alloc::string::String,
+    #[prost(bool, tag="90")]
+    pub overdue: bool,
+}
+/// The next payment of a credit card with a payment due day.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CardDue {
+    #[prost(string, tag="10")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub account_name: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub currency: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub due_on: ::prost::alloc::string::String,
+    /// What the card owes apart from the installments. With a statement day: what the last statement asks, less the payments since
+    /// (spending after the statement is not in it); without one: the whole regular balance.
+    #[prost(int64, tag="50")]
+    pub regular_owed_minor: i64,
+    #[prost(int64, tag="60")]
+    pub installment_owed_minor: i64,
+    /// The date the statement of this payment closed (YYYY-MM-DD); empty when the card has no statement day.
+    #[prost(string, tag="70")]
+    pub statement_on: ::prost::alloc::string::String,
+    /// The due date is past and the statement is not paid in full.
+    #[prost(bool, tag="80")]
+    pub overdue: bool,
+    /// The statement is not closed yet: the amount is what the card owes now, and it can grow until the statement day.
+    #[prost(bool, tag="90")]
+    pub estimated: bool,
+}
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Debt {
@@ -317,6 +522,21 @@ pub struct Debt {
     /// The original principal is principal_minor + paid_before_minor.
     #[prost(int64, tag="160")]
     pub paid_before_minor: i64,
+    /// The loan terms; empty for a debt that is not paid monthly.
+    #[prost(message, optional, tag="170")]
+    pub loan: ::core::option::Option<LoanTerms>,
+    /// GetDebt only, with a loan: the whole schedule.
+    #[prost(message, repeated, tag="180")]
+    pub schedule: ::prost::alloc::vec::Vec<DebtPeriod>,
+    /// The first period not done (a loan, list and get).
+    #[prost(message, optional, tag="190")]
+    pub next_period: ::core::option::Option<DebtPeriod>,
+    /// GetDebt only, with a loan.
+    #[prost(message, optional, tag="200")]
+    pub payoff_quote: ::core::option::Option<PayoffQuote>,
+    /// Move the due date of a debt without a loan to the next working day.
+    #[prost(bool, tag="210")]
+    pub next_business_day: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -351,6 +571,12 @@ pub struct DebtPayment {
     /// The goals whose money this payment uses.
     #[prost(message, repeated, tag="140")]
     pub savings_uses: ::prost::alloc::vec::Vec<SavingsUse>,
+    /// The period of the loan this payment is for.
+    #[prost(int32, optional, tag="150")]
+    pub schedule_seq: ::core::option::Option<i32>,
+    /// How a prepayment was applied; unspecified when there was none.
+    #[prost(enumeration="PrepayEffect", tag="160")]
+    pub prepay_effect: i32,
 }
 // ---- accounts ----
 
@@ -487,6 +713,16 @@ pub struct CreateAccountRequest {
     /// YYYY-MM-DD, the day the account starts to be used; the opening entry is dated with it. Empty = today.
     #[prost(string, tag="110")]
     pub opened_on: ::prost::alloc::string::String,
+    /// Credit card only: the day of the month the payment is due, 1..31 (0 = not set).
+    #[prost(int32, tag="120")]
+    pub payment_due_day: i32,
+    #[prost(bool, tag="130")]
+    pub payment_due_next_business_day: bool,
+    /// Credit card with a payment due day only: the statement day (1..31, 0 = not set) and its offset in days (-7..7).
+    #[prost(int32, tag="140")]
+    pub statement_day: i32,
+    #[prost(int32, tag="150")]
+    pub statement_offset_days: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -512,6 +748,16 @@ pub struct UpdateAccountRequest {
     /// Unspecified = unchanged. Between a credit card and an asset type only while the account is unused.
     #[prost(enumeration="AccountType", tag="60")]
     pub r#type: i32,
+    /// Credit card only. Absent = unchanged; payment_due_day 0 = clear it.
+    #[prost(int32, optional, tag="70")]
+    pub payment_due_day: ::core::option::Option<i32>,
+    #[prost(bool, optional, tag="80")]
+    pub payment_due_next_business_day: ::core::option::Option<bool>,
+    /// Credit card only. Absent = unchanged; statement_day 0 = clear it (and the offset).
+    #[prost(int32, optional, tag="90")]
+    pub statement_day: ::core::option::Option<i32>,
+    #[prost(int32, optional, tag="100")]
+    pub statement_offset_days: ::core::option::Option<i32>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1443,6 +1689,13 @@ pub struct CreateDebtRequest {
     /// Only with existing: the principal already paid back before the app (principal_minor is still what REMAINS).
     #[prost(int64, tag="120")]
     pub paid_before_minor: i64,
+    /// A loan paid monthly (not with schedule). With existing: principal_minor is what remains, paid_before_minor what was
+    /// paid, and the principal of the contract is their sum.
+    #[prost(message, optional, tag="130")]
+    pub loan: ::core::option::Option<LoanTerms>,
+    /// For a debt without a loan: move due_on to the next working day.
+    #[prost(bool, tag="140")]
+    pub next_business_day: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1459,6 +1712,8 @@ pub struct CreateDebtResponse {
     pub debt: ::core::option::Option<Debt>,
     #[prost(bool, tag="20")]
     pub replayed: bool,
+    #[prost(bool, tag="30")]
+    pub calendar_incomplete: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1475,12 +1730,127 @@ pub struct UpdateDebtRequest {
     pub due_on: ::prost::alloc::string::String,
     #[prost(string, tag="60")]
     pub note: ::prost::alloc::string::String,
+    /// Absent: unchanged. Applies to the due date (and to the periods of a loan).
+    #[prost(bool, optional, tag="70")]
+    pub next_business_day: ::core::option::Option<bool>,
+    /// Absent: unchanged; empty: no default account.
+    #[prost(string, optional, tag="80")]
+    pub pay_account_id: ::core::option::Option<::prost::alloc::string::String>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct UpdateDebtResponse {
     #[prost(message, optional, tag="10")]
     pub debt: ::core::option::Option<Debt>,
+    #[prost(bool, tag="20")]
+    pub calendar_incomplete: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ConvertDebtToLoanRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub debt_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="30")]
+    pub expected_version: i64,
+    #[prost(string, tag="40")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(message, optional, tag="50")]
+    pub loan: ::core::option::Option<LoanTerms>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ConvertDebtToLoanResponse {
+    #[prost(message, optional, tag="10")]
+    pub debt: ::core::option::Option<Debt>,
+    #[prost(bool, tag="20")]
+    pub replayed: bool,
+    #[prost(bool, tag="30")]
+    pub calendar_incomplete: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RemoveDebtLoanRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub debt_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="30")]
+    pub expected_version: i64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RemoveDebtLoanResponse {
+    #[prost(message, optional, tag="10")]
+    pub debt: ::core::option::Option<Debt>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetDebtRateRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub debt_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="30")]
+    pub expected_version: i64,
+    #[prost(string, tag="40")]
+    pub effective_on: ::prost::alloc::string::String,
+    #[prost(int32, tag="50")]
+    pub rate_bps: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetDebtRateResponse {
+    #[prost(message, optional, tag="10")]
+    pub debt: ::core::option::Option<Debt>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DeleteDebtRateRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub debt_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="30")]
+    pub expected_version: i64,
+    #[prost(string, tag="40")]
+    pub effective_on: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DeleteDebtRateResponse {
+    #[prost(message, optional, tag="10")]
+    pub debt: ::core::option::Option<Debt>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PreviewDebtScheduleRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    /// The principal the schedule starts from: the original one (loan.from_contract) or the amount that remains.
+    #[prost(int64, tag="20")]
+    pub principal_minor: i64,
+    #[prost(string, tag="30")]
+    pub currency: ::prost::alloc::string::String,
+    #[prost(message, optional, tag="40")]
+    pub loan: ::core::option::Option<LoanTerms>,
+    /// The day the money was lent (for the first period by days); empty = today.
+    #[prost(string, tag="50")]
+    pub opened_on: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PreviewDebtScheduleResponse {
+    #[prost(message, repeated, tag="10")]
+    pub periods: ::prost::alloc::vec::Vec<DebtPeriod>,
+    #[prost(message, optional, tag="20")]
+    pub totals: ::core::option::Option<ScheduleTotals>,
+    /// The balance left after the periods already paid (the principal of a loan that is not from its contract).
+    #[prost(int64, tag="30")]
+    pub remaining_minor: i64,
+    #[prost(bool, tag="40")]
+    pub calendar_incomplete: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1543,6 +1913,12 @@ pub struct RecordDebtPaymentRequest {
     /// Optional, debts I owe only: the money of a goal this payment uses.
     #[prost(message, optional, tag="120")]
     pub savings_use: ::core::option::Option<SavingsUseInput>,
+    /// With a loan: the period this payment is for. Absent: spread over the periods not done, the earliest first.
+    #[prost(int32, optional, tag="130")]
+    pub schedule_seq: ::core::option::Option<i32>,
+    /// With a loan: how a prepayment is applied. Absent: the default of the loan.
+    #[prost(enumeration="PrepayEffect", optional, tag="140")]
+    pub prepay_effect: ::core::option::Option<i32>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1737,6 +2113,18 @@ pub struct GetDashboardResponse {
     /// Goals the caller can see whose accounts hold less than the goals claim on them.
     #[prost(int32, tag="220")]
     pub underfunded_goals: i32,
+    /// The next thing to pay of every open debt the caller can see, soonest first (up to 10).
+    #[prost(message, repeated, tag="230")]
+    pub upcoming_debts: ::prost::alloc::vec::Vec<DebtDue>,
+    /// The next open period of every active installment plan the caller can see, soonest first (up to 10).
+    #[prost(message, repeated, tag="240")]
+    pub upcoming_installments: ::prost::alloc::vec::Vec<InstallmentDue>,
+    /// Open installment periods past their due date.
+    #[prost(int32, tag="250")]
+    pub overdue_installments: i32,
+    /// The next payment of every card the caller can see with a payment due day and a regular balance, soonest first (up to 10).
+    #[prost(message, repeated, tag="260")]
+    pub upcoming_cards: ::prost::alloc::vec::Vec<CardDue>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -3512,6 +3900,112 @@ impl DebtStatus {
             "DEBT_STATUS_OVERDUE" => Some(Self::Overdue),
             "DEBT_STATUS_SETTLED" => Some(Self::Settled),
             "DEBT_STATUS_VOIDED" => Some(Self::Voided),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum LoanMethod {
+    Unspecified = 0,
+    /// Equal principal every period, the interest falls with the balance.
+    EqualPrincipal = 1,
+    /// The interest is charged on the original principal every period.
+    Flat = 2,
+    /// Principal + interest are the same every period.
+    Annuity = 3,
+    /// Only the interest, the whole principal in the last period.
+    InterestOnly = 4,
+}
+impl LoanMethod {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            LoanMethod::Unspecified => "LOAN_METHOD_UNSPECIFIED",
+            LoanMethod::EqualPrincipal => "LOAN_METHOD_EQUAL_PRINCIPAL",
+            LoanMethod::Flat => "LOAN_METHOD_FLAT",
+            LoanMethod::Annuity => "LOAN_METHOD_ANNUITY",
+            LoanMethod::InterestOnly => "LOAN_METHOD_INTEREST_ONLY",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "LOAN_METHOD_UNSPECIFIED" => Some(Self::Unspecified),
+            "LOAN_METHOD_EQUAL_PRINCIPAL" => Some(Self::EqualPrincipal),
+            "LOAN_METHOD_FLAT" => Some(Self::Flat),
+            "LOAN_METHOD_ANNUITY" => Some(Self::Annuity),
+            "LOAN_METHOD_INTEREST_ONLY" => Some(Self::InterestOnly),
+            _ => None,
+        }
+    }
+}
+/// What a partial prepayment does to the periods that follow.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum PrepayEffect {
+    Unspecified = 0,
+    /// The new balance is split again over the periods left: every later period pays less principal.
+    Recompute = 1,
+    /// The prepaid amount is taken off the principal of the next periods until it is used up (no principal to pay meanwhile).
+    Offset = 2,
+}
+impl PrepayEffect {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            PrepayEffect::Unspecified => "PREPAY_EFFECT_UNSPECIFIED",
+            PrepayEffect::Recompute => "PREPAY_EFFECT_RECOMPUTE",
+            PrepayEffect::Offset => "PREPAY_EFFECT_OFFSET",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "PREPAY_EFFECT_UNSPECIFIED" => Some(Self::Unspecified),
+            "PREPAY_EFFECT_RECOMPUTE" => Some(Self::Recompute),
+            "PREPAY_EFFECT_OFFSET" => Some(Self::Offset),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum DebtPeriodStatus {
+    Unspecified = 0,
+    Planned = 1,
+    PartiallyPaid = 2,
+    Done = 3,
+    Cancelled = 4,
+}
+impl DebtPeriodStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            DebtPeriodStatus::Unspecified => "DEBT_PERIOD_STATUS_UNSPECIFIED",
+            DebtPeriodStatus::Planned => "DEBT_PERIOD_STATUS_PLANNED",
+            DebtPeriodStatus::PartiallyPaid => "DEBT_PERIOD_STATUS_PARTIALLY_PAID",
+            DebtPeriodStatus::Done => "DEBT_PERIOD_STATUS_DONE",
+            DebtPeriodStatus::Cancelled => "DEBT_PERIOD_STATUS_CANCELLED",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "DEBT_PERIOD_STATUS_UNSPECIFIED" => Some(Self::Unspecified),
+            "DEBT_PERIOD_STATUS_PLANNED" => Some(Self::Planned),
+            "DEBT_PERIOD_STATUS_PARTIALLY_PAID" => Some(Self::PartiallyPaid),
+            "DEBT_PERIOD_STATUS_DONE" => Some(Self::Done),
+            "DEBT_PERIOD_STATUS_CANCELLED" => Some(Self::Cancelled),
             _ => None,
         }
     }
