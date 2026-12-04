@@ -76,6 +76,6 @@ object SavingsPace extends _root_.scalapb.GeneratedEnumCompanion[SavingsPace] {
     case 5 => SAVINGS_PACE_COMPLETED
     case __other => Unrecognized(__other)
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(12)
-  def scalaDescriptor: _root_.scalapb.descriptors.EnumDescriptor = FinanceProto.scalaDescriptor.enums(12)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(15)
+  def scalaDescriptor: _root_.scalapb.descriptors.EnumDescriptor = FinanceProto.scalaDescriptor.enums(15)
 }

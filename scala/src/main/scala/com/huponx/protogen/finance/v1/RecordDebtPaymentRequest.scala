@@ -9,6 +9,10 @@ package com.huponx.protogen.finance.v1
   *   Empty = the default "Loan interest" / "Interest received" category.
   * @param savingsUse
   *   Optional, debts I owe only: the money of a goal this payment uses.
+  * @param scheduleSeq
+  *   With a loan: the period this payment is for. Absent: spread over the periods not done, the earliest first.
+  * @param prepayEffect
+  *   With a loan: how a prepayment is applied. Absent: the default of the loan.
   */
 @SerialVersionUID(0L)
 final case class RecordDebtPaymentRequest(
@@ -24,6 +28,8 @@ final case class RecordDebtPaymentRequest(
     feeCategoryId: _root_.scala.Predef.String = "",
     note: _root_.scala.Predef.String = "",
     savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput] = _root_.scala.None,
+    scheduleSeq: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None,
+    prepayEffect: _root_.scala.Option[com.huponx.protogen.finance.v1.PrepayEffect] = _root_.scala.None,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[RecordDebtPaymentRequest] {
     @transient
@@ -111,6 +117,14 @@ final case class RecordDebtPaymentRequest(
         val __value = savingsUse.get
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       };
+      if (scheduleSeq.isDefined) {
+        val __value = scheduleSeq.get
+        __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(130, __value)
+      };
+      if (prepayEffect.isDefined) {
+        val __value = prepayEffect.get.value
+        __size += _root_.com.google.protobuf.CodedOutputStream.computeEnumSize(140, __value)
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -196,6 +210,14 @@ final case class RecordDebtPaymentRequest(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      scheduleSeq.foreach { __v =>
+        val __m = __v
+        _output__.writeInt32(130, __m)
+      };
+      prepayEffect.foreach { __v =>
+        val __m = __v.value
+        _output__.writeEnum(140, __m)
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): RecordDebtPaymentRequest = copy(workspaceId = __v)
@@ -212,6 +234,12 @@ final case class RecordDebtPaymentRequest(
     def getSavingsUse: com.huponx.protogen.finance.v1.SavingsUseInput = savingsUse.getOrElse(com.huponx.protogen.finance.v1.SavingsUseInput.defaultInstance)
     def clearSavingsUse: RecordDebtPaymentRequest = copy(savingsUse = _root_.scala.None)
     def withSavingsUse(__v: com.huponx.protogen.finance.v1.SavingsUseInput): RecordDebtPaymentRequest = copy(savingsUse = Option(__v))
+    def getScheduleSeq: _root_.scala.Int = scheduleSeq.getOrElse(0)
+    def clearScheduleSeq: RecordDebtPaymentRequest = copy(scheduleSeq = _root_.scala.None)
+    def withScheduleSeq(__v: _root_.scala.Int): RecordDebtPaymentRequest = copy(scheduleSeq = Option(__v))
+    def getPrepayEffect: com.huponx.protogen.finance.v1.PrepayEffect = prepayEffect.getOrElse(com.huponx.protogen.finance.v1.PrepayEffect.PREPAY_EFFECT_UNSPECIFIED)
+    def clearPrepayEffect: RecordDebtPaymentRequest = copy(prepayEffect = _root_.scala.None)
+    def withPrepayEffect(__v: com.huponx.protogen.finance.v1.PrepayEffect): RecordDebtPaymentRequest = copy(prepayEffect = Option(__v))
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -261,6 +289,8 @@ final case class RecordDebtPaymentRequest(
           if (__t != "") __t else null
         }
         case 120 => savingsUse.orNull
+        case 130 => scheduleSeq.orNull
+        case 140 => prepayEffect.map(_.javaValueDescriptor).orNull
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -278,6 +308,8 @@ final case class RecordDebtPaymentRequest(
         case 100 => _root_.scalapb.descriptors.PString(feeCategoryId)
         case 110 => _root_.scalapb.descriptors.PString(note)
         case 120 => savingsUse.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 130 => scheduleSeq.map(_root_.scalapb.descriptors.PInt(_)).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 140 => prepayEffect.map(__e => _root_.scalapb.descriptors.PEnum(__e.scalaValueDescriptor)).getOrElse(_root_.scalapb.descriptors.PEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -300,6 +332,8 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     var __feeCategoryId: _root_.scala.Predef.String = ""
     var __note: _root_.scala.Predef.String = ""
     var __savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput] = _root_.scala.None
+    var __scheduleSeq: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
+    var __prepayEffect: _root_.scala.Option[com.huponx.protogen.finance.v1.PrepayEffect] = _root_.scala.None
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -330,6 +364,10 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
           __note = _input__.readStringRequireUtf8()
         case 962 =>
           __savingsUse = _root_.scala.Option(__savingsUse.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.SavingsUseInput](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 1040 =>
+          __scheduleSeq = _root_.scala.Option(_input__.readInt32())
+        case 1120 =>
+          __prepayEffect = _root_.scala.Option(com.huponx.protogen.finance.v1.PrepayEffect.fromValue(_input__.readEnum()))
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -350,6 +388,8 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
         feeCategoryId = __feeCategoryId,
         note = __note,
         savingsUse = __savingsUse,
+        scheduleSeq = __scheduleSeq,
+        prepayEffect = __prepayEffect,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -368,12 +408,14 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
         interestCategoryId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         feeCategoryId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         note = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        savingsUse = __fieldsMap.get(scalaDescriptor.findFieldByNumber(120).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]])
+        savingsUse = __fieldsMap.get(scalaDescriptor.findFieldByNumber(120).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]]),
+        scheduleSeq = __fieldsMap.get(scalaDescriptor.findFieldByNumber(130).get).flatMap(_.as[_root_.scala.Option[_root_.scala.Int]]),
+        prepayEffect = __fieldsMap.get(scalaDescriptor.findFieldByNumber(140).get).flatMap(_.as[_root_.scala.Option[_root_.scalapb.descriptors.EnumValueDescriptor]]).map(__e => com.huponx.protogen.finance.v1.PrepayEffect.fromValue(__e.number))
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(118)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(118)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(136)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(136)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -382,7 +424,11 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     __out
   }
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
-  def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
+  def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = {
+    (__fieldNumber: @_root_.scala.unchecked) match {
+      case 140 => com.huponx.protogen.finance.v1.PrepayEffect
+    }
+  }
   lazy val defaultInstance = com.huponx.protogen.finance.v1.RecordDebtPaymentRequest(
     workspaceId = "",
     debtId = "",
@@ -395,7 +441,9 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     interestCategoryId = "",
     feeCategoryId = "",
     note = "",
-    savingsUse = _root_.scala.None
+    savingsUse = _root_.scala.None,
+    scheduleSeq = _root_.scala.None,
+    prepayEffect = _root_.scala.None
   )
   implicit class RecordDebtPaymentRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.RecordDebtPaymentRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.RecordDebtPaymentRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
@@ -411,6 +459,10 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     def note: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.note)((c_, f_) => c_.copy(note = f_))
     def savingsUse: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.SavingsUseInput] = field(_.getSavingsUse)((c_, f_) => c_.copy(savingsUse = _root_.scala.Option(f_)))
     def optionalSavingsUse: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]] = field(_.savingsUse)((c_, f_) => c_.copy(savingsUse = f_))
+    def scheduleSeq: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.getScheduleSeq)((c_, f_) => c_.copy(scheduleSeq = _root_.scala.Option(f_)))
+    def optionalScheduleSeq: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Int]] = field(_.scheduleSeq)((c_, f_) => c_.copy(scheduleSeq = f_))
+    def prepayEffect: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.PrepayEffect] = field(_.getPrepayEffect)((c_, f_) => c_.copy(prepayEffect = _root_.scala.Option(f_)))
+    def optionalPrepayEffect: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.PrepayEffect]] = field(_.prepayEffect)((c_, f_) => c_.copy(prepayEffect = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
   final val DEBT_ID_FIELD_NUMBER = 20
@@ -424,6 +476,8 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
   final val FEE_CATEGORY_ID_FIELD_NUMBER = 100
   final val NOTE_FIELD_NUMBER = 110
   final val SAVINGS_USE_FIELD_NUMBER = 120
+  final val SCHEDULE_SEQ_FIELD_NUMBER = 130
+  final val PREPAY_EFFECT_FIELD_NUMBER = 140
   def of(
     workspaceId: _root_.scala.Predef.String,
     debtId: _root_.scala.Predef.String,
@@ -436,7 +490,9 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     interestCategoryId: _root_.scala.Predef.String,
     feeCategoryId: _root_.scala.Predef.String,
     note: _root_.scala.Predef.String,
-    savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput]
+    savingsUse: _root_.scala.Option[com.huponx.protogen.finance.v1.SavingsUseInput],
+    scheduleSeq: _root_.scala.Option[_root_.scala.Int],
+    prepayEffect: _root_.scala.Option[com.huponx.protogen.finance.v1.PrepayEffect]
   ): _root_.com.huponx.protogen.finance.v1.RecordDebtPaymentRequest = _root_.com.huponx.protogen.finance.v1.RecordDebtPaymentRequest(
     workspaceId,
     debtId,
@@ -449,7 +505,9 @@ object RecordDebtPaymentRequest extends scalapb.GeneratedMessageCompanion[com.hu
     interestCategoryId,
     feeCategoryId,
     note,
-    savingsUse
+    savingsUse,
+    scheduleSeq,
+    prepayEffect
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.RecordDebtPaymentRequest])
 }

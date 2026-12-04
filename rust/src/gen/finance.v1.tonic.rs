@@ -1770,6 +1770,135 @@ pub mod finance_service_client {
                 .insert(GrpcMethod::new("finance.v1.FinanceService", "AdjustDebt"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn convert_debt_to_loan(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ConvertDebtToLoanRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ConvertDebtToLoanResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/ConvertDebtToLoan",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("finance.v1.FinanceService", "ConvertDebtToLoan"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn remove_debt_loan(
+            &mut self,
+            request: impl tonic::IntoRequest<super::RemoveDebtLoanRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::RemoveDebtLoanResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/RemoveDebtLoan",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("finance.v1.FinanceService", "RemoveDebtLoan"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn set_debt_rate(
+            &mut self,
+            request: impl tonic::IntoRequest<super::SetDebtRateRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::SetDebtRateResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/SetDebtRate",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("finance.v1.FinanceService", "SetDebtRate"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn delete_debt_rate(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DeleteDebtRateRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteDebtRateResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/DeleteDebtRate",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("finance.v1.FinanceService", "DeleteDebtRate"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn preview_debt_schedule(
+            &mut self,
+            request: impl tonic::IntoRequest<super::PreviewDebtScheduleRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::PreviewDebtScheduleResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/finance.v1.FinanceService/PreviewDebtSchedule",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("finance.v1.FinanceService", "PreviewDebtSchedule"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn create_savings_goal(
             &mut self,
             request: impl tonic::IntoRequest<super::CreateSavingsGoalRequest>,
@@ -2952,6 +3081,41 @@ pub mod finance_service_server {
             request: tonic::Request<super::AdjustDebtRequest>,
         ) -> std::result::Result<
             tonic::Response<super::AdjustDebtResponse>,
+            tonic::Status,
+        >;
+        async fn convert_debt_to_loan(
+            &self,
+            request: tonic::Request<super::ConvertDebtToLoanRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ConvertDebtToLoanResponse>,
+            tonic::Status,
+        >;
+        async fn remove_debt_loan(
+            &self,
+            request: tonic::Request<super::RemoveDebtLoanRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::RemoveDebtLoanResponse>,
+            tonic::Status,
+        >;
+        async fn set_debt_rate(
+            &self,
+            request: tonic::Request<super::SetDebtRateRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::SetDebtRateResponse>,
+            tonic::Status,
+        >;
+        async fn delete_debt_rate(
+            &self,
+            request: tonic::Request<super::DeleteDebtRateRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteDebtRateResponse>,
+            tonic::Status,
+        >;
+        async fn preview_debt_schedule(
+            &self,
+            request: tonic::Request<super::PreviewDebtScheduleRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::PreviewDebtScheduleResponse>,
             tonic::Status,
         >;
         async fn create_savings_goal(
@@ -6193,6 +6357,238 @@ pub mod finance_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = AdjustDebtSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/ConvertDebtToLoan" => {
+                    #[allow(non_camel_case_types)]
+                    struct ConvertDebtToLoanSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::ConvertDebtToLoanRequest>
+                    for ConvertDebtToLoanSvc<T> {
+                        type Response = super::ConvertDebtToLoanResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ConvertDebtToLoanRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::convert_debt_to_loan(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ConvertDebtToLoanSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/RemoveDebtLoan" => {
+                    #[allow(non_camel_case_types)]
+                    struct RemoveDebtLoanSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::RemoveDebtLoanRequest>
+                    for RemoveDebtLoanSvc<T> {
+                        type Response = super::RemoveDebtLoanResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::RemoveDebtLoanRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::remove_debt_loan(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = RemoveDebtLoanSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/SetDebtRate" => {
+                    #[allow(non_camel_case_types)]
+                    struct SetDebtRateSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::SetDebtRateRequest>
+                    for SetDebtRateSvc<T> {
+                        type Response = super::SetDebtRateResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::SetDebtRateRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::set_debt_rate(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SetDebtRateSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/DeleteDebtRate" => {
+                    #[allow(non_camel_case_types)]
+                    struct DeleteDebtRateSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::DeleteDebtRateRequest>
+                    for DeleteDebtRateSvc<T> {
+                        type Response = super::DeleteDebtRateResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::DeleteDebtRateRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::delete_debt_rate(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = DeleteDebtRateSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/finance.v1.FinanceService/PreviewDebtSchedule" => {
+                    #[allow(non_camel_case_types)]
+                    struct PreviewDebtScheduleSvc<T: FinanceService>(pub Arc<T>);
+                    impl<
+                        T: FinanceService,
+                    > tonic::server::UnaryService<super::PreviewDebtScheduleRequest>
+                    for PreviewDebtScheduleSvc<T> {
+                        type Response = super::PreviewDebtScheduleResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::PreviewDebtScheduleRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FinanceService>::preview_debt_schedule(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = PreviewDebtScheduleSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

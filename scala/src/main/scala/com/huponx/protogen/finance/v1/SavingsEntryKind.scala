@@ -71,6 +71,6 @@ object SavingsEntryKind extends _root_.scalapb.GeneratedEnumCompanion[SavingsEnt
     case 4 => SAVINGS_ENTRY_KIND_UNUSE
     case __other => Unrecognized(__other)
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(13)
-  def scalaDescriptor: _root_.scalapb.descriptors.EnumDescriptor = FinanceProto.scalaDescriptor.enums(13)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(16)
+  def scalaDescriptor: _root_.scalapb.descriptors.EnumDescriptor = FinanceProto.scalaDescriptor.enums(16)
 }

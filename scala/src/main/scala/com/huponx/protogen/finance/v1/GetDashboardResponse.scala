@@ -17,6 +17,14 @@ package com.huponx.protogen.finance.v1
   *   Allocated to the savings goals the caller can see, per currency.
   * @param underfundedGoals
   *   Goals the caller can see whose accounts hold less than the goals claim on them.
+  * @param upcomingDebts
+  *   The next thing to pay of every open debt the caller can see, soonest first (up to 10).
+  * @param upcomingInstallments
+  *   The next open period of every active installment plan the caller can see, soonest first (up to 10).
+  * @param overdueInstallments
+  *   Open installment periods past their due date.
+  * @param upcomingCards
+  *   The next payment of every card the caller can see with a payment due day and a regular balance, soonest first (up to 10).
   */
 @SerialVersionUID(0L)
 final case class GetDashboardResponse(
@@ -42,6 +50,10 @@ final case class GetDashboardResponse(
     today: _root_.scala.Predef.String = "",
     savingsTotal: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money] = _root_.scala.Seq.empty,
     underfundedGoals: _root_.scala.Int = 0,
+    upcomingDebts: _root_.scala.Seq[com.huponx.protogen.finance.v1.DebtDue] = _root_.scala.Seq.empty,
+    upcomingInstallments: _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentDue] = _root_.scala.Seq.empty,
+    overdueInstallments: _root_.scala.Int = 0,
+    upcomingCards: _root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue] = _root_.scala.Seq.empty,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[GetDashboardResponse] {
     @transient
@@ -148,6 +160,25 @@ final case class GetDashboardResponse(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(220, __value)
         }
       };
+      upcomingDebts.foreach { __item =>
+        val __value = __item
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      }
+      upcomingInstallments.foreach { __item =>
+        val __value = __item
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      }
+      
+      {
+        val __value = overdueInstallments
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(250, __value)
+        }
+      };
+      upcomingCards.foreach { __item =>
+        val __value = __item
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      }
       __size += unknownFields.serializedSize
       __size
     }
@@ -293,6 +324,30 @@ final case class GetDashboardResponse(
           _output__.writeInt32(220, __v)
         }
       };
+      upcomingDebts.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(230, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
+      upcomingInstallments.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(240, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
+      {
+        val __v = overdueInstallments
+        if (__v != 0) {
+          _output__.writeInt32(250, __v)
+        }
+      };
+      upcomingCards.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(260, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
       unknownFields.writeTo(_output__)
     }
     def clearAssets = copy(assets = _root_.scala.Seq.empty)
@@ -369,6 +424,19 @@ final case class GetDashboardResponse(
     def addAllSavingsTotal(__vs: Iterable[com.huponx.protogen.finance.v1.Money]): GetDashboardResponse = copy(savingsTotal = savingsTotal ++ __vs)
     def withSavingsTotal(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money]): GetDashboardResponse = copy(savingsTotal = __v)
     def withUnderfundedGoals(__v: _root_.scala.Int): GetDashboardResponse = copy(underfundedGoals = __v)
+    def clearUpcomingDebts = copy(upcomingDebts = _root_.scala.Seq.empty)
+    def addUpcomingDebts(__vs: com.huponx.protogen.finance.v1.DebtDue *): GetDashboardResponse = addAllUpcomingDebts(__vs)
+    def addAllUpcomingDebts(__vs: Iterable[com.huponx.protogen.finance.v1.DebtDue]): GetDashboardResponse = copy(upcomingDebts = upcomingDebts ++ __vs)
+    def withUpcomingDebts(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.DebtDue]): GetDashboardResponse = copy(upcomingDebts = __v)
+    def clearUpcomingInstallments = copy(upcomingInstallments = _root_.scala.Seq.empty)
+    def addUpcomingInstallments(__vs: com.huponx.protogen.finance.v1.InstallmentDue *): GetDashboardResponse = addAllUpcomingInstallments(__vs)
+    def addAllUpcomingInstallments(__vs: Iterable[com.huponx.protogen.finance.v1.InstallmentDue]): GetDashboardResponse = copy(upcomingInstallments = upcomingInstallments ++ __vs)
+    def withUpcomingInstallments(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentDue]): GetDashboardResponse = copy(upcomingInstallments = __v)
+    def withOverdueInstallments(__v: _root_.scala.Int): GetDashboardResponse = copy(overdueInstallments = __v)
+    def clearUpcomingCards = copy(upcomingCards = _root_.scala.Seq.empty)
+    def addUpcomingCards(__vs: com.huponx.protogen.finance.v1.CardDue *): GetDashboardResponse = addAllUpcomingCards(__vs)
+    def addAllUpcomingCards(__vs: Iterable[com.huponx.protogen.finance.v1.CardDue]): GetDashboardResponse = copy(upcomingCards = upcomingCards ++ __vs)
+    def withUpcomingCards(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue]): GetDashboardResponse = copy(upcomingCards = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -407,6 +475,13 @@ final case class GetDashboardResponse(
           val __t = underfundedGoals
           if (__t != 0) __t else null
         }
+        case 230 => upcomingDebts
+        case 240 => upcomingInstallments
+        case 250 => {
+          val __t = overdueInstallments
+          if (__t != 0) __t else null
+        }
+        case 260 => upcomingCards
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -434,6 +509,10 @@ final case class GetDashboardResponse(
         case 200 => _root_.scalapb.descriptors.PString(today)
         case 210 => _root_.scalapb.descriptors.PRepeated(savingsTotal.iterator.map(_.toPMessage).toVector)
         case 220 => _root_.scalapb.descriptors.PInt(underfundedGoals)
+        case 230 => _root_.scalapb.descriptors.PRepeated(upcomingDebts.iterator.map(_.toPMessage).toVector)
+        case 240 => _root_.scalapb.descriptors.PRepeated(upcomingInstallments.iterator.map(_.toPMessage).toVector)
+        case 250 => _root_.scalapb.descriptors.PInt(overdueInstallments)
+        case 260 => _root_.scalapb.descriptors.PRepeated(upcomingCards.iterator.map(_.toPMessage).toVector)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -466,6 +545,10 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     var __today: _root_.scala.Predef.String = ""
     val __savingsTotal: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.Money] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.Money]
     var __underfundedGoals: _root_.scala.Int = 0
+    val __upcomingDebts: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.DebtDue] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.DebtDue]
+    val __upcomingInstallments: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.InstallmentDue] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.InstallmentDue]
+    var __overdueInstallments: _root_.scala.Int = 0
+    val __upcomingCards: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.CardDue] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.CardDue]
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -516,6 +599,14 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
           __savingsTotal += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.Money](_input__)
         case 1760 =>
           __underfundedGoals = _input__.readInt32()
+        case 1842 =>
+          __upcomingDebts += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.DebtDue](_input__)
+        case 1922 =>
+          __upcomingInstallments += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.InstallmentDue](_input__)
+        case 2000 =>
+          __overdueInstallments = _input__.readInt32()
+        case 2082 =>
+          __upcomingCards += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.CardDue](_input__)
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -546,6 +637,10 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
         today = __today,
         savingsTotal = __savingsTotal.result(),
         underfundedGoals = __underfundedGoals,
+        upcomingDebts = __upcomingDebts.result(),
+        upcomingInstallments = __upcomingInstallments.result(),
+        overdueInstallments = __overdueInstallments,
+        upcomingCards = __upcomingCards.result(),
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -574,12 +669,16 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
         upcoming = __fieldsMap.get(scalaDescriptor.findFieldByNumber(190).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.Transaction]]).getOrElse(_root_.scala.Seq.empty),
         today = __fieldsMap.get(scalaDescriptor.findFieldByNumber(200).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         savingsTotal = __fieldsMap.get(scalaDescriptor.findFieldByNumber(210).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.Money]]).getOrElse(_root_.scala.Seq.empty),
-        underfundedGoals = __fieldsMap.get(scalaDescriptor.findFieldByNumber(220).get).map(_.as[_root_.scala.Int]).getOrElse(0)
+        underfundedGoals = __fieldsMap.get(scalaDescriptor.findFieldByNumber(220).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        upcomingDebts = __fieldsMap.get(scalaDescriptor.findFieldByNumber(230).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.DebtDue]]).getOrElse(_root_.scala.Seq.empty),
+        upcomingInstallments = __fieldsMap.get(scalaDescriptor.findFieldByNumber(240).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentDue]]).getOrElse(_root_.scala.Seq.empty),
+        overdueInstallments = __fieldsMap.get(scalaDescriptor.findFieldByNumber(250).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        upcomingCards = __fieldsMap.get(scalaDescriptor.findFieldByNumber(260).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue]]).getOrElse(_root_.scala.Seq.empty)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(134)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(134)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(152)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(152)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -601,6 +700,9 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
       case 160 => __out = com.huponx.protogen.finance.v1.PrivateAggregate
       case 190 => __out = com.huponx.protogen.finance.v1.Transaction
       case 210 => __out = com.huponx.protogen.finance.v1.Money
+      case 230 => __out = com.huponx.protogen.finance.v1.DebtDue
+      case 240 => __out = com.huponx.protogen.finance.v1.InstallmentDue
+      case 260 => __out = com.huponx.protogen.finance.v1.CardDue
     }
     __out
   }
@@ -628,7 +730,11 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     upcoming = _root_.scala.Seq.empty,
     today = "",
     savingsTotal = _root_.scala.Seq.empty,
-    underfundedGoals = 0
+    underfundedGoals = 0,
+    upcomingDebts = _root_.scala.Seq.empty,
+    upcomingInstallments = _root_.scala.Seq.empty,
+    overdueInstallments = 0,
+    upcomingCards = _root_.scala.Seq.empty
   )
   implicit class GetDashboardResponseLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.GetDashboardResponse]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.GetDashboardResponse](_l) {
     def assets: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.Money]] = field(_.assets)((c_, f_) => c_.copy(assets = f_))
@@ -655,6 +761,10 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     def today: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.today)((c_, f_) => c_.copy(today = f_))
     def savingsTotal: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.Money]] = field(_.savingsTotal)((c_, f_) => c_.copy(savingsTotal = f_))
     def underfundedGoals: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.underfundedGoals)((c_, f_) => c_.copy(underfundedGoals = f_))
+    def upcomingDebts: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.DebtDue]] = field(_.upcomingDebts)((c_, f_) => c_.copy(upcomingDebts = f_))
+    def upcomingInstallments: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentDue]] = field(_.upcomingInstallments)((c_, f_) => c_.copy(upcomingInstallments = f_))
+    def overdueInstallments: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.overdueInstallments)((c_, f_) => c_.copy(overdueInstallments = f_))
+    def upcomingCards: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue]] = field(_.upcomingCards)((c_, f_) => c_.copy(upcomingCards = f_))
   }
   final val ASSETS_FIELD_NUMBER = 10
   final val LIABILITIES_FIELD_NUMBER = 20
@@ -678,6 +788,10 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
   final val TODAY_FIELD_NUMBER = 200
   final val SAVINGS_TOTAL_FIELD_NUMBER = 210
   final val UNDERFUNDED_GOALS_FIELD_NUMBER = 220
+  final val UPCOMING_DEBTS_FIELD_NUMBER = 230
+  final val UPCOMING_INSTALLMENTS_FIELD_NUMBER = 240
+  final val OVERDUE_INSTALLMENTS_FIELD_NUMBER = 250
+  final val UPCOMING_CARDS_FIELD_NUMBER = 260
   def of(
     assets: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money],
     liabilities: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money],
@@ -700,7 +814,11 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     upcoming: _root_.scala.Seq[com.huponx.protogen.finance.v1.Transaction],
     today: _root_.scala.Predef.String,
     savingsTotal: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money],
-    underfundedGoals: _root_.scala.Int
+    underfundedGoals: _root_.scala.Int,
+    upcomingDebts: _root_.scala.Seq[com.huponx.protogen.finance.v1.DebtDue],
+    upcomingInstallments: _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentDue],
+    overdueInstallments: _root_.scala.Int,
+    upcomingCards: _root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue]
   ): _root_.com.huponx.protogen.finance.v1.GetDashboardResponse = _root_.com.huponx.protogen.finance.v1.GetDashboardResponse(
     assets,
     liabilities,
@@ -723,7 +841,11 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     upcoming,
     today,
     savingsTotal,
-    underfundedGoals
+    underfundedGoals,
+    upcomingDebts,
+    upcomingInstallments,
+    overdueInstallments,
+    upcomingCards
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.GetDashboardResponse])
 }

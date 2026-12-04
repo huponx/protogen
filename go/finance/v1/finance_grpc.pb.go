@@ -84,6 +84,11 @@ const (
 	FinanceService_VoidDebtPayment_FullMethodName              = "/finance.v1.FinanceService/VoidDebtPayment"
 	FinanceService_UndoVoidDebtPayment_FullMethodName          = "/finance.v1.FinanceService/UndoVoidDebtPayment"
 	FinanceService_AdjustDebt_FullMethodName                   = "/finance.v1.FinanceService/AdjustDebt"
+	FinanceService_ConvertDebtToLoan_FullMethodName            = "/finance.v1.FinanceService/ConvertDebtToLoan"
+	FinanceService_RemoveDebtLoan_FullMethodName               = "/finance.v1.FinanceService/RemoveDebtLoan"
+	FinanceService_SetDebtRate_FullMethodName                  = "/finance.v1.FinanceService/SetDebtRate"
+	FinanceService_DeleteDebtRate_FullMethodName               = "/finance.v1.FinanceService/DeleteDebtRate"
+	FinanceService_PreviewDebtSchedule_FullMethodName          = "/finance.v1.FinanceService/PreviewDebtSchedule"
 	FinanceService_CreateSavingsGoal_FullMethodName            = "/finance.v1.FinanceService/CreateSavingsGoal"
 	FinanceService_UpdateSavingsGoal_FullMethodName            = "/finance.v1.FinanceService/UpdateSavingsGoal"
 	FinanceService_SetSavingsGoalAccess_FullMethodName         = "/finance.v1.FinanceService/SetSavingsGoalAccess"
@@ -266,6 +271,16 @@ type FinanceServiceClient interface {
 	UndoVoidDebtPayment(ctx context.Context, in *UndoVoidDebtPaymentRequest, opts ...grpc.CallOption) (*UndoVoidDebtPaymentResponse, error)
 	// AdjustDebt adjusts the outstanding principal with a required reason, no cash movement. Needs idempotency_key. Permission: finance:ledger:write.
 	AdjustDebt(ctx context.Context, in *AdjustDebtRequest, opts ...grpc.CallOption) (*AdjustDebtResponse, error)
+	// ConvertDebtToLoan turns a debt into a loan paid monthly; its earlier payments stay as history. Needs expected_version and idempotency_key. Permission: finance:ledger:write.
+	ConvertDebtToLoan(ctx context.Context, in *ConvertDebtToLoanRequest, opts ...grpc.CallOption) (*ConvertDebtToLoanResponse, error)
+	// RemoveDebtLoan drops the loan terms of a debt and its generated schedule; every payment is kept. Needs expected_version. Permission: finance:ledger:write.
+	RemoveDebtLoan(ctx context.Context, in *RemoveDebtLoanRequest, opts ...grpc.CallOption) (*RemoveDebtLoanResponse, error)
+	// SetDebtRate adds (or changes the one of the same day) a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+	SetDebtRate(ctx context.Context, in *SetDebtRateRequest, opts ...grpc.CallOption) (*SetDebtRateResponse, error)
+	// DeleteDebtRate removes a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+	DeleteDebtRate(ctx context.Context, in *DeleteDebtRateRequest, opts ...grpc.CallOption) (*DeleteDebtRateResponse, error)
+	// PreviewDebtSchedule computes the schedule of loan terms without saving anything. Permission: finance:ledger:read.
+	PreviewDebtSchedule(ctx context.Context, in *PreviewDebtScheduleRequest, opts ...grpc.CallOption) (*PreviewDebtScheduleResponse, error)
 	// CreateSavingsGoal creates a savings goal. A goal is not an account: it holds allocations of money that sits in real accounts. Needs idempotency_key. Permission: finance:ledger:write.
 	CreateSavingsGoal(ctx context.Context, in *CreateSavingsGoalRequest, opts ...grpc.CallOption) (*CreateSavingsGoalResponse, error)
 	// UpdateSavingsGoal changes the name, note, target, target date, monthly amount or reminder day. Needs expected_version. Permission: finance:ledger:write.
@@ -987,6 +1002,56 @@ func (c *financeServiceClient) AdjustDebt(ctx context.Context, in *AdjustDebtReq
 	return out, nil
 }
 
+func (c *financeServiceClient) ConvertDebtToLoan(ctx context.Context, in *ConvertDebtToLoanRequest, opts ...grpc.CallOption) (*ConvertDebtToLoanResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConvertDebtToLoanResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ConvertDebtToLoan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) RemoveDebtLoan(ctx context.Context, in *RemoveDebtLoanRequest, opts ...grpc.CallOption) (*RemoveDebtLoanResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveDebtLoanResponse)
+	err := c.cc.Invoke(ctx, FinanceService_RemoveDebtLoan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) SetDebtRate(ctx context.Context, in *SetDebtRateRequest, opts ...grpc.CallOption) (*SetDebtRateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetDebtRateResponse)
+	err := c.cc.Invoke(ctx, FinanceService_SetDebtRate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) DeleteDebtRate(ctx context.Context, in *DeleteDebtRateRequest, opts ...grpc.CallOption) (*DeleteDebtRateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteDebtRateResponse)
+	err := c.cc.Invoke(ctx, FinanceService_DeleteDebtRate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) PreviewDebtSchedule(ctx context.Context, in *PreviewDebtScheduleRequest, opts ...grpc.CallOption) (*PreviewDebtScheduleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PreviewDebtScheduleResponse)
+	err := c.cc.Invoke(ctx, FinanceService_PreviewDebtSchedule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *financeServiceClient) CreateSavingsGoal(ctx context.Context, in *CreateSavingsGoalRequest, opts ...grpc.CallOption) (*CreateSavingsGoalResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateSavingsGoalResponse)
@@ -1401,6 +1466,16 @@ type FinanceServiceServer interface {
 	UndoVoidDebtPayment(context.Context, *UndoVoidDebtPaymentRequest) (*UndoVoidDebtPaymentResponse, error)
 	// AdjustDebt adjusts the outstanding principal with a required reason, no cash movement. Needs idempotency_key. Permission: finance:ledger:write.
 	AdjustDebt(context.Context, *AdjustDebtRequest) (*AdjustDebtResponse, error)
+	// ConvertDebtToLoan turns a debt into a loan paid monthly; its earlier payments stay as history. Needs expected_version and idempotency_key. Permission: finance:ledger:write.
+	ConvertDebtToLoan(context.Context, *ConvertDebtToLoanRequest) (*ConvertDebtToLoanResponse, error)
+	// RemoveDebtLoan drops the loan terms of a debt and its generated schedule; every payment is kept. Needs expected_version. Permission: finance:ledger:write.
+	RemoveDebtLoan(context.Context, *RemoveDebtLoanRequest) (*RemoveDebtLoanResponse, error)
+	// SetDebtRate adds (or changes the one of the same day) a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+	SetDebtRate(context.Context, *SetDebtRateRequest) (*SetDebtRateResponse, error)
+	// DeleteDebtRate removes a rate change of a loan; the periods not paid yet are recomputed. Permission: finance:ledger:write.
+	DeleteDebtRate(context.Context, *DeleteDebtRateRequest) (*DeleteDebtRateResponse, error)
+	// PreviewDebtSchedule computes the schedule of loan terms without saving anything. Permission: finance:ledger:read.
+	PreviewDebtSchedule(context.Context, *PreviewDebtScheduleRequest) (*PreviewDebtScheduleResponse, error)
 	// CreateSavingsGoal creates a savings goal. A goal is not an account: it holds allocations of money that sits in real accounts. Needs idempotency_key. Permission: finance:ledger:write.
 	CreateSavingsGoal(context.Context, *CreateSavingsGoalRequest) (*CreateSavingsGoalResponse, error)
 	// UpdateSavingsGoal changes the name, note, target, target date, monthly amount or reminder day. Needs expected_version. Permission: finance:ledger:write.
@@ -1657,6 +1732,21 @@ func (UnimplementedFinanceServiceServer) UndoVoidDebtPayment(context.Context, *U
 }
 func (UnimplementedFinanceServiceServer) AdjustDebt(context.Context, *AdjustDebtRequest) (*AdjustDebtResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AdjustDebt not implemented")
+}
+func (UnimplementedFinanceServiceServer) ConvertDebtToLoan(context.Context, *ConvertDebtToLoanRequest) (*ConvertDebtToLoanResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ConvertDebtToLoan not implemented")
+}
+func (UnimplementedFinanceServiceServer) RemoveDebtLoan(context.Context, *RemoveDebtLoanRequest) (*RemoveDebtLoanResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveDebtLoan not implemented")
+}
+func (UnimplementedFinanceServiceServer) SetDebtRate(context.Context, *SetDebtRateRequest) (*SetDebtRateResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetDebtRate not implemented")
+}
+func (UnimplementedFinanceServiceServer) DeleteDebtRate(context.Context, *DeleteDebtRateRequest) (*DeleteDebtRateResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteDebtRate not implemented")
+}
+func (UnimplementedFinanceServiceServer) PreviewDebtSchedule(context.Context, *PreviewDebtScheduleRequest) (*PreviewDebtScheduleResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PreviewDebtSchedule not implemented")
 }
 func (UnimplementedFinanceServiceServer) CreateSavingsGoal(context.Context, *CreateSavingsGoalRequest) (*CreateSavingsGoalResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateSavingsGoal not implemented")
@@ -2920,6 +3010,96 @@ func _FinanceService_AdjustDebt_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FinanceService_ConvertDebtToLoan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConvertDebtToLoanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ConvertDebtToLoan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ConvertDebtToLoan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ConvertDebtToLoan(ctx, req.(*ConvertDebtToLoanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_RemoveDebtLoan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveDebtLoanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).RemoveDebtLoan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_RemoveDebtLoan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).RemoveDebtLoan(ctx, req.(*RemoveDebtLoanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_SetDebtRate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetDebtRateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).SetDebtRate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_SetDebtRate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).SetDebtRate(ctx, req.(*SetDebtRateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_DeleteDebtRate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteDebtRateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).DeleteDebtRate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_DeleteDebtRate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).DeleteDebtRate(ctx, req.(*DeleteDebtRateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_PreviewDebtSchedule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewDebtScheduleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).PreviewDebtSchedule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_PreviewDebtSchedule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).PreviewDebtSchedule(ctx, req.(*PreviewDebtScheduleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _FinanceService_CreateSavingsGoal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateSavingsGoalRequest)
 	if err := dec(in); err != nil {
@@ -3650,6 +3830,26 @@ var FinanceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AdjustDebt",
 			Handler:    _FinanceService_AdjustDebt_Handler,
+		},
+		{
+			MethodName: "ConvertDebtToLoan",
+			Handler:    _FinanceService_ConvertDebtToLoan_Handler,
+		},
+		{
+			MethodName: "RemoveDebtLoan",
+			Handler:    _FinanceService_RemoveDebtLoan_Handler,
+		},
+		{
+			MethodName: "SetDebtRate",
+			Handler:    _FinanceService_SetDebtRate_Handler,
+		},
+		{
+			MethodName: "DeleteDebtRate",
+			Handler:    _FinanceService_DeleteDebtRate_Handler,
+		},
+		{
+			MethodName: "PreviewDebtSchedule",
+			Handler:    _FinanceService_PreviewDebtSchedule_Handler,
 		},
 		{
 			MethodName: "CreateSavingsGoal",
