@@ -25,6 +25,11 @@ package com.huponx.protogen.finance.v1
   *   Open installment periods past their due date.
   * @param upcomingCards
   *   The next payment of every card the caller can see with a payment due day and a regular balance, soonest first (up to 10).
+  * @param upcomingDebtsTotal
+  *   How many there are in all behind each of the three lists above (which stop at 10), for a "+N more" line.
+  * @param dueThisMonth
+  *   What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+  *   cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
   */
 @SerialVersionUID(0L)
 final case class GetDashboardResponse(
@@ -54,6 +59,10 @@ final case class GetDashboardResponse(
     upcomingInstallments: _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentDue] = _root_.scala.Seq.empty,
     overdueInstallments: _root_.scala.Int = 0,
     upcomingCards: _root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue] = _root_.scala.Seq.empty,
+    upcomingDebtsTotal: _root_.scala.Int = 0,
+    upcomingInstallmentsTotal: _root_.scala.Int = 0,
+    upcomingCardsTotal: _root_.scala.Int = 0,
+    dueThisMonth: _root_.scala.Seq[com.huponx.protogen.finance.v1.MonthDue] = _root_.scala.Seq.empty,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[GetDashboardResponse] {
     @transient
@@ -176,6 +185,31 @@ final case class GetDashboardResponse(
         }
       };
       upcomingCards.foreach { __item =>
+        val __value = __item
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      }
+      
+      {
+        val __value = upcomingDebtsTotal
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(270, __value)
+        }
+      };
+      
+      {
+        val __value = upcomingInstallmentsTotal
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(280, __value)
+        }
+      };
+      
+      {
+        val __value = upcomingCardsTotal
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(290, __value)
+        }
+      };
+      dueThisMonth.foreach { __item =>
         val __value = __item
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       }
@@ -348,6 +382,30 @@ final case class GetDashboardResponse(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      {
+        val __v = upcomingDebtsTotal
+        if (__v != 0) {
+          _output__.writeInt32(270, __v)
+        }
+      };
+      {
+        val __v = upcomingInstallmentsTotal
+        if (__v != 0) {
+          _output__.writeInt32(280, __v)
+        }
+      };
+      {
+        val __v = upcomingCardsTotal
+        if (__v != 0) {
+          _output__.writeInt32(290, __v)
+        }
+      };
+      dueThisMonth.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(300, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
       unknownFields.writeTo(_output__)
     }
     def clearAssets = copy(assets = _root_.scala.Seq.empty)
@@ -437,6 +495,13 @@ final case class GetDashboardResponse(
     def addUpcomingCards(__vs: com.huponx.protogen.finance.v1.CardDue *): GetDashboardResponse = addAllUpcomingCards(__vs)
     def addAllUpcomingCards(__vs: Iterable[com.huponx.protogen.finance.v1.CardDue]): GetDashboardResponse = copy(upcomingCards = upcomingCards ++ __vs)
     def withUpcomingCards(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue]): GetDashboardResponse = copy(upcomingCards = __v)
+    def withUpcomingDebtsTotal(__v: _root_.scala.Int): GetDashboardResponse = copy(upcomingDebtsTotal = __v)
+    def withUpcomingInstallmentsTotal(__v: _root_.scala.Int): GetDashboardResponse = copy(upcomingInstallmentsTotal = __v)
+    def withUpcomingCardsTotal(__v: _root_.scala.Int): GetDashboardResponse = copy(upcomingCardsTotal = __v)
+    def clearDueThisMonth = copy(dueThisMonth = _root_.scala.Seq.empty)
+    def addDueThisMonth(__vs: com.huponx.protogen.finance.v1.MonthDue *): GetDashboardResponse = addAllDueThisMonth(__vs)
+    def addAllDueThisMonth(__vs: Iterable[com.huponx.protogen.finance.v1.MonthDue]): GetDashboardResponse = copy(dueThisMonth = dueThisMonth ++ __vs)
+    def withDueThisMonth(__v: _root_.scala.Seq[com.huponx.protogen.finance.v1.MonthDue]): GetDashboardResponse = copy(dueThisMonth = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -482,6 +547,19 @@ final case class GetDashboardResponse(
           if (__t != 0) __t else null
         }
         case 260 => upcomingCards
+        case 270 => {
+          val __t = upcomingDebtsTotal
+          if (__t != 0) __t else null
+        }
+        case 280 => {
+          val __t = upcomingInstallmentsTotal
+          if (__t != 0) __t else null
+        }
+        case 290 => {
+          val __t = upcomingCardsTotal
+          if (__t != 0) __t else null
+        }
+        case 300 => dueThisMonth
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -513,6 +591,10 @@ final case class GetDashboardResponse(
         case 240 => _root_.scalapb.descriptors.PRepeated(upcomingInstallments.iterator.map(_.toPMessage).toVector)
         case 250 => _root_.scalapb.descriptors.PInt(overdueInstallments)
         case 260 => _root_.scalapb.descriptors.PRepeated(upcomingCards.iterator.map(_.toPMessage).toVector)
+        case 270 => _root_.scalapb.descriptors.PInt(upcomingDebtsTotal)
+        case 280 => _root_.scalapb.descriptors.PInt(upcomingInstallmentsTotal)
+        case 290 => _root_.scalapb.descriptors.PInt(upcomingCardsTotal)
+        case 300 => _root_.scalapb.descriptors.PRepeated(dueThisMonth.iterator.map(_.toPMessage).toVector)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -549,6 +631,10 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     val __upcomingInstallments: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.InstallmentDue] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.InstallmentDue]
     var __overdueInstallments: _root_.scala.Int = 0
     val __upcomingCards: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.CardDue] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.CardDue]
+    var __upcomingDebtsTotal: _root_.scala.Int = 0
+    var __upcomingInstallmentsTotal: _root_.scala.Int = 0
+    var __upcomingCardsTotal: _root_.scala.Int = 0
+    val __dueThisMonth: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.MonthDue] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.finance.v1.MonthDue]
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -607,6 +693,14 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
           __overdueInstallments = _input__.readInt32()
         case 2082 =>
           __upcomingCards += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.CardDue](_input__)
+        case 2160 =>
+          __upcomingDebtsTotal = _input__.readInt32()
+        case 2240 =>
+          __upcomingInstallmentsTotal = _input__.readInt32()
+        case 2320 =>
+          __upcomingCardsTotal = _input__.readInt32()
+        case 2402 =>
+          __dueThisMonth += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.MonthDue](_input__)
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -641,6 +735,10 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
         upcomingInstallments = __upcomingInstallments.result(),
         overdueInstallments = __overdueInstallments,
         upcomingCards = __upcomingCards.result(),
+        upcomingDebtsTotal = __upcomingDebtsTotal,
+        upcomingInstallmentsTotal = __upcomingInstallmentsTotal,
+        upcomingCardsTotal = __upcomingCardsTotal,
+        dueThisMonth = __dueThisMonth.result(),
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -673,7 +771,11 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
         upcomingDebts = __fieldsMap.get(scalaDescriptor.findFieldByNumber(230).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.DebtDue]]).getOrElse(_root_.scala.Seq.empty),
         upcomingInstallments = __fieldsMap.get(scalaDescriptor.findFieldByNumber(240).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentDue]]).getOrElse(_root_.scala.Seq.empty),
         overdueInstallments = __fieldsMap.get(scalaDescriptor.findFieldByNumber(250).get).map(_.as[_root_.scala.Int]).getOrElse(0),
-        upcomingCards = __fieldsMap.get(scalaDescriptor.findFieldByNumber(260).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue]]).getOrElse(_root_.scala.Seq.empty)
+        upcomingCards = __fieldsMap.get(scalaDescriptor.findFieldByNumber(260).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue]]).getOrElse(_root_.scala.Seq.empty),
+        upcomingDebtsTotal = __fieldsMap.get(scalaDescriptor.findFieldByNumber(270).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        upcomingInstallmentsTotal = __fieldsMap.get(scalaDescriptor.findFieldByNumber(280).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        upcomingCardsTotal = __fieldsMap.get(scalaDescriptor.findFieldByNumber(290).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        dueThisMonth = __fieldsMap.get(scalaDescriptor.findFieldByNumber(300).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.finance.v1.MonthDue]]).getOrElse(_root_.scala.Seq.empty)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -703,6 +805,7 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
       case 230 => __out = com.huponx.protogen.finance.v1.DebtDue
       case 240 => __out = com.huponx.protogen.finance.v1.InstallmentDue
       case 260 => __out = com.huponx.protogen.finance.v1.CardDue
+      case 300 => __out = com.huponx.protogen.finance.v1.MonthDue
     }
     __out
   }
@@ -734,7 +837,11 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     upcomingDebts = _root_.scala.Seq.empty,
     upcomingInstallments = _root_.scala.Seq.empty,
     overdueInstallments = 0,
-    upcomingCards = _root_.scala.Seq.empty
+    upcomingCards = _root_.scala.Seq.empty,
+    upcomingDebtsTotal = 0,
+    upcomingInstallmentsTotal = 0,
+    upcomingCardsTotal = 0,
+    dueThisMonth = _root_.scala.Seq.empty
   )
   implicit class GetDashboardResponseLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.GetDashboardResponse]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.GetDashboardResponse](_l) {
     def assets: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.Money]] = field(_.assets)((c_, f_) => c_.copy(assets = f_))
@@ -765,6 +872,10 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     def upcomingInstallments: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentDue]] = field(_.upcomingInstallments)((c_, f_) => c_.copy(upcomingInstallments = f_))
     def overdueInstallments: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.overdueInstallments)((c_, f_) => c_.copy(overdueInstallments = f_))
     def upcomingCards: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue]] = field(_.upcomingCards)((c_, f_) => c_.copy(upcomingCards = f_))
+    def upcomingDebtsTotal: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.upcomingDebtsTotal)((c_, f_) => c_.copy(upcomingDebtsTotal = f_))
+    def upcomingInstallmentsTotal: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.upcomingInstallmentsTotal)((c_, f_) => c_.copy(upcomingInstallmentsTotal = f_))
+    def upcomingCardsTotal: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.upcomingCardsTotal)((c_, f_) => c_.copy(upcomingCardsTotal = f_))
+    def dueThisMonth: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.finance.v1.MonthDue]] = field(_.dueThisMonth)((c_, f_) => c_.copy(dueThisMonth = f_))
   }
   final val ASSETS_FIELD_NUMBER = 10
   final val LIABILITIES_FIELD_NUMBER = 20
@@ -792,6 +903,10 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
   final val UPCOMING_INSTALLMENTS_FIELD_NUMBER = 240
   final val OVERDUE_INSTALLMENTS_FIELD_NUMBER = 250
   final val UPCOMING_CARDS_FIELD_NUMBER = 260
+  final val UPCOMING_DEBTS_TOTAL_FIELD_NUMBER = 270
+  final val UPCOMING_INSTALLMENTS_TOTAL_FIELD_NUMBER = 280
+  final val UPCOMING_CARDS_TOTAL_FIELD_NUMBER = 290
+  final val DUE_THIS_MONTH_FIELD_NUMBER = 300
   def of(
     assets: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money],
     liabilities: _root_.scala.Seq[com.huponx.protogen.finance.v1.Money],
@@ -818,7 +933,11 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     upcomingDebts: _root_.scala.Seq[com.huponx.protogen.finance.v1.DebtDue],
     upcomingInstallments: _root_.scala.Seq[com.huponx.protogen.finance.v1.InstallmentDue],
     overdueInstallments: _root_.scala.Int,
-    upcomingCards: _root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue]
+    upcomingCards: _root_.scala.Seq[com.huponx.protogen.finance.v1.CardDue],
+    upcomingDebtsTotal: _root_.scala.Int,
+    upcomingInstallmentsTotal: _root_.scala.Int,
+    upcomingCardsTotal: _root_.scala.Int,
+    dueThisMonth: _root_.scala.Seq[com.huponx.protogen.finance.v1.MonthDue]
   ): _root_.com.huponx.protogen.finance.v1.GetDashboardResponse = _root_.com.huponx.protogen.finance.v1.GetDashboardResponse(
     assets,
     liabilities,
@@ -845,7 +964,11 @@ object GetDashboardResponse extends scalapb.GeneratedMessageCompanion[com.huponx
     upcomingDebts,
     upcomingInstallments,
     overdueInstallments,
-    upcomingCards
+    upcomingCards,
+    upcomingDebtsTotal,
+    upcomingInstallmentsTotal,
+    upcomingCardsTotal,
+    dueThisMonth
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.GetDashboardResponse])
 }

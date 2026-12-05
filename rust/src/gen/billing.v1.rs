@@ -113,6 +113,9 @@ pub struct Bill {
     /// For an imported bill, the name of the provider it came from (empty when unknown).
     #[prost(string, tag="320")]
     pub source_label: ::prost::alloc::string::String,
+    /// The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+    #[prost(string, tag="330")]
+    pub default_account_id: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

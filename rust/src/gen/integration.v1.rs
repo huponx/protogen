@@ -33,6 +33,9 @@ pub struct Provider {
     pub tested: bool,
     #[prost(message, optional, tag="80")]
     pub updated_at: ::core::option::Option<::prost_types::Timestamp>,
+    /// What the provider is about (electricity, water, internet...), from its spec; empty when the spec says nothing.
+    #[prost(string, tag="90")]
+    pub category: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -422,6 +425,8 @@ pub struct AdminValidateSpecResponse {
     pub datasets: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
     #[prost(string, repeated, tag="50")]
     pub kinds: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(string, tag="60")]
+    pub category: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
