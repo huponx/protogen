@@ -35,11 +35,14 @@ public final class Permissions {
   static {
     java.lang.String[] descriptorData = {
       "\n\033system/v1/permissions.proto\022\tsystem.v1" +
-      "\032\026authz/v1/options.protoB\216\001Z-github.com/" +
-      "huponx/protogen/system/v1;systemv1\312\363\030[RY" +
-      "R\022system:status:read\242\001BSee the status of" +
-      " the applications (ArgoCD) on the admin " +
-      "home pageb\006proto3"
+      "\032\026authz/v1/options.protoB\207\002Z-github.com/" +
+      "huponx/protogen/system/v1;systemv1\312\363\030\323\001R" +
+      "YR\022system:status:read\242\001BSee the status o" +
+      "f the applications (ArgoCD) on the admin" +
+      " home pageRvR\030system:maintenance:write\242\001" +
+      "YTurn the maintenance mode of the gatewa" +
+      "y on and off (banner and block) from the" +
+      " admin appb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
