@@ -25,6 +25,871 @@ public final class Integration {
     registerAllExtensions(
         (com.google.protobuf.ExtensionRegistryLite) registry);
   }
+  public interface ResetWorkspaceDataRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:integration.v1.ResetWorkspaceDataRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The workspaceId.
+     */
+    java.lang.String getWorkspaceId();
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The bytes for workspaceId.
+     */
+    com.google.protobuf.ByteString
+        getWorkspaceIdBytes();
+  }
+  /**
+   * Protobuf type {@code integration.v1.ResetWorkspaceDataRequest}
+   */
+  public static final class ResetWorkspaceDataRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:integration.v1.ResetWorkspaceDataRequest)
+      ResetWorkspaceDataRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetWorkspaceDataRequest.class.getName());
+    }
+    // Use ResetWorkspaceDataRequest.newBuilder() to construct.
+    private ResetWorkspaceDataRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetWorkspaceDataRequest() {
+      workspaceId_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              integration.v1.Integration.ResetWorkspaceDataRequest.class, integration.v1.Integration.ResetWorkspaceDataRequest.Builder.class);
+    }
+
+    public static final int WORKSPACE_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object workspaceId_ = "";
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The workspaceId.
+     */
+    @java.lang.Override
+    public java.lang.String getWorkspaceId() {
+      java.lang.Object ref = workspaceId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        workspaceId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The bytes for workspaceId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getWorkspaceIdBytes() {
+      java.lang.Object ref = workspaceId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        workspaceId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, workspaceId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, workspaceId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof integration.v1.Integration.ResetWorkspaceDataRequest)) {
+        return super.equals(obj);
+      }
+      integration.v1.Integration.ResetWorkspaceDataRequest other = (integration.v1.Integration.ResetWorkspaceDataRequest) obj;
+
+      if (!getWorkspaceId()
+          .equals(other.getWorkspaceId())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + WORKSPACE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getWorkspaceId().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(integration.v1.Integration.ResetWorkspaceDataRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code integration.v1.ResetWorkspaceDataRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:integration.v1.ResetWorkspaceDataRequest)
+        integration.v1.Integration.ResetWorkspaceDataRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                integration.v1.Integration.ResetWorkspaceDataRequest.class, integration.v1.Integration.ResetWorkspaceDataRequest.Builder.class);
+      }
+
+      // Construct using integration.v1.Integration.ResetWorkspaceDataRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        workspaceId_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public integration.v1.Integration.ResetWorkspaceDataRequest getDefaultInstanceForType() {
+        return integration.v1.Integration.ResetWorkspaceDataRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public integration.v1.Integration.ResetWorkspaceDataRequest build() {
+        integration.v1.Integration.ResetWorkspaceDataRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public integration.v1.Integration.ResetWorkspaceDataRequest buildPartial() {
+        integration.v1.Integration.ResetWorkspaceDataRequest result = new integration.v1.Integration.ResetWorkspaceDataRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(integration.v1.Integration.ResetWorkspaceDataRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.workspaceId_ = workspaceId_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof integration.v1.Integration.ResetWorkspaceDataRequest) {
+          return mergeFrom((integration.v1.Integration.ResetWorkspaceDataRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(integration.v1.Integration.ResetWorkspaceDataRequest other) {
+        if (other == integration.v1.Integration.ResetWorkspaceDataRequest.getDefaultInstance()) return this;
+        if (!other.getWorkspaceId().isEmpty()) {
+          workspaceId_ = other.workspaceId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                workspaceId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object workspaceId_ = "";
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return The workspaceId.
+       */
+      public java.lang.String getWorkspaceId() {
+        java.lang.Object ref = workspaceId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          workspaceId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return The bytes for workspaceId.
+       */
+      public com.google.protobuf.ByteString
+          getWorkspaceIdBytes() {
+        java.lang.Object ref = workspaceId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          workspaceId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @param value The workspaceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWorkspaceId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        workspaceId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearWorkspaceId() {
+        workspaceId_ = getDefaultInstance().getWorkspaceId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @param value The bytes for workspaceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWorkspaceIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        workspaceId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:integration.v1.ResetWorkspaceDataRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:integration.v1.ResetWorkspaceDataRequest)
+    private static final integration.v1.Integration.ResetWorkspaceDataRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new integration.v1.Integration.ResetWorkspaceDataRequest();
+    }
+
+    public static integration.v1.Integration.ResetWorkspaceDataRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetWorkspaceDataRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ResetWorkspaceDataRequest>() {
+      @java.lang.Override
+      public ResetWorkspaceDataRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetWorkspaceDataRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetWorkspaceDataRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public integration.v1.Integration.ResetWorkspaceDataRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ResetWorkspaceDataResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:integration.v1.ResetWorkspaceDataResponse)
+      com.google.protobuf.MessageOrBuilder {
+  }
+  /**
+   * Protobuf type {@code integration.v1.ResetWorkspaceDataResponse}
+   */
+  public static final class ResetWorkspaceDataResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:integration.v1.ResetWorkspaceDataResponse)
+      ResetWorkspaceDataResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetWorkspaceDataResponse.class.getName());
+    }
+    // Use ResetWorkspaceDataResponse.newBuilder() to construct.
+    private ResetWorkspaceDataResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetWorkspaceDataResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              integration.v1.Integration.ResetWorkspaceDataResponse.class, integration.v1.Integration.ResetWorkspaceDataResponse.Builder.class);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof integration.v1.Integration.ResetWorkspaceDataResponse)) {
+        return super.equals(obj);
+      }
+      integration.v1.Integration.ResetWorkspaceDataResponse other = (integration.v1.Integration.ResetWorkspaceDataResponse) obj;
+
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static integration.v1.Integration.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(integration.v1.Integration.ResetWorkspaceDataResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code integration.v1.ResetWorkspaceDataResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:integration.v1.ResetWorkspaceDataResponse)
+        integration.v1.Integration.ResetWorkspaceDataResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                integration.v1.Integration.ResetWorkspaceDataResponse.class, integration.v1.Integration.ResetWorkspaceDataResponse.Builder.class);
+      }
+
+      // Construct using integration.v1.Integration.ResetWorkspaceDataResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return integration.v1.Integration.internal_static_integration_v1_ResetWorkspaceDataResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public integration.v1.Integration.ResetWorkspaceDataResponse getDefaultInstanceForType() {
+        return integration.v1.Integration.ResetWorkspaceDataResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public integration.v1.Integration.ResetWorkspaceDataResponse build() {
+        integration.v1.Integration.ResetWorkspaceDataResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public integration.v1.Integration.ResetWorkspaceDataResponse buildPartial() {
+        integration.v1.Integration.ResetWorkspaceDataResponse result = new integration.v1.Integration.ResetWorkspaceDataResponse(this);
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof integration.v1.Integration.ResetWorkspaceDataResponse) {
+          return mergeFrom((integration.v1.Integration.ResetWorkspaceDataResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(integration.v1.Integration.ResetWorkspaceDataResponse other) {
+        if (other == integration.v1.Integration.ResetWorkspaceDataResponse.getDefaultInstance()) return this;
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:integration.v1.ResetWorkspaceDataResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:integration.v1.ResetWorkspaceDataResponse)
+    private static final integration.v1.Integration.ResetWorkspaceDataResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new integration.v1.Integration.ResetWorkspaceDataResponse();
+    }
+
+    public static integration.v1.Integration.ResetWorkspaceDataResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetWorkspaceDataResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ResetWorkspaceDataResponse>() {
+      @java.lang.Override
+      public ResetWorkspaceDataResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetWorkspaceDataResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetWorkspaceDataResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public integration.v1.Integration.ResetWorkspaceDataResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface ProviderFieldOrBuilder extends
       // @@protoc_insertion_point(interface_extends:integration.v1.ProviderField)
       com.google.protobuf.MessageOrBuilder {
@@ -39341,6 +40206,16 @@ java.lang.String defaultValue) {
   }
 
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_integration_v1_ResetWorkspaceDataRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_integration_v1_ResetWorkspaceDataRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_integration_v1_ResetWorkspaceDataResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_integration_v1_ResetWorkspaceDataResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_integration_v1_ProviderField_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -39571,222 +40446,228 @@ java.lang.String defaultValue) {
     java.lang.String[] descriptorData = {
       "\n integration/v1/integration.proto\022\016inte" +
       "gration.v1\032\026authz/v1/options.proto\032\037goog" +
-      "le/protobuf/timestamp.proto\"k\n\rProviderF" +
-      "ield\022\020\n\003key\030\n \001(\tR\003key\022\024\n\005label\030\024 \001(\tR\005l" +
-      "abel\022\026\n\006secret\030\036 \001(\010R\006secret\022\032\n\010optional" +
-      "\030( \001(\010R\010optional\"\247\002\n\010Provider\022\016\n\002id\030\n \001(" +
-      "\tR\002id\022\022\n\004name\030\024 \001(\tR\004name\022\030\n\007enabled\030\036 \001" +
-      "(\010R\007enabled\022!\n\014spec_version\030( \001(\005R\013specV" +
-      "ersion\0225\n\006fields\0302 \003(\0132\035.integration.v1." +
-      "ProviderFieldR\006fields\022\024\n\005kinds\030< \003(\tR\005ki" +
-      "nds\022\026\n\006tested\030F \001(\010R\006tested\0229\n\nupdated_a" +
-      "t\030P \001(\0132\032.google.protobuf.TimestampR\tupd" +
-      "atedAt\022\032\n\010category\030Z \001(\tR\010category\"\253\001\n\017P" +
-      "roviderVersion\022!\n\014spec_version\030\n \001(\005R\013sp" +
-      "ecVersion\022\033\n\tspec_json\030\024 \001(\tR\010specJson\022\035" +
-      "\n\nchanged_by\030\036 \001(\tR\tchangedBy\0229\n\nchanged" +
-      "_at\030( \001(\0132\032.google.protobuf.TimestampR\tc" +
-      "hangedAt\"\302\006\n\nConnection\022\016\n\002id\030\n \001(\tR\002id\022" +
-      "!\n\014workspace_id\030\024 \001(\tR\013workspaceId\022\031\n\010ow" +
-      "ner_id\030\036 \001(\tR\007ownerId\022\037\n\013provider_id\030( \001" +
-      "(\tR\nproviderId\022#\n\rprovider_name\0302 \001(\tR\014p" +
-      "roviderName\022\024\n\005label\030< \001(\tR\005label\022>\n\006par" +
-      "ams\030F \003(\0132&.integration.v1.Connection.Pa" +
-      "ramsEntryR\006params\022\'\n\017has_credentials\030P \001" +
-      "(\010R\016hasCredentials\022\034\n\tconsumers\030Z \003(\tR\tc" +
-      "onsumers\0224\n\026consumer_settings_json\030d \001(\t" +
-      "R\024consumerSettingsJson\022\026\n\006status\030n \001(\tR\006" +
-      "status\022*\n\021last_error_reason\030x \001(\tR\017lastE" +
-      "rrorReason\0229\n\nlast_ok_at\030\202\001 \001(\0132\032.google" +
-      ".protobuf.TimestampR\010lastOkAt\022=\n\014last_sy" +
-      "nc_at\030\214\001 \001(\0132\032.google.protobuf.Timestamp" +
-      "R\nlastSyncAt\022:\n\ncreated_at\030\226\001 \001(\0132\032.goog" +
-      "le.protobuf.TimestampR\tcreatedAt\022I\n\020chal" +
-      "lenge_inputs\030\240\001 \003(\0132\035.integration.v1.Pro" +
-      "viderFieldR\017challengeInputs\022M\n\024challenge" +
-      "_expires_at\030\252\001 \001(\0132\032.google.protobuf.Tim" +
-      "estampR\022challengeExpiresAt\0329\n\013ParamsEntr" +
-      "y\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005valu" +
-      "e:\0028\001\"\314\002\n\006Record\022\016\n\002id\030\n \001(\tR\002id\022#\n\rconn" +
-      "ection_id\030\024 \001(\tR\014connectionId\022!\n\014workspa" +
-      "ce_id\030\036 \001(\tR\013workspaceId\022\030\n\007dataset\030( \001(" +
-      "\tR\007dataset\022\022\n\004kind\0302 \001(\tR\004kind\022!\n\014extern" +
-      "al_key\030< \001(\tR\013externalKey\022!\n\014payload_jso" +
-      "n\030F \001(\tR\013payloadJson\022;\n\013occurred_at\030P \001(" +
-      "\0132\032.google.protobuf.TimestampR\noccurredA" +
-      "t\0229\n\nupdated_at\030Z \001(\0132\032.google.protobuf." +
-      "TimestampR\tupdatedAt\"\367\001\n\006Change\022\016\n\002id\030\n " +
-      "\001(\003R\002id\022#\n\rconnection_id\030\024 \001(\tR\014connecti" +
-      "onId\022!\n\014workspace_id\030\036 \001(\tR\013workspaceId\022" +
-      "\022\n\004kind\030( \001(\tR\004kind\022\033\n\trecord_id\0302 \001(\tR\010" +
-      "recordId\022\016\n\002op\030< \001(\tR\002op\022\031\n\010owner_id\030F \001" +
-      "(\tR\007ownerId\0229\n\ncreated_at\030P \001(\0132\032.google" +
-      ".protobuf.TimestampR\tcreatedAt\"\026\n\024ListPr" +
-      "ovidersRequest\"O\n\025ListProvidersResponse\022" +
-      "6\n\tproviders\030\n \003(\0132\030.integration.v1.Prov" +
-      "iderR\tproviders\"\317\002\n\027CreateConnectionRequ" +
-      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\037" +
-      "\n\013provider_id\030\024 \001(\tR\nproviderId\022\024\n\005label" +
-      "\030\036 \001(\tR\005label\022K\n\006values\030( \003(\01323.integrat" +
-      "ion.v1.CreateConnectionRequest.ValuesEnt" +
-      "ryR\006values\022\034\n\tconsumers\0302 \003(\tR\tconsumers" +
-      "\0224\n\026consumer_settings_json\030< \001(\tR\024consum" +
-      "erSettingsJson\0329\n\013ValuesEntry\022\020\n\003key\030\001 \001" +
-      "(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"V\n\030Cre" +
-      "ateConnectionResponse\022:\n\nconnection\030\n \001(" +
-      "\0132\032.integration.v1.ConnectionR\nconnectio" +
-      "n\"\341\003\n\027UpdateConnectionRequest\022!\n\014workspa" +
-      "ce_id\030\n \001(\tR\013workspaceId\022#\n\rconnection_i" +
-      "d\030\024 \001(\tR\014connectionId\022\033\n\tset_label\030\036 \001(\010" +
-      "R\010setLabel\022\024\n\005label\030( \001(\tR\005label\022K\n\006valu" +
-      "es\0302 \003(\01323.integration.v1.UpdateConnecti" +
-      "onRequest.ValuesEntryR\006values\022#\n\rset_con" +
-      "sumers\030< \001(\010R\014setConsumers\022\034\n\tconsumers\030" +
-      "F \003(\tR\tconsumers\0222\n\025set_consumer_setting" +
-      "s\030P \001(\010R\023setConsumerSettings\0224\n\026consumer" +
-      "_settings_json\030Z \001(\tR\024consumerSettingsJs" +
-      "on\022\026\n\006action\030d \001(\tR\006action\0329\n\013ValuesEntr" +
-      "y\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005valu" +
-      "e:\0028\001\"V\n\030UpdateConnectionResponse\022:\n\ncon" +
-      "nection\030\n \001(\0132\032.integration.v1.Connectio" +
-      "nR\nconnection\"a\n\027DeleteConnectionRequest" +
-      "\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022#\n\rc" +
-      "onnection_id\030\024 \001(\tR\014connectionId\"\032\n\030Dele" +
-      "teConnectionResponse\";\n\026ListConnectionsR" +
-      "equest\022!\n\014workspace_id\030\n \001(\tR\013workspaceI" +
-      "d\"W\n\027ListConnectionsResponse\022<\n\013connecti" +
-      "ons\030\n \003(\0132\032.integration.v1.ConnectionR\013c" +
-      "onnections\"_\n\025SyncConnectionRequest\022!\n\014w" +
+      "le/protobuf/timestamp.proto\">\n\031ResetWork" +
+      "spaceDataRequest\022!\n\014workspace_id\030\n \001(\tR\013" +
+      "workspaceId\"\034\n\032ResetWorkspaceDataRespons" +
+      "e\"k\n\rProviderField\022\020\n\003key\030\n \001(\tR\003key\022\024\n\005" +
+      "label\030\024 \001(\tR\005label\022\026\n\006secret\030\036 \001(\010R\006secr" +
+      "et\022\032\n\010optional\030( \001(\010R\010optional\"\247\002\n\010Provi" +
+      "der\022\016\n\002id\030\n \001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004name\022" +
+      "\030\n\007enabled\030\036 \001(\010R\007enabled\022!\n\014spec_versio" +
+      "n\030( \001(\005R\013specVersion\0225\n\006fields\0302 \003(\0132\035.i" +
+      "ntegration.v1.ProviderFieldR\006fields\022\024\n\005k" +
+      "inds\030< \003(\tR\005kinds\022\026\n\006tested\030F \001(\010R\006teste" +
+      "d\0229\n\nupdated_at\030P \001(\0132\032.google.protobuf." +
+      "TimestampR\tupdatedAt\022\032\n\010category\030Z \001(\tR\010" +
+      "category\"\253\001\n\017ProviderVersion\022!\n\014spec_ver" +
+      "sion\030\n \001(\005R\013specVersion\022\033\n\tspec_json\030\024 \001" +
+      "(\tR\010specJson\022\035\n\nchanged_by\030\036 \001(\tR\tchange" +
+      "dBy\0229\n\nchanged_at\030( \001(\0132\032.google.protobu" +
+      "f.TimestampR\tchangedAt\"\302\006\n\nConnection\022\016\n" +
+      "\002id\030\n \001(\tR\002id\022!\n\014workspace_id\030\024 \001(\tR\013wor" +
+      "kspaceId\022\031\n\010owner_id\030\036 \001(\tR\007ownerId\022\037\n\013p" +
+      "rovider_id\030( \001(\tR\nproviderId\022#\n\rprovider" +
+      "_name\0302 \001(\tR\014providerName\022\024\n\005label\030< \001(\t" +
+      "R\005label\022>\n\006params\030F \003(\0132&.integration.v1" +
+      ".Connection.ParamsEntryR\006params\022\'\n\017has_c" +
+      "redentials\030P \001(\010R\016hasCredentials\022\034\n\tcons" +
+      "umers\030Z \003(\tR\tconsumers\0224\n\026consumer_setti" +
+      "ngs_json\030d \001(\tR\024consumerSettingsJson\022\026\n\006" +
+      "status\030n \001(\tR\006status\022*\n\021last_error_reaso" +
+      "n\030x \001(\tR\017lastErrorReason\0229\n\nlast_ok_at\030\202" +
+      "\001 \001(\0132\032.google.protobuf.TimestampR\010lastO" +
+      "kAt\022=\n\014last_sync_at\030\214\001 \001(\0132\032.google.prot" +
+      "obuf.TimestampR\nlastSyncAt\022:\n\ncreated_at" +
+      "\030\226\001 \001(\0132\032.google.protobuf.TimestampR\tcre" +
+      "atedAt\022I\n\020challenge_inputs\030\240\001 \003(\0132\035.inte" +
+      "gration.v1.ProviderFieldR\017challengeInput" +
+      "s\022M\n\024challenge_expires_at\030\252\001 \001(\0132\032.googl" +
+      "e.protobuf.TimestampR\022challengeExpiresAt" +
+      "\0329\n\013ParamsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005val" +
+      "ue\030\002 \001(\tR\005value:\0028\001\"\314\002\n\006Record\022\016\n\002id\030\n \001" +
+      "(\tR\002id\022#\n\rconnection_id\030\024 \001(\tR\014connectio" +
+      "nId\022!\n\014workspace_id\030\036 \001(\tR\013workspaceId\022\030" +
+      "\n\007dataset\030( \001(\tR\007dataset\022\022\n\004kind\0302 \001(\tR\004" +
+      "kind\022!\n\014external_key\030< \001(\tR\013externalKey\022" +
+      "!\n\014payload_json\030F \001(\tR\013payloadJson\022;\n\013oc" +
+      "curred_at\030P \001(\0132\032.google.protobuf.Timest" +
+      "ampR\noccurredAt\0229\n\nupdated_at\030Z \001(\0132\032.go" +
+      "ogle.protobuf.TimestampR\tupdatedAt\"\367\001\n\006C" +
+      "hange\022\016\n\002id\030\n \001(\003R\002id\022#\n\rconnection_id\030\024" +
+      " \001(\tR\014connectionId\022!\n\014workspace_id\030\036 \001(\t" +
+      "R\013workspaceId\022\022\n\004kind\030( \001(\tR\004kind\022\033\n\trec" +
+      "ord_id\0302 \001(\tR\010recordId\022\016\n\002op\030< \001(\tR\002op\022\031" +
+      "\n\010owner_id\030F \001(\tR\007ownerId\0229\n\ncreated_at\030" +
+      "P \001(\0132\032.google.protobuf.TimestampR\tcreat" +
+      "edAt\"\026\n\024ListProvidersRequest\"O\n\025ListProv" +
+      "idersResponse\0226\n\tproviders\030\n \003(\0132\030.integ" +
+      "ration.v1.ProviderR\tproviders\"\317\002\n\027Create" +
+      "ConnectionRequest\022!\n\014workspace_id\030\n \001(\tR" +
+      "\013workspaceId\022\037\n\013provider_id\030\024 \001(\tR\nprovi" +
+      "derId\022\024\n\005label\030\036 \001(\tR\005label\022K\n\006values\030( " +
+      "\003(\01323.integration.v1.CreateConnectionReq" +
+      "uest.ValuesEntryR\006values\022\034\n\tconsumers\0302 " +
+      "\003(\tR\tconsumers\0224\n\026consumer_settings_json" +
+      "\030< \001(\tR\024consumerSettingsJson\0329\n\013ValuesEn" +
+      "try\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005va" +
+      "lue:\0028\001\"V\n\030CreateConnectionResponse\022:\n\nc" +
+      "onnection\030\n \001(\0132\032.integration.v1.Connect" +
+      "ionR\nconnection\"\341\003\n\027UpdateConnectionRequ" +
+      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022#" +
+      "\n\rconnection_id\030\024 \001(\tR\014connectionId\022\033\n\ts" +
+      "et_label\030\036 \001(\010R\010setLabel\022\024\n\005label\030( \001(\tR" +
+      "\005label\022K\n\006values\0302 \003(\01323.integration.v1." +
+      "UpdateConnectionRequest.ValuesEntryR\006val" +
+      "ues\022#\n\rset_consumers\030< \001(\010R\014setConsumers" +
+      "\022\034\n\tconsumers\030F \003(\tR\tconsumers\0222\n\025set_co" +
+      "nsumer_settings\030P \001(\010R\023setConsumerSettin" +
+      "gs\0224\n\026consumer_settings_json\030Z \001(\tR\024cons" +
+      "umerSettingsJson\022\026\n\006action\030d \001(\tR\006action" +
+      "\0329\n\013ValuesEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005val" +
+      "ue\030\002 \001(\tR\005value:\0028\001\"V\n\030UpdateConnectionR" +
+      "esponse\022:\n\nconnection\030\n \001(\0132\032.integratio" +
+      "n.v1.ConnectionR\nconnection\"a\n\027DeleteCon" +
+      "nectionRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
+      "rkspaceId\022#\n\rconnection_id\030\024 \001(\tR\014connec" +
+      "tionId\"\032\n\030DeleteConnectionResponse\";\n\026Li" +
+      "stConnectionsRequest\022!\n\014workspace_id\030\n \001" +
+      "(\tR\013workspaceId\"W\n\027ListConnectionsRespon" +
+      "se\022<\n\013connections\030\n \003(\0132\032.integration.v1" +
+      ".ConnectionR\013connections\"_\n\025SyncConnecti" +
+      "onRequest\022!\n\014workspace_id\030\n \001(\tR\013workspa" +
+      "ceId\022#\n\rconnection_id\030\024 \001(\tR\014connectionI" +
+      "d\"T\n\026SyncConnectionResponse\022:\n\nconnectio" +
+      "n\030\n \001(\0132\032.integration.v1.ConnectionR\ncon" +
+      "nection\"\351\001\n\027ResumeConnectionRequest\022!\n\014w" +
       "orkspace_id\030\n \001(\tR\013workspaceId\022#\n\rconnec" +
-      "tion_id\030\024 \001(\tR\014connectionId\"T\n\026SyncConne" +
-      "ctionResponse\022:\n\nconnection\030\n \001(\0132\032.inte" +
-      "gration.v1.ConnectionR\nconnection\"\351\001\n\027Re" +
-      "sumeConnectionRequest\022!\n\014workspace_id\030\n " +
-      "\001(\tR\013workspaceId\022#\n\rconnection_id\030\024 \001(\tR" +
-      "\014connectionId\022K\n\006values\030\036 \003(\01323.integrat" +
-      "ion.v1.ResumeConnectionRequest.ValuesEnt" +
-      "ryR\006values\0329\n\013ValuesEntry\022\020\n\003key\030\001 \001(\tR\003" +
-      "key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\256\001\n\030Resume" +
-      "ConnectionResponse\022:\n\nconnection\030\n \001(\0132\032" +
-      ".integration.v1.ConnectionR\nconnection\022\016" +
-      "\n\002ok\030\024 \001(\010R\002ok\022!\n\014error_reason\030\036 \001(\tR\013er" +
-      "rorReason\022#\n\rerror_message\030( \001(\tR\014errorM" +
-      "essage\"\362\001\n\022ListRecordsRequest\022!\n\014workspa" +
-      "ce_id\030\n \001(\tR\013workspaceId\022#\n\rconnection_i" +
-      "d\030\024 \001(\tR\014connectionId\022\022\n\004kind\030\036 \001(\tR\004kin" +
-      "d\022\022\n\004from\030( \001(\tR\004from\022\016\n\002to\0302 \001(\tR\002to\022 \n" +
-      "\013granularity\030< \001(\tR\013granularity\022\033\n\tpage_" +
-      "size\030F \001(\005R\010pageSize\022\035\n\npage_token\030P \001(\t" +
-      "R\tpageToken\"o\n\023ListRecordsResponse\0220\n\007re" +
-      "cords\030\n \003(\0132\026.integration.v1.RecordR\007rec" +
-      "ords\022&\n\017next_page_token\030\024 \001(\tR\rnextPageT" +
-      "oken\"8\n\023StreamEventsRequest\022!\n\014workspace" +
-      "_id\030\n \001(\tR\013workspaceId\"b\n\024StreamEventsRe" +
-      "sponse\022\024\n\005ready\030\n \001(\010R\005ready\022\034\n\theartbea" +
-      "t\030\024 \001(\010R\theartbeat\022\026\n\006entity\030\036 \001(\tR\006enti" +
-      "ty\"\033\n\031AdminListProvidersRequest\"T\n\032Admin" +
-      "ListProvidersResponse\0226\n\tproviders\030\n \003(\013" +
-      "2\030.integration.v1.ProviderR\tproviders\":\n" +
-      "\027AdminGetProviderRequest\022\037\n\013provider_id\030" +
-      "\n \001(\tR\nproviderId\"\250\001\n\030AdminGetProviderRe" +
+      "tion_id\030\024 \001(\tR\014connectionId\022K\n\006values\030\036 " +
+      "\003(\01323.integration.v1.ResumeConnectionReq" +
+      "uest.ValuesEntryR\006values\0329\n\013ValuesEntry\022" +
+      "\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:" +
+      "\0028\001\"\256\001\n\030ResumeConnectionResponse\022:\n\nconn" +
+      "ection\030\n \001(\0132\032.integration.v1.Connection" +
+      "R\nconnection\022\016\n\002ok\030\024 \001(\010R\002ok\022!\n\014error_re" +
+      "ason\030\036 \001(\tR\013errorReason\022#\n\rerror_message" +
+      "\030( \001(\tR\014errorMessage\"\362\001\n\022ListRecordsRequ" +
+      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022#" +
+      "\n\rconnection_id\030\024 \001(\tR\014connectionId\022\022\n\004k" +
+      "ind\030\036 \001(\tR\004kind\022\022\n\004from\030( \001(\tR\004from\022\016\n\002t" +
+      "o\0302 \001(\tR\002to\022 \n\013granularity\030< \001(\tR\013granul" +
+      "arity\022\033\n\tpage_size\030F \001(\005R\010pageSize\022\035\n\npa" +
+      "ge_token\030P \001(\tR\tpageToken\"o\n\023ListRecords" +
+      "Response\0220\n\007records\030\n \003(\0132\026.integration." +
+      "v1.RecordR\007records\022&\n\017next_page_token\030\024 " +
+      "\001(\tR\rnextPageToken\"8\n\023StreamEventsReques" +
+      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\"b\n\024" +
+      "StreamEventsResponse\022\024\n\005ready\030\n \001(\010R\005rea" +
+      "dy\022\034\n\theartbeat\030\024 \001(\010R\theartbeat\022\026\n\006enti" +
+      "ty\030\036 \001(\tR\006entity\"\033\n\031AdminListProvidersRe" +
+      "quest\"T\n\032AdminListProvidersResponse\0226\n\tp" +
+      "roviders\030\n \003(\0132\030.integration.v1.Provider" +
+      "R\tproviders\":\n\027AdminGetProviderRequest\022\037" +
+      "\n\013provider_id\030\n \001(\tR\nproviderId\"\250\001\n\030Admi" +
+      "nGetProviderResponse\0224\n\010provider\030\n \001(\0132\030" +
+      ".integration.v1.ProviderR\010provider\022\033\n\tsp" +
+      "ec_json\030\024 \001(\tR\010specJson\0229\n\007history\030\036 \003(\013" +
+      "2\037.integration.v1.ProviderVersionR\007histo" +
+      "ry\"\205\001\n\027AdminPutProviderRequest\022\037\n\013provid" +
+      "er_id\030\n \001(\tR\nproviderId\022\022\n\004name\030\024 \001(\tR\004n" +
+      "ame\022\030\n\007enabled\030\036 \001(\010R\007enabled\022\033\n\tspec_js" +
+      "on\030( \001(\tR\010specJson\"P\n\030AdminPutProviderRe" +
       "sponse\0224\n\010provider\030\n \001(\0132\030.integration.v" +
-      "1.ProviderR\010provider\022\033\n\tspec_json\030\024 \001(\tR" +
-      "\010specJson\0229\n\007history\030\036 \003(\0132\037.integration" +
-      ".v1.ProviderVersionR\007history\"\205\001\n\027AdminPu" +
-      "tProviderRequest\022\037\n\013provider_id\030\n \001(\tR\np" +
-      "roviderId\022\022\n\004name\030\024 \001(\tR\004name\022\030\n\007enabled" +
-      "\030\036 \001(\010R\007enabled\022\033\n\tspec_json\030( \001(\tR\010spec" +
-      "Json\"P\n\030AdminPutProviderResponse\0224\n\010prov" +
-      "ider\030\n \001(\0132\030.integration.v1.ProviderR\010pr" +
-      "ovider\"\230\001\n\tTraceStep\022\022\n\004step\030\n \001(\tR\004step" +
-      "\022\022\n\004host\030\024 \001(\tR\004host\022\026\n\006method\030\036 \001(\tR\006me" +
-      "thod\022\026\n\006status\030( \001(\005R\006status\022\022\n\004note\0302 \001" +
-      "(\tR\004note\022\037\n\013duration_ms\030< \001(\003R\ndurationM" +
-      "s\"\373\001\n\030AdminTestProviderRequest\022\037\n\013provid" +
-      "er_id\030\n \001(\tR\nproviderId\022\033\n\tspec_json\030\024 \001" +
-      "(\tR\010specJson\022L\n\006values\030\036 \003(\01324.integrati" +
-      "on.v1.AdminTestProviderRequest.ValuesEnt" +
-      "ryR\006values\022\030\n\007dataset\030( \001(\tR\007dataset\0329\n\013" +
-      "ValuesEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002" +
-      " \001(\tR\005value:\0028\001\"\371\001\n\031AdminTestProviderRes" +
-      "ponse\022\016\n\002ok\030\n \001(\010R\002ok\022!\n\014error_reason\030\024 " +
-      "\001(\tR\013errorReason\022#\n\rerror_message\030\036 \001(\tR" +
-      "\014errorMessage\022/\n\005trace\030( \003(\0132\031.integrati" +
-      "on.v1.TraceStepR\005trace\0220\n\007samples\0302 \003(\0132" +
-      "\026.integration.v1.RecordR\007samples\022!\n\014reco" +
-      "rd_count\030< \001(\005R\013recordCount\"7\n\030AdminVali" +
-      "dateSpecRequest\022\033\n\tspec_json\030\n \001(\tR\010spec" +
-      "Json\"\306\001\n\031AdminValidateSpecResponse\022\016\n\002ok" +
-      "\030\n \001(\010R\002ok\022\024\n\005error\030\024 \001(\tR\005error\0225\n\006fiel" +
-      "ds\030\036 \003(\0132\035.integration.v1.ProviderFieldR" +
-      "\006fields\022\032\n\010datasets\030( \003(\tR\010datasets\022\024\n\005k" +
-      "inds\0302 \003(\tR\005kinds\022\032\n\010category\030< \001(\tR\010cat" +
-      "egory\"a\n\022ListChangesRequest\022\032\n\010consumer\030" +
-      "\n \001(\tR\010consumer\022\031\n\010after_id\030\024 \001(\003R\007after" +
-      "Id\022\024\n\005limit\030\036 \001(\005R\005limit\"\233\001\n\023ListChanges" +
-      "Response\0220\n\007changes\030\n \003(\0132\026.integration." +
-      "v1.ChangeR\007changes\022(\n\020min_available_id\030\024" +
-      " \001(\003R\016minAvailableId\022(\n\020max_available_id" +
-      "\030\036 \001(\003R\016maxAvailableId\"A\n\021GetRecordsRequ" +
-      "est\022\032\n\010consumer\030\n \001(\tR\010consumer\022\020\n\003ids\030\024" +
-      " \003(\tR\003ids\"F\n\022GetRecordsResponse\0220\n\007recor" +
-      "ds\030\n \003(\0132\026.integration.v1.RecordR\007record" +
-      "s2\351\020\n\022IntegrationService\022~\n\rListProvider" +
-      "s\022$.integration.v1.ListProvidersRequest\032" +
-      "%.integration.v1.ListProvidersResponse\" " +
-      "\322\363\030\034R\032integration:connection:use\022\207\001\n\020Cre" +
-      "ateConnection\022\'.integration.v1.CreateCon" +
-      "nectionRequest\032(.integration.v1.CreateCo" +
-      "nnectionResponse\" \322\363\030\034R\032integration:conn" +
-      "ection:use\022\207\001\n\020UpdateConnection\022\'.integr" +
-      "ation.v1.UpdateConnectionRequest\032(.integ" +
-      "ration.v1.UpdateConnectionResponse\" \322\363\030\034" +
-      "R\032integration:connection:use\022\207\001\n\020DeleteC" +
-      "onnection\022\'.integration.v1.DeleteConnect" +
-      "ionRequest\032(.integration.v1.DeleteConnec" +
-      "tionResponse\" \322\363\030\034R\032integration:connecti" +
-      "on:use\022\204\001\n\017ListConnections\022&.integration" +
-      ".v1.ListConnectionsRequest\032\'.integration" +
-      ".v1.ListConnectionsResponse\" \322\363\030\034R\032integ" +
-      "ration:connection:use\022\201\001\n\016SyncConnection" +
-      "\022%.integration.v1.SyncConnectionRequest\032" +
-      "&.integration.v1.SyncConnectionResponse\"" +
-      " \322\363\030\034R\032integration:connection:use\022\207\001\n\020Re" +
-      "sumeConnection\022\'.integration.v1.ResumeCo" +
-      "nnectionRequest\032(.integration.v1.ResumeC" +
-      "onnectionResponse\" \322\363\030\034R\032integration:con" +
-      "nection:use\022x\n\013ListRecords\022\".integration" +
-      ".v1.ListRecordsRequest\032#.integration.v1." +
-      "ListRecordsResponse\" \322\363\030\034R\032integration:c" +
-      "onnection:use\022}\n\014StreamEvents\022#.integrat" +
-      "ion.v1.StreamEventsRequest\032$.integration" +
-      ".v1.StreamEventsResponse\" \322\363\030\034R\032integrat" +
-      "ion:connection:use0\001\022\215\001\n\022AdminListProvid" +
-      "ers\022).integration.v1.AdminListProvidersR" +
-      "equest\032*.integration.v1.AdminListProvide" +
-      "rsResponse\" \322\363\030\034R\032integration:provider:a" +
-      "dmin\022\207\001\n\020AdminGetProvider\022\'.integration." +
-      "v1.AdminGetProviderRequest\032(.integration" +
-      ".v1.AdminGetProviderResponse\" \322\363\030\034R\032inte" +
-      "gration:provider:admin\022\207\001\n\020AdminPutProvi" +
-      "der\022\'.integration.v1.AdminPutProviderReq" +
-      "uest\032(.integration.v1.AdminPutProviderRe" +
-      "sponse\" \322\363\030\034R\032integration:provider:admin" +
-      "\022\212\001\n\021AdminTestProvider\022(.integration.v1." +
-      "AdminTestProviderRequest\032).integration.v" +
-      "1.AdminTestProviderResponse\" \322\363\030\034R\032integ" +
-      "ration:provider:admin\022\212\001\n\021AdminValidateS" +
-      "pec\022(.integration.v1.AdminValidateSpecRe" +
-      "quest\032).integration.v1.AdminValidateSpec" +
-      "Response\" \322\363\030\034R\032integration:provider:adm" +
-      "in\022u\n\013ListChanges\022\".integration.v1.ListC" +
-      "hangesRequest\032#.integration.v1.ListChang" +
-      "esResponse\"\035\322\363\030\031R\027integration:record:rea" +
-      "d\022r\n\nGetRecords\022!.integration.v1.GetReco" +
-      "rdsRequest\032\".integration.v1.GetRecordsRe" +
-      "sponse\"\035\322\363\030\031R\027integration:record:readB9Z" +
-      "7github.com/huponx/protogen/integration/" +
-      "v1;integrationv1b\006proto3"
+      "1.ProviderR\010provider\"\230\001\n\tTraceStep\022\022\n\004st" +
+      "ep\030\n \001(\tR\004step\022\022\n\004host\030\024 \001(\tR\004host\022\026\n\006me" +
+      "thod\030\036 \001(\tR\006method\022\026\n\006status\030( \001(\005R\006stat" +
+      "us\022\022\n\004note\0302 \001(\tR\004note\022\037\n\013duration_ms\030< " +
+      "\001(\003R\ndurationMs\"\373\001\n\030AdminTestProviderReq" +
+      "uest\022\037\n\013provider_id\030\n \001(\tR\nproviderId\022\033\n" +
+      "\tspec_json\030\024 \001(\tR\010specJson\022L\n\006values\030\036 \003" +
+      "(\01324.integration.v1.AdminTestProviderReq" +
+      "uest.ValuesEntryR\006values\022\030\n\007dataset\030( \001(" +
+      "\tR\007dataset\0329\n\013ValuesEntry\022\020\n\003key\030\001 \001(\tR\003" +
+      "key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\371\001\n\031AdminT" +
+      "estProviderResponse\022\016\n\002ok\030\n \001(\010R\002ok\022!\n\014e" +
+      "rror_reason\030\024 \001(\tR\013errorReason\022#\n\rerror_" +
+      "message\030\036 \001(\tR\014errorMessage\022/\n\005trace\030( \003" +
+      "(\0132\031.integration.v1.TraceStepR\005trace\0220\n\007" +
+      "samples\0302 \003(\0132\026.integration.v1.RecordR\007s" +
+      "amples\022!\n\014record_count\030< \001(\005R\013recordCoun" +
+      "t\"7\n\030AdminValidateSpecRequest\022\033\n\tspec_js" +
+      "on\030\n \001(\tR\010specJson\"\306\001\n\031AdminValidateSpec" +
+      "Response\022\016\n\002ok\030\n \001(\010R\002ok\022\024\n\005error\030\024 \001(\tR" +
+      "\005error\0225\n\006fields\030\036 \003(\0132\035.integration.v1." +
+      "ProviderFieldR\006fields\022\032\n\010datasets\030( \003(\tR" +
+      "\010datasets\022\024\n\005kinds\0302 \003(\tR\005kinds\022\032\n\010categ" +
+      "ory\030< \001(\tR\010category\"a\n\022ListChangesReques" +
+      "t\022\032\n\010consumer\030\n \001(\tR\010consumer\022\031\n\010after_i" +
+      "d\030\024 \001(\003R\007afterId\022\024\n\005limit\030\036 \001(\005R\005limit\"\233" +
+      "\001\n\023ListChangesResponse\0220\n\007changes\030\n \003(\0132" +
+      "\026.integration.v1.ChangeR\007changes\022(\n\020min_" +
+      "available_id\030\024 \001(\003R\016minAvailableId\022(\n\020ma" +
+      "x_available_id\030\036 \001(\003R\016maxAvailableId\"A\n\021" +
+      "GetRecordsRequest\022\032\n\010consumer\030\n \001(\tR\010con" +
+      "sumer\022\020\n\003ids\030\024 \003(\tR\003ids\"F\n\022GetRecordsRes" +
+      "ponse\0220\n\007records\030\n \003(\0132\026.integration.v1." +
+      "RecordR\007records2\372\021\n\022IntegrationService\022~" +
+      "\n\rListProviders\022$.integration.v1.ListPro" +
+      "vidersRequest\032%.integration.v1.ListProvi" +
+      "dersResponse\" \322\363\030\034R\032integration:connecti" +
+      "on:use\022\207\001\n\020CreateConnection\022\'.integratio" +
+      "n.v1.CreateConnectionRequest\032(.integrati" +
+      "on.v1.CreateConnectionResponse\" \322\363\030\034R\032in" +
+      "tegration:connection:use\022\207\001\n\020UpdateConne" +
+      "ction\022\'.integration.v1.UpdateConnectionR" +
+      "equest\032(.integration.v1.UpdateConnection" +
+      "Response\" \322\363\030\034R\032integration:connection:u" +
+      "se\022\207\001\n\020DeleteConnection\022\'.integration.v1" +
+      ".DeleteConnectionRequest\032(.integration.v" +
+      "1.DeleteConnectionResponse\" \322\363\030\034R\032integr" +
+      "ation:connection:use\022\204\001\n\017ListConnections" +
+      "\022&.integration.v1.ListConnectionsRequest" +
+      "\032\'.integration.v1.ListConnectionsRespons" +
+      "e\" \322\363\030\034R\032integration:connection:use\022\201\001\n\016" +
+      "SyncConnection\022%.integration.v1.SyncConn" +
+      "ectionRequest\032&.integration.v1.SyncConne" +
+      "ctionResponse\" \322\363\030\034R\032integration:connect" +
+      "ion:use\022\207\001\n\020ResumeConnection\022\'.integrati" +
+      "on.v1.ResumeConnectionRequest\032(.integrat" +
+      "ion.v1.ResumeConnectionResponse\" \322\363\030\034R\032i" +
+      "ntegration:connection:use\022x\n\013ListRecords" +
+      "\022\".integration.v1.ListRecordsRequest\032#.i" +
+      "ntegration.v1.ListRecordsResponse\" \322\363\030\034R" +
+      "\032integration:connection:use\022}\n\014StreamEve" +
+      "nts\022#.integration.v1.StreamEventsRequest" +
+      "\032$.integration.v1.StreamEventsResponse\" " +
+      "\322\363\030\034R\032integration:connection:use0\001\022\215\001\n\022A" +
+      "dminListProviders\022).integration.v1.Admin" +
+      "ListProvidersRequest\032*.integration.v1.Ad" +
+      "minListProvidersResponse\" \322\363\030\034R\032integrat" +
+      "ion:provider:admin\022\207\001\n\020AdminGetProvider\022" +
+      "\'.integration.v1.AdminGetProviderRequest" +
+      "\032(.integration.v1.AdminGetProviderRespon" +
+      "se\" \322\363\030\034R\032integration:provider:admin\022\207\001\n" +
+      "\020AdminPutProvider\022\'.integration.v1.Admin" +
+      "PutProviderRequest\032(.integration.v1.Admi" +
+      "nPutProviderResponse\" \322\363\030\034R\032integration:" +
+      "provider:admin\022\212\001\n\021AdminTestProvider\022(.i" +
+      "ntegration.v1.AdminTestProviderRequest\032)" +
+      ".integration.v1.AdminTestProviderRespons" +
+      "e\" \322\363\030\034R\032integration:provider:admin\022\212\001\n\021" +
+      "AdminValidateSpec\022(.integration.v1.Admin" +
+      "ValidateSpecRequest\032).integration.v1.Adm" +
+      "inValidateSpecResponse\" \322\363\030\034R\032integratio" +
+      "n:provider:admin\022u\n\013ListChanges\022\".integr" +
+      "ation.v1.ListChangesRequest\032#.integratio" +
+      "n.v1.ListChangesResponse\"\035\322\363\030\031R\027integrat" +
+      "ion:record:read\022r\n\nGetRecords\022!.integrat" +
+      "ion.v1.GetRecordsRequest\032\".integration.v" +
+      "1.GetRecordsResponse\"\035\322\363\030\031R\027integration:" +
+      "record:read\022\216\001\n\022ResetWorkspaceData\022).int" +
+      "egration.v1.ResetWorkspaceDataRequest\032*." +
+      "integration.v1.ResetWorkspaceDataRespons" +
+      "e\"!\322\363\030\035R\033integration:workspace:resetB9Z7" +
+      "github.com/huponx/protogen/integration/v" +
+      "1;integrationv1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -39794,26 +40675,38 @@ java.lang.String defaultValue) {
           authz.v1.Options.getDescriptor(),
           com.google.protobuf.TimestampProto.getDescriptor(),
         });
-    internal_static_integration_v1_ProviderField_descriptor =
+    internal_static_integration_v1_ResetWorkspaceDataRequest_descriptor =
       getDescriptor().getMessageTypes().get(0);
+    internal_static_integration_v1_ResetWorkspaceDataRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_integration_v1_ResetWorkspaceDataRequest_descriptor,
+        new java.lang.String[] { "WorkspaceId", });
+    internal_static_integration_v1_ResetWorkspaceDataResponse_descriptor =
+      getDescriptor().getMessageTypes().get(1);
+    internal_static_integration_v1_ResetWorkspaceDataResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_integration_v1_ResetWorkspaceDataResponse_descriptor,
+        new java.lang.String[] { });
+    internal_static_integration_v1_ProviderField_descriptor =
+      getDescriptor().getMessageTypes().get(2);
     internal_static_integration_v1_ProviderField_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ProviderField_descriptor,
         new java.lang.String[] { "Key", "Label", "Secret", "Optional", });
     internal_static_integration_v1_Provider_descriptor =
-      getDescriptor().getMessageTypes().get(1);
+      getDescriptor().getMessageTypes().get(3);
     internal_static_integration_v1_Provider_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_Provider_descriptor,
         new java.lang.String[] { "Id", "Name", "Enabled", "SpecVersion", "Fields", "Kinds", "Tested", "UpdatedAt", "Category", });
     internal_static_integration_v1_ProviderVersion_descriptor =
-      getDescriptor().getMessageTypes().get(2);
+      getDescriptor().getMessageTypes().get(4);
     internal_static_integration_v1_ProviderVersion_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ProviderVersion_descriptor,
         new java.lang.String[] { "SpecVersion", "SpecJson", "ChangedBy", "ChangedAt", });
     internal_static_integration_v1_Connection_descriptor =
-      getDescriptor().getMessageTypes().get(3);
+      getDescriptor().getMessageTypes().get(5);
     internal_static_integration_v1_Connection_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_Connection_descriptor,
@@ -39825,31 +40718,31 @@ java.lang.String defaultValue) {
         internal_static_integration_v1_Connection_ParamsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_integration_v1_Record_descriptor =
-      getDescriptor().getMessageTypes().get(4);
+      getDescriptor().getMessageTypes().get(6);
     internal_static_integration_v1_Record_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_Record_descriptor,
         new java.lang.String[] { "Id", "ConnectionId", "WorkspaceId", "Dataset", "Kind", "ExternalKey", "PayloadJson", "OccurredAt", "UpdatedAt", });
     internal_static_integration_v1_Change_descriptor =
-      getDescriptor().getMessageTypes().get(5);
+      getDescriptor().getMessageTypes().get(7);
     internal_static_integration_v1_Change_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_Change_descriptor,
         new java.lang.String[] { "Id", "ConnectionId", "WorkspaceId", "Kind", "RecordId", "Op", "OwnerId", "CreatedAt", });
     internal_static_integration_v1_ListProvidersRequest_descriptor =
-      getDescriptor().getMessageTypes().get(6);
+      getDescriptor().getMessageTypes().get(8);
     internal_static_integration_v1_ListProvidersRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ListProvidersRequest_descriptor,
         new java.lang.String[] { });
     internal_static_integration_v1_ListProvidersResponse_descriptor =
-      getDescriptor().getMessageTypes().get(7);
+      getDescriptor().getMessageTypes().get(9);
     internal_static_integration_v1_ListProvidersResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ListProvidersResponse_descriptor,
         new java.lang.String[] { "Providers", });
     internal_static_integration_v1_CreateConnectionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(10);
     internal_static_integration_v1_CreateConnectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_CreateConnectionRequest_descriptor,
@@ -39861,13 +40754,13 @@ java.lang.String defaultValue) {
         internal_static_integration_v1_CreateConnectionRequest_ValuesEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_integration_v1_CreateConnectionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(11);
     internal_static_integration_v1_CreateConnectionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_CreateConnectionResponse_descriptor,
         new java.lang.String[] { "Connection", });
     internal_static_integration_v1_UpdateConnectionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(10);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_integration_v1_UpdateConnectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_UpdateConnectionRequest_descriptor,
@@ -39879,49 +40772,49 @@ java.lang.String defaultValue) {
         internal_static_integration_v1_UpdateConnectionRequest_ValuesEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_integration_v1_UpdateConnectionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(11);
+      getDescriptor().getMessageTypes().get(13);
     internal_static_integration_v1_UpdateConnectionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_UpdateConnectionResponse_descriptor,
         new java.lang.String[] { "Connection", });
     internal_static_integration_v1_DeleteConnectionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(12);
+      getDescriptor().getMessageTypes().get(14);
     internal_static_integration_v1_DeleteConnectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_DeleteConnectionRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "ConnectionId", });
     internal_static_integration_v1_DeleteConnectionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(13);
+      getDescriptor().getMessageTypes().get(15);
     internal_static_integration_v1_DeleteConnectionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_DeleteConnectionResponse_descriptor,
         new java.lang.String[] { });
     internal_static_integration_v1_ListConnectionsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_integration_v1_ListConnectionsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ListConnectionsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_integration_v1_ListConnectionsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(15);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_integration_v1_ListConnectionsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ListConnectionsResponse_descriptor,
         new java.lang.String[] { "Connections", });
     internal_static_integration_v1_SyncConnectionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(16);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_integration_v1_SyncConnectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_SyncConnectionRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "ConnectionId", });
     internal_static_integration_v1_SyncConnectionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(17);
+      getDescriptor().getMessageTypes().get(19);
     internal_static_integration_v1_SyncConnectionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_SyncConnectionResponse_descriptor,
         new java.lang.String[] { "Connection", });
     internal_static_integration_v1_ResumeConnectionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(18);
+      getDescriptor().getMessageTypes().get(20);
     internal_static_integration_v1_ResumeConnectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ResumeConnectionRequest_descriptor,
@@ -39933,79 +40826,79 @@ java.lang.String defaultValue) {
         internal_static_integration_v1_ResumeConnectionRequest_ValuesEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_integration_v1_ResumeConnectionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(19);
+      getDescriptor().getMessageTypes().get(21);
     internal_static_integration_v1_ResumeConnectionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ResumeConnectionResponse_descriptor,
         new java.lang.String[] { "Connection", "Ok", "ErrorReason", "ErrorMessage", });
     internal_static_integration_v1_ListRecordsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(20);
+      getDescriptor().getMessageTypes().get(22);
     internal_static_integration_v1_ListRecordsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ListRecordsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "ConnectionId", "Kind", "From", "To", "Granularity", "PageSize", "PageToken", });
     internal_static_integration_v1_ListRecordsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(21);
+      getDescriptor().getMessageTypes().get(23);
     internal_static_integration_v1_ListRecordsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ListRecordsResponse_descriptor,
         new java.lang.String[] { "Records", "NextPageToken", });
     internal_static_integration_v1_StreamEventsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(22);
+      getDescriptor().getMessageTypes().get(24);
     internal_static_integration_v1_StreamEventsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_StreamEventsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_integration_v1_StreamEventsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(23);
+      getDescriptor().getMessageTypes().get(25);
     internal_static_integration_v1_StreamEventsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_StreamEventsResponse_descriptor,
         new java.lang.String[] { "Ready", "Heartbeat", "Entity", });
     internal_static_integration_v1_AdminListProvidersRequest_descriptor =
-      getDescriptor().getMessageTypes().get(24);
+      getDescriptor().getMessageTypes().get(26);
     internal_static_integration_v1_AdminListProvidersRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminListProvidersRequest_descriptor,
         new java.lang.String[] { });
     internal_static_integration_v1_AdminListProvidersResponse_descriptor =
-      getDescriptor().getMessageTypes().get(25);
+      getDescriptor().getMessageTypes().get(27);
     internal_static_integration_v1_AdminListProvidersResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminListProvidersResponse_descriptor,
         new java.lang.String[] { "Providers", });
     internal_static_integration_v1_AdminGetProviderRequest_descriptor =
-      getDescriptor().getMessageTypes().get(26);
+      getDescriptor().getMessageTypes().get(28);
     internal_static_integration_v1_AdminGetProviderRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminGetProviderRequest_descriptor,
         new java.lang.String[] { "ProviderId", });
     internal_static_integration_v1_AdminGetProviderResponse_descriptor =
-      getDescriptor().getMessageTypes().get(27);
+      getDescriptor().getMessageTypes().get(29);
     internal_static_integration_v1_AdminGetProviderResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminGetProviderResponse_descriptor,
         new java.lang.String[] { "Provider", "SpecJson", "History", });
     internal_static_integration_v1_AdminPutProviderRequest_descriptor =
-      getDescriptor().getMessageTypes().get(28);
+      getDescriptor().getMessageTypes().get(30);
     internal_static_integration_v1_AdminPutProviderRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminPutProviderRequest_descriptor,
         new java.lang.String[] { "ProviderId", "Name", "Enabled", "SpecJson", });
     internal_static_integration_v1_AdminPutProviderResponse_descriptor =
-      getDescriptor().getMessageTypes().get(29);
+      getDescriptor().getMessageTypes().get(31);
     internal_static_integration_v1_AdminPutProviderResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminPutProviderResponse_descriptor,
         new java.lang.String[] { "Provider", });
     internal_static_integration_v1_TraceStep_descriptor =
-      getDescriptor().getMessageTypes().get(30);
+      getDescriptor().getMessageTypes().get(32);
     internal_static_integration_v1_TraceStep_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_TraceStep_descriptor,
         new java.lang.String[] { "Step", "Host", "Method", "Status", "Note", "DurationMs", });
     internal_static_integration_v1_AdminTestProviderRequest_descriptor =
-      getDescriptor().getMessageTypes().get(31);
+      getDescriptor().getMessageTypes().get(33);
     internal_static_integration_v1_AdminTestProviderRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminTestProviderRequest_descriptor,
@@ -40017,43 +40910,43 @@ java.lang.String defaultValue) {
         internal_static_integration_v1_AdminTestProviderRequest_ValuesEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_integration_v1_AdminTestProviderResponse_descriptor =
-      getDescriptor().getMessageTypes().get(32);
+      getDescriptor().getMessageTypes().get(34);
     internal_static_integration_v1_AdminTestProviderResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminTestProviderResponse_descriptor,
         new java.lang.String[] { "Ok", "ErrorReason", "ErrorMessage", "Trace", "Samples", "RecordCount", });
     internal_static_integration_v1_AdminValidateSpecRequest_descriptor =
-      getDescriptor().getMessageTypes().get(33);
+      getDescriptor().getMessageTypes().get(35);
     internal_static_integration_v1_AdminValidateSpecRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminValidateSpecRequest_descriptor,
         new java.lang.String[] { "SpecJson", });
     internal_static_integration_v1_AdminValidateSpecResponse_descriptor =
-      getDescriptor().getMessageTypes().get(34);
+      getDescriptor().getMessageTypes().get(36);
     internal_static_integration_v1_AdminValidateSpecResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_AdminValidateSpecResponse_descriptor,
         new java.lang.String[] { "Ok", "Error", "Fields", "Datasets", "Kinds", "Category", });
     internal_static_integration_v1_ListChangesRequest_descriptor =
-      getDescriptor().getMessageTypes().get(35);
+      getDescriptor().getMessageTypes().get(37);
     internal_static_integration_v1_ListChangesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ListChangesRequest_descriptor,
         new java.lang.String[] { "Consumer", "AfterId", "Limit", });
     internal_static_integration_v1_ListChangesResponse_descriptor =
-      getDescriptor().getMessageTypes().get(36);
+      getDescriptor().getMessageTypes().get(38);
     internal_static_integration_v1_ListChangesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ListChangesResponse_descriptor,
         new java.lang.String[] { "Changes", "MinAvailableId", "MaxAvailableId", });
     internal_static_integration_v1_GetRecordsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(37);
+      getDescriptor().getMessageTypes().get(39);
     internal_static_integration_v1_GetRecordsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_GetRecordsRequest_descriptor,
         new java.lang.String[] { "Consumer", "Ids", });
     internal_static_integration_v1_GetRecordsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(38);
+      getDescriptor().getMessageTypes().get(40);
     internal_static_integration_v1_GetRecordsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_GetRecordsResponse_descriptor,

@@ -884,6 +884,95 @@ func (*DeleteWorkspaceResponse) Descriptor() ([]byte, []int) {
 	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{12}
 }
 
+type ResetWorkspaceRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceId string                 `protobuf:"bytes,10,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	// Must be "RESET".
+	Confirm       string `protobuf:"bytes,20,opt,name=confirm,proto3" json:"confirm,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetWorkspaceRequest) Reset() {
+	*x = ResetWorkspaceRequest{}
+	mi := &file_workspace_v1_workspace_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetWorkspaceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetWorkspaceRequest) ProtoMessage() {}
+
+func (x *ResetWorkspaceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_workspace_v1_workspace_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetWorkspaceRequest.ProtoReflect.Descriptor instead.
+func (*ResetWorkspaceRequest) Descriptor() ([]byte, []int) {
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ResetWorkspaceRequest) GetWorkspaceId() string {
+	if x != nil {
+		return x.WorkspaceId
+	}
+	return ""
+}
+
+func (x *ResetWorkspaceRequest) GetConfirm() string {
+	if x != nil {
+		return x.Confirm
+	}
+	return ""
+}
+
+type ResetWorkspaceResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetWorkspaceResponse) Reset() {
+	*x = ResetWorkspaceResponse{}
+	mi := &file_workspace_v1_workspace_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetWorkspaceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetWorkspaceResponse) ProtoMessage() {}
+
+func (x *ResetWorkspaceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_workspace_v1_workspace_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetWorkspaceResponse.ProtoReflect.Descriptor instead.
+func (*ResetWorkspaceResponse) Descriptor() ([]byte, []int) {
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{14}
+}
+
 type ListMembersRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	WorkspaceId   string                 `protobuf:"bytes,10,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
@@ -893,7 +982,7 @@ type ListMembersRequest struct {
 
 func (x *ListMembersRequest) Reset() {
 	*x = ListMembersRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[13]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -905,7 +994,7 @@ func (x *ListMembersRequest) String() string {
 func (*ListMembersRequest) ProtoMessage() {}
 
 func (x *ListMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[13]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -918,7 +1007,7 @@ func (x *ListMembersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMembersRequest.ProtoReflect.Descriptor instead.
 func (*ListMembersRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{13}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListMembersRequest) GetWorkspaceId() string {
@@ -937,7 +1026,7 @@ type ListMembersResponse struct {
 
 func (x *ListMembersResponse) Reset() {
 	*x = ListMembersResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[14]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -949,7 +1038,7 @@ func (x *ListMembersResponse) String() string {
 func (*ListMembersResponse) ProtoMessage() {}
 
 func (x *ListMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[14]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -962,7 +1051,7 @@ func (x *ListMembersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMembersResponse.ProtoReflect.Descriptor instead.
 func (*ListMembersResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{14}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListMembersResponse) GetMembers() []*Member {
@@ -984,7 +1073,7 @@ type UpdateMemberRoleRequest struct {
 
 func (x *UpdateMemberRoleRequest) Reset() {
 	*x = UpdateMemberRoleRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[15]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -996,7 +1085,7 @@ func (x *UpdateMemberRoleRequest) String() string {
 func (*UpdateMemberRoleRequest) ProtoMessage() {}
 
 func (x *UpdateMemberRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[15]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1009,7 +1098,7 @@ func (x *UpdateMemberRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMemberRoleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateMemberRoleRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{15}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UpdateMemberRoleRequest) GetWorkspaceId() string {
@@ -1042,7 +1131,7 @@ type UpdateMemberRoleResponse struct {
 
 func (x *UpdateMemberRoleResponse) Reset() {
 	*x = UpdateMemberRoleResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[16]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1054,7 +1143,7 @@ func (x *UpdateMemberRoleResponse) String() string {
 func (*UpdateMemberRoleResponse) ProtoMessage() {}
 
 func (x *UpdateMemberRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[16]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1067,7 +1156,7 @@ func (x *UpdateMemberRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMemberRoleResponse.ProtoReflect.Descriptor instead.
 func (*UpdateMemberRoleResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{16}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *UpdateMemberRoleResponse) GetMember() *Member {
@@ -1087,7 +1176,7 @@ type TransferOwnershipRequest struct {
 
 func (x *TransferOwnershipRequest) Reset() {
 	*x = TransferOwnershipRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[17]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1099,7 +1188,7 @@ func (x *TransferOwnershipRequest) String() string {
 func (*TransferOwnershipRequest) ProtoMessage() {}
 
 func (x *TransferOwnershipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[17]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1112,7 +1201,7 @@ func (x *TransferOwnershipRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferOwnershipRequest.ProtoReflect.Descriptor instead.
 func (*TransferOwnershipRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{17}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *TransferOwnershipRequest) GetWorkspaceId() string {
@@ -1137,7 +1226,7 @@ type TransferOwnershipResponse struct {
 
 func (x *TransferOwnershipResponse) Reset() {
 	*x = TransferOwnershipResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[18]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1149,7 +1238,7 @@ func (x *TransferOwnershipResponse) String() string {
 func (*TransferOwnershipResponse) ProtoMessage() {}
 
 func (x *TransferOwnershipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[18]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1162,7 +1251,7 @@ func (x *TransferOwnershipResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferOwnershipResponse.ProtoReflect.Descriptor instead.
 func (*TransferOwnershipResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{18}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{20}
 }
 
 type RemoveMemberRequest struct {
@@ -1175,7 +1264,7 @@ type RemoveMemberRequest struct {
 
 func (x *RemoveMemberRequest) Reset() {
 	*x = RemoveMemberRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[19]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1187,7 +1276,7 @@ func (x *RemoveMemberRequest) String() string {
 func (*RemoveMemberRequest) ProtoMessage() {}
 
 func (x *RemoveMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[19]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1200,7 +1289,7 @@ func (x *RemoveMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveMemberRequest.ProtoReflect.Descriptor instead.
 func (*RemoveMemberRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{19}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *RemoveMemberRequest) GetWorkspaceId() string {
@@ -1225,7 +1314,7 @@ type RemoveMemberResponse struct {
 
 func (x *RemoveMemberResponse) Reset() {
 	*x = RemoveMemberResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[20]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1237,7 +1326,7 @@ func (x *RemoveMemberResponse) String() string {
 func (*RemoveMemberResponse) ProtoMessage() {}
 
 func (x *RemoveMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[20]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1250,7 +1339,7 @@ func (x *RemoveMemberResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveMemberResponse.ProtoReflect.Descriptor instead.
 func (*RemoveMemberResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{20}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{22}
 }
 
 type LeaveWorkspaceRequest struct {
@@ -1262,7 +1351,7 @@ type LeaveWorkspaceRequest struct {
 
 func (x *LeaveWorkspaceRequest) Reset() {
 	*x = LeaveWorkspaceRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[21]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1274,7 +1363,7 @@ func (x *LeaveWorkspaceRequest) String() string {
 func (*LeaveWorkspaceRequest) ProtoMessage() {}
 
 func (x *LeaveWorkspaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[21]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1287,7 +1376,7 @@ func (x *LeaveWorkspaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveWorkspaceRequest.ProtoReflect.Descriptor instead.
 func (*LeaveWorkspaceRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{21}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *LeaveWorkspaceRequest) GetWorkspaceId() string {
@@ -1305,7 +1394,7 @@ type LeaveWorkspaceResponse struct {
 
 func (x *LeaveWorkspaceResponse) Reset() {
 	*x = LeaveWorkspaceResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[22]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1317,7 +1406,7 @@ func (x *LeaveWorkspaceResponse) String() string {
 func (*LeaveWorkspaceResponse) ProtoMessage() {}
 
 func (x *LeaveWorkspaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[22]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1330,7 +1419,7 @@ func (x *LeaveWorkspaceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveWorkspaceResponse.ProtoReflect.Descriptor instead.
 func (*LeaveWorkspaceResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{22}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{24}
 }
 
 type CreateInviteRequest struct {
@@ -1346,7 +1435,7 @@ type CreateInviteRequest struct {
 
 func (x *CreateInviteRequest) Reset() {
 	*x = CreateInviteRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[23]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1358,7 +1447,7 @@ func (x *CreateInviteRequest) String() string {
 func (*CreateInviteRequest) ProtoMessage() {}
 
 func (x *CreateInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[23]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1371,7 +1460,7 @@ func (x *CreateInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInviteRequest.ProtoReflect.Descriptor instead.
 func (*CreateInviteRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{23}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *CreateInviteRequest) GetWorkspaceId() string {
@@ -1406,7 +1495,7 @@ type CreateInviteResponse struct {
 
 func (x *CreateInviteResponse) Reset() {
 	*x = CreateInviteResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[24]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1418,7 +1507,7 @@ func (x *CreateInviteResponse) String() string {
 func (*CreateInviteResponse) ProtoMessage() {}
 
 func (x *CreateInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[24]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1431,7 +1520,7 @@ func (x *CreateInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInviteResponse.ProtoReflect.Descriptor instead.
 func (*CreateInviteResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{24}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *CreateInviteResponse) GetInvite() *Invite {
@@ -1457,7 +1546,7 @@ type ListInvitesRequest struct {
 
 func (x *ListInvitesRequest) Reset() {
 	*x = ListInvitesRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[25]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1469,7 +1558,7 @@ func (x *ListInvitesRequest) String() string {
 func (*ListInvitesRequest) ProtoMessage() {}
 
 func (x *ListInvitesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[25]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1482,7 +1571,7 @@ func (x *ListInvitesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInvitesRequest.ProtoReflect.Descriptor instead.
 func (*ListInvitesRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{25}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ListInvitesRequest) GetWorkspaceId() string {
@@ -1501,7 +1590,7 @@ type ListInvitesResponse struct {
 
 func (x *ListInvitesResponse) Reset() {
 	*x = ListInvitesResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[26]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1513,7 +1602,7 @@ func (x *ListInvitesResponse) String() string {
 func (*ListInvitesResponse) ProtoMessage() {}
 
 func (x *ListInvitesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[26]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1526,7 +1615,7 @@ func (x *ListInvitesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInvitesResponse.ProtoReflect.Descriptor instead.
 func (*ListInvitesResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{26}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListInvitesResponse) GetInvites() []*Invite {
@@ -1546,7 +1635,7 @@ type RevokeInviteRequest struct {
 
 func (x *RevokeInviteRequest) Reset() {
 	*x = RevokeInviteRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[27]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1558,7 +1647,7 @@ func (x *RevokeInviteRequest) String() string {
 func (*RevokeInviteRequest) ProtoMessage() {}
 
 func (x *RevokeInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[27]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1571,7 +1660,7 @@ func (x *RevokeInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeInviteRequest.ProtoReflect.Descriptor instead.
 func (*RevokeInviteRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{27}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *RevokeInviteRequest) GetWorkspaceId() string {
@@ -1596,7 +1685,7 @@ type RevokeInviteResponse struct {
 
 func (x *RevokeInviteResponse) Reset() {
 	*x = RevokeInviteResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[28]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1608,7 +1697,7 @@ func (x *RevokeInviteResponse) String() string {
 func (*RevokeInviteResponse) ProtoMessage() {}
 
 func (x *RevokeInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[28]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1621,7 +1710,7 @@ func (x *RevokeInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeInviteResponse.ProtoReflect.Descriptor instead.
 func (*RevokeInviteResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{28}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{30}
 }
 
 type ResendInviteRequest struct {
@@ -1634,7 +1723,7 @@ type ResendInviteRequest struct {
 
 func (x *ResendInviteRequest) Reset() {
 	*x = ResendInviteRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[29]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1646,7 +1735,7 @@ func (x *ResendInviteRequest) String() string {
 func (*ResendInviteRequest) ProtoMessage() {}
 
 func (x *ResendInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[29]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1659,7 +1748,7 @@ func (x *ResendInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResendInviteRequest.ProtoReflect.Descriptor instead.
 func (*ResendInviteRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{29}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ResendInviteRequest) GetWorkspaceId() string {
@@ -1686,7 +1775,7 @@ type ResendInviteResponse struct {
 
 func (x *ResendInviteResponse) Reset() {
 	*x = ResendInviteResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[30]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1698,7 +1787,7 @@ func (x *ResendInviteResponse) String() string {
 func (*ResendInviteResponse) ProtoMessage() {}
 
 func (x *ResendInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[30]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1711,7 +1800,7 @@ func (x *ResendInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResendInviteResponse.ProtoReflect.Descriptor instead.
 func (*ResendInviteResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{30}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ResendInviteResponse) GetInvite() *Invite {
@@ -1738,7 +1827,7 @@ type AcceptInviteRequest struct {
 
 func (x *AcceptInviteRequest) Reset() {
 	*x = AcceptInviteRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[31]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1750,7 +1839,7 @@ func (x *AcceptInviteRequest) String() string {
 func (*AcceptInviteRequest) ProtoMessage() {}
 
 func (x *AcceptInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[31]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1763,7 +1852,7 @@ func (x *AcceptInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcceptInviteRequest.ProtoReflect.Descriptor instead.
 func (*AcceptInviteRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{31}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *AcceptInviteRequest) GetToken() string {
@@ -1782,7 +1871,7 @@ type AcceptInviteResponse struct {
 
 func (x *AcceptInviteResponse) Reset() {
 	*x = AcceptInviteResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[32]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1794,7 +1883,7 @@ func (x *AcceptInviteResponse) String() string {
 func (*AcceptInviteResponse) ProtoMessage() {}
 
 func (x *AcceptInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[32]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1807,7 +1896,7 @@ func (x *AcceptInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcceptInviteResponse.ProtoReflect.Descriptor instead.
 func (*AcceptInviteResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{32}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *AcceptInviteResponse) GetWorkspace() *Workspace {
@@ -1825,7 +1914,7 @@ type GetWorkspaceLimitsRequest struct {
 
 func (x *GetWorkspaceLimitsRequest) Reset() {
 	*x = GetWorkspaceLimitsRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[33]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1837,7 +1926,7 @@ func (x *GetWorkspaceLimitsRequest) String() string {
 func (*GetWorkspaceLimitsRequest) ProtoMessage() {}
 
 func (x *GetWorkspaceLimitsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[33]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1850,7 +1939,7 @@ func (x *GetWorkspaceLimitsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWorkspaceLimitsRequest.ProtoReflect.Descriptor instead.
 func (*GetWorkspaceLimitsRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{33}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{35}
 }
 
 type GetWorkspaceLimitsResponse struct {
@@ -1867,7 +1956,7 @@ type GetWorkspaceLimitsResponse struct {
 
 func (x *GetWorkspaceLimitsResponse) Reset() {
 	*x = GetWorkspaceLimitsResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[34]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1879,7 +1968,7 @@ func (x *GetWorkspaceLimitsResponse) String() string {
 func (*GetWorkspaceLimitsResponse) ProtoMessage() {}
 
 func (x *GetWorkspaceLimitsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[34]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1892,7 +1981,7 @@ func (x *GetWorkspaceLimitsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWorkspaceLimitsResponse.ProtoReflect.Descriptor instead.
 func (*GetWorkspaceLimitsResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{34}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetWorkspaceLimitsResponse) GetMaxFamilies() int32 {
@@ -1926,7 +2015,7 @@ type SetWorkspaceLimitsRequest struct {
 
 func (x *SetWorkspaceLimitsRequest) Reset() {
 	*x = SetWorkspaceLimitsRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[35]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1938,7 +2027,7 @@ func (x *SetWorkspaceLimitsRequest) String() string {
 func (*SetWorkspaceLimitsRequest) ProtoMessage() {}
 
 func (x *SetWorkspaceLimitsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[35]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1951,7 +2040,7 @@ func (x *SetWorkspaceLimitsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceLimitsRequest.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceLimitsRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{35}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *SetWorkspaceLimitsRequest) GetMaxFamilies() int32 {
@@ -1972,7 +2061,7 @@ type SetWorkspaceLimitsResponse struct {
 
 func (x *SetWorkspaceLimitsResponse) Reset() {
 	*x = SetWorkspaceLimitsResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[36]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1984,7 +2073,7 @@ func (x *SetWorkspaceLimitsResponse) String() string {
 func (*SetWorkspaceLimitsResponse) ProtoMessage() {}
 
 func (x *SetWorkspaceLimitsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[36]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1997,7 +2086,7 @@ func (x *SetWorkspaceLimitsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceLimitsResponse.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceLimitsResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{36}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *SetWorkspaceLimitsResponse) GetMaxFamilies() int32 {
@@ -2036,7 +2125,7 @@ type UserLimit struct {
 
 func (x *UserLimit) Reset() {
 	*x = UserLimit{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[37]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2048,7 +2137,7 @@ func (x *UserLimit) String() string {
 func (*UserLimit) ProtoMessage() {}
 
 func (x *UserLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[37]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2061,7 +2150,7 @@ func (x *UserLimit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserLimit.ProtoReflect.Descriptor instead.
 func (*UserLimit) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{37}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *UserLimit) GetUserId() string {
@@ -2109,7 +2198,7 @@ type ListUserLimitsRequest struct {
 
 func (x *ListUserLimitsRequest) Reset() {
 	*x = ListUserLimitsRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[38]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2121,7 +2210,7 @@ func (x *ListUserLimitsRequest) String() string {
 func (*ListUserLimitsRequest) ProtoMessage() {}
 
 func (x *ListUserLimitsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[38]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2134,7 +2223,7 @@ func (x *ListUserLimitsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUserLimitsRequest.ProtoReflect.Descriptor instead.
 func (*ListUserLimitsRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{38}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ListUserLimitsRequest) GetPageSize() int32 {
@@ -2161,7 +2250,7 @@ type ListUserLimitsResponse struct {
 
 func (x *ListUserLimitsResponse) Reset() {
 	*x = ListUserLimitsResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[39]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2173,7 +2262,7 @@ func (x *ListUserLimitsResponse) String() string {
 func (*ListUserLimitsResponse) ProtoMessage() {}
 
 func (x *ListUserLimitsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[39]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2186,7 +2275,7 @@ func (x *ListUserLimitsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUserLimitsResponse.ProtoReflect.Descriptor instead.
 func (*ListUserLimitsResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{39}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ListUserLimitsResponse) GetLimits() []*UserLimit {
@@ -2212,7 +2301,7 @@ type GetUserLimitRequest struct {
 
 func (x *GetUserLimitRequest) Reset() {
 	*x = GetUserLimitRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[40]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2224,7 +2313,7 @@ func (x *GetUserLimitRequest) String() string {
 func (*GetUserLimitRequest) ProtoMessage() {}
 
 func (x *GetUserLimitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[40]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2237,7 +2326,7 @@ func (x *GetUserLimitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserLimitRequest.ProtoReflect.Descriptor instead.
 func (*GetUserLimitRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{40}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *GetUserLimitRequest) GetUserId() string {
@@ -2258,7 +2347,7 @@ type GetUserLimitResponse struct {
 
 func (x *GetUserLimitResponse) Reset() {
 	*x = GetUserLimitResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[41]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2270,7 +2359,7 @@ func (x *GetUserLimitResponse) String() string {
 func (*GetUserLimitResponse) ProtoMessage() {}
 
 func (x *GetUserLimitResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[41]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2283,7 +2372,7 @@ func (x *GetUserLimitResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserLimitResponse.ProtoReflect.Descriptor instead.
 func (*GetUserLimitResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{41}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetUserLimitResponse) GetLimit() *UserLimit {
@@ -2311,7 +2400,7 @@ type SetUserLimitRequest struct {
 
 func (x *SetUserLimitRequest) Reset() {
 	*x = SetUserLimitRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[42]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2323,7 +2412,7 @@ func (x *SetUserLimitRequest) String() string {
 func (*SetUserLimitRequest) ProtoMessage() {}
 
 func (x *SetUserLimitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[42]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2336,7 +2425,7 @@ func (x *SetUserLimitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUserLimitRequest.ProtoReflect.Descriptor instead.
 func (*SetUserLimitRequest) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{42}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *SetUserLimitRequest) GetUserId() string {
@@ -2363,7 +2452,7 @@ type SetUserLimitResponse struct {
 
 func (x *SetUserLimitResponse) Reset() {
 	*x = SetUserLimitResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[43]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2375,7 +2464,7 @@ func (x *SetUserLimitResponse) String() string {
 func (*SetUserLimitResponse) ProtoMessage() {}
 
 func (x *SetUserLimitResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[43]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2388,7 +2477,7 @@ func (x *SetUserLimitResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUserLimitResponse.ProtoReflect.Descriptor instead.
 func (*SetUserLimitResponse) Descriptor() ([]byte, []int) {
-	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{43}
+	return file_workspace_v1_workspace_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *SetUserLimitResponse) GetLimit() *UserLimit {
@@ -2469,7 +2558,12 @@ const file_workspace_v1_workspace_proto_rawDesc = "" +
 	"\x16DeleteWorkspaceRequest\x12!\n" +
 	"\fworkspace_id\x18\n" +
 	" \x01(\tR\vworkspaceId\"\x19\n" +
-	"\x17DeleteWorkspaceResponse\"7\n" +
+	"\x17DeleteWorkspaceResponse\"T\n" +
+	"\x15ResetWorkspaceRequest\x12!\n" +
+	"\fworkspace_id\x18\n" +
+	" \x01(\tR\vworkspaceId\x12\x18\n" +
+	"\aconfirm\x18\x14 \x01(\tR\aconfirm\"\x18\n" +
+	"\x16ResetWorkspaceResponse\"7\n" +
 	"\x12ListMembersRequest\x12!\n" +
 	"\fworkspace_id\x18\n" +
 	" \x01(\tR\vworkspaceId\"E\n" +
@@ -2591,13 +2685,14 @@ const file_workspace_v1_workspace_proto_rawDesc = "" +
 	"\x15INVITE_STATUS_PENDING\x10\x01\x12\x1a\n" +
 	"\x16INVITE_STATUS_ACCEPTED\x10\x02\x12\x19\n" +
 	"\x15INVITE_STATUS_REVOKED\x10\x03\x12\x19\n" +
-	"\x15INVITE_STATUS_EXPIRED\x10\x042\xc9\x13\n" +
+	"\x15INVITE_STATUS_EXPIRED\x10\x042\xc7\x14\n" +
 	"\x10WorkspaceService\x12{\n" +
 	"\x0eListWorkspaces\x12#.workspace.v1.ListWorkspacesRequest\x1a$.workspace.v1.ListWorkspacesResponse\"\x1e\xd2\xf3\x18\x1aR\x18workspace:workspace:read\x12x\n" +
 	"\rGetMembership\x12\".workspace.v1.GetMembershipRequest\x1a#.workspace.v1.GetMembershipResponse\"\x1e\xd2\xf3\x18\x1aR\x18workspace:workspace:read\x12\x7f\n" +
 	"\x0fCreateWorkspace\x12$.workspace.v1.CreateWorkspaceRequest\x1a%.workspace.v1.CreateWorkspaceResponse\"\x1f\xd2\xf3\x18\x1bR\x19workspace:workspace:write\x12\x7f\n" +
 	"\x0fUpdateWorkspace\x12$.workspace.v1.UpdateWorkspaceRequest\x1a%.workspace.v1.UpdateWorkspaceResponse\"\x1f\xd2\xf3\x18\x1bR\x19workspace:workspace:write\x12\x7f\n" +
-	"\x0fDeleteWorkspace\x12$.workspace.v1.DeleteWorkspaceRequest\x1a%.workspace.v1.DeleteWorkspaceResponse\"\x1f\xd2\xf3\x18\x1bR\x19workspace:workspace:write\x12r\n" +
+	"\x0fDeleteWorkspace\x12$.workspace.v1.DeleteWorkspaceRequest\x1a%.workspace.v1.DeleteWorkspaceResponse\"\x1f\xd2\xf3\x18\x1bR\x19workspace:workspace:write\x12|\n" +
+	"\x0eResetWorkspace\x12#.workspace.v1.ResetWorkspaceRequest\x1a$.workspace.v1.ResetWorkspaceResponse\"\x1f\xd2\xf3\x18\x1bR\x19workspace:workspace:write\x12r\n" +
 	"\vListMembers\x12 .workspace.v1.ListMembersRequest\x1a!.workspace.v1.ListMembersResponse\"\x1e\xd2\xf3\x18\x1aR\x18workspace:workspace:read\x12\x82\x01\n" +
 	"\x10UpdateMemberRole\x12%.workspace.v1.UpdateMemberRoleRequest\x1a&.workspace.v1.UpdateMemberRoleResponse\"\x1f\xd2\xf3\x18\x1bR\x19workspace:workspace:write\x12\x85\x01\n" +
 	"\x11TransferOwnership\x12&.workspace.v1.TransferOwnershipRequest\x1a'.workspace.v1.TransferOwnershipResponse\"\x1f\xd2\xf3\x18\x1bR\x19workspace:workspace:write\x12v\n" +
@@ -2628,7 +2723,7 @@ func file_workspace_v1_workspace_proto_rawDescGZIP() []byte {
 }
 
 var file_workspace_v1_workspace_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_workspace_v1_workspace_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
+var file_workspace_v1_workspace_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
 var file_workspace_v1_workspace_proto_goTypes = []any{
 	(WorkspaceKind)(0),                 // 0: workspace.v1.WorkspaceKind
 	(WorkspaceRole)(0),                 // 1: workspace.v1.WorkspaceRole
@@ -2646,49 +2741,51 @@ var file_workspace_v1_workspace_proto_goTypes = []any{
 	(*UpdateWorkspaceResponse)(nil),    // 13: workspace.v1.UpdateWorkspaceResponse
 	(*DeleteWorkspaceRequest)(nil),     // 14: workspace.v1.DeleteWorkspaceRequest
 	(*DeleteWorkspaceResponse)(nil),    // 15: workspace.v1.DeleteWorkspaceResponse
-	(*ListMembersRequest)(nil),         // 16: workspace.v1.ListMembersRequest
-	(*ListMembersResponse)(nil),        // 17: workspace.v1.ListMembersResponse
-	(*UpdateMemberRoleRequest)(nil),    // 18: workspace.v1.UpdateMemberRoleRequest
-	(*UpdateMemberRoleResponse)(nil),   // 19: workspace.v1.UpdateMemberRoleResponse
-	(*TransferOwnershipRequest)(nil),   // 20: workspace.v1.TransferOwnershipRequest
-	(*TransferOwnershipResponse)(nil),  // 21: workspace.v1.TransferOwnershipResponse
-	(*RemoveMemberRequest)(nil),        // 22: workspace.v1.RemoveMemberRequest
-	(*RemoveMemberResponse)(nil),       // 23: workspace.v1.RemoveMemberResponse
-	(*LeaveWorkspaceRequest)(nil),      // 24: workspace.v1.LeaveWorkspaceRequest
-	(*LeaveWorkspaceResponse)(nil),     // 25: workspace.v1.LeaveWorkspaceResponse
-	(*CreateInviteRequest)(nil),        // 26: workspace.v1.CreateInviteRequest
-	(*CreateInviteResponse)(nil),       // 27: workspace.v1.CreateInviteResponse
-	(*ListInvitesRequest)(nil),         // 28: workspace.v1.ListInvitesRequest
-	(*ListInvitesResponse)(nil),        // 29: workspace.v1.ListInvitesResponse
-	(*RevokeInviteRequest)(nil),        // 30: workspace.v1.RevokeInviteRequest
-	(*RevokeInviteResponse)(nil),       // 31: workspace.v1.RevokeInviteResponse
-	(*ResendInviteRequest)(nil),        // 32: workspace.v1.ResendInviteRequest
-	(*ResendInviteResponse)(nil),       // 33: workspace.v1.ResendInviteResponse
-	(*AcceptInviteRequest)(nil),        // 34: workspace.v1.AcceptInviteRequest
-	(*AcceptInviteResponse)(nil),       // 35: workspace.v1.AcceptInviteResponse
-	(*GetWorkspaceLimitsRequest)(nil),  // 36: workspace.v1.GetWorkspaceLimitsRequest
-	(*GetWorkspaceLimitsResponse)(nil), // 37: workspace.v1.GetWorkspaceLimitsResponse
-	(*SetWorkspaceLimitsRequest)(nil),  // 38: workspace.v1.SetWorkspaceLimitsRequest
-	(*SetWorkspaceLimitsResponse)(nil), // 39: workspace.v1.SetWorkspaceLimitsResponse
-	(*UserLimit)(nil),                  // 40: workspace.v1.UserLimit
-	(*ListUserLimitsRequest)(nil),      // 41: workspace.v1.ListUserLimitsRequest
-	(*ListUserLimitsResponse)(nil),     // 42: workspace.v1.ListUserLimitsResponse
-	(*GetUserLimitRequest)(nil),        // 43: workspace.v1.GetUserLimitRequest
-	(*GetUserLimitResponse)(nil),       // 44: workspace.v1.GetUserLimitResponse
-	(*SetUserLimitRequest)(nil),        // 45: workspace.v1.SetUserLimitRequest
-	(*SetUserLimitResponse)(nil),       // 46: workspace.v1.SetUserLimitResponse
-	(*timestamppb.Timestamp)(nil),      // 47: google.protobuf.Timestamp
+	(*ResetWorkspaceRequest)(nil),      // 16: workspace.v1.ResetWorkspaceRequest
+	(*ResetWorkspaceResponse)(nil),     // 17: workspace.v1.ResetWorkspaceResponse
+	(*ListMembersRequest)(nil),         // 18: workspace.v1.ListMembersRequest
+	(*ListMembersResponse)(nil),        // 19: workspace.v1.ListMembersResponse
+	(*UpdateMemberRoleRequest)(nil),    // 20: workspace.v1.UpdateMemberRoleRequest
+	(*UpdateMemberRoleResponse)(nil),   // 21: workspace.v1.UpdateMemberRoleResponse
+	(*TransferOwnershipRequest)(nil),   // 22: workspace.v1.TransferOwnershipRequest
+	(*TransferOwnershipResponse)(nil),  // 23: workspace.v1.TransferOwnershipResponse
+	(*RemoveMemberRequest)(nil),        // 24: workspace.v1.RemoveMemberRequest
+	(*RemoveMemberResponse)(nil),       // 25: workspace.v1.RemoveMemberResponse
+	(*LeaveWorkspaceRequest)(nil),      // 26: workspace.v1.LeaveWorkspaceRequest
+	(*LeaveWorkspaceResponse)(nil),     // 27: workspace.v1.LeaveWorkspaceResponse
+	(*CreateInviteRequest)(nil),        // 28: workspace.v1.CreateInviteRequest
+	(*CreateInviteResponse)(nil),       // 29: workspace.v1.CreateInviteResponse
+	(*ListInvitesRequest)(nil),         // 30: workspace.v1.ListInvitesRequest
+	(*ListInvitesResponse)(nil),        // 31: workspace.v1.ListInvitesResponse
+	(*RevokeInviteRequest)(nil),        // 32: workspace.v1.RevokeInviteRequest
+	(*RevokeInviteResponse)(nil),       // 33: workspace.v1.RevokeInviteResponse
+	(*ResendInviteRequest)(nil),        // 34: workspace.v1.ResendInviteRequest
+	(*ResendInviteResponse)(nil),       // 35: workspace.v1.ResendInviteResponse
+	(*AcceptInviteRequest)(nil),        // 36: workspace.v1.AcceptInviteRequest
+	(*AcceptInviteResponse)(nil),       // 37: workspace.v1.AcceptInviteResponse
+	(*GetWorkspaceLimitsRequest)(nil),  // 38: workspace.v1.GetWorkspaceLimitsRequest
+	(*GetWorkspaceLimitsResponse)(nil), // 39: workspace.v1.GetWorkspaceLimitsResponse
+	(*SetWorkspaceLimitsRequest)(nil),  // 40: workspace.v1.SetWorkspaceLimitsRequest
+	(*SetWorkspaceLimitsResponse)(nil), // 41: workspace.v1.SetWorkspaceLimitsResponse
+	(*UserLimit)(nil),                  // 42: workspace.v1.UserLimit
+	(*ListUserLimitsRequest)(nil),      // 43: workspace.v1.ListUserLimitsRequest
+	(*ListUserLimitsResponse)(nil),     // 44: workspace.v1.ListUserLimitsResponse
+	(*GetUserLimitRequest)(nil),        // 45: workspace.v1.GetUserLimitRequest
+	(*GetUserLimitResponse)(nil),       // 46: workspace.v1.GetUserLimitResponse
+	(*SetUserLimitRequest)(nil),        // 47: workspace.v1.SetUserLimitRequest
+	(*SetUserLimitResponse)(nil),       // 48: workspace.v1.SetUserLimitResponse
+	(*timestamppb.Timestamp)(nil),      // 49: google.protobuf.Timestamp
 }
 var file_workspace_v1_workspace_proto_depIdxs = []int32{
 	0,  // 0: workspace.v1.Workspace.kind:type_name -> workspace.v1.WorkspaceKind
 	1,  // 1: workspace.v1.Workspace.role:type_name -> workspace.v1.WorkspaceRole
-	47, // 2: workspace.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
+	49, // 2: workspace.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
 	1,  // 3: workspace.v1.Member.role:type_name -> workspace.v1.WorkspaceRole
-	47, // 4: workspace.v1.Member.joined_at:type_name -> google.protobuf.Timestamp
+	49, // 4: workspace.v1.Member.joined_at:type_name -> google.protobuf.Timestamp
 	1,  // 5: workspace.v1.Invite.role:type_name -> workspace.v1.WorkspaceRole
 	2,  // 6: workspace.v1.Invite.status:type_name -> workspace.v1.InviteStatus
-	47, // 7: workspace.v1.Invite.created_at:type_name -> google.protobuf.Timestamp
-	47, // 8: workspace.v1.Invite.expires_at:type_name -> google.protobuf.Timestamp
+	49, // 7: workspace.v1.Invite.created_at:type_name -> google.protobuf.Timestamp
+	49, // 8: workspace.v1.Invite.expires_at:type_name -> google.protobuf.Timestamp
 	3,  // 9: workspace.v1.ListWorkspacesResponse.workspaces:type_name -> workspace.v1.Workspace
 	1,  // 10: workspace.v1.GetMembershipResponse.role:type_name -> workspace.v1.WorkspaceRole
 	0,  // 11: workspace.v1.GetMembershipResponse.kind:type_name -> workspace.v1.WorkspaceKind
@@ -2702,51 +2799,53 @@ var file_workspace_v1_workspace_proto_depIdxs = []int32{
 	5,  // 19: workspace.v1.ListInvitesResponse.invites:type_name -> workspace.v1.Invite
 	5,  // 20: workspace.v1.ResendInviteResponse.invite:type_name -> workspace.v1.Invite
 	3,  // 21: workspace.v1.AcceptInviteResponse.workspace:type_name -> workspace.v1.Workspace
-	40, // 22: workspace.v1.ListUserLimitsResponse.limits:type_name -> workspace.v1.UserLimit
-	40, // 23: workspace.v1.GetUserLimitResponse.limit:type_name -> workspace.v1.UserLimit
-	40, // 24: workspace.v1.SetUserLimitResponse.limit:type_name -> workspace.v1.UserLimit
+	42, // 22: workspace.v1.ListUserLimitsResponse.limits:type_name -> workspace.v1.UserLimit
+	42, // 23: workspace.v1.GetUserLimitResponse.limit:type_name -> workspace.v1.UserLimit
+	42, // 24: workspace.v1.SetUserLimitResponse.limit:type_name -> workspace.v1.UserLimit
 	6,  // 25: workspace.v1.WorkspaceService.ListWorkspaces:input_type -> workspace.v1.ListWorkspacesRequest
 	8,  // 26: workspace.v1.WorkspaceService.GetMembership:input_type -> workspace.v1.GetMembershipRequest
 	10, // 27: workspace.v1.WorkspaceService.CreateWorkspace:input_type -> workspace.v1.CreateWorkspaceRequest
 	12, // 28: workspace.v1.WorkspaceService.UpdateWorkspace:input_type -> workspace.v1.UpdateWorkspaceRequest
 	14, // 29: workspace.v1.WorkspaceService.DeleteWorkspace:input_type -> workspace.v1.DeleteWorkspaceRequest
-	16, // 30: workspace.v1.WorkspaceService.ListMembers:input_type -> workspace.v1.ListMembersRequest
-	18, // 31: workspace.v1.WorkspaceService.UpdateMemberRole:input_type -> workspace.v1.UpdateMemberRoleRequest
-	20, // 32: workspace.v1.WorkspaceService.TransferOwnership:input_type -> workspace.v1.TransferOwnershipRequest
-	22, // 33: workspace.v1.WorkspaceService.RemoveMember:input_type -> workspace.v1.RemoveMemberRequest
-	24, // 34: workspace.v1.WorkspaceService.LeaveWorkspace:input_type -> workspace.v1.LeaveWorkspaceRequest
-	26, // 35: workspace.v1.WorkspaceService.CreateInvite:input_type -> workspace.v1.CreateInviteRequest
-	28, // 36: workspace.v1.WorkspaceService.ListInvites:input_type -> workspace.v1.ListInvitesRequest
-	30, // 37: workspace.v1.WorkspaceService.RevokeInvite:input_type -> workspace.v1.RevokeInviteRequest
-	32, // 38: workspace.v1.WorkspaceService.ResendInvite:input_type -> workspace.v1.ResendInviteRequest
-	34, // 39: workspace.v1.WorkspaceService.AcceptInvite:input_type -> workspace.v1.AcceptInviteRequest
-	36, // 40: workspace.v1.WorkspaceService.GetWorkspaceLimits:input_type -> workspace.v1.GetWorkspaceLimitsRequest
-	38, // 41: workspace.v1.WorkspaceService.SetWorkspaceLimits:input_type -> workspace.v1.SetWorkspaceLimitsRequest
-	41, // 42: workspace.v1.WorkspaceService.ListUserLimits:input_type -> workspace.v1.ListUserLimitsRequest
-	43, // 43: workspace.v1.WorkspaceService.GetUserLimit:input_type -> workspace.v1.GetUserLimitRequest
-	45, // 44: workspace.v1.WorkspaceService.SetUserLimit:input_type -> workspace.v1.SetUserLimitRequest
-	7,  // 45: workspace.v1.WorkspaceService.ListWorkspaces:output_type -> workspace.v1.ListWorkspacesResponse
-	9,  // 46: workspace.v1.WorkspaceService.GetMembership:output_type -> workspace.v1.GetMembershipResponse
-	11, // 47: workspace.v1.WorkspaceService.CreateWorkspace:output_type -> workspace.v1.CreateWorkspaceResponse
-	13, // 48: workspace.v1.WorkspaceService.UpdateWorkspace:output_type -> workspace.v1.UpdateWorkspaceResponse
-	15, // 49: workspace.v1.WorkspaceService.DeleteWorkspace:output_type -> workspace.v1.DeleteWorkspaceResponse
-	17, // 50: workspace.v1.WorkspaceService.ListMembers:output_type -> workspace.v1.ListMembersResponse
-	19, // 51: workspace.v1.WorkspaceService.UpdateMemberRole:output_type -> workspace.v1.UpdateMemberRoleResponse
-	21, // 52: workspace.v1.WorkspaceService.TransferOwnership:output_type -> workspace.v1.TransferOwnershipResponse
-	23, // 53: workspace.v1.WorkspaceService.RemoveMember:output_type -> workspace.v1.RemoveMemberResponse
-	25, // 54: workspace.v1.WorkspaceService.LeaveWorkspace:output_type -> workspace.v1.LeaveWorkspaceResponse
-	27, // 55: workspace.v1.WorkspaceService.CreateInvite:output_type -> workspace.v1.CreateInviteResponse
-	29, // 56: workspace.v1.WorkspaceService.ListInvites:output_type -> workspace.v1.ListInvitesResponse
-	31, // 57: workspace.v1.WorkspaceService.RevokeInvite:output_type -> workspace.v1.RevokeInviteResponse
-	33, // 58: workspace.v1.WorkspaceService.ResendInvite:output_type -> workspace.v1.ResendInviteResponse
-	35, // 59: workspace.v1.WorkspaceService.AcceptInvite:output_type -> workspace.v1.AcceptInviteResponse
-	37, // 60: workspace.v1.WorkspaceService.GetWorkspaceLimits:output_type -> workspace.v1.GetWorkspaceLimitsResponse
-	39, // 61: workspace.v1.WorkspaceService.SetWorkspaceLimits:output_type -> workspace.v1.SetWorkspaceLimitsResponse
-	42, // 62: workspace.v1.WorkspaceService.ListUserLimits:output_type -> workspace.v1.ListUserLimitsResponse
-	44, // 63: workspace.v1.WorkspaceService.GetUserLimit:output_type -> workspace.v1.GetUserLimitResponse
-	46, // 64: workspace.v1.WorkspaceService.SetUserLimit:output_type -> workspace.v1.SetUserLimitResponse
-	45, // [45:65] is the sub-list for method output_type
-	25, // [25:45] is the sub-list for method input_type
+	16, // 30: workspace.v1.WorkspaceService.ResetWorkspace:input_type -> workspace.v1.ResetWorkspaceRequest
+	18, // 31: workspace.v1.WorkspaceService.ListMembers:input_type -> workspace.v1.ListMembersRequest
+	20, // 32: workspace.v1.WorkspaceService.UpdateMemberRole:input_type -> workspace.v1.UpdateMemberRoleRequest
+	22, // 33: workspace.v1.WorkspaceService.TransferOwnership:input_type -> workspace.v1.TransferOwnershipRequest
+	24, // 34: workspace.v1.WorkspaceService.RemoveMember:input_type -> workspace.v1.RemoveMemberRequest
+	26, // 35: workspace.v1.WorkspaceService.LeaveWorkspace:input_type -> workspace.v1.LeaveWorkspaceRequest
+	28, // 36: workspace.v1.WorkspaceService.CreateInvite:input_type -> workspace.v1.CreateInviteRequest
+	30, // 37: workspace.v1.WorkspaceService.ListInvites:input_type -> workspace.v1.ListInvitesRequest
+	32, // 38: workspace.v1.WorkspaceService.RevokeInvite:input_type -> workspace.v1.RevokeInviteRequest
+	34, // 39: workspace.v1.WorkspaceService.ResendInvite:input_type -> workspace.v1.ResendInviteRequest
+	36, // 40: workspace.v1.WorkspaceService.AcceptInvite:input_type -> workspace.v1.AcceptInviteRequest
+	38, // 41: workspace.v1.WorkspaceService.GetWorkspaceLimits:input_type -> workspace.v1.GetWorkspaceLimitsRequest
+	40, // 42: workspace.v1.WorkspaceService.SetWorkspaceLimits:input_type -> workspace.v1.SetWorkspaceLimitsRequest
+	43, // 43: workspace.v1.WorkspaceService.ListUserLimits:input_type -> workspace.v1.ListUserLimitsRequest
+	45, // 44: workspace.v1.WorkspaceService.GetUserLimit:input_type -> workspace.v1.GetUserLimitRequest
+	47, // 45: workspace.v1.WorkspaceService.SetUserLimit:input_type -> workspace.v1.SetUserLimitRequest
+	7,  // 46: workspace.v1.WorkspaceService.ListWorkspaces:output_type -> workspace.v1.ListWorkspacesResponse
+	9,  // 47: workspace.v1.WorkspaceService.GetMembership:output_type -> workspace.v1.GetMembershipResponse
+	11, // 48: workspace.v1.WorkspaceService.CreateWorkspace:output_type -> workspace.v1.CreateWorkspaceResponse
+	13, // 49: workspace.v1.WorkspaceService.UpdateWorkspace:output_type -> workspace.v1.UpdateWorkspaceResponse
+	15, // 50: workspace.v1.WorkspaceService.DeleteWorkspace:output_type -> workspace.v1.DeleteWorkspaceResponse
+	17, // 51: workspace.v1.WorkspaceService.ResetWorkspace:output_type -> workspace.v1.ResetWorkspaceResponse
+	19, // 52: workspace.v1.WorkspaceService.ListMembers:output_type -> workspace.v1.ListMembersResponse
+	21, // 53: workspace.v1.WorkspaceService.UpdateMemberRole:output_type -> workspace.v1.UpdateMemberRoleResponse
+	23, // 54: workspace.v1.WorkspaceService.TransferOwnership:output_type -> workspace.v1.TransferOwnershipResponse
+	25, // 55: workspace.v1.WorkspaceService.RemoveMember:output_type -> workspace.v1.RemoveMemberResponse
+	27, // 56: workspace.v1.WorkspaceService.LeaveWorkspace:output_type -> workspace.v1.LeaveWorkspaceResponse
+	29, // 57: workspace.v1.WorkspaceService.CreateInvite:output_type -> workspace.v1.CreateInviteResponse
+	31, // 58: workspace.v1.WorkspaceService.ListInvites:output_type -> workspace.v1.ListInvitesResponse
+	33, // 59: workspace.v1.WorkspaceService.RevokeInvite:output_type -> workspace.v1.RevokeInviteResponse
+	35, // 60: workspace.v1.WorkspaceService.ResendInvite:output_type -> workspace.v1.ResendInviteResponse
+	37, // 61: workspace.v1.WorkspaceService.AcceptInvite:output_type -> workspace.v1.AcceptInviteResponse
+	39, // 62: workspace.v1.WorkspaceService.GetWorkspaceLimits:output_type -> workspace.v1.GetWorkspaceLimitsResponse
+	41, // 63: workspace.v1.WorkspaceService.SetWorkspaceLimits:output_type -> workspace.v1.SetWorkspaceLimitsResponse
+	44, // 64: workspace.v1.WorkspaceService.ListUserLimits:output_type -> workspace.v1.ListUserLimitsResponse
+	46, // 65: workspace.v1.WorkspaceService.GetUserLimit:output_type -> workspace.v1.GetUserLimitResponse
+	48, // 66: workspace.v1.WorkspaceService.SetUserLimit:output_type -> workspace.v1.SetUserLimitResponse
+	46, // [46:67] is the sub-list for method output_type
+	25, // [25:46] is the sub-list for method input_type
 	25, // [25:25] is the sub-list for extension type_name
 	25, // [25:25] is the sub-list for extension extendee
 	0,  // [0:25] is the sub-list for field type_name
@@ -2763,7 +2862,7 @@ func file_workspace_v1_workspace_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_workspace_v1_workspace_proto_rawDesc), len(file_workspace_v1_workspace_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   44,
+			NumMessages:   46,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

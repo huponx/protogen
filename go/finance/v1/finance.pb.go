@@ -19470,6 +19470,86 @@ func (x *TransactionEvent) GetCreatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+type ResetWorkspaceDataRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceId   string                 `protobuf:"bytes,10,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetWorkspaceDataRequest) Reset() {
+	*x = ResetWorkspaceDataRequest{}
+	mi := &file_finance_v1_finance_proto_msgTypes[243]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetWorkspaceDataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetWorkspaceDataRequest) ProtoMessage() {}
+
+func (x *ResetWorkspaceDataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_finance_v1_finance_proto_msgTypes[243]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetWorkspaceDataRequest.ProtoReflect.Descriptor instead.
+func (*ResetWorkspaceDataRequest) Descriptor() ([]byte, []int) {
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{243}
+}
+
+func (x *ResetWorkspaceDataRequest) GetWorkspaceId() string {
+	if x != nil {
+		return x.WorkspaceId
+	}
+	return ""
+}
+
+type ResetWorkspaceDataResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetWorkspaceDataResponse) Reset() {
+	*x = ResetWorkspaceDataResponse{}
+	mi := &file_finance_v1_finance_proto_msgTypes[244]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetWorkspaceDataResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetWorkspaceDataResponse) ProtoMessage() {}
+
+func (x *ResetWorkspaceDataResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_finance_v1_finance_proto_msgTypes[244]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetWorkspaceDataResponse.ProtoReflect.Descriptor instead.
+func (*ResetWorkspaceDataResponse) Descriptor() ([]byte, []int) {
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{244}
+}
+
 type ListTransactionEventsRequest struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	AfterId int64                  `protobuf:"varint,10,opt,name=after_id,json=afterId,proto3" json:"after_id,omitempty"`
@@ -19481,7 +19561,7 @@ type ListTransactionEventsRequest struct {
 
 func (x *ListTransactionEventsRequest) Reset() {
 	*x = ListTransactionEventsRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[243]
+	mi := &file_finance_v1_finance_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19493,7 +19573,7 @@ func (x *ListTransactionEventsRequest) String() string {
 func (*ListTransactionEventsRequest) ProtoMessage() {}
 
 func (x *ListTransactionEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[243]
+	mi := &file_finance_v1_finance_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19506,7 +19586,7 @@ func (x *ListTransactionEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListTransactionEventsRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{243}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *ListTransactionEventsRequest) GetAfterId() int64 {
@@ -19536,7 +19616,7 @@ type ListTransactionEventsResponse struct {
 
 func (x *ListTransactionEventsResponse) Reset() {
 	*x = ListTransactionEventsResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[244]
+	mi := &file_finance_v1_finance_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19548,7 +19628,7 @@ func (x *ListTransactionEventsResponse) String() string {
 func (*ListTransactionEventsResponse) ProtoMessage() {}
 
 func (x *ListTransactionEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[244]
+	mi := &file_finance_v1_finance_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19561,7 +19641,7 @@ func (x *ListTransactionEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListTransactionEventsResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{244}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *ListTransactionEventsResponse) GetEvents() []*TransactionEvent {
@@ -19595,7 +19675,7 @@ type SourceTransaction struct {
 
 func (x *SourceTransaction) Reset() {
 	*x = SourceTransaction{}
-	mi := &file_finance_v1_finance_proto_msgTypes[245]
+	mi := &file_finance_v1_finance_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19607,7 +19687,7 @@ func (x *SourceTransaction) String() string {
 func (*SourceTransaction) ProtoMessage() {}
 
 func (x *SourceTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[245]
+	mi := &file_finance_v1_finance_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19620,7 +19700,7 @@ func (x *SourceTransaction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceTransaction.ProtoReflect.Descriptor instead.
 func (*SourceTransaction) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{245}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{247}
 }
 
 func (x *SourceTransaction) GetSource() *TransactionSource {
@@ -19648,7 +19728,7 @@ type ListTransactionsBySourceRequest struct {
 
 func (x *ListTransactionsBySourceRequest) Reset() {
 	*x = ListTransactionsBySourceRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[246]
+	mi := &file_finance_v1_finance_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19660,7 +19740,7 @@ func (x *ListTransactionsBySourceRequest) String() string {
 func (*ListTransactionsBySourceRequest) ProtoMessage() {}
 
 func (x *ListTransactionsBySourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[246]
+	mi := &file_finance_v1_finance_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19673,7 +19753,7 @@ func (x *ListTransactionsBySourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionsBySourceRequest.ProtoReflect.Descriptor instead.
 func (*ListTransactionsBySourceRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{246}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{248}
 }
 
 func (x *ListTransactionsBySourceRequest) GetSourceType() string {
@@ -19700,7 +19780,7 @@ type ListTransactionsBySourceResponse struct {
 
 func (x *ListTransactionsBySourceResponse) Reset() {
 	*x = ListTransactionsBySourceResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[247]
+	mi := &file_finance_v1_finance_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19712,7 +19792,7 @@ func (x *ListTransactionsBySourceResponse) String() string {
 func (*ListTransactionsBySourceResponse) ProtoMessage() {}
 
 func (x *ListTransactionsBySourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[247]
+	mi := &file_finance_v1_finance_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19725,7 +19805,7 @@ func (x *ListTransactionsBySourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionsBySourceResponse.ProtoReflect.Descriptor instead.
 func (*ListTransactionsBySourceResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{247}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{249}
 }
 
 func (x *ListTransactionsBySourceResponse) GetTransactions() []*SourceTransaction {
@@ -21553,7 +21633,11 @@ const file_finance_v1_finance_proto_rawDesc = "" +
 	"\x06source\x18\x1e \x01(\v2\x1d.finance.v1.TransactionSourceR\x06source\x12;\n" +
 	"\bsnapshot\x18( \x01(\v2\x1f.finance.v1.TransactionSnapshotR\bsnapshot\x129\n" +
 	"\n" +
-	"created_at\x182 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"O\n" +
+	"created_at\x182 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\">\n" +
+	"\x19ResetWorkspaceDataRequest\x12!\n" +
+	"\fworkspace_id\x18\n" +
+	" \x01(\tR\vworkspaceId\"\x1c\n" +
+	"\x1aResetWorkspaceDataResponse\"O\n" +
 	"\x1cListTransactionEventsRequest\x12\x19\n" +
 	"\bafter_id\x18\n" +
 	" \x01(\x03R\aafterId\x12\x14\n" +
@@ -21714,7 +21798,7 @@ const file_finance_v1_finance_proto_rawDesc = "" +
 	"\"TRANSACTION_EVENT_KIND_UNSPECIFIED\x10\x00\x12\"\n" +
 	"\x1eTRANSACTION_EVENT_KIND_CREATED\x10\x01\x12!\n" +
 	"\x1dTRANSACTION_EVENT_KIND_VOIDED\x10\x02\x12#\n" +
-	"\x1fTRANSACTION_EVENT_KIND_RESTORED\x10\x032\xd5\\\n" +
+	"\x1fTRANSACTION_EVENT_KIND_RESTORED\x10\x032\xda]\n" +
 	"\x0eFinanceService\x12l\n" +
 	"\fListAccounts\x12\x1f.finance.v1.ListAccountsRequest\x1a .finance.v1.ListAccountsResponse\"\x19\xd2\xf3\x18\x15R\x13finance:ledger:read\x12f\n" +
 	"\n" +
@@ -21762,7 +21846,8 @@ const file_finance_v1_finance_proto_rawDesc = "" +
 	"\x11CreateTransaction\x12$.finance.v1.CreateTransactionRequest\x1a%.finance.v1.CreateTransactionResponse\"\x1a\xd2\xf3\x18\x16R\x14finance:ledger:write\x12|\n" +
 	"\x11UpdateTransaction\x12$.finance.v1.UpdateTransactionRequest\x1a%.finance.v1.UpdateTransactionResponse\"\x1a\xd2\xf3\x18\x16R\x14finance:ledger:write\x12\x86\x01\n" +
 	"\x15ListTransactionEvents\x12(.finance.v1.ListTransactionEventsRequest\x1a).finance.v1.ListTransactionEventsResponse\"\x18\xd2\xf3\x18\x14R\x12finance:event:read\x12\x8f\x01\n" +
-	"\x18ListTransactionsBySource\x12+.finance.v1.ListTransactionsBySourceRequest\x1a,.finance.v1.ListTransactionsBySourceResponse\"\x18\xd2\xf3\x18\x14R\x12finance:event:read\x12|\n" +
+	"\x18ListTransactionsBySource\x12+.finance.v1.ListTransactionsBySourceRequest\x1a,.finance.v1.ListTransactionsBySourceResponse\"\x18\xd2\xf3\x18\x14R\x12finance:event:read\x12\x82\x01\n" +
+	"\x12ResetWorkspaceData\x12%.finance.v1.ResetWorkspaceDataRequest\x1a&.finance.v1.ResetWorkspaceDataResponse\"\x1d\xd2\xf3\x18\x19R\x17finance:workspace:reset\x12|\n" +
 	"\x11DeleteTransaction\x12$.finance.v1.DeleteTransactionRequest\x1a%.finance.v1.DeleteTransactionResponse\"\x1a\xd2\xf3\x18\x16R\x14finance:ledger:write\x12\x88\x01\n" +
 	"\x15UndoDeleteTransaction\x12(.finance.v1.UndoDeleteTransactionRequest\x1a).finance.v1.UndoDeleteTransactionResponse\"\x1a\xd2\xf3\x18\x16R\x14finance:ledger:write\x12\x82\x01\n" +
 	"\x13CompleteTransaction\x12&.finance.v1.CompleteTransactionRequest\x1a'.finance.v1.CompleteTransactionResponse\"\x1a\xd2\xf3\x18\x16R\x14finance:ledger:write\x12m\n" +
@@ -21834,7 +21919,7 @@ func file_finance_v1_finance_proto_rawDescGZIP() []byte {
 }
 
 var file_finance_v1_finance_proto_enumTypes = make([]protoimpl.EnumInfo, 25)
-var file_finance_v1_finance_proto_msgTypes = make([]protoimpl.MessageInfo, 254)
+var file_finance_v1_finance_proto_msgTypes = make([]protoimpl.MessageInfo, 256)
 var file_finance_v1_finance_proto_goTypes = []any{
 	(AccountType)(0),                             // 0: finance.v1.AccountType
 	(AccountVisibility)(0),                       // 1: finance.v1.AccountVisibility
@@ -22104,39 +22189,41 @@ var file_finance_v1_finance_proto_goTypes = []any{
 	(*UndoInstallmentSettlementResponse)(nil),    // 265: finance.v1.UndoInstallmentSettlementResponse
 	(*TransactionSnapshot)(nil),                  // 266: finance.v1.TransactionSnapshot
 	(*TransactionEvent)(nil),                     // 267: finance.v1.TransactionEvent
-	(*ListTransactionEventsRequest)(nil),         // 268: finance.v1.ListTransactionEventsRequest
-	(*ListTransactionEventsResponse)(nil),        // 269: finance.v1.ListTransactionEventsResponse
-	(*SourceTransaction)(nil),                    // 270: finance.v1.SourceTransaction
-	(*ListTransactionsBySourceRequest)(nil),      // 271: finance.v1.ListTransactionsBySourceRequest
-	(*ListTransactionsBySourceResponse)(nil),     // 272: finance.v1.ListTransactionsBySourceResponse
-	nil,                                          // 273: finance.v1.Category.NamesEntry
-	nil,                                          // 274: finance.v1.Category.SystemNamesEntry
-	nil,                                          // 275: finance.v1.SystemCategory.NamesEntry
-	nil,                                          // 276: finance.v1.PutSystemCategoryRequest.NamesEntry
-	nil,                                          // 277: finance.v1.CreateCategoryRequest.NamesEntry
-	nil,                                          // 278: finance.v1.UpdateCategoryRequest.NamesEntry
-	(*timestamppb.Timestamp)(nil),                // 279: google.protobuf.Timestamp
+	(*ResetWorkspaceDataRequest)(nil),            // 268: finance.v1.ResetWorkspaceDataRequest
+	(*ResetWorkspaceDataResponse)(nil),           // 269: finance.v1.ResetWorkspaceDataResponse
+	(*ListTransactionEventsRequest)(nil),         // 270: finance.v1.ListTransactionEventsRequest
+	(*ListTransactionEventsResponse)(nil),        // 271: finance.v1.ListTransactionEventsResponse
+	(*SourceTransaction)(nil),                    // 272: finance.v1.SourceTransaction
+	(*ListTransactionsBySourceRequest)(nil),      // 273: finance.v1.ListTransactionsBySourceRequest
+	(*ListTransactionsBySourceResponse)(nil),     // 274: finance.v1.ListTransactionsBySourceResponse
+	nil,                                          // 275: finance.v1.Category.NamesEntry
+	nil,                                          // 276: finance.v1.Category.SystemNamesEntry
+	nil,                                          // 277: finance.v1.SystemCategory.NamesEntry
+	nil,                                          // 278: finance.v1.PutSystemCategoryRequest.NamesEntry
+	nil,                                          // 279: finance.v1.CreateCategoryRequest.NamesEntry
+	nil,                                          // 280: finance.v1.UpdateCategoryRequest.NamesEntry
+	(*timestamppb.Timestamp)(nil),                // 281: google.protobuf.Timestamp
 }
 var file_finance_v1_finance_proto_depIdxs = []int32{
 	0,   // 0: finance.v1.Account.type:type_name -> finance.v1.AccountType
 	1,   // 1: finance.v1.Account.visibility:type_name -> finance.v1.AccountVisibility
 	2,   // 2: finance.v1.AccessGrant.level:type_name -> finance.v1.AccessLevel
 	3,   // 3: finance.v1.Category.kind:type_name -> finance.v1.CategoryKind
-	273, // 4: finance.v1.Category.names:type_name -> finance.v1.Category.NamesEntry
-	274, // 5: finance.v1.Category.system_names:type_name -> finance.v1.Category.SystemNamesEntry
+	275, // 4: finance.v1.Category.names:type_name -> finance.v1.Category.NamesEntry
+	276, // 5: finance.v1.Category.system_names:type_name -> finance.v1.Category.SystemNamesEntry
 	3,   // 6: finance.v1.SystemCategory.kind:type_name -> finance.v1.CategoryKind
-	275, // 7: finance.v1.SystemCategory.names:type_name -> finance.v1.SystemCategory.NamesEntry
+	277, // 7: finance.v1.SystemCategory.names:type_name -> finance.v1.SystemCategory.NamesEntry
 	4,   // 8: finance.v1.Transaction.type:type_name -> finance.v1.TransactionType
 	30,  // 9: finance.v1.Transaction.splits:type_name -> finance.v1.Split
-	279, // 10: finance.v1.Transaction.voided_at:type_name -> google.protobuf.Timestamp
-	279, // 11: finance.v1.Transaction.created_at:type_name -> google.protobuf.Timestamp
+	281, // 10: finance.v1.Transaction.voided_at:type_name -> google.protobuf.Timestamp
+	281, // 11: finance.v1.Transaction.created_at:type_name -> google.protobuf.Timestamp
 	5,   // 12: finance.v1.Transaction.status:type_name -> finance.v1.TransactionStatus
-	279, // 13: finance.v1.Transaction.completed_at:type_name -> google.protobuf.Timestamp
+	281, // 13: finance.v1.Transaction.completed_at:type_name -> google.protobuf.Timestamp
 	196, // 14: finance.v1.Transaction.savings_uses:type_name -> finance.v1.SavingsUse
 	32,  // 15: finance.v1.Transaction.source:type_name -> finance.v1.TransactionSource
 	6,   // 16: finance.v1.LedgerEntry.entry_type:type_name -> finance.v1.EntryType
 	7,   // 17: finance.v1.LedgerEntry.direction:type_name -> finance.v1.Direction
-	279, // 18: finance.v1.LedgerEntry.posted_at:type_name -> google.protobuf.Timestamp
+	281, // 18: finance.v1.LedgerEntry.posted_at:type_name -> google.protobuf.Timestamp
 	10,  // 19: finance.v1.LoanTerms.method:type_name -> finance.v1.LoanMethod
 	11,  // 20: finance.v1.LoanTerms.prepay_mode:type_name -> finance.v1.PrepayEffect
 	36,  // 21: finance.v1.LoanTerms.rate_steps:type_name -> finance.v1.RateStep
@@ -22173,15 +22260,15 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	26,  // 52: finance.v1.RestoreAccountResponse.account:type_name -> finance.v1.Account
 	29,  // 53: finance.v1.ListSystemCategoriesResponse.categories:type_name -> finance.v1.SystemCategory
 	3,   // 54: finance.v1.PutSystemCategoryRequest.kind:type_name -> finance.v1.CategoryKind
-	276, // 55: finance.v1.PutSystemCategoryRequest.names:type_name -> finance.v1.PutSystemCategoryRequest.NamesEntry
+	278, // 55: finance.v1.PutSystemCategoryRequest.names:type_name -> finance.v1.PutSystemCategoryRequest.NamesEntry
 	29,  // 56: finance.v1.PutSystemCategoryResponse.category:type_name -> finance.v1.SystemCategory
 	29,  // 57: finance.v1.ArchiveSystemCategoryResponse.category:type_name -> finance.v1.SystemCategory
 	29,  // 58: finance.v1.RestoreSystemCategoryResponse.category:type_name -> finance.v1.SystemCategory
 	28,  // 59: finance.v1.ListCategoriesResponse.categories:type_name -> finance.v1.Category
 	3,   // 60: finance.v1.CreateCategoryRequest.kind:type_name -> finance.v1.CategoryKind
-	277, // 61: finance.v1.CreateCategoryRequest.names:type_name -> finance.v1.CreateCategoryRequest.NamesEntry
+	279, // 61: finance.v1.CreateCategoryRequest.names:type_name -> finance.v1.CreateCategoryRequest.NamesEntry
 	28,  // 62: finance.v1.CreateCategoryResponse.category:type_name -> finance.v1.Category
-	278, // 63: finance.v1.UpdateCategoryRequest.names:type_name -> finance.v1.UpdateCategoryRequest.NamesEntry
+	280, // 63: finance.v1.UpdateCategoryRequest.names:type_name -> finance.v1.UpdateCategoryRequest.NamesEntry
 	28,  // 64: finance.v1.UpdateCategoryResponse.category:type_name -> finance.v1.Category
 	28,  // 65: finance.v1.ArchiveCategoryResponse.category:type_name -> finance.v1.Category
 	28,  // 66: finance.v1.RestoreCategoryResponse.category:type_name -> finance.v1.Category
@@ -22297,12 +22384,12 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	1,   // 176: finance.v1.SavingsGoal.visibility:type_name -> finance.v1.AccountVisibility
 	15,  // 177: finance.v1.SavingsGoal.pace:type_name -> finance.v1.SavingsPace
 	192, // 178: finance.v1.SavingsGoal.allocations:type_name -> finance.v1.SavingsAllocation
-	279, // 179: finance.v1.SavingsGoal.completed_at:type_name -> google.protobuf.Timestamp
+	281, // 179: finance.v1.SavingsGoal.completed_at:type_name -> google.protobuf.Timestamp
 	14,  // 180: finance.v1.SavingsGoal.status:type_name -> finance.v1.SavingsStatus
 	27,  // 181: finance.v1.SavingsGoal.grants:type_name -> finance.v1.AccessGrant
-	279, // 182: finance.v1.SavingsGoal.used_at:type_name -> google.protobuf.Timestamp
+	281, // 182: finance.v1.SavingsGoal.used_at:type_name -> google.protobuf.Timestamp
 	16,  // 183: finance.v1.SavingsEntry.kind:type_name -> finance.v1.SavingsEntryKind
-	279, // 184: finance.v1.SavingsEntry.created_at:type_name -> google.protobuf.Timestamp
+	281, // 184: finance.v1.SavingsEntry.created_at:type_name -> google.protobuf.Timestamp
 	25,  // 185: finance.v1.SavingsReport.allocated:type_name -> finance.v1.Money
 	197, // 186: finance.v1.SavingsReport.months:type_name -> finance.v1.SavingsMonth
 	194, // 187: finance.v1.SavingsReport.recent:type_name -> finance.v1.SavingsEntry
@@ -22369,11 +22456,11 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	24,  // 248: finance.v1.TransactionEvent.kind:type_name -> finance.v1.TransactionEventKind
 	32,  // 249: finance.v1.TransactionEvent.source:type_name -> finance.v1.TransactionSource
 	266, // 250: finance.v1.TransactionEvent.snapshot:type_name -> finance.v1.TransactionSnapshot
-	279, // 251: finance.v1.TransactionEvent.created_at:type_name -> google.protobuf.Timestamp
+	281, // 251: finance.v1.TransactionEvent.created_at:type_name -> google.protobuf.Timestamp
 	267, // 252: finance.v1.ListTransactionEventsResponse.events:type_name -> finance.v1.TransactionEvent
 	32,  // 253: finance.v1.SourceTransaction.source:type_name -> finance.v1.TransactionSource
 	266, // 254: finance.v1.SourceTransaction.snapshot:type_name -> finance.v1.TransactionSnapshot
-	270, // 255: finance.v1.ListTransactionsBySourceResponse.transactions:type_name -> finance.v1.SourceTransaction
+	272, // 255: finance.v1.ListTransactionsBySourceResponse.transactions:type_name -> finance.v1.SourceTransaction
 	46,  // 256: finance.v1.FinanceService.ListAccounts:input_type -> finance.v1.ListAccountsRequest
 	48,  // 257: finance.v1.FinanceService.GetAccount:input_type -> finance.v1.GetAccountRequest
 	50,  // 258: finance.v1.FinanceService.GetAccountSummary:input_type -> finance.v1.GetAccountSummaryRequest
@@ -22418,156 +22505,158 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	99,  // 297: finance.v1.FinanceService.MoveAccounts:input_type -> finance.v1.MoveAccountsRequest
 	105, // 298: finance.v1.FinanceService.CreateTransaction:input_type -> finance.v1.CreateTransactionRequest
 	107, // 299: finance.v1.FinanceService.UpdateTransaction:input_type -> finance.v1.UpdateTransactionRequest
-	268, // 300: finance.v1.FinanceService.ListTransactionEvents:input_type -> finance.v1.ListTransactionEventsRequest
-	271, // 301: finance.v1.FinanceService.ListTransactionsBySource:input_type -> finance.v1.ListTransactionsBySourceRequest
-	109, // 302: finance.v1.FinanceService.DeleteTransaction:input_type -> finance.v1.DeleteTransactionRequest
-	111, // 303: finance.v1.FinanceService.UndoDeleteTransaction:input_type -> finance.v1.UndoDeleteTransactionRequest
-	113, // 304: finance.v1.FinanceService.CompleteTransaction:input_type -> finance.v1.CompleteTransactionRequest
-	115, // 305: finance.v1.FinanceService.CreateRefund:input_type -> finance.v1.CreateRefundRequest
-	120, // 306: finance.v1.FinanceService.CreateTransfer:input_type -> finance.v1.CreateTransferRequest
-	122, // 307: finance.v1.FinanceService.UpdateTransfer:input_type -> finance.v1.UpdateTransferRequest
-	124, // 308: finance.v1.FinanceService.DeleteTransfer:input_type -> finance.v1.DeleteTransferRequest
-	126, // 309: finance.v1.FinanceService.UndoDeleteTransfer:input_type -> finance.v1.UndoDeleteTransferRequest
-	132, // 310: finance.v1.FinanceService.SetWorkspaceBudget:input_type -> finance.v1.SetWorkspaceBudgetRequest
-	134, // 311: finance.v1.FinanceService.SetCategoryBudget:input_type -> finance.v1.SetCategoryBudgetRequest
-	136, // 312: finance.v1.FinanceService.ClearBudget:input_type -> finance.v1.ClearBudgetRequest
-	142, // 313: finance.v1.FinanceService.CreateDebt:input_type -> finance.v1.CreateDebtRequest
-	145, // 314: finance.v1.FinanceService.UpdateDebt:input_type -> finance.v1.UpdateDebtRequest
-	157, // 315: finance.v1.FinanceService.VoidDebt:input_type -> finance.v1.VoidDebtRequest
-	159, // 316: finance.v1.FinanceService.UndoVoidDebt:input_type -> finance.v1.UndoVoidDebtRequest
-	161, // 317: finance.v1.FinanceService.RecordDebtPayment:input_type -> finance.v1.RecordDebtPaymentRequest
-	165, // 318: finance.v1.FinanceService.VoidDebtPayment:input_type -> finance.v1.VoidDebtPaymentRequest
-	167, // 319: finance.v1.FinanceService.UndoVoidDebtPayment:input_type -> finance.v1.UndoVoidDebtPaymentRequest
-	169, // 320: finance.v1.FinanceService.AdjustDebt:input_type -> finance.v1.AdjustDebtRequest
-	147, // 321: finance.v1.FinanceService.ConvertDebtToLoan:input_type -> finance.v1.ConvertDebtToLoanRequest
-	149, // 322: finance.v1.FinanceService.RemoveDebtLoan:input_type -> finance.v1.RemoveDebtLoanRequest
-	151, // 323: finance.v1.FinanceService.SetDebtRate:input_type -> finance.v1.SetDebtRateRequest
-	153, // 324: finance.v1.FinanceService.DeleteDebtRate:input_type -> finance.v1.DeleteDebtRateRequest
-	155, // 325: finance.v1.FinanceService.PreviewDebtSchedule:input_type -> finance.v1.PreviewDebtScheduleRequest
-	203, // 326: finance.v1.FinanceService.CreateSavingsGoal:input_type -> finance.v1.CreateSavingsGoalRequest
-	205, // 327: finance.v1.FinanceService.UpdateSavingsGoal:input_type -> finance.v1.UpdateSavingsGoalRequest
-	207, // 328: finance.v1.FinanceService.SetSavingsGoalAccess:input_type -> finance.v1.SetSavingsGoalAccessRequest
-	209, // 329: finance.v1.FinanceService.ArchiveSavingsGoal:input_type -> finance.v1.ArchiveSavingsGoalRequest
-	211, // 330: finance.v1.FinanceService.RestoreSavingsGoal:input_type -> finance.v1.RestoreSavingsGoalRequest
-	213, // 331: finance.v1.FinanceService.AddSavingsContribution:input_type -> finance.v1.AddSavingsContributionRequest
-	215, // 332: finance.v1.FinanceService.WithdrawSavings:input_type -> finance.v1.WithdrawSavingsRequest
-	217, // 333: finance.v1.FinanceService.UseSavings:input_type -> finance.v1.UseSavingsRequest
-	219, // 334: finance.v1.FinanceService.MarkSavingsGoalUsed:input_type -> finance.v1.MarkSavingsGoalUsedRequest
-	221, // 335: finance.v1.FinanceService.ReopenSavingsGoal:input_type -> finance.v1.ReopenSavingsGoalRequest
-	231, // 336: finance.v1.FinanceService.ListInstallmentPlans:input_type -> finance.v1.ListInstallmentPlansRequest
-	233, // 337: finance.v1.FinanceService.GetInstallmentPlan:input_type -> finance.v1.GetInstallmentPlanRequest
-	257, // 338: finance.v1.FinanceService.ListLinkableTransfers:input_type -> finance.v1.ListLinkableTransfersRequest
-	259, // 339: finance.v1.FinanceService.PreviewInstallmentSettlement:input_type -> finance.v1.PreviewInstallmentSettlementRequest
-	236, // 340: finance.v1.FinanceService.CreateInstallmentPlan:input_type -> finance.v1.CreateInstallmentPlanRequest
-	238, // 341: finance.v1.FinanceService.UpdateInstallmentPlan:input_type -> finance.v1.UpdateInstallmentPlanRequest
-	240, // 342: finance.v1.FinanceService.CancelInstallmentPlan:input_type -> finance.v1.CancelInstallmentPlanRequest
-	242, // 343: finance.v1.FinanceService.MarkInstallmentCharged:input_type -> finance.v1.MarkInstallmentChargedRequest
-	244, // 344: finance.v1.FinanceService.RecordInstallmentCharge:input_type -> finance.v1.RecordInstallmentChargeRequest
-	246, // 345: finance.v1.FinanceService.UndoInstallmentCharge:input_type -> finance.v1.UndoInstallmentChargeRequest
-	250, // 346: finance.v1.FinanceService.RecordInstallmentPayment:input_type -> finance.v1.RecordInstallmentPaymentRequest
-	252, // 347: finance.v1.FinanceService.UndoInstallmentPayment:input_type -> finance.v1.UndoInstallmentPaymentRequest
-	254, // 348: finance.v1.FinanceService.WaiveInstallment:input_type -> finance.v1.WaiveInstallmentRequest
-	262, // 349: finance.v1.FinanceService.SettleInstallmentPlan:input_type -> finance.v1.SettleInstallmentPlanRequest
-	264, // 350: finance.v1.FinanceService.UndoInstallmentSettlement:input_type -> finance.v1.UndoInstallmentSettlementRequest
-	188, // 351: finance.v1.FinanceService.UpdateSettings:input_type -> finance.v1.UpdateSettingsRequest
-	47,  // 352: finance.v1.FinanceService.ListAccounts:output_type -> finance.v1.ListAccountsResponse
-	49,  // 353: finance.v1.FinanceService.GetAccount:output_type -> finance.v1.GetAccountResponse
-	51,  // 354: finance.v1.FinanceService.GetAccountSummary:output_type -> finance.v1.GetAccountSummaryResponse
-	53,  // 355: finance.v1.FinanceService.ListAccountEntries:output_type -> finance.v1.ListAccountEntriesResponse
-	55,  // 356: finance.v1.FinanceService.ListAccountAccess:output_type -> finance.v1.ListAccountAccessResponse
-	79,  // 357: finance.v1.FinanceService.ListCategories:output_type -> finance.v1.ListCategoriesResponse
-	71,  // 358: finance.v1.FinanceService.ListSystemCategories:output_type -> finance.v1.ListSystemCategoriesResponse
-	73,  // 359: finance.v1.FinanceService.PutSystemCategory:output_type -> finance.v1.PutSystemCategoryResponse
-	75,  // 360: finance.v1.FinanceService.ArchiveSystemCategory:output_type -> finance.v1.ArchiveSystemCategoryResponse
-	77,  // 361: finance.v1.FinanceService.RestoreSystemCategory:output_type -> finance.v1.RestoreSystemCategoryResponse
-	102, // 362: finance.v1.FinanceService.ListTransactions:output_type -> finance.v1.ListTransactionsResponse
-	104, // 363: finance.v1.FinanceService.GetTransaction:output_type -> finance.v1.GetTransactionResponse
-	118, // 364: finance.v1.FinanceService.ListRefunds:output_type -> finance.v1.ListRefundsResponse
-	129, // 365: finance.v1.FinanceService.ListBudgets:output_type -> finance.v1.ListBudgetsResponse
-	131, // 366: finance.v1.FinanceService.ListBudgetHistory:output_type -> finance.v1.ListBudgetHistoryResponse
-	139, // 367: finance.v1.FinanceService.ListDebts:output_type -> finance.v1.ListDebtsResponse
-	141, // 368: finance.v1.FinanceService.GetDebt:output_type -> finance.v1.GetDebtResponse
-	164, // 369: finance.v1.FinanceService.ListDebtPayments:output_type -> finance.v1.ListDebtPaymentsResponse
-	173, // 370: finance.v1.FinanceService.GetQuickAdd:output_type -> finance.v1.GetQuickAddResponse
-	177, // 371: finance.v1.FinanceService.GetDashboard:output_type -> finance.v1.GetDashboardResponse
-	183, // 372: finance.v1.FinanceService.GetReport:output_type -> finance.v1.GetReportResponse
-	200, // 373: finance.v1.FinanceService.ListSavingsGoals:output_type -> finance.v1.ListSavingsGoalsResponse
-	202, // 374: finance.v1.FinanceService.GetSavingsGoal:output_type -> finance.v1.GetSavingsGoalResponse
-	224, // 375: finance.v1.FinanceService.ListSavingsEntries:output_type -> finance.v1.ListSavingsEntriesResponse
-	226, // 376: finance.v1.FinanceService.GetSavingsReport:output_type -> finance.v1.GetSavingsReportResponse
-	191, // 377: finance.v1.FinanceService.StreamEvents:output_type -> finance.v1.StreamEventsResponse
-	187, // 378: finance.v1.FinanceService.GetSettings:output_type -> finance.v1.GetSettingsResponse
-	57,  // 379: finance.v1.FinanceService.CreateAccount:output_type -> finance.v1.CreateAccountResponse
-	59,  // 380: finance.v1.FinanceService.UpdateAccount:output_type -> finance.v1.UpdateAccountResponse
-	61,  // 381: finance.v1.FinanceService.AdjustAccountBalance:output_type -> finance.v1.AdjustAccountBalanceResponse
-	63,  // 382: finance.v1.FinanceService.SetAccountAccess:output_type -> finance.v1.SetAccountAccessResponse
-	65,  // 383: finance.v1.FinanceService.ArchiveAccount:output_type -> finance.v1.ArchiveAccountResponse
-	67,  // 384: finance.v1.FinanceService.RestoreAccount:output_type -> finance.v1.RestoreAccountResponse
-	69,  // 385: finance.v1.FinanceService.DeleteAccount:output_type -> finance.v1.DeleteAccountResponse
-	81,  // 386: finance.v1.FinanceService.CreateCategory:output_type -> finance.v1.CreateCategoryResponse
-	83,  // 387: finance.v1.FinanceService.UpdateCategory:output_type -> finance.v1.UpdateCategoryResponse
-	85,  // 388: finance.v1.FinanceService.ArchiveCategory:output_type -> finance.v1.ArchiveCategoryResponse
-	87,  // 389: finance.v1.FinanceService.RestoreCategory:output_type -> finance.v1.RestoreCategoryResponse
-	89,  // 390: finance.v1.FinanceService.DeleteCategory:output_type -> finance.v1.DeleteCategoryResponse
-	91,  // 391: finance.v1.FinanceService.ReassignCategory:output_type -> finance.v1.ReassignCategoryResponse
-	98,  // 392: finance.v1.FinanceService.PreviewAccountMove:output_type -> finance.v1.PreviewAccountMoveResponse
-	100, // 393: finance.v1.FinanceService.MoveAccounts:output_type -> finance.v1.MoveAccountsResponse
-	106, // 394: finance.v1.FinanceService.CreateTransaction:output_type -> finance.v1.CreateTransactionResponse
-	108, // 395: finance.v1.FinanceService.UpdateTransaction:output_type -> finance.v1.UpdateTransactionResponse
-	269, // 396: finance.v1.FinanceService.ListTransactionEvents:output_type -> finance.v1.ListTransactionEventsResponse
-	272, // 397: finance.v1.FinanceService.ListTransactionsBySource:output_type -> finance.v1.ListTransactionsBySourceResponse
-	110, // 398: finance.v1.FinanceService.DeleteTransaction:output_type -> finance.v1.DeleteTransactionResponse
-	112, // 399: finance.v1.FinanceService.UndoDeleteTransaction:output_type -> finance.v1.UndoDeleteTransactionResponse
-	114, // 400: finance.v1.FinanceService.CompleteTransaction:output_type -> finance.v1.CompleteTransactionResponse
-	116, // 401: finance.v1.FinanceService.CreateRefund:output_type -> finance.v1.CreateRefundResponse
-	121, // 402: finance.v1.FinanceService.CreateTransfer:output_type -> finance.v1.CreateTransferResponse
-	123, // 403: finance.v1.FinanceService.UpdateTransfer:output_type -> finance.v1.UpdateTransferResponse
-	125, // 404: finance.v1.FinanceService.DeleteTransfer:output_type -> finance.v1.DeleteTransferResponse
-	127, // 405: finance.v1.FinanceService.UndoDeleteTransfer:output_type -> finance.v1.UndoDeleteTransferResponse
-	133, // 406: finance.v1.FinanceService.SetWorkspaceBudget:output_type -> finance.v1.SetWorkspaceBudgetResponse
-	135, // 407: finance.v1.FinanceService.SetCategoryBudget:output_type -> finance.v1.SetCategoryBudgetResponse
-	137, // 408: finance.v1.FinanceService.ClearBudget:output_type -> finance.v1.ClearBudgetResponse
-	144, // 409: finance.v1.FinanceService.CreateDebt:output_type -> finance.v1.CreateDebtResponse
-	146, // 410: finance.v1.FinanceService.UpdateDebt:output_type -> finance.v1.UpdateDebtResponse
-	158, // 411: finance.v1.FinanceService.VoidDebt:output_type -> finance.v1.VoidDebtResponse
-	160, // 412: finance.v1.FinanceService.UndoVoidDebt:output_type -> finance.v1.UndoVoidDebtResponse
-	162, // 413: finance.v1.FinanceService.RecordDebtPayment:output_type -> finance.v1.RecordDebtPaymentResponse
-	166, // 414: finance.v1.FinanceService.VoidDebtPayment:output_type -> finance.v1.VoidDebtPaymentResponse
-	168, // 415: finance.v1.FinanceService.UndoVoidDebtPayment:output_type -> finance.v1.UndoVoidDebtPaymentResponse
-	170, // 416: finance.v1.FinanceService.AdjustDebt:output_type -> finance.v1.AdjustDebtResponse
-	148, // 417: finance.v1.FinanceService.ConvertDebtToLoan:output_type -> finance.v1.ConvertDebtToLoanResponse
-	150, // 418: finance.v1.FinanceService.RemoveDebtLoan:output_type -> finance.v1.RemoveDebtLoanResponse
-	152, // 419: finance.v1.FinanceService.SetDebtRate:output_type -> finance.v1.SetDebtRateResponse
-	154, // 420: finance.v1.FinanceService.DeleteDebtRate:output_type -> finance.v1.DeleteDebtRateResponse
-	156, // 421: finance.v1.FinanceService.PreviewDebtSchedule:output_type -> finance.v1.PreviewDebtScheduleResponse
-	204, // 422: finance.v1.FinanceService.CreateSavingsGoal:output_type -> finance.v1.CreateSavingsGoalResponse
-	206, // 423: finance.v1.FinanceService.UpdateSavingsGoal:output_type -> finance.v1.UpdateSavingsGoalResponse
-	208, // 424: finance.v1.FinanceService.SetSavingsGoalAccess:output_type -> finance.v1.SetSavingsGoalAccessResponse
-	210, // 425: finance.v1.FinanceService.ArchiveSavingsGoal:output_type -> finance.v1.ArchiveSavingsGoalResponse
-	212, // 426: finance.v1.FinanceService.RestoreSavingsGoal:output_type -> finance.v1.RestoreSavingsGoalResponse
-	214, // 427: finance.v1.FinanceService.AddSavingsContribution:output_type -> finance.v1.AddSavingsContributionResponse
-	216, // 428: finance.v1.FinanceService.WithdrawSavings:output_type -> finance.v1.WithdrawSavingsResponse
-	218, // 429: finance.v1.FinanceService.UseSavings:output_type -> finance.v1.UseSavingsResponse
-	220, // 430: finance.v1.FinanceService.MarkSavingsGoalUsed:output_type -> finance.v1.MarkSavingsGoalUsedResponse
-	222, // 431: finance.v1.FinanceService.ReopenSavingsGoal:output_type -> finance.v1.ReopenSavingsGoalResponse
-	232, // 432: finance.v1.FinanceService.ListInstallmentPlans:output_type -> finance.v1.ListInstallmentPlansResponse
-	234, // 433: finance.v1.FinanceService.GetInstallmentPlan:output_type -> finance.v1.GetInstallmentPlanResponse
-	258, // 434: finance.v1.FinanceService.ListLinkableTransfers:output_type -> finance.v1.ListLinkableTransfersResponse
-	260, // 435: finance.v1.FinanceService.PreviewInstallmentSettlement:output_type -> finance.v1.PreviewInstallmentSettlementResponse
-	237, // 436: finance.v1.FinanceService.CreateInstallmentPlan:output_type -> finance.v1.CreateInstallmentPlanResponse
-	239, // 437: finance.v1.FinanceService.UpdateInstallmentPlan:output_type -> finance.v1.UpdateInstallmentPlanResponse
-	241, // 438: finance.v1.FinanceService.CancelInstallmentPlan:output_type -> finance.v1.CancelInstallmentPlanResponse
-	243, // 439: finance.v1.FinanceService.MarkInstallmentCharged:output_type -> finance.v1.MarkInstallmentChargedResponse
-	245, // 440: finance.v1.FinanceService.RecordInstallmentCharge:output_type -> finance.v1.RecordInstallmentChargeResponse
-	247, // 441: finance.v1.FinanceService.UndoInstallmentCharge:output_type -> finance.v1.UndoInstallmentChargeResponse
-	251, // 442: finance.v1.FinanceService.RecordInstallmentPayment:output_type -> finance.v1.RecordInstallmentPaymentResponse
-	253, // 443: finance.v1.FinanceService.UndoInstallmentPayment:output_type -> finance.v1.UndoInstallmentPaymentResponse
-	255, // 444: finance.v1.FinanceService.WaiveInstallment:output_type -> finance.v1.WaiveInstallmentResponse
-	263, // 445: finance.v1.FinanceService.SettleInstallmentPlan:output_type -> finance.v1.SettleInstallmentPlanResponse
-	265, // 446: finance.v1.FinanceService.UndoInstallmentSettlement:output_type -> finance.v1.UndoInstallmentSettlementResponse
-	189, // 447: finance.v1.FinanceService.UpdateSettings:output_type -> finance.v1.UpdateSettingsResponse
-	352, // [352:448] is the sub-list for method output_type
-	256, // [256:352] is the sub-list for method input_type
+	270, // 300: finance.v1.FinanceService.ListTransactionEvents:input_type -> finance.v1.ListTransactionEventsRequest
+	273, // 301: finance.v1.FinanceService.ListTransactionsBySource:input_type -> finance.v1.ListTransactionsBySourceRequest
+	268, // 302: finance.v1.FinanceService.ResetWorkspaceData:input_type -> finance.v1.ResetWorkspaceDataRequest
+	109, // 303: finance.v1.FinanceService.DeleteTransaction:input_type -> finance.v1.DeleteTransactionRequest
+	111, // 304: finance.v1.FinanceService.UndoDeleteTransaction:input_type -> finance.v1.UndoDeleteTransactionRequest
+	113, // 305: finance.v1.FinanceService.CompleteTransaction:input_type -> finance.v1.CompleteTransactionRequest
+	115, // 306: finance.v1.FinanceService.CreateRefund:input_type -> finance.v1.CreateRefundRequest
+	120, // 307: finance.v1.FinanceService.CreateTransfer:input_type -> finance.v1.CreateTransferRequest
+	122, // 308: finance.v1.FinanceService.UpdateTransfer:input_type -> finance.v1.UpdateTransferRequest
+	124, // 309: finance.v1.FinanceService.DeleteTransfer:input_type -> finance.v1.DeleteTransferRequest
+	126, // 310: finance.v1.FinanceService.UndoDeleteTransfer:input_type -> finance.v1.UndoDeleteTransferRequest
+	132, // 311: finance.v1.FinanceService.SetWorkspaceBudget:input_type -> finance.v1.SetWorkspaceBudgetRequest
+	134, // 312: finance.v1.FinanceService.SetCategoryBudget:input_type -> finance.v1.SetCategoryBudgetRequest
+	136, // 313: finance.v1.FinanceService.ClearBudget:input_type -> finance.v1.ClearBudgetRequest
+	142, // 314: finance.v1.FinanceService.CreateDebt:input_type -> finance.v1.CreateDebtRequest
+	145, // 315: finance.v1.FinanceService.UpdateDebt:input_type -> finance.v1.UpdateDebtRequest
+	157, // 316: finance.v1.FinanceService.VoidDebt:input_type -> finance.v1.VoidDebtRequest
+	159, // 317: finance.v1.FinanceService.UndoVoidDebt:input_type -> finance.v1.UndoVoidDebtRequest
+	161, // 318: finance.v1.FinanceService.RecordDebtPayment:input_type -> finance.v1.RecordDebtPaymentRequest
+	165, // 319: finance.v1.FinanceService.VoidDebtPayment:input_type -> finance.v1.VoidDebtPaymentRequest
+	167, // 320: finance.v1.FinanceService.UndoVoidDebtPayment:input_type -> finance.v1.UndoVoidDebtPaymentRequest
+	169, // 321: finance.v1.FinanceService.AdjustDebt:input_type -> finance.v1.AdjustDebtRequest
+	147, // 322: finance.v1.FinanceService.ConvertDebtToLoan:input_type -> finance.v1.ConvertDebtToLoanRequest
+	149, // 323: finance.v1.FinanceService.RemoveDebtLoan:input_type -> finance.v1.RemoveDebtLoanRequest
+	151, // 324: finance.v1.FinanceService.SetDebtRate:input_type -> finance.v1.SetDebtRateRequest
+	153, // 325: finance.v1.FinanceService.DeleteDebtRate:input_type -> finance.v1.DeleteDebtRateRequest
+	155, // 326: finance.v1.FinanceService.PreviewDebtSchedule:input_type -> finance.v1.PreviewDebtScheduleRequest
+	203, // 327: finance.v1.FinanceService.CreateSavingsGoal:input_type -> finance.v1.CreateSavingsGoalRequest
+	205, // 328: finance.v1.FinanceService.UpdateSavingsGoal:input_type -> finance.v1.UpdateSavingsGoalRequest
+	207, // 329: finance.v1.FinanceService.SetSavingsGoalAccess:input_type -> finance.v1.SetSavingsGoalAccessRequest
+	209, // 330: finance.v1.FinanceService.ArchiveSavingsGoal:input_type -> finance.v1.ArchiveSavingsGoalRequest
+	211, // 331: finance.v1.FinanceService.RestoreSavingsGoal:input_type -> finance.v1.RestoreSavingsGoalRequest
+	213, // 332: finance.v1.FinanceService.AddSavingsContribution:input_type -> finance.v1.AddSavingsContributionRequest
+	215, // 333: finance.v1.FinanceService.WithdrawSavings:input_type -> finance.v1.WithdrawSavingsRequest
+	217, // 334: finance.v1.FinanceService.UseSavings:input_type -> finance.v1.UseSavingsRequest
+	219, // 335: finance.v1.FinanceService.MarkSavingsGoalUsed:input_type -> finance.v1.MarkSavingsGoalUsedRequest
+	221, // 336: finance.v1.FinanceService.ReopenSavingsGoal:input_type -> finance.v1.ReopenSavingsGoalRequest
+	231, // 337: finance.v1.FinanceService.ListInstallmentPlans:input_type -> finance.v1.ListInstallmentPlansRequest
+	233, // 338: finance.v1.FinanceService.GetInstallmentPlan:input_type -> finance.v1.GetInstallmentPlanRequest
+	257, // 339: finance.v1.FinanceService.ListLinkableTransfers:input_type -> finance.v1.ListLinkableTransfersRequest
+	259, // 340: finance.v1.FinanceService.PreviewInstallmentSettlement:input_type -> finance.v1.PreviewInstallmentSettlementRequest
+	236, // 341: finance.v1.FinanceService.CreateInstallmentPlan:input_type -> finance.v1.CreateInstallmentPlanRequest
+	238, // 342: finance.v1.FinanceService.UpdateInstallmentPlan:input_type -> finance.v1.UpdateInstallmentPlanRequest
+	240, // 343: finance.v1.FinanceService.CancelInstallmentPlan:input_type -> finance.v1.CancelInstallmentPlanRequest
+	242, // 344: finance.v1.FinanceService.MarkInstallmentCharged:input_type -> finance.v1.MarkInstallmentChargedRequest
+	244, // 345: finance.v1.FinanceService.RecordInstallmentCharge:input_type -> finance.v1.RecordInstallmentChargeRequest
+	246, // 346: finance.v1.FinanceService.UndoInstallmentCharge:input_type -> finance.v1.UndoInstallmentChargeRequest
+	250, // 347: finance.v1.FinanceService.RecordInstallmentPayment:input_type -> finance.v1.RecordInstallmentPaymentRequest
+	252, // 348: finance.v1.FinanceService.UndoInstallmentPayment:input_type -> finance.v1.UndoInstallmentPaymentRequest
+	254, // 349: finance.v1.FinanceService.WaiveInstallment:input_type -> finance.v1.WaiveInstallmentRequest
+	262, // 350: finance.v1.FinanceService.SettleInstallmentPlan:input_type -> finance.v1.SettleInstallmentPlanRequest
+	264, // 351: finance.v1.FinanceService.UndoInstallmentSettlement:input_type -> finance.v1.UndoInstallmentSettlementRequest
+	188, // 352: finance.v1.FinanceService.UpdateSettings:input_type -> finance.v1.UpdateSettingsRequest
+	47,  // 353: finance.v1.FinanceService.ListAccounts:output_type -> finance.v1.ListAccountsResponse
+	49,  // 354: finance.v1.FinanceService.GetAccount:output_type -> finance.v1.GetAccountResponse
+	51,  // 355: finance.v1.FinanceService.GetAccountSummary:output_type -> finance.v1.GetAccountSummaryResponse
+	53,  // 356: finance.v1.FinanceService.ListAccountEntries:output_type -> finance.v1.ListAccountEntriesResponse
+	55,  // 357: finance.v1.FinanceService.ListAccountAccess:output_type -> finance.v1.ListAccountAccessResponse
+	79,  // 358: finance.v1.FinanceService.ListCategories:output_type -> finance.v1.ListCategoriesResponse
+	71,  // 359: finance.v1.FinanceService.ListSystemCategories:output_type -> finance.v1.ListSystemCategoriesResponse
+	73,  // 360: finance.v1.FinanceService.PutSystemCategory:output_type -> finance.v1.PutSystemCategoryResponse
+	75,  // 361: finance.v1.FinanceService.ArchiveSystemCategory:output_type -> finance.v1.ArchiveSystemCategoryResponse
+	77,  // 362: finance.v1.FinanceService.RestoreSystemCategory:output_type -> finance.v1.RestoreSystemCategoryResponse
+	102, // 363: finance.v1.FinanceService.ListTransactions:output_type -> finance.v1.ListTransactionsResponse
+	104, // 364: finance.v1.FinanceService.GetTransaction:output_type -> finance.v1.GetTransactionResponse
+	118, // 365: finance.v1.FinanceService.ListRefunds:output_type -> finance.v1.ListRefundsResponse
+	129, // 366: finance.v1.FinanceService.ListBudgets:output_type -> finance.v1.ListBudgetsResponse
+	131, // 367: finance.v1.FinanceService.ListBudgetHistory:output_type -> finance.v1.ListBudgetHistoryResponse
+	139, // 368: finance.v1.FinanceService.ListDebts:output_type -> finance.v1.ListDebtsResponse
+	141, // 369: finance.v1.FinanceService.GetDebt:output_type -> finance.v1.GetDebtResponse
+	164, // 370: finance.v1.FinanceService.ListDebtPayments:output_type -> finance.v1.ListDebtPaymentsResponse
+	173, // 371: finance.v1.FinanceService.GetQuickAdd:output_type -> finance.v1.GetQuickAddResponse
+	177, // 372: finance.v1.FinanceService.GetDashboard:output_type -> finance.v1.GetDashboardResponse
+	183, // 373: finance.v1.FinanceService.GetReport:output_type -> finance.v1.GetReportResponse
+	200, // 374: finance.v1.FinanceService.ListSavingsGoals:output_type -> finance.v1.ListSavingsGoalsResponse
+	202, // 375: finance.v1.FinanceService.GetSavingsGoal:output_type -> finance.v1.GetSavingsGoalResponse
+	224, // 376: finance.v1.FinanceService.ListSavingsEntries:output_type -> finance.v1.ListSavingsEntriesResponse
+	226, // 377: finance.v1.FinanceService.GetSavingsReport:output_type -> finance.v1.GetSavingsReportResponse
+	191, // 378: finance.v1.FinanceService.StreamEvents:output_type -> finance.v1.StreamEventsResponse
+	187, // 379: finance.v1.FinanceService.GetSettings:output_type -> finance.v1.GetSettingsResponse
+	57,  // 380: finance.v1.FinanceService.CreateAccount:output_type -> finance.v1.CreateAccountResponse
+	59,  // 381: finance.v1.FinanceService.UpdateAccount:output_type -> finance.v1.UpdateAccountResponse
+	61,  // 382: finance.v1.FinanceService.AdjustAccountBalance:output_type -> finance.v1.AdjustAccountBalanceResponse
+	63,  // 383: finance.v1.FinanceService.SetAccountAccess:output_type -> finance.v1.SetAccountAccessResponse
+	65,  // 384: finance.v1.FinanceService.ArchiveAccount:output_type -> finance.v1.ArchiveAccountResponse
+	67,  // 385: finance.v1.FinanceService.RestoreAccount:output_type -> finance.v1.RestoreAccountResponse
+	69,  // 386: finance.v1.FinanceService.DeleteAccount:output_type -> finance.v1.DeleteAccountResponse
+	81,  // 387: finance.v1.FinanceService.CreateCategory:output_type -> finance.v1.CreateCategoryResponse
+	83,  // 388: finance.v1.FinanceService.UpdateCategory:output_type -> finance.v1.UpdateCategoryResponse
+	85,  // 389: finance.v1.FinanceService.ArchiveCategory:output_type -> finance.v1.ArchiveCategoryResponse
+	87,  // 390: finance.v1.FinanceService.RestoreCategory:output_type -> finance.v1.RestoreCategoryResponse
+	89,  // 391: finance.v1.FinanceService.DeleteCategory:output_type -> finance.v1.DeleteCategoryResponse
+	91,  // 392: finance.v1.FinanceService.ReassignCategory:output_type -> finance.v1.ReassignCategoryResponse
+	98,  // 393: finance.v1.FinanceService.PreviewAccountMove:output_type -> finance.v1.PreviewAccountMoveResponse
+	100, // 394: finance.v1.FinanceService.MoveAccounts:output_type -> finance.v1.MoveAccountsResponse
+	106, // 395: finance.v1.FinanceService.CreateTransaction:output_type -> finance.v1.CreateTransactionResponse
+	108, // 396: finance.v1.FinanceService.UpdateTransaction:output_type -> finance.v1.UpdateTransactionResponse
+	271, // 397: finance.v1.FinanceService.ListTransactionEvents:output_type -> finance.v1.ListTransactionEventsResponse
+	274, // 398: finance.v1.FinanceService.ListTransactionsBySource:output_type -> finance.v1.ListTransactionsBySourceResponse
+	269, // 399: finance.v1.FinanceService.ResetWorkspaceData:output_type -> finance.v1.ResetWorkspaceDataResponse
+	110, // 400: finance.v1.FinanceService.DeleteTransaction:output_type -> finance.v1.DeleteTransactionResponse
+	112, // 401: finance.v1.FinanceService.UndoDeleteTransaction:output_type -> finance.v1.UndoDeleteTransactionResponse
+	114, // 402: finance.v1.FinanceService.CompleteTransaction:output_type -> finance.v1.CompleteTransactionResponse
+	116, // 403: finance.v1.FinanceService.CreateRefund:output_type -> finance.v1.CreateRefundResponse
+	121, // 404: finance.v1.FinanceService.CreateTransfer:output_type -> finance.v1.CreateTransferResponse
+	123, // 405: finance.v1.FinanceService.UpdateTransfer:output_type -> finance.v1.UpdateTransferResponse
+	125, // 406: finance.v1.FinanceService.DeleteTransfer:output_type -> finance.v1.DeleteTransferResponse
+	127, // 407: finance.v1.FinanceService.UndoDeleteTransfer:output_type -> finance.v1.UndoDeleteTransferResponse
+	133, // 408: finance.v1.FinanceService.SetWorkspaceBudget:output_type -> finance.v1.SetWorkspaceBudgetResponse
+	135, // 409: finance.v1.FinanceService.SetCategoryBudget:output_type -> finance.v1.SetCategoryBudgetResponse
+	137, // 410: finance.v1.FinanceService.ClearBudget:output_type -> finance.v1.ClearBudgetResponse
+	144, // 411: finance.v1.FinanceService.CreateDebt:output_type -> finance.v1.CreateDebtResponse
+	146, // 412: finance.v1.FinanceService.UpdateDebt:output_type -> finance.v1.UpdateDebtResponse
+	158, // 413: finance.v1.FinanceService.VoidDebt:output_type -> finance.v1.VoidDebtResponse
+	160, // 414: finance.v1.FinanceService.UndoVoidDebt:output_type -> finance.v1.UndoVoidDebtResponse
+	162, // 415: finance.v1.FinanceService.RecordDebtPayment:output_type -> finance.v1.RecordDebtPaymentResponse
+	166, // 416: finance.v1.FinanceService.VoidDebtPayment:output_type -> finance.v1.VoidDebtPaymentResponse
+	168, // 417: finance.v1.FinanceService.UndoVoidDebtPayment:output_type -> finance.v1.UndoVoidDebtPaymentResponse
+	170, // 418: finance.v1.FinanceService.AdjustDebt:output_type -> finance.v1.AdjustDebtResponse
+	148, // 419: finance.v1.FinanceService.ConvertDebtToLoan:output_type -> finance.v1.ConvertDebtToLoanResponse
+	150, // 420: finance.v1.FinanceService.RemoveDebtLoan:output_type -> finance.v1.RemoveDebtLoanResponse
+	152, // 421: finance.v1.FinanceService.SetDebtRate:output_type -> finance.v1.SetDebtRateResponse
+	154, // 422: finance.v1.FinanceService.DeleteDebtRate:output_type -> finance.v1.DeleteDebtRateResponse
+	156, // 423: finance.v1.FinanceService.PreviewDebtSchedule:output_type -> finance.v1.PreviewDebtScheduleResponse
+	204, // 424: finance.v1.FinanceService.CreateSavingsGoal:output_type -> finance.v1.CreateSavingsGoalResponse
+	206, // 425: finance.v1.FinanceService.UpdateSavingsGoal:output_type -> finance.v1.UpdateSavingsGoalResponse
+	208, // 426: finance.v1.FinanceService.SetSavingsGoalAccess:output_type -> finance.v1.SetSavingsGoalAccessResponse
+	210, // 427: finance.v1.FinanceService.ArchiveSavingsGoal:output_type -> finance.v1.ArchiveSavingsGoalResponse
+	212, // 428: finance.v1.FinanceService.RestoreSavingsGoal:output_type -> finance.v1.RestoreSavingsGoalResponse
+	214, // 429: finance.v1.FinanceService.AddSavingsContribution:output_type -> finance.v1.AddSavingsContributionResponse
+	216, // 430: finance.v1.FinanceService.WithdrawSavings:output_type -> finance.v1.WithdrawSavingsResponse
+	218, // 431: finance.v1.FinanceService.UseSavings:output_type -> finance.v1.UseSavingsResponse
+	220, // 432: finance.v1.FinanceService.MarkSavingsGoalUsed:output_type -> finance.v1.MarkSavingsGoalUsedResponse
+	222, // 433: finance.v1.FinanceService.ReopenSavingsGoal:output_type -> finance.v1.ReopenSavingsGoalResponse
+	232, // 434: finance.v1.FinanceService.ListInstallmentPlans:output_type -> finance.v1.ListInstallmentPlansResponse
+	234, // 435: finance.v1.FinanceService.GetInstallmentPlan:output_type -> finance.v1.GetInstallmentPlanResponse
+	258, // 436: finance.v1.FinanceService.ListLinkableTransfers:output_type -> finance.v1.ListLinkableTransfersResponse
+	260, // 437: finance.v1.FinanceService.PreviewInstallmentSettlement:output_type -> finance.v1.PreviewInstallmentSettlementResponse
+	237, // 438: finance.v1.FinanceService.CreateInstallmentPlan:output_type -> finance.v1.CreateInstallmentPlanResponse
+	239, // 439: finance.v1.FinanceService.UpdateInstallmentPlan:output_type -> finance.v1.UpdateInstallmentPlanResponse
+	241, // 440: finance.v1.FinanceService.CancelInstallmentPlan:output_type -> finance.v1.CancelInstallmentPlanResponse
+	243, // 441: finance.v1.FinanceService.MarkInstallmentCharged:output_type -> finance.v1.MarkInstallmentChargedResponse
+	245, // 442: finance.v1.FinanceService.RecordInstallmentCharge:output_type -> finance.v1.RecordInstallmentChargeResponse
+	247, // 443: finance.v1.FinanceService.UndoInstallmentCharge:output_type -> finance.v1.UndoInstallmentChargeResponse
+	251, // 444: finance.v1.FinanceService.RecordInstallmentPayment:output_type -> finance.v1.RecordInstallmentPaymentResponse
+	253, // 445: finance.v1.FinanceService.UndoInstallmentPayment:output_type -> finance.v1.UndoInstallmentPaymentResponse
+	255, // 446: finance.v1.FinanceService.WaiveInstallment:output_type -> finance.v1.WaiveInstallmentResponse
+	263, // 447: finance.v1.FinanceService.SettleInstallmentPlan:output_type -> finance.v1.SettleInstallmentPlanResponse
+	265, // 448: finance.v1.FinanceService.UndoInstallmentSettlement:output_type -> finance.v1.UndoInstallmentSettlementResponse
+	189, // 449: finance.v1.FinanceService.UpdateSettings:output_type -> finance.v1.UpdateSettingsResponse
+	353, // [353:450] is the sub-list for method output_type
+	256, // [256:353] is the sub-list for method input_type
 	256, // [256:256] is the sub-list for extension type_name
 	256, // [256:256] is the sub-list for extension extendee
 	0,   // [0:256] is the sub-list for field type_name
@@ -22598,7 +22687,7 @@ func file_finance_v1_finance_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_finance_v1_finance_proto_rawDesc), len(file_finance_v1_finance_proto_rawDesc)),
 			NumEnums:      25,
-			NumMessages:   254,
+			NumMessages:   256,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -35,9 +35,9 @@ public final class Permissions {
   static {
     java.lang.String[] descriptorData = {
       "\n\034finance/v1/permissions.proto\022\nfinance." +
-      "v1\032\026authz/v1/options.protoB\330\004Z/github.co" +
+      "v1\032\026authz/v1/options.protoB\330\005Z/github.co" +
       "m/huponx/protogen/finance/v1;financev1\312\363" +
-      "\030\242\004RtR\023finance:ledger:read\242\001\\See account" +
+      "\030\242\005RtR\023finance:ledger:read\242\001\\See account" +
       "s, transactions, budgets, debts and repo" +
       "rts of the workspaces the user belongs t" +
       "oRjR\024finance:ledger:write\242\001QRecord trans" +
@@ -47,10 +47,14 @@ public final class Permissions {
       " a finance workspace (currency)RpR\024finan" +
       "ce:system:write\242\001WManage the system cate" +
       "gories that every workspace shares (add," +
-      " rename, restyle, retire)RzR\022finance:eve" +
-      "nt:read\242\001cRead the events of the transac" +
-      "tions that another service keeps a recor" +
-      "d of (service role, internal)b\006proto3"
+      " rename, restyle, retire)R~R\027finance:wor" +
+      "kspace:reset\242\001bDelete all the data of a " +
+      "personal workspace (service role used by" +
+      " the workspace service, internal)RzR\022fin" +
+      "ance:event:read\242\001cRead the events of the" +
+      " transactions that another service keeps" +
+      " a record of (service role, internal)b\006p" +
+      "roto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

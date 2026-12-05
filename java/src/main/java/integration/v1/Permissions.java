@@ -35,19 +35,23 @@ public final class Permissions {
   static {
     java.lang.String[] descriptorData = {
       "\n integration/v1/permissions.proto\022\016inte" +
-      "gration.v1\032\026authz/v1/options.protoB\332\003Z7g" +
+      "gration.v1\032\026authz/v1/options.protoB\362\004Z7g" +
       "ithub.com/huponx/protogen/integration/v1" +
-      ";integrationv1\312\363\030\234\003R~R\032integration:conne" +
+      ";integrationv1\312\363\030\264\004R~R\032integration:conne" +
       "ction:use\242\001_Link provider accounts to th" +
       "e workspaces the user belongs to, sync t" +
       "hem, and read their recordsRpR\032integrati" +
       "on:provider:admin\242\001QDefine providers: ed" +
       "it their spec, enable them and run the t" +
-      "est with a real loginR\247\001R\027integration:re" +
-      "cord:read\242\001\212\001Read the change log and the" +
-      " records of the connections that opted i" +
-      "n to the calling app (service role integ" +
-      "ration_record_reader, internal)b\006proto3"
+      "est with a real loginR\225\001R\033integration:wo" +
+      "rkspace:reset\242\001uDelete all the connectio" +
+      "ns and records of a personal workspace (" +
+      "service role used by the workspace servi" +
+      "ce, internal)R\247\001R\027integration:record:rea" +
+      "d\242\001\212\001Read the change log and the records" +
+      " of the connections that opted in to the" +
+      " calling app (service role integration_r" +
+      "ecord_reader, internal)b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

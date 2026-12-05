@@ -28,6 +28,7 @@ const (
 	BillingService_CancelBill_FullMethodName            = "/billing.v1.BillingService/CancelBill"
 	BillingService_TransferBillOwner_FullMethodName     = "/billing.v1.BillingService/TransferBillOwner"
 	BillingService_CountOwnedBills_FullMethodName       = "/billing.v1.BillingService/CountOwnedBills"
+	BillingService_ResetWorkspaceData_FullMethodName    = "/billing.v1.BillingService/ResetWorkspaceData"
 	BillingService_RecordPayment_FullMethodName         = "/billing.v1.BillingService/RecordPayment"
 	BillingService_VoidPayment_FullMethodName           = "/billing.v1.BillingService/VoidPayment"
 	BillingService_ResolvePayment_FullMethodName        = "/billing.v1.BillingService/ResolvePayment"
@@ -87,6 +88,8 @@ type BillingServiceClient interface {
 	TransferBillOwner(ctx context.Context, in *TransferBillOwnerRequest, opts ...grpc.CallOption) (*TransferBillOwnerResponse, error)
 	// CountOwnedBills: How many shared bills and templates a member still owns (blocks leaving the workspace). Permission: billing:member:read.
 	CountOwnedBills(ctx context.Context, in *CountOwnedBillsRequest, opts ...grpc.CallOption) (*CountOwnedBillsResponse, error)
+	// ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+	ResetWorkspaceData(ctx context.Context, in *ResetWorkspaceDataRequest, opts ...grpc.CallOption) (*ResetWorkspaceDataResponse, error)
 	// RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.
 	RecordPayment(ctx context.Context, in *RecordPaymentRequest, opts ...grpc.CallOption) (*RecordPaymentResponse, error)
 	// VoidPayment: Voids a payment (and the Finance transaction) and reverses its discount. Permission: billing:bill:write.
@@ -231,6 +234,16 @@ func (c *billingServiceClient) CountOwnedBills(ctx context.Context, in *CountOwn
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CountOwnedBillsResponse)
 	err := c.cc.Invoke(ctx, BillingService_CountOwnedBills_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *billingServiceClient) ResetWorkspaceData(ctx context.Context, in *ResetWorkspaceDataRequest, opts ...grpc.CallOption) (*ResetWorkspaceDataResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResetWorkspaceDataResponse)
+	err := c.cc.Invoke(ctx, BillingService_ResetWorkspaceData_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -510,6 +523,8 @@ type BillingServiceServer interface {
 	TransferBillOwner(context.Context, *TransferBillOwnerRequest) (*TransferBillOwnerResponse, error)
 	// CountOwnedBills: How many shared bills and templates a member still owns (blocks leaving the workspace). Permission: billing:member:read.
 	CountOwnedBills(context.Context, *CountOwnedBillsRequest) (*CountOwnedBillsResponse, error)
+	// ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+	ResetWorkspaceData(context.Context, *ResetWorkspaceDataRequest) (*ResetWorkspaceDataResponse, error)
 	// RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.
 	RecordPayment(context.Context, *RecordPaymentRequest) (*RecordPaymentResponse, error)
 	// VoidPayment: Voids a payment (and the Finance transaction) and reverses its discount. Permission: billing:bill:write.
@@ -596,6 +611,9 @@ func (UnimplementedBillingServiceServer) TransferBillOwner(context.Context, *Tra
 }
 func (UnimplementedBillingServiceServer) CountOwnedBills(context.Context, *CountOwnedBillsRequest) (*CountOwnedBillsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CountOwnedBills not implemented")
+}
+func (UnimplementedBillingServiceServer) ResetWorkspaceData(context.Context, *ResetWorkspaceDataRequest) (*ResetWorkspaceDataResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResetWorkspaceData not implemented")
 }
 func (UnimplementedBillingServiceServer) RecordPayment(context.Context, *RecordPaymentRequest) (*RecordPaymentResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RecordPayment not implemented")
@@ -845,6 +863,24 @@ func _BillingService_CountOwnedBills_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BillingServiceServer).CountOwnedBills(ctx, req.(*CountOwnedBillsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BillingService_ResetWorkspaceData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResetWorkspaceDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BillingServiceServer).ResetWorkspaceData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BillingService_ResetWorkspaceData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BillingServiceServer).ResetWorkspaceData(ctx, req.(*ResetWorkspaceDataRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1298,6 +1334,10 @@ var BillingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CountOwnedBills",
 			Handler:    _BillingService_CountOwnedBills_Handler,
+		},
+		{
+			MethodName: "ResetWorkspaceData",
+			Handler:    _BillingService_ResetWorkspaceData_Handler,
 		},
 		{
 			MethodName: "RecordPayment",

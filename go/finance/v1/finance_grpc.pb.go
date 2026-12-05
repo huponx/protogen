@@ -65,6 +65,7 @@ const (
 	FinanceService_UpdateTransaction_FullMethodName            = "/finance.v1.FinanceService/UpdateTransaction"
 	FinanceService_ListTransactionEvents_FullMethodName        = "/finance.v1.FinanceService/ListTransactionEvents"
 	FinanceService_ListTransactionsBySource_FullMethodName     = "/finance.v1.FinanceService/ListTransactionsBySource"
+	FinanceService_ResetWorkspaceData_FullMethodName           = "/finance.v1.FinanceService/ResetWorkspaceData"
 	FinanceService_DeleteTransaction_FullMethodName            = "/finance.v1.FinanceService/DeleteTransaction"
 	FinanceService_UndoDeleteTransaction_FullMethodName        = "/finance.v1.FinanceService/UndoDeleteTransaction"
 	FinanceService_CompleteTransaction_FullMethodName          = "/finance.v1.FinanceService/CompleteTransaction"
@@ -233,6 +234,10 @@ type FinanceServiceClient interface {
 	// ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
 	// Internal, same permission as ListTransactionEvents.
 	ListTransactionsBySource(ctx context.Context, in *ListTransactionsBySourceRequest, opts ...grpc.CallOption) (*ListTransactionsBySourceResponse, error)
+	// ResetWorkspaceData deletes everything a personal workspace holds (accounts, transactions, debts, budgets, ...) and
+	// recreates its settings; the system categories stay. Internal (no gateway route): called by the workspace service.
+	// Idempotent. Permission: finance:workspace:reset.
+	ResetWorkspaceData(ctx context.Context, in *ResetWorkspaceDataRequest, opts ...grpc.CallOption) (*ResetWorkspaceDataResponse, error)
 	// DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
 	DeleteTransaction(ctx context.Context, in *DeleteTransactionRequest, opts ...grpc.CallOption) (*DeleteTransactionResponse, error)
 	// UndoDeleteTransaction reposts a voided transaction within the undo grace period. Permission: finance:ledger:write.
@@ -806,6 +811,16 @@ func (c *financeServiceClient) ListTransactionsBySource(ctx context.Context, in 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListTransactionsBySourceResponse)
 	err := c.cc.Invoke(ctx, FinanceService_ListTransactionsBySource_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) ResetWorkspaceData(ctx context.Context, in *ResetWorkspaceDataRequest, opts ...grpc.CallOption) (*ResetWorkspaceDataResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResetWorkspaceDataResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ResetWorkspaceData_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1428,6 +1443,10 @@ type FinanceServiceServer interface {
 	// ListTransactionsBySource returns the current state of the transactions of the given sources, for reconciliation.
 	// Internal, same permission as ListTransactionEvents.
 	ListTransactionsBySource(context.Context, *ListTransactionsBySourceRequest) (*ListTransactionsBySourceResponse, error)
+	// ResetWorkspaceData deletes everything a personal workspace holds (accounts, transactions, debts, budgets, ...) and
+	// recreates its settings; the system categories stay. Internal (no gateway route): called by the workspace service.
+	// Idempotent. Permission: finance:workspace:reset.
+	ResetWorkspaceData(context.Context, *ResetWorkspaceDataRequest) (*ResetWorkspaceDataResponse, error)
 	// DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
 	DeleteTransaction(context.Context, *DeleteTransactionRequest) (*DeleteTransactionResponse, error)
 	// UndoDeleteTransaction reposts a voided transaction within the undo grace period. Permission: finance:ledger:write.
@@ -1675,6 +1694,9 @@ func (UnimplementedFinanceServiceServer) ListTransactionEvents(context.Context, 
 }
 func (UnimplementedFinanceServiceServer) ListTransactionsBySource(context.Context, *ListTransactionsBySourceRequest) (*ListTransactionsBySourceResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTransactionsBySource not implemented")
+}
+func (UnimplementedFinanceServiceServer) ResetWorkspaceData(context.Context, *ResetWorkspaceDataRequest) (*ResetWorkspaceDataResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResetWorkspaceData not implemented")
 }
 func (UnimplementedFinanceServiceServer) DeleteTransaction(context.Context, *DeleteTransactionRequest) (*DeleteTransactionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteTransaction not implemented")
@@ -2664,6 +2686,24 @@ func _FinanceService_ListTransactionsBySource_Handler(srv interface{}, ctx conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(FinanceServiceServer).ListTransactionsBySource(ctx, req.(*ListTransactionsBySourceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_ResetWorkspaceData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResetWorkspaceDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ResetWorkspaceData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ResetWorkspaceData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ResetWorkspaceData(ctx, req.(*ResetWorkspaceDataRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3754,6 +3794,10 @@ var FinanceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListTransactionsBySource",
 			Handler:    _FinanceService_ListTransactionsBySource_Handler,
+		},
+		{
+			MethodName: "ResetWorkspaceData",
+			Handler:    _FinanceService_ResetWorkspaceData_Handler,
 		},
 		{
 			MethodName: "DeleteTransaction",

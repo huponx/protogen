@@ -167,6 +167,16 @@ object IntegrationServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.integration.v1.IntegrationProto.javaDescriptor.getServices().get(0).getMethods().get(15)))
       .build()
   
+  val METHOD_RESET_WORKSPACE_DATA: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.integration.v1.ResetWorkspaceDataRequest, com.huponx.protogen.integration.v1.ResetWorkspaceDataResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("integration.v1.IntegrationService", "ResetWorkspaceData"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.integration.v1.ResetWorkspaceDataRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.integration.v1.ResetWorkspaceDataResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.integration.v1.IntegrationProto.javaDescriptor.getServices().get(0).getMethods().get(16)))
+      .build()
+  
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
     _root_.io.grpc.ServiceDescriptor.newBuilder("integration.v1.IntegrationService")
       .setSchemaDescriptor(new _root_.scalapb.grpc.ConcreteProtoFileDescriptorSupplier(com.huponx.protogen.integration.v1.IntegrationProto.javaDescriptor))
@@ -186,6 +196,7 @@ object IntegrationServiceGrpc {
       .addMethod(METHOD_ADMIN_VALIDATE_SPEC)
       .addMethod(METHOD_LIST_CHANGES)
       .addMethod(METHOD_GET_RECORDS)
+      .addMethod(METHOD_RESET_WORKSPACE_DATA)
       .build()
   
   /** IntegrationService links the accounts of a user at a provider (electricity, water, internet...), pulls their data on a
@@ -250,6 +261,9 @@ object IntegrationServiceGrpc {
     /** GetRecords: The current state of records by id, only those of connections that opted in to the calling app. Internal. Permission: integration:record:read.
       */
     def getRecords(request: com.huponx.protogen.integration.v1.GetRecordsRequest): scala.concurrent.Future[com.huponx.protogen.integration.v1.GetRecordsResponse]
+    /** ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+      */
+    def resetWorkspaceData(request: com.huponx.protogen.integration.v1.ResetWorkspaceDataRequest): scala.concurrent.Future[com.huponx.protogen.integration.v1.ResetWorkspaceDataResponse]
   }
   
   object IntegrationService extends _root_.scalapb.grpc.ServiceCompanion[IntegrationService] {
@@ -353,6 +367,12 @@ object IntegrationServiceGrpc {
           serviceImpl.getRecords(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
+      .addMethod(
+        METHOD_RESET_WORKSPACE_DATA,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.integration.v1.ResetWorkspaceDataRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.integration.v1.ResetWorkspaceDataResponse]) => {
+          serviceImpl.resetWorkspaceData(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
       .build()
   }
   
@@ -418,6 +438,9 @@ object IntegrationServiceGrpc {
     /** GetRecords: The current state of records by id, only those of connections that opted in to the calling app. Internal. Permission: integration:record:read.
       */
     def getRecords(request: com.huponx.protogen.integration.v1.GetRecordsRequest): com.huponx.protogen.integration.v1.GetRecordsResponse
+    /** ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+      */
+    def resetWorkspaceData(request: com.huponx.protogen.integration.v1.ResetWorkspaceDataRequest): com.huponx.protogen.integration.v1.ResetWorkspaceDataResponse
   }
   
   class IntegrationServiceBlockingStub(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions = _root_.io.grpc.CallOptions.DEFAULT) extends _root_.io.grpc.stub.AbstractStub[IntegrationServiceBlockingStub](channel, options) with IntegrationServiceBlockingClient {
@@ -515,6 +538,12 @@ object IntegrationServiceGrpc {
       */
     override def getRecords(request: com.huponx.protogen.integration.v1.GetRecordsRequest): com.huponx.protogen.integration.v1.GetRecordsResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_RECORDS, options, request)
+    }
+    
+    /** ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+      */
+    override def resetWorkspaceData(request: com.huponx.protogen.integration.v1.ResetWorkspaceDataRequest): com.huponx.protogen.integration.v1.ResetWorkspaceDataResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RESET_WORKSPACE_DATA, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): IntegrationServiceBlockingStub = new IntegrationServiceBlockingStub(channel, options)
@@ -615,6 +644,12 @@ object IntegrationServiceGrpc {
       */
     override def getRecords(request: com.huponx.protogen.integration.v1.GetRecordsRequest): scala.concurrent.Future[com.huponx.protogen.integration.v1.GetRecordsResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_RECORDS, options, request)
+    }
+    
+    /** ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+      */
+    override def resetWorkspaceData(request: com.huponx.protogen.integration.v1.ResetWorkspaceDataRequest): scala.concurrent.Future[com.huponx.protogen.integration.v1.ResetWorkspaceDataResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RESET_WORKSPACE_DATA, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): IntegrationServiceStub = new IntegrationServiceStub(channel, options)

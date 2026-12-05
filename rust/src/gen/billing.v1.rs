@@ -524,6 +524,16 @@ pub struct CountOwnedBillsResponse {
     #[prost(int64, tag="20")]
     pub shared_templates: i64,
 }
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ResetWorkspaceDataRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct ResetWorkspaceDataResponse {
+}
 /// ---- payments ----
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

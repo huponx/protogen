@@ -117,8 +117,8 @@ object Settings extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.bi
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = BillingProto.javaDescriptor.getMessageTypes().get(80)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = BillingProto.scalaDescriptor.messages(80)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = BillingProto.javaDescriptor.getMessageTypes().get(82)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = BillingProto.scalaDescriptor.messages(82)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {

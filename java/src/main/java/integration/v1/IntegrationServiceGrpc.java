@@ -522,6 +522,37 @@ public final class IntegrationServiceGrpc {
     return getGetRecordsMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<integration.v1.Integration.ResetWorkspaceDataRequest,
+      integration.v1.Integration.ResetWorkspaceDataResponse> getResetWorkspaceDataMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ResetWorkspaceData",
+      requestType = integration.v1.Integration.ResetWorkspaceDataRequest.class,
+      responseType = integration.v1.Integration.ResetWorkspaceDataResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<integration.v1.Integration.ResetWorkspaceDataRequest,
+      integration.v1.Integration.ResetWorkspaceDataResponse> getResetWorkspaceDataMethod() {
+    io.grpc.MethodDescriptor<integration.v1.Integration.ResetWorkspaceDataRequest, integration.v1.Integration.ResetWorkspaceDataResponse> getResetWorkspaceDataMethod;
+    if ((getResetWorkspaceDataMethod = IntegrationServiceGrpc.getResetWorkspaceDataMethod) == null) {
+      synchronized (IntegrationServiceGrpc.class) {
+        if ((getResetWorkspaceDataMethod = IntegrationServiceGrpc.getResetWorkspaceDataMethod) == null) {
+          IntegrationServiceGrpc.getResetWorkspaceDataMethod = getResetWorkspaceDataMethod =
+              io.grpc.MethodDescriptor.<integration.v1.Integration.ResetWorkspaceDataRequest, integration.v1.Integration.ResetWorkspaceDataResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ResetWorkspaceData"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  integration.v1.Integration.ResetWorkspaceDataRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  integration.v1.Integration.ResetWorkspaceDataResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new IntegrationServiceMethodDescriptorSupplier("ResetWorkspaceData"))
+              .build();
+        }
+      }
+    }
+    return getResetWorkspaceDataMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -739,6 +770,16 @@ public final class IntegrationServiceGrpc {
     default void getRecords(integration.v1.Integration.GetRecordsRequest request,
         io.grpc.stub.StreamObserver<integration.v1.Integration.GetRecordsResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetRecordsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+     * </pre>
+     */
+    default void resetWorkspaceData(integration.v1.Integration.ResetWorkspaceDataRequest request,
+        io.grpc.stub.StreamObserver<integration.v1.Integration.ResetWorkspaceDataResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getResetWorkspaceDataMethod(), responseObserver);
     }
   }
 
@@ -966,6 +1007,17 @@ public final class IntegrationServiceGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getGetRecordsMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     * <pre>
+     * ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+     * </pre>
+     */
+    public void resetWorkspaceData(integration.v1.Integration.ResetWorkspaceDataRequest request,
+        io.grpc.stub.StreamObserver<integration.v1.Integration.ResetWorkspaceDataResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getResetWorkspaceDataMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -1154,6 +1206,16 @@ public final class IntegrationServiceGrpc {
     public integration.v1.Integration.GetRecordsResponse getRecords(integration.v1.Integration.GetRecordsRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getGetRecordsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+     * </pre>
+     */
+    public integration.v1.Integration.ResetWorkspaceDataResponse resetWorkspaceData(integration.v1.Integration.ResetWorkspaceDataRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getResetWorkspaceDataMethod(), getCallOptions(), request);
     }
   }
 
@@ -1348,6 +1410,17 @@ public final class IntegrationServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getGetRecordsMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<integration.v1.Integration.ResetWorkspaceDataResponse> resetWorkspaceData(
+        integration.v1.Integration.ResetWorkspaceDataRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getResetWorkspaceDataMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_LIST_PROVIDERS = 0;
@@ -1366,6 +1439,7 @@ public final class IntegrationServiceGrpc {
   private static final int METHODID_ADMIN_VALIDATE_SPEC = 13;
   private static final int METHODID_LIST_CHANGES = 14;
   private static final int METHODID_GET_RECORDS = 15;
+  private static final int METHODID_RESET_WORKSPACE_DATA = 16;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -1447,6 +1521,10 @@ public final class IntegrationServiceGrpc {
         case METHODID_GET_RECORDS:
           serviceImpl.getRecords((integration.v1.Integration.GetRecordsRequest) request,
               (io.grpc.stub.StreamObserver<integration.v1.Integration.GetRecordsResponse>) responseObserver);
+          break;
+        case METHODID_RESET_WORKSPACE_DATA:
+          serviceImpl.resetWorkspaceData((integration.v1.Integration.ResetWorkspaceDataRequest) request,
+              (io.grpc.stub.StreamObserver<integration.v1.Integration.ResetWorkspaceDataResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -1578,6 +1656,13 @@ public final class IntegrationServiceGrpc {
               integration.v1.Integration.GetRecordsRequest,
               integration.v1.Integration.GetRecordsResponse>(
                 service, METHODID_GET_RECORDS)))
+        .addMethod(
+          getResetWorkspaceDataMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              integration.v1.Integration.ResetWorkspaceDataRequest,
+              integration.v1.Integration.ResetWorkspaceDataResponse>(
+                service, METHODID_RESET_WORKSPACE_DATA)))
         .build();
   }
 
@@ -1642,6 +1727,7 @@ public final class IntegrationServiceGrpc {
               .addMethod(getAdminValidateSpecMethod())
               .addMethod(getListChangesMethod())
               .addMethod(getGetRecordsMethod())
+              .addMethod(getResetWorkspaceDataMethod())
               .build();
         }
       }

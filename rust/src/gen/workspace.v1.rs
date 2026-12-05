@@ -117,6 +117,19 @@ pub struct DeleteWorkspaceResponse {
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ResetWorkspaceRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    /// Must be "RESET".
+    #[prost(string, tag="20")]
+    pub confirm: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct ResetWorkspaceResponse {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListMembersRequest {
     #[prost(string, tag="10")]
     pub workspace_id: ::prost::alloc::string::String,

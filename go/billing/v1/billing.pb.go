@@ -2563,6 +2563,86 @@ func (x *CountOwnedBillsResponse) GetSharedTemplates() int64 {
 	return 0
 }
 
+type ResetWorkspaceDataRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceId   string                 `protobuf:"bytes,10,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetWorkspaceDataRequest) Reset() {
+	*x = ResetWorkspaceDataRequest{}
+	mi := &file_billing_v1_billing_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetWorkspaceDataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetWorkspaceDataRequest) ProtoMessage() {}
+
+func (x *ResetWorkspaceDataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_billing_v1_billing_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetWorkspaceDataRequest.ProtoReflect.Descriptor instead.
+func (*ResetWorkspaceDataRequest) Descriptor() ([]byte, []int) {
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ResetWorkspaceDataRequest) GetWorkspaceId() string {
+	if x != nil {
+		return x.WorkspaceId
+	}
+	return ""
+}
+
+type ResetWorkspaceDataResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetWorkspaceDataResponse) Reset() {
+	*x = ResetWorkspaceDataResponse{}
+	mi := &file_billing_v1_billing_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetWorkspaceDataResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetWorkspaceDataResponse) ProtoMessage() {}
+
+func (x *ResetWorkspaceDataResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_billing_v1_billing_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetWorkspaceDataResponse.ProtoReflect.Descriptor instead.
+func (*ResetWorkspaceDataResponse) Descriptor() ([]byte, []int) {
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{28}
+}
+
 // ---- payments ----
 type RecordPaymentRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
@@ -2583,7 +2663,7 @@ type RecordPaymentRequest struct {
 
 func (x *RecordPaymentRequest) Reset() {
 	*x = RecordPaymentRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[27]
+	mi := &file_billing_v1_billing_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2595,7 +2675,7 @@ func (x *RecordPaymentRequest) String() string {
 func (*RecordPaymentRequest) ProtoMessage() {}
 
 func (x *RecordPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[27]
+	mi := &file_billing_v1_billing_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2608,7 +2688,7 @@ func (x *RecordPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordPaymentRequest.ProtoReflect.Descriptor instead.
 func (*RecordPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{27}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *RecordPaymentRequest) GetWorkspaceId() string {
@@ -2693,7 +2773,7 @@ type RecordPaymentResponse struct {
 
 func (x *RecordPaymentResponse) Reset() {
 	*x = RecordPaymentResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[28]
+	mi := &file_billing_v1_billing_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2705,7 +2785,7 @@ func (x *RecordPaymentResponse) String() string {
 func (*RecordPaymentResponse) ProtoMessage() {}
 
 func (x *RecordPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[28]
+	mi := &file_billing_v1_billing_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2718,7 +2798,7 @@ func (x *RecordPaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordPaymentResponse.ProtoReflect.Descriptor instead.
 func (*RecordPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{28}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *RecordPaymentResponse) GetOperation() *PaymentOperation {
@@ -2761,7 +2841,7 @@ type VoidPaymentRequest struct {
 
 func (x *VoidPaymentRequest) Reset() {
 	*x = VoidPaymentRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[29]
+	mi := &file_billing_v1_billing_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2773,7 +2853,7 @@ func (x *VoidPaymentRequest) String() string {
 func (*VoidPaymentRequest) ProtoMessage() {}
 
 func (x *VoidPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[29]
+	mi := &file_billing_v1_billing_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2786,7 +2866,7 @@ func (x *VoidPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoidPaymentRequest.ProtoReflect.Descriptor instead.
 func (*VoidPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{29}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *VoidPaymentRequest) GetWorkspaceId() string {
@@ -2827,7 +2907,7 @@ type VoidPaymentResponse struct {
 
 func (x *VoidPaymentResponse) Reset() {
 	*x = VoidPaymentResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[30]
+	mi := &file_billing_v1_billing_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2839,7 +2919,7 @@ func (x *VoidPaymentResponse) String() string {
 func (*VoidPaymentResponse) ProtoMessage() {}
 
 func (x *VoidPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[30]
+	mi := &file_billing_v1_billing_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2852,7 +2932,7 @@ func (x *VoidPaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoidPaymentResponse.ProtoReflect.Descriptor instead.
 func (*VoidPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{30}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *VoidPaymentResponse) GetPayment() *Payment {
@@ -2882,7 +2962,7 @@ type ResolvePaymentRequest struct {
 
 func (x *ResolvePaymentRequest) Reset() {
 	*x = ResolvePaymentRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[31]
+	mi := &file_billing_v1_billing_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2894,7 +2974,7 @@ func (x *ResolvePaymentRequest) String() string {
 func (*ResolvePaymentRequest) ProtoMessage() {}
 
 func (x *ResolvePaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[31]
+	mi := &file_billing_v1_billing_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2907,7 +2987,7 @@ func (x *ResolvePaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolvePaymentRequest.ProtoReflect.Descriptor instead.
 func (*ResolvePaymentRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{31}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ResolvePaymentRequest) GetWorkspaceId() string {
@@ -2948,7 +3028,7 @@ type ResolvePaymentResponse struct {
 
 func (x *ResolvePaymentResponse) Reset() {
 	*x = ResolvePaymentResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[32]
+	mi := &file_billing_v1_billing_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2960,7 +3040,7 @@ func (x *ResolvePaymentResponse) String() string {
 func (*ResolvePaymentResponse) ProtoMessage() {}
 
 func (x *ResolvePaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[32]
+	mi := &file_billing_v1_billing_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2973,7 +3053,7 @@ func (x *ResolvePaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolvePaymentResponse.ProtoReflect.Descriptor instead.
 func (*ResolvePaymentResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{32}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ResolvePaymentResponse) GetPayment() *Payment {
@@ -3000,7 +3080,7 @@ type ListPaymentsRequest struct {
 
 func (x *ListPaymentsRequest) Reset() {
 	*x = ListPaymentsRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[33]
+	mi := &file_billing_v1_billing_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3012,7 +3092,7 @@ func (x *ListPaymentsRequest) String() string {
 func (*ListPaymentsRequest) ProtoMessage() {}
 
 func (x *ListPaymentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[33]
+	mi := &file_billing_v1_billing_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3025,7 +3105,7 @@ func (x *ListPaymentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentsRequest.ProtoReflect.Descriptor instead.
 func (*ListPaymentsRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{33}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ListPaymentsRequest) GetWorkspaceId() string {
@@ -3051,7 +3131,7 @@ type ListPaymentsResponse struct {
 
 func (x *ListPaymentsResponse) Reset() {
 	*x = ListPaymentsResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[34]
+	mi := &file_billing_v1_billing_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3063,7 +3143,7 @@ func (x *ListPaymentsResponse) String() string {
 func (*ListPaymentsResponse) ProtoMessage() {}
 
 func (x *ListPaymentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[34]
+	mi := &file_billing_v1_billing_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3076,7 +3156,7 @@ func (x *ListPaymentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentsResponse.ProtoReflect.Descriptor instead.
 func (*ListPaymentsResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{34}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListPaymentsResponse) GetPayments() []*Payment {
@@ -3108,7 +3188,7 @@ type AdjustBillRequest struct {
 
 func (x *AdjustBillRequest) Reset() {
 	*x = AdjustBillRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[35]
+	mi := &file_billing_v1_billing_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3120,7 +3200,7 @@ func (x *AdjustBillRequest) String() string {
 func (*AdjustBillRequest) ProtoMessage() {}
 
 func (x *AdjustBillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[35]
+	mi := &file_billing_v1_billing_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3133,7 +3213,7 @@ func (x *AdjustBillRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdjustBillRequest.ProtoReflect.Descriptor instead.
 func (*AdjustBillRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{35}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *AdjustBillRequest) GetWorkspaceId() string {
@@ -3245,7 +3325,7 @@ type SetAmount struct {
 
 func (x *SetAmount) Reset() {
 	*x = SetAmount{}
-	mi := &file_billing_v1_billing_proto_msgTypes[36]
+	mi := &file_billing_v1_billing_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3257,7 +3337,7 @@ func (x *SetAmount) String() string {
 func (*SetAmount) ProtoMessage() {}
 
 func (x *SetAmount) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[36]
+	mi := &file_billing_v1_billing_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3270,7 +3350,7 @@ func (x *SetAmount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAmount.ProtoReflect.Descriptor instead.
 func (*SetAmount) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{36}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *SetAmount) GetAdjustmentType() string {
@@ -3297,7 +3377,7 @@ type DiscountPercent struct {
 
 func (x *DiscountPercent) Reset() {
 	*x = DiscountPercent{}
-	mi := &file_billing_v1_billing_proto_msgTypes[37]
+	mi := &file_billing_v1_billing_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3309,7 +3389,7 @@ func (x *DiscountPercent) String() string {
 func (*DiscountPercent) ProtoMessage() {}
 
 func (x *DiscountPercent) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[37]
+	mi := &file_billing_v1_billing_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3322,7 +3402,7 @@ func (x *DiscountPercent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiscountPercent.ProtoReflect.Descriptor instead.
 func (*DiscountPercent) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{37}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *DiscountPercent) GetPercentBp() int64 {
@@ -3341,7 +3421,7 @@ type DiscountFixed struct {
 
 func (x *DiscountFixed) Reset() {
 	*x = DiscountFixed{}
-	mi := &file_billing_v1_billing_proto_msgTypes[38]
+	mi := &file_billing_v1_billing_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3353,7 +3433,7 @@ func (x *DiscountFixed) String() string {
 func (*DiscountFixed) ProtoMessage() {}
 
 func (x *DiscountFixed) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[38]
+	mi := &file_billing_v1_billing_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3366,7 +3446,7 @@ func (x *DiscountFixed) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiscountFixed.ProtoReflect.Descriptor instead.
 func (*DiscountFixed) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{38}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *DiscountFixed) GetAmountMinor() int64 {
@@ -3387,7 +3467,7 @@ type AdjustBillResponse struct {
 
 func (x *AdjustBillResponse) Reset() {
 	*x = AdjustBillResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[39]
+	mi := &file_billing_v1_billing_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3399,7 +3479,7 @@ func (x *AdjustBillResponse) String() string {
 func (*AdjustBillResponse) ProtoMessage() {}
 
 func (x *AdjustBillResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[39]
+	mi := &file_billing_v1_billing_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3412,7 +3492,7 @@ func (x *AdjustBillResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdjustBillResponse.ProtoReflect.Descriptor instead.
 func (*AdjustBillResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{39}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *AdjustBillResponse) GetBill() *Bill {
@@ -3449,7 +3529,7 @@ type ReverseAdjustmentRequest struct {
 
 func (x *ReverseAdjustmentRequest) Reset() {
 	*x = ReverseAdjustmentRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[40]
+	mi := &file_billing_v1_billing_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3461,7 +3541,7 @@ func (x *ReverseAdjustmentRequest) String() string {
 func (*ReverseAdjustmentRequest) ProtoMessage() {}
 
 func (x *ReverseAdjustmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[40]
+	mi := &file_billing_v1_billing_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3474,7 +3554,7 @@ func (x *ReverseAdjustmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReverseAdjustmentRequest.ProtoReflect.Descriptor instead.
 func (*ReverseAdjustmentRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{40}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ReverseAdjustmentRequest) GetWorkspaceId() string {
@@ -3522,7 +3602,7 @@ type ReverseAdjustmentResponse struct {
 
 func (x *ReverseAdjustmentResponse) Reset() {
 	*x = ReverseAdjustmentResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[41]
+	mi := &file_billing_v1_billing_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3534,7 +3614,7 @@ func (x *ReverseAdjustmentResponse) String() string {
 func (*ReverseAdjustmentResponse) ProtoMessage() {}
 
 func (x *ReverseAdjustmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[41]
+	mi := &file_billing_v1_billing_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3547,7 +3627,7 @@ func (x *ReverseAdjustmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReverseAdjustmentResponse.ProtoReflect.Descriptor instead.
 func (*ReverseAdjustmentResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{41}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ReverseAdjustmentResponse) GetBill() *Bill {
@@ -3574,7 +3654,7 @@ type ListAdjustmentsRequest struct {
 
 func (x *ListAdjustmentsRequest) Reset() {
 	*x = ListAdjustmentsRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[42]
+	mi := &file_billing_v1_billing_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3586,7 +3666,7 @@ func (x *ListAdjustmentsRequest) String() string {
 func (*ListAdjustmentsRequest) ProtoMessage() {}
 
 func (x *ListAdjustmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[42]
+	mi := &file_billing_v1_billing_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3599,7 +3679,7 @@ func (x *ListAdjustmentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAdjustmentsRequest.ProtoReflect.Descriptor instead.
 func (*ListAdjustmentsRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{42}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListAdjustmentsRequest) GetWorkspaceId() string {
@@ -3625,7 +3705,7 @@ type ListAdjustmentsResponse struct {
 
 func (x *ListAdjustmentsResponse) Reset() {
 	*x = ListAdjustmentsResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[43]
+	mi := &file_billing_v1_billing_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3637,7 +3717,7 @@ func (x *ListAdjustmentsResponse) String() string {
 func (*ListAdjustmentsResponse) ProtoMessage() {}
 
 func (x *ListAdjustmentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[43]
+	mi := &file_billing_v1_billing_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3650,7 +3730,7 @@ func (x *ListAdjustmentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAdjustmentsResponse.ProtoReflect.Descriptor instead.
 func (*ListAdjustmentsResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{43}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ListAdjustmentsResponse) GetAdjustments() []*Adjustment {
@@ -3672,7 +3752,7 @@ type ListPaymentOperationsRequest struct {
 
 func (x *ListPaymentOperationsRequest) Reset() {
 	*x = ListPaymentOperationsRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[44]
+	mi := &file_billing_v1_billing_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3684,7 +3764,7 @@ func (x *ListPaymentOperationsRequest) String() string {
 func (*ListPaymentOperationsRequest) ProtoMessage() {}
 
 func (x *ListPaymentOperationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[44]
+	mi := &file_billing_v1_billing_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3697,7 +3777,7 @@ func (x *ListPaymentOperationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentOperationsRequest.ProtoReflect.Descriptor instead.
 func (*ListPaymentOperationsRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{44}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ListPaymentOperationsRequest) GetWorkspaceId() string {
@@ -3730,7 +3810,7 @@ type ListPaymentOperationsResponse struct {
 
 func (x *ListPaymentOperationsResponse) Reset() {
 	*x = ListPaymentOperationsResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[45]
+	mi := &file_billing_v1_billing_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3742,7 +3822,7 @@ func (x *ListPaymentOperationsResponse) String() string {
 func (*ListPaymentOperationsResponse) ProtoMessage() {}
 
 func (x *ListPaymentOperationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[45]
+	mi := &file_billing_v1_billing_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3755,7 +3835,7 @@ func (x *ListPaymentOperationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentOperationsResponse.ProtoReflect.Descriptor instead.
 func (*ListPaymentOperationsResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{45}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ListPaymentOperationsResponse) GetOperations() []*PaymentOperation {
@@ -3774,7 +3854,7 @@ type ListReviewsRequest struct {
 
 func (x *ListReviewsRequest) Reset() {
 	*x = ListReviewsRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[46]
+	mi := &file_billing_v1_billing_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3786,7 +3866,7 @@ func (x *ListReviewsRequest) String() string {
 func (*ListReviewsRequest) ProtoMessage() {}
 
 func (x *ListReviewsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[46]
+	mi := &file_billing_v1_billing_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3799,7 +3879,7 @@ func (x *ListReviewsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListReviewsRequest.ProtoReflect.Descriptor instead.
 func (*ListReviewsRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{46}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ListReviewsRequest) GetWorkspaceId() string {
@@ -3820,7 +3900,7 @@ type ReviewItem struct {
 
 func (x *ReviewItem) Reset() {
 	*x = ReviewItem{}
-	mi := &file_billing_v1_billing_proto_msgTypes[47]
+	mi := &file_billing_v1_billing_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3832,7 +3912,7 @@ func (x *ReviewItem) String() string {
 func (*ReviewItem) ProtoMessage() {}
 
 func (x *ReviewItem) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[47]
+	mi := &file_billing_v1_billing_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3845,7 +3925,7 @@ func (x *ReviewItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewItem.ProtoReflect.Descriptor instead.
 func (*ReviewItem) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{47}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ReviewItem) GetBill() *Bill {
@@ -3878,7 +3958,7 @@ type ListReviewsResponse struct {
 
 func (x *ListReviewsResponse) Reset() {
 	*x = ListReviewsResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[48]
+	mi := &file_billing_v1_billing_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3890,7 +3970,7 @@ func (x *ListReviewsResponse) String() string {
 func (*ListReviewsResponse) ProtoMessage() {}
 
 func (x *ListReviewsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[48]
+	mi := &file_billing_v1_billing_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3903,7 +3983,7 @@ func (x *ListReviewsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListReviewsResponse.ProtoReflect.Descriptor instead.
 func (*ListReviewsResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{48}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ListReviewsResponse) GetItems() []*ReviewItem {
@@ -3924,7 +4004,7 @@ type ListTemplatesRequest struct {
 
 func (x *ListTemplatesRequest) Reset() {
 	*x = ListTemplatesRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[49]
+	mi := &file_billing_v1_billing_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3936,7 +4016,7 @@ func (x *ListTemplatesRequest) String() string {
 func (*ListTemplatesRequest) ProtoMessage() {}
 
 func (x *ListTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[49]
+	mi := &file_billing_v1_billing_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3949,7 +4029,7 @@ func (x *ListTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*ListTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{49}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ListTemplatesRequest) GetWorkspaceId() string {
@@ -3975,7 +4055,7 @@ type ListTemplatesResponse struct {
 
 func (x *ListTemplatesResponse) Reset() {
 	*x = ListTemplatesResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[50]
+	mi := &file_billing_v1_billing_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3987,7 +4067,7 @@ func (x *ListTemplatesResponse) String() string {
 func (*ListTemplatesResponse) ProtoMessage() {}
 
 func (x *ListTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[50]
+	mi := &file_billing_v1_billing_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4000,7 +4080,7 @@ func (x *ListTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*ListTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{50}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ListTemplatesResponse) GetTemplates() []*Template {
@@ -4020,7 +4100,7 @@ type GetTemplateRequest struct {
 
 func (x *GetTemplateRequest) Reset() {
 	*x = GetTemplateRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[51]
+	mi := &file_billing_v1_billing_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4032,7 +4112,7 @@ func (x *GetTemplateRequest) String() string {
 func (*GetTemplateRequest) ProtoMessage() {}
 
 func (x *GetTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[51]
+	mi := &file_billing_v1_billing_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4045,7 +4125,7 @@ func (x *GetTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTemplateRequest.ProtoReflect.Descriptor instead.
 func (*GetTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{51}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *GetTemplateRequest) GetWorkspaceId() string {
@@ -4071,7 +4151,7 @@ type GetTemplateResponse struct {
 
 func (x *GetTemplateResponse) Reset() {
 	*x = GetTemplateResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[52]
+	mi := &file_billing_v1_billing_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4083,7 +4163,7 @@ func (x *GetTemplateResponse) String() string {
 func (*GetTemplateResponse) ProtoMessage() {}
 
 func (x *GetTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[52]
+	mi := &file_billing_v1_billing_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4096,7 +4176,7 @@ func (x *GetTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTemplateResponse.ProtoReflect.Descriptor instead.
 func (*GetTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{52}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *GetTemplateResponse) GetTemplate() *Template {
@@ -4132,7 +4212,7 @@ type CreateTemplateRequest struct {
 
 func (x *CreateTemplateRequest) Reset() {
 	*x = CreateTemplateRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[53]
+	mi := &file_billing_v1_billing_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4144,7 +4224,7 @@ func (x *CreateTemplateRequest) String() string {
 func (*CreateTemplateRequest) ProtoMessage() {}
 
 func (x *CreateTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[53]
+	mi := &file_billing_v1_billing_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4157,7 +4237,7 @@ func (x *CreateTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreateTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{53}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *CreateTemplateRequest) GetWorkspaceId() string {
@@ -4289,7 +4369,7 @@ type CreateTemplateResponse struct {
 
 func (x *CreateTemplateResponse) Reset() {
 	*x = CreateTemplateResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[54]
+	mi := &file_billing_v1_billing_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4301,7 +4381,7 @@ func (x *CreateTemplateResponse) String() string {
 func (*CreateTemplateResponse) ProtoMessage() {}
 
 func (x *CreateTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[54]
+	mi := &file_billing_v1_billing_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4314,7 +4394,7 @@ func (x *CreateTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTemplateResponse.ProtoReflect.Descriptor instead.
 func (*CreateTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{54}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *CreateTemplateResponse) GetTemplate() *Template {
@@ -4366,7 +4446,7 @@ type UpdateTemplateRequest struct {
 
 func (x *UpdateTemplateRequest) Reset() {
 	*x = UpdateTemplateRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[55]
+	mi := &file_billing_v1_billing_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4378,7 +4458,7 @@ func (x *UpdateTemplateRequest) String() string {
 func (*UpdateTemplateRequest) ProtoMessage() {}
 
 func (x *UpdateTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[55]
+	mi := &file_billing_v1_billing_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4391,7 +4471,7 @@ func (x *UpdateTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTemplateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{55}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *UpdateTemplateRequest) GetWorkspaceId() string {
@@ -4556,7 +4636,7 @@ type RepriceResult struct {
 
 func (x *RepriceResult) Reset() {
 	*x = RepriceResult{}
-	mi := &file_billing_v1_billing_proto_msgTypes[56]
+	mi := &file_billing_v1_billing_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4568,7 +4648,7 @@ func (x *RepriceResult) String() string {
 func (*RepriceResult) ProtoMessage() {}
 
 func (x *RepriceResult) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[56]
+	mi := &file_billing_v1_billing_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4581,7 +4661,7 @@ func (x *RepriceResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RepriceResult.ProtoReflect.Descriptor instead.
 func (*RepriceResult) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{56}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *RepriceResult) GetBillId() string {
@@ -4637,7 +4717,7 @@ type UpdateTemplateResponse struct {
 
 func (x *UpdateTemplateResponse) Reset() {
 	*x = UpdateTemplateResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[57]
+	mi := &file_billing_v1_billing_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4649,7 +4729,7 @@ func (x *UpdateTemplateResponse) String() string {
 func (*UpdateTemplateResponse) ProtoMessage() {}
 
 func (x *UpdateTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[57]
+	mi := &file_billing_v1_billing_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4662,7 +4742,7 @@ func (x *UpdateTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTemplateResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{57}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *UpdateTemplateResponse) GetTemplate() *Template {
@@ -4698,7 +4778,7 @@ type PauseTemplateRequest struct {
 
 func (x *PauseTemplateRequest) Reset() {
 	*x = PauseTemplateRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[58]
+	mi := &file_billing_v1_billing_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4710,7 +4790,7 @@ func (x *PauseTemplateRequest) String() string {
 func (*PauseTemplateRequest) ProtoMessage() {}
 
 func (x *PauseTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[58]
+	mi := &file_billing_v1_billing_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4723,7 +4803,7 @@ func (x *PauseTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PauseTemplateRequest.ProtoReflect.Descriptor instead.
 func (*PauseTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{58}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *PauseTemplateRequest) GetWorkspaceId() string {
@@ -4763,7 +4843,7 @@ type PauseTemplateResponse struct {
 
 func (x *PauseTemplateResponse) Reset() {
 	*x = PauseTemplateResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[59]
+	mi := &file_billing_v1_billing_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4775,7 +4855,7 @@ func (x *PauseTemplateResponse) String() string {
 func (*PauseTemplateResponse) ProtoMessage() {}
 
 func (x *PauseTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[59]
+	mi := &file_billing_v1_billing_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4788,7 +4868,7 @@ func (x *PauseTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PauseTemplateResponse.ProtoReflect.Descriptor instead.
 func (*PauseTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{59}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *PauseTemplateResponse) GetTemplate() *Template {
@@ -4810,7 +4890,7 @@ type ResumeTemplateRequest struct {
 
 func (x *ResumeTemplateRequest) Reset() {
 	*x = ResumeTemplateRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[60]
+	mi := &file_billing_v1_billing_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4822,7 +4902,7 @@ func (x *ResumeTemplateRequest) String() string {
 func (*ResumeTemplateRequest) ProtoMessage() {}
 
 func (x *ResumeTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[60]
+	mi := &file_billing_v1_billing_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4835,7 +4915,7 @@ func (x *ResumeTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeTemplateRequest.ProtoReflect.Descriptor instead.
 func (*ResumeTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{60}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ResumeTemplateRequest) GetWorkspaceId() string {
@@ -4875,7 +4955,7 @@ type ResumeTemplateResponse struct {
 
 func (x *ResumeTemplateResponse) Reset() {
 	*x = ResumeTemplateResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[61]
+	mi := &file_billing_v1_billing_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4887,7 +4967,7 @@ func (x *ResumeTemplateResponse) String() string {
 func (*ResumeTemplateResponse) ProtoMessage() {}
 
 func (x *ResumeTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[61]
+	mi := &file_billing_v1_billing_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4900,7 +4980,7 @@ func (x *ResumeTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeTemplateResponse.ProtoReflect.Descriptor instead.
 func (*ResumeTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{61}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ResumeTemplateResponse) GetTemplate() *Template {
@@ -4922,7 +5002,7 @@ type EndTemplateRequest struct {
 
 func (x *EndTemplateRequest) Reset() {
 	*x = EndTemplateRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[62]
+	mi := &file_billing_v1_billing_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4934,7 +5014,7 @@ func (x *EndTemplateRequest) String() string {
 func (*EndTemplateRequest) ProtoMessage() {}
 
 func (x *EndTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[62]
+	mi := &file_billing_v1_billing_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4947,7 +5027,7 @@ func (x *EndTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EndTemplateRequest.ProtoReflect.Descriptor instead.
 func (*EndTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{62}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *EndTemplateRequest) GetWorkspaceId() string {
@@ -4987,7 +5067,7 @@ type EndTemplateResponse struct {
 
 func (x *EndTemplateResponse) Reset() {
 	*x = EndTemplateResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[63]
+	mi := &file_billing_v1_billing_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4999,7 +5079,7 @@ func (x *EndTemplateResponse) String() string {
 func (*EndTemplateResponse) ProtoMessage() {}
 
 func (x *EndTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[63]
+	mi := &file_billing_v1_billing_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5012,7 +5092,7 @@ func (x *EndTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EndTemplateResponse.ProtoReflect.Descriptor instead.
 func (*EndTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{63}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *EndTemplateResponse) GetTemplate() *Template {
@@ -5035,7 +5115,7 @@ type TransferTemplateOwnerRequest struct {
 
 func (x *TransferTemplateOwnerRequest) Reset() {
 	*x = TransferTemplateOwnerRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[64]
+	mi := &file_billing_v1_billing_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5047,7 +5127,7 @@ func (x *TransferTemplateOwnerRequest) String() string {
 func (*TransferTemplateOwnerRequest) ProtoMessage() {}
 
 func (x *TransferTemplateOwnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[64]
+	mi := &file_billing_v1_billing_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5060,7 +5140,7 @@ func (x *TransferTemplateOwnerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferTemplateOwnerRequest.ProtoReflect.Descriptor instead.
 func (*TransferTemplateOwnerRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{64}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *TransferTemplateOwnerRequest) GetWorkspaceId() string {
@@ -5107,7 +5187,7 @@ type TransferTemplateOwnerResponse struct {
 
 func (x *TransferTemplateOwnerResponse) Reset() {
 	*x = TransferTemplateOwnerResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[65]
+	mi := &file_billing_v1_billing_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5119,7 +5199,7 @@ func (x *TransferTemplateOwnerResponse) String() string {
 func (*TransferTemplateOwnerResponse) ProtoMessage() {}
 
 func (x *TransferTemplateOwnerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[65]
+	mi := &file_billing_v1_billing_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5132,7 +5212,7 @@ func (x *TransferTemplateOwnerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferTemplateOwnerResponse.ProtoReflect.Descriptor instead.
 func (*TransferTemplateOwnerResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{65}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *TransferTemplateOwnerResponse) GetTemplate() *Template {
@@ -5158,7 +5238,7 @@ type SideTotals struct {
 
 func (x *SideTotals) Reset() {
 	*x = SideTotals{}
-	mi := &file_billing_v1_billing_proto_msgTypes[66]
+	mi := &file_billing_v1_billing_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5170,7 +5250,7 @@ func (x *SideTotals) String() string {
 func (*SideTotals) ProtoMessage() {}
 
 func (x *SideTotals) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[66]
+	mi := &file_billing_v1_billing_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5183,7 +5263,7 @@ func (x *SideTotals) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SideTotals.ProtoReflect.Descriptor instead.
 func (*SideTotals) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{66}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *SideTotals) GetCurrency() string {
@@ -5239,7 +5319,7 @@ type GetOverviewRequest struct {
 
 func (x *GetOverviewRequest) Reset() {
 	*x = GetOverviewRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[67]
+	mi := &file_billing_v1_billing_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5251,7 +5331,7 @@ func (x *GetOverviewRequest) String() string {
 func (*GetOverviewRequest) ProtoMessage() {}
 
 func (x *GetOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[67]
+	mi := &file_billing_v1_billing_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5264,7 +5344,7 @@ func (x *GetOverviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{67}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *GetOverviewRequest) GetWorkspaceId() string {
@@ -5295,7 +5375,7 @@ type GetOverviewResponse struct {
 
 func (x *GetOverviewResponse) Reset() {
 	*x = GetOverviewResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[68]
+	mi := &file_billing_v1_billing_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5307,7 +5387,7 @@ func (x *GetOverviewResponse) String() string {
 func (*GetOverviewResponse) ProtoMessage() {}
 
 func (x *GetOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[68]
+	mi := &file_billing_v1_billing_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5320,7 +5400,7 @@ func (x *GetOverviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{68}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *GetOverviewResponse) GetMonth() string {
@@ -5375,7 +5455,7 @@ type ListActivityRequest struct {
 
 func (x *ListActivityRequest) Reset() {
 	*x = ListActivityRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[69]
+	mi := &file_billing_v1_billing_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5387,7 +5467,7 @@ func (x *ListActivityRequest) String() string {
 func (*ListActivityRequest) ProtoMessage() {}
 
 func (x *ListActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[69]
+	mi := &file_billing_v1_billing_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5400,7 +5480,7 @@ func (x *ListActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListActivityRequest.ProtoReflect.Descriptor instead.
 func (*ListActivityRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{69}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ListActivityRequest) GetWorkspaceId() string {
@@ -5433,7 +5513,7 @@ type ActivityItem struct {
 
 func (x *ActivityItem) Reset() {
 	*x = ActivityItem{}
-	mi := &file_billing_v1_billing_proto_msgTypes[70]
+	mi := &file_billing_v1_billing_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5445,7 +5525,7 @@ func (x *ActivityItem) String() string {
 func (*ActivityItem) ProtoMessage() {}
 
 func (x *ActivityItem) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[70]
+	mi := &file_billing_v1_billing_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5458,7 +5538,7 @@ func (x *ActivityItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityItem.ProtoReflect.Descriptor instead.
 func (*ActivityItem) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{70}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ActivityItem) GetId() string {
@@ -5519,7 +5599,7 @@ type ListActivityResponse struct {
 
 func (x *ListActivityResponse) Reset() {
 	*x = ListActivityResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[71]
+	mi := &file_billing_v1_billing_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5531,7 +5611,7 @@ func (x *ListActivityResponse) String() string {
 func (*ListActivityResponse) ProtoMessage() {}
 
 func (x *ListActivityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[71]
+	mi := &file_billing_v1_billing_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5544,7 +5624,7 @@ func (x *ListActivityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListActivityResponse.ProtoReflect.Descriptor instead.
 func (*ListActivityResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{71}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ListActivityResponse) GetItems() []*ActivityItem {
@@ -5566,7 +5646,7 @@ type GetReportRequest struct {
 
 func (x *GetReportRequest) Reset() {
 	*x = GetReportRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[72]
+	mi := &file_billing_v1_billing_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5578,7 +5658,7 @@ func (x *GetReportRequest) String() string {
 func (*GetReportRequest) ProtoMessage() {}
 
 func (x *GetReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[72]
+	mi := &file_billing_v1_billing_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5591,7 +5671,7 @@ func (x *GetReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReportRequest.ProtoReflect.Descriptor instead.
 func (*GetReportRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{72}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *GetReportRequest) GetWorkspaceId() string {
@@ -5629,7 +5709,7 @@ type CategoryTotal struct {
 
 func (x *CategoryTotal) Reset() {
 	*x = CategoryTotal{}
-	mi := &file_billing_v1_billing_proto_msgTypes[73]
+	mi := &file_billing_v1_billing_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5641,7 +5721,7 @@ func (x *CategoryTotal) String() string {
 func (*CategoryTotal) ProtoMessage() {}
 
 func (x *CategoryTotal) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[73]
+	mi := &file_billing_v1_billing_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5654,7 +5734,7 @@ func (x *CategoryTotal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryTotal.ProtoReflect.Descriptor instead.
 func (*CategoryTotal) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{73}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *CategoryTotal) GetFinanceCategoryId() string {
@@ -5705,7 +5785,7 @@ type TrendPoint struct {
 
 func (x *TrendPoint) Reset() {
 	*x = TrendPoint{}
-	mi := &file_billing_v1_billing_proto_msgTypes[74]
+	mi := &file_billing_v1_billing_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5717,7 +5797,7 @@ func (x *TrendPoint) String() string {
 func (*TrendPoint) ProtoMessage() {}
 
 func (x *TrendPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[74]
+	mi := &file_billing_v1_billing_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5730,7 +5810,7 @@ func (x *TrendPoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrendPoint.ProtoReflect.Descriptor instead.
 func (*TrendPoint) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{74}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *TrendPoint) GetMonth() string {
@@ -5781,7 +5861,7 @@ type MemberTotal struct {
 
 func (x *MemberTotal) Reset() {
 	*x = MemberTotal{}
-	mi := &file_billing_v1_billing_proto_msgTypes[75]
+	mi := &file_billing_v1_billing_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5793,7 +5873,7 @@ func (x *MemberTotal) String() string {
 func (*MemberTotal) ProtoMessage() {}
 
 func (x *MemberTotal) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[75]
+	mi := &file_billing_v1_billing_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5806,7 +5886,7 @@ func (x *MemberTotal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberTotal.ProtoReflect.Descriptor instead.
 func (*MemberTotal) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{75}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *MemberTotal) GetUserId() string {
@@ -5857,7 +5937,7 @@ type KindTotal struct {
 
 func (x *KindTotal) Reset() {
 	*x = KindTotal{}
-	mi := &file_billing_v1_billing_proto_msgTypes[76]
+	mi := &file_billing_v1_billing_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5869,7 +5949,7 @@ func (x *KindTotal) String() string {
 func (*KindTotal) ProtoMessage() {}
 
 func (x *KindTotal) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[76]
+	mi := &file_billing_v1_billing_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5882,7 +5962,7 @@ func (x *KindTotal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KindTotal.ProtoReflect.Descriptor instead.
 func (*KindTotal) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{76}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *KindTotal) GetKind() string {
@@ -5924,7 +6004,7 @@ type DiscountTotal struct {
 
 func (x *DiscountTotal) Reset() {
 	*x = DiscountTotal{}
-	mi := &file_billing_v1_billing_proto_msgTypes[77]
+	mi := &file_billing_v1_billing_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5936,7 +6016,7 @@ func (x *DiscountTotal) String() string {
 func (*DiscountTotal) ProtoMessage() {}
 
 func (x *DiscountTotal) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[77]
+	mi := &file_billing_v1_billing_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5949,7 +6029,7 @@ func (x *DiscountTotal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiscountTotal.ProtoReflect.Descriptor instead.
 func (*DiscountTotal) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{77}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *DiscountTotal) GetDirection() string {
@@ -5989,7 +6069,7 @@ type GetReportResponse struct {
 
 func (x *GetReportResponse) Reset() {
 	*x = GetReportResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[78]
+	mi := &file_billing_v1_billing_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6001,7 +6081,7 @@ func (x *GetReportResponse) String() string {
 func (*GetReportResponse) ProtoMessage() {}
 
 func (x *GetReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[78]
+	mi := &file_billing_v1_billing_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6014,7 +6094,7 @@ func (x *GetReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReportResponse.ProtoReflect.Descriptor instead.
 func (*GetReportResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{78}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *GetReportResponse) GetMonth() string {
@@ -6085,7 +6165,7 @@ type NotificationSettings struct {
 
 func (x *NotificationSettings) Reset() {
 	*x = NotificationSettings{}
-	mi := &file_billing_v1_billing_proto_msgTypes[79]
+	mi := &file_billing_v1_billing_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6097,7 +6177,7 @@ func (x *NotificationSettings) String() string {
 func (*NotificationSettings) ProtoMessage() {}
 
 func (x *NotificationSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[79]
+	mi := &file_billing_v1_billing_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6110,7 +6190,7 @@ func (x *NotificationSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotificationSettings.ProtoReflect.Descriptor instead.
 func (*NotificationSettings) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{79}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *NotificationSettings) GetDue() bool {
@@ -6144,7 +6224,7 @@ type Settings struct {
 
 func (x *Settings) Reset() {
 	*x = Settings{}
-	mi := &file_billing_v1_billing_proto_msgTypes[80]
+	mi := &file_billing_v1_billing_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6156,7 +6236,7 @@ func (x *Settings) String() string {
 func (*Settings) ProtoMessage() {}
 
 func (x *Settings) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[80]
+	mi := &file_billing_v1_billing_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6169,7 +6249,7 @@ func (x *Settings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Settings.ProtoReflect.Descriptor instead.
 func (*Settings) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{80}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *Settings) GetTimezone() string {
@@ -6195,7 +6275,7 @@ type GetSettingsRequest struct {
 
 func (x *GetSettingsRequest) Reset() {
 	*x = GetSettingsRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[81]
+	mi := &file_billing_v1_billing_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6207,7 +6287,7 @@ func (x *GetSettingsRequest) String() string {
 func (*GetSettingsRequest) ProtoMessage() {}
 
 func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[81]
+	mi := &file_billing_v1_billing_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6220,7 +6300,7 @@ func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{81}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *GetSettingsRequest) GetWorkspaceId() string {
@@ -6239,7 +6319,7 @@ type GetSettingsResponse struct {
 
 func (x *GetSettingsResponse) Reset() {
 	*x = GetSettingsResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[82]
+	mi := &file_billing_v1_billing_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6251,7 +6331,7 @@ func (x *GetSettingsResponse) String() string {
 func (*GetSettingsResponse) ProtoMessage() {}
 
 func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[82]
+	mi := &file_billing_v1_billing_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6264,7 +6344,7 @@ func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{82}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *GetSettingsResponse) GetSettings() *Settings {
@@ -6286,7 +6366,7 @@ type UpdateSettingsRequest struct {
 
 func (x *UpdateSettingsRequest) Reset() {
 	*x = UpdateSettingsRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[83]
+	mi := &file_billing_v1_billing_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6298,7 +6378,7 @@ func (x *UpdateSettingsRequest) String() string {
 func (*UpdateSettingsRequest) ProtoMessage() {}
 
 func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[83]
+	mi := &file_billing_v1_billing_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6311,7 +6391,7 @@ func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{83}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *UpdateSettingsRequest) GetWorkspaceId() string {
@@ -6344,7 +6424,7 @@ type UpdateSettingsResponse struct {
 
 func (x *UpdateSettingsResponse) Reset() {
 	*x = UpdateSettingsResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[84]
+	mi := &file_billing_v1_billing_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6356,7 +6436,7 @@ func (x *UpdateSettingsResponse) String() string {
 func (*UpdateSettingsResponse) ProtoMessage() {}
 
 func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[84]
+	mi := &file_billing_v1_billing_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6369,7 +6449,7 @@ func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{84}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *UpdateSettingsResponse) GetSettings() *Settings {
@@ -6388,7 +6468,7 @@ type StreamEventsRequest struct {
 
 func (x *StreamEventsRequest) Reset() {
 	*x = StreamEventsRequest{}
-	mi := &file_billing_v1_billing_proto_msgTypes[85]
+	mi := &file_billing_v1_billing_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6400,7 +6480,7 @@ func (x *StreamEventsRequest) String() string {
 func (*StreamEventsRequest) ProtoMessage() {}
 
 func (x *StreamEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[85]
+	mi := &file_billing_v1_billing_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6413,7 +6493,7 @@ func (x *StreamEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamEventsRequest.ProtoReflect.Descriptor instead.
 func (*StreamEventsRequest) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{85}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *StreamEventsRequest) GetWorkspaceId() string {
@@ -6436,7 +6516,7 @@ type StreamEventsResponse struct {
 
 func (x *StreamEventsResponse) Reset() {
 	*x = StreamEventsResponse{}
-	mi := &file_billing_v1_billing_proto_msgTypes[86]
+	mi := &file_billing_v1_billing_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6448,7 +6528,7 @@ func (x *StreamEventsResponse) String() string {
 func (*StreamEventsResponse) ProtoMessage() {}
 
 func (x *StreamEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_billing_v1_billing_proto_msgTypes[86]
+	mi := &file_billing_v1_billing_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6461,7 +6541,7 @@ func (x *StreamEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamEventsResponse.ProtoReflect.Descriptor instead.
 func (*StreamEventsResponse) Descriptor() ([]byte, []int) {
-	return file_billing_v1_billing_proto_rawDescGZIP(), []int{86}
+	return file_billing_v1_billing_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *StreamEventsResponse) GetReady() bool {
@@ -6779,7 +6859,11 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\x17CountOwnedBillsResponse\x12!\n" +
 	"\fshared_bills\x18\n" +
 	" \x01(\x03R\vsharedBills\x12)\n" +
-	"\x10shared_templates\x18\x14 \x01(\x03R\x0fsharedTemplates\"\xd2\x02\n" +
+	"\x10shared_templates\x18\x14 \x01(\x03R\x0fsharedTemplates\">\n" +
+	"\x19ResetWorkspaceDataRequest\x12!\n" +
+	"\fworkspace_id\x18\n" +
+	" \x01(\tR\vworkspaceId\"\x1c\n" +
+	"\x1aResetWorkspaceDataResponse\"\xd2\x02\n" +
 	"\x14RecordPaymentRequest\x12!\n" +
 	"\fworkspace_id\x18\n" +
 	" \x01(\tR\vworkspaceId\x12\x17\n" +
@@ -7160,7 +7244,7 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\x05ready\x18\n" +
 	" \x01(\bR\x05ready\x12\x1c\n" +
 	"\theartbeat\x18\x14 \x01(\bR\theartbeat\x12\x16\n" +
-	"\x06entity\x18\x1e \x01(\tR\x06entity2\xff\x1b\n" +
+	"\x06entity\x18\x1e \x01(\tR\x06entity2\x84\x1d\n" +
 	"\x0eBillingService\x12a\n" +
 	"\tListBills\x12\x1c.billing.v1.ListBillsRequest\x1a\x1d.billing.v1.ListBillsResponse\"\x17\xd2\xf3\x18\x13R\x11billing:bill:read\x12[\n" +
 	"\aGetBill\x12\x1a.billing.v1.GetBillRequest\x1a\x1b.billing.v1.GetBillResponse\"\x17\xd2\xf3\x18\x13R\x11billing:bill:read\x12e\n" +
@@ -7173,7 +7257,8 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\n" +
 	"CancelBill\x12\x1d.billing.v1.CancelBillRequest\x1a\x1e.billing.v1.CancelBillResponse\"\x18\xd2\xf3\x18\x14R\x12billing:bill:write\x12z\n" +
 	"\x11TransferBillOwner\x12$.billing.v1.TransferBillOwnerRequest\x1a%.billing.v1.TransferBillOwnerResponse\"\x18\xd2\xf3\x18\x14R\x12billing:bill:write\x12u\n" +
-	"\x0fCountOwnedBills\x12\".billing.v1.CountOwnedBillsRequest\x1a#.billing.v1.CountOwnedBillsResponse\"\x19\xd2\xf3\x18\x15R\x13billing:member:read\x12n\n" +
+	"\x0fCountOwnedBills\x12\".billing.v1.CountOwnedBillsRequest\x1a#.billing.v1.CountOwnedBillsResponse\"\x19\xd2\xf3\x18\x15R\x13billing:member:read\x12\x82\x01\n" +
+	"\x12ResetWorkspaceData\x12%.billing.v1.ResetWorkspaceDataRequest\x1a&.billing.v1.ResetWorkspaceDataResponse\"\x1d\xd2\xf3\x18\x19R\x17billing:workspace:reset\x12n\n" +
 	"\rRecordPayment\x12 .billing.v1.RecordPaymentRequest\x1a!.billing.v1.RecordPaymentResponse\"\x18\xd2\xf3\x18\x14R\x12billing:bill:write\x12h\n" +
 	"\vVoidPayment\x12\x1e.billing.v1.VoidPaymentRequest\x1a\x1f.billing.v1.VoidPaymentResponse\"\x18\xd2\xf3\x18\x14R\x12billing:bill:write\x12q\n" +
 	"\x0eResolvePayment\x12!.billing.v1.ResolvePaymentRequest\x1a\".billing.v1.ResolvePaymentResponse\"\x18\xd2\xf3\x18\x14R\x12billing:bill:write\x12j\n" +
@@ -7214,7 +7299,7 @@ func file_billing_v1_billing_proto_rawDescGZIP() []byte {
 	return file_billing_v1_billing_proto_rawDescData
 }
 
-var file_billing_v1_billing_proto_msgTypes = make([]protoimpl.MessageInfo, 87)
+var file_billing_v1_billing_proto_msgTypes = make([]protoimpl.MessageInfo, 89)
 var file_billing_v1_billing_proto_goTypes = []any{
 	(*Money)(nil),                         // 0: billing.v1.Money
 	(*Discount)(nil),                      // 1: billing.v1.Discount
@@ -7243,77 +7328,79 @@ var file_billing_v1_billing_proto_goTypes = []any{
 	(*TransferBillOwnerResponse)(nil),     // 24: billing.v1.TransferBillOwnerResponse
 	(*CountOwnedBillsRequest)(nil),        // 25: billing.v1.CountOwnedBillsRequest
 	(*CountOwnedBillsResponse)(nil),       // 26: billing.v1.CountOwnedBillsResponse
-	(*RecordPaymentRequest)(nil),          // 27: billing.v1.RecordPaymentRequest
-	(*RecordPaymentResponse)(nil),         // 28: billing.v1.RecordPaymentResponse
-	(*VoidPaymentRequest)(nil),            // 29: billing.v1.VoidPaymentRequest
-	(*VoidPaymentResponse)(nil),           // 30: billing.v1.VoidPaymentResponse
-	(*ResolvePaymentRequest)(nil),         // 31: billing.v1.ResolvePaymentRequest
-	(*ResolvePaymentResponse)(nil),        // 32: billing.v1.ResolvePaymentResponse
-	(*ListPaymentsRequest)(nil),           // 33: billing.v1.ListPaymentsRequest
-	(*ListPaymentsResponse)(nil),          // 34: billing.v1.ListPaymentsResponse
-	(*AdjustBillRequest)(nil),             // 35: billing.v1.AdjustBillRequest
-	(*SetAmount)(nil),                     // 36: billing.v1.SetAmount
-	(*DiscountPercent)(nil),               // 37: billing.v1.DiscountPercent
-	(*DiscountFixed)(nil),                 // 38: billing.v1.DiscountFixed
-	(*AdjustBillResponse)(nil),            // 39: billing.v1.AdjustBillResponse
-	(*ReverseAdjustmentRequest)(nil),      // 40: billing.v1.ReverseAdjustmentRequest
-	(*ReverseAdjustmentResponse)(nil),     // 41: billing.v1.ReverseAdjustmentResponse
-	(*ListAdjustmentsRequest)(nil),        // 42: billing.v1.ListAdjustmentsRequest
-	(*ListAdjustmentsResponse)(nil),       // 43: billing.v1.ListAdjustmentsResponse
-	(*ListPaymentOperationsRequest)(nil),  // 44: billing.v1.ListPaymentOperationsRequest
-	(*ListPaymentOperationsResponse)(nil), // 45: billing.v1.ListPaymentOperationsResponse
-	(*ListReviewsRequest)(nil),            // 46: billing.v1.ListReviewsRequest
-	(*ReviewItem)(nil),                    // 47: billing.v1.ReviewItem
-	(*ListReviewsResponse)(nil),           // 48: billing.v1.ListReviewsResponse
-	(*ListTemplatesRequest)(nil),          // 49: billing.v1.ListTemplatesRequest
-	(*ListTemplatesResponse)(nil),         // 50: billing.v1.ListTemplatesResponse
-	(*GetTemplateRequest)(nil),            // 51: billing.v1.GetTemplateRequest
-	(*GetTemplateResponse)(nil),           // 52: billing.v1.GetTemplateResponse
-	(*CreateTemplateRequest)(nil),         // 53: billing.v1.CreateTemplateRequest
-	(*CreateTemplateResponse)(nil),        // 54: billing.v1.CreateTemplateResponse
-	(*UpdateTemplateRequest)(nil),         // 55: billing.v1.UpdateTemplateRequest
-	(*RepriceResult)(nil),                 // 56: billing.v1.RepriceResult
-	(*UpdateTemplateResponse)(nil),        // 57: billing.v1.UpdateTemplateResponse
-	(*PauseTemplateRequest)(nil),          // 58: billing.v1.PauseTemplateRequest
-	(*PauseTemplateResponse)(nil),         // 59: billing.v1.PauseTemplateResponse
-	(*ResumeTemplateRequest)(nil),         // 60: billing.v1.ResumeTemplateRequest
-	(*ResumeTemplateResponse)(nil),        // 61: billing.v1.ResumeTemplateResponse
-	(*EndTemplateRequest)(nil),            // 62: billing.v1.EndTemplateRequest
-	(*EndTemplateResponse)(nil),           // 63: billing.v1.EndTemplateResponse
-	(*TransferTemplateOwnerRequest)(nil),  // 64: billing.v1.TransferTemplateOwnerRequest
-	(*TransferTemplateOwnerResponse)(nil), // 65: billing.v1.TransferTemplateOwnerResponse
-	(*SideTotals)(nil),                    // 66: billing.v1.SideTotals
-	(*GetOverviewRequest)(nil),            // 67: billing.v1.GetOverviewRequest
-	(*GetOverviewResponse)(nil),           // 68: billing.v1.GetOverviewResponse
-	(*ListActivityRequest)(nil),           // 69: billing.v1.ListActivityRequest
-	(*ActivityItem)(nil),                  // 70: billing.v1.ActivityItem
-	(*ListActivityResponse)(nil),          // 71: billing.v1.ListActivityResponse
-	(*GetReportRequest)(nil),              // 72: billing.v1.GetReportRequest
-	(*CategoryTotal)(nil),                 // 73: billing.v1.CategoryTotal
-	(*TrendPoint)(nil),                    // 74: billing.v1.TrendPoint
-	(*MemberTotal)(nil),                   // 75: billing.v1.MemberTotal
-	(*KindTotal)(nil),                     // 76: billing.v1.KindTotal
-	(*DiscountTotal)(nil),                 // 77: billing.v1.DiscountTotal
-	(*GetReportResponse)(nil),             // 78: billing.v1.GetReportResponse
-	(*NotificationSettings)(nil),          // 79: billing.v1.NotificationSettings
-	(*Settings)(nil),                      // 80: billing.v1.Settings
-	(*GetSettingsRequest)(nil),            // 81: billing.v1.GetSettingsRequest
-	(*GetSettingsResponse)(nil),           // 82: billing.v1.GetSettingsResponse
-	(*UpdateSettingsRequest)(nil),         // 83: billing.v1.UpdateSettingsRequest
-	(*UpdateSettingsResponse)(nil),        // 84: billing.v1.UpdateSettingsResponse
-	(*StreamEventsRequest)(nil),           // 85: billing.v1.StreamEventsRequest
-	(*StreamEventsResponse)(nil),          // 86: billing.v1.StreamEventsResponse
-	(*timestamppb.Timestamp)(nil),         // 87: google.protobuf.Timestamp
+	(*ResetWorkspaceDataRequest)(nil),     // 27: billing.v1.ResetWorkspaceDataRequest
+	(*ResetWorkspaceDataResponse)(nil),    // 28: billing.v1.ResetWorkspaceDataResponse
+	(*RecordPaymentRequest)(nil),          // 29: billing.v1.RecordPaymentRequest
+	(*RecordPaymentResponse)(nil),         // 30: billing.v1.RecordPaymentResponse
+	(*VoidPaymentRequest)(nil),            // 31: billing.v1.VoidPaymentRequest
+	(*VoidPaymentResponse)(nil),           // 32: billing.v1.VoidPaymentResponse
+	(*ResolvePaymentRequest)(nil),         // 33: billing.v1.ResolvePaymentRequest
+	(*ResolvePaymentResponse)(nil),        // 34: billing.v1.ResolvePaymentResponse
+	(*ListPaymentsRequest)(nil),           // 35: billing.v1.ListPaymentsRequest
+	(*ListPaymentsResponse)(nil),          // 36: billing.v1.ListPaymentsResponse
+	(*AdjustBillRequest)(nil),             // 37: billing.v1.AdjustBillRequest
+	(*SetAmount)(nil),                     // 38: billing.v1.SetAmount
+	(*DiscountPercent)(nil),               // 39: billing.v1.DiscountPercent
+	(*DiscountFixed)(nil),                 // 40: billing.v1.DiscountFixed
+	(*AdjustBillResponse)(nil),            // 41: billing.v1.AdjustBillResponse
+	(*ReverseAdjustmentRequest)(nil),      // 42: billing.v1.ReverseAdjustmentRequest
+	(*ReverseAdjustmentResponse)(nil),     // 43: billing.v1.ReverseAdjustmentResponse
+	(*ListAdjustmentsRequest)(nil),        // 44: billing.v1.ListAdjustmentsRequest
+	(*ListAdjustmentsResponse)(nil),       // 45: billing.v1.ListAdjustmentsResponse
+	(*ListPaymentOperationsRequest)(nil),  // 46: billing.v1.ListPaymentOperationsRequest
+	(*ListPaymentOperationsResponse)(nil), // 47: billing.v1.ListPaymentOperationsResponse
+	(*ListReviewsRequest)(nil),            // 48: billing.v1.ListReviewsRequest
+	(*ReviewItem)(nil),                    // 49: billing.v1.ReviewItem
+	(*ListReviewsResponse)(nil),           // 50: billing.v1.ListReviewsResponse
+	(*ListTemplatesRequest)(nil),          // 51: billing.v1.ListTemplatesRequest
+	(*ListTemplatesResponse)(nil),         // 52: billing.v1.ListTemplatesResponse
+	(*GetTemplateRequest)(nil),            // 53: billing.v1.GetTemplateRequest
+	(*GetTemplateResponse)(nil),           // 54: billing.v1.GetTemplateResponse
+	(*CreateTemplateRequest)(nil),         // 55: billing.v1.CreateTemplateRequest
+	(*CreateTemplateResponse)(nil),        // 56: billing.v1.CreateTemplateResponse
+	(*UpdateTemplateRequest)(nil),         // 57: billing.v1.UpdateTemplateRequest
+	(*RepriceResult)(nil),                 // 58: billing.v1.RepriceResult
+	(*UpdateTemplateResponse)(nil),        // 59: billing.v1.UpdateTemplateResponse
+	(*PauseTemplateRequest)(nil),          // 60: billing.v1.PauseTemplateRequest
+	(*PauseTemplateResponse)(nil),         // 61: billing.v1.PauseTemplateResponse
+	(*ResumeTemplateRequest)(nil),         // 62: billing.v1.ResumeTemplateRequest
+	(*ResumeTemplateResponse)(nil),        // 63: billing.v1.ResumeTemplateResponse
+	(*EndTemplateRequest)(nil),            // 64: billing.v1.EndTemplateRequest
+	(*EndTemplateResponse)(nil),           // 65: billing.v1.EndTemplateResponse
+	(*TransferTemplateOwnerRequest)(nil),  // 66: billing.v1.TransferTemplateOwnerRequest
+	(*TransferTemplateOwnerResponse)(nil), // 67: billing.v1.TransferTemplateOwnerResponse
+	(*SideTotals)(nil),                    // 68: billing.v1.SideTotals
+	(*GetOverviewRequest)(nil),            // 69: billing.v1.GetOverviewRequest
+	(*GetOverviewResponse)(nil),           // 70: billing.v1.GetOverviewResponse
+	(*ListActivityRequest)(nil),           // 71: billing.v1.ListActivityRequest
+	(*ActivityItem)(nil),                  // 72: billing.v1.ActivityItem
+	(*ListActivityResponse)(nil),          // 73: billing.v1.ListActivityResponse
+	(*GetReportRequest)(nil),              // 74: billing.v1.GetReportRequest
+	(*CategoryTotal)(nil),                 // 75: billing.v1.CategoryTotal
+	(*TrendPoint)(nil),                    // 76: billing.v1.TrendPoint
+	(*MemberTotal)(nil),                   // 77: billing.v1.MemberTotal
+	(*KindTotal)(nil),                     // 78: billing.v1.KindTotal
+	(*DiscountTotal)(nil),                 // 79: billing.v1.DiscountTotal
+	(*GetReportResponse)(nil),             // 80: billing.v1.GetReportResponse
+	(*NotificationSettings)(nil),          // 81: billing.v1.NotificationSettings
+	(*Settings)(nil),                      // 82: billing.v1.Settings
+	(*GetSettingsRequest)(nil),            // 83: billing.v1.GetSettingsRequest
+	(*GetSettingsResponse)(nil),           // 84: billing.v1.GetSettingsResponse
+	(*UpdateSettingsRequest)(nil),         // 85: billing.v1.UpdateSettingsRequest
+	(*UpdateSettingsResponse)(nil),        // 86: billing.v1.UpdateSettingsResponse
+	(*StreamEventsRequest)(nil),           // 87: billing.v1.StreamEventsRequest
+	(*StreamEventsResponse)(nil),          // 88: billing.v1.StreamEventsResponse
+	(*timestamppb.Timestamp)(nil),         // 89: google.protobuf.Timestamp
 }
 var file_billing_v1_billing_proto_depIdxs = []int32{
-	87,  // 0: billing.v1.Bill.created_at:type_name -> google.protobuf.Timestamp
+	89,  // 0: billing.v1.Bill.created_at:type_name -> google.protobuf.Timestamp
 	2,   // 1: billing.v1.Bill.items:type_name -> billing.v1.LineItem
-	87,  // 2: billing.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
-	87,  // 3: billing.v1.Adjustment.superseded_at:type_name -> google.protobuf.Timestamp
-	87,  // 4: billing.v1.Adjustment.created_at:type_name -> google.protobuf.Timestamp
+	89,  // 2: billing.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
+	89,  // 3: billing.v1.Adjustment.superseded_at:type_name -> google.protobuf.Timestamp
+	89,  // 4: billing.v1.Adjustment.created_at:type_name -> google.protobuf.Timestamp
 	1,   // 5: billing.v1.PaymentOperation.discount:type_name -> billing.v1.Discount
-	87,  // 6: billing.v1.PaymentOperation.created_at:type_name -> google.protobuf.Timestamp
-	87,  // 7: billing.v1.PaymentOperation.updated_at:type_name -> google.protobuf.Timestamp
+	89,  // 6: billing.v1.PaymentOperation.created_at:type_name -> google.protobuf.Timestamp
+	89,  // 7: billing.v1.PaymentOperation.updated_at:type_name -> google.protobuf.Timestamp
 	1,   // 8: billing.v1.Template.default_discount:type_name -> billing.v1.Discount
 	7,   // 9: billing.v1.Template.recurrence:type_name -> billing.v1.Recurrence
 	2,   // 10: billing.v1.Template.items:type_name -> billing.v1.LineItem
@@ -7339,9 +7426,9 @@ var file_billing_v1_billing_proto_depIdxs = []int32{
 	4,   // 30: billing.v1.ResolvePaymentResponse.payment:type_name -> billing.v1.Payment
 	3,   // 31: billing.v1.ResolvePaymentResponse.bill:type_name -> billing.v1.Bill
 	4,   // 32: billing.v1.ListPaymentsResponse.payments:type_name -> billing.v1.Payment
-	36,  // 33: billing.v1.AdjustBillRequest.set_amount:type_name -> billing.v1.SetAmount
-	37,  // 34: billing.v1.AdjustBillRequest.discount_percent:type_name -> billing.v1.DiscountPercent
-	38,  // 35: billing.v1.AdjustBillRequest.discount_fixed:type_name -> billing.v1.DiscountFixed
+	38,  // 33: billing.v1.AdjustBillRequest.set_amount:type_name -> billing.v1.SetAmount
+	39,  // 34: billing.v1.AdjustBillRequest.discount_percent:type_name -> billing.v1.DiscountPercent
+	40,  // 35: billing.v1.AdjustBillRequest.discount_fixed:type_name -> billing.v1.DiscountFixed
 	3,   // 36: billing.v1.AdjustBillResponse.bill:type_name -> billing.v1.Bill
 	5,   // 37: billing.v1.AdjustBillResponse.adjustment:type_name -> billing.v1.Adjustment
 	3,   // 38: billing.v1.ReverseAdjustmentResponse.bill:type_name -> billing.v1.Bill
@@ -7351,7 +7438,7 @@ var file_billing_v1_billing_proto_depIdxs = []int32{
 	3,   // 42: billing.v1.ReviewItem.bill:type_name -> billing.v1.Bill
 	4,   // 43: billing.v1.ReviewItem.payment:type_name -> billing.v1.Payment
 	6,   // 44: billing.v1.ReviewItem.operation:type_name -> billing.v1.PaymentOperation
-	47,  // 45: billing.v1.ListReviewsResponse.items:type_name -> billing.v1.ReviewItem
+	49,  // 45: billing.v1.ListReviewsResponse.items:type_name -> billing.v1.ReviewItem
 	8,   // 46: billing.v1.ListTemplatesResponse.templates:type_name -> billing.v1.Template
 	8,   // 47: billing.v1.GetTemplateResponse.template:type_name -> billing.v1.Template
 	1,   // 48: billing.v1.CreateTemplateRequest.default_discount:type_name -> billing.v1.Discount
@@ -7362,27 +7449,27 @@ var file_billing_v1_billing_proto_depIdxs = []int32{
 	7,   // 53: billing.v1.UpdateTemplateRequest.recurrence:type_name -> billing.v1.Recurrence
 	2,   // 54: billing.v1.UpdateTemplateRequest.items:type_name -> billing.v1.LineItem
 	8,   // 55: billing.v1.UpdateTemplateResponse.template:type_name -> billing.v1.Template
-	56,  // 56: billing.v1.UpdateTemplateResponse.reprice:type_name -> billing.v1.RepriceResult
+	58,  // 56: billing.v1.UpdateTemplateResponse.reprice:type_name -> billing.v1.RepriceResult
 	8,   // 57: billing.v1.PauseTemplateResponse.template:type_name -> billing.v1.Template
 	8,   // 58: billing.v1.ResumeTemplateResponse.template:type_name -> billing.v1.Template
 	8,   // 59: billing.v1.EndTemplateResponse.template:type_name -> billing.v1.Template
 	8,   // 60: billing.v1.TransferTemplateOwnerResponse.template:type_name -> billing.v1.Template
-	66,  // 61: billing.v1.GetOverviewResponse.payable:type_name -> billing.v1.SideTotals
-	66,  // 62: billing.v1.GetOverviewResponse.receivable:type_name -> billing.v1.SideTotals
+	68,  // 61: billing.v1.GetOverviewResponse.payable:type_name -> billing.v1.SideTotals
+	68,  // 62: billing.v1.GetOverviewResponse.receivable:type_name -> billing.v1.SideTotals
 	3,   // 63: billing.v1.GetOverviewResponse.upcoming:type_name -> billing.v1.Bill
-	87,  // 64: billing.v1.ActivityItem.at:type_name -> google.protobuf.Timestamp
-	70,  // 65: billing.v1.ListActivityResponse.items:type_name -> billing.v1.ActivityItem
-	66,  // 66: billing.v1.GetReportResponse.payable:type_name -> billing.v1.SideTotals
-	66,  // 67: billing.v1.GetReportResponse.receivable:type_name -> billing.v1.SideTotals
-	73,  // 68: billing.v1.GetReportResponse.by_category:type_name -> billing.v1.CategoryTotal
-	76,  // 69: billing.v1.GetReportResponse.by_kind:type_name -> billing.v1.KindTotal
-	74,  // 70: billing.v1.GetReportResponse.trend:type_name -> billing.v1.TrendPoint
-	75,  // 71: billing.v1.GetReportResponse.by_member:type_name -> billing.v1.MemberTotal
-	77,  // 72: billing.v1.GetReportResponse.discounts:type_name -> billing.v1.DiscountTotal
-	79,  // 73: billing.v1.Settings.notifications:type_name -> billing.v1.NotificationSettings
-	80,  // 74: billing.v1.GetSettingsResponse.settings:type_name -> billing.v1.Settings
-	79,  // 75: billing.v1.UpdateSettingsRequest.notifications:type_name -> billing.v1.NotificationSettings
-	80,  // 76: billing.v1.UpdateSettingsResponse.settings:type_name -> billing.v1.Settings
+	89,  // 64: billing.v1.ActivityItem.at:type_name -> google.protobuf.Timestamp
+	72,  // 65: billing.v1.ListActivityResponse.items:type_name -> billing.v1.ActivityItem
+	68,  // 66: billing.v1.GetReportResponse.payable:type_name -> billing.v1.SideTotals
+	68,  // 67: billing.v1.GetReportResponse.receivable:type_name -> billing.v1.SideTotals
+	75,  // 68: billing.v1.GetReportResponse.by_category:type_name -> billing.v1.CategoryTotal
+	78,  // 69: billing.v1.GetReportResponse.by_kind:type_name -> billing.v1.KindTotal
+	76,  // 70: billing.v1.GetReportResponse.trend:type_name -> billing.v1.TrendPoint
+	77,  // 71: billing.v1.GetReportResponse.by_member:type_name -> billing.v1.MemberTotal
+	79,  // 72: billing.v1.GetReportResponse.discounts:type_name -> billing.v1.DiscountTotal
+	81,  // 73: billing.v1.Settings.notifications:type_name -> billing.v1.NotificationSettings
+	82,  // 74: billing.v1.GetSettingsResponse.settings:type_name -> billing.v1.Settings
+	81,  // 75: billing.v1.UpdateSettingsRequest.notifications:type_name -> billing.v1.NotificationSettings
+	82,  // 76: billing.v1.UpdateSettingsResponse.settings:type_name -> billing.v1.Settings
 	9,   // 77: billing.v1.BillingService.ListBills:input_type -> billing.v1.ListBillsRequest
 	11,  // 78: billing.v1.BillingService.GetBill:input_type -> billing.v1.GetBillRequest
 	13,  // 79: billing.v1.BillingService.CreateBill:input_type -> billing.v1.CreateBillRequest
@@ -7392,63 +7479,65 @@ var file_billing_v1_billing_proto_depIdxs = []int32{
 	21,  // 83: billing.v1.BillingService.CancelBill:input_type -> billing.v1.CancelBillRequest
 	23,  // 84: billing.v1.BillingService.TransferBillOwner:input_type -> billing.v1.TransferBillOwnerRequest
 	25,  // 85: billing.v1.BillingService.CountOwnedBills:input_type -> billing.v1.CountOwnedBillsRequest
-	27,  // 86: billing.v1.BillingService.RecordPayment:input_type -> billing.v1.RecordPaymentRequest
-	29,  // 87: billing.v1.BillingService.VoidPayment:input_type -> billing.v1.VoidPaymentRequest
-	31,  // 88: billing.v1.BillingService.ResolvePayment:input_type -> billing.v1.ResolvePaymentRequest
-	33,  // 89: billing.v1.BillingService.ListPayments:input_type -> billing.v1.ListPaymentsRequest
-	35,  // 90: billing.v1.BillingService.AdjustBill:input_type -> billing.v1.AdjustBillRequest
-	40,  // 91: billing.v1.BillingService.ReverseAdjustment:input_type -> billing.v1.ReverseAdjustmentRequest
-	42,  // 92: billing.v1.BillingService.ListAdjustments:input_type -> billing.v1.ListAdjustmentsRequest
-	44,  // 93: billing.v1.BillingService.ListPaymentOperations:input_type -> billing.v1.ListPaymentOperationsRequest
-	46,  // 94: billing.v1.BillingService.ListReviews:input_type -> billing.v1.ListReviewsRequest
-	49,  // 95: billing.v1.BillingService.ListTemplates:input_type -> billing.v1.ListTemplatesRequest
-	51,  // 96: billing.v1.BillingService.GetTemplate:input_type -> billing.v1.GetTemplateRequest
-	53,  // 97: billing.v1.BillingService.CreateTemplate:input_type -> billing.v1.CreateTemplateRequest
-	55,  // 98: billing.v1.BillingService.UpdateTemplate:input_type -> billing.v1.UpdateTemplateRequest
-	58,  // 99: billing.v1.BillingService.PauseTemplate:input_type -> billing.v1.PauseTemplateRequest
-	60,  // 100: billing.v1.BillingService.ResumeTemplate:input_type -> billing.v1.ResumeTemplateRequest
-	62,  // 101: billing.v1.BillingService.EndTemplate:input_type -> billing.v1.EndTemplateRequest
-	64,  // 102: billing.v1.BillingService.TransferTemplateOwner:input_type -> billing.v1.TransferTemplateOwnerRequest
-	67,  // 103: billing.v1.BillingService.GetOverview:input_type -> billing.v1.GetOverviewRequest
-	69,  // 104: billing.v1.BillingService.ListActivity:input_type -> billing.v1.ListActivityRequest
-	72,  // 105: billing.v1.BillingService.GetReport:input_type -> billing.v1.GetReportRequest
-	85,  // 106: billing.v1.BillingService.StreamEvents:input_type -> billing.v1.StreamEventsRequest
-	81,  // 107: billing.v1.BillingService.GetSettings:input_type -> billing.v1.GetSettingsRequest
-	83,  // 108: billing.v1.BillingService.UpdateSettings:input_type -> billing.v1.UpdateSettingsRequest
-	10,  // 109: billing.v1.BillingService.ListBills:output_type -> billing.v1.ListBillsResponse
-	12,  // 110: billing.v1.BillingService.GetBill:output_type -> billing.v1.GetBillResponse
-	14,  // 111: billing.v1.BillingService.CreateBill:output_type -> billing.v1.CreateBillResponse
-	18,  // 112: billing.v1.BillingService.UpdateBillItems:output_type -> billing.v1.UpdateBillItemsResponse
-	16,  // 113: billing.v1.BillingService.UpdateBill:output_type -> billing.v1.UpdateBillResponse
-	20,  // 114: billing.v1.BillingService.SkipBill:output_type -> billing.v1.SkipBillResponse
-	22,  // 115: billing.v1.BillingService.CancelBill:output_type -> billing.v1.CancelBillResponse
-	24,  // 116: billing.v1.BillingService.TransferBillOwner:output_type -> billing.v1.TransferBillOwnerResponse
-	26,  // 117: billing.v1.BillingService.CountOwnedBills:output_type -> billing.v1.CountOwnedBillsResponse
-	28,  // 118: billing.v1.BillingService.RecordPayment:output_type -> billing.v1.RecordPaymentResponse
-	30,  // 119: billing.v1.BillingService.VoidPayment:output_type -> billing.v1.VoidPaymentResponse
-	32,  // 120: billing.v1.BillingService.ResolvePayment:output_type -> billing.v1.ResolvePaymentResponse
-	34,  // 121: billing.v1.BillingService.ListPayments:output_type -> billing.v1.ListPaymentsResponse
-	39,  // 122: billing.v1.BillingService.AdjustBill:output_type -> billing.v1.AdjustBillResponse
-	41,  // 123: billing.v1.BillingService.ReverseAdjustment:output_type -> billing.v1.ReverseAdjustmentResponse
-	43,  // 124: billing.v1.BillingService.ListAdjustments:output_type -> billing.v1.ListAdjustmentsResponse
-	45,  // 125: billing.v1.BillingService.ListPaymentOperations:output_type -> billing.v1.ListPaymentOperationsResponse
-	48,  // 126: billing.v1.BillingService.ListReviews:output_type -> billing.v1.ListReviewsResponse
-	50,  // 127: billing.v1.BillingService.ListTemplates:output_type -> billing.v1.ListTemplatesResponse
-	52,  // 128: billing.v1.BillingService.GetTemplate:output_type -> billing.v1.GetTemplateResponse
-	54,  // 129: billing.v1.BillingService.CreateTemplate:output_type -> billing.v1.CreateTemplateResponse
-	57,  // 130: billing.v1.BillingService.UpdateTemplate:output_type -> billing.v1.UpdateTemplateResponse
-	59,  // 131: billing.v1.BillingService.PauseTemplate:output_type -> billing.v1.PauseTemplateResponse
-	61,  // 132: billing.v1.BillingService.ResumeTemplate:output_type -> billing.v1.ResumeTemplateResponse
-	63,  // 133: billing.v1.BillingService.EndTemplate:output_type -> billing.v1.EndTemplateResponse
-	65,  // 134: billing.v1.BillingService.TransferTemplateOwner:output_type -> billing.v1.TransferTemplateOwnerResponse
-	68,  // 135: billing.v1.BillingService.GetOverview:output_type -> billing.v1.GetOverviewResponse
-	71,  // 136: billing.v1.BillingService.ListActivity:output_type -> billing.v1.ListActivityResponse
-	78,  // 137: billing.v1.BillingService.GetReport:output_type -> billing.v1.GetReportResponse
-	86,  // 138: billing.v1.BillingService.StreamEvents:output_type -> billing.v1.StreamEventsResponse
-	82,  // 139: billing.v1.BillingService.GetSettings:output_type -> billing.v1.GetSettingsResponse
-	84,  // 140: billing.v1.BillingService.UpdateSettings:output_type -> billing.v1.UpdateSettingsResponse
-	109, // [109:141] is the sub-list for method output_type
-	77,  // [77:109] is the sub-list for method input_type
+	27,  // 86: billing.v1.BillingService.ResetWorkspaceData:input_type -> billing.v1.ResetWorkspaceDataRequest
+	29,  // 87: billing.v1.BillingService.RecordPayment:input_type -> billing.v1.RecordPaymentRequest
+	31,  // 88: billing.v1.BillingService.VoidPayment:input_type -> billing.v1.VoidPaymentRequest
+	33,  // 89: billing.v1.BillingService.ResolvePayment:input_type -> billing.v1.ResolvePaymentRequest
+	35,  // 90: billing.v1.BillingService.ListPayments:input_type -> billing.v1.ListPaymentsRequest
+	37,  // 91: billing.v1.BillingService.AdjustBill:input_type -> billing.v1.AdjustBillRequest
+	42,  // 92: billing.v1.BillingService.ReverseAdjustment:input_type -> billing.v1.ReverseAdjustmentRequest
+	44,  // 93: billing.v1.BillingService.ListAdjustments:input_type -> billing.v1.ListAdjustmentsRequest
+	46,  // 94: billing.v1.BillingService.ListPaymentOperations:input_type -> billing.v1.ListPaymentOperationsRequest
+	48,  // 95: billing.v1.BillingService.ListReviews:input_type -> billing.v1.ListReviewsRequest
+	51,  // 96: billing.v1.BillingService.ListTemplates:input_type -> billing.v1.ListTemplatesRequest
+	53,  // 97: billing.v1.BillingService.GetTemplate:input_type -> billing.v1.GetTemplateRequest
+	55,  // 98: billing.v1.BillingService.CreateTemplate:input_type -> billing.v1.CreateTemplateRequest
+	57,  // 99: billing.v1.BillingService.UpdateTemplate:input_type -> billing.v1.UpdateTemplateRequest
+	60,  // 100: billing.v1.BillingService.PauseTemplate:input_type -> billing.v1.PauseTemplateRequest
+	62,  // 101: billing.v1.BillingService.ResumeTemplate:input_type -> billing.v1.ResumeTemplateRequest
+	64,  // 102: billing.v1.BillingService.EndTemplate:input_type -> billing.v1.EndTemplateRequest
+	66,  // 103: billing.v1.BillingService.TransferTemplateOwner:input_type -> billing.v1.TransferTemplateOwnerRequest
+	69,  // 104: billing.v1.BillingService.GetOverview:input_type -> billing.v1.GetOverviewRequest
+	71,  // 105: billing.v1.BillingService.ListActivity:input_type -> billing.v1.ListActivityRequest
+	74,  // 106: billing.v1.BillingService.GetReport:input_type -> billing.v1.GetReportRequest
+	87,  // 107: billing.v1.BillingService.StreamEvents:input_type -> billing.v1.StreamEventsRequest
+	83,  // 108: billing.v1.BillingService.GetSettings:input_type -> billing.v1.GetSettingsRequest
+	85,  // 109: billing.v1.BillingService.UpdateSettings:input_type -> billing.v1.UpdateSettingsRequest
+	10,  // 110: billing.v1.BillingService.ListBills:output_type -> billing.v1.ListBillsResponse
+	12,  // 111: billing.v1.BillingService.GetBill:output_type -> billing.v1.GetBillResponse
+	14,  // 112: billing.v1.BillingService.CreateBill:output_type -> billing.v1.CreateBillResponse
+	18,  // 113: billing.v1.BillingService.UpdateBillItems:output_type -> billing.v1.UpdateBillItemsResponse
+	16,  // 114: billing.v1.BillingService.UpdateBill:output_type -> billing.v1.UpdateBillResponse
+	20,  // 115: billing.v1.BillingService.SkipBill:output_type -> billing.v1.SkipBillResponse
+	22,  // 116: billing.v1.BillingService.CancelBill:output_type -> billing.v1.CancelBillResponse
+	24,  // 117: billing.v1.BillingService.TransferBillOwner:output_type -> billing.v1.TransferBillOwnerResponse
+	26,  // 118: billing.v1.BillingService.CountOwnedBills:output_type -> billing.v1.CountOwnedBillsResponse
+	28,  // 119: billing.v1.BillingService.ResetWorkspaceData:output_type -> billing.v1.ResetWorkspaceDataResponse
+	30,  // 120: billing.v1.BillingService.RecordPayment:output_type -> billing.v1.RecordPaymentResponse
+	32,  // 121: billing.v1.BillingService.VoidPayment:output_type -> billing.v1.VoidPaymentResponse
+	34,  // 122: billing.v1.BillingService.ResolvePayment:output_type -> billing.v1.ResolvePaymentResponse
+	36,  // 123: billing.v1.BillingService.ListPayments:output_type -> billing.v1.ListPaymentsResponse
+	41,  // 124: billing.v1.BillingService.AdjustBill:output_type -> billing.v1.AdjustBillResponse
+	43,  // 125: billing.v1.BillingService.ReverseAdjustment:output_type -> billing.v1.ReverseAdjustmentResponse
+	45,  // 126: billing.v1.BillingService.ListAdjustments:output_type -> billing.v1.ListAdjustmentsResponse
+	47,  // 127: billing.v1.BillingService.ListPaymentOperations:output_type -> billing.v1.ListPaymentOperationsResponse
+	50,  // 128: billing.v1.BillingService.ListReviews:output_type -> billing.v1.ListReviewsResponse
+	52,  // 129: billing.v1.BillingService.ListTemplates:output_type -> billing.v1.ListTemplatesResponse
+	54,  // 130: billing.v1.BillingService.GetTemplate:output_type -> billing.v1.GetTemplateResponse
+	56,  // 131: billing.v1.BillingService.CreateTemplate:output_type -> billing.v1.CreateTemplateResponse
+	59,  // 132: billing.v1.BillingService.UpdateTemplate:output_type -> billing.v1.UpdateTemplateResponse
+	61,  // 133: billing.v1.BillingService.PauseTemplate:output_type -> billing.v1.PauseTemplateResponse
+	63,  // 134: billing.v1.BillingService.ResumeTemplate:output_type -> billing.v1.ResumeTemplateResponse
+	65,  // 135: billing.v1.BillingService.EndTemplate:output_type -> billing.v1.EndTemplateResponse
+	67,  // 136: billing.v1.BillingService.TransferTemplateOwner:output_type -> billing.v1.TransferTemplateOwnerResponse
+	70,  // 137: billing.v1.BillingService.GetOverview:output_type -> billing.v1.GetOverviewResponse
+	73,  // 138: billing.v1.BillingService.ListActivity:output_type -> billing.v1.ListActivityResponse
+	80,  // 139: billing.v1.BillingService.GetReport:output_type -> billing.v1.GetReportResponse
+	88,  // 140: billing.v1.BillingService.StreamEvents:output_type -> billing.v1.StreamEventsResponse
+	84,  // 141: billing.v1.BillingService.GetSettings:output_type -> billing.v1.GetSettingsResponse
+	86,  // 142: billing.v1.BillingService.UpdateSettings:output_type -> billing.v1.UpdateSettingsResponse
+	110, // [110:143] is the sub-list for method output_type
+	77,  // [77:110] is the sub-list for method input_type
 	77,  // [77:77] is the sub-list for extension type_name
 	77,  // [77:77] is the sub-list for extension extendee
 	0,   // [0:77] is the sub-list for field type_name
@@ -7459,7 +7548,7 @@ func file_billing_v1_billing_proto_init() {
 	if File_billing_v1_billing_proto != nil {
 		return
 	}
-	file_billing_v1_billing_proto_msgTypes[35].OneofWrappers = []any{
+	file_billing_v1_billing_proto_msgTypes[37].OneofWrappers = []any{
 		(*AdjustBillRequest_SetAmount)(nil),
 		(*AdjustBillRequest_DiscountPercent)(nil),
 		(*AdjustBillRequest_DiscountFixed)(nil),
@@ -7470,7 +7559,7 @@ func file_billing_v1_billing_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_billing_v1_billing_proto_rawDesc), len(file_billing_v1_billing_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   87,
+			NumMessages:   89,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

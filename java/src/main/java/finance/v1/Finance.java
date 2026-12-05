@@ -264331,6 +264331,871 @@ java.lang.String defaultValue) {
 
   }
 
+  public interface ResetWorkspaceDataRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:finance.v1.ResetWorkspaceDataRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The workspaceId.
+     */
+    java.lang.String getWorkspaceId();
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The bytes for workspaceId.
+     */
+    com.google.protobuf.ByteString
+        getWorkspaceIdBytes();
+  }
+  /**
+   * Protobuf type {@code finance.v1.ResetWorkspaceDataRequest}
+   */
+  public static final class ResetWorkspaceDataRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:finance.v1.ResetWorkspaceDataRequest)
+      ResetWorkspaceDataRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetWorkspaceDataRequest.class.getName());
+    }
+    // Use ResetWorkspaceDataRequest.newBuilder() to construct.
+    private ResetWorkspaceDataRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetWorkspaceDataRequest() {
+      workspaceId_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              finance.v1.Finance.ResetWorkspaceDataRequest.class, finance.v1.Finance.ResetWorkspaceDataRequest.Builder.class);
+    }
+
+    public static final int WORKSPACE_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object workspaceId_ = "";
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The workspaceId.
+     */
+    @java.lang.Override
+    public java.lang.String getWorkspaceId() {
+      java.lang.Object ref = workspaceId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        workspaceId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The bytes for workspaceId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getWorkspaceIdBytes() {
+      java.lang.Object ref = workspaceId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        workspaceId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, workspaceId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, workspaceId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof finance.v1.Finance.ResetWorkspaceDataRequest)) {
+        return super.equals(obj);
+      }
+      finance.v1.Finance.ResetWorkspaceDataRequest other = (finance.v1.Finance.ResetWorkspaceDataRequest) obj;
+
+      if (!getWorkspaceId()
+          .equals(other.getWorkspaceId())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + WORKSPACE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getWorkspaceId().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(finance.v1.Finance.ResetWorkspaceDataRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code finance.v1.ResetWorkspaceDataRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:finance.v1.ResetWorkspaceDataRequest)
+        finance.v1.Finance.ResetWorkspaceDataRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                finance.v1.Finance.ResetWorkspaceDataRequest.class, finance.v1.Finance.ResetWorkspaceDataRequest.Builder.class);
+      }
+
+      // Construct using finance.v1.Finance.ResetWorkspaceDataRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        workspaceId_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public finance.v1.Finance.ResetWorkspaceDataRequest getDefaultInstanceForType() {
+        return finance.v1.Finance.ResetWorkspaceDataRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public finance.v1.Finance.ResetWorkspaceDataRequest build() {
+        finance.v1.Finance.ResetWorkspaceDataRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public finance.v1.Finance.ResetWorkspaceDataRequest buildPartial() {
+        finance.v1.Finance.ResetWorkspaceDataRequest result = new finance.v1.Finance.ResetWorkspaceDataRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(finance.v1.Finance.ResetWorkspaceDataRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.workspaceId_ = workspaceId_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof finance.v1.Finance.ResetWorkspaceDataRequest) {
+          return mergeFrom((finance.v1.Finance.ResetWorkspaceDataRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(finance.v1.Finance.ResetWorkspaceDataRequest other) {
+        if (other == finance.v1.Finance.ResetWorkspaceDataRequest.getDefaultInstance()) return this;
+        if (!other.getWorkspaceId().isEmpty()) {
+          workspaceId_ = other.workspaceId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                workspaceId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object workspaceId_ = "";
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return The workspaceId.
+       */
+      public java.lang.String getWorkspaceId() {
+        java.lang.Object ref = workspaceId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          workspaceId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return The bytes for workspaceId.
+       */
+      public com.google.protobuf.ByteString
+          getWorkspaceIdBytes() {
+        java.lang.Object ref = workspaceId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          workspaceId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @param value The workspaceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWorkspaceId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        workspaceId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearWorkspaceId() {
+        workspaceId_ = getDefaultInstance().getWorkspaceId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @param value The bytes for workspaceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWorkspaceIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        workspaceId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:finance.v1.ResetWorkspaceDataRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:finance.v1.ResetWorkspaceDataRequest)
+    private static final finance.v1.Finance.ResetWorkspaceDataRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new finance.v1.Finance.ResetWorkspaceDataRequest();
+    }
+
+    public static finance.v1.Finance.ResetWorkspaceDataRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetWorkspaceDataRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ResetWorkspaceDataRequest>() {
+      @java.lang.Override
+      public ResetWorkspaceDataRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetWorkspaceDataRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetWorkspaceDataRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public finance.v1.Finance.ResetWorkspaceDataRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ResetWorkspaceDataResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:finance.v1.ResetWorkspaceDataResponse)
+      com.google.protobuf.MessageOrBuilder {
+  }
+  /**
+   * Protobuf type {@code finance.v1.ResetWorkspaceDataResponse}
+   */
+  public static final class ResetWorkspaceDataResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:finance.v1.ResetWorkspaceDataResponse)
+      ResetWorkspaceDataResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetWorkspaceDataResponse.class.getName());
+    }
+    // Use ResetWorkspaceDataResponse.newBuilder() to construct.
+    private ResetWorkspaceDataResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetWorkspaceDataResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              finance.v1.Finance.ResetWorkspaceDataResponse.class, finance.v1.Finance.ResetWorkspaceDataResponse.Builder.class);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof finance.v1.Finance.ResetWorkspaceDataResponse)) {
+        return super.equals(obj);
+      }
+      finance.v1.Finance.ResetWorkspaceDataResponse other = (finance.v1.Finance.ResetWorkspaceDataResponse) obj;
+
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static finance.v1.Finance.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(finance.v1.Finance.ResetWorkspaceDataResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code finance.v1.ResetWorkspaceDataResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:finance.v1.ResetWorkspaceDataResponse)
+        finance.v1.Finance.ResetWorkspaceDataResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                finance.v1.Finance.ResetWorkspaceDataResponse.class, finance.v1.Finance.ResetWorkspaceDataResponse.Builder.class);
+      }
+
+      // Construct using finance.v1.Finance.ResetWorkspaceDataResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return finance.v1.Finance.internal_static_finance_v1_ResetWorkspaceDataResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public finance.v1.Finance.ResetWorkspaceDataResponse getDefaultInstanceForType() {
+        return finance.v1.Finance.ResetWorkspaceDataResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public finance.v1.Finance.ResetWorkspaceDataResponse build() {
+        finance.v1.Finance.ResetWorkspaceDataResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public finance.v1.Finance.ResetWorkspaceDataResponse buildPartial() {
+        finance.v1.Finance.ResetWorkspaceDataResponse result = new finance.v1.Finance.ResetWorkspaceDataResponse(this);
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof finance.v1.Finance.ResetWorkspaceDataResponse) {
+          return mergeFrom((finance.v1.Finance.ResetWorkspaceDataResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(finance.v1.Finance.ResetWorkspaceDataResponse other) {
+        if (other == finance.v1.Finance.ResetWorkspaceDataResponse.getDefaultInstance()) return this;
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:finance.v1.ResetWorkspaceDataResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:finance.v1.ResetWorkspaceDataResponse)
+    private static final finance.v1.Finance.ResetWorkspaceDataResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new finance.v1.Finance.ResetWorkspaceDataResponse();
+    }
+
+    public static finance.v1.Finance.ResetWorkspaceDataResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetWorkspaceDataResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ResetWorkspaceDataResponse>() {
+      @java.lang.Override
+      public ResetWorkspaceDataResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetWorkspaceDataResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetWorkspaceDataResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public finance.v1.Finance.ResetWorkspaceDataResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface ListTransactionEventsRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:finance.v1.ListTransactionEventsRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -269429,6 +270294,16 @@ java.lang.String defaultValue) {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_finance_v1_TransactionEvent_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_finance_v1_ResetWorkspaceDataRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_finance_v1_ResetWorkspaceDataRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_finance_v1_ResetWorkspaceDataResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_finance_v1_ResetWorkspaceDataResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_finance_v1_ListTransactionEventsRequest_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -270726,419 +271601,425 @@ java.lang.String defaultValue) {
       "ctionSourceR\006source\022;\n\010snapshot\030( \001(\0132\037." +
       "finance.v1.TransactionSnapshotR\010snapshot" +
       "\0229\n\ncreated_at\0302 \001(\0132\032.google.protobuf.T" +
-      "imestampR\tcreatedAt\"O\n\034ListTransactionEv" +
-      "entsRequest\022\031\n\010after_id\030\n \001(\003R\007afterId\022\024" +
-      "\n\005limit\030\024 \001(\005R\005limit\"\251\001\n\035ListTransaction" +
-      "EventsResponse\0224\n\006events\030\n \003(\0132\034.finance" +
-      ".v1.TransactionEventR\006events\022(\n\020min_avai" +
-      "lable_id\030\024 \001(\003R\016minAvailableId\022(\n\020max_av" +
-      "ailable_id\030\036 \001(\003R\016maxAvailableId\"\207\001\n\021Sou" +
-      "rceTransaction\0225\n\006source\030\n \001(\0132\035.finance" +
-      ".v1.TransactionSourceR\006source\022;\n\010snapsho" +
-      "t\030\024 \001(\0132\037.finance.v1.TransactionSnapshot" +
-      "R\010snapshot\"a\n\037ListTransactionsBySourceRe" +
-      "quest\022\037\n\013source_type\030\n \001(\tR\nsourceType\022\035" +
-      "\n\nsource_ids\030\024 \003(\tR\tsourceIds\"e\n ListTra" +
-      "nsactionsBySourceResponse\022A\n\014transaction" +
-      "s\030\n \003(\0132\035.finance.v1.SourceTransactionR\014" +
-      "transactions*\303\001\n\013AccountType\022\034\n\030ACCOUNT_" +
-      "TYPE_UNSPECIFIED\020\000\022\025\n\021ACCOUNT_TYPE_CASH\020" +
-      "\001\022\025\n\021ACCOUNT_TYPE_BANK\020\002\022\030\n\024ACCOUNT_TYPE" +
-      "_EWALLET\020\003\022\030\n\024ACCOUNT_TYPE_SAVINGS\020\004\022\026\n\022" +
-      "ACCOUNT_TYPE_OTHER\020\005\022\034\n\030ACCOUNT_TYPE_CRE" +
-      "DIT_CARD\020\006*\231\001\n\021AccountVisibility\022\"\n\036ACCO" +
-      "UNT_VISIBILITY_UNSPECIFIED\020\000\022\035\n\031ACCOUNT_" +
-      "VISIBILITY_SHARED\020\001\022\036\n\032ACCOUNT_VISIBILIT" +
-      "Y_PRIVATE\020\002\022!\n\035ACCOUNT_VISIBILITY_RESTRI" +
-      "CTED\020\003*Z\n\013AccessLevel\022\034\n\030ACCESS_LEVEL_UN" +
-      "SPECIFIED\020\000\022\025\n\021ACCESS_LEVEL_VIEW\020\001\022\026\n\022AC" +
-      "CESS_LEVEL_WRITE\020\002*b\n\014CategoryKind\022\035\n\031CA" +
-      "TEGORY_KIND_UNSPECIFIED\020\000\022\030\n\024CATEGORY_KI" +
-      "ND_INCOME\020\001\022\031\n\025CATEGORY_KIND_EXPENSE\020\002*\252" +
-      "\001\n\017TransactionType\022 \n\034TRANSACTION_TYPE_U" +
-      "NSPECIFIED\020\000\022\033\n\027TRANSACTION_TYPE_INCOME\020" +
-      "\001\022\034\n\030TRANSACTION_TYPE_EXPENSE\020\002\022\035\n\031TRANS" +
-      "ACTION_TYPE_TRANSFER\020\003\022\033\n\027TRANSACTION_TY" +
-      "PE_REFUND\020\004*v\n\021TransactionStatus\022\"\n\036TRAN" +
-      "SACTION_STATUS_UNSPECIFIED\020\000\022\035\n\031TRANSACT" +
-      "ION_STATUS_POSTED\020\001\022\036\n\032TRANSACTION_STATU" +
-      "S_PLANNED\020\002*\254\002\n\tEntryType\022\032\n\026ENTRY_TYPE_" +
-      "UNSPECIFIED\020\000\022\036\n\032ENTRY_TYPE_OPENING_BALA" +
-      "NCE\020\001\022\025\n\021ENTRY_TYPE_INCOME\020\002\022\026\n\022ENTRY_TY" +
-      "PE_EXPENSE\020\003\022\025\n\021ENTRY_TYPE_REFUND\020\004\022\033\n\027E" +
-      "NTRY_TYPE_TRANSFER_OUT\020\005\022\032\n\026ENTRY_TYPE_T" +
-      "RANSFER_IN\020\006\022\031\n\025ENTRY_TYPE_ADJUSTMENT\020\007\022" +
-      "\023\n\017ENTRY_TYPE_LEND\020\010\022\025\n\021ENTRY_TYPE_BORRO" +
-      "W\020\t\022\035\n\031ENTRY_TYPE_DEBT_REPAYMENT\020\n*Q\n\tDi" +
-      "rection\022\031\n\025DIRECTION_UNSPECIFIED\020\000\022\024\n\020DI" +
-      "RECTION_CREDIT\020\001\022\023\n\017DIRECTION_DEBIT\020\002*O\n" +
-      "\010DebtKind\022\031\n\025DEBT_KIND_UNSPECIFIED\020\000\022\022\n\016" +
-      "DEBT_KIND_LEND\020\001\022\024\n\020DEBT_KIND_BORROW\020\002*\211" +
-      "\001\n\nDebtStatus\022\033\n\027DEBT_STATUS_UNSPECIFIED" +
-      "\020\000\022\024\n\020DEBT_STATUS_OPEN\020\001\022\027\n\023DEBT_STATUS_" +
-      "OVERDUE\020\002\022\027\n\023DEBT_STATUS_SETTLED\020\003\022\026\n\022DE" +
-      "BT_STATUS_VOIDED\020\004*\230\001\n\nLoanMethod\022\033\n\027LOA" +
-      "N_METHOD_UNSPECIFIED\020\000\022\037\n\033LOAN_METHOD_EQ" +
-      "UAL_PRINCIPAL\020\001\022\024\n\020LOAN_METHOD_FLAT\020\002\022\027\n" +
-      "\023LOAN_METHOD_ANNUITY\020\003\022\035\n\031LOAN_METHOD_IN" +
-      "TEREST_ONLY\020\004*d\n\014PrepayEffect\022\035\n\031PREPAY_" +
-      "EFFECT_UNSPECIFIED\020\000\022\033\n\027PREPAY_EFFECT_RE" +
-      "COMPUTE\020\001\022\030\n\024PREPAY_EFFECT_OFFSET\020\002*\274\001\n\020" +
-      "DebtPeriodStatus\022\"\n\036DEBT_PERIOD_STATUS_U" +
-      "NSPECIFIED\020\000\022\036\n\032DEBT_PERIOD_STATUS_PLANN" +
-      "ED\020\001\022%\n!DEBT_PERIOD_STATUS_PARTIALLY_PAI" +
-      "D\020\002\022\033\n\027DEBT_PERIOD_STATUS_DONE\020\003\022 \n\034DEBT" +
-      "_PERIOD_STATUS_CANCELLED\020\004*[\n\013ReportScop" +
-      "e\022\034\n\030REPORT_SCOPE_UNSPECIFIED\020\000\022\027\n\023REPOR" +
-      "T_SCOPE_FAMILY\020\001\022\025\n\021REPORT_SCOPE_MINE\020\002*" +
-      "\236\001\n\rSavingsStatus\022\036\n\032SAVINGS_STATUS_UNSP" +
-      "ECIFIED\020\000\022\031\n\025SAVINGS_STATUS_ACTIVE\020\001\022\034\n\030" +
-      "SAVINGS_STATUS_COMPLETED\020\002\022\033\n\027SAVINGS_ST" +
-      "ATUS_ARCHIVED\020\003\022\027\n\023SAVINGS_STATUS_USED\020\004" +
-      "*\263\001\n\013SavingsPace\022\034\n\030SAVINGS_PACE_UNSPECI" +
-      "FIED\020\000\022\034\n\030SAVINGS_PACE_NO_DEADLINE\020\001\022\031\n\025" +
-      "SAVINGS_PACE_ON_TRACK\020\002\022\027\n\023SAVINGS_PACE_" +
-      "BEHIND\020\003\022\030\n\024SAVINGS_PACE_OVERDUE\020\004\022\032\n\026SA" +
-      "VINGS_PACE_COMPLETED\020\005*\270\001\n\020SavingsEntryK" +
-      "ind\022\"\n\036SAVINGS_ENTRY_KIND_UNSPECIFIED\020\000\022" +
-      "#\n\037SAVINGS_ENTRY_KIND_CONTRIBUTION\020\001\022!\n\035" +
-      "SAVINGS_ENTRY_KIND_WITHDRAWAL\020\002\022\032\n\026SAVIN" +
-      "GS_ENTRY_KIND_USE\020\003\022\034\n\030SAVINGS_ENTRY_KIN" +
-      "D_UNUSE\020\004*{\n\014SavingsGroup\022\035\n\031SAVINGS_GRO" +
-      "UP_UNSPECIFIED\020\000\022\030\n\024SAVINGS_GROUP_ACTIVE" +
-      "\020\001\022\026\n\022SAVINGS_GROUP_USED\020\002\022\032\n\026SAVINGS_GR" +
-      "OUP_ARCHIVED\020\003*\213\001\n\023InstallmentPlanType\022%" +
-      "\n!INSTALLMENT_PLAN_TYPE_UNSPECIFIED\020\000\022)\n" +
-      "%INSTALLMENT_PLAN_TYPE_BANK_CONVERSION\020\001" +
-      "\022\"\n\036INSTALLMENT_PLAN_TYPE_MERCHANT\020\002*\257\001\n" +
-      "\033InstallmentCollectionMethod\022-\n)INSTALLM" +
-      "ENT_COLLECTION_METHOD_UNSPECIFIED\020\000\022.\n*I" +
-      "NSTALLMENT_COLLECTION_METHOD_FULL_UPFRON" +
-      "T\020\001\0221\n-INSTALLMENT_COLLECTION_METHOD_MON" +
-      "THLY_CHARGES\020\002*\202\001\n\022InstallmentFeeKind\022$\n" +
-      " INSTALLMENT_FEE_KIND_UNSPECIFIED\020\000\022#\n\037I" +
-      "NSTALLMENT_FEE_KIND_CONVERSION\020\001\022!\n\035INST" +
-      "ALLMENT_FEE_KIND_MERCHANT\020\002*\330\001\n\027Installm" +
-      "entFeeTreatment\022)\n%INSTALLMENT_FEE_TREAT" +
-      "MENT_UNSPECIFIED\020\000\022-\n)INSTALLMENT_FEE_TR" +
-      "EATMENT_CHARGED_TO_CARD\020\001\022,\n(INSTALLMENT" +
-      "_FEE_TREATMENT_PAID_FROM_BANK\020\002\0225\n1INSTA" +
-      "LLMENT_FEE_TREATMENT_INCLUDED_IN_INSTALL" +
-      "MENT\020\003*\260\001\n\025InstallmentPlanStatus\022\'\n#INST" +
-      "ALLMENT_PLAN_STATUS_UNSPECIFIED\020\000\022\"\n\036INS" +
-      "TALLMENT_PLAN_STATUS_ACTIVE\020\001\022#\n\037INSTALL" +
-      "MENT_PLAN_STATUS_SETTLED\020\002\022%\n!INSTALLMEN" +
-      "T_PLAN_STATUS_CANCELLED\020\003*\263\002\n\027Installmen" +
-      "tPeriodStatus\022)\n%INSTALLMENT_PERIOD_STAT" +
-      "US_UNSPECIFIED\020\000\022%\n!INSTALLMENT_PERIOD_S" +
-      "TATUS_PLANNED\020\001\022%\n!INSTALLMENT_PERIOD_ST" +
-      "ATUS_CHARGED\020\002\022,\n(INSTALLMENT_PERIOD_STA" +
-      "TUS_PARTIALLY_PAID\020\003\022\"\n\036INSTALLMENT_PERI" +
-      "OD_STATUS_PAID\020\004\022$\n INSTALLMENT_PERIOD_S" +
-      "TATUS_WAIVED\020\005\022\'\n#INSTALLMENT_PERIOD_STA" +
-      "TUS_CANCELLED\020\006*\252\001\n\024TransactionEventKind" +
-      "\022&\n\"TRANSACTION_EVENT_KIND_UNSPECIFIED\020\000" +
-      "\022\"\n\036TRANSACTION_EVENT_KIND_CREATED\020\001\022!\n\035" +
-      "TRANSACTION_EVENT_KIND_VOIDED\020\002\022#\n\037TRANS" +
-      "ACTION_EVENT_KIND_RESTORED\020\0032\325\\\n\016Finance" +
-      "Service\022l\n\014ListAccounts\022\037.finance.v1.Lis" +
-      "tAccountsRequest\032 .finance.v1.ListAccoun" +
-      "tsResponse\"\031\322\363\030\025R\023finance:ledger:read\022f\n" +
-      "\nGetAccount\022\035.finance.v1.GetAccountReque" +
-      "st\032\036.finance.v1.GetAccountResponse\"\031\322\363\030\025" +
-      "R\023finance:ledger:read\022{\n\021GetAccountSumma" +
-      "ry\022$.finance.v1.GetAccountSummaryRequest" +
-      "\032%.finance.v1.GetAccountSummaryResponse\"" +
-      "\031\322\363\030\025R\023finance:ledger:read\022~\n\022ListAccoun" +
-      "tEntries\022%.finance.v1.ListAccountEntries" +
-      "Request\032&.finance.v1.ListAccountEntriesR" +
-      "esponse\"\031\322\363\030\025R\023finance:ledger:read\022{\n\021Li" +
-      "stAccountAccess\022$.finance.v1.ListAccount" +
-      "AccessRequest\032%.finance.v1.ListAccountAc" +
-      "cessResponse\"\031\322\363\030\025R\023finance:ledger:read\022" +
-      "r\n\016ListCategories\022!.finance.v1.ListCateg" +
-      "oriesRequest\032\".finance.v1.ListCategories" +
-      "Response\"\031\322\363\030\025R\023finance:ledger:read\022\205\001\n\024" +
-      "ListSystemCategories\022\'.finance.v1.ListSy" +
-      "stemCategoriesRequest\032(.finance.v1.ListS" +
-      "ystemCategoriesResponse\"\032\322\363\030\026R\024finance:s" +
-      "ystem:write\022|\n\021PutSystemCategory\022$.finan" +
-      "ce.v1.PutSystemCategoryRequest\032%.finance" +
-      ".v1.PutSystemCategoryResponse\"\032\322\363\030\026R\024fin" +
-      "ance:system:write\022\210\001\n\025ArchiveSystemCateg" +
-      "ory\022(.finance.v1.ArchiveSystemCategoryRe" +
-      "quest\032).finance.v1.ArchiveSystemCategory" +
-      "Response\"\032\322\363\030\026R\024finance:system:write\022\210\001\n" +
-      "\025RestoreSystemCategory\022(.finance.v1.Rest" +
-      "oreSystemCategoryRequest\032).finance.v1.Re" +
-      "storeSystemCategoryResponse\"\032\322\363\030\026R\024finan" +
-      "ce:system:write\022x\n\020ListTransactions\022#.fi" +
-      "nance.v1.ListTransactionsRequest\032$.finan" +
-      "ce.v1.ListTransactionsResponse\"\031\322\363\030\025R\023fi" +
-      "nance:ledger:read\022r\n\016GetTransaction\022!.fi" +
-      "nance.v1.GetTransactionRequest\032\".finance" +
-      ".v1.GetTransactionResponse\"\031\322\363\030\025R\023financ" +
-      "e:ledger:read\022i\n\013ListRefunds\022\036.finance.v" +
-      "1.ListRefundsRequest\032\037.finance.v1.ListRe" +
-      "fundsResponse\"\031\322\363\030\025R\023finance:ledger:read" +
-      "\022i\n\013ListBudgets\022\036.finance.v1.ListBudgets" +
-      "Request\032\037.finance.v1.ListBudgetsResponse" +
-      "\"\031\322\363\030\025R\023finance:ledger:read\022{\n\021ListBudge" +
-      "tHistory\022$.finance.v1.ListBudgetHistoryR" +
-      "equest\032%.finance.v1.ListBudgetHistoryRes" +
-      "ponse\"\031\322\363\030\025R\023finance:ledger:read\022c\n\tList" +
-      "Debts\022\034.finance.v1.ListDebtsRequest\032\035.fi" +
-      "nance.v1.ListDebtsResponse\"\031\322\363\030\025R\023financ" +
-      "e:ledger:read\022]\n\007GetDebt\022\032.finance.v1.Ge" +
-      "tDebtRequest\032\033.finance.v1.GetDebtRespons" +
-      "e\"\031\322\363\030\025R\023finance:ledger:read\022x\n\020ListDebt" +
-      "Payments\022#.finance.v1.ListDebtPaymentsRe" +
-      "quest\032$.finance.v1.ListDebtPaymentsRespo" +
-      "nse\"\031\322\363\030\025R\023finance:ledger:read\022i\n\013GetQui" +
-      "ckAdd\022\036.finance.v1.GetQuickAddRequest\032\037." +
-      "finance.v1.GetQuickAddResponse\"\031\322\363\030\025R\023fi" +
-      "nance:ledger:read\022l\n\014GetDashboard\022\037.fina" +
-      "nce.v1.GetDashboardRequest\032 .finance.v1." +
-      "GetDashboardResponse\"\031\322\363\030\025R\023finance:ledg" +
-      "er:read\022c\n\tGetReport\022\034.finance.v1.GetRep" +
-      "ortRequest\032\035.finance.v1.GetReportRespons" +
-      "e\"\031\322\363\030\025R\023finance:ledger:read\022x\n\020ListSavi" +
-      "ngsGoals\022#.finance.v1.ListSavingsGoalsRe" +
-      "quest\032$.finance.v1.ListSavingsGoalsRespo" +
-      "nse\"\031\322\363\030\025R\023finance:ledger:read\022r\n\016GetSav" +
-      "ingsGoal\022!.finance.v1.GetSavingsGoalRequ" +
-      "est\032\".finance.v1.GetSavingsGoalResponse\"" +
-      "\031\322\363\030\025R\023finance:ledger:read\022~\n\022ListSaving" +
-      "sEntries\022%.finance.v1.ListSavingsEntries" +
-      "Request\032&.finance.v1.ListSavingsEntriesR" +
-      "esponse\"\031\322\363\030\025R\023finance:ledger:read\022x\n\020Ge" +
-      "tSavingsReport\022#.finance.v1.GetSavingsRe" +
-      "portRequest\032$.finance.v1.GetSavingsRepor" +
-      "tResponse\"\031\322\363\030\025R\023finance:ledger:read\022n\n\014" +
-      "StreamEvents\022\037.finance.v1.StreamEventsRe" +
-      "quest\032 .finance.v1.StreamEventsResponse\"" +
-      "\031\322\363\030\025R\023finance:ledger:read0\001\022i\n\013GetSetti" +
-      "ngs\022\036.finance.v1.GetSettingsRequest\032\037.fi" +
-      "nance.v1.GetSettingsResponse\"\031\322\363\030\025R\023fina" +
-      "nce:ledger:read\022p\n\rCreateAccount\022 .finan" +
-      "ce.v1.CreateAccountRequest\032!.finance.v1." +
-      "CreateAccountResponse\"\032\322\363\030\026R\024finance:led" +
-      "ger:write\022p\n\rUpdateAccount\022 .finance.v1." +
-      "UpdateAccountRequest\032!.finance.v1.Update" +
-      "AccountResponse\"\032\322\363\030\026R\024finance:ledger:wr" +
-      "ite\022\205\001\n\024AdjustAccountBalance\022\'.finance.v" +
-      "1.AdjustAccountBalanceRequest\032(.finance." +
-      "v1.AdjustAccountBalanceResponse\"\032\322\363\030\026R\024f" +
-      "inance:ledger:write\022y\n\020SetAccountAccess\022" +
-      "#.finance.v1.SetAccountAccessRequest\032$.f" +
-      "inance.v1.SetAccountAccessResponse\"\032\322\363\030\026" +
-      "R\024finance:ledger:write\022s\n\016ArchiveAccount" +
-      "\022!.finance.v1.ArchiveAccountRequest\032\".fi" +
-      "nance.v1.ArchiveAccountResponse\"\032\322\363\030\026R\024f" +
-      "inance:ledger:write\022s\n\016RestoreAccount\022!." +
-      "finance.v1.RestoreAccountRequest\032\".finan" +
-      "ce.v1.RestoreAccountResponse\"\032\322\363\030\026R\024fina" +
-      "nce:ledger:write\022p\n\rDeleteAccount\022 .fina" +
-      "nce.v1.DeleteAccountRequest\032!.finance.v1" +
-      ".DeleteAccountResponse\"\032\322\363\030\026R\024finance:le" +
-      "dger:write\022s\n\016CreateCategory\022!.finance.v" +
-      "1.CreateCategoryRequest\032\".finance.v1.Cre" +
-      "ateCategoryResponse\"\032\322\363\030\026R\024finance:ledge" +
-      "r:write\022s\n\016UpdateCategory\022!.finance.v1.U" +
-      "pdateCategoryRequest\032\".finance.v1.Update" +
-      "CategoryResponse\"\032\322\363\030\026R\024finance:ledger:w" +
-      "rite\022v\n\017ArchiveCategory\022\".finance.v1.Arc" +
-      "hiveCategoryRequest\032#.finance.v1.Archive" +
-      "CategoryResponse\"\032\322\363\030\026R\024finance:ledger:w" +
-      "rite\022v\n\017RestoreCategory\022\".finance.v1.Res" +
-      "toreCategoryRequest\032#.finance.v1.Restore" +
-      "CategoryResponse\"\032\322\363\030\026R\024finance:ledger:w" +
-      "rite\022s\n\016DeleteCategory\022!.finance.v1.Dele" +
-      "teCategoryRequest\032\".finance.v1.DeleteCat" +
-      "egoryResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
-      "e\022y\n\020ReassignCategory\022#.finance.v1.Reass" +
-      "ignCategoryRequest\032$.finance.v1.Reassign" +
-      "CategoryResponse\"\032\322\363\030\026R\024finance:ledger:w" +
-      "rite\022\177\n\022PreviewAccountMove\022%.finance.v1." +
-      "PreviewAccountMoveRequest\032&.finance.v1.P" +
-      "reviewAccountMoveResponse\"\032\322\363\030\026R\024finance" +
-      ":ledger:write\022m\n\014MoveAccounts\022\037.finance." +
-      "v1.MoveAccountsRequest\032 .finance.v1.Move" +
-      "AccountsResponse\"\032\322\363\030\026R\024finance:ledger:w" +
-      "rite\022|\n\021CreateTransaction\022$.finance.v1.C" +
-      "reateTransactionRequest\032%.finance.v1.Cre" +
-      "ateTransactionResponse\"\032\322\363\030\026R\024finance:le" +
-      "dger:write\022|\n\021UpdateTransaction\022$.financ" +
-      "e.v1.UpdateTransactionRequest\032%.finance." +
-      "v1.UpdateTransactionResponse\"\032\322\363\030\026R\024fina" +
-      "nce:ledger:write\022\206\001\n\025ListTransactionEven" +
-      "ts\022(.finance.v1.ListTransactionEventsReq" +
-      "uest\032).finance.v1.ListTransactionEventsR" +
-      "esponse\"\030\322\363\030\024R\022finance:event:read\022\217\001\n\030Li" +
-      "stTransactionsBySource\022+.finance.v1.List" +
-      "TransactionsBySourceRequest\032,.finance.v1" +
-      ".ListTransactionsBySourceResponse\"\030\322\363\030\024R" +
-      "\022finance:event:read\022|\n\021DeleteTransaction" +
-      "\022$.finance.v1.DeleteTransactionRequest\032%" +
-      ".finance.v1.DeleteTransactionResponse\"\032\322" +
-      "\363\030\026R\024finance:ledger:write\022\210\001\n\025UndoDelete" +
-      "Transaction\022(.finance.v1.UndoDeleteTrans" +
-      "actionRequest\032).finance.v1.UndoDeleteTra" +
+      "imestampR\tcreatedAt\">\n\031ResetWorkspaceDat" +
+      "aRequest\022!\n\014workspace_id\030\n \001(\tR\013workspac" +
+      "eId\"\034\n\032ResetWorkspaceDataResponse\"O\n\034Lis" +
+      "tTransactionEventsRequest\022\031\n\010after_id\030\n " +
+      "\001(\003R\007afterId\022\024\n\005limit\030\024 \001(\005R\005limit\"\251\001\n\035L" +
+      "istTransactionEventsResponse\0224\n\006events\030\n" +
+      " \003(\0132\034.finance.v1.TransactionEventR\006even" +
+      "ts\022(\n\020min_available_id\030\024 \001(\003R\016minAvailab" +
+      "leId\022(\n\020max_available_id\030\036 \001(\003R\016maxAvail" +
+      "ableId\"\207\001\n\021SourceTransaction\0225\n\006source\030\n" +
+      " \001(\0132\035.finance.v1.TransactionSourceR\006sou" +
+      "rce\022;\n\010snapshot\030\024 \001(\0132\037.finance.v1.Trans" +
+      "actionSnapshotR\010snapshot\"a\n\037ListTransact" +
+      "ionsBySourceRequest\022\037\n\013source_type\030\n \001(\t" +
+      "R\nsourceType\022\035\n\nsource_ids\030\024 \003(\tR\tsource" +
+      "Ids\"e\n ListTransactionsBySourceResponse\022" +
+      "A\n\014transactions\030\n \003(\0132\035.finance.v1.Sourc" +
+      "eTransactionR\014transactions*\303\001\n\013AccountTy" +
+      "pe\022\034\n\030ACCOUNT_TYPE_UNSPECIFIED\020\000\022\025\n\021ACCO" +
+      "UNT_TYPE_CASH\020\001\022\025\n\021ACCOUNT_TYPE_BANK\020\002\022\030" +
+      "\n\024ACCOUNT_TYPE_EWALLET\020\003\022\030\n\024ACCOUNT_TYPE" +
+      "_SAVINGS\020\004\022\026\n\022ACCOUNT_TYPE_OTHER\020\005\022\034\n\030AC" +
+      "COUNT_TYPE_CREDIT_CARD\020\006*\231\001\n\021AccountVisi" +
+      "bility\022\"\n\036ACCOUNT_VISIBILITY_UNSPECIFIED" +
+      "\020\000\022\035\n\031ACCOUNT_VISIBILITY_SHARED\020\001\022\036\n\032ACC" +
+      "OUNT_VISIBILITY_PRIVATE\020\002\022!\n\035ACCOUNT_VIS" +
+      "IBILITY_RESTRICTED\020\003*Z\n\013AccessLevel\022\034\n\030A" +
+      "CCESS_LEVEL_UNSPECIFIED\020\000\022\025\n\021ACCESS_LEVE" +
+      "L_VIEW\020\001\022\026\n\022ACCESS_LEVEL_WRITE\020\002*b\n\014Cate" +
+      "goryKind\022\035\n\031CATEGORY_KIND_UNSPECIFIED\020\000\022" +
+      "\030\n\024CATEGORY_KIND_INCOME\020\001\022\031\n\025CATEGORY_KI" +
+      "ND_EXPENSE\020\002*\252\001\n\017TransactionType\022 \n\034TRAN" +
+      "SACTION_TYPE_UNSPECIFIED\020\000\022\033\n\027TRANSACTIO" +
+      "N_TYPE_INCOME\020\001\022\034\n\030TRANSACTION_TYPE_EXPE" +
+      "NSE\020\002\022\035\n\031TRANSACTION_TYPE_TRANSFER\020\003\022\033\n\027" +
+      "TRANSACTION_TYPE_REFUND\020\004*v\n\021Transaction" +
+      "Status\022\"\n\036TRANSACTION_STATUS_UNSPECIFIED" +
+      "\020\000\022\035\n\031TRANSACTION_STATUS_POSTED\020\001\022\036\n\032TRA" +
+      "NSACTION_STATUS_PLANNED\020\002*\254\002\n\tEntryType\022" +
+      "\032\n\026ENTRY_TYPE_UNSPECIFIED\020\000\022\036\n\032ENTRY_TYP" +
+      "E_OPENING_BALANCE\020\001\022\025\n\021ENTRY_TYPE_INCOME" +
+      "\020\002\022\026\n\022ENTRY_TYPE_EXPENSE\020\003\022\025\n\021ENTRY_TYPE" +
+      "_REFUND\020\004\022\033\n\027ENTRY_TYPE_TRANSFER_OUT\020\005\022\032" +
+      "\n\026ENTRY_TYPE_TRANSFER_IN\020\006\022\031\n\025ENTRY_TYPE" +
+      "_ADJUSTMENT\020\007\022\023\n\017ENTRY_TYPE_LEND\020\010\022\025\n\021EN" +
+      "TRY_TYPE_BORROW\020\t\022\035\n\031ENTRY_TYPE_DEBT_REP" +
+      "AYMENT\020\n*Q\n\tDirection\022\031\n\025DIRECTION_UNSPE" +
+      "CIFIED\020\000\022\024\n\020DIRECTION_CREDIT\020\001\022\023\n\017DIRECT" +
+      "ION_DEBIT\020\002*O\n\010DebtKind\022\031\n\025DEBT_KIND_UNS" +
+      "PECIFIED\020\000\022\022\n\016DEBT_KIND_LEND\020\001\022\024\n\020DEBT_K" +
+      "IND_BORROW\020\002*\211\001\n\nDebtStatus\022\033\n\027DEBT_STAT" +
+      "US_UNSPECIFIED\020\000\022\024\n\020DEBT_STATUS_OPEN\020\001\022\027" +
+      "\n\023DEBT_STATUS_OVERDUE\020\002\022\027\n\023DEBT_STATUS_S" +
+      "ETTLED\020\003\022\026\n\022DEBT_STATUS_VOIDED\020\004*\230\001\n\nLoa" +
+      "nMethod\022\033\n\027LOAN_METHOD_UNSPECIFIED\020\000\022\037\n\033" +
+      "LOAN_METHOD_EQUAL_PRINCIPAL\020\001\022\024\n\020LOAN_ME" +
+      "THOD_FLAT\020\002\022\027\n\023LOAN_METHOD_ANNUITY\020\003\022\035\n\031" +
+      "LOAN_METHOD_INTEREST_ONLY\020\004*d\n\014PrepayEff" +
+      "ect\022\035\n\031PREPAY_EFFECT_UNSPECIFIED\020\000\022\033\n\027PR" +
+      "EPAY_EFFECT_RECOMPUTE\020\001\022\030\n\024PREPAY_EFFECT" +
+      "_OFFSET\020\002*\274\001\n\020DebtPeriodStatus\022\"\n\036DEBT_P" +
+      "ERIOD_STATUS_UNSPECIFIED\020\000\022\036\n\032DEBT_PERIO" +
+      "D_STATUS_PLANNED\020\001\022%\n!DEBT_PERIOD_STATUS" +
+      "_PARTIALLY_PAID\020\002\022\033\n\027DEBT_PERIOD_STATUS_" +
+      "DONE\020\003\022 \n\034DEBT_PERIOD_STATUS_CANCELLED\020\004" +
+      "*[\n\013ReportScope\022\034\n\030REPORT_SCOPE_UNSPECIF" +
+      "IED\020\000\022\027\n\023REPORT_SCOPE_FAMILY\020\001\022\025\n\021REPORT" +
+      "_SCOPE_MINE\020\002*\236\001\n\rSavingsStatus\022\036\n\032SAVIN" +
+      "GS_STATUS_UNSPECIFIED\020\000\022\031\n\025SAVINGS_STATU" +
+      "S_ACTIVE\020\001\022\034\n\030SAVINGS_STATUS_COMPLETED\020\002" +
+      "\022\033\n\027SAVINGS_STATUS_ARCHIVED\020\003\022\027\n\023SAVINGS" +
+      "_STATUS_USED\020\004*\263\001\n\013SavingsPace\022\034\n\030SAVING" +
+      "S_PACE_UNSPECIFIED\020\000\022\034\n\030SAVINGS_PACE_NO_" +
+      "DEADLINE\020\001\022\031\n\025SAVINGS_PACE_ON_TRACK\020\002\022\027\n" +
+      "\023SAVINGS_PACE_BEHIND\020\003\022\030\n\024SAVINGS_PACE_O" +
+      "VERDUE\020\004\022\032\n\026SAVINGS_PACE_COMPLETED\020\005*\270\001\n" +
+      "\020SavingsEntryKind\022\"\n\036SAVINGS_ENTRY_KIND_" +
+      "UNSPECIFIED\020\000\022#\n\037SAVINGS_ENTRY_KIND_CONT" +
+      "RIBUTION\020\001\022!\n\035SAVINGS_ENTRY_KIND_WITHDRA" +
+      "WAL\020\002\022\032\n\026SAVINGS_ENTRY_KIND_USE\020\003\022\034\n\030SAV" +
+      "INGS_ENTRY_KIND_UNUSE\020\004*{\n\014SavingsGroup\022" +
+      "\035\n\031SAVINGS_GROUP_UNSPECIFIED\020\000\022\030\n\024SAVING" +
+      "S_GROUP_ACTIVE\020\001\022\026\n\022SAVINGS_GROUP_USED\020\002" +
+      "\022\032\n\026SAVINGS_GROUP_ARCHIVED\020\003*\213\001\n\023Install" +
+      "mentPlanType\022%\n!INSTALLMENT_PLAN_TYPE_UN" +
+      "SPECIFIED\020\000\022)\n%INSTALLMENT_PLAN_TYPE_BAN" +
+      "K_CONVERSION\020\001\022\"\n\036INSTALLMENT_PLAN_TYPE_" +
+      "MERCHANT\020\002*\257\001\n\033InstallmentCollectionMeth" +
+      "od\022-\n)INSTALLMENT_COLLECTION_METHOD_UNSP" +
+      "ECIFIED\020\000\022.\n*INSTALLMENT_COLLECTION_METH" +
+      "OD_FULL_UPFRONT\020\001\0221\n-INSTALLMENT_COLLECT" +
+      "ION_METHOD_MONTHLY_CHARGES\020\002*\202\001\n\022Install" +
+      "mentFeeKind\022$\n INSTALLMENT_FEE_KIND_UNSP" +
+      "ECIFIED\020\000\022#\n\037INSTALLMENT_FEE_KIND_CONVER" +
+      "SION\020\001\022!\n\035INSTALLMENT_FEE_KIND_MERCHANT\020" +
+      "\002*\330\001\n\027InstallmentFeeTreatment\022)\n%INSTALL" +
+      "MENT_FEE_TREATMENT_UNSPECIFIED\020\000\022-\n)INST" +
+      "ALLMENT_FEE_TREATMENT_CHARGED_TO_CARD\020\001\022" +
+      ",\n(INSTALLMENT_FEE_TREATMENT_PAID_FROM_B" +
+      "ANK\020\002\0225\n1INSTALLMENT_FEE_TREATMENT_INCLU" +
+      "DED_IN_INSTALLMENT\020\003*\260\001\n\025InstallmentPlan" +
+      "Status\022\'\n#INSTALLMENT_PLAN_STATUS_UNSPEC" +
+      "IFIED\020\000\022\"\n\036INSTALLMENT_PLAN_STATUS_ACTIV" +
+      "E\020\001\022#\n\037INSTALLMENT_PLAN_STATUS_SETTLED\020\002" +
+      "\022%\n!INSTALLMENT_PLAN_STATUS_CANCELLED\020\003*" +
+      "\263\002\n\027InstallmentPeriodStatus\022)\n%INSTALLME" +
+      "NT_PERIOD_STATUS_UNSPECIFIED\020\000\022%\n!INSTAL" +
+      "LMENT_PERIOD_STATUS_PLANNED\020\001\022%\n!INSTALL" +
+      "MENT_PERIOD_STATUS_CHARGED\020\002\022,\n(INSTALLM" +
+      "ENT_PERIOD_STATUS_PARTIALLY_PAID\020\003\022\"\n\036IN" +
+      "STALLMENT_PERIOD_STATUS_PAID\020\004\022$\n INSTAL" +
+      "LMENT_PERIOD_STATUS_WAIVED\020\005\022\'\n#INSTALLM" +
+      "ENT_PERIOD_STATUS_CANCELLED\020\006*\252\001\n\024Transa" +
+      "ctionEventKind\022&\n\"TRANSACTION_EVENT_KIND" +
+      "_UNSPECIFIED\020\000\022\"\n\036TRANSACTION_EVENT_KIND" +
+      "_CREATED\020\001\022!\n\035TRANSACTION_EVENT_KIND_VOI" +
+      "DED\020\002\022#\n\037TRANSACTION_EVENT_KIND_RESTORED" +
+      "\020\0032\332]\n\016FinanceService\022l\n\014ListAccounts\022\037." +
+      "finance.v1.ListAccountsRequest\032 .finance" +
+      ".v1.ListAccountsResponse\"\031\322\363\030\025R\023finance:" +
+      "ledger:read\022f\n\nGetAccount\022\035.finance.v1.G" +
+      "etAccountRequest\032\036.finance.v1.GetAccount" +
+      "Response\"\031\322\363\030\025R\023finance:ledger:read\022{\n\021G" +
+      "etAccountSummary\022$.finance.v1.GetAccount" +
+      "SummaryRequest\032%.finance.v1.GetAccountSu" +
+      "mmaryResponse\"\031\322\363\030\025R\023finance:ledger:read" +
+      "\022~\n\022ListAccountEntries\022%.finance.v1.List" +
+      "AccountEntriesRequest\032&.finance.v1.ListA" +
+      "ccountEntriesResponse\"\031\322\363\030\025R\023finance:led" +
+      "ger:read\022{\n\021ListAccountAccess\022$.finance." +
+      "v1.ListAccountAccessRequest\032%.finance.v1" +
+      ".ListAccountAccessResponse\"\031\322\363\030\025R\023financ" +
+      "e:ledger:read\022r\n\016ListCategories\022!.financ" +
+      "e.v1.ListCategoriesRequest\032\".finance.v1." +
+      "ListCategoriesResponse\"\031\322\363\030\025R\023finance:le" +
+      "dger:read\022\205\001\n\024ListSystemCategories\022\'.fin" +
+      "ance.v1.ListSystemCategoriesRequest\032(.fi" +
+      "nance.v1.ListSystemCategoriesResponse\"\032\322" +
+      "\363\030\026R\024finance:system:write\022|\n\021PutSystemCa" +
+      "tegory\022$.finance.v1.PutSystemCategoryReq" +
+      "uest\032%.finance.v1.PutSystemCategoryRespo" +
+      "nse\"\032\322\363\030\026R\024finance:system:write\022\210\001\n\025Arch" +
+      "iveSystemCategory\022(.finance.v1.ArchiveSy" +
+      "stemCategoryRequest\032).finance.v1.Archive" +
+      "SystemCategoryResponse\"\032\322\363\030\026R\024finance:sy" +
+      "stem:write\022\210\001\n\025RestoreSystemCategory\022(.f" +
+      "inance.v1.RestoreSystemCategoryRequest\032)" +
+      ".finance.v1.RestoreSystemCategoryRespons" +
+      "e\"\032\322\363\030\026R\024finance:system:write\022x\n\020ListTra" +
+      "nsactions\022#.finance.v1.ListTransactionsR" +
+      "equest\032$.finance.v1.ListTransactionsResp" +
+      "onse\"\031\322\363\030\025R\023finance:ledger:read\022r\n\016GetTr" +
+      "ansaction\022!.finance.v1.GetTransactionReq" +
+      "uest\032\".finance.v1.GetTransactionResponse" +
+      "\"\031\322\363\030\025R\023finance:ledger:read\022i\n\013ListRefun" +
+      "ds\022\036.finance.v1.ListRefundsRequest\032\037.fin" +
+      "ance.v1.ListRefundsResponse\"\031\322\363\030\025R\023finan" +
+      "ce:ledger:read\022i\n\013ListBudgets\022\036.finance." +
+      "v1.ListBudgetsRequest\032\037.finance.v1.ListB" +
+      "udgetsResponse\"\031\322\363\030\025R\023finance:ledger:rea" +
+      "d\022{\n\021ListBudgetHistory\022$.finance.v1.List" +
+      "BudgetHistoryRequest\032%.finance.v1.ListBu" +
+      "dgetHistoryResponse\"\031\322\363\030\025R\023finance:ledge" +
+      "r:read\022c\n\tListDebts\022\034.finance.v1.ListDeb" +
+      "tsRequest\032\035.finance.v1.ListDebtsResponse" +
+      "\"\031\322\363\030\025R\023finance:ledger:read\022]\n\007GetDebt\022\032" +
+      ".finance.v1.GetDebtRequest\032\033.finance.v1." +
+      "GetDebtResponse\"\031\322\363\030\025R\023finance:ledger:re" +
+      "ad\022x\n\020ListDebtPayments\022#.finance.v1.List" +
+      "DebtPaymentsRequest\032$.finance.v1.ListDeb" +
+      "tPaymentsResponse\"\031\322\363\030\025R\023finance:ledger:" +
+      "read\022i\n\013GetQuickAdd\022\036.finance.v1.GetQuic" +
+      "kAddRequest\032\037.finance.v1.GetQuickAddResp" +
+      "onse\"\031\322\363\030\025R\023finance:ledger:read\022l\n\014GetDa" +
+      "shboard\022\037.finance.v1.GetDashboardRequest" +
+      "\032 .finance.v1.GetDashboardResponse\"\031\322\363\030\025" +
+      "R\023finance:ledger:read\022c\n\tGetReport\022\034.fin" +
+      "ance.v1.GetReportRequest\032\035.finance.v1.Ge" +
+      "tReportResponse\"\031\322\363\030\025R\023finance:ledger:re" +
+      "ad\022x\n\020ListSavingsGoals\022#.finance.v1.List" +
+      "SavingsGoalsRequest\032$.finance.v1.ListSav" +
+      "ingsGoalsResponse\"\031\322\363\030\025R\023finance:ledger:" +
+      "read\022r\n\016GetSavingsGoal\022!.finance.v1.GetS" +
+      "avingsGoalRequest\032\".finance.v1.GetSaving" +
+      "sGoalResponse\"\031\322\363\030\025R\023finance:ledger:read" +
+      "\022~\n\022ListSavingsEntries\022%.finance.v1.List" +
+      "SavingsEntriesRequest\032&.finance.v1.ListS" +
+      "avingsEntriesResponse\"\031\322\363\030\025R\023finance:led" +
+      "ger:read\022x\n\020GetSavingsReport\022#.finance.v" +
+      "1.GetSavingsReportRequest\032$.finance.v1.G" +
+      "etSavingsReportResponse\"\031\322\363\030\025R\023finance:l" +
+      "edger:read\022n\n\014StreamEvents\022\037.finance.v1." +
+      "StreamEventsRequest\032 .finance.v1.StreamE" +
+      "ventsResponse\"\031\322\363\030\025R\023finance:ledger:read" +
+      "0\001\022i\n\013GetSettings\022\036.finance.v1.GetSettin" +
+      "gsRequest\032\037.finance.v1.GetSettingsRespon" +
+      "se\"\031\322\363\030\025R\023finance:ledger:read\022p\n\rCreateA" +
+      "ccount\022 .finance.v1.CreateAccountRequest" +
+      "\032!.finance.v1.CreateAccountResponse\"\032\322\363\030" +
+      "\026R\024finance:ledger:write\022p\n\rUpdateAccount" +
+      "\022 .finance.v1.UpdateAccountRequest\032!.fin" +
+      "ance.v1.UpdateAccountResponse\"\032\322\363\030\026R\024fin" +
+      "ance:ledger:write\022\205\001\n\024AdjustAccountBalan" +
+      "ce\022\'.finance.v1.AdjustAccountBalanceRequ" +
+      "est\032(.finance.v1.AdjustAccountBalanceRes" +
+      "ponse\"\032\322\363\030\026R\024finance:ledger:write\022y\n\020Set" +
+      "AccountAccess\022#.finance.v1.SetAccountAcc" +
+      "essRequest\032$.finance.v1.SetAccountAccess" +
+      "Response\"\032\322\363\030\026R\024finance:ledger:write\022s\n\016" +
+      "ArchiveAccount\022!.finance.v1.ArchiveAccou" +
+      "ntRequest\032\".finance.v1.ArchiveAccountRes" +
+      "ponse\"\032\322\363\030\026R\024finance:ledger:write\022s\n\016Res" +
+      "toreAccount\022!.finance.v1.RestoreAccountR" +
+      "equest\032\".finance.v1.RestoreAccountRespon" +
+      "se\"\032\322\363\030\026R\024finance:ledger:write\022p\n\rDelete" +
+      "Account\022 .finance.v1.DeleteAccountReques" +
+      "t\032!.finance.v1.DeleteAccountResponse\"\032\322\363" +
+      "\030\026R\024finance:ledger:write\022s\n\016CreateCatego" +
+      "ry\022!.finance.v1.CreateCategoryRequest\032\"." +
+      "finance.v1.CreateCategoryResponse\"\032\322\363\030\026R" +
+      "\024finance:ledger:write\022s\n\016UpdateCategory\022" +
+      "!.finance.v1.UpdateCategoryRequest\032\".fin" +
+      "ance.v1.UpdateCategoryResponse\"\032\322\363\030\026R\024fi" +
+      "nance:ledger:write\022v\n\017ArchiveCategory\022\"." +
+      "finance.v1.ArchiveCategoryRequest\032#.fina" +
+      "nce.v1.ArchiveCategoryResponse\"\032\322\363\030\026R\024fi" +
+      "nance:ledger:write\022v\n\017RestoreCategory\022\"." +
+      "finance.v1.RestoreCategoryRequest\032#.fina" +
+      "nce.v1.RestoreCategoryResponse\"\032\322\363\030\026R\024fi" +
+      "nance:ledger:write\022s\n\016DeleteCategory\022!.f" +
+      "inance.v1.DeleteCategoryRequest\032\".financ" +
+      "e.v1.DeleteCategoryResponse\"\032\322\363\030\026R\024finan" +
+      "ce:ledger:write\022y\n\020ReassignCategory\022#.fi" +
+      "nance.v1.ReassignCategoryRequest\032$.finan" +
+      "ce.v1.ReassignCategoryResponse\"\032\322\363\030\026R\024fi" +
+      "nance:ledger:write\022\177\n\022PreviewAccountMove" +
+      "\022%.finance.v1.PreviewAccountMoveRequest\032" +
+      "&.finance.v1.PreviewAccountMoveResponse\"" +
+      "\032\322\363\030\026R\024finance:ledger:write\022m\n\014MoveAccou" +
+      "nts\022\037.finance.v1.MoveAccountsRequest\032 .f" +
+      "inance.v1.MoveAccountsResponse\"\032\322\363\030\026R\024fi" +
+      "nance:ledger:write\022|\n\021CreateTransaction\022" +
+      "$.finance.v1.CreateTransactionRequest\032%." +
+      "finance.v1.CreateTransactionResponse\"\032\322\363" +
+      "\030\026R\024finance:ledger:write\022|\n\021UpdateTransa" +
+      "ction\022$.finance.v1.UpdateTransactionRequ" +
+      "est\032%.finance.v1.UpdateTransactionRespon" +
+      "se\"\032\322\363\030\026R\024finance:ledger:write\022\206\001\n\025ListT" +
+      "ransactionEvents\022(.finance.v1.ListTransa" +
+      "ctionEventsRequest\032).finance.v1.ListTran" +
+      "sactionEventsResponse\"\030\322\363\030\024R\022finance:eve" +
+      "nt:read\022\217\001\n\030ListTransactionsBySource\022+.f" +
+      "inance.v1.ListTransactionsBySourceReques" +
+      "t\032,.finance.v1.ListTransactionsBySourceR" +
+      "esponse\"\030\322\363\030\024R\022finance:event:read\022\202\001\n\022Re" +
+      "setWorkspaceData\022%.finance.v1.ResetWorks" +
+      "paceDataRequest\032&.finance.v1.ResetWorksp" +
+      "aceDataResponse\"\035\322\363\030\031R\027finance:workspace" +
+      ":reset\022|\n\021DeleteTransaction\022$.finance.v1" +
+      ".DeleteTransactionRequest\032%.finance.v1.D" +
+      "eleteTransactionResponse\"\032\322\363\030\026R\024finance:" +
+      "ledger:write\022\210\001\n\025UndoDeleteTransaction\022(" +
+      ".finance.v1.UndoDeleteTransactionRequest" +
+      "\032).finance.v1.UndoDeleteTransactionRespo" +
+      "nse\"\032\322\363\030\026R\024finance:ledger:write\022\202\001\n\023Comp" +
+      "leteTransaction\022&.finance.v1.CompleteTra" +
+      "nsactionRequest\032\'.finance.v1.CompleteTra" +
       "nsactionResponse\"\032\322\363\030\026R\024finance:ledger:w" +
-      "rite\022\202\001\n\023CompleteTransaction\022&.finance.v" +
-      "1.CompleteTransactionRequest\032\'.finance.v" +
-      "1.CompleteTransactionResponse\"\032\322\363\030\026R\024fin" +
-      "ance:ledger:write\022m\n\014CreateRefund\022\037.fina" +
-      "nce.v1.CreateRefundRequest\032 .finance.v1." +
-      "CreateRefundResponse\"\032\322\363\030\026R\024finance:ledg" +
-      "er:write\022s\n\016CreateTransfer\022!.finance.v1." +
-      "CreateTransferRequest\032\".finance.v1.Creat" +
-      "eTransferResponse\"\032\322\363\030\026R\024finance:ledger:" +
-      "write\022s\n\016UpdateTransfer\022!.finance.v1.Upd" +
-      "ateTransferRequest\032\".finance.v1.UpdateTr" +
-      "ansferResponse\"\032\322\363\030\026R\024finance:ledger:wri" +
-      "te\022s\n\016DeleteTransfer\022!.finance.v1.Delete" +
-      "TransferRequest\032\".finance.v1.DeleteTrans" +
-      "ferResponse\"\032\322\363\030\026R\024finance:ledger:write\022" +
-      "\177\n\022UndoDeleteTransfer\022%.finance.v1.UndoD" +
-      "eleteTransferRequest\032&.finance.v1.UndoDe" +
-      "leteTransferResponse\"\032\322\363\030\026R\024finance:ledg" +
-      "er:write\022\177\n\022SetWorkspaceBudget\022%.finance" +
-      ".v1.SetWorkspaceBudgetRequest\032&.finance." +
-      "v1.SetWorkspaceBudgetResponse\"\032\322\363\030\026R\024fin" +
-      "ance:ledger:write\022|\n\021SetCategoryBudget\022$" +
-      ".finance.v1.SetCategoryBudgetRequest\032%.f" +
-      "inance.v1.SetCategoryBudgetResponse\"\032\322\363\030" +
-      "\026R\024finance:ledger:write\022j\n\013ClearBudget\022\036" +
-      ".finance.v1.ClearBudgetRequest\032\037.finance" +
-      ".v1.ClearBudgetResponse\"\032\322\363\030\026R\024finance:l" +
-      "edger:write\022g\n\nCreateDebt\022\035.finance.v1.C" +
-      "reateDebtRequest\032\036.finance.v1.CreateDebt" +
-      "Response\"\032\322\363\030\026R\024finance:ledger:write\022g\n\n" +
-      "UpdateDebt\022\035.finance.v1.UpdateDebtReques" +
-      "t\032\036.finance.v1.UpdateDebtResponse\"\032\322\363\030\026R" +
-      "\024finance:ledger:write\022a\n\010VoidDebt\022\033.fina" +
-      "nce.v1.VoidDebtRequest\032\034.finance.v1.Void" +
-      "DebtResponse\"\032\322\363\030\026R\024finance:ledger:write" +
-      "\022m\n\014UndoVoidDebt\022\037.finance.v1.UndoVoidDe" +
-      "btRequest\032 .finance.v1.UndoVoidDebtRespo" +
-      "nse\"\032\322\363\030\026R\024finance:ledger:write\022|\n\021Recor" +
-      "dDebtPayment\022$.finance.v1.RecordDebtPaym" +
-      "entRequest\032%.finance.v1.RecordDebtPaymen" +
-      "tResponse\"\032\322\363\030\026R\024finance:ledger:write\022v\n" +
-      "\017VoidDebtPayment\022\".finance.v1.VoidDebtPa" +
-      "ymentRequest\032#.finance.v1.VoidDebtPaymen" +
-      "tResponse\"\032\322\363\030\026R\024finance:ledger:write\022\202\001" +
-      "\n\023UndoVoidDebtPayment\022&.finance.v1.UndoV" +
-      "oidDebtPaymentRequest\032\'.finance.v1.UndoV" +
-      "oidDebtPaymentResponse\"\032\322\363\030\026R\024finance:le" +
-      "dger:write\022g\n\nAdjustDebt\022\035.finance.v1.Ad" +
-      "justDebtRequest\032\036.finance.v1.AdjustDebtR" +
-      "esponse\"\032\322\363\030\026R\024finance:ledger:write\022|\n\021C" +
-      "onvertDebtToLoan\022$.finance.v1.ConvertDeb" +
-      "tToLoanRequest\032%.finance.v1.ConvertDebtT" +
-      "oLoanResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
-      "e\022s\n\016RemoveDebtLoan\022!.finance.v1.RemoveD" +
-      "ebtLoanRequest\032\".finance.v1.RemoveDebtLo" +
-      "anResponse\"\032\322\363\030\026R\024finance:ledger:write\022j" +
-      "\n\013SetDebtRate\022\036.finance.v1.SetDebtRateRe" +
-      "quest\032\037.finance.v1.SetDebtRateResponse\"\032" +
-      "\322\363\030\026R\024finance:ledger:write\022s\n\016DeleteDebt" +
-      "Rate\022!.finance.v1.DeleteDebtRateRequest\032" +
-      "\".finance.v1.DeleteDebtRateResponse\"\032\322\363\030" +
-      "\026R\024finance:ledger:write\022\201\001\n\023PreviewDebtS" +
-      "chedule\022&.finance.v1.PreviewDebtSchedule" +
-      "Request\032\'.finance.v1.PreviewDebtSchedule" +
-      "Response\"\031\322\363\030\025R\023finance:ledger:read\022|\n\021C" +
-      "reateSavingsGoal\022$.finance.v1.CreateSavi" +
-      "ngsGoalRequest\032%.finance.v1.CreateSaving" +
-      "sGoalResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
-      "e\022|\n\021UpdateSavingsGoal\022$.finance.v1.Upda" +
-      "teSavingsGoalRequest\032%.finance.v1.Update" +
-      "SavingsGoalResponse\"\032\322\363\030\026R\024finance:ledge" +
-      "r:write\022\205\001\n\024SetSavingsGoalAccess\022\'.finan" +
-      "ce.v1.SetSavingsGoalAccessRequest\032(.fina" +
-      "nce.v1.SetSavingsGoalAccessResponse\"\032\322\363\030" +
-      "\026R\024finance:ledger:write\022\177\n\022ArchiveSaving" +
-      "sGoal\022%.finance.v1.ArchiveSavingsGoalReq" +
-      "uest\032&.finance.v1.ArchiveSavingsGoalResp",
-      "onse\"\032\322\363\030\026R\024finance:ledger:write\022\177\n\022Rest" +
-      "oreSavingsGoal\022%.finance.v1.RestoreSavin" +
-      "gsGoalRequest\032&.finance.v1.RestoreSaving" +
-      "sGoalResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
-      "e\022\213\001\n\026AddSavingsContribution\022).finance.v" +
-      "1.AddSavingsContributionRequest\032*.financ" +
-      "e.v1.AddSavingsContributionResponse\"\032\322\363\030" +
-      "\026R\024finance:ledger:write\022v\n\017WithdrawSavin" +
-      "gs\022\".finance.v1.WithdrawSavingsRequest\032#" +
-      ".finance.v1.WithdrawSavingsResponse\"\032\322\363\030" +
-      "\026R\024finance:ledger:write\022g\n\nUseSavings\022\035." +
-      "finance.v1.UseSavingsRequest\032\036.finance.v" +
-      "1.UseSavingsResponse\"\032\322\363\030\026R\024finance:ledg" +
-      "er:write\022\202\001\n\023MarkSavingsGoalUsed\022&.finan" +
-      "ce.v1.MarkSavingsGoalUsedRequest\032\'.finan" +
-      "ce.v1.MarkSavingsGoalUsedResponse\"\032\322\363\030\026R" +
-      "\024finance:ledger:write\022|\n\021ReopenSavingsGo" +
-      "al\022$.finance.v1.ReopenSavingsGoalRequest" +
-      "\032%.finance.v1.ReopenSavingsGoalResponse\"" +
-      "\032\322\363\030\026R\024finance:ledger:write\022\204\001\n\024ListInst" +
-      "allmentPlans\022\'.finance.v1.ListInstallmen" +
-      "tPlansRequest\032(.finance.v1.ListInstallme" +
-      "ntPlansResponse\"\031\322\363\030\025R\023finance:ledger:re" +
-      "ad\022~\n\022GetInstallmentPlan\022%.finance.v1.Ge" +
-      "tInstallmentPlanRequest\032&.finance.v1.Get" +
-      "InstallmentPlanResponse\"\031\322\363\030\025R\023finance:l" +
-      "edger:read\022\207\001\n\025ListLinkableTransfers\022(.f" +
-      "inance.v1.ListLinkableTransfersRequest\032)" +
-      ".finance.v1.ListLinkableTransfersRespons" +
-      "e\"\031\322\363\030\025R\023finance:ledger:read\022\234\001\n\034Preview" +
-      "InstallmentSettlement\022/.finance.v1.Previ" +
-      "ewInstallmentSettlementRequest\0320.finance" +
-      ".v1.PreviewInstallmentSettlementResponse" +
-      "\"\031\322\363\030\025R\023finance:ledger:read\022\210\001\n\025CreateIn" +
-      "stallmentPlan\022(.finance.v1.CreateInstall" +
-      "mentPlanRequest\032).finance.v1.CreateInsta" +
-      "llmentPlanResponse\"\032\322\363\030\026R\024finance:ledger" +
-      ":write\022\210\001\n\025UpdateInstallmentPlan\022(.finan" +
-      "ce.v1.UpdateInstallmentPlanRequest\032).fin" +
-      "ance.v1.UpdateInstallmentPlanResponse\"\032\322" +
-      "\363\030\026R\024finance:ledger:write\022\210\001\n\025CancelInst" +
-      "allmentPlan\022(.finance.v1.CancelInstallme" +
-      "ntPlanRequest\032).finance.v1.CancelInstall" +
-      "mentPlanResponse\"\032\322\363\030\026R\024finance:ledger:w" +
-      "rite\022\213\001\n\026MarkInstallmentCharged\022).financ" +
-      "e.v1.MarkInstallmentChargedRequest\032*.fin" +
-      "ance.v1.MarkInstallmentChargedResponse\"\032" +
-      "\322\363\030\026R\024finance:ledger:write\022\216\001\n\027RecordIns" +
-      "tallmentCharge\022*.finance.v1.RecordInstal" +
-      "lmentChargeRequest\032+.finance.v1.RecordIn" +
-      "stallmentChargeResponse\"\032\322\363\030\026R\024finance:l" +
-      "edger:write\022\210\001\n\025UndoInstallmentCharge\022(." +
-      "finance.v1.UndoInstallmentChargeRequest\032" +
-      ").finance.v1.UndoInstallmentChargeRespon" +
-      "se\"\032\322\363\030\026R\024finance:ledger:write\022\221\001\n\030Recor" +
-      "dInstallmentPayment\022+.finance.v1.RecordI" +
-      "nstallmentPaymentRequest\032,.finance.v1.Re" +
-      "cordInstallmentPaymentResponse\"\032\322\363\030\026R\024fi" +
-      "nance:ledger:write\022\213\001\n\026UndoInstallmentPa" +
-      "yment\022).finance.v1.UndoInstallmentPaymen" +
-      "tRequest\032*.finance.v1.UndoInstallmentPay" +
+      "rite\022m\n\014CreateRefund\022\037.finance.v1.Create" +
+      "RefundRequest\032 .finance.v1.CreateRefundR" +
+      "esponse\"\032\322\363\030\026R\024finance:ledger:write\022s\n\016C" +
+      "reateTransfer\022!.finance.v1.CreateTransfe" +
+      "rRequest\032\".finance.v1.CreateTransferResp" +
+      "onse\"\032\322\363\030\026R\024finance:ledger:write\022s\n\016Upda" +
+      "teTransfer\022!.finance.v1.UpdateTransferRe" +
+      "quest\032\".finance.v1.UpdateTransferRespons" +
+      "e\"\032\322\363\030\026R\024finance:ledger:write\022s\n\016DeleteT" +
+      "ransfer\022!.finance.v1.DeleteTransferReque" +
+      "st\032\".finance.v1.DeleteTransferResponse\"\032" +
+      "\322\363\030\026R\024finance:ledger:write\022\177\n\022UndoDelete" +
+      "Transfer\022%.finance.v1.UndoDeleteTransfer" +
+      "Request\032&.finance.v1.UndoDeleteTransferR" +
+      "esponse\"\032\322\363\030\026R\024finance:ledger:write\022\177\n\022S" +
+      "etWorkspaceBudget\022%.finance.v1.SetWorksp" +
+      "aceBudgetRequest\032&.finance.v1.SetWorkspa" +
+      "ceBudgetResponse\"\032\322\363\030\026R\024finance:ledger:w" +
+      "rite\022|\n\021SetCategoryBudget\022$.finance.v1.S" +
+      "etCategoryBudgetRequest\032%.finance.v1.Set" +
+      "CategoryBudgetResponse\"\032\322\363\030\026R\024finance:le" +
+      "dger:write\022j\n\013ClearBudget\022\036.finance.v1.C" +
+      "learBudgetRequest\032\037.finance.v1.ClearBudg" +
+      "etResponse\"\032\322\363\030\026R\024finance:ledger:write\022g" +
+      "\n\nCreateDebt\022\035.finance.v1.CreateDebtRequ" +
+      "est\032\036.finance.v1.CreateDebtResponse\"\032\322\363\030" +
+      "\026R\024finance:ledger:write\022g\n\nUpdateDebt\022\035." +
+      "finance.v1.UpdateDebtRequest\032\036.finance.v" +
+      "1.UpdateDebtResponse\"\032\322\363\030\026R\024finance:ledg" +
+      "er:write\022a\n\010VoidDebt\022\033.finance.v1.VoidDe" +
+      "btRequest\032\034.finance.v1.VoidDebtResponse\"" +
+      "\032\322\363\030\026R\024finance:ledger:write\022m\n\014UndoVoidD" +
+      "ebt\022\037.finance.v1.UndoVoidDebtRequest\032 .f" +
+      "inance.v1.UndoVoidDebtResponse\"\032\322\363\030\026R\024fi" +
+      "nance:ledger:write\022|\n\021RecordDebtPayment\022" +
+      "$.finance.v1.RecordDebtPaymentRequest\032%." +
+      "finance.v1.RecordDebtPaymentResponse\"\032\322\363" +
+      "\030\026R\024finance:ledger:write\022v\n\017VoidDebtPaym" +
+      "ent\022\".finance.v1.VoidDebtPaymentRequest\032" +
+      "#.finance.v1.VoidDebtPaymentResponse\"\032\322\363" +
+      "\030\026R\024finance:ledger:write\022\202\001\n\023UndoVoidDeb" +
+      "tPayment\022&.finance.v1.UndoVoidDebtPaymen" +
+      "tRequest\032\'.finance.v1.UndoVoidDebtPaymen" +
+      "tResponse\"\032\322\363\030\026R\024finance:ledger:write\022g\n" +
+      "\nAdjustDebt\022\035.finance.v1.AdjustDebtReque" +
+      "st\032\036.finance.v1.AdjustDebtResponse\"\032\322\363\030\026" +
+      "R\024finance:ledger:write\022|\n\021ConvertDebtToL" +
+      "oan\022$.finance.v1.ConvertDebtToLoanReques" +
+      "t\032%.finance.v1.ConvertDebtToLoanResponse" +
+      "\"\032\322\363\030\026R\024finance:ledger:write\022s\n\016RemoveDe" +
+      "btLoan\022!.finance.v1.RemoveDebtLoanReques" +
+      "t\032\".finance.v1.RemoveDebtLoanResponse\"\032\322" +
+      "\363\030\026R\024finance:ledger:write\022j\n\013SetDebtRate" +
+      "\022\036.finance.v1.SetDebtRateRequest\032\037.finan" +
+      "ce.v1.SetDebtRateResponse\"\032\322\363\030\026R\024finance" +
+      ":ledger:write\022s\n\016DeleteDebtRate\022!.financ" +
+      "e.v1.DeleteDebtRateRequest\032\".finance.v1." +
+      "DeleteDebtRateResponse\"\032\322\363\030\026R\024finance:le" +
+      "dger:write\022\201\001\n\023PreviewDebtSchedule\022&.fin" +
+      "ance.v1.PreviewDebtScheduleRequest\032\'.fin" +
+      "ance.v1.PreviewDebtScheduleResponse\"\031\322\363\030" +
+      "\025R\023finance:ledger:read\022|\n\021CreateSavingsG" +
+      "oal\022$.finance.v1.CreateSavingsGoalReques" +
+      "t\032%.finance.v1.CreateSavingsGoalResponse" +
+      "\"\032\322\363\030\026R\024finance:ledger:write\022|\n\021UpdateSa" +
+      "vingsGoal\022$.finance.v1.UpdateSavingsGoal" +
+      "Request\032%.finance.v1.UpdateSavingsGoalRe" +
+      "sponse\"\032\322\363\030\026R\024finance:ledger:write\022\205\001\n\024S",
+      "etSavingsGoalAccess\022\'.finance.v1.SetSavi" +
+      "ngsGoalAccessRequest\032(.finance.v1.SetSav" +
+      "ingsGoalAccessResponse\"\032\322\363\030\026R\024finance:le" +
+      "dger:write\022\177\n\022ArchiveSavingsGoal\022%.finan" +
+      "ce.v1.ArchiveSavingsGoalRequest\032&.financ" +
+      "e.v1.ArchiveSavingsGoalResponse\"\032\322\363\030\026R\024f" +
+      "inance:ledger:write\022\177\n\022RestoreSavingsGoa" +
+      "l\022%.finance.v1.RestoreSavingsGoalRequest" +
+      "\032&.finance.v1.RestoreSavingsGoalResponse" +
+      "\"\032\322\363\030\026R\024finance:ledger:write\022\213\001\n\026AddSavi" +
+      "ngsContribution\022).finance.v1.AddSavingsC" +
+      "ontributionRequest\032*.finance.v1.AddSavin" +
+      "gsContributionResponse\"\032\322\363\030\026R\024finance:le" +
+      "dger:write\022v\n\017WithdrawSavings\022\".finance." +
+      "v1.WithdrawSavingsRequest\032#.finance.v1.W" +
+      "ithdrawSavingsResponse\"\032\322\363\030\026R\024finance:le" +
+      "dger:write\022g\n\nUseSavings\022\035.finance.v1.Us" +
+      "eSavingsRequest\032\036.finance.v1.UseSavingsR" +
+      "esponse\"\032\322\363\030\026R\024finance:ledger:write\022\202\001\n\023" +
+      "MarkSavingsGoalUsed\022&.finance.v1.MarkSav" +
+      "ingsGoalUsedRequest\032\'.finance.v1.MarkSav" +
+      "ingsGoalUsedResponse\"\032\322\363\030\026R\024finance:ledg" +
+      "er:write\022|\n\021ReopenSavingsGoal\022$.finance." +
+      "v1.ReopenSavingsGoalRequest\032%.finance.v1" +
+      ".ReopenSavingsGoalResponse\"\032\322\363\030\026R\024financ" +
+      "e:ledger:write\022\204\001\n\024ListInstallmentPlans\022" +
+      "\'.finance.v1.ListInstallmentPlansRequest" +
+      "\032(.finance.v1.ListInstallmentPlansRespon" +
+      "se\"\031\322\363\030\025R\023finance:ledger:read\022~\n\022GetInst" +
+      "allmentPlan\022%.finance.v1.GetInstallmentP" +
+      "lanRequest\032&.finance.v1.GetInstallmentPl" +
+      "anResponse\"\031\322\363\030\025R\023finance:ledger:read\022\207\001" +
+      "\n\025ListLinkableTransfers\022(.finance.v1.Lis" +
+      "tLinkableTransfersRequest\032).finance.v1.L" +
+      "istLinkableTransfersResponse\"\031\322\363\030\025R\023fina" +
+      "nce:ledger:read\022\234\001\n\034PreviewInstallmentSe" +
+      "ttlement\022/.finance.v1.PreviewInstallment" +
+      "SettlementRequest\0320.finance.v1.PreviewIn" +
+      "stallmentSettlementResponse\"\031\322\363\030\025R\023finan" +
+      "ce:ledger:read\022\210\001\n\025CreateInstallmentPlan" +
+      "\022(.finance.v1.CreateInstallmentPlanReque" +
+      "st\032).finance.v1.CreateInstallmentPlanRes" +
+      "ponse\"\032\322\363\030\026R\024finance:ledger:write\022\210\001\n\025Up" +
+      "dateInstallmentPlan\022(.finance.v1.UpdateI" +
+      "nstallmentPlanRequest\032).finance.v1.Updat" +
+      "eInstallmentPlanResponse\"\032\322\363\030\026R\024finance:" +
+      "ledger:write\022\210\001\n\025CancelInstallmentPlan\022(" +
+      ".finance.v1.CancelInstallmentPlanRequest" +
+      "\032).finance.v1.CancelInstallmentPlanRespo" +
+      "nse\"\032\322\363\030\026R\024finance:ledger:write\022\213\001\n\026Mark" +
+      "InstallmentCharged\022).finance.v1.MarkInst" +
+      "allmentChargedRequest\032*.finance.v1.MarkI" +
+      "nstallmentChargedResponse\"\032\322\363\030\026R\024finance" +
+      ":ledger:write\022\216\001\n\027RecordInstallmentCharg" +
+      "e\022*.finance.v1.RecordInstallmentChargeRe" +
+      "quest\032+.finance.v1.RecordInstallmentChar" +
+      "geResponse\"\032\322\363\030\026R\024finance:ledger:write\022\210" +
+      "\001\n\025UndoInstallmentCharge\022(.finance.v1.Un" +
+      "doInstallmentChargeRequest\032).finance.v1." +
+      "UndoInstallmentChargeResponse\"\032\322\363\030\026R\024fin" +
+      "ance:ledger:write\022\221\001\n\030RecordInstallmentP" +
+      "ayment\022+.finance.v1.RecordInstallmentPay" +
+      "mentRequest\032,.finance.v1.RecordInstallme" +
+      "ntPaymentResponse\"\032\322\363\030\026R\024finance:ledger:" +
+      "write\022\213\001\n\026UndoInstallmentPayment\022).finan" +
+      "ce.v1.UndoInstallmentPaymentRequest\032*.fi" +
+      "nance.v1.UndoInstallmentPaymentResponse\"" +
+      "\032\322\363\030\026R\024finance:ledger:write\022y\n\020WaiveInst" +
+      "allment\022#.finance.v1.WaiveInstallmentReq" +
+      "uest\032$.finance.v1.WaiveInstallmentRespon" +
+      "se\"\032\322\363\030\026R\024finance:ledger:write\022\210\001\n\025Settl" +
+      "eInstallmentPlan\022(.finance.v1.SettleInst" +
+      "allmentPlanRequest\032).finance.v1.SettleIn" +
+      "stallmentPlanResponse\"\032\322\363\030\026R\024finance:led" +
+      "ger:write\022\224\001\n\031UndoInstallmentSettlement\022" +
+      ",.finance.v1.UndoInstallmentSettlementRe" +
+      "quest\032-.finance.v1.UndoInstallmentSettle" +
       "mentResponse\"\032\322\363\030\026R\024finance:ledger:write" +
-      "\022y\n\020WaiveInstallment\022#.finance.v1.WaiveI" +
-      "nstallmentRequest\032$.finance.v1.WaiveInst" +
-      "allmentResponse\"\032\322\363\030\026R\024finance:ledger:wr" +
-      "ite\022\210\001\n\025SettleInstallmentPlan\022(.finance." +
-      "v1.SettleInstallmentPlanRequest\032).financ" +
-      "e.v1.SettleInstallmentPlanResponse\"\032\322\363\030\026" +
-      "R\024finance:ledger:write\022\224\001\n\031UndoInstallme" +
-      "ntSettlement\022,.finance.v1.UndoInstallmen" +
-      "tSettlementRequest\032-.finance.v1.UndoInst" +
-      "allmentSettlementResponse\"\032\322\363\030\026R\024finance" +
-      ":ledger:write\022u\n\016UpdateSettings\022!.financ" +
-      "e.v1.UpdateSettingsRequest\032\".finance.v1." +
-      "UpdateSettingsResponse\"\034\322\363\030\030R\026finance:se" +
-      "ttings:writeB1Z/github.com/huponx/protog" +
-      "en/finance/v1;financev1b\006proto3"
+      "\022u\n\016UpdateSettings\022!.finance.v1.UpdateSe" +
+      "ttingsRequest\032\".finance.v1.UpdateSetting" +
+      "sResponse\"\034\322\363\030\030R\026finance:settings:writeB" +
+      "1Z/github.com/huponx/protogen/finance/v1" +
+      ";financev1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -272640,32 +273521,44 @@ java.lang.String defaultValue) {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_TransactionEvent_descriptor,
         new java.lang.String[] { "Id", "Kind", "Source", "Snapshot", "CreatedAt", });
-    internal_static_finance_v1_ListTransactionEventsRequest_descriptor =
+    internal_static_finance_v1_ResetWorkspaceDataRequest_descriptor =
       getDescriptor().getMessageTypes().get(243);
+    internal_static_finance_v1_ResetWorkspaceDataRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_finance_v1_ResetWorkspaceDataRequest_descriptor,
+        new java.lang.String[] { "WorkspaceId", });
+    internal_static_finance_v1_ResetWorkspaceDataResponse_descriptor =
+      getDescriptor().getMessageTypes().get(244);
+    internal_static_finance_v1_ResetWorkspaceDataResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_finance_v1_ResetWorkspaceDataResponse_descriptor,
+        new java.lang.String[] { });
+    internal_static_finance_v1_ListTransactionEventsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(245);
     internal_static_finance_v1_ListTransactionEventsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListTransactionEventsRequest_descriptor,
         new java.lang.String[] { "AfterId", "Limit", });
     internal_static_finance_v1_ListTransactionEventsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(244);
+      getDescriptor().getMessageTypes().get(246);
     internal_static_finance_v1_ListTransactionEventsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListTransactionEventsResponse_descriptor,
         new java.lang.String[] { "Events", "MinAvailableId", "MaxAvailableId", });
     internal_static_finance_v1_SourceTransaction_descriptor =
-      getDescriptor().getMessageTypes().get(245);
+      getDescriptor().getMessageTypes().get(247);
     internal_static_finance_v1_SourceTransaction_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SourceTransaction_descriptor,
         new java.lang.String[] { "Source", "Snapshot", });
     internal_static_finance_v1_ListTransactionsBySourceRequest_descriptor =
-      getDescriptor().getMessageTypes().get(246);
+      getDescriptor().getMessageTypes().get(248);
     internal_static_finance_v1_ListTransactionsBySourceRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListTransactionsBySourceRequest_descriptor,
         new java.lang.String[] { "SourceType", "SourceIds", });
     internal_static_finance_v1_ListTransactionsBySourceResponse_descriptor =
-      getDescriptor().getMessageTypes().get(247);
+      getDescriptor().getMessageTypes().get(249);
     internal_static_finance_v1_ListTransactionsBySourceResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListTransactionsBySourceResponse_descriptor,
