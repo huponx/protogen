@@ -25,7 +25,7 @@ var File_integration_v1_permissions_proto protoreflect.FileDescriptor
 
 const file_integration_v1_permissions_proto_rawDesc = "" +
 	"\n" +
-	" integration/v1/permissions.proto\x12\x0eintegration.v1\x1a\x16authz/v1/options.protoB\xdc\x04\xca\xf3\x18\x9c\x03R~R\x1aintegration:connection:use\xa2\x01_Link provider accounts to the workspaces the user belongs to, sync them, and read their recordsRpR\x1aintegration:provider:admin\xa2\x01QDefine providers: edit their spec, enable them and run the test with a real loginR\xa7\x01R\x17integration:record:read\xa2\x01\x8a\x01Read the change log and the records of the connections that opted in to the calling app (service role integration_record_reader, internal)\n" +
+	" integration/v1/permissions.proto\x12\x0eintegration.v1\x1a\x16authz/v1/options.protoB\xf4\x05\xca\xf3\x18\xb4\x04R~R\x1aintegration:connection:use\xa2\x01_Link provider accounts to the workspaces the user belongs to, sync them, and read their recordsRpR\x1aintegration:provider:admin\xa2\x01QDefine providers: edit their spec, enable them and run the test with a real loginR\x95\x01R\x1bintegration:workspace:reset\xa2\x01uDelete all the connections and records of a personal workspace (service role used by the workspace service, internal)R\xa7\x01R\x17integration:record:read\xa2\x01\x8a\x01Read the change log and the records of the connections that opted in to the calling app (service role integration_record_reader, internal)\n" +
 	"\x12com.integration.v1B\x10PermissionsProtoP\x01Z:github.com/huponx/protogen/go/integration/v1;integrationv1\xa2\x02\x03IXX\xaa\x02\x0eIntegration.V1\xca\x02\x0eIntegration\\V1\xe2\x02\x1aIntegration\\V1\\GPBMetadata\xea\x02\x0fIntegration::V1b\x06proto3"
 
 var file_integration_v1_permissions_proto_goTypes = []any{}

@@ -1,4 +1,11 @@
 // @generated
+pub mod audit {
+    // @@protoc_insertion_point(attribute:audit.v1)
+    pub mod v1 {
+        include!("audit.v1.rs");
+        // @@protoc_insertion_point(audit.v1)
+    }
+}
 pub mod authz {
     // @@protoc_insertion_point(attribute:authz.v1)
     pub mod v1 {

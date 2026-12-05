@@ -57,6 +57,16 @@ object WorkspaceServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(4)))
       .build()
   
+  val METHOD_RESET_WORKSPACE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.ResetWorkspaceRequest, com.huponx.protogen.workspace.v1.ResetWorkspaceResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "ResetWorkspace"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ResetWorkspaceRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ResetWorkspaceResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(5)))
+      .build()
+  
   val METHOD_LIST_MEMBERS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.ListMembersRequest, com.huponx.protogen.workspace.v1.ListMembersResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
@@ -64,7 +74,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListMembersRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListMembersResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(5)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(6)))
       .build()
   
   val METHOD_UPDATE_MEMBER_ROLE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.UpdateMemberRoleRequest, com.huponx.protogen.workspace.v1.UpdateMemberRoleResponse] =
@@ -74,7 +84,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.UpdateMemberRoleRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.UpdateMemberRoleResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(6)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(7)))
       .build()
   
   val METHOD_TRANSFER_OWNERSHIP: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.TransferOwnershipRequest, com.huponx.protogen.workspace.v1.TransferOwnershipResponse] =
@@ -84,7 +94,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.TransferOwnershipRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.TransferOwnershipResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(7)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(8)))
       .build()
   
   val METHOD_REMOVE_MEMBER: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.RemoveMemberRequest, com.huponx.protogen.workspace.v1.RemoveMemberResponse] =
@@ -94,7 +104,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.RemoveMemberRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.RemoveMemberResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(8)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(9)))
       .build()
   
   val METHOD_LEAVE_WORKSPACE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.LeaveWorkspaceRequest, com.huponx.protogen.workspace.v1.LeaveWorkspaceResponse] =
@@ -104,7 +114,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.LeaveWorkspaceRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.LeaveWorkspaceResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(9)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(10)))
       .build()
   
   val METHOD_CREATE_INVITE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.CreateInviteRequest, com.huponx.protogen.workspace.v1.CreateInviteResponse] =
@@ -114,7 +124,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.CreateInviteRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.CreateInviteResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(10)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(11)))
       .build()
   
   val METHOD_LIST_INVITES: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.ListInvitesRequest, com.huponx.protogen.workspace.v1.ListInvitesResponse] =
@@ -124,7 +134,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListInvitesRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListInvitesResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(11)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(12)))
       .build()
   
   val METHOD_REVOKE_INVITE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.RevokeInviteRequest, com.huponx.protogen.workspace.v1.RevokeInviteResponse] =
@@ -134,7 +144,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.RevokeInviteRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.RevokeInviteResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(12)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(13)))
       .build()
   
   val METHOD_RESEND_INVITE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.ResendInviteRequest, com.huponx.protogen.workspace.v1.ResendInviteResponse] =
@@ -144,7 +154,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ResendInviteRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ResendInviteResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(13)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(14)))
       .build()
   
   val METHOD_ACCEPT_INVITE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.AcceptInviteRequest, com.huponx.protogen.workspace.v1.AcceptInviteResponse] =
@@ -154,7 +164,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.AcceptInviteRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.AcceptInviteResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(14)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(15)))
       .build()
   
   val METHOD_GET_WORKSPACE_LIMITS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.GetWorkspaceLimitsRequest, com.huponx.protogen.workspace.v1.GetWorkspaceLimitsResponse] =
@@ -164,7 +174,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetWorkspaceLimitsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetWorkspaceLimitsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(15)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(16)))
       .build()
   
   val METHOD_SET_WORKSPACE_LIMITS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.SetWorkspaceLimitsRequest, com.huponx.protogen.workspace.v1.SetWorkspaceLimitsResponse] =
@@ -174,7 +184,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.SetWorkspaceLimitsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.SetWorkspaceLimitsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(16)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(17)))
       .build()
   
   val METHOD_LIST_USER_LIMITS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.ListUserLimitsRequest, com.huponx.protogen.workspace.v1.ListUserLimitsResponse] =
@@ -184,7 +194,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListUserLimitsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListUserLimitsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(17)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(18)))
       .build()
   
   val METHOD_GET_USER_LIMIT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.GetUserLimitRequest, com.huponx.protogen.workspace.v1.GetUserLimitResponse] =
@@ -194,7 +204,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetUserLimitRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetUserLimitResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(18)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
       .build()
   
   val METHOD_SET_USER_LIMIT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.SetUserLimitRequest, com.huponx.protogen.workspace.v1.SetUserLimitResponse] =
@@ -204,7 +214,7 @@ object WorkspaceServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.SetUserLimitRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.SetUserLimitResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
@@ -215,6 +225,7 @@ object WorkspaceServiceGrpc {
       .addMethod(METHOD_CREATE_WORKSPACE)
       .addMethod(METHOD_UPDATE_WORKSPACE)
       .addMethod(METHOD_DELETE_WORKSPACE)
+      .addMethod(METHOD_RESET_WORKSPACE)
       .addMethod(METHOD_LIST_MEMBERS)
       .addMethod(METHOD_UPDATE_MEMBER_ROLE)
       .addMethod(METHOD_TRANSFER_OWNERSHIP)
@@ -257,6 +268,11 @@ object WorkspaceServiceGrpc {
       * personal workspace cannot be deleted). Permission: workspace:workspace:write.
       */
     def deleteWorkspace(request: com.huponx.protogen.workspace.v1.DeleteWorkspaceRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.DeleteWorkspaceResponse]
+    /** ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+      * Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+      * repeat after a failure in the middle. Permission: workspace:workspace:write.
+      */
+    def resetWorkspace(request: com.huponx.protogen.workspace.v1.ResetWorkspaceRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.ResetWorkspaceResponse]
     /** ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.
       */
     def listMembers(request: com.huponx.protogen.workspace.v1.ListMembersRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.ListMembersResponse]
@@ -350,6 +366,12 @@ object WorkspaceServiceGrpc {
         METHOD_DELETE_WORKSPACE,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.DeleteWorkspaceRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.DeleteWorkspaceResponse]) => {
           serviceImpl.deleteWorkspace(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_RESET_WORKSPACE,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.ResetWorkspaceRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.ResetWorkspaceResponse]) => {
+          serviceImpl.resetWorkspace(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
       .addMethod(
@@ -470,6 +492,11 @@ object WorkspaceServiceGrpc {
       * personal workspace cannot be deleted). Permission: workspace:workspace:write.
       */
     def deleteWorkspace(request: com.huponx.protogen.workspace.v1.DeleteWorkspaceRequest): com.huponx.protogen.workspace.v1.DeleteWorkspaceResponse
+    /** ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+      * Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+      * repeat after a failure in the middle. Permission: workspace:workspace:write.
+      */
+    def resetWorkspace(request: com.huponx.protogen.workspace.v1.ResetWorkspaceRequest): com.huponx.protogen.workspace.v1.ResetWorkspaceResponse
     /** ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.
       */
     def listMembers(request: com.huponx.protogen.workspace.v1.ListMembersRequest): com.huponx.protogen.workspace.v1.ListMembersResponse
@@ -562,6 +589,14 @@ object WorkspaceServiceGrpc {
       */
     override def deleteWorkspace(request: com.huponx.protogen.workspace.v1.DeleteWorkspaceRequest): com.huponx.protogen.workspace.v1.DeleteWorkspaceResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_DELETE_WORKSPACE, options, request)
+    }
+    
+    /** ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+      * Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+      * repeat after a failure in the middle. Permission: workspace:workspace:write.
+      */
+    override def resetWorkspace(request: com.huponx.protogen.workspace.v1.ResetWorkspaceRequest): com.huponx.protogen.workspace.v1.ResetWorkspaceResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RESET_WORKSPACE, options, request)
     }
     
     /** ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.
@@ -702,6 +737,14 @@ object WorkspaceServiceGrpc {
       */
     override def deleteWorkspace(request: com.huponx.protogen.workspace.v1.DeleteWorkspaceRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.DeleteWorkspaceResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_DELETE_WORKSPACE, options, request)
+    }
+    
+    /** ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+      * Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+      * repeat after a failure in the middle. Permission: workspace:workspace:write.
+      */
+    override def resetWorkspace(request: com.huponx.protogen.workspace.v1.ResetWorkspaceRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.ResetWorkspaceResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RESET_WORKSPACE, options, request)
     }
     
     /** ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.

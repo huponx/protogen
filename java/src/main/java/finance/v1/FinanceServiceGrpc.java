@@ -1451,6 +1451,37 @@ public final class FinanceServiceGrpc {
     return getListTransactionsBySourceMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ResetWorkspaceDataRequest,
+      finance.v1.Finance.ResetWorkspaceDataResponse> getResetWorkspaceDataMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ResetWorkspaceData",
+      requestType = finance.v1.Finance.ResetWorkspaceDataRequest.class,
+      responseType = finance.v1.Finance.ResetWorkspaceDataResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ResetWorkspaceDataRequest,
+      finance.v1.Finance.ResetWorkspaceDataResponse> getResetWorkspaceDataMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ResetWorkspaceDataRequest, finance.v1.Finance.ResetWorkspaceDataResponse> getResetWorkspaceDataMethod;
+    if ((getResetWorkspaceDataMethod = FinanceServiceGrpc.getResetWorkspaceDataMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getResetWorkspaceDataMethod = FinanceServiceGrpc.getResetWorkspaceDataMethod) == null) {
+          FinanceServiceGrpc.getResetWorkspaceDataMethod = getResetWorkspaceDataMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ResetWorkspaceDataRequest, finance.v1.Finance.ResetWorkspaceDataResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ResetWorkspaceData"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ResetWorkspaceDataRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ResetWorkspaceDataResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ResetWorkspaceData"))
+              .build();
+        }
+      }
+    }
+    return getResetWorkspaceDataMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.DeleteTransactionRequest,
       finance.v1.Finance.DeleteTransactionResponse> getDeleteTransactionMethod;
 
@@ -3531,6 +3562,18 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspaceData deletes everything a personal workspace holds (accounts, transactions, debts, budgets, ...) and
+     * recreates its settings; the system categories stay. Internal (no gateway route): called by the workspace service.
+     * Idempotent. Permission: finance:workspace:reset.
+     * </pre>
+     */
+    default void resetWorkspaceData(finance.v1.Finance.ResetWorkspaceDataRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ResetWorkspaceDataResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getResetWorkspaceDataMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
      * </pre>
      */
@@ -4595,6 +4638,19 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspaceData deletes everything a personal workspace holds (accounts, transactions, debts, budgets, ...) and
+     * recreates its settings; the system categories stay. Internal (no gateway route): called by the workspace service.
+     * Idempotent. Permission: finance:workspace:reset.
+     * </pre>
+     */
+    public void resetWorkspaceData(finance.v1.Finance.ResetWorkspaceDataRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ResetWorkspaceDataResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getResetWorkspaceDataMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
      * </pre>
      */
@@ -5643,6 +5699,18 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspaceData deletes everything a personal workspace holds (accounts, transactions, debts, budgets, ...) and
+     * recreates its settings; the system categories stay. Internal (no gateway route): called by the workspace service.
+     * Idempotent. Permission: finance:workspace:reset.
+     * </pre>
+     */
+    public finance.v1.Finance.ResetWorkspaceDataResponse resetWorkspaceData(finance.v1.Finance.ResetWorkspaceDataRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getResetWorkspaceDataMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
      * </pre>
      */
@@ -6672,6 +6740,19 @@ public final class FinanceServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspaceData deletes everything a personal workspace holds (accounts, transactions, debts, budgets, ...) and
+     * recreates its settings; the system categories stay. Internal (no gateway route): called by the workspace service.
+     * Idempotent. Permission: finance:workspace:reset.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ResetWorkspaceDataResponse> resetWorkspaceData(
+        finance.v1.Finance.ResetWorkspaceDataRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getResetWorkspaceDataMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * DeleteTransaction voids a transaction (idempotent by state). Permission: finance:ledger:write.
      * </pre>
      */
@@ -7267,56 +7348,57 @@ public final class FinanceServiceGrpc {
   private static final int METHODID_UPDATE_TRANSACTION = 43;
   private static final int METHODID_LIST_TRANSACTION_EVENTS = 44;
   private static final int METHODID_LIST_TRANSACTIONS_BY_SOURCE = 45;
-  private static final int METHODID_DELETE_TRANSACTION = 46;
-  private static final int METHODID_UNDO_DELETE_TRANSACTION = 47;
-  private static final int METHODID_COMPLETE_TRANSACTION = 48;
-  private static final int METHODID_CREATE_REFUND = 49;
-  private static final int METHODID_CREATE_TRANSFER = 50;
-  private static final int METHODID_UPDATE_TRANSFER = 51;
-  private static final int METHODID_DELETE_TRANSFER = 52;
-  private static final int METHODID_UNDO_DELETE_TRANSFER = 53;
-  private static final int METHODID_SET_WORKSPACE_BUDGET = 54;
-  private static final int METHODID_SET_CATEGORY_BUDGET = 55;
-  private static final int METHODID_CLEAR_BUDGET = 56;
-  private static final int METHODID_CREATE_DEBT = 57;
-  private static final int METHODID_UPDATE_DEBT = 58;
-  private static final int METHODID_VOID_DEBT = 59;
-  private static final int METHODID_UNDO_VOID_DEBT = 60;
-  private static final int METHODID_RECORD_DEBT_PAYMENT = 61;
-  private static final int METHODID_VOID_DEBT_PAYMENT = 62;
-  private static final int METHODID_UNDO_VOID_DEBT_PAYMENT = 63;
-  private static final int METHODID_ADJUST_DEBT = 64;
-  private static final int METHODID_CONVERT_DEBT_TO_LOAN = 65;
-  private static final int METHODID_REMOVE_DEBT_LOAN = 66;
-  private static final int METHODID_SET_DEBT_RATE = 67;
-  private static final int METHODID_DELETE_DEBT_RATE = 68;
-  private static final int METHODID_PREVIEW_DEBT_SCHEDULE = 69;
-  private static final int METHODID_CREATE_SAVINGS_GOAL = 70;
-  private static final int METHODID_UPDATE_SAVINGS_GOAL = 71;
-  private static final int METHODID_SET_SAVINGS_GOAL_ACCESS = 72;
-  private static final int METHODID_ARCHIVE_SAVINGS_GOAL = 73;
-  private static final int METHODID_RESTORE_SAVINGS_GOAL = 74;
-  private static final int METHODID_ADD_SAVINGS_CONTRIBUTION = 75;
-  private static final int METHODID_WITHDRAW_SAVINGS = 76;
-  private static final int METHODID_USE_SAVINGS = 77;
-  private static final int METHODID_MARK_SAVINGS_GOAL_USED = 78;
-  private static final int METHODID_REOPEN_SAVINGS_GOAL = 79;
-  private static final int METHODID_LIST_INSTALLMENT_PLANS = 80;
-  private static final int METHODID_GET_INSTALLMENT_PLAN = 81;
-  private static final int METHODID_LIST_LINKABLE_TRANSFERS = 82;
-  private static final int METHODID_PREVIEW_INSTALLMENT_SETTLEMENT = 83;
-  private static final int METHODID_CREATE_INSTALLMENT_PLAN = 84;
-  private static final int METHODID_UPDATE_INSTALLMENT_PLAN = 85;
-  private static final int METHODID_CANCEL_INSTALLMENT_PLAN = 86;
-  private static final int METHODID_MARK_INSTALLMENT_CHARGED = 87;
-  private static final int METHODID_RECORD_INSTALLMENT_CHARGE = 88;
-  private static final int METHODID_UNDO_INSTALLMENT_CHARGE = 89;
-  private static final int METHODID_RECORD_INSTALLMENT_PAYMENT = 90;
-  private static final int METHODID_UNDO_INSTALLMENT_PAYMENT = 91;
-  private static final int METHODID_WAIVE_INSTALLMENT = 92;
-  private static final int METHODID_SETTLE_INSTALLMENT_PLAN = 93;
-  private static final int METHODID_UNDO_INSTALLMENT_SETTLEMENT = 94;
-  private static final int METHODID_UPDATE_SETTINGS = 95;
+  private static final int METHODID_RESET_WORKSPACE_DATA = 46;
+  private static final int METHODID_DELETE_TRANSACTION = 47;
+  private static final int METHODID_UNDO_DELETE_TRANSACTION = 48;
+  private static final int METHODID_COMPLETE_TRANSACTION = 49;
+  private static final int METHODID_CREATE_REFUND = 50;
+  private static final int METHODID_CREATE_TRANSFER = 51;
+  private static final int METHODID_UPDATE_TRANSFER = 52;
+  private static final int METHODID_DELETE_TRANSFER = 53;
+  private static final int METHODID_UNDO_DELETE_TRANSFER = 54;
+  private static final int METHODID_SET_WORKSPACE_BUDGET = 55;
+  private static final int METHODID_SET_CATEGORY_BUDGET = 56;
+  private static final int METHODID_CLEAR_BUDGET = 57;
+  private static final int METHODID_CREATE_DEBT = 58;
+  private static final int METHODID_UPDATE_DEBT = 59;
+  private static final int METHODID_VOID_DEBT = 60;
+  private static final int METHODID_UNDO_VOID_DEBT = 61;
+  private static final int METHODID_RECORD_DEBT_PAYMENT = 62;
+  private static final int METHODID_VOID_DEBT_PAYMENT = 63;
+  private static final int METHODID_UNDO_VOID_DEBT_PAYMENT = 64;
+  private static final int METHODID_ADJUST_DEBT = 65;
+  private static final int METHODID_CONVERT_DEBT_TO_LOAN = 66;
+  private static final int METHODID_REMOVE_DEBT_LOAN = 67;
+  private static final int METHODID_SET_DEBT_RATE = 68;
+  private static final int METHODID_DELETE_DEBT_RATE = 69;
+  private static final int METHODID_PREVIEW_DEBT_SCHEDULE = 70;
+  private static final int METHODID_CREATE_SAVINGS_GOAL = 71;
+  private static final int METHODID_UPDATE_SAVINGS_GOAL = 72;
+  private static final int METHODID_SET_SAVINGS_GOAL_ACCESS = 73;
+  private static final int METHODID_ARCHIVE_SAVINGS_GOAL = 74;
+  private static final int METHODID_RESTORE_SAVINGS_GOAL = 75;
+  private static final int METHODID_ADD_SAVINGS_CONTRIBUTION = 76;
+  private static final int METHODID_WITHDRAW_SAVINGS = 77;
+  private static final int METHODID_USE_SAVINGS = 78;
+  private static final int METHODID_MARK_SAVINGS_GOAL_USED = 79;
+  private static final int METHODID_REOPEN_SAVINGS_GOAL = 80;
+  private static final int METHODID_LIST_INSTALLMENT_PLANS = 81;
+  private static final int METHODID_GET_INSTALLMENT_PLAN = 82;
+  private static final int METHODID_LIST_LINKABLE_TRANSFERS = 83;
+  private static final int METHODID_PREVIEW_INSTALLMENT_SETTLEMENT = 84;
+  private static final int METHODID_CREATE_INSTALLMENT_PLAN = 85;
+  private static final int METHODID_UPDATE_INSTALLMENT_PLAN = 86;
+  private static final int METHODID_CANCEL_INSTALLMENT_PLAN = 87;
+  private static final int METHODID_MARK_INSTALLMENT_CHARGED = 88;
+  private static final int METHODID_RECORD_INSTALLMENT_CHARGE = 89;
+  private static final int METHODID_UNDO_INSTALLMENT_CHARGE = 90;
+  private static final int METHODID_RECORD_INSTALLMENT_PAYMENT = 91;
+  private static final int METHODID_UNDO_INSTALLMENT_PAYMENT = 92;
+  private static final int METHODID_WAIVE_INSTALLMENT = 93;
+  private static final int METHODID_SETTLE_INSTALLMENT_PLAN = 94;
+  private static final int METHODID_UNDO_INSTALLMENT_SETTLEMENT = 95;
+  private static final int METHODID_UPDATE_SETTINGS = 96;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -7518,6 +7600,10 @@ public final class FinanceServiceGrpc {
         case METHODID_LIST_TRANSACTIONS_BY_SOURCE:
           serviceImpl.listTransactionsBySource((finance.v1.Finance.ListTransactionsBySourceRequest) request,
               (io.grpc.stub.StreamObserver<finance.v1.Finance.ListTransactionsBySourceResponse>) responseObserver);
+          break;
+        case METHODID_RESET_WORKSPACE_DATA:
+          serviceImpl.resetWorkspaceData((finance.v1.Finance.ResetWorkspaceDataRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ResetWorkspaceDataResponse>) responseObserver);
           break;
         case METHODID_DELETE_TRANSACTION:
           serviceImpl.deleteTransaction((finance.v1.Finance.DeleteTransactionRequest) request,
@@ -8060,6 +8146,13 @@ public final class FinanceServiceGrpc {
               finance.v1.Finance.ListTransactionsBySourceResponse>(
                 service, METHODID_LIST_TRANSACTIONS_BY_SOURCE)))
         .addMethod(
+          getResetWorkspaceDataMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ResetWorkspaceDataRequest,
+              finance.v1.Finance.ResetWorkspaceDataResponse>(
+                service, METHODID_RESET_WORKSPACE_DATA)))
+        .addMethod(
           getDeleteTransactionMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -8503,6 +8596,7 @@ public final class FinanceServiceGrpc {
               .addMethod(getUpdateTransactionMethod())
               .addMethod(getListTransactionEventsMethod())
               .addMethod(getListTransactionsBySourceMethod())
+              .addMethod(getResetWorkspaceDataMethod())
               .addMethod(getDeleteTransactionMethod())
               .addMethod(getUndoDeleteTransactionMethod())
               .addMethod(getCompleteTransactionMethod())

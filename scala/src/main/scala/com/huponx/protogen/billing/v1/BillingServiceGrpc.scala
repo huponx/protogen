@@ -97,6 +97,16 @@ object BillingServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(8)))
       .build()
   
+  val METHOD_RESET_WORKSPACE_DATA: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest, com.huponx.protogen.billing.v1.ResetWorkspaceDataResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("billing.v1.BillingService", "ResetWorkspaceData"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ResetWorkspaceDataResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(9)))
+      .build()
+  
   val METHOD_RECORD_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.RecordPaymentRequest, com.huponx.protogen.billing.v1.RecordPaymentResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
@@ -104,7 +114,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.RecordPaymentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.RecordPaymentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(9)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(10)))
       .build()
   
   val METHOD_VOID_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.VoidPaymentRequest, com.huponx.protogen.billing.v1.VoidPaymentResponse] =
@@ -114,7 +124,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.VoidPaymentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.VoidPaymentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(10)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(11)))
       .build()
   
   val METHOD_RESOLVE_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ResolvePaymentRequest, com.huponx.protogen.billing.v1.ResolvePaymentResponse] =
@@ -124,7 +134,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ResolvePaymentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ResolvePaymentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(11)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(12)))
       .build()
   
   val METHOD_LIST_PAYMENTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ListPaymentsRequest, com.huponx.protogen.billing.v1.ListPaymentsResponse] =
@@ -134,7 +144,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListPaymentsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListPaymentsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(12)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(13)))
       .build()
   
   val METHOD_ADJUST_BILL: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.AdjustBillRequest, com.huponx.protogen.billing.v1.AdjustBillResponse] =
@@ -144,7 +154,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.AdjustBillRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.AdjustBillResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(13)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(14)))
       .build()
   
   val METHOD_REVERSE_ADJUSTMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ReverseAdjustmentRequest, com.huponx.protogen.billing.v1.ReverseAdjustmentResponse] =
@@ -154,7 +164,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ReverseAdjustmentRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ReverseAdjustmentResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(14)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(15)))
       .build()
   
   val METHOD_LIST_ADJUSTMENTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ListAdjustmentsRequest, com.huponx.protogen.billing.v1.ListAdjustmentsResponse] =
@@ -164,7 +174,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListAdjustmentsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListAdjustmentsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(15)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(16)))
       .build()
   
   val METHOD_LIST_PAYMENT_OPERATIONS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ListPaymentOperationsRequest, com.huponx.protogen.billing.v1.ListPaymentOperationsResponse] =
@@ -174,7 +184,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListPaymentOperationsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListPaymentOperationsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(16)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(17)))
       .build()
   
   val METHOD_LIST_REVIEWS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ListReviewsRequest, com.huponx.protogen.billing.v1.ListReviewsResponse] =
@@ -184,7 +194,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListReviewsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListReviewsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(17)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(18)))
       .build()
   
   val METHOD_LIST_TEMPLATES: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ListTemplatesRequest, com.huponx.protogen.billing.v1.ListTemplatesResponse] =
@@ -194,7 +204,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListTemplatesRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListTemplatesResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(18)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
       .build()
   
   val METHOD_GET_TEMPLATE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.GetTemplateRequest, com.huponx.protogen.billing.v1.GetTemplateResponse] =
@@ -204,7 +214,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.GetTemplateRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.GetTemplateResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
       .build()
   
   val METHOD_CREATE_TEMPLATE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.CreateTemplateRequest, com.huponx.protogen.billing.v1.CreateTemplateResponse] =
@@ -214,7 +224,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.CreateTemplateRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.CreateTemplateResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(21)))
       .build()
   
   val METHOD_UPDATE_TEMPLATE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.UpdateTemplateRequest, com.huponx.protogen.billing.v1.UpdateTemplateResponse] =
@@ -224,7 +234,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.UpdateTemplateRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.UpdateTemplateResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(21)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(22)))
       .build()
   
   val METHOD_PAUSE_TEMPLATE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.PauseTemplateRequest, com.huponx.protogen.billing.v1.PauseTemplateResponse] =
@@ -234,7 +244,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.PauseTemplateRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.PauseTemplateResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(22)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(23)))
       .build()
   
   val METHOD_RESUME_TEMPLATE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ResumeTemplateRequest, com.huponx.protogen.billing.v1.ResumeTemplateResponse] =
@@ -244,7 +254,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ResumeTemplateRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ResumeTemplateResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(23)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(24)))
       .build()
   
   val METHOD_END_TEMPLATE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.EndTemplateRequest, com.huponx.protogen.billing.v1.EndTemplateResponse] =
@@ -254,7 +264,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.EndTemplateRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.EndTemplateResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(24)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(25)))
       .build()
   
   val METHOD_TRANSFER_TEMPLATE_OWNER: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.TransferTemplateOwnerRequest, com.huponx.protogen.billing.v1.TransferTemplateOwnerResponse] =
@@ -264,7 +274,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.TransferTemplateOwnerRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.TransferTemplateOwnerResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(25)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(26)))
       .build()
   
   val METHOD_GET_OVERVIEW: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.GetOverviewRequest, com.huponx.protogen.billing.v1.GetOverviewResponse] =
@@ -274,7 +284,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.GetOverviewRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.GetOverviewResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(26)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(27)))
       .build()
   
   val METHOD_LIST_ACTIVITY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.ListActivityRequest, com.huponx.protogen.billing.v1.ListActivityResponse] =
@@ -284,7 +294,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListActivityRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.ListActivityResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(27)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(28)))
       .build()
   
   val METHOD_GET_REPORT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.GetReportRequest, com.huponx.protogen.billing.v1.GetReportResponse] =
@@ -294,7 +304,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.GetReportRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.GetReportResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(28)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(29)))
       .build()
   
   val METHOD_STREAM_EVENTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.StreamEventsRequest, com.huponx.protogen.billing.v1.StreamEventsResponse] =
@@ -304,7 +314,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.StreamEventsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.StreamEventsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(29)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(30)))
       .build()
   
   val METHOD_GET_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.GetSettingsRequest, com.huponx.protogen.billing.v1.GetSettingsResponse] =
@@ -314,7 +324,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.GetSettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.GetSettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(30)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(31)))
       .build()
   
   val METHOD_UPDATE_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.billing.v1.UpdateSettingsRequest, com.huponx.protogen.billing.v1.UpdateSettingsResponse] =
@@ -324,7 +334,7 @@ object BillingServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.UpdateSettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.billing.v1.UpdateSettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(31)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.billing.v1.BillingProto.javaDescriptor.getServices().get(0).getMethods().get(32)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
@@ -339,6 +349,7 @@ object BillingServiceGrpc {
       .addMethod(METHOD_CANCEL_BILL)
       .addMethod(METHOD_TRANSFER_BILL_OWNER)
       .addMethod(METHOD_COUNT_OWNED_BILLS)
+      .addMethod(METHOD_RESET_WORKSPACE_DATA)
       .addMethod(METHOD_RECORD_PAYMENT)
       .addMethod(METHOD_VOID_PAYMENT)
       .addMethod(METHOD_RESOLVE_PAYMENT)
@@ -403,6 +414,9 @@ object BillingServiceGrpc {
     /** CountOwnedBills: How many shared bills and templates a member still owns (blocks leaving the workspace). Permission: billing:member:read.
       */
     def countOwnedBills(request: com.huponx.protogen.billing.v1.CountOwnedBillsRequest): scala.concurrent.Future[com.huponx.protogen.billing.v1.CountOwnedBillsResponse]
+    /** ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+      */
+    def resetWorkspaceData(request: com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest): scala.concurrent.Future[com.huponx.protogen.billing.v1.ResetWorkspaceDataResponse]
     /** RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.
       */
     def recordPayment(request: com.huponx.protogen.billing.v1.RecordPaymentRequest): scala.concurrent.Future[com.huponx.protogen.billing.v1.RecordPaymentResponse]
@@ -536,6 +550,12 @@ object BillingServiceGrpc {
         METHOD_COUNT_OWNED_BILLS,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.billing.v1.CountOwnedBillsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.billing.v1.CountOwnedBillsResponse]) => {
           serviceImpl.countOwnedBills(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_RESET_WORKSPACE_DATA,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.billing.v1.ResetWorkspaceDataResponse]) => {
+          serviceImpl.resetWorkspaceData(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
       .addMethod(
@@ -717,6 +737,9 @@ object BillingServiceGrpc {
     /** CountOwnedBills: How many shared bills and templates a member still owns (blocks leaving the workspace). Permission: billing:member:read.
       */
     def countOwnedBills(request: com.huponx.protogen.billing.v1.CountOwnedBillsRequest): com.huponx.protogen.billing.v1.CountOwnedBillsResponse
+    /** ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+      */
+    def resetWorkspaceData(request: com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest): com.huponx.protogen.billing.v1.ResetWorkspaceDataResponse
     /** RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.
       */
     def recordPayment(request: com.huponx.protogen.billing.v1.RecordPaymentRequest): com.huponx.protogen.billing.v1.RecordPaymentResponse
@@ -845,6 +868,12 @@ object BillingServiceGrpc {
       */
     override def countOwnedBills(request: com.huponx.protogen.billing.v1.CountOwnedBillsRequest): com.huponx.protogen.billing.v1.CountOwnedBillsResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_COUNT_OWNED_BILLS, options, request)
+    }
+    
+    /** ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+      */
+    override def resetWorkspaceData(request: com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest): com.huponx.protogen.billing.v1.ResetWorkspaceDataResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RESET_WORKSPACE_DATA, options, request)
     }
     
     /** RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.
@@ -1045,6 +1074,12 @@ object BillingServiceGrpc {
       */
     override def countOwnedBills(request: com.huponx.protogen.billing.v1.CountOwnedBillsRequest): scala.concurrent.Future[com.huponx.protogen.billing.v1.CountOwnedBillsResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_COUNT_OWNED_BILLS, options, request)
+    }
+    
+    /** ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+      */
+    override def resetWorkspaceData(request: com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest): scala.concurrent.Future[com.huponx.protogen.billing.v1.ResetWorkspaceDataResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RESET_WORKSPACE_DATA, options, request)
     }
     
     /** RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.

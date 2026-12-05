@@ -24,6 +24,7 @@ const (
 	WorkspaceService_CreateWorkspace_FullMethodName    = "/workspace.v1.WorkspaceService/CreateWorkspace"
 	WorkspaceService_UpdateWorkspace_FullMethodName    = "/workspace.v1.WorkspaceService/UpdateWorkspace"
 	WorkspaceService_DeleteWorkspace_FullMethodName    = "/workspace.v1.WorkspaceService/DeleteWorkspace"
+	WorkspaceService_ResetWorkspace_FullMethodName     = "/workspace.v1.WorkspaceService/ResetWorkspace"
 	WorkspaceService_ListMembers_FullMethodName        = "/workspace.v1.WorkspaceService/ListMembers"
 	WorkspaceService_UpdateMemberRole_FullMethodName   = "/workspace.v1.WorkspaceService/UpdateMemberRole"
 	WorkspaceService_TransferOwnership_FullMethodName  = "/workspace.v1.WorkspaceService/TransferOwnership"
@@ -63,6 +64,10 @@ type WorkspaceServiceClient interface {
 	// DeleteWorkspace deletes a family workspace and, by cascade, the rows every app keeps in it (owner only; the
 	// personal workspace cannot be deleted). Permission: workspace:workspace:write.
 	DeleteWorkspace(ctx context.Context, in *DeleteWorkspaceRequest, opts ...grpc.CallOption) (*DeleteWorkspaceResponse, error)
+	// ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+	// Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+	// repeat after a failure in the middle. Permission: workspace:workspace:write.
+	ResetWorkspace(ctx context.Context, in *ResetWorkspaceRequest, opts ...grpc.CallOption) (*ResetWorkspaceResponse, error)
 	// ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.
 	ListMembers(ctx context.Context, in *ListMembersRequest, opts ...grpc.CallOption) (*ListMembersResponse, error)
 	// UpdateMemberRole changes a member between admin and member (owner only). Permission: workspace:workspace:write.
@@ -159,6 +164,16 @@ func (c *workspaceServiceClient) DeleteWorkspace(ctx context.Context, in *Delete
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeleteWorkspaceResponse)
 	err := c.cc.Invoke(ctx, WorkspaceService_DeleteWorkspace_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workspaceServiceClient) ResetWorkspace(ctx context.Context, in *ResetWorkspaceRequest, opts ...grpc.CallOption) (*ResetWorkspaceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResetWorkspaceResponse)
+	err := c.cc.Invoke(ctx, WorkspaceService_ResetWorkspace_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -337,6 +352,10 @@ type WorkspaceServiceServer interface {
 	// DeleteWorkspace deletes a family workspace and, by cascade, the rows every app keeps in it (owner only; the
 	// personal workspace cannot be deleted). Permission: workspace:workspace:write.
 	DeleteWorkspace(context.Context, *DeleteWorkspaceRequest) (*DeleteWorkspaceResponse, error)
+	// ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+	// Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+	// repeat after a failure in the middle. Permission: workspace:workspace:write.
+	ResetWorkspace(context.Context, *ResetWorkspaceRequest) (*ResetWorkspaceResponse, error)
 	// ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.
 	ListMembers(context.Context, *ListMembersRequest) (*ListMembersResponse, error)
 	// UpdateMemberRole changes a member between admin and member (owner only). Permission: workspace:workspace:write.
@@ -403,6 +422,9 @@ func (UnimplementedWorkspaceServiceServer) UpdateWorkspace(context.Context, *Upd
 }
 func (UnimplementedWorkspaceServiceServer) DeleteWorkspace(context.Context, *DeleteWorkspaceRequest) (*DeleteWorkspaceResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteWorkspace not implemented")
+}
+func (UnimplementedWorkspaceServiceServer) ResetWorkspace(context.Context, *ResetWorkspaceRequest) (*ResetWorkspaceResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResetWorkspace not implemented")
 }
 func (UnimplementedWorkspaceServiceServer) ListMembers(context.Context, *ListMembersRequest) (*ListMembersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListMembers not implemented")
@@ -556,6 +578,24 @@ func _WorkspaceService_DeleteWorkspace_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(WorkspaceServiceServer).DeleteWorkspace(ctx, req.(*DeleteWorkspaceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkspaceService_ResetWorkspace_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResetWorkspaceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkspaceServiceServer).ResetWorkspace(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkspaceService_ResetWorkspace_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkspaceServiceServer).ResetWorkspace(ctx, req.(*ResetWorkspaceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -856,6 +896,10 @@ var WorkspaceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteWorkspace",
 			Handler:    _WorkspaceService_DeleteWorkspace_Handler,
+		},
+		{
+			MethodName: "ResetWorkspace",
+			Handler:    _WorkspaceService_ResetWorkspace_Handler,
 		},
 		{
 			MethodName: "ListMembers",

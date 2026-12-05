@@ -9799,6 +9799,1055 @@ public final class WorkspaceOuterClass {
 
   }
 
+  public interface ResetWorkspaceRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.ResetWorkspaceRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The workspaceId.
+     */
+    java.lang.String getWorkspaceId();
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The bytes for workspaceId.
+     */
+    com.google.protobuf.ByteString
+        getWorkspaceIdBytes();
+
+    /**
+     * <pre>
+     * Must be "RESET".
+     * </pre>
+     *
+     * <code>string confirm = 20 [json_name = "confirm"];</code>
+     * @return The confirm.
+     */
+    java.lang.String getConfirm();
+    /**
+     * <pre>
+     * Must be "RESET".
+     * </pre>
+     *
+     * <code>string confirm = 20 [json_name = "confirm"];</code>
+     * @return The bytes for confirm.
+     */
+    com.google.protobuf.ByteString
+        getConfirmBytes();
+  }
+  /**
+   * Protobuf type {@code workspace.v1.ResetWorkspaceRequest}
+   */
+  public static final class ResetWorkspaceRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.ResetWorkspaceRequest)
+      ResetWorkspaceRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetWorkspaceRequest.class.getName());
+    }
+    // Use ResetWorkspaceRequest.newBuilder() to construct.
+    private ResetWorkspaceRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetWorkspaceRequest() {
+      workspaceId_ = "";
+      confirm_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest.class, workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest.Builder.class);
+    }
+
+    public static final int WORKSPACE_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object workspaceId_ = "";
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The workspaceId.
+     */
+    @java.lang.Override
+    public java.lang.String getWorkspaceId() {
+      java.lang.Object ref = workspaceId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        workspaceId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The bytes for workspaceId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getWorkspaceIdBytes() {
+      java.lang.Object ref = workspaceId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        workspaceId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int CONFIRM_FIELD_NUMBER = 20;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object confirm_ = "";
+    /**
+     * <pre>
+     * Must be "RESET".
+     * </pre>
+     *
+     * <code>string confirm = 20 [json_name = "confirm"];</code>
+     * @return The confirm.
+     */
+    @java.lang.Override
+    public java.lang.String getConfirm() {
+      java.lang.Object ref = confirm_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        confirm_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Must be "RESET".
+     * </pre>
+     *
+     * <code>string confirm = 20 [json_name = "confirm"];</code>
+     * @return The bytes for confirm.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getConfirmBytes() {
+      java.lang.Object ref = confirm_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        confirm_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, workspaceId_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(confirm_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 20, confirm_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, workspaceId_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(confirm_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(20, confirm_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest other = (workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest) obj;
+
+      if (!getWorkspaceId()
+          .equals(other.getWorkspaceId())) return false;
+      if (!getConfirm()
+          .equals(other.getConfirm())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + WORKSPACE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getWorkspaceId().hashCode();
+      hash = (37 * hash) + CONFIRM_FIELD_NUMBER;
+      hash = (53 * hash) + getConfirm().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.ResetWorkspaceRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.ResetWorkspaceRequest)
+        workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest.class, workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        workspaceId_ = "";
+        confirm_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest build() {
+        workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest buildPartial() {
+        workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest result = new workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.workspaceId_ = workspaceId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.confirm_ = confirm_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest other) {
+        if (other == workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest.getDefaultInstance()) return this;
+        if (!other.getWorkspaceId().isEmpty()) {
+          workspaceId_ = other.workspaceId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getConfirm().isEmpty()) {
+          confirm_ = other.confirm_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                workspaceId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 162: {
+                confirm_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 162
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object workspaceId_ = "";
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return The workspaceId.
+       */
+      public java.lang.String getWorkspaceId() {
+        java.lang.Object ref = workspaceId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          workspaceId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return The bytes for workspaceId.
+       */
+      public com.google.protobuf.ByteString
+          getWorkspaceIdBytes() {
+        java.lang.Object ref = workspaceId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          workspaceId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @param value The workspaceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWorkspaceId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        workspaceId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearWorkspaceId() {
+        workspaceId_ = getDefaultInstance().getWorkspaceId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @param value The bytes for workspaceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWorkspaceIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        workspaceId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object confirm_ = "";
+      /**
+       * <pre>
+       * Must be "RESET".
+       * </pre>
+       *
+       * <code>string confirm = 20 [json_name = "confirm"];</code>
+       * @return The confirm.
+       */
+      public java.lang.String getConfirm() {
+        java.lang.Object ref = confirm_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          confirm_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Must be "RESET".
+       * </pre>
+       *
+       * <code>string confirm = 20 [json_name = "confirm"];</code>
+       * @return The bytes for confirm.
+       */
+      public com.google.protobuf.ByteString
+          getConfirmBytes() {
+        java.lang.Object ref = confirm_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          confirm_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Must be "RESET".
+       * </pre>
+       *
+       * <code>string confirm = 20 [json_name = "confirm"];</code>
+       * @param value The confirm to set.
+       * @return This builder for chaining.
+       */
+      public Builder setConfirm(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        confirm_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Must be "RESET".
+       * </pre>
+       *
+       * <code>string confirm = 20 [json_name = "confirm"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearConfirm() {
+        confirm_ = getDefaultInstance().getConfirm();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Must be "RESET".
+       * </pre>
+       *
+       * <code>string confirm = 20 [json_name = "confirm"];</code>
+       * @param value The bytes for confirm to set.
+       * @return This builder for chaining.
+       */
+      public Builder setConfirmBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        confirm_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.ResetWorkspaceRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.ResetWorkspaceRequest)
+    private static final workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetWorkspaceRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ResetWorkspaceRequest>() {
+      @java.lang.Override
+      public ResetWorkspaceRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetWorkspaceRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetWorkspaceRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ResetWorkspaceResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:workspace.v1.ResetWorkspaceResponse)
+      com.google.protobuf.MessageOrBuilder {
+  }
+  /**
+   * Protobuf type {@code workspace.v1.ResetWorkspaceResponse}
+   */
+  public static final class ResetWorkspaceResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:workspace.v1.ResetWorkspaceResponse)
+      ResetWorkspaceResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetWorkspaceResponse.class.getName());
+    }
+    // Use ResetWorkspaceResponse.newBuilder() to construct.
+    private ResetWorkspaceResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetWorkspaceResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse.class, workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse.Builder.class);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse)) {
+        return super.equals(obj);
+      }
+      workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse other = (workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse) obj;
+
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code workspace.v1.ResetWorkspaceResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:workspace.v1.ResetWorkspaceResponse)
+        workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse.class, workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse.Builder.class);
+      }
+
+      // Construct using workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return workspace.v1.WorkspaceOuterClass.internal_static_workspace_v1_ResetWorkspaceResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse getDefaultInstanceForType() {
+        return workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse build() {
+        workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse buildPartial() {
+        workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse result = new workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse(this);
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse) {
+          return mergeFrom((workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse other) {
+        if (other == workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse.getDefaultInstance()) return this;
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:workspace.v1.ResetWorkspaceResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:workspace.v1.ResetWorkspaceResponse)
+    private static final workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse();
+    }
+
+    public static workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetWorkspaceResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ResetWorkspaceResponse>() {
+      @java.lang.Override
+      public ResetWorkspaceResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetWorkspaceResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetWorkspaceResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface ListMembersRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:workspace.v1.ListMembersRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -28620,6 +29669,16 @@ public final class WorkspaceOuterClass {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_workspace_v1_DeleteWorkspaceResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_ResetWorkspaceRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_ResetWorkspaceRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_workspace_v1_ResetWorkspaceResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_workspace_v1_ResetWorkspaceResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_workspace_v1_ListMembersRequest_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -28821,145 +29880,151 @@ public final class WorkspaceOuterClass {
       "\0225\n\tworkspace\030\n \001(\0132\027.workspace.v1.Works" +
       "paceR\tworkspace\";\n\026DeleteWorkspaceReques" +
       "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\"\031\n\027" +
-      "DeleteWorkspaceResponse\"7\n\022ListMembersRe" +
-      "quest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId" +
-      "\"E\n\023ListMembersResponse\022.\n\007members\030\n \003(\013" +
-      "2\024.workspace.v1.MemberR\007members\"\206\001\n\027Upda" +
-      "teMemberRoleRequest\022!\n\014workspace_id\030\n \001(" +
-      "\tR\013workspaceId\022\027\n\007user_id\030\024 \001(\tR\006userId\022" +
-      "/\n\004role\030\036 \001(\0162\033.workspace.v1.WorkspaceRo" +
-      "leR\004role\"H\n\030UpdateMemberRoleResponse\022,\n\006" +
-      "member\030\n \001(\0132\024.workspace.v1.MemberR\006memb" +
-      "er\"V\n\030TransferOwnershipRequest\022!\n\014worksp" +
-      "ace_id\030\n \001(\tR\013workspaceId\022\027\n\007user_id\030\024 \001" +
-      "(\tR\006userId\"\033\n\031TransferOwnershipResponse\"" +
-      "Q\n\023RemoveMemberRequest\022!\n\014workspace_id\030\n" +
+      "DeleteWorkspaceResponse\"T\n\025ResetWorkspac" +
+      "eRequest\022!\n\014workspace_id\030\n \001(\tR\013workspac" +
+      "eId\022\030\n\007confirm\030\024 \001(\tR\007confirm\"\030\n\026ResetWo" +
+      "rkspaceResponse\"7\n\022ListMembersRequest\022!\n" +
+      "\014workspace_id\030\n \001(\tR\013workspaceId\"E\n\023List" +
+      "MembersResponse\022.\n\007members\030\n \003(\0132\024.works" +
+      "pace.v1.MemberR\007members\"\206\001\n\027UpdateMember" +
+      "RoleRequest\022!\n\014workspace_id\030\n \001(\tR\013works" +
+      "paceId\022\027\n\007user_id\030\024 \001(\tR\006userId\022/\n\004role\030" +
+      "\036 \001(\0162\033.workspace.v1.WorkspaceRoleR\004role" +
+      "\"H\n\030UpdateMemberRoleResponse\022,\n\006member\030\n" +
+      " \001(\0132\024.workspace.v1.MemberR\006member\"V\n\030Tr" +
+      "ansferOwnershipRequest\022!\n\014workspace_id\030\n" +
       " \001(\tR\013workspaceId\022\027\n\007user_id\030\024 \001(\tR\006user" +
-      "Id\"\026\n\024RemoveMemberResponse\":\n\025LeaveWorks" +
-      "paceRequest\022!\n\014workspace_id\030\n \001(\tR\013works" +
-      "paceId\"\030\n\026LeaveWorkspaceResponse\"\177\n\023Crea" +
-      "teInviteRequest\022!\n\014workspace_id\030\n \001(\tR\013w" +
-      "orkspaceId\022/\n\004role\030\024 \001(\0162\033.workspace.v1." +
-      "WorkspaceRoleR\004role\022\024\n\005email\030\036 \001(\tR\005emai" +
-      "l\"X\n\024CreateInviteResponse\022,\n\006invite\030\n \001(" +
-      "\0132\024.workspace.v1.InviteR\006invite\022\022\n\004link\030" +
-      "\024 \001(\tR\004link\"7\n\022ListInvitesRequest\022!\n\014wor" +
-      "kspace_id\030\n \001(\tR\013workspaceId\"E\n\023ListInvi" +
-      "tesResponse\022.\n\007invites\030\n \003(\0132\024.workspace" +
-      ".v1.InviteR\007invites\"U\n\023RevokeInviteReque" +
-      "st\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\033\n" +
-      "\tinvite_id\030\024 \001(\tR\010inviteId\"\026\n\024RevokeInvi" +
-      "teResponse\"U\n\023ResendInviteRequest\022!\n\014wor" +
-      "kspace_id\030\n \001(\tR\013workspaceId\022\033\n\tinvite_i" +
-      "d\030\024 \001(\tR\010inviteId\"X\n\024ResendInviteRespons" +
-      "e\022,\n\006invite\030\n \001(\0132\024.workspace.v1.InviteR" +
-      "\006invite\022\022\n\004link\030\024 \001(\tR\004link\"+\n\023AcceptInv" +
-      "iteRequest\022\024\n\005token\030\n \001(\tR\005token\"M\n\024Acce" +
-      "ptInviteResponse\0225\n\tworkspace\030\n \001(\0132\027.wo" +
-      "rkspace.v1.WorkspaceR\tworkspace\"\033\n\031GetWo" +
-      "rkspaceLimitsRequest\"\247\001\n\032GetWorkspaceLim" +
-      "itsResponse\022!\n\014max_families\030\n \001(\005R\013maxFa" +
-      "milies\0220\n\024default_max_families\030\024 \001(\005R\022de" +
-      "faultMaxFamilies\0224\n\026effective_max_famili" +
-      "es\030\036 \001(\005R\024effectiveMaxFamilies\">\n\031SetWor" +
-      "kspaceLimitsRequest\022!\n\014max_families\030\n \001(" +
-      "\005R\013maxFamilies\"\247\001\n\032SetWorkspaceLimitsRes" +
-      "ponse\022!\n\014max_families\030\n \001(\005R\013maxFamilies" +
-      "\0220\n\024default_max_families\030\024 \001(\005R\022defaultM" +
-      "axFamilies\0224\n\026effective_max_families\030\036 \001" +
-      "(\005R\024effectiveMaxFamilies\"\205\001\n\tUserLimit\022\027" +
-      "\n\007user_id\030\n \001(\tR\006userId\022\024\n\005email\030\024 \001(\tR\005" +
-      "email\022\022\n\004name\030\036 \001(\tR\004name\022!\n\014max_familie" +
-      "s\030( \001(\005R\013maxFamilies\022\022\n\004used\0302 \001(\005R\004used" +
-      "\"S\n\025ListUserLimitsRequest\022\033\n\tpage_size\030\n" +
-      " \001(\005R\010pageSize\022\035\n\npage_token\030\024 \001(\tR\tpage" +
-      "Token\"q\n\026ListUserLimitsResponse\022/\n\006limit" +
-      "s\030\n \003(\0132\027.workspace.v1.UserLimitR\006limits" +
-      "\022&\n\017next_page_token\030\024 \001(\tR\rnextPageToken" +
-      "\".\n\023GetUserLimitRequest\022\027\n\007user_id\030\n \001(\t" +
-      "R\006userId\"{\n\024GetUserLimitResponse\022-\n\005limi" +
+      "Id\"\033\n\031TransferOwnershipResponse\"Q\n\023Remov" +
+      "eMemberRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
+      "rkspaceId\022\027\n\007user_id\030\024 \001(\tR\006userId\"\026\n\024Re" +
+      "moveMemberResponse\":\n\025LeaveWorkspaceRequ" +
+      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\"\030" +
+      "\n\026LeaveWorkspaceResponse\"\177\n\023CreateInvite" +
+      "Request\022!\n\014workspace_id\030\n \001(\tR\013workspace" +
+      "Id\022/\n\004role\030\024 \001(\0162\033.workspace.v1.Workspac" +
+      "eRoleR\004role\022\024\n\005email\030\036 \001(\tR\005email\"X\n\024Cre" +
+      "ateInviteResponse\022,\n\006invite\030\n \001(\0132\024.work" +
+      "space.v1.InviteR\006invite\022\022\n\004link\030\024 \001(\tR\004l" +
+      "ink\"7\n\022ListInvitesRequest\022!\n\014workspace_i" +
+      "d\030\n \001(\tR\013workspaceId\"E\n\023ListInvitesRespo" +
+      "nse\022.\n\007invites\030\n \003(\0132\024.workspace.v1.Invi" +
+      "teR\007invites\"U\n\023RevokeInviteRequest\022!\n\014wo" +
+      "rkspace_id\030\n \001(\tR\013workspaceId\022\033\n\tinvite_" +
+      "id\030\024 \001(\tR\010inviteId\"\026\n\024RevokeInviteRespon" +
+      "se\"U\n\023ResendInviteRequest\022!\n\014workspace_i" +
+      "d\030\n \001(\tR\013workspaceId\022\033\n\tinvite_id\030\024 \001(\tR" +
+      "\010inviteId\"X\n\024ResendInviteResponse\022,\n\006inv" +
+      "ite\030\n \001(\0132\024.workspace.v1.InviteR\006invite\022" +
+      "\022\n\004link\030\024 \001(\tR\004link\"+\n\023AcceptInviteReque" +
+      "st\022\024\n\005token\030\n \001(\tR\005token\"M\n\024AcceptInvite" +
+      "Response\0225\n\tworkspace\030\n \001(\0132\027.workspace." +
+      "v1.WorkspaceR\tworkspace\"\033\n\031GetWorkspaceL" +
+      "imitsRequest\"\247\001\n\032GetWorkspaceLimitsRespo" +
+      "nse\022!\n\014max_families\030\n \001(\005R\013maxFamilies\0220" +
+      "\n\024default_max_families\030\024 \001(\005R\022defaultMax" +
+      "Families\0224\n\026effective_max_families\030\036 \001(\005" +
+      "R\024effectiveMaxFamilies\">\n\031SetWorkspaceLi" +
+      "mitsRequest\022!\n\014max_families\030\n \001(\005R\013maxFa" +
+      "milies\"\247\001\n\032SetWorkspaceLimitsResponse\022!\n" +
+      "\014max_families\030\n \001(\005R\013maxFamilies\0220\n\024defa" +
+      "ult_max_families\030\024 \001(\005R\022defaultMaxFamili" +
+      "es\0224\n\026effective_max_families\030\036 \001(\005R\024effe" +
+      "ctiveMaxFamilies\"\205\001\n\tUserLimit\022\027\n\007user_i" +
+      "d\030\n \001(\tR\006userId\022\024\n\005email\030\024 \001(\tR\005email\022\022\n" +
+      "\004name\030\036 \001(\tR\004name\022!\n\014max_families\030( \001(\005R" +
+      "\013maxFamilies\022\022\n\004used\0302 \001(\005R\004used\"S\n\025List" +
+      "UserLimitsRequest\022\033\n\tpage_size\030\n \001(\005R\010pa" +
+      "geSize\022\035\n\npage_token\030\024 \001(\tR\tpageToken\"q\n" +
+      "\026ListUserLimitsResponse\022/\n\006limits\030\n \003(\0132" +
+      "\027.workspace.v1.UserLimitR\006limits\022&\n\017next" +
+      "_page_token\030\024 \001(\tR\rnextPageToken\".\n\023GetU" +
+      "serLimitRequest\022\027\n\007user_id\030\n \001(\tR\006userId" +
+      "\"{\n\024GetUserLimitResponse\022-\n\005limit\030\n \001(\0132" +
+      "\027.workspace.v1.UserLimitR\005limit\0224\n\026effec" +
+      "tive_max_families\030\024 \001(\005R\024effectiveMaxFam" +
+      "ilies\"Q\n\023SetUserLimitRequest\022\027\n\007user_id\030" +
+      "\n \001(\tR\006userId\022!\n\014max_families\030\024 \001(\005R\013max" +
+      "Families\"{\n\024SetUserLimitResponse\022-\n\005limi" +
       "t\030\n \001(\0132\027.workspace.v1.UserLimitR\005limit\022" +
       "4\n\026effective_max_families\030\024 \001(\005R\024effecti" +
-      "veMaxFamilies\"Q\n\023SetUserLimitRequest\022\027\n\007" +
-      "user_id\030\n \001(\tR\006userId\022!\n\014max_families\030\024 " +
-      "\001(\005R\013maxFamilies\"{\n\024SetUserLimitResponse" +
-      "\022-\n\005limit\030\n \001(\0132\027.workspace.v1.UserLimit" +
-      "R\005limit\0224\n\026effective_max_families\030\024 \001(\005R" +
-      "\024effectiveMaxFamilies*g\n\rWorkspaceKind\022\036" +
-      "\n\032WORKSPACE_KIND_UNSPECIFIED\020\000\022\033\n\027WORKSP" +
-      "ACE_KIND_PERSONAL\020\001\022\031\n\025WORKSPACE_KIND_FA" +
-      "MILY\020\002*~\n\rWorkspaceRole\022\036\n\032WORKSPACE_ROL" +
-      "E_UNSPECIFIED\020\000\022\030\n\024WORKSPACE_ROLE_OWNER\020" +
-      "\001\022\030\n\024WORKSPACE_ROLE_ADMIN\020\002\022\031\n\025WORKSPACE" +
-      "_ROLE_MEMBER\020\003*\232\001\n\014InviteStatus\022\035\n\031INVIT" +
-      "E_STATUS_UNSPECIFIED\020\000\022\031\n\025INVITE_STATUS_" +
-      "PENDING\020\001\022\032\n\026INVITE_STATUS_ACCEPTED\020\002\022\031\n" +
-      "\025INVITE_STATUS_REVOKED\020\003\022\031\n\025INVITE_STATU" +
-      "S_EXPIRED\020\0042\311\023\n\020WorkspaceService\022{\n\016List" +
-      "Workspaces\022#.workspace.v1.ListWorkspaces" +
-      "Request\032$.workspace.v1.ListWorkspacesRes" +
-      "ponse\"\036\322\363\030\032R\030workspace:workspace:read\022x\n" +
-      "\rGetMembership\022\".workspace.v1.GetMembers" +
-      "hipRequest\032#.workspace.v1.GetMembershipR" +
-      "esponse\"\036\322\363\030\032R\030workspace:workspace:read\022" +
-      "\177\n\017CreateWorkspace\022$.workspace.v1.Create" +
-      "WorkspaceRequest\032%.workspace.v1.CreateWo" +
-      "rkspaceResponse\"\037\322\363\030\033R\031workspace:workspa" +
-      "ce:write\022\177\n\017UpdateWorkspace\022$.workspace." +
-      "v1.UpdateWorkspaceRequest\032%.workspace.v1" +
-      ".UpdateWorkspaceResponse\"\037\322\363\030\033R\031workspac" +
-      "e:workspace:write\022\177\n\017DeleteWorkspace\022$.w" +
-      "orkspace.v1.DeleteWorkspaceRequest\032%.wor" +
-      "kspace.v1.DeleteWorkspaceResponse\"\037\322\363\030\033R" +
-      "\031workspace:workspace:write\022r\n\013ListMember" +
-      "s\022 .workspace.v1.ListMembersRequest\032!.wo" +
-      "rkspace.v1.ListMembersResponse\"\036\322\363\030\032R\030wo" +
-      "rkspace:workspace:read\022\202\001\n\020UpdateMemberR" +
-      "ole\022%.workspace.v1.UpdateMemberRoleReque" +
-      "st\032&.workspace.v1.UpdateMemberRoleRespon" +
-      "se\"\037\322\363\030\033R\031workspace:workspace:write\022\205\001\n\021" +
-      "TransferOwnership\022&.workspace.v1.Transfe" +
-      "rOwnershipRequest\032\'.workspace.v1.Transfe" +
-      "rOwnershipResponse\"\037\322\363\030\033R\031workspace:work" +
-      "space:write\022v\n\014RemoveMember\022!.workspace." +
-      "v1.RemoveMemberRequest\032\".workspace.v1.Re" +
-      "moveMemberResponse\"\037\322\363\030\033R\031workspace:work" +
-      "space:write\022|\n\016LeaveWorkspace\022#.workspac" +
-      "e.v1.LeaveWorkspaceRequest\032$.workspace.v" +
-      "1.LeaveWorkspaceResponse\"\037\322\363\030\033R\031workspac" +
-      "e:workspace:write\022v\n\014CreateInvite\022!.work" +
-      "space.v1.CreateInviteRequest\032\".workspace" +
-      ".v1.CreateInviteResponse\"\037\322\363\030\033R\031workspac" +
-      "e:workspace:write\022r\n\013ListInvites\022 .works" +
-      "pace.v1.ListInvitesRequest\032!.workspace.v" +
-      "1.ListInvitesResponse\"\036\322\363\030\032R\030workspace:w" +
-      "orkspace:read\022v\n\014RevokeInvite\022!.workspac" +
-      "e.v1.RevokeInviteRequest\032\".workspace.v1." +
-      "RevokeInviteResponse\"\037\322\363\030\033R\031workspace:wo" +
-      "rkspace:write\022v\n\014ResendInvite\022!.workspac" +
-      "e.v1.ResendInviteRequest\032\".workspace.v1." +
-      "ResendInviteResponse\"\037\322\363\030\033R\031workspace:wo" +
-      "rkspace:write\022v\n\014AcceptInvite\022!.workspac" +
-      "e.v1.AcceptInviteRequest\032\".workspace.v1." +
-      "AcceptInviteResponse\"\037\322\363\030\033R\031workspace:wo" +
-      "rkspace:write\022\204\001\n\022GetWorkspaceLimits\022\'.w" +
-      "orkspace.v1.GetWorkspaceLimitsRequest\032(." +
-      "workspace.v1.GetWorkspaceLimitsResponse\"" +
-      "\033\322\363\030\027R\025workspace:limits:read\022\205\001\n\022SetWork" +
-      "spaceLimits\022\'.workspace.v1.SetWorkspaceL" +
-      "imitsRequest\032(.workspace.v1.SetWorkspace" +
-      "LimitsResponse\"\034\322\363\030\030R\026workspace:limits:w" +
-      "rite\022x\n\016ListUserLimits\022#.workspace.v1.Li" +
-      "stUserLimitsRequest\032$.workspace.v1.ListU" +
-      "serLimitsResponse\"\033\322\363\030\027R\025workspace:limit" +
-      "s:read\022r\n\014GetUserLimit\022!.workspace.v1.Ge" +
-      "tUserLimitRequest\032\".workspace.v1.GetUser" +
-      "LimitResponse\"\033\322\363\030\027R\025workspace:limits:re" +
-      "ad\022s\n\014SetUserLimit\022!.workspace.v1.SetUse" +
-      "rLimitRequest\032\".workspace.v1.SetUserLimi" +
-      "tResponse\"\034\322\363\030\030R\026workspace:limits:writeB" +
-      "5Z3github.com/huponx/protogen/workspace/" +
-      "v1;workspacev1b\006proto3"
+      "veMaxFamilies*g\n\rWorkspaceKind\022\036\n\032WORKSP" +
+      "ACE_KIND_UNSPECIFIED\020\000\022\033\n\027WORKSPACE_KIND" +
+      "_PERSONAL\020\001\022\031\n\025WORKSPACE_KIND_FAMILY\020\002*~" +
+      "\n\rWorkspaceRole\022\036\n\032WORKSPACE_ROLE_UNSPEC" +
+      "IFIED\020\000\022\030\n\024WORKSPACE_ROLE_OWNER\020\001\022\030\n\024WOR" +
+      "KSPACE_ROLE_ADMIN\020\002\022\031\n\025WORKSPACE_ROLE_ME" +
+      "MBER\020\003*\232\001\n\014InviteStatus\022\035\n\031INVITE_STATUS" +
+      "_UNSPECIFIED\020\000\022\031\n\025INVITE_STATUS_PENDING\020" +
+      "\001\022\032\n\026INVITE_STATUS_ACCEPTED\020\002\022\031\n\025INVITE_" +
+      "STATUS_REVOKED\020\003\022\031\n\025INVITE_STATUS_EXPIRE" +
+      "D\020\0042\307\024\n\020WorkspaceService\022{\n\016ListWorkspac" +
+      "es\022#.workspace.v1.ListWorkspacesRequest\032" +
+      "$.workspace.v1.ListWorkspacesResponse\"\036\322" +
+      "\363\030\032R\030workspace:workspace:read\022x\n\rGetMemb" +
+      "ership\022\".workspace.v1.GetMembershipReque" +
+      "st\032#.workspace.v1.GetMembershipResponse\"" +
+      "\036\322\363\030\032R\030workspace:workspace:read\022\177\n\017Creat" +
+      "eWorkspace\022$.workspace.v1.CreateWorkspac" +
+      "eRequest\032%.workspace.v1.CreateWorkspaceR" +
+      "esponse\"\037\322\363\030\033R\031workspace:workspace:write" +
+      "\022\177\n\017UpdateWorkspace\022$.workspace.v1.Updat" +
+      "eWorkspaceRequest\032%.workspace.v1.UpdateW" +
+      "orkspaceResponse\"\037\322\363\030\033R\031workspace:worksp" +
+      "ace:write\022\177\n\017DeleteWorkspace\022$.workspace" +
+      ".v1.DeleteWorkspaceRequest\032%.workspace.v" +
+      "1.DeleteWorkspaceResponse\"\037\322\363\030\033R\031workspa" +
+      "ce:workspace:write\022|\n\016ResetWorkspace\022#.w" +
+      "orkspace.v1.ResetWorkspaceRequest\032$.work" +
+      "space.v1.ResetWorkspaceResponse\"\037\322\363\030\033R\031w" +
+      "orkspace:workspace:write\022r\n\013ListMembers\022" +
+      " .workspace.v1.ListMembersRequest\032!.work" +
+      "space.v1.ListMembersResponse\"\036\322\363\030\032R\030work" +
+      "space:workspace:read\022\202\001\n\020UpdateMemberRol" +
+      "e\022%.workspace.v1.UpdateMemberRoleRequest" +
+      "\032&.workspace.v1.UpdateMemberRoleResponse" +
+      "\"\037\322\363\030\033R\031workspace:workspace:write\022\205\001\n\021Tr" +
+      "ansferOwnership\022&.workspace.v1.TransferO" +
+      "wnershipRequest\032\'.workspace.v1.TransferO" +
+      "wnershipResponse\"\037\322\363\030\033R\031workspace:worksp" +
+      "ace:write\022v\n\014RemoveMember\022!.workspace.v1" +
+      ".RemoveMemberRequest\032\".workspace.v1.Remo" +
+      "veMemberResponse\"\037\322\363\030\033R\031workspace:worksp" +
+      "ace:write\022|\n\016LeaveWorkspace\022#.workspace." +
+      "v1.LeaveWorkspaceRequest\032$.workspace.v1." +
+      "LeaveWorkspaceResponse\"\037\322\363\030\033R\031workspace:" +
+      "workspace:write\022v\n\014CreateInvite\022!.worksp" +
+      "ace.v1.CreateInviteRequest\032\".workspace.v" +
+      "1.CreateInviteResponse\"\037\322\363\030\033R\031workspace:" +
+      "workspace:write\022r\n\013ListInvites\022 .workspa" +
+      "ce.v1.ListInvitesRequest\032!.workspace.v1." +
+      "ListInvitesResponse\"\036\322\363\030\032R\030workspace:wor" +
+      "kspace:read\022v\n\014RevokeInvite\022!.workspace." +
+      "v1.RevokeInviteRequest\032\".workspace.v1.Re" +
+      "vokeInviteResponse\"\037\322\363\030\033R\031workspace:work" +
+      "space:write\022v\n\014ResendInvite\022!.workspace." +
+      "v1.ResendInviteRequest\032\".workspace.v1.Re" +
+      "sendInviteResponse\"\037\322\363\030\033R\031workspace:work" +
+      "space:write\022v\n\014AcceptInvite\022!.workspace." +
+      "v1.AcceptInviteRequest\032\".workspace.v1.Ac" +
+      "ceptInviteResponse\"\037\322\363\030\033R\031workspace:work" +
+      "space:write\022\204\001\n\022GetWorkspaceLimits\022\'.wor" +
+      "kspace.v1.GetWorkspaceLimitsRequest\032(.wo" +
+      "rkspace.v1.GetWorkspaceLimitsResponse\"\033\322" +
+      "\363\030\027R\025workspace:limits:read\022\205\001\n\022SetWorksp" +
+      "aceLimits\022\'.workspace.v1.SetWorkspaceLim" +
+      "itsRequest\032(.workspace.v1.SetWorkspaceLi" +
+      "mitsResponse\"\034\322\363\030\030R\026workspace:limits:wri" +
+      "te\022x\n\016ListUserLimits\022#.workspace.v1.List" +
+      "UserLimitsRequest\032$.workspace.v1.ListUse" +
+      "rLimitsResponse\"\033\322\363\030\027R\025workspace:limits:" +
+      "read\022r\n\014GetUserLimit\022!.workspace.v1.GetU" +
+      "serLimitRequest\032\".workspace.v1.GetUserLi" +
+      "mitResponse\"\033\322\363\030\027R\025workspace:limits:read" +
+      "\022s\n\014SetUserLimit\022!.workspace.v1.SetUserL" +
+      "imitRequest\032\".workspace.v1.SetUserLimitR" +
+      "esponse\"\034\322\363\030\030R\026workspace:limits:writeB5Z" +
+      "3github.com/huponx/protogen/workspace/v1" +
+      ";workspacev1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -29045,188 +30110,200 @@ public final class WorkspaceOuterClass {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_DeleteWorkspaceResponse_descriptor,
         new java.lang.String[] { });
-    internal_static_workspace_v1_ListMembersRequest_descriptor =
+    internal_static_workspace_v1_ResetWorkspaceRequest_descriptor =
       getDescriptor().getMessageTypes().get(13);
+    internal_static_workspace_v1_ResetWorkspaceRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_ResetWorkspaceRequest_descriptor,
+        new java.lang.String[] { "WorkspaceId", "Confirm", });
+    internal_static_workspace_v1_ResetWorkspaceResponse_descriptor =
+      getDescriptor().getMessageTypes().get(14);
+    internal_static_workspace_v1_ResetWorkspaceResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_workspace_v1_ResetWorkspaceResponse_descriptor,
+        new java.lang.String[] { });
+    internal_static_workspace_v1_ListMembersRequest_descriptor =
+      getDescriptor().getMessageTypes().get(15);
     internal_static_workspace_v1_ListMembersRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_ListMembersRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_workspace_v1_ListMembersResponse_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_workspace_v1_ListMembersResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_ListMembersResponse_descriptor,
         new java.lang.String[] { "Members", });
     internal_static_workspace_v1_UpdateMemberRoleRequest_descriptor =
-      getDescriptor().getMessageTypes().get(15);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_workspace_v1_UpdateMemberRoleRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_UpdateMemberRoleRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "UserId", "Role", });
     internal_static_workspace_v1_UpdateMemberRoleResponse_descriptor =
-      getDescriptor().getMessageTypes().get(16);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_workspace_v1_UpdateMemberRoleResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_UpdateMemberRoleResponse_descriptor,
         new java.lang.String[] { "Member", });
     internal_static_workspace_v1_TransferOwnershipRequest_descriptor =
-      getDescriptor().getMessageTypes().get(17);
+      getDescriptor().getMessageTypes().get(19);
     internal_static_workspace_v1_TransferOwnershipRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_TransferOwnershipRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "UserId", });
     internal_static_workspace_v1_TransferOwnershipResponse_descriptor =
-      getDescriptor().getMessageTypes().get(18);
+      getDescriptor().getMessageTypes().get(20);
     internal_static_workspace_v1_TransferOwnershipResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_TransferOwnershipResponse_descriptor,
         new java.lang.String[] { });
     internal_static_workspace_v1_RemoveMemberRequest_descriptor =
-      getDescriptor().getMessageTypes().get(19);
+      getDescriptor().getMessageTypes().get(21);
     internal_static_workspace_v1_RemoveMemberRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_RemoveMemberRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "UserId", });
     internal_static_workspace_v1_RemoveMemberResponse_descriptor =
-      getDescriptor().getMessageTypes().get(20);
+      getDescriptor().getMessageTypes().get(22);
     internal_static_workspace_v1_RemoveMemberResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_RemoveMemberResponse_descriptor,
         new java.lang.String[] { });
     internal_static_workspace_v1_LeaveWorkspaceRequest_descriptor =
-      getDescriptor().getMessageTypes().get(21);
+      getDescriptor().getMessageTypes().get(23);
     internal_static_workspace_v1_LeaveWorkspaceRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_LeaveWorkspaceRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_workspace_v1_LeaveWorkspaceResponse_descriptor =
-      getDescriptor().getMessageTypes().get(22);
+      getDescriptor().getMessageTypes().get(24);
     internal_static_workspace_v1_LeaveWorkspaceResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_LeaveWorkspaceResponse_descriptor,
         new java.lang.String[] { });
     internal_static_workspace_v1_CreateInviteRequest_descriptor =
-      getDescriptor().getMessageTypes().get(23);
+      getDescriptor().getMessageTypes().get(25);
     internal_static_workspace_v1_CreateInviteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_CreateInviteRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Role", "Email", });
     internal_static_workspace_v1_CreateInviteResponse_descriptor =
-      getDescriptor().getMessageTypes().get(24);
+      getDescriptor().getMessageTypes().get(26);
     internal_static_workspace_v1_CreateInviteResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_CreateInviteResponse_descriptor,
         new java.lang.String[] { "Invite", "Link", });
     internal_static_workspace_v1_ListInvitesRequest_descriptor =
-      getDescriptor().getMessageTypes().get(25);
+      getDescriptor().getMessageTypes().get(27);
     internal_static_workspace_v1_ListInvitesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_ListInvitesRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_workspace_v1_ListInvitesResponse_descriptor =
-      getDescriptor().getMessageTypes().get(26);
+      getDescriptor().getMessageTypes().get(28);
     internal_static_workspace_v1_ListInvitesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_ListInvitesResponse_descriptor,
         new java.lang.String[] { "Invites", });
     internal_static_workspace_v1_RevokeInviteRequest_descriptor =
-      getDescriptor().getMessageTypes().get(27);
+      getDescriptor().getMessageTypes().get(29);
     internal_static_workspace_v1_RevokeInviteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_RevokeInviteRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "InviteId", });
     internal_static_workspace_v1_RevokeInviteResponse_descriptor =
-      getDescriptor().getMessageTypes().get(28);
+      getDescriptor().getMessageTypes().get(30);
     internal_static_workspace_v1_RevokeInviteResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_RevokeInviteResponse_descriptor,
         new java.lang.String[] { });
     internal_static_workspace_v1_ResendInviteRequest_descriptor =
-      getDescriptor().getMessageTypes().get(29);
+      getDescriptor().getMessageTypes().get(31);
     internal_static_workspace_v1_ResendInviteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_ResendInviteRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "InviteId", });
     internal_static_workspace_v1_ResendInviteResponse_descriptor =
-      getDescriptor().getMessageTypes().get(30);
+      getDescriptor().getMessageTypes().get(32);
     internal_static_workspace_v1_ResendInviteResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_ResendInviteResponse_descriptor,
         new java.lang.String[] { "Invite", "Link", });
     internal_static_workspace_v1_AcceptInviteRequest_descriptor =
-      getDescriptor().getMessageTypes().get(31);
+      getDescriptor().getMessageTypes().get(33);
     internal_static_workspace_v1_AcceptInviteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_AcceptInviteRequest_descriptor,
         new java.lang.String[] { "Token", });
     internal_static_workspace_v1_AcceptInviteResponse_descriptor =
-      getDescriptor().getMessageTypes().get(32);
+      getDescriptor().getMessageTypes().get(34);
     internal_static_workspace_v1_AcceptInviteResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_AcceptInviteResponse_descriptor,
         new java.lang.String[] { "Workspace", });
     internal_static_workspace_v1_GetWorkspaceLimitsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(33);
+      getDescriptor().getMessageTypes().get(35);
     internal_static_workspace_v1_GetWorkspaceLimitsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_GetWorkspaceLimitsRequest_descriptor,
         new java.lang.String[] { });
     internal_static_workspace_v1_GetWorkspaceLimitsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(34);
+      getDescriptor().getMessageTypes().get(36);
     internal_static_workspace_v1_GetWorkspaceLimitsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_GetWorkspaceLimitsResponse_descriptor,
         new java.lang.String[] { "MaxFamilies", "DefaultMaxFamilies", "EffectiveMaxFamilies", });
     internal_static_workspace_v1_SetWorkspaceLimitsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(35);
+      getDescriptor().getMessageTypes().get(37);
     internal_static_workspace_v1_SetWorkspaceLimitsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_SetWorkspaceLimitsRequest_descriptor,
         new java.lang.String[] { "MaxFamilies", });
     internal_static_workspace_v1_SetWorkspaceLimitsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(36);
+      getDescriptor().getMessageTypes().get(38);
     internal_static_workspace_v1_SetWorkspaceLimitsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_SetWorkspaceLimitsResponse_descriptor,
         new java.lang.String[] { "MaxFamilies", "DefaultMaxFamilies", "EffectiveMaxFamilies", });
     internal_static_workspace_v1_UserLimit_descriptor =
-      getDescriptor().getMessageTypes().get(37);
+      getDescriptor().getMessageTypes().get(39);
     internal_static_workspace_v1_UserLimit_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_UserLimit_descriptor,
         new java.lang.String[] { "UserId", "Email", "Name", "MaxFamilies", "Used", });
     internal_static_workspace_v1_ListUserLimitsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(38);
+      getDescriptor().getMessageTypes().get(40);
     internal_static_workspace_v1_ListUserLimitsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_ListUserLimitsRequest_descriptor,
         new java.lang.String[] { "PageSize", "PageToken", });
     internal_static_workspace_v1_ListUserLimitsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(39);
+      getDescriptor().getMessageTypes().get(41);
     internal_static_workspace_v1_ListUserLimitsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_ListUserLimitsResponse_descriptor,
         new java.lang.String[] { "Limits", "NextPageToken", });
     internal_static_workspace_v1_GetUserLimitRequest_descriptor =
-      getDescriptor().getMessageTypes().get(40);
+      getDescriptor().getMessageTypes().get(42);
     internal_static_workspace_v1_GetUserLimitRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_GetUserLimitRequest_descriptor,
         new java.lang.String[] { "UserId", });
     internal_static_workspace_v1_GetUserLimitResponse_descriptor =
-      getDescriptor().getMessageTypes().get(41);
+      getDescriptor().getMessageTypes().get(43);
     internal_static_workspace_v1_GetUserLimitResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_GetUserLimitResponse_descriptor,
         new java.lang.String[] { "Limit", "EffectiveMaxFamilies", });
     internal_static_workspace_v1_SetUserLimitRequest_descriptor =
-      getDescriptor().getMessageTypes().get(42);
+      getDescriptor().getMessageTypes().get(44);
     internal_static_workspace_v1_SetUserLimitRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_SetUserLimitRequest_descriptor,
         new java.lang.String[] { "UserId", "MaxFamilies", });
     internal_static_workspace_v1_SetUserLimitResponse_descriptor =
-      getDescriptor().getMessageTypes().get(43);
+      getDescriptor().getMessageTypes().get(45);
     internal_static_workspace_v1_SetUserLimitResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_workspace_v1_SetUserLimitResponse_descriptor,

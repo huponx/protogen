@@ -304,6 +304,37 @@ public final class BillingServiceGrpc {
     return getCountOwnedBillsMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<billing.v1.Billing.ResetWorkspaceDataRequest,
+      billing.v1.Billing.ResetWorkspaceDataResponse> getResetWorkspaceDataMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ResetWorkspaceData",
+      requestType = billing.v1.Billing.ResetWorkspaceDataRequest.class,
+      responseType = billing.v1.Billing.ResetWorkspaceDataResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<billing.v1.Billing.ResetWorkspaceDataRequest,
+      billing.v1.Billing.ResetWorkspaceDataResponse> getResetWorkspaceDataMethod() {
+    io.grpc.MethodDescriptor<billing.v1.Billing.ResetWorkspaceDataRequest, billing.v1.Billing.ResetWorkspaceDataResponse> getResetWorkspaceDataMethod;
+    if ((getResetWorkspaceDataMethod = BillingServiceGrpc.getResetWorkspaceDataMethod) == null) {
+      synchronized (BillingServiceGrpc.class) {
+        if ((getResetWorkspaceDataMethod = BillingServiceGrpc.getResetWorkspaceDataMethod) == null) {
+          BillingServiceGrpc.getResetWorkspaceDataMethod = getResetWorkspaceDataMethod =
+              io.grpc.MethodDescriptor.<billing.v1.Billing.ResetWorkspaceDataRequest, billing.v1.Billing.ResetWorkspaceDataResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ResetWorkspaceData"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  billing.v1.Billing.ResetWorkspaceDataRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  billing.v1.Billing.ResetWorkspaceDataResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new BillingServiceMethodDescriptorSupplier("ResetWorkspaceData"))
+              .build();
+        }
+      }
+    }
+    return getResetWorkspaceDataMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<billing.v1.Billing.RecordPaymentRequest,
       billing.v1.Billing.RecordPaymentResponse> getRecordPaymentMethod;
 
@@ -1167,6 +1198,16 @@ public final class BillingServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+     * </pre>
+     */
+    default void resetWorkspaceData(billing.v1.Billing.ResetWorkspaceDataRequest request,
+        io.grpc.stub.StreamObserver<billing.v1.Billing.ResetWorkspaceDataResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getResetWorkspaceDataMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.
      * </pre>
      */
@@ -1548,6 +1589,17 @@ public final class BillingServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+     * </pre>
+     */
+    public void resetWorkspaceData(billing.v1.Billing.ResetWorkspaceDataRequest request,
+        io.grpc.stub.StreamObserver<billing.v1.Billing.ResetWorkspaceDataResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getResetWorkspaceDataMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.
      * </pre>
      */
@@ -1922,6 +1974,16 @@ public final class BillingServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+     * </pre>
+     */
+    public billing.v1.Billing.ResetWorkspaceDataResponse resetWorkspaceData(billing.v1.Billing.ResetWorkspaceDataRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getResetWorkspaceDataMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.
      * </pre>
      */
@@ -2283,6 +2345,17 @@ public final class BillingServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspaceData: Deletes every bill, payment, adjustment and template of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: billing:workspace:reset.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<billing.v1.Billing.ResetWorkspaceDataResponse> resetWorkspaceData(
+        billing.v1.Billing.ResetWorkspaceDataRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getResetWorkspaceDataMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * RecordPayment: Records a payment (saga with Finance when an account is given), optionally with a payment-level discount. Permission: billing:bill:write.
      * </pre>
      */
@@ -2534,29 +2607,30 @@ public final class BillingServiceGrpc {
   private static final int METHODID_CANCEL_BILL = 6;
   private static final int METHODID_TRANSFER_BILL_OWNER = 7;
   private static final int METHODID_COUNT_OWNED_BILLS = 8;
-  private static final int METHODID_RECORD_PAYMENT = 9;
-  private static final int METHODID_VOID_PAYMENT = 10;
-  private static final int METHODID_RESOLVE_PAYMENT = 11;
-  private static final int METHODID_LIST_PAYMENTS = 12;
-  private static final int METHODID_ADJUST_BILL = 13;
-  private static final int METHODID_REVERSE_ADJUSTMENT = 14;
-  private static final int METHODID_LIST_ADJUSTMENTS = 15;
-  private static final int METHODID_LIST_PAYMENT_OPERATIONS = 16;
-  private static final int METHODID_LIST_REVIEWS = 17;
-  private static final int METHODID_LIST_TEMPLATES = 18;
-  private static final int METHODID_GET_TEMPLATE = 19;
-  private static final int METHODID_CREATE_TEMPLATE = 20;
-  private static final int METHODID_UPDATE_TEMPLATE = 21;
-  private static final int METHODID_PAUSE_TEMPLATE = 22;
-  private static final int METHODID_RESUME_TEMPLATE = 23;
-  private static final int METHODID_END_TEMPLATE = 24;
-  private static final int METHODID_TRANSFER_TEMPLATE_OWNER = 25;
-  private static final int METHODID_GET_OVERVIEW = 26;
-  private static final int METHODID_LIST_ACTIVITY = 27;
-  private static final int METHODID_GET_REPORT = 28;
-  private static final int METHODID_STREAM_EVENTS = 29;
-  private static final int METHODID_GET_SETTINGS = 30;
-  private static final int METHODID_UPDATE_SETTINGS = 31;
+  private static final int METHODID_RESET_WORKSPACE_DATA = 9;
+  private static final int METHODID_RECORD_PAYMENT = 10;
+  private static final int METHODID_VOID_PAYMENT = 11;
+  private static final int METHODID_RESOLVE_PAYMENT = 12;
+  private static final int METHODID_LIST_PAYMENTS = 13;
+  private static final int METHODID_ADJUST_BILL = 14;
+  private static final int METHODID_REVERSE_ADJUSTMENT = 15;
+  private static final int METHODID_LIST_ADJUSTMENTS = 16;
+  private static final int METHODID_LIST_PAYMENT_OPERATIONS = 17;
+  private static final int METHODID_LIST_REVIEWS = 18;
+  private static final int METHODID_LIST_TEMPLATES = 19;
+  private static final int METHODID_GET_TEMPLATE = 20;
+  private static final int METHODID_CREATE_TEMPLATE = 21;
+  private static final int METHODID_UPDATE_TEMPLATE = 22;
+  private static final int METHODID_PAUSE_TEMPLATE = 23;
+  private static final int METHODID_RESUME_TEMPLATE = 24;
+  private static final int METHODID_END_TEMPLATE = 25;
+  private static final int METHODID_TRANSFER_TEMPLATE_OWNER = 26;
+  private static final int METHODID_GET_OVERVIEW = 27;
+  private static final int METHODID_LIST_ACTIVITY = 28;
+  private static final int METHODID_GET_REPORT = 29;
+  private static final int METHODID_STREAM_EVENTS = 30;
+  private static final int METHODID_GET_SETTINGS = 31;
+  private static final int METHODID_UPDATE_SETTINGS = 32;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -2610,6 +2684,10 @@ public final class BillingServiceGrpc {
         case METHODID_COUNT_OWNED_BILLS:
           serviceImpl.countOwnedBills((billing.v1.Billing.CountOwnedBillsRequest) request,
               (io.grpc.stub.StreamObserver<billing.v1.Billing.CountOwnedBillsResponse>) responseObserver);
+          break;
+        case METHODID_RESET_WORKSPACE_DATA:
+          serviceImpl.resetWorkspaceData((billing.v1.Billing.ResetWorkspaceDataRequest) request,
+              (io.grpc.stub.StreamObserver<billing.v1.Billing.ResetWorkspaceDataResponse>) responseObserver);
           break;
         case METHODID_RECORD_PAYMENT:
           serviceImpl.recordPayment((billing.v1.Billing.RecordPaymentRequest) request,
@@ -2784,6 +2862,13 @@ public final class BillingServiceGrpc {
               billing.v1.Billing.CountOwnedBillsRequest,
               billing.v1.Billing.CountOwnedBillsResponse>(
                 service, METHODID_COUNT_OWNED_BILLS)))
+        .addMethod(
+          getResetWorkspaceDataMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              billing.v1.Billing.ResetWorkspaceDataRequest,
+              billing.v1.Billing.ResetWorkspaceDataResponse>(
+                service, METHODID_RESET_WORKSPACE_DATA)))
         .addMethod(
           getRecordPaymentMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -3002,6 +3087,7 @@ public final class BillingServiceGrpc {
               .addMethod(getCancelBillMethod())
               .addMethod(getTransferBillOwnerMethod())
               .addMethod(getCountOwnedBillsMethod())
+              .addMethod(getResetWorkspaceDataMethod())
               .addMethod(getRecordPaymentMethod())
               .addMethod(getVoidPaymentMethod())
               .addMethod(getResolvePaymentMethod())

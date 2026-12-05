@@ -35,6 +35,7 @@ const (
 	IntegrationService_AdminValidateSpec_FullMethodName  = "/integration.v1.IntegrationService/AdminValidateSpec"
 	IntegrationService_ListChanges_FullMethodName        = "/integration.v1.IntegrationService/ListChanges"
 	IntegrationService_GetRecords_FullMethodName         = "/integration.v1.IntegrationService/GetRecords"
+	IntegrationService_ResetWorkspaceData_FullMethodName = "/integration.v1.IntegrationService/ResetWorkspaceData"
 )
 
 // IntegrationServiceClient is the client API for IntegrationService service.
@@ -85,6 +86,8 @@ type IntegrationServiceClient interface {
 	ListChanges(ctx context.Context, in *ListChangesRequest, opts ...grpc.CallOption) (*ListChangesResponse, error)
 	// GetRecords: The current state of records by id, only those of connections that opted in to the calling app. Internal. Permission: integration:record:read.
 	GetRecords(ctx context.Context, in *GetRecordsRequest, opts ...grpc.CallOption) (*GetRecordsResponse, error)
+	// ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+	ResetWorkspaceData(ctx context.Context, in *ResetWorkspaceDataRequest, opts ...grpc.CallOption) (*ResetWorkspaceDataResponse, error)
 }
 
 type integrationServiceClient struct {
@@ -264,6 +267,16 @@ func (c *integrationServiceClient) GetRecords(ctx context.Context, in *GetRecord
 	return out, nil
 }
 
+func (c *integrationServiceClient) ResetWorkspaceData(ctx context.Context, in *ResetWorkspaceDataRequest, opts ...grpc.CallOption) (*ResetWorkspaceDataResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResetWorkspaceDataResponse)
+	err := c.cc.Invoke(ctx, IntegrationService_ResetWorkspaceData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // IntegrationServiceServer is the server API for IntegrationService service.
 // All implementations must embed UnimplementedIntegrationServiceServer
 // for forward compatibility.
@@ -312,6 +325,8 @@ type IntegrationServiceServer interface {
 	ListChanges(context.Context, *ListChangesRequest) (*ListChangesResponse, error)
 	// GetRecords: The current state of records by id, only those of connections that opted in to the calling app. Internal. Permission: integration:record:read.
 	GetRecords(context.Context, *GetRecordsRequest) (*GetRecordsResponse, error)
+	// ResetWorkspaceData: Deletes every connection (and with it its secrets, sync state and records) and the change log of a personal workspace. Internal (no gateway route): called by the workspace service. Idempotent. Permission: integration:workspace:reset.
+	ResetWorkspaceData(context.Context, *ResetWorkspaceDataRequest) (*ResetWorkspaceDataResponse, error)
 	mustEmbedUnimplementedIntegrationServiceServer()
 }
 
@@ -369,6 +384,9 @@ func (UnimplementedIntegrationServiceServer) ListChanges(context.Context, *ListC
 }
 func (UnimplementedIntegrationServiceServer) GetRecords(context.Context, *GetRecordsRequest) (*GetRecordsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetRecords not implemented")
+}
+func (UnimplementedIntegrationServiceServer) ResetWorkspaceData(context.Context, *ResetWorkspaceDataRequest) (*ResetWorkspaceDataResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResetWorkspaceData not implemented")
 }
 func (UnimplementedIntegrationServiceServer) mustEmbedUnimplementedIntegrationServiceServer() {}
 func (UnimplementedIntegrationServiceServer) testEmbeddedByValue()                            {}
@@ -672,6 +690,24 @@ func _IntegrationService_GetRecords_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IntegrationService_ResetWorkspaceData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResetWorkspaceDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IntegrationServiceServer).ResetWorkspaceData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IntegrationService_ResetWorkspaceData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IntegrationServiceServer).ResetWorkspaceData(ctx, req.(*ResetWorkspaceDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // IntegrationService_ServiceDesc is the grpc.ServiceDesc for IntegrationService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -738,6 +774,10 @@ var IntegrationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetRecords",
 			Handler:    _IntegrationService_GetRecords_Handler,
+		},
+		{
+			MethodName: "ResetWorkspaceData",
+			Handler:    _IntegrationService_ResetWorkspaceData_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

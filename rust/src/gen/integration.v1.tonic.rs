@@ -549,6 +549,36 @@ pub mod integration_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn reset_workspace_data(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ResetWorkspaceDataRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ResetWorkspaceDataResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/integration.v1.IntegrationService/ResetWorkspaceData",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "integration.v1.IntegrationService",
+                        "ResetWorkspaceData",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -674,6 +704,13 @@ pub mod integration_service_server {
             request: tonic::Request<super::GetRecordsRequest>,
         ) -> std::result::Result<
             tonic::Response<super::GetRecordsResponse>,
+            tonic::Status,
+        >;
+        async fn reset_workspace_data(
+            &self,
+            request: tonic::Request<super::ResetWorkspaceDataRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ResetWorkspaceDataResponse>,
             tonic::Status,
         >;
     }
@@ -1502,6 +1539,55 @@ pub mod integration_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GetRecordsSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/integration.v1.IntegrationService/ResetWorkspaceData" => {
+                    #[allow(non_camel_case_types)]
+                    struct ResetWorkspaceDataSvc<T: IntegrationService>(pub Arc<T>);
+                    impl<
+                        T: IntegrationService,
+                    > tonic::server::UnaryService<super::ResetWorkspaceDataRequest>
+                    for ResetWorkspaceDataSvc<T> {
+                        type Response = super::ResetWorkspaceDataResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ResetWorkspaceDataRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IntegrationService>::reset_workspace_data(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ResetWorkspaceDataSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

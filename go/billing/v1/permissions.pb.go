@@ -26,7 +26,7 @@ var File_billing_v1_permissions_proto protoreflect.FileDescriptor
 const file_billing_v1_permissions_proto_rawDesc = "" +
 	"\n" +
 	"\x1cbilling/v1/permissions.proto\x12\n" +
-	"billing.v1\x1a\x16authz/v1/options.protoB\xa2\x04\xca\xf3\x18\xfe\x02RtR\x11billing:bill:read\xa2\x01^See the bills, payments, reports and recurring templates of the workspaces the user belongs toRXR\x12billing:bill:write\xa2\x01ACreate and change bills, record and void payments, adjust amountsRER\x16billing:template:write\xa2\x01*Create and change recurring bill templatesReR\x13billing:member:read\xa2\x01MAsk how many bills a member owns (service role used by the workspace service)\n" +
+	"billing.v1\x1a\x16authz/v1/options.protoB\xa2\x05\xca\xf3\x18\xfe\x03RtR\x11billing:bill:read\xa2\x01^See the bills, payments, reports and recurring templates of the workspaces the user belongs toRXR\x12billing:bill:write\xa2\x01ACreate and change bills, record and void payments, adjust amountsRER\x16billing:template:write\xa2\x01*Create and change recurring bill templatesR~R\x17billing:workspace:reset\xa2\x01bDelete all the data of a personal workspace (service role used by the workspace service, internal)ReR\x13billing:member:read\xa2\x01MAsk how many bills a member owns (service role used by the workspace service)\n" +
 	"\x0ecom.billing.v1B\x10PermissionsProtoP\x01Z2github.com/huponx/protogen/go/billing/v1;billingv1\xa2\x02\x03BXX\xaa\x02\n" +
 	"Billing.V1\xca\x02\n" +
 	"Billing\\V1\xe2\x02\x16Billing\\V1\\GPBMetadata\xea\x02\vBilling::V1b\x06proto3"

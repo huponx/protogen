@@ -121,8 +121,8 @@ object GetTemplateRequest extends scalapb.GeneratedMessageCompanion[com.huponx.p
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = BillingProto.javaDescriptor.getMessageTypes().get(51)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = BillingProto.scalaDescriptor.messages(51)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = BillingProto.javaDescriptor.getMessageTypes().get(53)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = BillingProto.scalaDescriptor.messages(53)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)

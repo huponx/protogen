@@ -175,6 +175,37 @@ public final class WorkspaceServiceGrpc {
     return getDeleteWorkspaceMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest,
+      workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse> getResetWorkspaceMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ResetWorkspace",
+      requestType = workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest,
+      workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse> getResetWorkspaceMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest, workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse> getResetWorkspaceMethod;
+    if ((getResetWorkspaceMethod = WorkspaceServiceGrpc.getResetWorkspaceMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getResetWorkspaceMethod = WorkspaceServiceGrpc.getResetWorkspaceMethod) == null) {
+          WorkspaceServiceGrpc.getResetWorkspaceMethod = getResetWorkspaceMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest, workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ResetWorkspace"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("ResetWorkspace"))
+              .build();
+        }
+      }
+    }
+    return getResetWorkspaceMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ListMembersRequest,
       workspace.v1.WorkspaceOuterClass.ListMembersResponse> getListMembersMethod;
 
@@ -749,6 +780,18 @@ public final class WorkspaceServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+     * Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+     * repeat after a failure in the middle. Permission: workspace:workspace:write.
+     * </pre>
+     */
+    default void resetWorkspace(workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getResetWorkspaceMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.
      * </pre>
      */
@@ -1008,6 +1051,19 @@ public final class WorkspaceServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+     * Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+     * repeat after a failure in the middle. Permission: workspace:workspace:write.
+     * </pre>
+     */
+    public void resetWorkspace(workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getResetWorkspaceMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.
      * </pre>
      */
@@ -1261,6 +1317,18 @@ public final class WorkspaceServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+     * Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+     * repeat after a failure in the middle. Permission: workspace:workspace:write.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse resetWorkspace(workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getResetWorkspaceMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.
      * </pre>
      */
@@ -1504,6 +1572,19 @@ public final class WorkspaceServiceGrpc {
 
     /**
      * <pre>
+     * ResetWorkspace clears the data of the personal workspace of the caller (owner only): Finance, Billing and
+     * Integration, in that order of dependency; the workspace and its membership stay. confirm must be "RESET". Safe to
+     * repeat after a failure in the middle. Permission: workspace:workspace:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse> resetWorkspace(
+        workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getResetWorkspaceMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * ListMembers lists the members of a workspace of the caller. Permission: workspace:workspace:read.
      * </pre>
      */
@@ -1685,21 +1766,22 @@ public final class WorkspaceServiceGrpc {
   private static final int METHODID_CREATE_WORKSPACE = 2;
   private static final int METHODID_UPDATE_WORKSPACE = 3;
   private static final int METHODID_DELETE_WORKSPACE = 4;
-  private static final int METHODID_LIST_MEMBERS = 5;
-  private static final int METHODID_UPDATE_MEMBER_ROLE = 6;
-  private static final int METHODID_TRANSFER_OWNERSHIP = 7;
-  private static final int METHODID_REMOVE_MEMBER = 8;
-  private static final int METHODID_LEAVE_WORKSPACE = 9;
-  private static final int METHODID_CREATE_INVITE = 10;
-  private static final int METHODID_LIST_INVITES = 11;
-  private static final int METHODID_REVOKE_INVITE = 12;
-  private static final int METHODID_RESEND_INVITE = 13;
-  private static final int METHODID_ACCEPT_INVITE = 14;
-  private static final int METHODID_GET_WORKSPACE_LIMITS = 15;
-  private static final int METHODID_SET_WORKSPACE_LIMITS = 16;
-  private static final int METHODID_LIST_USER_LIMITS = 17;
-  private static final int METHODID_GET_USER_LIMIT = 18;
-  private static final int METHODID_SET_USER_LIMIT = 19;
+  private static final int METHODID_RESET_WORKSPACE = 5;
+  private static final int METHODID_LIST_MEMBERS = 6;
+  private static final int METHODID_UPDATE_MEMBER_ROLE = 7;
+  private static final int METHODID_TRANSFER_OWNERSHIP = 8;
+  private static final int METHODID_REMOVE_MEMBER = 9;
+  private static final int METHODID_LEAVE_WORKSPACE = 10;
+  private static final int METHODID_CREATE_INVITE = 11;
+  private static final int METHODID_LIST_INVITES = 12;
+  private static final int METHODID_REVOKE_INVITE = 13;
+  private static final int METHODID_RESEND_INVITE = 14;
+  private static final int METHODID_ACCEPT_INVITE = 15;
+  private static final int METHODID_GET_WORKSPACE_LIMITS = 16;
+  private static final int METHODID_SET_WORKSPACE_LIMITS = 17;
+  private static final int METHODID_LIST_USER_LIMITS = 18;
+  private static final int METHODID_GET_USER_LIMIT = 19;
+  private static final int METHODID_SET_USER_LIMIT = 20;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -1737,6 +1819,10 @@ public final class WorkspaceServiceGrpc {
         case METHODID_DELETE_WORKSPACE:
           serviceImpl.deleteWorkspace((workspace.v1.WorkspaceOuterClass.DeleteWorkspaceRequest) request,
               (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.DeleteWorkspaceResponse>) responseObserver);
+          break;
+        case METHODID_RESET_WORKSPACE:
+          serviceImpl.resetWorkspace((workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse>) responseObserver);
           break;
         case METHODID_LIST_MEMBERS:
           serviceImpl.listMembers((workspace.v1.WorkspaceOuterClass.ListMembersRequest) request,
@@ -1851,6 +1937,13 @@ public final class WorkspaceServiceGrpc {
               workspace.v1.WorkspaceOuterClass.DeleteWorkspaceRequest,
               workspace.v1.WorkspaceOuterClass.DeleteWorkspaceResponse>(
                 service, METHODID_DELETE_WORKSPACE)))
+        .addMethod(
+          getResetWorkspaceMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.ResetWorkspaceRequest,
+              workspace.v1.WorkspaceOuterClass.ResetWorkspaceResponse>(
+                service, METHODID_RESET_WORKSPACE)))
         .addMethod(
           getListMembersMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -2009,6 +2102,7 @@ public final class WorkspaceServiceGrpc {
               .addMethod(getCreateWorkspaceMethod())
               .addMethod(getUpdateWorkspaceMethod())
               .addMethod(getDeleteWorkspaceMethod())
+              .addMethod(getResetWorkspaceMethod())
               .addMethod(getListMembersMethod())
               .addMethod(getUpdateMemberRoleMethod())
               .addMethod(getTransferOwnershipMethod())

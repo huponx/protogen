@@ -35,18 +35,22 @@ public final class Permissions {
   static {
     java.lang.String[] descriptorData = {
       "\n\034billing/v1/permissions.proto\022\nbilling." +
-      "v1\032\026authz/v1/options.protoB\264\003Z/github.co" +
+      "v1\032\026authz/v1/options.protoB\264\004Z/github.co" +
       "m/huponx/protogen/billing/v1;billingv1\312\363" +
-      "\030\376\002RtR\021billing:bill:read\242\001^See the bills" +
+      "\030\376\003RtR\021billing:bill:read\242\001^See the bills" +
       ", payments, reports and recurring templa" +
       "tes of the workspaces the user belongs t" +
       "oRXR\022billing:bill:write\242\001ACreate and cha" +
       "nge bills, record and void payments, adj" +
       "ust amountsRER\026billing:template:write\242\001*" +
       "Create and change recurring bill templat" +
-      "esReR\023billing:member:read\242\001MAsk how many" +
-      " bills a member owns (service role used " +
-      "by the workspace service)b\006proto3"
+      "esR~R\027billing:workspace:reset\242\001bDelete a" +
+      "ll the data of a personal workspace (ser" +
+      "vice role used by the workspace service," +
+      " internal)ReR\023billing:member:read\242\001MAsk " +
+      "how many bills a member owns (service ro" +
+      "le used by the workspace service)b\006proto" +
+      "3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

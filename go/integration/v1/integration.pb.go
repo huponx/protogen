@@ -23,6 +23,86 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ResetWorkspaceDataRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceId   string                 `protobuf:"bytes,10,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetWorkspaceDataRequest) Reset() {
+	*x = ResetWorkspaceDataRequest{}
+	mi := &file_integration_v1_integration_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetWorkspaceDataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetWorkspaceDataRequest) ProtoMessage() {}
+
+func (x *ResetWorkspaceDataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_integration_v1_integration_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetWorkspaceDataRequest.ProtoReflect.Descriptor instead.
+func (*ResetWorkspaceDataRequest) Descriptor() ([]byte, []int) {
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *ResetWorkspaceDataRequest) GetWorkspaceId() string {
+	if x != nil {
+		return x.WorkspaceId
+	}
+	return ""
+}
+
+type ResetWorkspaceDataResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetWorkspaceDataResponse) Reset() {
+	*x = ResetWorkspaceDataResponse{}
+	mi := &file_integration_v1_integration_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetWorkspaceDataResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetWorkspaceDataResponse) ProtoMessage() {}
+
+func (x *ResetWorkspaceDataResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_integration_v1_integration_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetWorkspaceDataResponse.ProtoReflect.Descriptor instead.
+func (*ResetWorkspaceDataResponse) Descriptor() ([]byte, []int) {
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{1}
+}
+
 type ProviderField struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Key           string                 `protobuf:"bytes,10,opt,name=key,proto3" json:"key,omitempty"`
@@ -35,7 +115,7 @@ type ProviderField struct {
 
 func (x *ProviderField) Reset() {
 	*x = ProviderField{}
-	mi := &file_integration_v1_integration_proto_msgTypes[0]
+	mi := &file_integration_v1_integration_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -47,7 +127,7 @@ func (x *ProviderField) String() string {
 func (*ProviderField) ProtoMessage() {}
 
 func (x *ProviderField) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[0]
+	mi := &file_integration_v1_integration_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -60,7 +140,7 @@ func (x *ProviderField) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderField.ProtoReflect.Descriptor instead.
 func (*ProviderField) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{0}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ProviderField) GetKey() string {
@@ -111,7 +191,7 @@ type Provider struct {
 
 func (x *Provider) Reset() {
 	*x = Provider{}
-	mi := &file_integration_v1_integration_proto_msgTypes[1]
+	mi := &file_integration_v1_integration_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -123,7 +203,7 @@ func (x *Provider) String() string {
 func (*Provider) ProtoMessage() {}
 
 func (x *Provider) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[1]
+	mi := &file_integration_v1_integration_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -136,7 +216,7 @@ func (x *Provider) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Provider.ProtoReflect.Descriptor instead.
 func (*Provider) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{1}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *Provider) GetId() string {
@@ -214,7 +294,7 @@ type ProviderVersion struct {
 
 func (x *ProviderVersion) Reset() {
 	*x = ProviderVersion{}
-	mi := &file_integration_v1_integration_proto_msgTypes[2]
+	mi := &file_integration_v1_integration_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -226,7 +306,7 @@ func (x *ProviderVersion) String() string {
 func (*ProviderVersion) ProtoMessage() {}
 
 func (x *ProviderVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[2]
+	mi := &file_integration_v1_integration_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -239,7 +319,7 @@ func (x *ProviderVersion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderVersion.ProtoReflect.Descriptor instead.
 func (*ProviderVersion) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{2}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ProviderVersion) GetSpecVersion() int32 {
@@ -300,7 +380,7 @@ type Connection struct {
 
 func (x *Connection) Reset() {
 	*x = Connection{}
-	mi := &file_integration_v1_integration_proto_msgTypes[3]
+	mi := &file_integration_v1_integration_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -312,7 +392,7 @@ func (x *Connection) String() string {
 func (*Connection) ProtoMessage() {}
 
 func (x *Connection) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[3]
+	mi := &file_integration_v1_integration_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -325,7 +405,7 @@ func (x *Connection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Connection.ProtoReflect.Descriptor instead.
 func (*Connection) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{3}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Connection) GetId() string {
@@ -466,7 +546,7 @@ type Record struct {
 
 func (x *Record) Reset() {
 	*x = Record{}
-	mi := &file_integration_v1_integration_proto_msgTypes[4]
+	mi := &file_integration_v1_integration_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -478,7 +558,7 @@ func (x *Record) String() string {
 func (*Record) ProtoMessage() {}
 
 func (x *Record) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[4]
+	mi := &file_integration_v1_integration_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -491,7 +571,7 @@ func (x *Record) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Record.ProtoReflect.Descriptor instead.
 func (*Record) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{4}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Record) GetId() string {
@@ -575,7 +655,7 @@ type Change struct {
 
 func (x *Change) Reset() {
 	*x = Change{}
-	mi := &file_integration_v1_integration_proto_msgTypes[5]
+	mi := &file_integration_v1_integration_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -587,7 +667,7 @@ func (x *Change) String() string {
 func (*Change) ProtoMessage() {}
 
 func (x *Change) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[5]
+	mi := &file_integration_v1_integration_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -600,7 +680,7 @@ func (x *Change) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Change.ProtoReflect.Descriptor instead.
 func (*Change) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{5}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Change) GetId() int64 {
@@ -667,7 +747,7 @@ type ListProvidersRequest struct {
 
 func (x *ListProvidersRequest) Reset() {
 	*x = ListProvidersRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[6]
+	mi := &file_integration_v1_integration_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -679,7 +759,7 @@ func (x *ListProvidersRequest) String() string {
 func (*ListProvidersRequest) ProtoMessage() {}
 
 func (x *ListProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[6]
+	mi := &file_integration_v1_integration_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -692,7 +772,7 @@ func (x *ListProvidersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProvidersRequest.ProtoReflect.Descriptor instead.
 func (*ListProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{6}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{8}
 }
 
 type ListProvidersResponse struct {
@@ -704,7 +784,7 @@ type ListProvidersResponse struct {
 
 func (x *ListProvidersResponse) Reset() {
 	*x = ListProvidersResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[7]
+	mi := &file_integration_v1_integration_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -716,7 +796,7 @@ func (x *ListProvidersResponse) String() string {
 func (*ListProvidersResponse) ProtoMessage() {}
 
 func (x *ListProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[7]
+	mi := &file_integration_v1_integration_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -729,7 +809,7 @@ func (x *ListProvidersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProvidersResponse.ProtoReflect.Descriptor instead.
 func (*ListProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{7}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListProvidersResponse) GetProviders() []*Provider {
@@ -754,7 +834,7 @@ type CreateConnectionRequest struct {
 
 func (x *CreateConnectionRequest) Reset() {
 	*x = CreateConnectionRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[8]
+	mi := &file_integration_v1_integration_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -766,7 +846,7 @@ func (x *CreateConnectionRequest) String() string {
 func (*CreateConnectionRequest) ProtoMessage() {}
 
 func (x *CreateConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[8]
+	mi := &file_integration_v1_integration_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -779,7 +859,7 @@ func (x *CreateConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateConnectionRequest.ProtoReflect.Descriptor instead.
 func (*CreateConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{8}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *CreateConnectionRequest) GetWorkspaceId() string {
@@ -833,7 +913,7 @@ type CreateConnectionResponse struct {
 
 func (x *CreateConnectionResponse) Reset() {
 	*x = CreateConnectionResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[9]
+	mi := &file_integration_v1_integration_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -845,7 +925,7 @@ func (x *CreateConnectionResponse) String() string {
 func (*CreateConnectionResponse) ProtoMessage() {}
 
 func (x *CreateConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[9]
+	mi := &file_integration_v1_integration_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -858,7 +938,7 @@ func (x *CreateConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateConnectionResponse.ProtoReflect.Descriptor instead.
 func (*CreateConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{9}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *CreateConnectionResponse) GetConnection() *Connection {
@@ -889,7 +969,7 @@ type UpdateConnectionRequest struct {
 
 func (x *UpdateConnectionRequest) Reset() {
 	*x = UpdateConnectionRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[10]
+	mi := &file_integration_v1_integration_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -901,7 +981,7 @@ func (x *UpdateConnectionRequest) String() string {
 func (*UpdateConnectionRequest) ProtoMessage() {}
 
 func (x *UpdateConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[10]
+	mi := &file_integration_v1_integration_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -914,7 +994,7 @@ func (x *UpdateConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConnectionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{10}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UpdateConnectionRequest) GetWorkspaceId() string {
@@ -996,7 +1076,7 @@ type UpdateConnectionResponse struct {
 
 func (x *UpdateConnectionResponse) Reset() {
 	*x = UpdateConnectionResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[11]
+	mi := &file_integration_v1_integration_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1008,7 +1088,7 @@ func (x *UpdateConnectionResponse) String() string {
 func (*UpdateConnectionResponse) ProtoMessage() {}
 
 func (x *UpdateConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[11]
+	mi := &file_integration_v1_integration_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1021,7 +1101,7 @@ func (x *UpdateConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConnectionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{11}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *UpdateConnectionResponse) GetConnection() *Connection {
@@ -1041,7 +1121,7 @@ type DeleteConnectionRequest struct {
 
 func (x *DeleteConnectionRequest) Reset() {
 	*x = DeleteConnectionRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[12]
+	mi := &file_integration_v1_integration_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1053,7 +1133,7 @@ func (x *DeleteConnectionRequest) String() string {
 func (*DeleteConnectionRequest) ProtoMessage() {}
 
 func (x *DeleteConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[12]
+	mi := &file_integration_v1_integration_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1066,7 +1146,7 @@ func (x *DeleteConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteConnectionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{12}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *DeleteConnectionRequest) GetWorkspaceId() string {
@@ -1091,7 +1171,7 @@ type DeleteConnectionResponse struct {
 
 func (x *DeleteConnectionResponse) Reset() {
 	*x = DeleteConnectionResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[13]
+	mi := &file_integration_v1_integration_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1103,7 +1183,7 @@ func (x *DeleteConnectionResponse) String() string {
 func (*DeleteConnectionResponse) ProtoMessage() {}
 
 func (x *DeleteConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[13]
+	mi := &file_integration_v1_integration_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1116,7 +1196,7 @@ func (x *DeleteConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteConnectionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{13}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{15}
 }
 
 type ListConnectionsRequest struct {
@@ -1128,7 +1208,7 @@ type ListConnectionsRequest struct {
 
 func (x *ListConnectionsRequest) Reset() {
 	*x = ListConnectionsRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[14]
+	mi := &file_integration_v1_integration_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1140,7 +1220,7 @@ func (x *ListConnectionsRequest) String() string {
 func (*ListConnectionsRequest) ProtoMessage() {}
 
 func (x *ListConnectionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[14]
+	mi := &file_integration_v1_integration_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1153,7 +1233,7 @@ func (x *ListConnectionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListConnectionsRequest.ProtoReflect.Descriptor instead.
 func (*ListConnectionsRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{14}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListConnectionsRequest) GetWorkspaceId() string {
@@ -1172,7 +1252,7 @@ type ListConnectionsResponse struct {
 
 func (x *ListConnectionsResponse) Reset() {
 	*x = ListConnectionsResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[15]
+	mi := &file_integration_v1_integration_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1184,7 +1264,7 @@ func (x *ListConnectionsResponse) String() string {
 func (*ListConnectionsResponse) ProtoMessage() {}
 
 func (x *ListConnectionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[15]
+	mi := &file_integration_v1_integration_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1197,7 +1277,7 @@ func (x *ListConnectionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListConnectionsResponse.ProtoReflect.Descriptor instead.
 func (*ListConnectionsResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{15}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ListConnectionsResponse) GetConnections() []*Connection {
@@ -1217,7 +1297,7 @@ type SyncConnectionRequest struct {
 
 func (x *SyncConnectionRequest) Reset() {
 	*x = SyncConnectionRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[16]
+	mi := &file_integration_v1_integration_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1229,7 +1309,7 @@ func (x *SyncConnectionRequest) String() string {
 func (*SyncConnectionRequest) ProtoMessage() {}
 
 func (x *SyncConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[16]
+	mi := &file_integration_v1_integration_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1242,7 +1322,7 @@ func (x *SyncConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncConnectionRequest.ProtoReflect.Descriptor instead.
 func (*SyncConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{16}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SyncConnectionRequest) GetWorkspaceId() string {
@@ -1268,7 +1348,7 @@ type SyncConnectionResponse struct {
 
 func (x *SyncConnectionResponse) Reset() {
 	*x = SyncConnectionResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[17]
+	mi := &file_integration_v1_integration_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1280,7 +1360,7 @@ func (x *SyncConnectionResponse) String() string {
 func (*SyncConnectionResponse) ProtoMessage() {}
 
 func (x *SyncConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[17]
+	mi := &file_integration_v1_integration_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1293,7 +1373,7 @@ func (x *SyncConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncConnectionResponse.ProtoReflect.Descriptor instead.
 func (*SyncConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{17}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *SyncConnectionResponse) GetConnection() *Connection {
@@ -1315,7 +1395,7 @@ type ResumeConnectionRequest struct {
 
 func (x *ResumeConnectionRequest) Reset() {
 	*x = ResumeConnectionRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[18]
+	mi := &file_integration_v1_integration_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1327,7 +1407,7 @@ func (x *ResumeConnectionRequest) String() string {
 func (*ResumeConnectionRequest) ProtoMessage() {}
 
 func (x *ResumeConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[18]
+	mi := &file_integration_v1_integration_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1340,7 +1420,7 @@ func (x *ResumeConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeConnectionRequest.ProtoReflect.Descriptor instead.
 func (*ResumeConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{18}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ResumeConnectionRequest) GetWorkspaceId() string {
@@ -1377,7 +1457,7 @@ type ResumeConnectionResponse struct {
 
 func (x *ResumeConnectionResponse) Reset() {
 	*x = ResumeConnectionResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[19]
+	mi := &file_integration_v1_integration_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1389,7 +1469,7 @@ func (x *ResumeConnectionResponse) String() string {
 func (*ResumeConnectionResponse) ProtoMessage() {}
 
 func (x *ResumeConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[19]
+	mi := &file_integration_v1_integration_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1402,7 +1482,7 @@ func (x *ResumeConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeConnectionResponse.ProtoReflect.Descriptor instead.
 func (*ResumeConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{19}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ResumeConnectionResponse) GetConnection() *Connection {
@@ -1450,7 +1530,7 @@ type ListRecordsRequest struct {
 
 func (x *ListRecordsRequest) Reset() {
 	*x = ListRecordsRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[20]
+	mi := &file_integration_v1_integration_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1462,7 +1542,7 @@ func (x *ListRecordsRequest) String() string {
 func (*ListRecordsRequest) ProtoMessage() {}
 
 func (x *ListRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[20]
+	mi := &file_integration_v1_integration_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1475,7 +1555,7 @@ func (x *ListRecordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRecordsRequest.ProtoReflect.Descriptor instead.
 func (*ListRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{20}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListRecordsRequest) GetWorkspaceId() string {
@@ -1544,7 +1624,7 @@ type ListRecordsResponse struct {
 
 func (x *ListRecordsResponse) Reset() {
 	*x = ListRecordsResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[21]
+	mi := &file_integration_v1_integration_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1556,7 +1636,7 @@ func (x *ListRecordsResponse) String() string {
 func (*ListRecordsResponse) ProtoMessage() {}
 
 func (x *ListRecordsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[21]
+	mi := &file_integration_v1_integration_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1569,7 +1649,7 @@ func (x *ListRecordsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRecordsResponse.ProtoReflect.Descriptor instead.
 func (*ListRecordsResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{21}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListRecordsResponse) GetRecords() []*Record {
@@ -1595,7 +1675,7 @@ type StreamEventsRequest struct {
 
 func (x *StreamEventsRequest) Reset() {
 	*x = StreamEventsRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[22]
+	mi := &file_integration_v1_integration_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1607,7 +1687,7 @@ func (x *StreamEventsRequest) String() string {
 func (*StreamEventsRequest) ProtoMessage() {}
 
 func (x *StreamEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[22]
+	mi := &file_integration_v1_integration_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1620,7 +1700,7 @@ func (x *StreamEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamEventsRequest.ProtoReflect.Descriptor instead.
 func (*StreamEventsRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{22}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *StreamEventsRequest) GetWorkspaceId() string {
@@ -1643,7 +1723,7 @@ type StreamEventsResponse struct {
 
 func (x *StreamEventsResponse) Reset() {
 	*x = StreamEventsResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[23]
+	mi := &file_integration_v1_integration_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1655,7 +1735,7 @@ func (x *StreamEventsResponse) String() string {
 func (*StreamEventsResponse) ProtoMessage() {}
 
 func (x *StreamEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[23]
+	mi := &file_integration_v1_integration_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1668,7 +1748,7 @@ func (x *StreamEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamEventsResponse.ProtoReflect.Descriptor instead.
 func (*StreamEventsResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{23}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *StreamEventsResponse) GetReady() bool {
@@ -1700,7 +1780,7 @@ type AdminListProvidersRequest struct {
 
 func (x *AdminListProvidersRequest) Reset() {
 	*x = AdminListProvidersRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[24]
+	mi := &file_integration_v1_integration_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1712,7 +1792,7 @@ func (x *AdminListProvidersRequest) String() string {
 func (*AdminListProvidersRequest) ProtoMessage() {}
 
 func (x *AdminListProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[24]
+	mi := &file_integration_v1_integration_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1725,7 +1805,7 @@ func (x *AdminListProvidersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminListProvidersRequest.ProtoReflect.Descriptor instead.
 func (*AdminListProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{24}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{26}
 }
 
 type AdminListProvidersResponse struct {
@@ -1737,7 +1817,7 @@ type AdminListProvidersResponse struct {
 
 func (x *AdminListProvidersResponse) Reset() {
 	*x = AdminListProvidersResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[25]
+	mi := &file_integration_v1_integration_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1749,7 +1829,7 @@ func (x *AdminListProvidersResponse) String() string {
 func (*AdminListProvidersResponse) ProtoMessage() {}
 
 func (x *AdminListProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[25]
+	mi := &file_integration_v1_integration_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1762,7 +1842,7 @@ func (x *AdminListProvidersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminListProvidersResponse.ProtoReflect.Descriptor instead.
 func (*AdminListProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{25}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *AdminListProvidersResponse) GetProviders() []*Provider {
@@ -1781,7 +1861,7 @@ type AdminGetProviderRequest struct {
 
 func (x *AdminGetProviderRequest) Reset() {
 	*x = AdminGetProviderRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[26]
+	mi := &file_integration_v1_integration_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1793,7 +1873,7 @@ func (x *AdminGetProviderRequest) String() string {
 func (*AdminGetProviderRequest) ProtoMessage() {}
 
 func (x *AdminGetProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[26]
+	mi := &file_integration_v1_integration_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1806,7 +1886,7 @@ func (x *AdminGetProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminGetProviderRequest.ProtoReflect.Descriptor instead.
 func (*AdminGetProviderRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{26}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *AdminGetProviderRequest) GetProviderId() string {
@@ -1827,7 +1907,7 @@ type AdminGetProviderResponse struct {
 
 func (x *AdminGetProviderResponse) Reset() {
 	*x = AdminGetProviderResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[27]
+	mi := &file_integration_v1_integration_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1839,7 +1919,7 @@ func (x *AdminGetProviderResponse) String() string {
 func (*AdminGetProviderResponse) ProtoMessage() {}
 
 func (x *AdminGetProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[27]
+	mi := &file_integration_v1_integration_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1852,7 +1932,7 @@ func (x *AdminGetProviderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminGetProviderResponse.ProtoReflect.Descriptor instead.
 func (*AdminGetProviderResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{27}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *AdminGetProviderResponse) GetProvider() *Provider {
@@ -1888,7 +1968,7 @@ type AdminPutProviderRequest struct {
 
 func (x *AdminPutProviderRequest) Reset() {
 	*x = AdminPutProviderRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[28]
+	mi := &file_integration_v1_integration_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1900,7 +1980,7 @@ func (x *AdminPutProviderRequest) String() string {
 func (*AdminPutProviderRequest) ProtoMessage() {}
 
 func (x *AdminPutProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[28]
+	mi := &file_integration_v1_integration_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1913,7 +1993,7 @@ func (x *AdminPutProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminPutProviderRequest.ProtoReflect.Descriptor instead.
 func (*AdminPutProviderRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{28}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *AdminPutProviderRequest) GetProviderId() string {
@@ -1953,7 +2033,7 @@ type AdminPutProviderResponse struct {
 
 func (x *AdminPutProviderResponse) Reset() {
 	*x = AdminPutProviderResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[29]
+	mi := &file_integration_v1_integration_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1965,7 +2045,7 @@ func (x *AdminPutProviderResponse) String() string {
 func (*AdminPutProviderResponse) ProtoMessage() {}
 
 func (x *AdminPutProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[29]
+	mi := &file_integration_v1_integration_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1978,7 +2058,7 @@ func (x *AdminPutProviderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminPutProviderResponse.ProtoReflect.Descriptor instead.
 func (*AdminPutProviderResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{29}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *AdminPutProviderResponse) GetProvider() *Provider {
@@ -2002,7 +2082,7 @@ type TraceStep struct {
 
 func (x *TraceStep) Reset() {
 	*x = TraceStep{}
-	mi := &file_integration_v1_integration_proto_msgTypes[30]
+	mi := &file_integration_v1_integration_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2014,7 +2094,7 @@ func (x *TraceStep) String() string {
 func (*TraceStep) ProtoMessage() {}
 
 func (x *TraceStep) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[30]
+	mi := &file_integration_v1_integration_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2027,7 +2107,7 @@ func (x *TraceStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TraceStep.ProtoReflect.Descriptor instead.
 func (*TraceStep) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{30}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *TraceStep) GetStep() string {
@@ -2086,7 +2166,7 @@ type AdminTestProviderRequest struct {
 
 func (x *AdminTestProviderRequest) Reset() {
 	*x = AdminTestProviderRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[31]
+	mi := &file_integration_v1_integration_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2098,7 +2178,7 @@ func (x *AdminTestProviderRequest) String() string {
 func (*AdminTestProviderRequest) ProtoMessage() {}
 
 func (x *AdminTestProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[31]
+	mi := &file_integration_v1_integration_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2111,7 +2191,7 @@ func (x *AdminTestProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminTestProviderRequest.ProtoReflect.Descriptor instead.
 func (*AdminTestProviderRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{31}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *AdminTestProviderRequest) GetProviderId() string {
@@ -2157,7 +2237,7 @@ type AdminTestProviderResponse struct {
 
 func (x *AdminTestProviderResponse) Reset() {
 	*x = AdminTestProviderResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[32]
+	mi := &file_integration_v1_integration_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2169,7 +2249,7 @@ func (x *AdminTestProviderResponse) String() string {
 func (*AdminTestProviderResponse) ProtoMessage() {}
 
 func (x *AdminTestProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[32]
+	mi := &file_integration_v1_integration_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2182,7 +2262,7 @@ func (x *AdminTestProviderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminTestProviderResponse.ProtoReflect.Descriptor instead.
 func (*AdminTestProviderResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{32}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *AdminTestProviderResponse) GetOk() bool {
@@ -2236,7 +2316,7 @@ type AdminValidateSpecRequest struct {
 
 func (x *AdminValidateSpecRequest) Reset() {
 	*x = AdminValidateSpecRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[33]
+	mi := &file_integration_v1_integration_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2248,7 +2328,7 @@ func (x *AdminValidateSpecRequest) String() string {
 func (*AdminValidateSpecRequest) ProtoMessage() {}
 
 func (x *AdminValidateSpecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[33]
+	mi := &file_integration_v1_integration_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2261,7 +2341,7 @@ func (x *AdminValidateSpecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminValidateSpecRequest.ProtoReflect.Descriptor instead.
 func (*AdminValidateSpecRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{33}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *AdminValidateSpecRequest) GetSpecJson() string {
@@ -2287,7 +2367,7 @@ type AdminValidateSpecResponse struct {
 
 func (x *AdminValidateSpecResponse) Reset() {
 	*x = AdminValidateSpecResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[34]
+	mi := &file_integration_v1_integration_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2299,7 +2379,7 @@ func (x *AdminValidateSpecResponse) String() string {
 func (*AdminValidateSpecResponse) ProtoMessage() {}
 
 func (x *AdminValidateSpecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[34]
+	mi := &file_integration_v1_integration_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2312,7 +2392,7 @@ func (x *AdminValidateSpecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminValidateSpecResponse.ProtoReflect.Descriptor instead.
 func (*AdminValidateSpecResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{34}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *AdminValidateSpecResponse) GetOk() bool {
@@ -2370,7 +2450,7 @@ type ListChangesRequest struct {
 
 func (x *ListChangesRequest) Reset() {
 	*x = ListChangesRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[35]
+	mi := &file_integration_v1_integration_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2382,7 +2462,7 @@ func (x *ListChangesRequest) String() string {
 func (*ListChangesRequest) ProtoMessage() {}
 
 func (x *ListChangesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[35]
+	mi := &file_integration_v1_integration_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2395,7 +2475,7 @@ func (x *ListChangesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListChangesRequest.ProtoReflect.Descriptor instead.
 func (*ListChangesRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{35}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListChangesRequest) GetConsumer() string {
@@ -2432,7 +2512,7 @@ type ListChangesResponse struct {
 
 func (x *ListChangesResponse) Reset() {
 	*x = ListChangesResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[36]
+	mi := &file_integration_v1_integration_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2444,7 +2524,7 @@ func (x *ListChangesResponse) String() string {
 func (*ListChangesResponse) ProtoMessage() {}
 
 func (x *ListChangesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[36]
+	mi := &file_integration_v1_integration_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2457,7 +2537,7 @@ func (x *ListChangesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListChangesResponse.ProtoReflect.Descriptor instead.
 func (*ListChangesResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{36}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListChangesResponse) GetChanges() []*Change {
@@ -2491,7 +2571,7 @@ type GetRecordsRequest struct {
 
 func (x *GetRecordsRequest) Reset() {
 	*x = GetRecordsRequest{}
-	mi := &file_integration_v1_integration_proto_msgTypes[37]
+	mi := &file_integration_v1_integration_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2503,7 +2583,7 @@ func (x *GetRecordsRequest) String() string {
 func (*GetRecordsRequest) ProtoMessage() {}
 
 func (x *GetRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[37]
+	mi := &file_integration_v1_integration_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2516,7 +2596,7 @@ func (x *GetRecordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRecordsRequest.ProtoReflect.Descriptor instead.
 func (*GetRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{37}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *GetRecordsRequest) GetConsumer() string {
@@ -2542,7 +2622,7 @@ type GetRecordsResponse struct {
 
 func (x *GetRecordsResponse) Reset() {
 	*x = GetRecordsResponse{}
-	mi := &file_integration_v1_integration_proto_msgTypes[38]
+	mi := &file_integration_v1_integration_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2554,7 +2634,7 @@ func (x *GetRecordsResponse) String() string {
 func (*GetRecordsResponse) ProtoMessage() {}
 
 func (x *GetRecordsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_integration_v1_integration_proto_msgTypes[38]
+	mi := &file_integration_v1_integration_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2567,7 +2647,7 @@ func (x *GetRecordsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRecordsResponse.ProtoReflect.Descriptor instead.
 func (*GetRecordsResponse) Descriptor() ([]byte, []int) {
-	return file_integration_v1_integration_proto_rawDescGZIP(), []int{38}
+	return file_integration_v1_integration_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *GetRecordsResponse) GetRecords() []*Record {
@@ -2581,7 +2661,11 @@ var File_integration_v1_integration_proto protoreflect.FileDescriptor
 
 const file_integration_v1_integration_proto_rawDesc = "" +
 	"\n" +
-	" integration/v1/integration.proto\x12\x0eintegration.v1\x1a\x16authz/v1/options.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"k\n" +
+	" integration/v1/integration.proto\x12\x0eintegration.v1\x1a\x16authz/v1/options.proto\x1a\x1fgoogle/protobuf/timestamp.proto\">\n" +
+	"\x19ResetWorkspaceDataRequest\x12!\n" +
+	"\fworkspace_id\x18\n" +
+	" \x01(\tR\vworkspaceId\"\x1c\n" +
+	"\x1aResetWorkspaceDataResponse\"k\n" +
 	"\rProviderField\x12\x10\n" +
 	"\x03key\x18\n" +
 	" \x01(\tR\x03key\x12\x14\n" +
@@ -2836,7 +2920,7 @@ const file_integration_v1_integration_proto_rawDesc = "" +
 	"\x03ids\x18\x14 \x03(\tR\x03ids\"F\n" +
 	"\x12GetRecordsResponse\x120\n" +
 	"\arecords\x18\n" +
-	" \x03(\v2\x16.integration.v1.RecordR\arecords2\xe9\x10\n" +
+	" \x03(\v2\x16.integration.v1.RecordR\arecords2\xfa\x11\n" +
 	"\x12IntegrationService\x12~\n" +
 	"\rListProviders\x12$.integration.v1.ListProvidersRequest\x1a%.integration.v1.ListProvidersResponse\" \xd2\xf3\x18\x1cR\x1aintegration:connection:use\x12\x87\x01\n" +
 	"\x10CreateConnection\x12'.integration.v1.CreateConnectionRequest\x1a(.integration.v1.CreateConnectionResponse\" \xd2\xf3\x18\x1cR\x1aintegration:connection:use\x12\x87\x01\n" +
@@ -2854,7 +2938,8 @@ const file_integration_v1_integration_proto_rawDesc = "" +
 	"\x11AdminValidateSpec\x12(.integration.v1.AdminValidateSpecRequest\x1a).integration.v1.AdminValidateSpecResponse\" \xd2\xf3\x18\x1cR\x1aintegration:provider:admin\x12u\n" +
 	"\vListChanges\x12\".integration.v1.ListChangesRequest\x1a#.integration.v1.ListChangesResponse\"\x1d\xd2\xf3\x18\x19R\x17integration:record:read\x12r\n" +
 	"\n" +
-	"GetRecords\x12!.integration.v1.GetRecordsRequest\x1a\".integration.v1.GetRecordsResponse\"\x1d\xd2\xf3\x18\x19R\x17integration:record:readB\xbb\x01\n" +
+	"GetRecords\x12!.integration.v1.GetRecordsRequest\x1a\".integration.v1.GetRecordsResponse\"\x1d\xd2\xf3\x18\x19R\x17integration:record:read\x12\x8e\x01\n" +
+	"\x12ResetWorkspaceData\x12).integration.v1.ResetWorkspaceDataRequest\x1a*.integration.v1.ResetWorkspaceDataResponse\"!\xd2\xf3\x18\x1dR\x1bintegration:workspace:resetB\xbb\x01\n" +
 	"\x12com.integration.v1B\x10IntegrationProtoP\x01Z:github.com/huponx/protogen/go/integration/v1;integrationv1\xa2\x02\x03IXX\xaa\x02\x0eIntegration.V1\xca\x02\x0eIntegration\\V1\xe2\x02\x1aIntegration\\V1\\GPBMetadata\xea\x02\x0fIntegration::V1b\x06proto3"
 
 var (
@@ -2869,121 +2954,125 @@ func file_integration_v1_integration_proto_rawDescGZIP() []byte {
 	return file_integration_v1_integration_proto_rawDescData
 }
 
-var file_integration_v1_integration_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
+var file_integration_v1_integration_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
 var file_integration_v1_integration_proto_goTypes = []any{
-	(*ProviderField)(nil),              // 0: integration.v1.ProviderField
-	(*Provider)(nil),                   // 1: integration.v1.Provider
-	(*ProviderVersion)(nil),            // 2: integration.v1.ProviderVersion
-	(*Connection)(nil),                 // 3: integration.v1.Connection
-	(*Record)(nil),                     // 4: integration.v1.Record
-	(*Change)(nil),                     // 5: integration.v1.Change
-	(*ListProvidersRequest)(nil),       // 6: integration.v1.ListProvidersRequest
-	(*ListProvidersResponse)(nil),      // 7: integration.v1.ListProvidersResponse
-	(*CreateConnectionRequest)(nil),    // 8: integration.v1.CreateConnectionRequest
-	(*CreateConnectionResponse)(nil),   // 9: integration.v1.CreateConnectionResponse
-	(*UpdateConnectionRequest)(nil),    // 10: integration.v1.UpdateConnectionRequest
-	(*UpdateConnectionResponse)(nil),   // 11: integration.v1.UpdateConnectionResponse
-	(*DeleteConnectionRequest)(nil),    // 12: integration.v1.DeleteConnectionRequest
-	(*DeleteConnectionResponse)(nil),   // 13: integration.v1.DeleteConnectionResponse
-	(*ListConnectionsRequest)(nil),     // 14: integration.v1.ListConnectionsRequest
-	(*ListConnectionsResponse)(nil),    // 15: integration.v1.ListConnectionsResponse
-	(*SyncConnectionRequest)(nil),      // 16: integration.v1.SyncConnectionRequest
-	(*SyncConnectionResponse)(nil),     // 17: integration.v1.SyncConnectionResponse
-	(*ResumeConnectionRequest)(nil),    // 18: integration.v1.ResumeConnectionRequest
-	(*ResumeConnectionResponse)(nil),   // 19: integration.v1.ResumeConnectionResponse
-	(*ListRecordsRequest)(nil),         // 20: integration.v1.ListRecordsRequest
-	(*ListRecordsResponse)(nil),        // 21: integration.v1.ListRecordsResponse
-	(*StreamEventsRequest)(nil),        // 22: integration.v1.StreamEventsRequest
-	(*StreamEventsResponse)(nil),       // 23: integration.v1.StreamEventsResponse
-	(*AdminListProvidersRequest)(nil),  // 24: integration.v1.AdminListProvidersRequest
-	(*AdminListProvidersResponse)(nil), // 25: integration.v1.AdminListProvidersResponse
-	(*AdminGetProviderRequest)(nil),    // 26: integration.v1.AdminGetProviderRequest
-	(*AdminGetProviderResponse)(nil),   // 27: integration.v1.AdminGetProviderResponse
-	(*AdminPutProviderRequest)(nil),    // 28: integration.v1.AdminPutProviderRequest
-	(*AdminPutProviderResponse)(nil),   // 29: integration.v1.AdminPutProviderResponse
-	(*TraceStep)(nil),                  // 30: integration.v1.TraceStep
-	(*AdminTestProviderRequest)(nil),   // 31: integration.v1.AdminTestProviderRequest
-	(*AdminTestProviderResponse)(nil),  // 32: integration.v1.AdminTestProviderResponse
-	(*AdminValidateSpecRequest)(nil),   // 33: integration.v1.AdminValidateSpecRequest
-	(*AdminValidateSpecResponse)(nil),  // 34: integration.v1.AdminValidateSpecResponse
-	(*ListChangesRequest)(nil),         // 35: integration.v1.ListChangesRequest
-	(*ListChangesResponse)(nil),        // 36: integration.v1.ListChangesResponse
-	(*GetRecordsRequest)(nil),          // 37: integration.v1.GetRecordsRequest
-	(*GetRecordsResponse)(nil),         // 38: integration.v1.GetRecordsResponse
-	nil,                                // 39: integration.v1.Connection.ParamsEntry
-	nil,                                // 40: integration.v1.CreateConnectionRequest.ValuesEntry
-	nil,                                // 41: integration.v1.UpdateConnectionRequest.ValuesEntry
-	nil,                                // 42: integration.v1.ResumeConnectionRequest.ValuesEntry
-	nil,                                // 43: integration.v1.AdminTestProviderRequest.ValuesEntry
-	(*timestamppb.Timestamp)(nil),      // 44: google.protobuf.Timestamp
+	(*ResetWorkspaceDataRequest)(nil),  // 0: integration.v1.ResetWorkspaceDataRequest
+	(*ResetWorkspaceDataResponse)(nil), // 1: integration.v1.ResetWorkspaceDataResponse
+	(*ProviderField)(nil),              // 2: integration.v1.ProviderField
+	(*Provider)(nil),                   // 3: integration.v1.Provider
+	(*ProviderVersion)(nil),            // 4: integration.v1.ProviderVersion
+	(*Connection)(nil),                 // 5: integration.v1.Connection
+	(*Record)(nil),                     // 6: integration.v1.Record
+	(*Change)(nil),                     // 7: integration.v1.Change
+	(*ListProvidersRequest)(nil),       // 8: integration.v1.ListProvidersRequest
+	(*ListProvidersResponse)(nil),      // 9: integration.v1.ListProvidersResponse
+	(*CreateConnectionRequest)(nil),    // 10: integration.v1.CreateConnectionRequest
+	(*CreateConnectionResponse)(nil),   // 11: integration.v1.CreateConnectionResponse
+	(*UpdateConnectionRequest)(nil),    // 12: integration.v1.UpdateConnectionRequest
+	(*UpdateConnectionResponse)(nil),   // 13: integration.v1.UpdateConnectionResponse
+	(*DeleteConnectionRequest)(nil),    // 14: integration.v1.DeleteConnectionRequest
+	(*DeleteConnectionResponse)(nil),   // 15: integration.v1.DeleteConnectionResponse
+	(*ListConnectionsRequest)(nil),     // 16: integration.v1.ListConnectionsRequest
+	(*ListConnectionsResponse)(nil),    // 17: integration.v1.ListConnectionsResponse
+	(*SyncConnectionRequest)(nil),      // 18: integration.v1.SyncConnectionRequest
+	(*SyncConnectionResponse)(nil),     // 19: integration.v1.SyncConnectionResponse
+	(*ResumeConnectionRequest)(nil),    // 20: integration.v1.ResumeConnectionRequest
+	(*ResumeConnectionResponse)(nil),   // 21: integration.v1.ResumeConnectionResponse
+	(*ListRecordsRequest)(nil),         // 22: integration.v1.ListRecordsRequest
+	(*ListRecordsResponse)(nil),        // 23: integration.v1.ListRecordsResponse
+	(*StreamEventsRequest)(nil),        // 24: integration.v1.StreamEventsRequest
+	(*StreamEventsResponse)(nil),       // 25: integration.v1.StreamEventsResponse
+	(*AdminListProvidersRequest)(nil),  // 26: integration.v1.AdminListProvidersRequest
+	(*AdminListProvidersResponse)(nil), // 27: integration.v1.AdminListProvidersResponse
+	(*AdminGetProviderRequest)(nil),    // 28: integration.v1.AdminGetProviderRequest
+	(*AdminGetProviderResponse)(nil),   // 29: integration.v1.AdminGetProviderResponse
+	(*AdminPutProviderRequest)(nil),    // 30: integration.v1.AdminPutProviderRequest
+	(*AdminPutProviderResponse)(nil),   // 31: integration.v1.AdminPutProviderResponse
+	(*TraceStep)(nil),                  // 32: integration.v1.TraceStep
+	(*AdminTestProviderRequest)(nil),   // 33: integration.v1.AdminTestProviderRequest
+	(*AdminTestProviderResponse)(nil),  // 34: integration.v1.AdminTestProviderResponse
+	(*AdminValidateSpecRequest)(nil),   // 35: integration.v1.AdminValidateSpecRequest
+	(*AdminValidateSpecResponse)(nil),  // 36: integration.v1.AdminValidateSpecResponse
+	(*ListChangesRequest)(nil),         // 37: integration.v1.ListChangesRequest
+	(*ListChangesResponse)(nil),        // 38: integration.v1.ListChangesResponse
+	(*GetRecordsRequest)(nil),          // 39: integration.v1.GetRecordsRequest
+	(*GetRecordsResponse)(nil),         // 40: integration.v1.GetRecordsResponse
+	nil,                                // 41: integration.v1.Connection.ParamsEntry
+	nil,                                // 42: integration.v1.CreateConnectionRequest.ValuesEntry
+	nil,                                // 43: integration.v1.UpdateConnectionRequest.ValuesEntry
+	nil,                                // 44: integration.v1.ResumeConnectionRequest.ValuesEntry
+	nil,                                // 45: integration.v1.AdminTestProviderRequest.ValuesEntry
+	(*timestamppb.Timestamp)(nil),      // 46: google.protobuf.Timestamp
 }
 var file_integration_v1_integration_proto_depIdxs = []int32{
-	0,  // 0: integration.v1.Provider.fields:type_name -> integration.v1.ProviderField
-	44, // 1: integration.v1.Provider.updated_at:type_name -> google.protobuf.Timestamp
-	44, // 2: integration.v1.ProviderVersion.changed_at:type_name -> google.protobuf.Timestamp
-	39, // 3: integration.v1.Connection.params:type_name -> integration.v1.Connection.ParamsEntry
-	44, // 4: integration.v1.Connection.last_ok_at:type_name -> google.protobuf.Timestamp
-	44, // 5: integration.v1.Connection.last_sync_at:type_name -> google.protobuf.Timestamp
-	44, // 6: integration.v1.Connection.created_at:type_name -> google.protobuf.Timestamp
-	0,  // 7: integration.v1.Connection.challenge_inputs:type_name -> integration.v1.ProviderField
-	44, // 8: integration.v1.Connection.challenge_expires_at:type_name -> google.protobuf.Timestamp
-	44, // 9: integration.v1.Record.occurred_at:type_name -> google.protobuf.Timestamp
-	44, // 10: integration.v1.Record.updated_at:type_name -> google.protobuf.Timestamp
-	44, // 11: integration.v1.Change.created_at:type_name -> google.protobuf.Timestamp
-	1,  // 12: integration.v1.ListProvidersResponse.providers:type_name -> integration.v1.Provider
-	40, // 13: integration.v1.CreateConnectionRequest.values:type_name -> integration.v1.CreateConnectionRequest.ValuesEntry
-	3,  // 14: integration.v1.CreateConnectionResponse.connection:type_name -> integration.v1.Connection
-	41, // 15: integration.v1.UpdateConnectionRequest.values:type_name -> integration.v1.UpdateConnectionRequest.ValuesEntry
-	3,  // 16: integration.v1.UpdateConnectionResponse.connection:type_name -> integration.v1.Connection
-	3,  // 17: integration.v1.ListConnectionsResponse.connections:type_name -> integration.v1.Connection
-	3,  // 18: integration.v1.SyncConnectionResponse.connection:type_name -> integration.v1.Connection
-	42, // 19: integration.v1.ResumeConnectionRequest.values:type_name -> integration.v1.ResumeConnectionRequest.ValuesEntry
-	3,  // 20: integration.v1.ResumeConnectionResponse.connection:type_name -> integration.v1.Connection
-	4,  // 21: integration.v1.ListRecordsResponse.records:type_name -> integration.v1.Record
-	1,  // 22: integration.v1.AdminListProvidersResponse.providers:type_name -> integration.v1.Provider
-	1,  // 23: integration.v1.AdminGetProviderResponse.provider:type_name -> integration.v1.Provider
-	2,  // 24: integration.v1.AdminGetProviderResponse.history:type_name -> integration.v1.ProviderVersion
-	1,  // 25: integration.v1.AdminPutProviderResponse.provider:type_name -> integration.v1.Provider
-	43, // 26: integration.v1.AdminTestProviderRequest.values:type_name -> integration.v1.AdminTestProviderRequest.ValuesEntry
-	30, // 27: integration.v1.AdminTestProviderResponse.trace:type_name -> integration.v1.TraceStep
-	4,  // 28: integration.v1.AdminTestProviderResponse.samples:type_name -> integration.v1.Record
-	0,  // 29: integration.v1.AdminValidateSpecResponse.fields:type_name -> integration.v1.ProviderField
-	5,  // 30: integration.v1.ListChangesResponse.changes:type_name -> integration.v1.Change
-	4,  // 31: integration.v1.GetRecordsResponse.records:type_name -> integration.v1.Record
-	6,  // 32: integration.v1.IntegrationService.ListProviders:input_type -> integration.v1.ListProvidersRequest
-	8,  // 33: integration.v1.IntegrationService.CreateConnection:input_type -> integration.v1.CreateConnectionRequest
-	10, // 34: integration.v1.IntegrationService.UpdateConnection:input_type -> integration.v1.UpdateConnectionRequest
-	12, // 35: integration.v1.IntegrationService.DeleteConnection:input_type -> integration.v1.DeleteConnectionRequest
-	14, // 36: integration.v1.IntegrationService.ListConnections:input_type -> integration.v1.ListConnectionsRequest
-	16, // 37: integration.v1.IntegrationService.SyncConnection:input_type -> integration.v1.SyncConnectionRequest
-	18, // 38: integration.v1.IntegrationService.ResumeConnection:input_type -> integration.v1.ResumeConnectionRequest
-	20, // 39: integration.v1.IntegrationService.ListRecords:input_type -> integration.v1.ListRecordsRequest
-	22, // 40: integration.v1.IntegrationService.StreamEvents:input_type -> integration.v1.StreamEventsRequest
-	24, // 41: integration.v1.IntegrationService.AdminListProviders:input_type -> integration.v1.AdminListProvidersRequest
-	26, // 42: integration.v1.IntegrationService.AdminGetProvider:input_type -> integration.v1.AdminGetProviderRequest
-	28, // 43: integration.v1.IntegrationService.AdminPutProvider:input_type -> integration.v1.AdminPutProviderRequest
-	31, // 44: integration.v1.IntegrationService.AdminTestProvider:input_type -> integration.v1.AdminTestProviderRequest
-	33, // 45: integration.v1.IntegrationService.AdminValidateSpec:input_type -> integration.v1.AdminValidateSpecRequest
-	35, // 46: integration.v1.IntegrationService.ListChanges:input_type -> integration.v1.ListChangesRequest
-	37, // 47: integration.v1.IntegrationService.GetRecords:input_type -> integration.v1.GetRecordsRequest
-	7,  // 48: integration.v1.IntegrationService.ListProviders:output_type -> integration.v1.ListProvidersResponse
-	9,  // 49: integration.v1.IntegrationService.CreateConnection:output_type -> integration.v1.CreateConnectionResponse
-	11, // 50: integration.v1.IntegrationService.UpdateConnection:output_type -> integration.v1.UpdateConnectionResponse
-	13, // 51: integration.v1.IntegrationService.DeleteConnection:output_type -> integration.v1.DeleteConnectionResponse
-	15, // 52: integration.v1.IntegrationService.ListConnections:output_type -> integration.v1.ListConnectionsResponse
-	17, // 53: integration.v1.IntegrationService.SyncConnection:output_type -> integration.v1.SyncConnectionResponse
-	19, // 54: integration.v1.IntegrationService.ResumeConnection:output_type -> integration.v1.ResumeConnectionResponse
-	21, // 55: integration.v1.IntegrationService.ListRecords:output_type -> integration.v1.ListRecordsResponse
-	23, // 56: integration.v1.IntegrationService.StreamEvents:output_type -> integration.v1.StreamEventsResponse
-	25, // 57: integration.v1.IntegrationService.AdminListProviders:output_type -> integration.v1.AdminListProvidersResponse
-	27, // 58: integration.v1.IntegrationService.AdminGetProvider:output_type -> integration.v1.AdminGetProviderResponse
-	29, // 59: integration.v1.IntegrationService.AdminPutProvider:output_type -> integration.v1.AdminPutProviderResponse
-	32, // 60: integration.v1.IntegrationService.AdminTestProvider:output_type -> integration.v1.AdminTestProviderResponse
-	34, // 61: integration.v1.IntegrationService.AdminValidateSpec:output_type -> integration.v1.AdminValidateSpecResponse
-	36, // 62: integration.v1.IntegrationService.ListChanges:output_type -> integration.v1.ListChangesResponse
-	38, // 63: integration.v1.IntegrationService.GetRecords:output_type -> integration.v1.GetRecordsResponse
-	48, // [48:64] is the sub-list for method output_type
-	32, // [32:48] is the sub-list for method input_type
+	2,  // 0: integration.v1.Provider.fields:type_name -> integration.v1.ProviderField
+	46, // 1: integration.v1.Provider.updated_at:type_name -> google.protobuf.Timestamp
+	46, // 2: integration.v1.ProviderVersion.changed_at:type_name -> google.protobuf.Timestamp
+	41, // 3: integration.v1.Connection.params:type_name -> integration.v1.Connection.ParamsEntry
+	46, // 4: integration.v1.Connection.last_ok_at:type_name -> google.protobuf.Timestamp
+	46, // 5: integration.v1.Connection.last_sync_at:type_name -> google.protobuf.Timestamp
+	46, // 6: integration.v1.Connection.created_at:type_name -> google.protobuf.Timestamp
+	2,  // 7: integration.v1.Connection.challenge_inputs:type_name -> integration.v1.ProviderField
+	46, // 8: integration.v1.Connection.challenge_expires_at:type_name -> google.protobuf.Timestamp
+	46, // 9: integration.v1.Record.occurred_at:type_name -> google.protobuf.Timestamp
+	46, // 10: integration.v1.Record.updated_at:type_name -> google.protobuf.Timestamp
+	46, // 11: integration.v1.Change.created_at:type_name -> google.protobuf.Timestamp
+	3,  // 12: integration.v1.ListProvidersResponse.providers:type_name -> integration.v1.Provider
+	42, // 13: integration.v1.CreateConnectionRequest.values:type_name -> integration.v1.CreateConnectionRequest.ValuesEntry
+	5,  // 14: integration.v1.CreateConnectionResponse.connection:type_name -> integration.v1.Connection
+	43, // 15: integration.v1.UpdateConnectionRequest.values:type_name -> integration.v1.UpdateConnectionRequest.ValuesEntry
+	5,  // 16: integration.v1.UpdateConnectionResponse.connection:type_name -> integration.v1.Connection
+	5,  // 17: integration.v1.ListConnectionsResponse.connections:type_name -> integration.v1.Connection
+	5,  // 18: integration.v1.SyncConnectionResponse.connection:type_name -> integration.v1.Connection
+	44, // 19: integration.v1.ResumeConnectionRequest.values:type_name -> integration.v1.ResumeConnectionRequest.ValuesEntry
+	5,  // 20: integration.v1.ResumeConnectionResponse.connection:type_name -> integration.v1.Connection
+	6,  // 21: integration.v1.ListRecordsResponse.records:type_name -> integration.v1.Record
+	3,  // 22: integration.v1.AdminListProvidersResponse.providers:type_name -> integration.v1.Provider
+	3,  // 23: integration.v1.AdminGetProviderResponse.provider:type_name -> integration.v1.Provider
+	4,  // 24: integration.v1.AdminGetProviderResponse.history:type_name -> integration.v1.ProviderVersion
+	3,  // 25: integration.v1.AdminPutProviderResponse.provider:type_name -> integration.v1.Provider
+	45, // 26: integration.v1.AdminTestProviderRequest.values:type_name -> integration.v1.AdminTestProviderRequest.ValuesEntry
+	32, // 27: integration.v1.AdminTestProviderResponse.trace:type_name -> integration.v1.TraceStep
+	6,  // 28: integration.v1.AdminTestProviderResponse.samples:type_name -> integration.v1.Record
+	2,  // 29: integration.v1.AdminValidateSpecResponse.fields:type_name -> integration.v1.ProviderField
+	7,  // 30: integration.v1.ListChangesResponse.changes:type_name -> integration.v1.Change
+	6,  // 31: integration.v1.GetRecordsResponse.records:type_name -> integration.v1.Record
+	8,  // 32: integration.v1.IntegrationService.ListProviders:input_type -> integration.v1.ListProvidersRequest
+	10, // 33: integration.v1.IntegrationService.CreateConnection:input_type -> integration.v1.CreateConnectionRequest
+	12, // 34: integration.v1.IntegrationService.UpdateConnection:input_type -> integration.v1.UpdateConnectionRequest
+	14, // 35: integration.v1.IntegrationService.DeleteConnection:input_type -> integration.v1.DeleteConnectionRequest
+	16, // 36: integration.v1.IntegrationService.ListConnections:input_type -> integration.v1.ListConnectionsRequest
+	18, // 37: integration.v1.IntegrationService.SyncConnection:input_type -> integration.v1.SyncConnectionRequest
+	20, // 38: integration.v1.IntegrationService.ResumeConnection:input_type -> integration.v1.ResumeConnectionRequest
+	22, // 39: integration.v1.IntegrationService.ListRecords:input_type -> integration.v1.ListRecordsRequest
+	24, // 40: integration.v1.IntegrationService.StreamEvents:input_type -> integration.v1.StreamEventsRequest
+	26, // 41: integration.v1.IntegrationService.AdminListProviders:input_type -> integration.v1.AdminListProvidersRequest
+	28, // 42: integration.v1.IntegrationService.AdminGetProvider:input_type -> integration.v1.AdminGetProviderRequest
+	30, // 43: integration.v1.IntegrationService.AdminPutProvider:input_type -> integration.v1.AdminPutProviderRequest
+	33, // 44: integration.v1.IntegrationService.AdminTestProvider:input_type -> integration.v1.AdminTestProviderRequest
+	35, // 45: integration.v1.IntegrationService.AdminValidateSpec:input_type -> integration.v1.AdminValidateSpecRequest
+	37, // 46: integration.v1.IntegrationService.ListChanges:input_type -> integration.v1.ListChangesRequest
+	39, // 47: integration.v1.IntegrationService.GetRecords:input_type -> integration.v1.GetRecordsRequest
+	0,  // 48: integration.v1.IntegrationService.ResetWorkspaceData:input_type -> integration.v1.ResetWorkspaceDataRequest
+	9,  // 49: integration.v1.IntegrationService.ListProviders:output_type -> integration.v1.ListProvidersResponse
+	11, // 50: integration.v1.IntegrationService.CreateConnection:output_type -> integration.v1.CreateConnectionResponse
+	13, // 51: integration.v1.IntegrationService.UpdateConnection:output_type -> integration.v1.UpdateConnectionResponse
+	15, // 52: integration.v1.IntegrationService.DeleteConnection:output_type -> integration.v1.DeleteConnectionResponse
+	17, // 53: integration.v1.IntegrationService.ListConnections:output_type -> integration.v1.ListConnectionsResponse
+	19, // 54: integration.v1.IntegrationService.SyncConnection:output_type -> integration.v1.SyncConnectionResponse
+	21, // 55: integration.v1.IntegrationService.ResumeConnection:output_type -> integration.v1.ResumeConnectionResponse
+	23, // 56: integration.v1.IntegrationService.ListRecords:output_type -> integration.v1.ListRecordsResponse
+	25, // 57: integration.v1.IntegrationService.StreamEvents:output_type -> integration.v1.StreamEventsResponse
+	27, // 58: integration.v1.IntegrationService.AdminListProviders:output_type -> integration.v1.AdminListProvidersResponse
+	29, // 59: integration.v1.IntegrationService.AdminGetProvider:output_type -> integration.v1.AdminGetProviderResponse
+	31, // 60: integration.v1.IntegrationService.AdminPutProvider:output_type -> integration.v1.AdminPutProviderResponse
+	34, // 61: integration.v1.IntegrationService.AdminTestProvider:output_type -> integration.v1.AdminTestProviderResponse
+	36, // 62: integration.v1.IntegrationService.AdminValidateSpec:output_type -> integration.v1.AdminValidateSpecResponse
+	38, // 63: integration.v1.IntegrationService.ListChanges:output_type -> integration.v1.ListChangesResponse
+	40, // 64: integration.v1.IntegrationService.GetRecords:output_type -> integration.v1.GetRecordsResponse
+	1,  // 65: integration.v1.IntegrationService.ResetWorkspaceData:output_type -> integration.v1.ResetWorkspaceDataResponse
+	49, // [49:66] is the sub-list for method output_type
+	32, // [32:49] is the sub-list for method input_type
 	32, // [32:32] is the sub-list for extension type_name
 	32, // [32:32] is the sub-list for extension extendee
 	0,  // [0:32] is the sub-list for field type_name
@@ -3000,7 +3089,7 @@ func file_integration_v1_integration_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_integration_v1_integration_proto_rawDesc), len(file_integration_v1_integration_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   44,
+			NumMessages:   46,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

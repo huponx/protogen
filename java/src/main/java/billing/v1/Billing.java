@@ -38749,6 +38749,871 @@ public final class Billing {
 
   }
 
+  public interface ResetWorkspaceDataRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:billing.v1.ResetWorkspaceDataRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The workspaceId.
+     */
+    java.lang.String getWorkspaceId();
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The bytes for workspaceId.
+     */
+    com.google.protobuf.ByteString
+        getWorkspaceIdBytes();
+  }
+  /**
+   * Protobuf type {@code billing.v1.ResetWorkspaceDataRequest}
+   */
+  public static final class ResetWorkspaceDataRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:billing.v1.ResetWorkspaceDataRequest)
+      ResetWorkspaceDataRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetWorkspaceDataRequest.class.getName());
+    }
+    // Use ResetWorkspaceDataRequest.newBuilder() to construct.
+    private ResetWorkspaceDataRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetWorkspaceDataRequest() {
+      workspaceId_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              billing.v1.Billing.ResetWorkspaceDataRequest.class, billing.v1.Billing.ResetWorkspaceDataRequest.Builder.class);
+    }
+
+    public static final int WORKSPACE_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object workspaceId_ = "";
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The workspaceId.
+     */
+    @java.lang.Override
+    public java.lang.String getWorkspaceId() {
+      java.lang.Object ref = workspaceId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        workspaceId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+     * @return The bytes for workspaceId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getWorkspaceIdBytes() {
+      java.lang.Object ref = workspaceId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        workspaceId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, workspaceId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, workspaceId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof billing.v1.Billing.ResetWorkspaceDataRequest)) {
+        return super.equals(obj);
+      }
+      billing.v1.Billing.ResetWorkspaceDataRequest other = (billing.v1.Billing.ResetWorkspaceDataRequest) obj;
+
+      if (!getWorkspaceId()
+          .equals(other.getWorkspaceId())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + WORKSPACE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getWorkspaceId().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(billing.v1.Billing.ResetWorkspaceDataRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code billing.v1.ResetWorkspaceDataRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:billing.v1.ResetWorkspaceDataRequest)
+        billing.v1.Billing.ResetWorkspaceDataRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                billing.v1.Billing.ResetWorkspaceDataRequest.class, billing.v1.Billing.ResetWorkspaceDataRequest.Builder.class);
+      }
+
+      // Construct using billing.v1.Billing.ResetWorkspaceDataRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        workspaceId_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public billing.v1.Billing.ResetWorkspaceDataRequest getDefaultInstanceForType() {
+        return billing.v1.Billing.ResetWorkspaceDataRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public billing.v1.Billing.ResetWorkspaceDataRequest build() {
+        billing.v1.Billing.ResetWorkspaceDataRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public billing.v1.Billing.ResetWorkspaceDataRequest buildPartial() {
+        billing.v1.Billing.ResetWorkspaceDataRequest result = new billing.v1.Billing.ResetWorkspaceDataRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(billing.v1.Billing.ResetWorkspaceDataRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.workspaceId_ = workspaceId_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof billing.v1.Billing.ResetWorkspaceDataRequest) {
+          return mergeFrom((billing.v1.Billing.ResetWorkspaceDataRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(billing.v1.Billing.ResetWorkspaceDataRequest other) {
+        if (other == billing.v1.Billing.ResetWorkspaceDataRequest.getDefaultInstance()) return this;
+        if (!other.getWorkspaceId().isEmpty()) {
+          workspaceId_ = other.workspaceId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                workspaceId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object workspaceId_ = "";
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return The workspaceId.
+       */
+      public java.lang.String getWorkspaceId() {
+        java.lang.Object ref = workspaceId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          workspaceId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return The bytes for workspaceId.
+       */
+      public com.google.protobuf.ByteString
+          getWorkspaceIdBytes() {
+        java.lang.Object ref = workspaceId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          workspaceId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @param value The workspaceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWorkspaceId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        workspaceId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearWorkspaceId() {
+        workspaceId_ = getDefaultInstance().getWorkspaceId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string workspace_id = 10 [json_name = "workspaceId"];</code>
+       * @param value The bytes for workspaceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWorkspaceIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        workspaceId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:billing.v1.ResetWorkspaceDataRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:billing.v1.ResetWorkspaceDataRequest)
+    private static final billing.v1.Billing.ResetWorkspaceDataRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new billing.v1.Billing.ResetWorkspaceDataRequest();
+    }
+
+    public static billing.v1.Billing.ResetWorkspaceDataRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetWorkspaceDataRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ResetWorkspaceDataRequest>() {
+      @java.lang.Override
+      public ResetWorkspaceDataRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetWorkspaceDataRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetWorkspaceDataRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public billing.v1.Billing.ResetWorkspaceDataRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ResetWorkspaceDataResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:billing.v1.ResetWorkspaceDataResponse)
+      com.google.protobuf.MessageOrBuilder {
+  }
+  /**
+   * Protobuf type {@code billing.v1.ResetWorkspaceDataResponse}
+   */
+  public static final class ResetWorkspaceDataResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:billing.v1.ResetWorkspaceDataResponse)
+      ResetWorkspaceDataResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetWorkspaceDataResponse.class.getName());
+    }
+    // Use ResetWorkspaceDataResponse.newBuilder() to construct.
+    private ResetWorkspaceDataResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetWorkspaceDataResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              billing.v1.Billing.ResetWorkspaceDataResponse.class, billing.v1.Billing.ResetWorkspaceDataResponse.Builder.class);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof billing.v1.Billing.ResetWorkspaceDataResponse)) {
+        return super.equals(obj);
+      }
+      billing.v1.Billing.ResetWorkspaceDataResponse other = (billing.v1.Billing.ResetWorkspaceDataResponse) obj;
+
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static billing.v1.Billing.ResetWorkspaceDataResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(billing.v1.Billing.ResetWorkspaceDataResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code billing.v1.ResetWorkspaceDataResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:billing.v1.ResetWorkspaceDataResponse)
+        billing.v1.Billing.ResetWorkspaceDataResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                billing.v1.Billing.ResetWorkspaceDataResponse.class, billing.v1.Billing.ResetWorkspaceDataResponse.Builder.class);
+      }
+
+      // Construct using billing.v1.Billing.ResetWorkspaceDataResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return billing.v1.Billing.internal_static_billing_v1_ResetWorkspaceDataResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public billing.v1.Billing.ResetWorkspaceDataResponse getDefaultInstanceForType() {
+        return billing.v1.Billing.ResetWorkspaceDataResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public billing.v1.Billing.ResetWorkspaceDataResponse build() {
+        billing.v1.Billing.ResetWorkspaceDataResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public billing.v1.Billing.ResetWorkspaceDataResponse buildPartial() {
+        billing.v1.Billing.ResetWorkspaceDataResponse result = new billing.v1.Billing.ResetWorkspaceDataResponse(this);
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof billing.v1.Billing.ResetWorkspaceDataResponse) {
+          return mergeFrom((billing.v1.Billing.ResetWorkspaceDataResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(billing.v1.Billing.ResetWorkspaceDataResponse other) {
+        if (other == billing.v1.Billing.ResetWorkspaceDataResponse.getDefaultInstance()) return this;
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:billing.v1.ResetWorkspaceDataResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:billing.v1.ResetWorkspaceDataResponse)
+    private static final billing.v1.Billing.ResetWorkspaceDataResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new billing.v1.Billing.ResetWorkspaceDataResponse();
+    }
+
+    public static billing.v1.Billing.ResetWorkspaceDataResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetWorkspaceDataResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ResetWorkspaceDataResponse>() {
+      @java.lang.Override
+      public ResetWorkspaceDataResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetWorkspaceDataResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetWorkspaceDataResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public billing.v1.Billing.ResetWorkspaceDataResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface RecordPaymentRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:billing.v1.RecordPaymentRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -95884,6 +96749,16 @@ public final class Billing {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_billing_v1_CountOwnedBillsResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_billing_v1_ResetWorkspaceDataRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_billing_v1_ResetWorkspaceDataRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_billing_v1_ResetWorkspaceDataResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_billing_v1_ResetWorkspaceDataResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_billing_v1_RecordPaymentRequest_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -96370,332 +97245,338 @@ public final class Billing {
       "spaceId\022\027\n\007user_id\030\024 \001(\tR\006userId\"g\n\027Coun" +
       "tOwnedBillsResponse\022!\n\014shared_bills\030\n \001(" +
       "\003R\013sharedBills\022)\n\020shared_templates\030\024 \001(\003" +
-      "R\017sharedTemplates\"\322\002\n\024RecordPaymentReque" +
-      "st\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027\n" +
-      "\007bill_id\030\024 \001(\tR\006billId\022\'\n\017idempotency_ke" +
-      "y\030\036 \001(\tR\016idempotencyKey\022!\n\014amount_minor\030" +
-      "( \001(\003R\013amountMinor\022\027\n\007paid_on\0302 \001(\tR\006pai" +
-      "dOn\022\026\n\006method\030< \001(\tR\006method\022\034\n\treference" +
-      "\030F \001(\tR\treference\022\035\n\naccount_id\030P \001(\tR\ta" +
-      "ccountId\0220\n\010discount\030Z \001(\0132\024.billing.v1." +
-      "DiscountR\010discount\022\022\n\004note\030d \001(\tR\004note\"\304" +
-      "\001\n\025RecordPaymentResponse\022:\n\toperation\030\n " +
-      "\001(\0132\034.billing.v1.PaymentOperationR\topera" +
-      "tion\022-\n\007payment\030\024 \001(\0132\023.billing.v1.Payme" +
-      "ntR\007payment\022$\n\004bill\030\036 \001(\0132\020.billing.v1.B" +
-      "illR\004bill\022\032\n\010replayed\030( \001(\010R\010replayed\"\227\001" +
-      "\n\022VoidPaymentRequest\022!\n\014workspace_id\030\n \001" +
-      "(\tR\013workspaceId\022\035\n\npayment_id\030\024 \001(\tR\tpay" +
-      "mentId\022\'\n\017idempotency_key\030\036 \001(\tR\016idempot" +
-      "encyKey\022\026\n\006reason\030( \001(\tR\006reason\"j\n\023VoidP" +
-      "aymentResponse\022-\n\007payment\030\n \001(\0132\023.billin" +
-      "g.v1.PaymentR\007payment\022$\n\004bill\030\024 \001(\0132\020.bi" +
-      "lling.v1.BillR\004bill\"\236\001\n\025ResolvePaymentRe" +
-      "quest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId" +
-      "\022\035\n\npayment_id\030\024 \001(\tR\tpaymentId\022\'\n\017idemp" +
-      "otency_key\030\036 \001(\tR\016idempotencyKey\022\032\n\010deci" +
-      "sion\030( \001(\tR\010decision\"m\n\026ResolvePaymentRe" +
-      "sponse\022-\n\007payment\030\n \001(\0132\023.billing.v1.Pay" +
-      "mentR\007payment\022$\n\004bill\030\024 \001(\0132\020.billing.v1" +
-      ".BillR\004bill\"Q\n\023ListPaymentsRequest\022!\n\014wo" +
-      "rkspace_id\030\n \001(\tR\013workspaceId\022\027\n\007bill_id" +
-      "\030\024 \001(\tR\006billId\"G\n\024ListPaymentsResponse\022/" +
-      "\n\010payments\030\n \003(\0132\023.billing.v1.PaymentR\010p" +
-      "ayments\"\301\003\n\021AdjustBillRequest\022!\n\014workspa" +
-      "ce_id\030\n \001(\tR\013workspaceId\022\027\n\007bill_id\030\024 \001(" +
-      "\tR\006billId\022)\n\020expected_version\030\036 \001(\003R\017exp" +
-      "ectedVersion\022\'\n\017idempotency_key\030( \001(\tR\016i" +
-      "dempotencyKey\022\026\n\006reason\0302 \001(\tR\006reason\0224\n" +
-      "\026replaces_adjustment_id\030< \001(\tR\024replacesA" +
-      "djustmentId\0226\n\nset_amount\030F \001(\0132\025.billin" +
-      "g.v1.SetAmountH\000R\tsetAmount\022H\n\020discount_" +
-      "percent\030P \001(\0132\033.billing.v1.DiscountPerce" +
-      "ntH\000R\017discountPercent\022B\n\016discount_fixed\030" +
-      "Z \001(\0132\031.billing.v1.DiscountFixedH\000R\rdisc" +
-      "ountFixedB\010\n\006change\"^\n\tSetAmount\022\'\n\017adju" +
-      "stment_type\030\n \001(\tR\016adjustmentType\022(\n\020new" +
-      "_amount_minor\030\024 \001(\003R\016newAmountMinor\"0\n\017D" +
-      "iscountPercent\022\035\n\npercent_bp\030\n \001(\003R\tperc" +
-      "entBp\"2\n\rDiscountFixed\022!\n\014amount_minor\030\n" +
-      " \001(\003R\013amountMinor\"\216\001\n\022AdjustBillResponse" +
-      "\022$\n\004bill\030\n \001(\0132\020.billing.v1.BillR\004bill\0226" +
-      "\n\nadjustment\030\024 \001(\0132\026.billing.v1.Adjustme" +
-      "ntR\nadjustment\022\032\n\010replayed\030\036 \001(\010R\010replay" +
-      "ed\"\316\001\n\030ReverseAdjustmentRequest\022!\n\014works" +
-      "pace_id\030\n \001(\tR\013workspaceId\022#\n\radjustment" +
-      "_id\030\024 \001(\tR\014adjustmentId\022)\n\020expected_vers" +
+      "R\017sharedTemplates\">\n\031ResetWorkspaceDataR" +
+      "equest\022!\n\014workspace_id\030\n \001(\tR\013workspaceI" +
+      "d\"\034\n\032ResetWorkspaceDataResponse\"\322\002\n\024Reco" +
+      "rdPaymentRequest\022!\n\014workspace_id\030\n \001(\tR\013" +
+      "workspaceId\022\027\n\007bill_id\030\024 \001(\tR\006billId\022\'\n\017" +
+      "idempotency_key\030\036 \001(\tR\016idempotencyKey\022!\n" +
+      "\014amount_minor\030( \001(\003R\013amountMinor\022\027\n\007paid" +
+      "_on\0302 \001(\tR\006paidOn\022\026\n\006method\030< \001(\tR\006metho" +
+      "d\022\034\n\treference\030F \001(\tR\treference\022\035\n\naccou" +
+      "nt_id\030P \001(\tR\taccountId\0220\n\010discount\030Z \001(\013" +
+      "2\024.billing.v1.DiscountR\010discount\022\022\n\004note" +
+      "\030d \001(\tR\004note\"\304\001\n\025RecordPaymentResponse\022:" +
+      "\n\toperation\030\n \001(\0132\034.billing.v1.PaymentOp" +
+      "erationR\toperation\022-\n\007payment\030\024 \001(\0132\023.bi" +
+      "lling.v1.PaymentR\007payment\022$\n\004bill\030\036 \001(\0132" +
+      "\020.billing.v1.BillR\004bill\022\032\n\010replayed\030( \001(" +
+      "\010R\010replayed\"\227\001\n\022VoidPaymentRequest\022!\n\014wo" +
+      "rkspace_id\030\n \001(\tR\013workspaceId\022\035\n\npayment" +
+      "_id\030\024 \001(\tR\tpaymentId\022\'\n\017idempotency_key\030" +
+      "\036 \001(\tR\016idempotencyKey\022\026\n\006reason\030( \001(\tR\006r" +
+      "eason\"j\n\023VoidPaymentResponse\022-\n\007payment\030" +
+      "\n \001(\0132\023.billing.v1.PaymentR\007payment\022$\n\004b" +
+      "ill\030\024 \001(\0132\020.billing.v1.BillR\004bill\"\236\001\n\025Re" +
+      "solvePaymentRequest\022!\n\014workspace_id\030\n \001(" +
+      "\tR\013workspaceId\022\035\n\npayment_id\030\024 \001(\tR\tpaym" +
+      "entId\022\'\n\017idempotency_key\030\036 \001(\tR\016idempote" +
+      "ncyKey\022\032\n\010decision\030( \001(\tR\010decision\"m\n\026Re" +
+      "solvePaymentResponse\022-\n\007payment\030\n \001(\0132\023." +
+      "billing.v1.PaymentR\007payment\022$\n\004bill\030\024 \001(" +
+      "\0132\020.billing.v1.BillR\004bill\"Q\n\023ListPayment" +
+      "sRequest\022!\n\014workspace_id\030\n \001(\tR\013workspac" +
+      "eId\022\027\n\007bill_id\030\024 \001(\tR\006billId\"G\n\024ListPaym" +
+      "entsResponse\022/\n\010payments\030\n \003(\0132\023.billing" +
+      ".v1.PaymentR\010payments\"\301\003\n\021AdjustBillRequ" +
+      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027" +
+      "\n\007bill_id\030\024 \001(\tR\006billId\022)\n\020expected_vers" +
       "ion\030\036 \001(\003R\017expectedVersion\022\'\n\017idempotenc" +
       "y_key\030( \001(\tR\016idempotencyKey\022\026\n\006reason\0302 " +
-      "\001(\tR\006reason\"y\n\031ReverseAdjustmentResponse" +
-      "\022$\n\004bill\030\n \001(\0132\020.billing.v1.BillR\004bill\0226" +
-      "\n\nadjustment\030\024 \001(\0132\026.billing.v1.Adjustme" +
-      "ntR\nadjustment\"T\n\026ListAdjustmentsRequest" +
-      "\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027\n\007b" +
-      "ill_id\030\024 \001(\tR\006billId\"S\n\027ListAdjustmentsR" +
-      "esponse\0228\n\013adjustments\030\n \003(\0132\026.billing.v" +
-      "1.AdjustmentR\013adjustments\"r\n\034ListPayment" +
-      "OperationsRequest\022!\n\014workspace_id\030\n \001(\tR" +
-      "\013workspaceId\022\026\n\006status\030\024 \001(\tR\006status\022\027\n\007" +
-      "bill_id\030\036 \001(\tR\006billId\"]\n\035ListPaymentOper" +
-      "ationsResponse\022<\n\noperations\030\n \003(\0132\034.bil" +
-      "ling.v1.PaymentOperationR\noperations\"7\n\022" +
-      "ListReviewsRequest\022!\n\014workspace_id\030\n \001(\t" +
-      "R\013workspaceId\"\235\001\n\nReviewItem\022$\n\004bill\030\n \001" +
-      "(\0132\020.billing.v1.BillR\004bill\022-\n\007payment\030\024 " +
-      "\001(\0132\023.billing.v1.PaymentR\007payment\022:\n\tope" +
-      "ration\030\036 \001(\0132\034.billing.v1.PaymentOperati" +
-      "onR\toperation\"C\n\023ListReviewsResponse\022,\n\005" +
-      "items\030\n \003(\0132\026.billing.v1.ReviewItemR\005ite" +
-      "ms\"Q\n\024ListTemplatesRequest\022!\n\014workspace_" +
-      "id\030\n \001(\tR\013workspaceId\022\026\n\006status\030\024 \001(\tR\006s" +
-      "tatus\"K\n\025ListTemplatesResponse\0222\n\ttempla" +
-      "tes\030\n \003(\0132\024.billing.v1.TemplateR\ttemplat" +
-      "es\"X\n\022GetTemplateRequest\022!\n\014workspace_id" +
-      "\030\n \001(\tR\013workspaceId\022\037\n\013template_id\030\024 \001(\t" +
-      "R\ntemplateId\"G\n\023GetTemplateResponse\0220\n\010t" +
-      "emplate\030\n \001(\0132\024.billing.v1.TemplateR\010tem" +
-      "plate\"\207\005\n\025CreateTemplateRequest\022!\n\014works" +
-      "pace_id\030\n \001(\tR\013workspaceId\022\'\n\017idempotenc" +
-      "y_key\030\024 \001(\tR\016idempotencyKey\022\034\n\tdirection" +
-      "\030\036 \001(\tR\tdirection\022\022\n\004name\030( \001(\tR\004name\022\022\n" +
-      "\004note\0302 \001(\tR\004note\022.\n\023finance_category_id" +
-      "\030< \001(\tR\021financeCategoryId\022\"\n\014counterpart" +
-      "y\030F \001(\tR\014counterparty\022\036\n\nvisibility\030P \001(" +
-      "\tR\nvisibility\022\037\n\013assignee_id\030Z \001(\tR\nassi" +
-      "gneeId\022,\n\022default_account_id\030d \001(\tR\020defa" +
-      "ultAccountId\022\032\n\010currency\030n \001(\tR\010currency" +
-      "\022!\n\014amount_minor\030x \001(\003R\013amountMinor\022@\n\020d" +
-      "efault_discount\030\202\001 \001(\0132\024.billing.v1.Disc" +
-      "ountR\017defaultDiscount\0227\n\nrecurrence\030\214\001 \001" +
-      "(\0132\026.billing.v1.RecurrenceR\nrecurrence\022\032" +
-      "\n\010start_on\030\226\001 \001(\tR\007startOn\022\026\n\006end_on\030\240\001 " +
-      "\001(\tR\005endOn\022+\n\005items\030\252\001 \003(\0132\024.billing.v1." +
-      "LineItemR\005items\"f\n\026CreateTemplateRespons" +
-      "e\0220\n\010template\030\n \001(\0132\024.billing.v1.Templat" +
-      "eR\010template\022\032\n\010replayed\030\024 \001(\010R\010replayed\"" +
-      "\334\006\n\025UpdateTemplateRequest\022!\n\014workspace_i" +
-      "d\030\n \001(\tR\013workspaceId\022\037\n\013template_id\030\024 \001(" +
-      "\tR\ntemplateId\022)\n\020expected_version\030\036 \001(\003R" +
-      "\017expectedVersion\022\'\n\017idempotency_key\030( \001(" +
-      "\tR\016idempotencyKey\022\022\n\004name\0302 \001(\tR\004name\022\022\n" +
-      "\004note\030< \001(\tR\004note\022.\n\023finance_category_id" +
-      "\030F \001(\tR\021financeCategoryId\022\"\n\014counterpart" +
-      "y\030P \001(\tR\014counterparty\022\037\n\013assignee_id\030Z \001" +
-      "(\tR\nassigneeId\022,\n\022default_account_id\030d \001" +
-      "(\tR\020defaultAccountId\022!\n\014amount_minor\030n \001" +
-      "(\003R\013amountMinor\022?\n\020default_discount\030x \001(" +
-      "\0132\024.billing.v1.DiscountR\017defaultDiscount" +
-      "\0227\n\nrecurrence\030\202\001 \001(\0132\026.billing.v1.Recur" +
-      "renceR\nrecurrence\022\026\n\006end_on\030\214\001 \001(\tR\005endO" +
-      "n\022!\n\014clear_end_on\030\226\001 \001(\010R\nclearEndOn\0225\n\026" +
-      "unset_default_discount\030\240\001 \001(\010R\024unsetDefa" +
-      "ultDiscount\022,\n\021regenerate_future\030\252\001 \001(\010R" +
-      "\020regenerateFuture\0225\n\026reprice_open_instan" +
-      "ces\030\264\001 \001(\010R\024repriceOpenInstances\022\031\n\007prev" +
-      "iew\030\276\001 \001(\010R\007preview\022+\n\005items\030\310\001 \003(\0132\024.bi" +
-      "lling.v1.LineItemR\005items\022$\n\rreplace_item" +
-      "s\030\322\001 \001(\010R\014replaceItems\"\332\001\n\rRepriceResult" +
-      "\022\027\n\007bill_id\030\n \001(\tR\006billId\022\033\n\tperiod_on\030\024" +
-      " \001(\tR\010periodOn\022\030\n\007applied\030\036 \001(\010R\007applied" +
-      "\022%\n\016skipped_reason\030( \001(\tR\rskippedReason\022" +
-      "(\n\020old_amount_minor\0302 \001(\003R\016oldAmountMino" +
-      "r\022(\n\020new_amount_minor\030< \001(\003R\016newAmountMi" +
-      "nor\"\252\001\n\026UpdateTemplateResponse\0220\n\010templa" +
-      "te\030\n \001(\0132\024.billing.v1.TemplateR\010template" +
-      "\0223\n\007reprice\030\024 \003(\0132\031.billing.v1.RepriceRe" +
-      "sultR\007reprice\022)\n\020cancelled_future\030\036 \001(\005R" +
-      "\017cancelledFuture\"\256\001\n\024PauseTemplateReques" +
-      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\037\n\013" +
-      "template_id\030\024 \001(\tR\ntemplateId\022)\n\020expecte" +
-      "d_version\030\036 \001(\003R\017expectedVersion\022\'\n\017idem" +
-      "potency_key\030( \001(\tR\016idempotencyKey\"I\n\025Pau" +
-      "seTemplateResponse\0220\n\010template\030\n \001(\0132\024.b" +
-      "illing.v1.TemplateR\010template\"\257\001\n\025ResumeT" +
-      "emplateRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
-      "rkspaceId\022\037\n\013template_id\030\024 \001(\tR\ntemplate" +
-      "Id\022)\n\020expected_version\030\036 \001(\003R\017expectedVe" +
-      "rsion\022\'\n\017idempotency_key\030( \001(\tR\016idempote" +
-      "ncyKey\"J\n\026ResumeTemplateResponse\0220\n\010temp" +
+      "\001(\tR\006reason\0224\n\026replaces_adjustment_id\030< " +
+      "\001(\tR\024replacesAdjustmentId\0226\n\nset_amount\030" +
+      "F \001(\0132\025.billing.v1.SetAmountH\000R\tsetAmoun" +
+      "t\022H\n\020discount_percent\030P \001(\0132\033.billing.v1" +
+      ".DiscountPercentH\000R\017discountPercent\022B\n\016d" +
+      "iscount_fixed\030Z \001(\0132\031.billing.v1.Discoun" +
+      "tFixedH\000R\rdiscountFixedB\010\n\006change\"^\n\tSet" +
+      "Amount\022\'\n\017adjustment_type\030\n \001(\tR\016adjustm" +
+      "entType\022(\n\020new_amount_minor\030\024 \001(\003R\016newAm" +
+      "ountMinor\"0\n\017DiscountPercent\022\035\n\npercent_" +
+      "bp\030\n \001(\003R\tpercentBp\"2\n\rDiscountFixed\022!\n\014" +
+      "amount_minor\030\n \001(\003R\013amountMinor\"\216\001\n\022Adju" +
+      "stBillResponse\022$\n\004bill\030\n \001(\0132\020.billing.v" +
+      "1.BillR\004bill\0226\n\nadjustment\030\024 \001(\0132\026.billi" +
+      "ng.v1.AdjustmentR\nadjustment\022\032\n\010replayed" +
+      "\030\036 \001(\010R\010replayed\"\316\001\n\030ReverseAdjustmentRe" +
+      "quest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId" +
+      "\022#\n\radjustment_id\030\024 \001(\tR\014adjustmentId\022)\n" +
+      "\020expected_version\030\036 \001(\003R\017expectedVersion" +
+      "\022\'\n\017idempotency_key\030( \001(\tR\016idempotencyKe" +
+      "y\022\026\n\006reason\0302 \001(\tR\006reason\"y\n\031ReverseAdju" +
+      "stmentResponse\022$\n\004bill\030\n \001(\0132\020.billing.v" +
+      "1.BillR\004bill\0226\n\nadjustment\030\024 \001(\0132\026.billi" +
+      "ng.v1.AdjustmentR\nadjustment\"T\n\026ListAdju" +
+      "stmentsRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
+      "rkspaceId\022\027\n\007bill_id\030\024 \001(\tR\006billId\"S\n\027Li" +
+      "stAdjustmentsResponse\0228\n\013adjustments\030\n \003" +
+      "(\0132\026.billing.v1.AdjustmentR\013adjustments\"" +
+      "r\n\034ListPaymentOperationsRequest\022!\n\014works" +
+      "pace_id\030\n \001(\tR\013workspaceId\022\026\n\006status\030\024 \001" +
+      "(\tR\006status\022\027\n\007bill_id\030\036 \001(\tR\006billId\"]\n\035L" +
+      "istPaymentOperationsResponse\022<\n\noperatio" +
+      "ns\030\n \003(\0132\034.billing.v1.PaymentOperationR\n" +
+      "operations\"7\n\022ListReviewsRequest\022!\n\014work" +
+      "space_id\030\n \001(\tR\013workspaceId\"\235\001\n\nReviewIt" +
+      "em\022$\n\004bill\030\n \001(\0132\020.billing.v1.BillR\004bill" +
+      "\022-\n\007payment\030\024 \001(\0132\023.billing.v1.PaymentR\007" +
+      "payment\022:\n\toperation\030\036 \001(\0132\034.billing.v1." +
+      "PaymentOperationR\toperation\"C\n\023ListRevie" +
+      "wsResponse\022,\n\005items\030\n \003(\0132\026.billing.v1.R" +
+      "eviewItemR\005items\"Q\n\024ListTemplatesRequest" +
+      "\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\026\n\006s" +
+      "tatus\030\024 \001(\tR\006status\"K\n\025ListTemplatesResp" +
+      "onse\0222\n\ttemplates\030\n \003(\0132\024.billing.v1.Tem" +
+      "plateR\ttemplates\"X\n\022GetTemplateRequest\022!" +
+      "\n\014workspace_id\030\n \001(\tR\013workspaceId\022\037\n\013tem" +
+      "plate_id\030\024 \001(\tR\ntemplateId\"G\n\023GetTemplat" +
+      "eResponse\0220\n\010template\030\n \001(\0132\024.billing.v1" +
+      ".TemplateR\010template\"\207\005\n\025CreateTemplateRe" +
+      "quest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId" +
+      "\022\'\n\017idempotency_key\030\024 \001(\tR\016idempotencyKe" +
+      "y\022\034\n\tdirection\030\036 \001(\tR\tdirection\022\022\n\004name\030" +
+      "( \001(\tR\004name\022\022\n\004note\0302 \001(\tR\004note\022.\n\023finan" +
+      "ce_category_id\030< \001(\tR\021financeCategoryId\022" +
+      "\"\n\014counterparty\030F \001(\tR\014counterparty\022\036\n\nv" +
+      "isibility\030P \001(\tR\nvisibility\022\037\n\013assignee_" +
+      "id\030Z \001(\tR\nassigneeId\022,\n\022default_account_" +
+      "id\030d \001(\tR\020defaultAccountId\022\032\n\010currency\030n" +
+      " \001(\tR\010currency\022!\n\014amount_minor\030x \001(\003R\013am" +
+      "ountMinor\022@\n\020default_discount\030\202\001 \001(\0132\024.b" +
+      "illing.v1.DiscountR\017defaultDiscount\0227\n\nr" +
+      "ecurrence\030\214\001 \001(\0132\026.billing.v1.Recurrence" +
+      "R\nrecurrence\022\032\n\010start_on\030\226\001 \001(\tR\007startOn" +
+      "\022\026\n\006end_on\030\240\001 \001(\tR\005endOn\022+\n\005items\030\252\001 \003(\013" +
+      "2\024.billing.v1.LineItemR\005items\"f\n\026CreateT" +
+      "emplateResponse\0220\n\010template\030\n \001(\0132\024.bill" +
+      "ing.v1.TemplateR\010template\022\032\n\010replayed\030\024 " +
+      "\001(\010R\010replayed\"\334\006\n\025UpdateTemplateRequest\022" +
+      "!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\037\n\013te" +
+      "mplate_id\030\024 \001(\tR\ntemplateId\022)\n\020expected_" +
+      "version\030\036 \001(\003R\017expectedVersion\022\'\n\017idempo" +
+      "tency_key\030( \001(\tR\016idempotencyKey\022\022\n\004name\030" +
+      "2 \001(\tR\004name\022\022\n\004note\030< \001(\tR\004note\022.\n\023finan" +
+      "ce_category_id\030F \001(\tR\021financeCategoryId\022" +
+      "\"\n\014counterparty\030P \001(\tR\014counterparty\022\037\n\013a" +
+      "ssignee_id\030Z \001(\tR\nassigneeId\022,\n\022default_" +
+      "account_id\030d \001(\tR\020defaultAccountId\022!\n\014am" +
+      "ount_minor\030n \001(\003R\013amountMinor\022?\n\020default" +
+      "_discount\030x \001(\0132\024.billing.v1.DiscountR\017d" +
+      "efaultDiscount\0227\n\nrecurrence\030\202\001 \001(\0132\026.bi" +
+      "lling.v1.RecurrenceR\nrecurrence\022\026\n\006end_o" +
+      "n\030\214\001 \001(\tR\005endOn\022!\n\014clear_end_on\030\226\001 \001(\010R\n" +
+      "clearEndOn\0225\n\026unset_default_discount\030\240\001 " +
+      "\001(\010R\024unsetDefaultDiscount\022,\n\021regenerate_" +
+      "future\030\252\001 \001(\010R\020regenerateFuture\0225\n\026repri" +
+      "ce_open_instances\030\264\001 \001(\010R\024repriceOpenIns" +
+      "tances\022\031\n\007preview\030\276\001 \001(\010R\007preview\022+\n\005ite" +
+      "ms\030\310\001 \003(\0132\024.billing.v1.LineItemR\005items\022$" +
+      "\n\rreplace_items\030\322\001 \001(\010R\014replaceItems\"\332\001\n" +
+      "\rRepriceResult\022\027\n\007bill_id\030\n \001(\tR\006billId\022" +
+      "\033\n\tperiod_on\030\024 \001(\tR\010periodOn\022\030\n\007applied\030" +
+      "\036 \001(\010R\007applied\022%\n\016skipped_reason\030( \001(\tR\r" +
+      "skippedReason\022(\n\020old_amount_minor\0302 \001(\003R" +
+      "\016oldAmountMinor\022(\n\020new_amount_minor\030< \001(" +
+      "\003R\016newAmountMinor\"\252\001\n\026UpdateTemplateResp" +
+      "onse\0220\n\010template\030\n \001(\0132\024.billing.v1.Temp" +
+      "lateR\010template\0223\n\007reprice\030\024 \003(\0132\031.billin" +
+      "g.v1.RepriceResultR\007reprice\022)\n\020cancelled" +
+      "_future\030\036 \001(\005R\017cancelledFuture\"\256\001\n\024Pause" +
+      "TemplateRequest\022!\n\014workspace_id\030\n \001(\tR\013w" +
+      "orkspaceId\022\037\n\013template_id\030\024 \001(\tR\ntemplat" +
+      "eId\022)\n\020expected_version\030\036 \001(\003R\017expectedV" +
+      "ersion\022\'\n\017idempotency_key\030( \001(\tR\016idempot" +
+      "encyKey\"I\n\025PauseTemplateResponse\0220\n\010temp" +
       "late\030\n \001(\0132\024.billing.v1.TemplateR\010templa" +
-      "te\"\254\001\n\022EndTemplateRequest\022!\n\014workspace_i" +
-      "d\030\n \001(\tR\013workspaceId\022\037\n\013template_id\030\024 \001(" +
-      "\tR\ntemplateId\022)\n\020expected_version\030\036 \001(\003R" +
-      "\017expectedVersion\022\'\n\017idempotency_key\030( \001(" +
-      "\tR\016idempotencyKey\"G\n\023EndTemplateResponse" +
-      "\0220\n\010template\030\n \001(\0132\024.billing.v1.Template" +
-      "R\010template\"\330\001\n\034TransferTemplateOwnerRequ" +
-      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\037" +
-      "\n\013template_id\030\024 \001(\tR\ntemplateId\022)\n\020expec" +
-      "ted_version\030\036 \001(\003R\017expectedVersion\022\'\n\017id" +
-      "empotency_key\030( \001(\tR\016idempotencyKey\022 \n\014n" +
-      "ew_owner_id\0302 \001(\tR\nnewOwnerId\"Q\n\035Transfe" +
-      "rTemplateOwnerResponse\0220\n\010template\030\n \001(\013" +
-      "2\024.billing.v1.TemplateR\010template\"\325\001\n\nSid" +
-      "eTotals\022\032\n\010currency\030\n \001(\tR\010currency\022\037\n\013t" +
-      "otal_minor\030\024 \001(\003R\ntotalMinor\022\035\n\npaid_min" +
-      "or\030\036 \001(\003R\tpaidMinor\022\'\n\017remaining_minor\030(" +
-      " \001(\003R\016remainingMinor\022#\n\roverdue_minor\0302 " +
-      "\001(\003R\014overdueMinor\022\035\n\nbill_count\030< \001(\003R\tb" +
-      "illCount\"M\n\022GetOverviewRequest\022!\n\014worksp" +
-      "ace_id\030\n \001(\tR\013workspaceId\022\024\n\005month\030\024 \001(\t" +
-      "R\005month\"\215\002\n\023GetOverviewResponse\022\024\n\005month" +
-      "\030\n \001(\tR\005month\0220\n\007payable\030\024 \003(\0132\026.billing" +
-      ".v1.SideTotalsR\007payable\0226\n\nreceivable\030\036 " +
-      "\003(\0132\026.billing.v1.SideTotalsR\nreceivable\022" +
-      ",\n\010upcoming\030( \003(\0132\020.billing.v1.BillR\010upc" +
-      "oming\0222\n\025needs_attention_count\0302 \001(\003R\023ne" +
-      "edsAttentionCount\022\024\n\005today\030< \001(\tR\005today\"" +
-      "N\n\023ListActivityRequest\022!\n\014workspace_id\030\n" +
-      " \001(\tR\013workspaceId\022\024\n\005limit\030\024 \001(\005R\005limit\"" +
-      "\324\001\n\014ActivityItem\022\016\n\002id\030\n \001(\tR\002id\022\027\n\007bill" +
-      "_id\030\024 \001(\tR\006billId\022\033\n\tbill_name\030\036 \001(\tR\010bi" +
-      "llName\022\031\n\010actor_id\030( \001(\tR\007actorId\022\026\n\006act" +
-      "ion\0302 \001(\tR\006action\022*\n\002at\030< \001(\0132\032.google.p" +
-      "rotobuf.TimestampR\002at\022\037\n\013detail_json\030F \001" +
-      "(\tR\ndetailJson\"F\n\024ListActivityResponse\022." +
-      "\n\005items\030\n \003(\0132\030.billing.v1.ActivityItemR" +
-      "\005items\"n\n\020GetReportRequest\022!\n\014workspace_" +
-      "id\030\n \001(\tR\013workspaceId\022\024\n\005month\030\024 \001(\tR\005mo" +
-      "nth\022!\n\014trend_months\030\036 \001(\005R\013trendMonths\"\271" +
-      "\001\n\rCategoryTotal\022.\n\023finance_category_id\030" +
-      "\n \001(\tR\021financeCategoryId\022\034\n\tdirection\030\024 " +
-      "\001(\tR\tdirection\022\032\n\010currency\030\036 \001(\tR\010curren" +
-      "cy\022\037\n\013total_minor\030( \001(\003R\ntotalMinor\022\035\n\np" +
-      "aid_minor\0302 \001(\003R\tpaidMinor\"\234\001\n\nTrendPoin" +
-      "t\022\024\n\005month\030\n \001(\tR\005month\022\034\n\tdirection\030\024 \001" +
-      "(\tR\tdirection\022\032\n\010currency\030\036 \001(\tR\010currenc" +
-      "y\022\037\n\013total_minor\030( \001(\003R\ntotalMinor\022\035\n\npa" +
-      "id_minor\0302 \001(\003R\tpaidMinor\"\240\001\n\013MemberTota" +
-      "l\022\027\n\007user_id\030\n \001(\tR\006userId\022\034\n\tdirection\030" +
-      "\024 \001(\tR\tdirection\022\032\n\010currency\030\036 \001(\tR\010curr" +
-      "ency\022\037\n\013total_minor\030( \001(\003R\ntotalMinor\022\035\n" +
-      "\npaid_minor\0302 \001(\003R\tpaidMinor\"z\n\tKindTota" +
-      "l\022\022\n\004kind\030\n \001(\tR\004kind\022\034\n\tdirection\030\024 \001(\t" +
-      "R\tdirection\022\032\n\010currency\030\036 \001(\tR\010currency\022" +
-      "\037\n\013total_minor\030( \001(\003R\ntotalMinor\"p\n\rDisc" +
-      "ountTotal\022\034\n\tdirection\030\n \001(\tR\tdirection\022" +
-      "\032\n\010currency\030\024 \001(\tR\010currency\022%\n\016discount_" +
-      "minor\030\036 \001(\003R\rdiscountMinor\"\234\003\n\021GetReport" +
-      "Response\022\024\n\005month\030\n \001(\tR\005month\0220\n\007payabl" +
-      "e\030\024 \003(\0132\026.billing.v1.SideTotalsR\007payable" +
-      "\0226\n\nreceivable\030\036 \003(\0132\026.billing.v1.SideTo" +
-      "talsR\nreceivable\022:\n\013by_category\030( \003(\0132\031." +
-      "billing.v1.CategoryTotalR\nbyCategory\022.\n\007" +
-      "by_kind\0302 \003(\0132\025.billing.v1.KindTotalR\006by" +
-      "Kind\022,\n\005trend\030< \003(\0132\026.billing.v1.TrendPo" +
-      "intR\005trend\0224\n\tby_member\030F \003(\0132\027.billing." +
-      "v1.MemberTotalR\010byMember\0227\n\tdiscounts\030P " +
-      "\003(\0132\031.billing.v1.DiscountTotalR\tdiscount" +
-      "s\"`\n\024NotificationSettings\022\020\n\003due\030\n \001(\010R\003" +
-      "due\022\036\n\nassignment\030\024 \001(\010R\nassignment\022\026\n\006r" +
-      "eview\030\036 \001(\010R\006review\"n\n\010Settings\022\032\n\010timez" +
-      "one\030\n \001(\tR\010timezone\022F\n\rnotifications\030\024 \001" +
-      "(\0132 .billing.v1.NotificationSettingsR\rno" +
-      "tifications\"7\n\022GetSettingsRequest\022!\n\014wor",
-      "kspace_id\030\n \001(\tR\013workspaceId\"G\n\023GetSetti" +
-      "ngsResponse\0220\n\010settings\030\n \001(\0132\024.billing." +
-      "v1.SettingsR\010settings\"\236\001\n\025UpdateSettings" +
+      "te\"\257\001\n\025ResumeTemplateRequest\022!\n\014workspac" +
+      "e_id\030\n \001(\tR\013workspaceId\022\037\n\013template_id\030\024" +
+      " \001(\tR\ntemplateId\022)\n\020expected_version\030\036 \001" +
+      "(\003R\017expectedVersion\022\'\n\017idempotency_key\030(" +
+      " \001(\tR\016idempotencyKey\"J\n\026ResumeTemplateRe" +
+      "sponse\0220\n\010template\030\n \001(\0132\024.billing.v1.Te" +
+      "mplateR\010template\"\254\001\n\022EndTemplateRequest\022" +
+      "!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\037\n\013te" +
+      "mplate_id\030\024 \001(\tR\ntemplateId\022)\n\020expected_" +
+      "version\030\036 \001(\003R\017expectedVersion\022\'\n\017idempo" +
+      "tency_key\030( \001(\tR\016idempotencyKey\"G\n\023EndTe" +
+      "mplateResponse\0220\n\010template\030\n \001(\0132\024.billi" +
+      "ng.v1.TemplateR\010template\"\330\001\n\034TransferTem" +
+      "plateOwnerRequest\022!\n\014workspace_id\030\n \001(\tR" +
+      "\013workspaceId\022\037\n\013template_id\030\024 \001(\tR\ntempl" +
+      "ateId\022)\n\020expected_version\030\036 \001(\003R\017expecte" +
+      "dVersion\022\'\n\017idempotency_key\030( \001(\tR\016idemp" +
+      "otencyKey\022 \n\014new_owner_id\0302 \001(\tR\nnewOwne" +
+      "rId\"Q\n\035TransferTemplateOwnerResponse\0220\n\010" +
+      "template\030\n \001(\0132\024.billing.v1.TemplateR\010te" +
+      "mplate\"\325\001\n\nSideTotals\022\032\n\010currency\030\n \001(\tR" +
+      "\010currency\022\037\n\013total_minor\030\024 \001(\003R\ntotalMin" +
+      "or\022\035\n\npaid_minor\030\036 \001(\003R\tpaidMinor\022\'\n\017rem" +
+      "aining_minor\030( \001(\003R\016remainingMinor\022#\n\rov" +
+      "erdue_minor\0302 \001(\003R\014overdueMinor\022\035\n\nbill_" +
+      "count\030< \001(\003R\tbillCount\"M\n\022GetOverviewReq" +
+      "uest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022" +
+      "\024\n\005month\030\024 \001(\tR\005month\"\215\002\n\023GetOverviewRes" +
+      "ponse\022\024\n\005month\030\n \001(\tR\005month\0220\n\007payable\030\024" +
+      " \003(\0132\026.billing.v1.SideTotalsR\007payable\0226\n" +
+      "\nreceivable\030\036 \003(\0132\026.billing.v1.SideTotal" +
+      "sR\nreceivable\022,\n\010upcoming\030( \003(\0132\020.billin" +
+      "g.v1.BillR\010upcoming\0222\n\025needs_attention_c" +
+      "ount\0302 \001(\003R\023needsAttentionCount\022\024\n\005today" +
+      "\030< \001(\tR\005today\"N\n\023ListActivityRequest\022!\n\014" +
+      "workspace_id\030\n \001(\tR\013workspaceId\022\024\n\005limit" +
+      "\030\024 \001(\005R\005limit\"\324\001\n\014ActivityItem\022\016\n\002id\030\n \001" +
+      "(\tR\002id\022\027\n\007bill_id\030\024 \001(\tR\006billId\022\033\n\tbill_" +
+      "name\030\036 \001(\tR\010billName\022\031\n\010actor_id\030( \001(\tR\007" +
+      "actorId\022\026\n\006action\0302 \001(\tR\006action\022*\n\002at\030< " +
+      "\001(\0132\032.google.protobuf.TimestampR\002at\022\037\n\013d" +
+      "etail_json\030F \001(\tR\ndetailJson\"F\n\024ListActi" +
+      "vityResponse\022.\n\005items\030\n \003(\0132\030.billing.v1" +
+      ".ActivityItemR\005items\"n\n\020GetReportRequest" +
+      "\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\024\n\005m" +
+      "onth\030\024 \001(\tR\005month\022!\n\014trend_months\030\036 \001(\005R" +
+      "\013trendMonths\"\271\001\n\rCategoryTotal\022.\n\023financ" +
+      "e_category_id\030\n \001(\tR\021financeCategoryId\022\034" +
+      "\n\tdirection\030\024 \001(\tR\tdirection\022\032\n\010currency" +
+      "\030\036 \001(\tR\010currency\022\037\n\013total_minor\030( \001(\003R\nt" +
+      "otalMinor\022\035\n\npaid_minor\0302 \001(\003R\tpaidMinor" +
+      "\"\234\001\n\nTrendPoint\022\024\n\005month\030\n \001(\tR\005month\022\034\n" +
+      "\tdirection\030\024 \001(\tR\tdirection\022\032\n\010currency\030" +
+      "\036 \001(\tR\010currency\022\037\n\013total_minor\030( \001(\003R\nto" +
+      "talMinor\022\035\n\npaid_minor\0302 \001(\003R\tpaidMinor\"" +
+      "\240\001\n\013MemberTotal\022\027\n\007user_id\030\n \001(\tR\006userId" +
+      "\022\034\n\tdirection\030\024 \001(\tR\tdirection\022\032\n\010curren" +
+      "cy\030\036 \001(\tR\010currency\022\037\n\013total_minor\030( \001(\003R" +
+      "\ntotalMinor\022\035\n\npaid_minor\0302 \001(\003R\tpaidMin" +
+      "or\"z\n\tKindTotal\022\022\n\004kind\030\n \001(\tR\004kind\022\034\n\td" +
+      "irection\030\024 \001(\tR\tdirection\022\032\n\010currency\030\036 " +
+      "\001(\tR\010currency\022\037\n\013total_minor\030( \001(\003R\ntota" +
+      "lMinor\"p\n\rDiscountTotal\022\034\n\tdirection\030\n \001" +
+      "(\tR\tdirection\022\032\n\010currency\030\024 \001(\tR\010currenc" +
+      "y\022%\n\016discount_minor\030\036 \001(\003R\rdiscountMinor" +
+      "\"\234\003\n\021GetReportResponse\022\024\n\005month\030\n \001(\tR\005m" +
+      "onth\0220\n\007payable\030\024 \003(\0132\026.billing.v1.SideT" +
+      "otalsR\007payable\0226\n\nreceivable\030\036 \003(\0132\026.bil" +
+      "ling.v1.SideTotalsR\nreceivable\022:\n\013by_cat" +
+      "egory\030( \003(\0132\031.billing.v1.CategoryTotalR\n" +
+      "byCategory\022.\n\007by_kind\0302 \003(\0132\025.billing.v1" +
+      ".KindTotalR\006byKind\022,\n\005trend\030< \003(\0132\026.bill" +
+      "ing.v1.TrendPointR\005trend\0224\n\tby_member\030F " +
+      "\003(\0132\027.billing.v1.MemberTotalR\010byMember\0227" +
+      "\n\tdiscounts\030P \003(\0132\031.billing.v1.DiscountT" +
+      "otalR\tdiscounts\"`\n\024NotificationSettings\022" +
+      "\020\n\003due\030\n \001(\010R\003due\022\036\n\nassignment\030\024 \001(\010R\na" +
+      "ssignment\022\026\n\006review\030\036 \001(\010R\006review\"n\n\010Set" +
+      "tings\022\032\n\010timezone\030\n \001(\tR\010timezone\022F\n\rnot",
+      "ifications\030\024 \001(\0132 .billing.v1.Notificati" +
+      "onSettingsR\rnotifications\"7\n\022GetSettings" +
       "Request\022!\n\014workspace_id\030\n \001(\tR\013workspace" +
-      "Id\022\032\n\010timezone\030\024 \001(\tR\010timezone\022F\n\rnotifi" +
-      "cations\030\036 \001(\0132 .billing.v1.NotificationS" +
-      "ettingsR\rnotifications\"J\n\026UpdateSettings" +
-      "Response\0220\n\010settings\030\n \001(\0132\024.billing.v1." +
-      "SettingsR\010settings\"8\n\023StreamEventsReques" +
-      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\"b\n\024" +
-      "StreamEventsResponse\022\024\n\005ready\030\n \001(\010R\005rea" +
-      "dy\022\034\n\theartbeat\030\024 \001(\010R\theartbeat\022\026\n\006enti" +
-      "ty\030\036 \001(\tR\006entity2\377\033\n\016BillingService\022a\n\tL" +
-      "istBills\022\034.billing.v1.ListBillsRequest\032\035" +
-      ".billing.v1.ListBillsResponse\"\027\322\363\030\023R\021bil" +
-      "ling:bill:read\022[\n\007GetBill\022\032.billing.v1.G" +
-      "etBillRequest\032\033.billing.v1.GetBillRespon" +
-      "se\"\027\322\363\030\023R\021billing:bill:read\022e\n\nCreateBil" +
-      "l\022\035.billing.v1.CreateBillRequest\032\036.billi" +
-      "ng.v1.CreateBillResponse\"\030\322\363\030\024R\022billing:" +
-      "bill:write\022t\n\017UpdateBillItems\022\".billing." +
-      "v1.UpdateBillItemsRequest\032#.billing.v1.U" +
-      "pdateBillItemsResponse\"\030\322\363\030\024R\022billing:bi" +
-      "ll:write\022e\n\nUpdateBill\022\035.billing.v1.Upda" +
-      "teBillRequest\032\036.billing.v1.UpdateBillRes" +
-      "ponse\"\030\322\363\030\024R\022billing:bill:write\022_\n\010SkipB" +
-      "ill\022\033.billing.v1.SkipBillRequest\032\034.billi" +
-      "ng.v1.SkipBillResponse\"\030\322\363\030\024R\022billing:bi" +
-      "ll:write\022e\n\nCancelBill\022\035.billing.v1.Canc" +
-      "elBillRequest\032\036.billing.v1.CancelBillRes" +
-      "ponse\"\030\322\363\030\024R\022billing:bill:write\022z\n\021Trans" +
-      "ferBillOwner\022$.billing.v1.TransferBillOw" +
-      "nerRequest\032%.billing.v1.TransferBillOwne" +
-      "rResponse\"\030\322\363\030\024R\022billing:bill:write\022u\n\017C" +
-      "ountOwnedBills\022\".billing.v1.CountOwnedBi" +
-      "llsRequest\032#.billing.v1.CountOwnedBillsR" +
-      "esponse\"\031\322\363\030\025R\023billing:member:read\022n\n\rRe" +
-      "cordPayment\022 .billing.v1.RecordPaymentRe" +
-      "quest\032!.billing.v1.RecordPaymentResponse" +
-      "\"\030\322\363\030\024R\022billing:bill:write\022h\n\013VoidPaymen" +
-      "t\022\036.billing.v1.VoidPaymentRequest\032\037.bill" +
-      "ing.v1.VoidPaymentResponse\"\030\322\363\030\024R\022billin" +
-      "g:bill:write\022q\n\016ResolvePayment\022!.billing" +
-      ".v1.ResolvePaymentRequest\032\".billing.v1.R" +
-      "esolvePaymentResponse\"\030\322\363\030\024R\022billing:bil" +
-      "l:write\022j\n\014ListPayments\022\037.billing.v1.Lis" +
-      "tPaymentsRequest\032 .billing.v1.ListPaymen" +
-      "tsResponse\"\027\322\363\030\023R\021billing:bill:read\022e\n\nA" +
-      "djustBill\022\035.billing.v1.AdjustBillRequest" +
-      "\032\036.billing.v1.AdjustBillResponse\"\030\322\363\030\024R\022" +
-      "billing:bill:write\022z\n\021ReverseAdjustment\022" +
-      "$.billing.v1.ReverseAdjustmentRequest\032%." +
-      "billing.v1.ReverseAdjustmentResponse\"\030\322\363" +
-      "\030\024R\022billing:bill:write\022s\n\017ListAdjustment" +
-      "s\022\".billing.v1.ListAdjustmentsRequest\032#." +
-      "billing.v1.ListAdjustmentsResponse\"\027\322\363\030\023" +
-      "R\021billing:bill:read\022\205\001\n\025ListPaymentOpera" +
-      "tions\022(.billing.v1.ListPaymentOperations" +
-      "Request\032).billing.v1.ListPaymentOperatio" +
-      "nsResponse\"\027\322\363\030\023R\021billing:bill:read\022g\n\013L" +
-      "istReviews\022\036.billing.v1.ListReviewsReque" +
-      "st\032\037.billing.v1.ListReviewsResponse\"\027\322\363\030" +
-      "\023R\021billing:bill:read\022m\n\rListTemplates\022 ." +
-      "billing.v1.ListTemplatesRequest\032!.billin" +
-      "g.v1.ListTemplatesResponse\"\027\322\363\030\023R\021billin" +
-      "g:bill:read\022g\n\013GetTemplate\022\036.billing.v1." +
-      "GetTemplateRequest\032\037.billing.v1.GetTempl" +
-      "ateResponse\"\027\322\363\030\023R\021billing:bill:read\022u\n\016" +
-      "CreateTemplate\022!.billing.v1.CreateTempla" +
-      "teRequest\032\".billing.v1.CreateTemplateRes" +
-      "ponse\"\034\322\363\030\030R\026billing:template:write\022u\n\016U" +
-      "pdateTemplate\022!.billing.v1.UpdateTemplat" +
-      "eRequest\032\".billing.v1.UpdateTemplateResp" +
-      "onse\"\034\322\363\030\030R\026billing:template:write\022r\n\rPa" +
-      "useTemplate\022 .billing.v1.PauseTemplateRe" +
-      "quest\032!.billing.v1.PauseTemplateResponse" +
-      "\"\034\322\363\030\030R\026billing:template:write\022u\n\016Resume" +
-      "Template\022!.billing.v1.ResumeTemplateRequ" +
-      "est\032\".billing.v1.ResumeTemplateResponse\"" +
-      "\034\322\363\030\030R\026billing:template:write\022l\n\013EndTemp" +
-      "late\022\036.billing.v1.EndTemplateRequest\032\037.b" +
-      "illing.v1.EndTemplateResponse\"\034\322\363\030\030R\026bil" +
-      "ling:template:write\022\212\001\n\025TransferTemplate" +
-      "Owner\022(.billing.v1.TransferTemplateOwner" +
-      "Request\032).billing.v1.TransferTemplateOwn" +
-      "erResponse\"\034\322\363\030\030R\026billing:template:write" +
-      "\022g\n\013GetOverview\022\036.billing.v1.GetOverview" +
-      "Request\032\037.billing.v1.GetOverviewResponse" +
-      "\"\027\322\363\030\023R\021billing:bill:read\022j\n\014ListActivit" +
-      "y\022\037.billing.v1.ListActivityRequest\032 .bil" +
-      "ling.v1.ListActivityResponse\"\027\322\363\030\023R\021bill" +
-      "ing:bill:read\022a\n\tGetReport\022\034.billing.v1." +
-      "GetReportRequest\032\035.billing.v1.GetReportR" +
-      "esponse\"\027\322\363\030\023R\021billing:bill:read\022l\n\014Stre" +
-      "amEvents\022\037.billing.v1.StreamEventsReques" +
-      "t\032 .billing.v1.StreamEventsResponse\"\027\322\363\030" +
-      "\023R\021billing:bill:read0\001\022g\n\013GetSettings\022\036." +
-      "billing.v1.GetSettingsRequest\032\037.billing." +
-      "v1.GetSettingsResponse\"\027\322\363\030\023R\021billing:bi" +
-      "ll:read\022q\n\016UpdateSettings\022!.billing.v1.U" +
-      "pdateSettingsRequest\032\".billing.v1.Update" +
-      "SettingsResponse\"\030\322\363\030\024R\022billing:bill:wri" +
-      "teB1Z/github.com/huponx/protogen/billing" +
-      "/v1;billingv1b\006proto3"
+      "Id\"G\n\023GetSettingsResponse\0220\n\010settings\030\n " +
+      "\001(\0132\024.billing.v1.SettingsR\010settings\"\236\001\n\025" +
+      "UpdateSettingsRequest\022!\n\014workspace_id\030\n " +
+      "\001(\tR\013workspaceId\022\032\n\010timezone\030\024 \001(\tR\010time" +
+      "zone\022F\n\rnotifications\030\036 \001(\0132 .billing.v1" +
+      ".NotificationSettingsR\rnotifications\"J\n\026" +
+      "UpdateSettingsResponse\0220\n\010settings\030\n \001(\013" +
+      "2\024.billing.v1.SettingsR\010settings\"8\n\023Stre" +
+      "amEventsRequest\022!\n\014workspace_id\030\n \001(\tR\013w" +
+      "orkspaceId\"b\n\024StreamEventsResponse\022\024\n\005re" +
+      "ady\030\n \001(\010R\005ready\022\034\n\theartbeat\030\024 \001(\010R\thea" +
+      "rtbeat\022\026\n\006entity\030\036 \001(\tR\006entity2\204\035\n\016Billi" +
+      "ngService\022a\n\tListBills\022\034.billing.v1.List" +
+      "BillsRequest\032\035.billing.v1.ListBillsRespo" +
+      "nse\"\027\322\363\030\023R\021billing:bill:read\022[\n\007GetBill\022" +
+      "\032.billing.v1.GetBillRequest\032\033.billing.v1" +
+      ".GetBillResponse\"\027\322\363\030\023R\021billing:bill:rea" +
+      "d\022e\n\nCreateBill\022\035.billing.v1.CreateBillR" +
+      "equest\032\036.billing.v1.CreateBillResponse\"\030" +
+      "\322\363\030\024R\022billing:bill:write\022t\n\017UpdateBillIt" +
+      "ems\022\".billing.v1.UpdateBillItemsRequest\032" +
+      "#.billing.v1.UpdateBillItemsResponse\"\030\322\363" +
+      "\030\024R\022billing:bill:write\022e\n\nUpdateBill\022\035.b" +
+      "illing.v1.UpdateBillRequest\032\036.billing.v1" +
+      ".UpdateBillResponse\"\030\322\363\030\024R\022billing:bill:" +
+      "write\022_\n\010SkipBill\022\033.billing.v1.SkipBillR" +
+      "equest\032\034.billing.v1.SkipBillResponse\"\030\322\363" +
+      "\030\024R\022billing:bill:write\022e\n\nCancelBill\022\035.b" +
+      "illing.v1.CancelBillRequest\032\036.billing.v1" +
+      ".CancelBillResponse\"\030\322\363\030\024R\022billing:bill:" +
+      "write\022z\n\021TransferBillOwner\022$.billing.v1." +
+      "TransferBillOwnerRequest\032%.billing.v1.Tr" +
+      "ansferBillOwnerResponse\"\030\322\363\030\024R\022billing:b" +
+      "ill:write\022u\n\017CountOwnedBills\022\".billing.v" +
+      "1.CountOwnedBillsRequest\032#.billing.v1.Co" +
+      "untOwnedBillsResponse\"\031\322\363\030\025R\023billing:mem" +
+      "ber:read\022\202\001\n\022ResetWorkspaceData\022%.billin" +
+      "g.v1.ResetWorkspaceDataRequest\032&.billing" +
+      ".v1.ResetWorkspaceDataResponse\"\035\322\363\030\031R\027bi" +
+      "lling:workspace:reset\022n\n\rRecordPayment\022 " +
+      ".billing.v1.RecordPaymentRequest\032!.billi" +
+      "ng.v1.RecordPaymentResponse\"\030\322\363\030\024R\022billi" +
+      "ng:bill:write\022h\n\013VoidPayment\022\036.billing.v" +
+      "1.VoidPaymentRequest\032\037.billing.v1.VoidPa" +
+      "ymentResponse\"\030\322\363\030\024R\022billing:bill:write\022" +
+      "q\n\016ResolvePayment\022!.billing.v1.ResolvePa" +
+      "ymentRequest\032\".billing.v1.ResolvePayment" +
+      "Response\"\030\322\363\030\024R\022billing:bill:write\022j\n\014Li" +
+      "stPayments\022\037.billing.v1.ListPaymentsRequ" +
+      "est\032 .billing.v1.ListPaymentsResponse\"\027\322" +
+      "\363\030\023R\021billing:bill:read\022e\n\nAdjustBill\022\035.b" +
+      "illing.v1.AdjustBillRequest\032\036.billing.v1" +
+      ".AdjustBillResponse\"\030\322\363\030\024R\022billing:bill:" +
+      "write\022z\n\021ReverseAdjustment\022$.billing.v1." +
+      "ReverseAdjustmentRequest\032%.billing.v1.Re" +
+      "verseAdjustmentResponse\"\030\322\363\030\024R\022billing:b" +
+      "ill:write\022s\n\017ListAdjustments\022\".billing.v" +
+      "1.ListAdjustmentsRequest\032#.billing.v1.Li" +
+      "stAdjustmentsResponse\"\027\322\363\030\023R\021billing:bil" +
+      "l:read\022\205\001\n\025ListPaymentOperations\022(.billi" +
+      "ng.v1.ListPaymentOperationsRequest\032).bil" +
+      "ling.v1.ListPaymentOperationsResponse\"\027\322" +
+      "\363\030\023R\021billing:bill:read\022g\n\013ListReviews\022\036." +
+      "billing.v1.ListReviewsRequest\032\037.billing." +
+      "v1.ListReviewsResponse\"\027\322\363\030\023R\021billing:bi" +
+      "ll:read\022m\n\rListTemplates\022 .billing.v1.Li" +
+      "stTemplatesRequest\032!.billing.v1.ListTemp" +
+      "latesResponse\"\027\322\363\030\023R\021billing:bill:read\022g" +
+      "\n\013GetTemplate\022\036.billing.v1.GetTemplateRe" +
+      "quest\032\037.billing.v1.GetTemplateResponse\"\027" +
+      "\322\363\030\023R\021billing:bill:read\022u\n\016CreateTemplat" +
+      "e\022!.billing.v1.CreateTemplateRequest\032\".b" +
+      "illing.v1.CreateTemplateResponse\"\034\322\363\030\030R\026" +
+      "billing:template:write\022u\n\016UpdateTemplate" +
+      "\022!.billing.v1.UpdateTemplateRequest\032\".bi" +
+      "lling.v1.UpdateTemplateResponse\"\034\322\363\030\030R\026b" +
+      "illing:template:write\022r\n\rPauseTemplate\022 " +
+      ".billing.v1.PauseTemplateRequest\032!.billi" +
+      "ng.v1.PauseTemplateResponse\"\034\322\363\030\030R\026billi" +
+      "ng:template:write\022u\n\016ResumeTemplate\022!.bi" +
+      "lling.v1.ResumeTemplateRequest\032\".billing" +
+      ".v1.ResumeTemplateResponse\"\034\322\363\030\030R\026billin" +
+      "g:template:write\022l\n\013EndTemplate\022\036.billin" +
+      "g.v1.EndTemplateRequest\032\037.billing.v1.End" +
+      "TemplateResponse\"\034\322\363\030\030R\026billing:template" +
+      ":write\022\212\001\n\025TransferTemplateOwner\022(.billi" +
+      "ng.v1.TransferTemplateOwnerRequest\032).bil" +
+      "ling.v1.TransferTemplateOwnerResponse\"\034\322" +
+      "\363\030\030R\026billing:template:write\022g\n\013GetOvervi" +
+      "ew\022\036.billing.v1.GetOverviewRequest\032\037.bil" +
+      "ling.v1.GetOverviewResponse\"\027\322\363\030\023R\021billi" +
+      "ng:bill:read\022j\n\014ListActivity\022\037.billing.v" +
+      "1.ListActivityRequest\032 .billing.v1.ListA" +
+      "ctivityResponse\"\027\322\363\030\023R\021billing:bill:read" +
+      "\022a\n\tGetReport\022\034.billing.v1.GetReportRequ" +
+      "est\032\035.billing.v1.GetReportResponse\"\027\322\363\030\023" +
+      "R\021billing:bill:read\022l\n\014StreamEvents\022\037.bi" +
+      "lling.v1.StreamEventsRequest\032 .billing.v" +
+      "1.StreamEventsResponse\"\027\322\363\030\023R\021billing:bi" +
+      "ll:read0\001\022g\n\013GetSettings\022\036.billing.v1.Ge" +
+      "tSettingsRequest\032\037.billing.v1.GetSetting" +
+      "sResponse\"\027\322\363\030\023R\021billing:bill:read\022q\n\016Up" +
+      "dateSettings\022!.billing.v1.UpdateSettings" +
+      "Request\032\".billing.v1.UpdateSettingsRespo" +
+      "nse\"\030\322\363\030\024R\022billing:bill:writeB1Z/github." +
+      "com/huponx/protogen/billing/v1;billingv1" +
+      "b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -96865,362 +97746,374 @@ public final class Billing {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_CountOwnedBillsResponse_descriptor,
         new java.lang.String[] { "SharedBills", "SharedTemplates", });
-    internal_static_billing_v1_RecordPaymentRequest_descriptor =
+    internal_static_billing_v1_ResetWorkspaceDataRequest_descriptor =
       getDescriptor().getMessageTypes().get(27);
+    internal_static_billing_v1_ResetWorkspaceDataRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_billing_v1_ResetWorkspaceDataRequest_descriptor,
+        new java.lang.String[] { "WorkspaceId", });
+    internal_static_billing_v1_ResetWorkspaceDataResponse_descriptor =
+      getDescriptor().getMessageTypes().get(28);
+    internal_static_billing_v1_ResetWorkspaceDataResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_billing_v1_ResetWorkspaceDataResponse_descriptor,
+        new java.lang.String[] { });
+    internal_static_billing_v1_RecordPaymentRequest_descriptor =
+      getDescriptor().getMessageTypes().get(29);
     internal_static_billing_v1_RecordPaymentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_RecordPaymentRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "BillId", "IdempotencyKey", "AmountMinor", "PaidOn", "Method", "Reference", "AccountId", "Discount", "Note", });
     internal_static_billing_v1_RecordPaymentResponse_descriptor =
-      getDescriptor().getMessageTypes().get(28);
+      getDescriptor().getMessageTypes().get(30);
     internal_static_billing_v1_RecordPaymentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_RecordPaymentResponse_descriptor,
         new java.lang.String[] { "Operation", "Payment", "Bill", "Replayed", });
     internal_static_billing_v1_VoidPaymentRequest_descriptor =
-      getDescriptor().getMessageTypes().get(29);
+      getDescriptor().getMessageTypes().get(31);
     internal_static_billing_v1_VoidPaymentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_VoidPaymentRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PaymentId", "IdempotencyKey", "Reason", });
     internal_static_billing_v1_VoidPaymentResponse_descriptor =
-      getDescriptor().getMessageTypes().get(30);
+      getDescriptor().getMessageTypes().get(32);
     internal_static_billing_v1_VoidPaymentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_VoidPaymentResponse_descriptor,
         new java.lang.String[] { "Payment", "Bill", });
     internal_static_billing_v1_ResolvePaymentRequest_descriptor =
-      getDescriptor().getMessageTypes().get(31);
+      getDescriptor().getMessageTypes().get(33);
     internal_static_billing_v1_ResolvePaymentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ResolvePaymentRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PaymentId", "IdempotencyKey", "Decision", });
     internal_static_billing_v1_ResolvePaymentResponse_descriptor =
-      getDescriptor().getMessageTypes().get(32);
+      getDescriptor().getMessageTypes().get(34);
     internal_static_billing_v1_ResolvePaymentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ResolvePaymentResponse_descriptor,
         new java.lang.String[] { "Payment", "Bill", });
     internal_static_billing_v1_ListPaymentsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(33);
+      getDescriptor().getMessageTypes().get(35);
     internal_static_billing_v1_ListPaymentsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListPaymentsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "BillId", });
     internal_static_billing_v1_ListPaymentsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(34);
+      getDescriptor().getMessageTypes().get(36);
     internal_static_billing_v1_ListPaymentsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListPaymentsResponse_descriptor,
         new java.lang.String[] { "Payments", });
     internal_static_billing_v1_AdjustBillRequest_descriptor =
-      getDescriptor().getMessageTypes().get(35);
+      getDescriptor().getMessageTypes().get(37);
     internal_static_billing_v1_AdjustBillRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_AdjustBillRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "BillId", "ExpectedVersion", "IdempotencyKey", "Reason", "ReplacesAdjustmentId", "SetAmount", "DiscountPercent", "DiscountFixed", "Change", });
     internal_static_billing_v1_SetAmount_descriptor =
-      getDescriptor().getMessageTypes().get(36);
+      getDescriptor().getMessageTypes().get(38);
     internal_static_billing_v1_SetAmount_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_SetAmount_descriptor,
         new java.lang.String[] { "AdjustmentType", "NewAmountMinor", });
     internal_static_billing_v1_DiscountPercent_descriptor =
-      getDescriptor().getMessageTypes().get(37);
+      getDescriptor().getMessageTypes().get(39);
     internal_static_billing_v1_DiscountPercent_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_DiscountPercent_descriptor,
         new java.lang.String[] { "PercentBp", });
     internal_static_billing_v1_DiscountFixed_descriptor =
-      getDescriptor().getMessageTypes().get(38);
+      getDescriptor().getMessageTypes().get(40);
     internal_static_billing_v1_DiscountFixed_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_DiscountFixed_descriptor,
         new java.lang.String[] { "AmountMinor", });
     internal_static_billing_v1_AdjustBillResponse_descriptor =
-      getDescriptor().getMessageTypes().get(39);
+      getDescriptor().getMessageTypes().get(41);
     internal_static_billing_v1_AdjustBillResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_AdjustBillResponse_descriptor,
         new java.lang.String[] { "Bill", "Adjustment", "Replayed", });
     internal_static_billing_v1_ReverseAdjustmentRequest_descriptor =
-      getDescriptor().getMessageTypes().get(40);
+      getDescriptor().getMessageTypes().get(42);
     internal_static_billing_v1_ReverseAdjustmentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ReverseAdjustmentRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "AdjustmentId", "ExpectedVersion", "IdempotencyKey", "Reason", });
     internal_static_billing_v1_ReverseAdjustmentResponse_descriptor =
-      getDescriptor().getMessageTypes().get(41);
+      getDescriptor().getMessageTypes().get(43);
     internal_static_billing_v1_ReverseAdjustmentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ReverseAdjustmentResponse_descriptor,
         new java.lang.String[] { "Bill", "Adjustment", });
     internal_static_billing_v1_ListAdjustmentsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(42);
+      getDescriptor().getMessageTypes().get(44);
     internal_static_billing_v1_ListAdjustmentsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListAdjustmentsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "BillId", });
     internal_static_billing_v1_ListAdjustmentsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(43);
+      getDescriptor().getMessageTypes().get(45);
     internal_static_billing_v1_ListAdjustmentsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListAdjustmentsResponse_descriptor,
         new java.lang.String[] { "Adjustments", });
     internal_static_billing_v1_ListPaymentOperationsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(44);
+      getDescriptor().getMessageTypes().get(46);
     internal_static_billing_v1_ListPaymentOperationsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListPaymentOperationsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Status", "BillId", });
     internal_static_billing_v1_ListPaymentOperationsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(45);
+      getDescriptor().getMessageTypes().get(47);
     internal_static_billing_v1_ListPaymentOperationsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListPaymentOperationsResponse_descriptor,
         new java.lang.String[] { "Operations", });
     internal_static_billing_v1_ListReviewsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(46);
+      getDescriptor().getMessageTypes().get(48);
     internal_static_billing_v1_ListReviewsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListReviewsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_billing_v1_ReviewItem_descriptor =
-      getDescriptor().getMessageTypes().get(47);
+      getDescriptor().getMessageTypes().get(49);
     internal_static_billing_v1_ReviewItem_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ReviewItem_descriptor,
         new java.lang.String[] { "Bill", "Payment", "Operation", });
     internal_static_billing_v1_ListReviewsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(48);
+      getDescriptor().getMessageTypes().get(50);
     internal_static_billing_v1_ListReviewsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListReviewsResponse_descriptor,
         new java.lang.String[] { "Items", });
     internal_static_billing_v1_ListTemplatesRequest_descriptor =
-      getDescriptor().getMessageTypes().get(49);
+      getDescriptor().getMessageTypes().get(51);
     internal_static_billing_v1_ListTemplatesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListTemplatesRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Status", });
     internal_static_billing_v1_ListTemplatesResponse_descriptor =
-      getDescriptor().getMessageTypes().get(50);
+      getDescriptor().getMessageTypes().get(52);
     internal_static_billing_v1_ListTemplatesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListTemplatesResponse_descriptor,
         new java.lang.String[] { "Templates", });
     internal_static_billing_v1_GetTemplateRequest_descriptor =
-      getDescriptor().getMessageTypes().get(51);
+      getDescriptor().getMessageTypes().get(53);
     internal_static_billing_v1_GetTemplateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_GetTemplateRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "TemplateId", });
     internal_static_billing_v1_GetTemplateResponse_descriptor =
-      getDescriptor().getMessageTypes().get(52);
+      getDescriptor().getMessageTypes().get(54);
     internal_static_billing_v1_GetTemplateResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_GetTemplateResponse_descriptor,
         new java.lang.String[] { "Template", });
     internal_static_billing_v1_CreateTemplateRequest_descriptor =
-      getDescriptor().getMessageTypes().get(53);
+      getDescriptor().getMessageTypes().get(55);
     internal_static_billing_v1_CreateTemplateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_CreateTemplateRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "Direction", "Name", "Note", "FinanceCategoryId", "Counterparty", "Visibility", "AssigneeId", "DefaultAccountId", "Currency", "AmountMinor", "DefaultDiscount", "Recurrence", "StartOn", "EndOn", "Items", });
     internal_static_billing_v1_CreateTemplateResponse_descriptor =
-      getDescriptor().getMessageTypes().get(54);
+      getDescriptor().getMessageTypes().get(56);
     internal_static_billing_v1_CreateTemplateResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_CreateTemplateResponse_descriptor,
         new java.lang.String[] { "Template", "Replayed", });
     internal_static_billing_v1_UpdateTemplateRequest_descriptor =
-      getDescriptor().getMessageTypes().get(55);
+      getDescriptor().getMessageTypes().get(57);
     internal_static_billing_v1_UpdateTemplateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_UpdateTemplateRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "TemplateId", "ExpectedVersion", "IdempotencyKey", "Name", "Note", "FinanceCategoryId", "Counterparty", "AssigneeId", "DefaultAccountId", "AmountMinor", "DefaultDiscount", "Recurrence", "EndOn", "ClearEndOn", "UnsetDefaultDiscount", "RegenerateFuture", "RepriceOpenInstances", "Preview", "Items", "ReplaceItems", });
     internal_static_billing_v1_RepriceResult_descriptor =
-      getDescriptor().getMessageTypes().get(56);
+      getDescriptor().getMessageTypes().get(58);
     internal_static_billing_v1_RepriceResult_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_RepriceResult_descriptor,
         new java.lang.String[] { "BillId", "PeriodOn", "Applied", "SkippedReason", "OldAmountMinor", "NewAmountMinor", });
     internal_static_billing_v1_UpdateTemplateResponse_descriptor =
-      getDescriptor().getMessageTypes().get(57);
+      getDescriptor().getMessageTypes().get(59);
     internal_static_billing_v1_UpdateTemplateResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_UpdateTemplateResponse_descriptor,
         new java.lang.String[] { "Template", "Reprice", "CancelledFuture", });
     internal_static_billing_v1_PauseTemplateRequest_descriptor =
-      getDescriptor().getMessageTypes().get(58);
+      getDescriptor().getMessageTypes().get(60);
     internal_static_billing_v1_PauseTemplateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_PauseTemplateRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "TemplateId", "ExpectedVersion", "IdempotencyKey", });
     internal_static_billing_v1_PauseTemplateResponse_descriptor =
-      getDescriptor().getMessageTypes().get(59);
+      getDescriptor().getMessageTypes().get(61);
     internal_static_billing_v1_PauseTemplateResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_PauseTemplateResponse_descriptor,
         new java.lang.String[] { "Template", });
     internal_static_billing_v1_ResumeTemplateRequest_descriptor =
-      getDescriptor().getMessageTypes().get(60);
+      getDescriptor().getMessageTypes().get(62);
     internal_static_billing_v1_ResumeTemplateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ResumeTemplateRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "TemplateId", "ExpectedVersion", "IdempotencyKey", });
     internal_static_billing_v1_ResumeTemplateResponse_descriptor =
-      getDescriptor().getMessageTypes().get(61);
+      getDescriptor().getMessageTypes().get(63);
     internal_static_billing_v1_ResumeTemplateResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ResumeTemplateResponse_descriptor,
         new java.lang.String[] { "Template", });
     internal_static_billing_v1_EndTemplateRequest_descriptor =
-      getDescriptor().getMessageTypes().get(62);
+      getDescriptor().getMessageTypes().get(64);
     internal_static_billing_v1_EndTemplateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_EndTemplateRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "TemplateId", "ExpectedVersion", "IdempotencyKey", });
     internal_static_billing_v1_EndTemplateResponse_descriptor =
-      getDescriptor().getMessageTypes().get(63);
+      getDescriptor().getMessageTypes().get(65);
     internal_static_billing_v1_EndTemplateResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_EndTemplateResponse_descriptor,
         new java.lang.String[] { "Template", });
     internal_static_billing_v1_TransferTemplateOwnerRequest_descriptor =
-      getDescriptor().getMessageTypes().get(64);
+      getDescriptor().getMessageTypes().get(66);
     internal_static_billing_v1_TransferTemplateOwnerRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_TransferTemplateOwnerRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "TemplateId", "ExpectedVersion", "IdempotencyKey", "NewOwnerId", });
     internal_static_billing_v1_TransferTemplateOwnerResponse_descriptor =
-      getDescriptor().getMessageTypes().get(65);
+      getDescriptor().getMessageTypes().get(67);
     internal_static_billing_v1_TransferTemplateOwnerResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_TransferTemplateOwnerResponse_descriptor,
         new java.lang.String[] { "Template", });
     internal_static_billing_v1_SideTotals_descriptor =
-      getDescriptor().getMessageTypes().get(66);
+      getDescriptor().getMessageTypes().get(68);
     internal_static_billing_v1_SideTotals_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_SideTotals_descriptor,
         new java.lang.String[] { "Currency", "TotalMinor", "PaidMinor", "RemainingMinor", "OverdueMinor", "BillCount", });
     internal_static_billing_v1_GetOverviewRequest_descriptor =
-      getDescriptor().getMessageTypes().get(67);
+      getDescriptor().getMessageTypes().get(69);
     internal_static_billing_v1_GetOverviewRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_GetOverviewRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Month", });
     internal_static_billing_v1_GetOverviewResponse_descriptor =
-      getDescriptor().getMessageTypes().get(68);
+      getDescriptor().getMessageTypes().get(70);
     internal_static_billing_v1_GetOverviewResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_GetOverviewResponse_descriptor,
         new java.lang.String[] { "Month", "Payable", "Receivable", "Upcoming", "NeedsAttentionCount", "Today", });
     internal_static_billing_v1_ListActivityRequest_descriptor =
-      getDescriptor().getMessageTypes().get(69);
+      getDescriptor().getMessageTypes().get(71);
     internal_static_billing_v1_ListActivityRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListActivityRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Limit", });
     internal_static_billing_v1_ActivityItem_descriptor =
-      getDescriptor().getMessageTypes().get(70);
+      getDescriptor().getMessageTypes().get(72);
     internal_static_billing_v1_ActivityItem_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ActivityItem_descriptor,
         new java.lang.String[] { "Id", "BillId", "BillName", "ActorId", "Action", "At", "DetailJson", });
     internal_static_billing_v1_ListActivityResponse_descriptor =
-      getDescriptor().getMessageTypes().get(71);
+      getDescriptor().getMessageTypes().get(73);
     internal_static_billing_v1_ListActivityResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_ListActivityResponse_descriptor,
         new java.lang.String[] { "Items", });
     internal_static_billing_v1_GetReportRequest_descriptor =
-      getDescriptor().getMessageTypes().get(72);
+      getDescriptor().getMessageTypes().get(74);
     internal_static_billing_v1_GetReportRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_GetReportRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Month", "TrendMonths", });
     internal_static_billing_v1_CategoryTotal_descriptor =
-      getDescriptor().getMessageTypes().get(73);
+      getDescriptor().getMessageTypes().get(75);
     internal_static_billing_v1_CategoryTotal_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_CategoryTotal_descriptor,
         new java.lang.String[] { "FinanceCategoryId", "Direction", "Currency", "TotalMinor", "PaidMinor", });
     internal_static_billing_v1_TrendPoint_descriptor =
-      getDescriptor().getMessageTypes().get(74);
+      getDescriptor().getMessageTypes().get(76);
     internal_static_billing_v1_TrendPoint_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_TrendPoint_descriptor,
         new java.lang.String[] { "Month", "Direction", "Currency", "TotalMinor", "PaidMinor", });
     internal_static_billing_v1_MemberTotal_descriptor =
-      getDescriptor().getMessageTypes().get(75);
+      getDescriptor().getMessageTypes().get(77);
     internal_static_billing_v1_MemberTotal_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_MemberTotal_descriptor,
         new java.lang.String[] { "UserId", "Direction", "Currency", "TotalMinor", "PaidMinor", });
     internal_static_billing_v1_KindTotal_descriptor =
-      getDescriptor().getMessageTypes().get(76);
+      getDescriptor().getMessageTypes().get(78);
     internal_static_billing_v1_KindTotal_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_KindTotal_descriptor,
         new java.lang.String[] { "Kind", "Direction", "Currency", "TotalMinor", });
     internal_static_billing_v1_DiscountTotal_descriptor =
-      getDescriptor().getMessageTypes().get(77);
+      getDescriptor().getMessageTypes().get(79);
     internal_static_billing_v1_DiscountTotal_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_DiscountTotal_descriptor,
         new java.lang.String[] { "Direction", "Currency", "DiscountMinor", });
     internal_static_billing_v1_GetReportResponse_descriptor =
-      getDescriptor().getMessageTypes().get(78);
+      getDescriptor().getMessageTypes().get(80);
     internal_static_billing_v1_GetReportResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_GetReportResponse_descriptor,
         new java.lang.String[] { "Month", "Payable", "Receivable", "ByCategory", "ByKind", "Trend", "ByMember", "Discounts", });
     internal_static_billing_v1_NotificationSettings_descriptor =
-      getDescriptor().getMessageTypes().get(79);
+      getDescriptor().getMessageTypes().get(81);
     internal_static_billing_v1_NotificationSettings_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_NotificationSettings_descriptor,
         new java.lang.String[] { "Due", "Assignment", "Review", });
     internal_static_billing_v1_Settings_descriptor =
-      getDescriptor().getMessageTypes().get(80);
+      getDescriptor().getMessageTypes().get(82);
     internal_static_billing_v1_Settings_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_Settings_descriptor,
         new java.lang.String[] { "Timezone", "Notifications", });
     internal_static_billing_v1_GetSettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(81);
+      getDescriptor().getMessageTypes().get(83);
     internal_static_billing_v1_GetSettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_GetSettingsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_billing_v1_GetSettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(82);
+      getDescriptor().getMessageTypes().get(84);
     internal_static_billing_v1_GetSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_GetSettingsResponse_descriptor,
         new java.lang.String[] { "Settings", });
     internal_static_billing_v1_UpdateSettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(83);
+      getDescriptor().getMessageTypes().get(85);
     internal_static_billing_v1_UpdateSettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_UpdateSettingsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Timezone", "Notifications", });
     internal_static_billing_v1_UpdateSettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(84);
+      getDescriptor().getMessageTypes().get(86);
     internal_static_billing_v1_UpdateSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_UpdateSettingsResponse_descriptor,
         new java.lang.String[] { "Settings", });
     internal_static_billing_v1_StreamEventsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(85);
+      getDescriptor().getMessageTypes().get(87);
     internal_static_billing_v1_StreamEventsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_StreamEventsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_billing_v1_StreamEventsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(86);
+      getDescriptor().getMessageTypes().get(88);
     internal_static_billing_v1_StreamEventsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_StreamEventsResponse_descriptor,
