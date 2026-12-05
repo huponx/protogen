@@ -217,6 +217,46 @@ object WorkspaceServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
       .build()
   
+  val METHOD_GET_WORKSPACE_INFO: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.GetWorkspaceInfoRequest, com.huponx.protogen.workspace.v1.GetWorkspaceInfoResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "GetWorkspaceInfo"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetWorkspaceInfoRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.GetWorkspaceInfoResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(21)))
+      .build()
+  
+  val METHOD_LIST_WORKSPACE_MEMBERS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.ListWorkspaceMembersRequest, com.huponx.protogen.workspace.v1.ListWorkspaceMembersResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "ListWorkspaceMembers"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListWorkspaceMembersRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.ListWorkspaceMembersResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(22)))
+      .build()
+  
+  val METHOD_IS_WORKSPACE_MEMBER: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.IsWorkspaceMemberRequest, com.huponx.protogen.workspace.v1.IsWorkspaceMemberResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "IsWorkspaceMember"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.IsWorkspaceMemberRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.IsWorkspaceMemberResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(23)))
+      .build()
+  
+  val METHOD_BATCH_GET_WORKSPACES: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.workspace.v1.BatchGetWorkspacesRequest, com.huponx.protogen.workspace.v1.BatchGetWorkspacesResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("workspace.v1.WorkspaceService", "BatchGetWorkspaces"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.BatchGetWorkspacesRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.workspace.v1.BatchGetWorkspacesResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor.getServices().get(0).getMethods().get(24)))
+      .build()
+  
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
     _root_.io.grpc.ServiceDescriptor.newBuilder("workspace.v1.WorkspaceService")
       .setSchemaDescriptor(new _root_.scalapb.grpc.ConcreteProtoFileDescriptorSupplier(com.huponx.protogen.workspace.v1.WorkspaceProto.javaDescriptor))
@@ -241,6 +281,10 @@ object WorkspaceServiceGrpc {
       .addMethod(METHOD_LIST_USER_LIMITS)
       .addMethod(METHOD_GET_USER_LIMIT)
       .addMethod(METHOD_SET_USER_LIMIT)
+      .addMethod(METHOD_GET_WORKSPACE_INFO)
+      .addMethod(METHOD_LIST_WORKSPACE_MEMBERS)
+      .addMethod(METHOD_IS_WORKSPACE_MEMBER)
+      .addMethod(METHOD_BATCH_GET_WORKSPACES)
       .build()
   
   /** WorkspaceService owns workspaces (personal and family), their members and invitations. It knows nothing about
@@ -330,6 +374,21 @@ object WorkspaceServiceGrpc {
       * workspace:limits:write.
       */
     def setUserLimit(request: com.huponx.protogen.workspace.v1.SetUserLimitRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.SetUserLimitResponse]
+    /** GetWorkspaceInfo returns the name and kind of a workspace, whoever asks (no caller membership). Internal (no
+      * gateway route): called by finance and billing. NOT_FOUND for an unknown id. Permission: workspace:directory:read.
+      */
+    def getWorkspaceInfo(request: com.huponx.protogen.workspace.v1.GetWorkspaceInfoRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.GetWorkspaceInfoResponse]
+    /** ListWorkspaceMembers lists the members of a workspace with their roles, whoever asks. Internal. An unknown id gives
+      * an empty list. Permission: workspace:directory:read.
+      */
+    def listWorkspaceMembers(request: com.huponx.protogen.workspace.v1.ListWorkspaceMembersRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.ListWorkspaceMembersResponse]
+    /** IsWorkspaceMember tells whether a user is a member of a workspace. Internal. Permission: workspace:directory:read.
+      */
+    def isWorkspaceMember(request: com.huponx.protogen.workspace.v1.IsWorkspaceMemberRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.IsWorkspaceMemberResponse]
+    /** BatchGetWorkspaces returns the info and the members of up to 500 workspaces, for workers that handle many of them.
+      * Unknown ids are left out. Internal. Permission: workspace:directory:read.
+      */
+    def batchGetWorkspaces(request: com.huponx.protogen.workspace.v1.BatchGetWorkspacesRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.BatchGetWorkspacesResponse]
   }
   
   object WorkspaceService extends _root_.scalapb.grpc.ServiceCompanion[WorkspaceService] {
@@ -464,6 +523,30 @@ object WorkspaceServiceGrpc {
           serviceImpl.setUserLimit(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
+      .addMethod(
+        METHOD_GET_WORKSPACE_INFO,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.GetWorkspaceInfoRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.GetWorkspaceInfoResponse]) => {
+          serviceImpl.getWorkspaceInfo(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_WORKSPACE_MEMBERS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.ListWorkspaceMembersRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.ListWorkspaceMembersResponse]) => {
+          serviceImpl.listWorkspaceMembers(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_IS_WORKSPACE_MEMBER,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.IsWorkspaceMemberRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.IsWorkspaceMemberResponse]) => {
+          serviceImpl.isWorkspaceMember(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_BATCH_GET_WORKSPACES,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.workspace.v1.BatchGetWorkspacesRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.workspace.v1.BatchGetWorkspacesResponse]) => {
+          serviceImpl.batchGetWorkspaces(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
       .build()
   }
   
@@ -554,6 +637,21 @@ object WorkspaceServiceGrpc {
       * workspace:limits:write.
       */
     def setUserLimit(request: com.huponx.protogen.workspace.v1.SetUserLimitRequest): com.huponx.protogen.workspace.v1.SetUserLimitResponse
+    /** GetWorkspaceInfo returns the name and kind of a workspace, whoever asks (no caller membership). Internal (no
+      * gateway route): called by finance and billing. NOT_FOUND for an unknown id. Permission: workspace:directory:read.
+      */
+    def getWorkspaceInfo(request: com.huponx.protogen.workspace.v1.GetWorkspaceInfoRequest): com.huponx.protogen.workspace.v1.GetWorkspaceInfoResponse
+    /** ListWorkspaceMembers lists the members of a workspace with their roles, whoever asks. Internal. An unknown id gives
+      * an empty list. Permission: workspace:directory:read.
+      */
+    def listWorkspaceMembers(request: com.huponx.protogen.workspace.v1.ListWorkspaceMembersRequest): com.huponx.protogen.workspace.v1.ListWorkspaceMembersResponse
+    /** IsWorkspaceMember tells whether a user is a member of a workspace. Internal. Permission: workspace:directory:read.
+      */
+    def isWorkspaceMember(request: com.huponx.protogen.workspace.v1.IsWorkspaceMemberRequest): com.huponx.protogen.workspace.v1.IsWorkspaceMemberResponse
+    /** BatchGetWorkspaces returns the info and the members of up to 500 workspaces, for workers that handle many of them.
+      * Unknown ids are left out. Internal. Permission: workspace:directory:read.
+      */
+    def batchGetWorkspaces(request: com.huponx.protogen.workspace.v1.BatchGetWorkspacesRequest): com.huponx.protogen.workspace.v1.BatchGetWorkspacesResponse
   }
   
   class WorkspaceServiceBlockingStub(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions = _root_.io.grpc.CallOptions.DEFAULT) extends _root_.io.grpc.stub.AbstractStub[WorkspaceServiceBlockingStub](channel, options) with WorkspaceServiceBlockingClient {
@@ -699,6 +797,33 @@ object WorkspaceServiceGrpc {
       */
     override def setUserLimit(request: com.huponx.protogen.workspace.v1.SetUserLimitRequest): com.huponx.protogen.workspace.v1.SetUserLimitResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_SET_USER_LIMIT, options, request)
+    }
+    
+    /** GetWorkspaceInfo returns the name and kind of a workspace, whoever asks (no caller membership). Internal (no
+      * gateway route): called by finance and billing. NOT_FOUND for an unknown id. Permission: workspace:directory:read.
+      */
+    override def getWorkspaceInfo(request: com.huponx.protogen.workspace.v1.GetWorkspaceInfoRequest): com.huponx.protogen.workspace.v1.GetWorkspaceInfoResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_WORKSPACE_INFO, options, request)
+    }
+    
+    /** ListWorkspaceMembers lists the members of a workspace with their roles, whoever asks. Internal. An unknown id gives
+      * an empty list. Permission: workspace:directory:read.
+      */
+    override def listWorkspaceMembers(request: com.huponx.protogen.workspace.v1.ListWorkspaceMembersRequest): com.huponx.protogen.workspace.v1.ListWorkspaceMembersResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_WORKSPACE_MEMBERS, options, request)
+    }
+    
+    /** IsWorkspaceMember tells whether a user is a member of a workspace. Internal. Permission: workspace:directory:read.
+      */
+    override def isWorkspaceMember(request: com.huponx.protogen.workspace.v1.IsWorkspaceMemberRequest): com.huponx.protogen.workspace.v1.IsWorkspaceMemberResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_IS_WORKSPACE_MEMBER, options, request)
+    }
+    
+    /** BatchGetWorkspaces returns the info and the members of up to 500 workspaces, for workers that handle many of them.
+      * Unknown ids are left out. Internal. Permission: workspace:directory:read.
+      */
+    override def batchGetWorkspaces(request: com.huponx.protogen.workspace.v1.BatchGetWorkspacesRequest): com.huponx.protogen.workspace.v1.BatchGetWorkspacesResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_BATCH_GET_WORKSPACES, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): WorkspaceServiceBlockingStub = new WorkspaceServiceBlockingStub(channel, options)
@@ -847,6 +972,33 @@ object WorkspaceServiceGrpc {
       */
     override def setUserLimit(request: com.huponx.protogen.workspace.v1.SetUserLimitRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.SetUserLimitResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_SET_USER_LIMIT, options, request)
+    }
+    
+    /** GetWorkspaceInfo returns the name and kind of a workspace, whoever asks (no caller membership). Internal (no
+      * gateway route): called by finance and billing. NOT_FOUND for an unknown id. Permission: workspace:directory:read.
+      */
+    override def getWorkspaceInfo(request: com.huponx.protogen.workspace.v1.GetWorkspaceInfoRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.GetWorkspaceInfoResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_WORKSPACE_INFO, options, request)
+    }
+    
+    /** ListWorkspaceMembers lists the members of a workspace with their roles, whoever asks. Internal. An unknown id gives
+      * an empty list. Permission: workspace:directory:read.
+      */
+    override def listWorkspaceMembers(request: com.huponx.protogen.workspace.v1.ListWorkspaceMembersRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.ListWorkspaceMembersResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_WORKSPACE_MEMBERS, options, request)
+    }
+    
+    /** IsWorkspaceMember tells whether a user is a member of a workspace. Internal. Permission: workspace:directory:read.
+      */
+    override def isWorkspaceMember(request: com.huponx.protogen.workspace.v1.IsWorkspaceMemberRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.IsWorkspaceMemberResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_IS_WORKSPACE_MEMBER, options, request)
+    }
+    
+    /** BatchGetWorkspaces returns the info and the members of up to 500 workspaces, for workers that handle many of them.
+      * Unknown ids are left out. Internal. Permission: workspace:directory:read.
+      */
+    override def batchGetWorkspaces(request: com.huponx.protogen.workspace.v1.BatchGetWorkspacesRequest): scala.concurrent.Future[com.huponx.protogen.workspace.v1.BatchGetWorkspacesResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_BATCH_GET_WORKSPACES, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): WorkspaceServiceStub = new WorkspaceServiceStub(channel, options)

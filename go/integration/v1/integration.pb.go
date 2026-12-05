@@ -24,8 +24,11 @@ const (
 )
 
 type ResetWorkspaceDataRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	WorkspaceId   string                 `protobuf:"bytes,10,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceId string                 `protobuf:"bytes,10,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	// true: the workspace is being deleted, so nothing is recreated (settings included) and the call removes every row
+	// the service keeps for it. Same permission, still idempotent.
+	Remove        bool `protobuf:"varint,20,opt,name=remove,proto3" json:"remove,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,6 +68,13 @@ func (x *ResetWorkspaceDataRequest) GetWorkspaceId() string {
 		return x.WorkspaceId
 	}
 	return ""
+}
+
+func (x *ResetWorkspaceDataRequest) GetRemove() bool {
+	if x != nil {
+		return x.Remove
+	}
+	return false
 }
 
 type ResetWorkspaceDataResponse struct {
@@ -2661,10 +2671,11 @@ var File_integration_v1_integration_proto protoreflect.FileDescriptor
 
 const file_integration_v1_integration_proto_rawDesc = "" +
 	"\n" +
-	" integration/v1/integration.proto\x12\x0eintegration.v1\x1a\x16authz/v1/options.proto\x1a\x1fgoogle/protobuf/timestamp.proto\">\n" +
+	" integration/v1/integration.proto\x12\x0eintegration.v1\x1a\x16authz/v1/options.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"V\n" +
 	"\x19ResetWorkspaceDataRequest\x12!\n" +
 	"\fworkspace_id\x18\n" +
-	" \x01(\tR\vworkspaceId\"\x1c\n" +
+	" \x01(\tR\vworkspaceId\x12\x16\n" +
+	"\x06remove\x18\x14 \x01(\bR\x06remove\"\x1c\n" +
 	"\x1aResetWorkspaceDataResponse\"k\n" +
 	"\rProviderField\x12\x10\n" +
 	"\x03key\x18\n" +

@@ -144,6 +144,130 @@ public final class IdentityServiceGrpc {
     return getGetUserMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<identity.v1.Identity.GetUsersRequest,
+      identity.v1.Identity.GetUsersResponse> getGetUsersMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetUsers",
+      requestType = identity.v1.Identity.GetUsersRequest.class,
+      responseType = identity.v1.Identity.GetUsersResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<identity.v1.Identity.GetUsersRequest,
+      identity.v1.Identity.GetUsersResponse> getGetUsersMethod() {
+    io.grpc.MethodDescriptor<identity.v1.Identity.GetUsersRequest, identity.v1.Identity.GetUsersResponse> getGetUsersMethod;
+    if ((getGetUsersMethod = IdentityServiceGrpc.getGetUsersMethod) == null) {
+      synchronized (IdentityServiceGrpc.class) {
+        if ((getGetUsersMethod = IdentityServiceGrpc.getGetUsersMethod) == null) {
+          IdentityServiceGrpc.getGetUsersMethod = getGetUsersMethod =
+              io.grpc.MethodDescriptor.<identity.v1.Identity.GetUsersRequest, identity.v1.Identity.GetUsersResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetUsers"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.GetUsersRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.GetUsersResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new IdentityServiceMethodDescriptorSupplier("GetUsers"))
+              .build();
+        }
+      }
+    }
+    return getGetUsersMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<identity.v1.Identity.ListDeletedUsersRequest,
+      identity.v1.Identity.ListDeletedUsersResponse> getListDeletedUsersMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListDeletedUsers",
+      requestType = identity.v1.Identity.ListDeletedUsersRequest.class,
+      responseType = identity.v1.Identity.ListDeletedUsersResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<identity.v1.Identity.ListDeletedUsersRequest,
+      identity.v1.Identity.ListDeletedUsersResponse> getListDeletedUsersMethod() {
+    io.grpc.MethodDescriptor<identity.v1.Identity.ListDeletedUsersRequest, identity.v1.Identity.ListDeletedUsersResponse> getListDeletedUsersMethod;
+    if ((getListDeletedUsersMethod = IdentityServiceGrpc.getListDeletedUsersMethod) == null) {
+      synchronized (IdentityServiceGrpc.class) {
+        if ((getListDeletedUsersMethod = IdentityServiceGrpc.getListDeletedUsersMethod) == null) {
+          IdentityServiceGrpc.getListDeletedUsersMethod = getListDeletedUsersMethod =
+              io.grpc.MethodDescriptor.<identity.v1.Identity.ListDeletedUsersRequest, identity.v1.Identity.ListDeletedUsersResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListDeletedUsers"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.ListDeletedUsersRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.ListDeletedUsersResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new IdentityServiceMethodDescriptorSupplier("ListDeletedUsers"))
+              .build();
+        }
+      }
+    }
+    return getListDeletedUsersMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<identity.v1.Identity.MarkUserPurgedRequest,
+      identity.v1.Identity.MarkUserPurgedResponse> getMarkUserPurgedMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "MarkUserPurged",
+      requestType = identity.v1.Identity.MarkUserPurgedRequest.class,
+      responseType = identity.v1.Identity.MarkUserPurgedResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<identity.v1.Identity.MarkUserPurgedRequest,
+      identity.v1.Identity.MarkUserPurgedResponse> getMarkUserPurgedMethod() {
+    io.grpc.MethodDescriptor<identity.v1.Identity.MarkUserPurgedRequest, identity.v1.Identity.MarkUserPurgedResponse> getMarkUserPurgedMethod;
+    if ((getMarkUserPurgedMethod = IdentityServiceGrpc.getMarkUserPurgedMethod) == null) {
+      synchronized (IdentityServiceGrpc.class) {
+        if ((getMarkUserPurgedMethod = IdentityServiceGrpc.getMarkUserPurgedMethod) == null) {
+          IdentityServiceGrpc.getMarkUserPurgedMethod = getMarkUserPurgedMethod =
+              io.grpc.MethodDescriptor.<identity.v1.Identity.MarkUserPurgedRequest, identity.v1.Identity.MarkUserPurgedResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "MarkUserPurged"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.MarkUserPurgedRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.MarkUserPurgedResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new IdentityServiceMethodDescriptorSupplier("MarkUserPurged"))
+              .build();
+        }
+      }
+    }
+    return getMarkUserPurgedMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<identity.v1.Identity.FinishUserDeleteRequest,
+      identity.v1.Identity.FinishUserDeleteResponse> getFinishUserDeleteMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "FinishUserDelete",
+      requestType = identity.v1.Identity.FinishUserDeleteRequest.class,
+      responseType = identity.v1.Identity.FinishUserDeleteResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<identity.v1.Identity.FinishUserDeleteRequest,
+      identity.v1.Identity.FinishUserDeleteResponse> getFinishUserDeleteMethod() {
+    io.grpc.MethodDescriptor<identity.v1.Identity.FinishUserDeleteRequest, identity.v1.Identity.FinishUserDeleteResponse> getFinishUserDeleteMethod;
+    if ((getFinishUserDeleteMethod = IdentityServiceGrpc.getFinishUserDeleteMethod) == null) {
+      synchronized (IdentityServiceGrpc.class) {
+        if ((getFinishUserDeleteMethod = IdentityServiceGrpc.getFinishUserDeleteMethod) == null) {
+          IdentityServiceGrpc.getFinishUserDeleteMethod = getFinishUserDeleteMethod =
+              io.grpc.MethodDescriptor.<identity.v1.Identity.FinishUserDeleteRequest, identity.v1.Identity.FinishUserDeleteResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "FinishUserDelete"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.FinishUserDeleteRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.FinishUserDeleteResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new IdentityServiceMethodDescriptorSupplier("FinishUserDelete"))
+              .build();
+        }
+      }
+    }
+    return getFinishUserDeleteMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<identity.v1.Identity.ListUsersRequest,
       identity.v1.Identity.ListUsersResponse> getListUsersMethod;
 
@@ -2036,6 +2160,50 @@ public final class IdentityServiceGrpc {
     }
 
     /**
+     * <pre>
+     * GetUsers returns the users with the given ids (at most 200), for services that join their rows with users. Unknown
+     * ids are left out. Deleted users are returned with deleted = true. Permission: identity:user:read.
+     * </pre>
+     */
+    default void getUsers(identity.v1.Identity.GetUsersRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.GetUsersResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetUsersMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListDeletedUsers lists the deleted accounts whose data is not yet purged (purged = false), oldest first, after the
+     * given id: the work list of every service that keeps data per user. Internal. Permission: identity:user:purge.
+     * </pre>
+     */
+    default void listDeletedUsers(identity.v1.Identity.ListDeletedUsersRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.ListDeletedUsersResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListDeletedUsersMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * MarkUserPurged records that the calling service holds nothing of the deleted user any more. Internal. Idempotent.
+     * Permission: identity:user:purge.
+     * </pre>
+     */
+    default void markUserPurged(identity.v1.Identity.MarkUserPurgedRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.MarkUserPurgedResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getMarkUserPurgedMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * FinishUserDelete deletes the row of a deleted user once every service marked the data purged and the grace period
+     * has passed; false when not yet. Internal. Permission: identity:user:purge.
+     * </pre>
+     */
+    default void finishUserDelete(identity.v1.Identity.FinishUserDeleteRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.FinishUserDeleteResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getFinishUserDeleteMethod(), responseObserver);
+    }
+
+    /**
      */
     default void listUsers(identity.v1.Identity.ListUsersRequest request,
         io.grpc.stub.StreamObserver<identity.v1.Identity.ListUsersResponse> responseObserver) {
@@ -2623,6 +2791,54 @@ public final class IdentityServiceGrpc {
         io.grpc.stub.StreamObserver<identity.v1.Identity.GetUserResponse> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getGetUserMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetUsers returns the users with the given ids (at most 200), for services that join their rows with users. Unknown
+     * ids are left out. Deleted users are returned with deleted = true. Permission: identity:user:read.
+     * </pre>
+     */
+    public void getUsers(identity.v1.Identity.GetUsersRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.GetUsersResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetUsersMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListDeletedUsers lists the deleted accounts whose data is not yet purged (purged = false), oldest first, after the
+     * given id: the work list of every service that keeps data per user. Internal. Permission: identity:user:purge.
+     * </pre>
+     */
+    public void listDeletedUsers(identity.v1.Identity.ListDeletedUsersRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.ListDeletedUsersResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListDeletedUsersMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * MarkUserPurged records that the calling service holds nothing of the deleted user any more. Internal. Idempotent.
+     * Permission: identity:user:purge.
+     * </pre>
+     */
+    public void markUserPurged(identity.v1.Identity.MarkUserPurgedRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.MarkUserPurgedResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getMarkUserPurgedMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * FinishUserDelete deletes the row of a deleted user once every service marked the data purged and the grace period
+     * has passed; false when not yet. Internal. Permission: identity:user:purge.
+     * </pre>
+     */
+    public void finishUserDelete(identity.v1.Identity.FinishUserDeleteRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.FinishUserDeleteResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getFinishUserDeleteMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
@@ -3254,6 +3470,50 @@ public final class IdentityServiceGrpc {
     }
 
     /**
+     * <pre>
+     * GetUsers returns the users with the given ids (at most 200), for services that join their rows with users. Unknown
+     * ids are left out. Deleted users are returned with deleted = true. Permission: identity:user:read.
+     * </pre>
+     */
+    public identity.v1.Identity.GetUsersResponse getUsers(identity.v1.Identity.GetUsersRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetUsersMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListDeletedUsers lists the deleted accounts whose data is not yet purged (purged = false), oldest first, after the
+     * given id: the work list of every service that keeps data per user. Internal. Permission: identity:user:purge.
+     * </pre>
+     */
+    public identity.v1.Identity.ListDeletedUsersResponse listDeletedUsers(identity.v1.Identity.ListDeletedUsersRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListDeletedUsersMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * MarkUserPurged records that the calling service holds nothing of the deleted user any more. Internal. Idempotent.
+     * Permission: identity:user:purge.
+     * </pre>
+     */
+    public identity.v1.Identity.MarkUserPurgedResponse markUserPurged(identity.v1.Identity.MarkUserPurgedRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getMarkUserPurgedMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * FinishUserDelete deletes the row of a deleted user once every service marked the data purged and the grace period
+     * has passed; false when not yet. Internal. Permission: identity:user:purge.
+     * </pre>
+     */
+    public identity.v1.Identity.FinishUserDeleteResponse finishUserDelete(identity.v1.Identity.FinishUserDeleteRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getFinishUserDeleteMethod(), getCallOptions(), request);
+    }
+
+    /**
      */
     public identity.v1.Identity.ListUsersResponse listUsers(identity.v1.Identity.ListUsersRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
@@ -3828,6 +4088,54 @@ public final class IdentityServiceGrpc {
     }
 
     /**
+     * <pre>
+     * GetUsers returns the users with the given ids (at most 200), for services that join their rows with users. Unknown
+     * ids are left out. Deleted users are returned with deleted = true. Permission: identity:user:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<identity.v1.Identity.GetUsersResponse> getUsers(
+        identity.v1.Identity.GetUsersRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetUsersMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListDeletedUsers lists the deleted accounts whose data is not yet purged (purged = false), oldest first, after the
+     * given id: the work list of every service that keeps data per user. Internal. Permission: identity:user:purge.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<identity.v1.Identity.ListDeletedUsersResponse> listDeletedUsers(
+        identity.v1.Identity.ListDeletedUsersRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListDeletedUsersMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * MarkUserPurged records that the calling service holds nothing of the deleted user any more. Internal. Idempotent.
+     * Permission: identity:user:purge.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<identity.v1.Identity.MarkUserPurgedResponse> markUserPurged(
+        identity.v1.Identity.MarkUserPurgedRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getMarkUserPurgedMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * FinishUserDelete deletes the row of a deleted user once every service marked the data purged and the grace period
+     * has passed; false when not yet. Internal. Permission: identity:user:purge.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<identity.v1.Identity.FinishUserDeleteResponse> finishUserDelete(
+        identity.v1.Identity.FinishUserDeleteRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getFinishUserDeleteMethod(), getCallOptions()), request);
+    }
+
+    /**
      */
     public com.google.common.util.concurrent.ListenableFuture<identity.v1.Identity.ListUsersResponse> listUsers(
         identity.v1.Identity.ListUsersRequest request) {
@@ -4398,64 +4706,68 @@ public final class IdentityServiceGrpc {
   private static final int METHODID_CHECK_PERMISSION = 1;
   private static final int METHODID_REVOKE_TOKEN = 2;
   private static final int METHODID_GET_USER = 3;
-  private static final int METHODID_LIST_USERS = 4;
-  private static final int METHODID_CREATE_USER = 5;
-  private static final int METHODID_SET_USER_DISABLED = 6;
-  private static final int METHODID_LIST_USER_SESSIONS = 7;
-  private static final int METHODID_REVOKE_USER_SESSIONS = 8;
-  private static final int METHODID_DELETE_USER = 9;
-  private static final int METHODID_SET_USER_PASSWORD = 10;
-  private static final int METHODID_SEND_PASSWORD_RESET = 11;
-  private static final int METHODID_UPDATE_USER = 12;
-  private static final int METHODID_SET_USER_AVATAR = 13;
-  private static final int METHODID_SEND_WELCOME = 14;
-  private static final int METHODID_APPROVE_USER = 15;
-  private static final int METHODID_REJECT_USER = 16;
-  private static final int METHODID_GET_USER_STATS = 17;
-  private static final int METHODID_GET_ME = 18;
-  private static final int METHODID_UPDATE_ME = 19;
-  private static final int METHODID_SET_MY_AVATAR = 20;
-  private static final int METHODID_CHANGE_MY_PASSWORD = 21;
-  private static final int METHODID_GET_MY_MFA = 22;
-  private static final int METHODID_BEGIN_MY_MFA = 23;
-  private static final int METHODID_CONFIRM_MY_MFA = 24;
-  private static final int METHODID_DISABLE_MY_MFA = 25;
-  private static final int METHODID_REGENERATE_MY_RECOVERY_CODES = 26;
-  private static final int METHODID_LIST_MY_PASSKEYS = 27;
-  private static final int METHODID_BEGIN_MY_PASSKEY = 28;
-  private static final int METHODID_FINISH_MY_PASSKEY = 29;
-  private static final int METHODID_RENAME_MY_PASSKEY = 30;
-  private static final int METHODID_DELETE_MY_PASSKEY = 31;
-  private static final int METHODID_LIST_MY_SESSIONS = 32;
-  private static final int METHODID_REVOKE_MY_SESSION = 33;
-  private static final int METHODID_REVOKE_MY_OTHER_SESSIONS = 34;
-  private static final int METHODID_GET_MY_USER_SETTINGS = 35;
-  private static final int METHODID_PUT_MY_USER_SETTINGS = 36;
-  private static final int METHODID_CREATE_ROLE = 37;
-  private static final int METHODID_SET_ROLE_PERMISSIONS = 38;
-  private static final int METHODID_LIST_ROLES = 39;
-  private static final int METHODID_UPDATE_ROLE = 40;
-  private static final int METHODID_DELETE_ROLE = 41;
-  private static final int METHODID_LIST_PERMISSIONS = 42;
-  private static final int METHODID_REGISTER_PERMISSIONS = 43;
-  private static final int METHODID_ASSIGN_ROLE = 44;
-  private static final int METHODID_REVOKE_ROLE = 45;
-  private static final int METHODID_CREATE_CLIENT = 46;
-  private static final int METHODID_UPDATE_CLIENT = 47;
-  private static final int METHODID_SET_CLIENT_DISABLED = 48;
-  private static final int METHODID_DELETE_CLIENT = 49;
-  private static final int METHODID_ROTATE_CLIENT_SECRET = 50;
-  private static final int METHODID_LIST_CLIENTS = 51;
-  private static final int METHODID_SET_EXCHANGE_POLICY = 52;
-  private static final int METHODID_LIST_EXCHANGE_POLICIES = 53;
-  private static final int METHODID_GET_USER_MFA = 54;
-  private static final int METHODID_SET_USER_MFA = 55;
-  private static final int METHODID_ENFORCE_USER_MFA = 56;
-  private static final int METHODID_RESET_USER_MFA = 57;
-  private static final int METHODID_GET_UISTYLE = 58;
-  private static final int METHODID_SET_UISTYLE = 59;
-  private static final int METHODID_GET_REGISTRATION_SETTINGS = 60;
-  private static final int METHODID_SET_REGISTRATION_SETTINGS = 61;
+  private static final int METHODID_GET_USERS = 4;
+  private static final int METHODID_LIST_DELETED_USERS = 5;
+  private static final int METHODID_MARK_USER_PURGED = 6;
+  private static final int METHODID_FINISH_USER_DELETE = 7;
+  private static final int METHODID_LIST_USERS = 8;
+  private static final int METHODID_CREATE_USER = 9;
+  private static final int METHODID_SET_USER_DISABLED = 10;
+  private static final int METHODID_LIST_USER_SESSIONS = 11;
+  private static final int METHODID_REVOKE_USER_SESSIONS = 12;
+  private static final int METHODID_DELETE_USER = 13;
+  private static final int METHODID_SET_USER_PASSWORD = 14;
+  private static final int METHODID_SEND_PASSWORD_RESET = 15;
+  private static final int METHODID_UPDATE_USER = 16;
+  private static final int METHODID_SET_USER_AVATAR = 17;
+  private static final int METHODID_SEND_WELCOME = 18;
+  private static final int METHODID_APPROVE_USER = 19;
+  private static final int METHODID_REJECT_USER = 20;
+  private static final int METHODID_GET_USER_STATS = 21;
+  private static final int METHODID_GET_ME = 22;
+  private static final int METHODID_UPDATE_ME = 23;
+  private static final int METHODID_SET_MY_AVATAR = 24;
+  private static final int METHODID_CHANGE_MY_PASSWORD = 25;
+  private static final int METHODID_GET_MY_MFA = 26;
+  private static final int METHODID_BEGIN_MY_MFA = 27;
+  private static final int METHODID_CONFIRM_MY_MFA = 28;
+  private static final int METHODID_DISABLE_MY_MFA = 29;
+  private static final int METHODID_REGENERATE_MY_RECOVERY_CODES = 30;
+  private static final int METHODID_LIST_MY_PASSKEYS = 31;
+  private static final int METHODID_BEGIN_MY_PASSKEY = 32;
+  private static final int METHODID_FINISH_MY_PASSKEY = 33;
+  private static final int METHODID_RENAME_MY_PASSKEY = 34;
+  private static final int METHODID_DELETE_MY_PASSKEY = 35;
+  private static final int METHODID_LIST_MY_SESSIONS = 36;
+  private static final int METHODID_REVOKE_MY_SESSION = 37;
+  private static final int METHODID_REVOKE_MY_OTHER_SESSIONS = 38;
+  private static final int METHODID_GET_MY_USER_SETTINGS = 39;
+  private static final int METHODID_PUT_MY_USER_SETTINGS = 40;
+  private static final int METHODID_CREATE_ROLE = 41;
+  private static final int METHODID_SET_ROLE_PERMISSIONS = 42;
+  private static final int METHODID_LIST_ROLES = 43;
+  private static final int METHODID_UPDATE_ROLE = 44;
+  private static final int METHODID_DELETE_ROLE = 45;
+  private static final int METHODID_LIST_PERMISSIONS = 46;
+  private static final int METHODID_REGISTER_PERMISSIONS = 47;
+  private static final int METHODID_ASSIGN_ROLE = 48;
+  private static final int METHODID_REVOKE_ROLE = 49;
+  private static final int METHODID_CREATE_CLIENT = 50;
+  private static final int METHODID_UPDATE_CLIENT = 51;
+  private static final int METHODID_SET_CLIENT_DISABLED = 52;
+  private static final int METHODID_DELETE_CLIENT = 53;
+  private static final int METHODID_ROTATE_CLIENT_SECRET = 54;
+  private static final int METHODID_LIST_CLIENTS = 55;
+  private static final int METHODID_SET_EXCHANGE_POLICY = 56;
+  private static final int METHODID_LIST_EXCHANGE_POLICIES = 57;
+  private static final int METHODID_GET_USER_MFA = 58;
+  private static final int METHODID_SET_USER_MFA = 59;
+  private static final int METHODID_ENFORCE_USER_MFA = 60;
+  private static final int METHODID_RESET_USER_MFA = 61;
+  private static final int METHODID_GET_UISTYLE = 62;
+  private static final int METHODID_SET_UISTYLE = 63;
+  private static final int METHODID_GET_REGISTRATION_SETTINGS = 64;
+  private static final int METHODID_SET_REGISTRATION_SETTINGS = 65;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -4489,6 +4801,22 @@ public final class IdentityServiceGrpc {
         case METHODID_GET_USER:
           serviceImpl.getUser((identity.v1.Identity.GetUserRequest) request,
               (io.grpc.stub.StreamObserver<identity.v1.Identity.GetUserResponse>) responseObserver);
+          break;
+        case METHODID_GET_USERS:
+          serviceImpl.getUsers((identity.v1.Identity.GetUsersRequest) request,
+              (io.grpc.stub.StreamObserver<identity.v1.Identity.GetUsersResponse>) responseObserver);
+          break;
+        case METHODID_LIST_DELETED_USERS:
+          serviceImpl.listDeletedUsers((identity.v1.Identity.ListDeletedUsersRequest) request,
+              (io.grpc.stub.StreamObserver<identity.v1.Identity.ListDeletedUsersResponse>) responseObserver);
+          break;
+        case METHODID_MARK_USER_PURGED:
+          serviceImpl.markUserPurged((identity.v1.Identity.MarkUserPurgedRequest) request,
+              (io.grpc.stub.StreamObserver<identity.v1.Identity.MarkUserPurgedResponse>) responseObserver);
+          break;
+        case METHODID_FINISH_USER_DELETE:
+          serviceImpl.finishUserDelete((identity.v1.Identity.FinishUserDeleteRequest) request,
+              (io.grpc.stub.StreamObserver<identity.v1.Identity.FinishUserDeleteResponse>) responseObserver);
           break;
         case METHODID_LIST_USERS:
           serviceImpl.listUsers((identity.v1.Identity.ListUsersRequest) request,
@@ -4768,6 +5096,34 @@ public final class IdentityServiceGrpc {
               identity.v1.Identity.GetUserRequest,
               identity.v1.Identity.GetUserResponse>(
                 service, METHODID_GET_USER)))
+        .addMethod(
+          getGetUsersMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              identity.v1.Identity.GetUsersRequest,
+              identity.v1.Identity.GetUsersResponse>(
+                service, METHODID_GET_USERS)))
+        .addMethod(
+          getListDeletedUsersMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              identity.v1.Identity.ListDeletedUsersRequest,
+              identity.v1.Identity.ListDeletedUsersResponse>(
+                service, METHODID_LIST_DELETED_USERS)))
+        .addMethod(
+          getMarkUserPurgedMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              identity.v1.Identity.MarkUserPurgedRequest,
+              identity.v1.Identity.MarkUserPurgedResponse>(
+                service, METHODID_MARK_USER_PURGED)))
+        .addMethod(
+          getFinishUserDeleteMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              identity.v1.Identity.FinishUserDeleteRequest,
+              identity.v1.Identity.FinishUserDeleteResponse>(
+                service, METHODID_FINISH_USER_DELETE)))
         .addMethod(
           getListUsersMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -5226,6 +5582,10 @@ public final class IdentityServiceGrpc {
               .addMethod(getCheckPermissionMethod())
               .addMethod(getRevokeTokenMethod())
               .addMethod(getGetUserMethod())
+              .addMethod(getGetUsersMethod())
+              .addMethod(getListDeletedUsersMethod())
+              .addMethod(getMarkUserPurgedMethod())
+              .addMethod(getFinishUserDeleteMethod())
               .addMethod(getListUsersMethod())
               .addMethod(getCreateUserMethod())
               .addMethod(getSetUserDisabledMethod())

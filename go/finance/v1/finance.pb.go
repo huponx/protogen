@@ -19471,8 +19471,11 @@ func (x *TransactionEvent) GetCreatedAt() *timestamppb.Timestamp {
 }
 
 type ResetWorkspaceDataRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	WorkspaceId   string                 `protobuf:"bytes,10,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceId string                 `protobuf:"bytes,10,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	// true: the workspace is being deleted, so nothing is recreated (settings included) and the call removes every row
+	// the service keeps for it. Same permission, still idempotent.
+	Remove        bool `protobuf:"varint,20,opt,name=remove,proto3" json:"remove,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -19512,6 +19515,13 @@ func (x *ResetWorkspaceDataRequest) GetWorkspaceId() string {
 		return x.WorkspaceId
 	}
 	return ""
+}
+
+func (x *ResetWorkspaceDataRequest) GetRemove() bool {
+	if x != nil {
+		return x.Remove
+	}
+	return false
 }
 
 type ResetWorkspaceDataResponse struct {
@@ -21633,10 +21643,11 @@ const file_finance_v1_finance_proto_rawDesc = "" +
 	"\x06source\x18\x1e \x01(\v2\x1d.finance.v1.TransactionSourceR\x06source\x12;\n" +
 	"\bsnapshot\x18( \x01(\v2\x1f.finance.v1.TransactionSnapshotR\bsnapshot\x129\n" +
 	"\n" +
-	"created_at\x182 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\">\n" +
+	"created_at\x182 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"V\n" +
 	"\x19ResetWorkspaceDataRequest\x12!\n" +
 	"\fworkspace_id\x18\n" +
-	" \x01(\tR\vworkspaceId\"\x1c\n" +
+	" \x01(\tR\vworkspaceId\x12\x16\n" +
+	"\x06remove\x18\x14 \x01(\bR\x06remove\"\x1c\n" +
 	"\x1aResetWorkspaceDataResponse\"O\n" +
 	"\x1cListTransactionEventsRequest\x12\x19\n" +
 	"\bafter_id\x18\n" +

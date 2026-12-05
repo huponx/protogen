@@ -90,6 +90,11 @@ pub struct User {
     /// Unix seconds of the last completed sign in; 0 when the user never signed in (or did before this was tracked).
     #[prost(int64, tag="130")]
     pub last_login_at: i64,
+    #[prost(bool, tag="150")]
+    pub email_verified: bool,
+    /// The account was deleted (soft); email and name are anonymized.
+    #[prost(bool, tag="160")]
+    pub deleted: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
@@ -1159,6 +1164,72 @@ pub struct SetRegistrationSettingsResponse {
     pub requires_approval: bool,
     #[prost(bool, tag="20")]
     pub registration_enabled: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetUsersRequest {
+    #[prost(string, repeated, tag="10")]
+    pub ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetUsersResponse {
+    #[prost(message, repeated, tag="10")]
+    pub users: ::prost::alloc::vec::Vec<User>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListDeletedUsersRequest {
+    /// The calling service: only users it has not marked purged are returned.
+    #[prost(string, tag="10")]
+    pub service: ::prost::alloc::string::String,
+    /// The last user_id of the previous page; empty for the first.
+    #[prost(string, tag="20")]
+    pub after: ::prost::alloc::string::String,
+    /// Default 100, at most 500.
+    #[prost(int32, tag="30")]
+    pub limit: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DeletedUser {
+    #[prost(string, tag="10")]
+    pub user_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="20")]
+    pub deleted_at: i64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListDeletedUsersResponse {
+    #[prost(message, repeated, tag="10")]
+    pub users: ::prost::alloc::vec::Vec<DeletedUser>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MarkUserPurgedRequest {
+    #[prost(string, tag="10")]
+    pub user_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub service: ::prost::alloc::string::String,
+    /// false clears the mark (data was written after the purge, so the purge must run again).
+    #[prost(bool, tag="30")]
+    pub purged: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct MarkUserPurgedResponse {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct FinishUserDeleteRequest {
+    #[prost(string, tag="10")]
+    pub user_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct FinishUserDeleteResponse {
+    #[prost(bool, tag="10")]
+    pub deleted: bool,
 }
 // ---- users ----
 

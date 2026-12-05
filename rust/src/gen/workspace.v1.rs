@@ -363,6 +363,85 @@ pub struct SetUserLimitResponse {
     #[prost(int32, tag="20")]
     pub effective_max_families: i32,
 }
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetWorkspaceInfoRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetWorkspaceInfoResponse {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(enumeration="WorkspaceKind", tag="20")]
+    pub kind: i32,
+    /// Empty for a personal workspace.
+    #[prost(string, tag="30")]
+    pub name: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListWorkspaceMembersRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListWorkspaceMembersResponse {
+    #[prost(message, repeated, tag="10")]
+    pub members: ::prost::alloc::vec::Vec<DirectoryMember>,
+}
+/// DirectoryMember is a member without the profile data (that stays in identity).
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DirectoryMember {
+    #[prost(string, tag="10")]
+    pub user_id: ::prost::alloc::string::String,
+    #[prost(enumeration="WorkspaceRole", tag="20")]
+    pub role: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct IsWorkspaceMemberRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub user_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct IsWorkspaceMemberResponse {
+    #[prost(bool, tag="10")]
+    pub member: bool,
+    #[prost(enumeration="WorkspaceRole", tag="20")]
+    pub role: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct BatchGetWorkspacesRequest {
+    /// At most 500.
+    #[prost(string, repeated, tag="10")]
+    pub workspace_ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct BatchGetWorkspacesResponse {
+    #[prost(message, repeated, tag="10")]
+    pub workspaces: ::prost::alloc::vec::Vec<WorkspaceDirectoryEntry>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct WorkspaceDirectoryEntry {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(enumeration="WorkspaceKind", tag="20")]
+    pub kind: i32,
+    #[prost(string, tag="30")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(message, repeated, tag="40")]
+    pub members: ::prost::alloc::vec::Vec<DirectoryMember>,
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum WorkspaceKind {

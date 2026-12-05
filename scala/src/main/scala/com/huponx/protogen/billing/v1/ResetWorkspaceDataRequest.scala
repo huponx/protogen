@@ -5,9 +5,14 @@
 
 package com.huponx.protogen.billing.v1
 
+/** @param remove
+  *   true: the workspace is being deleted, so nothing is recreated (settings included) and the call removes every row
+  *   the service keeps for it. Same permission, still idempotent.
+  */
 @SerialVersionUID(0L)
 final case class ResetWorkspaceDataRequest(
     workspaceId: _root_.scala.Predef.String = "",
+    remove: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[ResetWorkspaceDataRequest] {
     @transient
@@ -19,6 +24,13 @@ final case class ResetWorkspaceDataRequest(
         val __value = workspaceId
         if (!__value.isEmpty) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(10, __value)
+        }
+      };
+      
+      {
+        val __value = remove
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(20, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -40,9 +52,16 @@ final case class ResetWorkspaceDataRequest(
           _output__.writeString(10, __v)
         }
       };
+      {
+        val __v = remove
+        if (__v != false) {
+          _output__.writeBool(20, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withWorkspaceId(__v: _root_.scala.Predef.String): ResetWorkspaceDataRequest = copy(workspaceId = __v)
+    def withRemove(__v: _root_.scala.Boolean): ResetWorkspaceDataRequest = copy(remove = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -51,12 +70,17 @@ final case class ResetWorkspaceDataRequest(
           val __t = workspaceId
           if (__t != "") __t else null
         }
+        case 20 => {
+          val __t = remove
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
       _root_.scala.Predef.require(__field.containingMessage eq companion.scalaDescriptor)
       (__field.number: @_root_.scala.unchecked) match {
         case 10 => _root_.scalapb.descriptors.PString(workspaceId)
+        case 20 => _root_.scalapb.descriptors.PBoolean(remove)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -68,6 +92,7 @@ object ResetWorkspaceDataRequest extends scalapb.GeneratedMessageCompanion[com.h
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest] = this
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest = {
     var __workspaceId: _root_.scala.Predef.String = ""
+    var __remove: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -76,6 +101,8 @@ object ResetWorkspaceDataRequest extends scalapb.GeneratedMessageCompanion[com.h
         case 0 => _done__ = true
         case 82 =>
           __workspaceId = _input__.readStringRequireUtf8()
+        case 160 =>
+          __remove = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -85,6 +112,7 @@ object ResetWorkspaceDataRequest extends scalapb.GeneratedMessageCompanion[com.h
     }
     com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest(
         workspaceId = __workspaceId,
+        remove = __remove,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -92,7 +120,8 @@ object ResetWorkspaceDataRequest extends scalapb.GeneratedMessageCompanion[com.h
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest(
-        workspaceId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        workspaceId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        remove = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -102,16 +131,21 @@ object ResetWorkspaceDataRequest extends scalapb.GeneratedMessageCompanion[com.h
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest(
-    workspaceId = ""
+    workspaceId = "",
+    remove = false
   )
   implicit class ResetWorkspaceDataRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest](_l) {
     def workspaceId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.workspaceId)((c_, f_) => c_.copy(workspaceId = f_))
+    def remove: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.remove)((c_, f_) => c_.copy(remove = f_))
   }
   final val WORKSPACE_ID_FIELD_NUMBER = 10
+  final val REMOVE_FIELD_NUMBER = 20
   def of(
-    workspaceId: _root_.scala.Predef.String
+    workspaceId: _root_.scala.Predef.String,
+    remove: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest = _root_.com.huponx.protogen.billing.v1.ResetWorkspaceDataRequest(
-    workspaceId
+    workspaceId,
+    remove
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[billing.v1.ResetWorkspaceDataRequest])
 }

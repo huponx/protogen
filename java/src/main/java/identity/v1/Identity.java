@@ -4625,6 +4625,22 @@ public final class Identity {
      * @return The lastLoginAt.
      */
     long getLastLoginAt();
+
+    /**
+     * <code>bool email_verified = 150 [json_name = "emailVerified"];</code>
+     * @return The emailVerified.
+     */
+    boolean getEmailVerified();
+
+    /**
+     * <pre>
+     * The account was deleted (soft); email and name are anonymized.
+     * </pre>
+     *
+     * <code>bool deleted = 160 [json_name = "deleted"];</code>
+     * @return The deleted.
+     */
+    boolean getDeleted();
   }
   /**
    * Protobuf type {@code identity.v1.User}
@@ -5047,6 +5063,32 @@ public final class Identity {
       return lastLoginAt_;
     }
 
+    public static final int EMAIL_VERIFIED_FIELD_NUMBER = 150;
+    private boolean emailVerified_ = false;
+    /**
+     * <code>bool email_verified = 150 [json_name = "emailVerified"];</code>
+     * @return The emailVerified.
+     */
+    @java.lang.Override
+    public boolean getEmailVerified() {
+      return emailVerified_;
+    }
+
+    public static final int DELETED_FIELD_NUMBER = 160;
+    private boolean deleted_ = false;
+    /**
+     * <pre>
+     * The account was deleted (soft); email and name are anonymized.
+     * </pre>
+     *
+     * <code>bool deleted = 160 [json_name = "deleted"];</code>
+     * @return The deleted.
+     */
+    @java.lang.Override
+    public boolean getDeleted() {
+      return deleted_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -5102,6 +5144,12 @@ public final class Identity {
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(theme_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 140, theme_);
+      }
+      if (emailVerified_ != false) {
+        output.writeBool(150, emailVerified_);
+      }
+      if (deleted_ != false) {
+        output.writeBool(160, deleted_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -5166,6 +5214,14 @@ public final class Identity {
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(theme_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(140, theme_);
       }
+      if (emailVerified_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(150, emailVerified_);
+      }
+      if (deleted_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(160, deleted_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -5208,6 +5264,10 @@ public final class Identity {
           .equals(other.getAvatar())) return false;
       if (getLastLoginAt()
           != other.getLastLoginAt()) return false;
+      if (getEmailVerified()
+          != other.getEmailVerified()) return false;
+      if (getDeleted()
+          != other.getDeleted()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -5255,6 +5315,12 @@ public final class Identity {
       hash = (37 * hash) + LAST_LOGIN_AT_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getLastLoginAt());
+      hash = (37 * hash) + EMAIL_VERIFIED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getEmailVerified());
+      hash = (37 * hash) + DELETED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getDeleted());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -5401,6 +5467,8 @@ public final class Identity {
         hasAvatar_ = false;
         avatar_ = "";
         lastLoginAt_ = 0L;
+        emailVerified_ = false;
+        deleted_ = false;
         return this;
       }
 
@@ -5477,6 +5545,12 @@ public final class Identity {
         if (((from_bitField0_ & 0x00002000) != 0)) {
           result.lastLoginAt_ = lastLoginAt_;
         }
+        if (((from_bitField0_ & 0x00004000) != 0)) {
+          result.emailVerified_ = emailVerified_;
+        }
+        if (((from_bitField0_ & 0x00008000) != 0)) {
+          result.deleted_ = deleted_;
+        }
       }
 
       @java.lang.Override
@@ -5551,6 +5625,12 @@ public final class Identity {
         }
         if (other.getLastLoginAt() != 0L) {
           setLastLoginAt(other.getLastLoginAt());
+        }
+        if (other.getEmailVerified() != false) {
+          setEmailVerified(other.getEmailVerified());
+        }
+        if (other.getDeleted() != false) {
+          setDeleted(other.getDeleted());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -5649,6 +5729,16 @@ public final class Identity {
                 bitField0_ |= 0x00000400;
                 break;
               } // case 1122
+              case 1200: {
+                emailVerified_ = input.readBool();
+                bitField0_ |= 0x00004000;
+                break;
+              } // case 1200
+              case 1280: {
+                deleted_ = input.readBool();
+                bitField0_ |= 0x00008000;
+                break;
+              } // case 1280
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -6502,6 +6592,82 @@ public final class Identity {
       public Builder clearLastLoginAt() {
         bitField0_ = (bitField0_ & ~0x00002000);
         lastLoginAt_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private boolean emailVerified_ ;
+      /**
+       * <code>bool email_verified = 150 [json_name = "emailVerified"];</code>
+       * @return The emailVerified.
+       */
+      @java.lang.Override
+      public boolean getEmailVerified() {
+        return emailVerified_;
+      }
+      /**
+       * <code>bool email_verified = 150 [json_name = "emailVerified"];</code>
+       * @param value The emailVerified to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEmailVerified(boolean value) {
+
+        emailVerified_ = value;
+        bitField0_ |= 0x00004000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool email_verified = 150 [json_name = "emailVerified"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEmailVerified() {
+        bitField0_ = (bitField0_ & ~0x00004000);
+        emailVerified_ = false;
+        onChanged();
+        return this;
+      }
+
+      private boolean deleted_ ;
+      /**
+       * <pre>
+       * The account was deleted (soft); email and name are anonymized.
+       * </pre>
+       *
+       * <code>bool deleted = 160 [json_name = "deleted"];</code>
+       * @return The deleted.
+       */
+      @java.lang.Override
+      public boolean getDeleted() {
+        return deleted_;
+      }
+      /**
+       * <pre>
+       * The account was deleted (soft); email and name are anonymized.
+       * </pre>
+       *
+       * <code>bool deleted = 160 [json_name = "deleted"];</code>
+       * @param value The deleted to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeleted(boolean value) {
+
+        deleted_ = value;
+        bitField0_ |= 0x00008000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The account was deleted (soft); email and name are anonymized.
+       * </pre>
+       *
+       * <code>bool deleted = 160 [json_name = "deleted"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeleted() {
+        bitField0_ = (bitField0_ & ~0x00008000);
+        deleted_ = false;
         onChanged();
         return this;
       }
@@ -88245,6 +88411,5518 @@ java.lang.String defaultValue) {
 
   }
 
+  public interface GetUsersRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:identity.v1.GetUsersRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated string ids = 10 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    java.util.List<java.lang.String>
+        getIdsList();
+    /**
+     * <code>repeated string ids = 10 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    int getIdsCount();
+    /**
+     * <code>repeated string ids = 10 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    java.lang.String getIds(int index);
+    /**
+     * <code>repeated string ids = 10 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    com.google.protobuf.ByteString
+        getIdsBytes(int index);
+  }
+  /**
+   * Protobuf type {@code identity.v1.GetUsersRequest}
+   */
+  public static final class GetUsersRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:identity.v1.GetUsersRequest)
+      GetUsersRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        GetUsersRequest.class.getName());
+    }
+    // Use GetUsersRequest.newBuilder() to construct.
+    private GetUsersRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetUsersRequest() {
+      ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return identity.v1.Identity.internal_static_identity_v1_GetUsersRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return identity.v1.Identity.internal_static_identity_v1_GetUsersRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              identity.v1.Identity.GetUsersRequest.class, identity.v1.Identity.GetUsersRequest.Builder.class);
+    }
+
+    public static final int IDS_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList ids_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    /**
+     * <code>repeated string ids = 10 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getIdsList() {
+      return ids_;
+    }
+    /**
+     * <code>repeated string ids = 10 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    public int getIdsCount() {
+      return ids_.size();
+    }
+    /**
+     * <code>repeated string ids = 10 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    public java.lang.String getIds(int index) {
+      return ids_.get(index);
+    }
+    /**
+     * <code>repeated string ids = 10 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getIdsBytes(int index) {
+      return ids_.getByteString(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < ids_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, ids_.getRaw(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < ids_.size(); i++) {
+          dataSize += computeStringSizeNoTag(ids_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getIdsList().size();
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof identity.v1.Identity.GetUsersRequest)) {
+        return super.equals(obj);
+      }
+      identity.v1.Identity.GetUsersRequest other = (identity.v1.Identity.GetUsersRequest) obj;
+
+      if (!getIdsList()
+          .equals(other.getIdsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getIdsCount() > 0) {
+        hash = (37 * hash) + IDS_FIELD_NUMBER;
+        hash = (53 * hash) + getIdsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static identity.v1.Identity.GetUsersRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.GetUsersRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.GetUsersRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.GetUsersRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.GetUsersRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.GetUsersRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.GetUsersRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.GetUsersRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static identity.v1.Identity.GetUsersRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static identity.v1.Identity.GetUsersRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static identity.v1.Identity.GetUsersRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.GetUsersRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(identity.v1.Identity.GetUsersRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code identity.v1.GetUsersRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:identity.v1.GetUsersRequest)
+        identity.v1.Identity.GetUsersRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return identity.v1.Identity.internal_static_identity_v1_GetUsersRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return identity.v1.Identity.internal_static_identity_v1_GetUsersRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                identity.v1.Identity.GetUsersRequest.class, identity.v1.Identity.GetUsersRequest.Builder.class);
+      }
+
+      // Construct using identity.v1.Identity.GetUsersRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        ids_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return identity.v1.Identity.internal_static_identity_v1_GetUsersRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.GetUsersRequest getDefaultInstanceForType() {
+        return identity.v1.Identity.GetUsersRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.GetUsersRequest build() {
+        identity.v1.Identity.GetUsersRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.GetUsersRequest buildPartial() {
+        identity.v1.Identity.GetUsersRequest result = new identity.v1.Identity.GetUsersRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(identity.v1.Identity.GetUsersRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          ids_.makeImmutable();
+          result.ids_ = ids_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof identity.v1.Identity.GetUsersRequest) {
+          return mergeFrom((identity.v1.Identity.GetUsersRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(identity.v1.Identity.GetUsersRequest other) {
+        if (other == identity.v1.Identity.GetUsersRequest.getDefaultInstance()) return this;
+        if (!other.ids_.isEmpty()) {
+          if (ids_.isEmpty()) {
+            ids_ = other.ids_;
+            bitField0_ |= 0x00000001;
+          } else {
+            ensureIdsIsMutable();
+            ids_.addAll(other.ids_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureIdsIsMutable();
+                ids_.add(s);
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.LazyStringArrayList ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      private void ensureIdsIsMutable() {
+        if (!ids_.isModifiable()) {
+          ids_ = new com.google.protobuf.LazyStringArrayList(ids_);
+        }
+        bitField0_ |= 0x00000001;
+      }
+      /**
+       * <code>repeated string ids = 10 [json_name = "ids"];</code>
+       * @return A list containing the ids.
+       */
+      public com.google.protobuf.ProtocolStringList
+          getIdsList() {
+        ids_.makeImmutable();
+        return ids_;
+      }
+      /**
+       * <code>repeated string ids = 10 [json_name = "ids"];</code>
+       * @return The count of ids.
+       */
+      public int getIdsCount() {
+        return ids_.size();
+      }
+      /**
+       * <code>repeated string ids = 10 [json_name = "ids"];</code>
+       * @param index The index of the element to return.
+       * @return The ids at the given index.
+       */
+      public java.lang.String getIds(int index) {
+        return ids_.get(index);
+      }
+      /**
+       * <code>repeated string ids = 10 [json_name = "ids"];</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the ids at the given index.
+       */
+      public com.google.protobuf.ByteString
+          getIdsBytes(int index) {
+        return ids_.getByteString(index);
+      }
+      /**
+       * <code>repeated string ids = 10 [json_name = "ids"];</code>
+       * @param index The index to set the value at.
+       * @param value The ids to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIds(
+          int index, java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.set(index, value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 10 [json_name = "ids"];</code>
+       * @param value The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIds(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 10 [json_name = "ids"];</code>
+       * @param values The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllIds(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, ids_);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 10 [json_name = "ids"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIds() {
+        ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 10 [json_name = "ids"];</code>
+       * @param value The bytes of the ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIdsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:identity.v1.GetUsersRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:identity.v1.GetUsersRequest)
+    private static final identity.v1.Identity.GetUsersRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new identity.v1.Identity.GetUsersRequest();
+    }
+
+    public static identity.v1.Identity.GetUsersRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetUsersRequest>
+        PARSER = new com.google.protobuf.AbstractParser<GetUsersRequest>() {
+      @java.lang.Override
+      public GetUsersRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetUsersRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetUsersRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public identity.v1.Identity.GetUsersRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GetUsersResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:identity.v1.GetUsersResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    java.util.List<identity.v1.Identity.User> 
+        getUsersList();
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    identity.v1.Identity.User getUsers(int index);
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    int getUsersCount();
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    java.util.List<? extends identity.v1.Identity.UserOrBuilder> 
+        getUsersOrBuilderList();
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    identity.v1.Identity.UserOrBuilder getUsersOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code identity.v1.GetUsersResponse}
+   */
+  public static final class GetUsersResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:identity.v1.GetUsersResponse)
+      GetUsersResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        GetUsersResponse.class.getName());
+    }
+    // Use GetUsersResponse.newBuilder() to construct.
+    private GetUsersResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetUsersResponse() {
+      users_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return identity.v1.Identity.internal_static_identity_v1_GetUsersResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return identity.v1.Identity.internal_static_identity_v1_GetUsersResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              identity.v1.Identity.GetUsersResponse.class, identity.v1.Identity.GetUsersResponse.Builder.class);
+    }
+
+    public static final int USERS_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private java.util.List<identity.v1.Identity.User> users_;
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<identity.v1.Identity.User> getUsersList() {
+      return users_;
+    }
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends identity.v1.Identity.UserOrBuilder> 
+        getUsersOrBuilderList() {
+      return users_;
+    }
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public int getUsersCount() {
+      return users_.size();
+    }
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public identity.v1.Identity.User getUsers(int index) {
+      return users_.get(index);
+    }
+    /**
+     * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public identity.v1.Identity.UserOrBuilder getUsersOrBuilder(
+        int index) {
+      return users_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < users_.size(); i++) {
+        output.writeMessage(10, users_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < users_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(10, users_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof identity.v1.Identity.GetUsersResponse)) {
+        return super.equals(obj);
+      }
+      identity.v1.Identity.GetUsersResponse other = (identity.v1.Identity.GetUsersResponse) obj;
+
+      if (!getUsersList()
+          .equals(other.getUsersList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getUsersCount() > 0) {
+        hash = (37 * hash) + USERS_FIELD_NUMBER;
+        hash = (53 * hash) + getUsersList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static identity.v1.Identity.GetUsersResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.GetUsersResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.GetUsersResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.GetUsersResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.GetUsersResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.GetUsersResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.GetUsersResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.GetUsersResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static identity.v1.Identity.GetUsersResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static identity.v1.Identity.GetUsersResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static identity.v1.Identity.GetUsersResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.GetUsersResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(identity.v1.Identity.GetUsersResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code identity.v1.GetUsersResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:identity.v1.GetUsersResponse)
+        identity.v1.Identity.GetUsersResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return identity.v1.Identity.internal_static_identity_v1_GetUsersResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return identity.v1.Identity.internal_static_identity_v1_GetUsersResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                identity.v1.Identity.GetUsersResponse.class, identity.v1.Identity.GetUsersResponse.Builder.class);
+      }
+
+      // Construct using identity.v1.Identity.GetUsersResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (usersBuilder_ == null) {
+          users_ = java.util.Collections.emptyList();
+        } else {
+          users_ = null;
+          usersBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return identity.v1.Identity.internal_static_identity_v1_GetUsersResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.GetUsersResponse getDefaultInstanceForType() {
+        return identity.v1.Identity.GetUsersResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.GetUsersResponse build() {
+        identity.v1.Identity.GetUsersResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.GetUsersResponse buildPartial() {
+        identity.v1.Identity.GetUsersResponse result = new identity.v1.Identity.GetUsersResponse(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(identity.v1.Identity.GetUsersResponse result) {
+        if (usersBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            users_ = java.util.Collections.unmodifiableList(users_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.users_ = users_;
+        } else {
+          result.users_ = usersBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(identity.v1.Identity.GetUsersResponse result) {
+        int from_bitField0_ = bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof identity.v1.Identity.GetUsersResponse) {
+          return mergeFrom((identity.v1.Identity.GetUsersResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(identity.v1.Identity.GetUsersResponse other) {
+        if (other == identity.v1.Identity.GetUsersResponse.getDefaultInstance()) return this;
+        if (usersBuilder_ == null) {
+          if (!other.users_.isEmpty()) {
+            if (users_.isEmpty()) {
+              users_ = other.users_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureUsersIsMutable();
+              users_.addAll(other.users_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.users_.isEmpty()) {
+            if (usersBuilder_.isEmpty()) {
+              usersBuilder_.dispose();
+              usersBuilder_ = null;
+              users_ = other.users_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              usersBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getUsersFieldBuilder() : null;
+            } else {
+              usersBuilder_.addAllMessages(other.users_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                identity.v1.Identity.User m =
+                    input.readMessage(
+                        identity.v1.Identity.User.parser(),
+                        extensionRegistry);
+                if (usersBuilder_ == null) {
+                  ensureUsersIsMutable();
+                  users_.add(m);
+                } else {
+                  usersBuilder_.addMessage(m);
+                }
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<identity.v1.Identity.User> users_ =
+        java.util.Collections.emptyList();
+      private void ensureUsersIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          users_ = new java.util.ArrayList<identity.v1.Identity.User>(users_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          identity.v1.Identity.User, identity.v1.Identity.User.Builder, identity.v1.Identity.UserOrBuilder> usersBuilder_;
+
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public java.util.List<identity.v1.Identity.User> getUsersList() {
+        if (usersBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(users_);
+        } else {
+          return usersBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public int getUsersCount() {
+        if (usersBuilder_ == null) {
+          return users_.size();
+        } else {
+          return usersBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.User getUsers(int index) {
+        if (usersBuilder_ == null) {
+          return users_.get(index);
+        } else {
+          return usersBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public Builder setUsers(
+          int index, identity.v1.Identity.User value) {
+        if (usersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureUsersIsMutable();
+          users_.set(index, value);
+          onChanged();
+        } else {
+          usersBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public Builder setUsers(
+          int index, identity.v1.Identity.User.Builder builderForValue) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          users_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          usersBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public Builder addUsers(identity.v1.Identity.User value) {
+        if (usersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureUsersIsMutable();
+          users_.add(value);
+          onChanged();
+        } else {
+          usersBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public Builder addUsers(
+          int index, identity.v1.Identity.User value) {
+        if (usersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureUsersIsMutable();
+          users_.add(index, value);
+          onChanged();
+        } else {
+          usersBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public Builder addUsers(
+          identity.v1.Identity.User.Builder builderForValue) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          users_.add(builderForValue.build());
+          onChanged();
+        } else {
+          usersBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public Builder addUsers(
+          int index, identity.v1.Identity.User.Builder builderForValue) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          users_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          usersBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public Builder addAllUsers(
+          java.lang.Iterable<? extends identity.v1.Identity.User> values) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, users_);
+          onChanged();
+        } else {
+          usersBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public Builder clearUsers() {
+        if (usersBuilder_ == null) {
+          users_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          usersBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public Builder removeUsers(int index) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          users_.remove(index);
+          onChanged();
+        } else {
+          usersBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.User.Builder getUsersBuilder(
+          int index) {
+        return getUsersFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.UserOrBuilder getUsersOrBuilder(
+          int index) {
+        if (usersBuilder_ == null) {
+          return users_.get(index);  } else {
+          return usersBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public java.util.List<? extends identity.v1.Identity.UserOrBuilder> 
+           getUsersOrBuilderList() {
+        if (usersBuilder_ != null) {
+          return usersBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(users_);
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.User.Builder addUsersBuilder() {
+        return getUsersFieldBuilder().addBuilder(
+            identity.v1.Identity.User.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.User.Builder addUsersBuilder(
+          int index) {
+        return getUsersFieldBuilder().addBuilder(
+            index, identity.v1.Identity.User.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .identity.v1.User users = 10 [json_name = "users"];</code>
+       */
+      public java.util.List<identity.v1.Identity.User.Builder> 
+           getUsersBuilderList() {
+        return getUsersFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          identity.v1.Identity.User, identity.v1.Identity.User.Builder, identity.v1.Identity.UserOrBuilder> 
+          getUsersFieldBuilder() {
+        if (usersBuilder_ == null) {
+          usersBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              identity.v1.Identity.User, identity.v1.Identity.User.Builder, identity.v1.Identity.UserOrBuilder>(
+                  users_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          users_ = null;
+        }
+        return usersBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:identity.v1.GetUsersResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:identity.v1.GetUsersResponse)
+    private static final identity.v1.Identity.GetUsersResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new identity.v1.Identity.GetUsersResponse();
+    }
+
+    public static identity.v1.Identity.GetUsersResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetUsersResponse>
+        PARSER = new com.google.protobuf.AbstractParser<GetUsersResponse>() {
+      @java.lang.Override
+      public GetUsersResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetUsersResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetUsersResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public identity.v1.Identity.GetUsersResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ListDeletedUsersRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:identity.v1.ListDeletedUsersRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * The calling service: only users it has not marked purged are returned.
+     * </pre>
+     *
+     * <code>string service = 10 [json_name = "service"];</code>
+     * @return The service.
+     */
+    java.lang.String getService();
+    /**
+     * <pre>
+     * The calling service: only users it has not marked purged are returned.
+     * </pre>
+     *
+     * <code>string service = 10 [json_name = "service"];</code>
+     * @return The bytes for service.
+     */
+    com.google.protobuf.ByteString
+        getServiceBytes();
+
+    /**
+     * <pre>
+     * The last user_id of the previous page; empty for the first.
+     * </pre>
+     *
+     * <code>string after = 20 [json_name = "after"];</code>
+     * @return The after.
+     */
+    java.lang.String getAfter();
+    /**
+     * <pre>
+     * The last user_id of the previous page; empty for the first.
+     * </pre>
+     *
+     * <code>string after = 20 [json_name = "after"];</code>
+     * @return The bytes for after.
+     */
+    com.google.protobuf.ByteString
+        getAfterBytes();
+
+    /**
+     * <pre>
+     * Default 100, at most 500.
+     * </pre>
+     *
+     * <code>int32 limit = 30 [json_name = "limit"];</code>
+     * @return The limit.
+     */
+    int getLimit();
+  }
+  /**
+   * Protobuf type {@code identity.v1.ListDeletedUsersRequest}
+   */
+  public static final class ListDeletedUsersRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:identity.v1.ListDeletedUsersRequest)
+      ListDeletedUsersRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ListDeletedUsersRequest.class.getName());
+    }
+    // Use ListDeletedUsersRequest.newBuilder() to construct.
+    private ListDeletedUsersRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ListDeletedUsersRequest() {
+      service_ = "";
+      after_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              identity.v1.Identity.ListDeletedUsersRequest.class, identity.v1.Identity.ListDeletedUsersRequest.Builder.class);
+    }
+
+    public static final int SERVICE_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object service_ = "";
+    /**
+     * <pre>
+     * The calling service: only users it has not marked purged are returned.
+     * </pre>
+     *
+     * <code>string service = 10 [json_name = "service"];</code>
+     * @return The service.
+     */
+    @java.lang.Override
+    public java.lang.String getService() {
+      java.lang.Object ref = service_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        service_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The calling service: only users it has not marked purged are returned.
+     * </pre>
+     *
+     * <code>string service = 10 [json_name = "service"];</code>
+     * @return The bytes for service.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getServiceBytes() {
+      java.lang.Object ref = service_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        service_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int AFTER_FIELD_NUMBER = 20;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object after_ = "";
+    /**
+     * <pre>
+     * The last user_id of the previous page; empty for the first.
+     * </pre>
+     *
+     * <code>string after = 20 [json_name = "after"];</code>
+     * @return The after.
+     */
+    @java.lang.Override
+    public java.lang.String getAfter() {
+      java.lang.Object ref = after_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        after_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The last user_id of the previous page; empty for the first.
+     * </pre>
+     *
+     * <code>string after = 20 [json_name = "after"];</code>
+     * @return The bytes for after.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAfterBytes() {
+      java.lang.Object ref = after_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        after_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int LIMIT_FIELD_NUMBER = 30;
+    private int limit_ = 0;
+    /**
+     * <pre>
+     * Default 100, at most 500.
+     * </pre>
+     *
+     * <code>int32 limit = 30 [json_name = "limit"];</code>
+     * @return The limit.
+     */
+    @java.lang.Override
+    public int getLimit() {
+      return limit_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(service_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, service_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(after_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 20, after_);
+      }
+      if (limit_ != 0) {
+        output.writeInt32(30, limit_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(service_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, service_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(after_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(20, after_);
+      }
+      if (limit_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(30, limit_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof identity.v1.Identity.ListDeletedUsersRequest)) {
+        return super.equals(obj);
+      }
+      identity.v1.Identity.ListDeletedUsersRequest other = (identity.v1.Identity.ListDeletedUsersRequest) obj;
+
+      if (!getService()
+          .equals(other.getService())) return false;
+      if (!getAfter()
+          .equals(other.getAfter())) return false;
+      if (getLimit()
+          != other.getLimit()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + SERVICE_FIELD_NUMBER;
+      hash = (53 * hash) + getService().hashCode();
+      hash = (37 * hash) + AFTER_FIELD_NUMBER;
+      hash = (53 * hash) + getAfter().hashCode();
+      hash = (37 * hash) + LIMIT_FIELD_NUMBER;
+      hash = (53 * hash) + getLimit();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static identity.v1.Identity.ListDeletedUsersRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static identity.v1.Identity.ListDeletedUsersRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.ListDeletedUsersRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(identity.v1.Identity.ListDeletedUsersRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code identity.v1.ListDeletedUsersRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:identity.v1.ListDeletedUsersRequest)
+        identity.v1.Identity.ListDeletedUsersRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                identity.v1.Identity.ListDeletedUsersRequest.class, identity.v1.Identity.ListDeletedUsersRequest.Builder.class);
+      }
+
+      // Construct using identity.v1.Identity.ListDeletedUsersRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        service_ = "";
+        after_ = "";
+        limit_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.ListDeletedUsersRequest getDefaultInstanceForType() {
+        return identity.v1.Identity.ListDeletedUsersRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.ListDeletedUsersRequest build() {
+        identity.v1.Identity.ListDeletedUsersRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.ListDeletedUsersRequest buildPartial() {
+        identity.v1.Identity.ListDeletedUsersRequest result = new identity.v1.Identity.ListDeletedUsersRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(identity.v1.Identity.ListDeletedUsersRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.service_ = service_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.after_ = after_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.limit_ = limit_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof identity.v1.Identity.ListDeletedUsersRequest) {
+          return mergeFrom((identity.v1.Identity.ListDeletedUsersRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(identity.v1.Identity.ListDeletedUsersRequest other) {
+        if (other == identity.v1.Identity.ListDeletedUsersRequest.getDefaultInstance()) return this;
+        if (!other.getService().isEmpty()) {
+          service_ = other.service_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getAfter().isEmpty()) {
+          after_ = other.after_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (other.getLimit() != 0) {
+          setLimit(other.getLimit());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                service_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 162: {
+                after_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 162
+              case 240: {
+                limit_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 240
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object service_ = "";
+      /**
+       * <pre>
+       * The calling service: only users it has not marked purged are returned.
+       * </pre>
+       *
+       * <code>string service = 10 [json_name = "service"];</code>
+       * @return The service.
+       */
+      public java.lang.String getService() {
+        java.lang.Object ref = service_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          service_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The calling service: only users it has not marked purged are returned.
+       * </pre>
+       *
+       * <code>string service = 10 [json_name = "service"];</code>
+       * @return The bytes for service.
+       */
+      public com.google.protobuf.ByteString
+          getServiceBytes() {
+        java.lang.Object ref = service_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          service_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The calling service: only users it has not marked purged are returned.
+       * </pre>
+       *
+       * <code>string service = 10 [json_name = "service"];</code>
+       * @param value The service to set.
+       * @return This builder for chaining.
+       */
+      public Builder setService(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        service_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The calling service: only users it has not marked purged are returned.
+       * </pre>
+       *
+       * <code>string service = 10 [json_name = "service"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearService() {
+        service_ = getDefaultInstance().getService();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The calling service: only users it has not marked purged are returned.
+       * </pre>
+       *
+       * <code>string service = 10 [json_name = "service"];</code>
+       * @param value The bytes for service to set.
+       * @return This builder for chaining.
+       */
+      public Builder setServiceBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        service_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object after_ = "";
+      /**
+       * <pre>
+       * The last user_id of the previous page; empty for the first.
+       * </pre>
+       *
+       * <code>string after = 20 [json_name = "after"];</code>
+       * @return The after.
+       */
+      public java.lang.String getAfter() {
+        java.lang.Object ref = after_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          after_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The last user_id of the previous page; empty for the first.
+       * </pre>
+       *
+       * <code>string after = 20 [json_name = "after"];</code>
+       * @return The bytes for after.
+       */
+      public com.google.protobuf.ByteString
+          getAfterBytes() {
+        java.lang.Object ref = after_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          after_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The last user_id of the previous page; empty for the first.
+       * </pre>
+       *
+       * <code>string after = 20 [json_name = "after"];</code>
+       * @param value The after to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAfter(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        after_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The last user_id of the previous page; empty for the first.
+       * </pre>
+       *
+       * <code>string after = 20 [json_name = "after"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAfter() {
+        after_ = getDefaultInstance().getAfter();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The last user_id of the previous page; empty for the first.
+       * </pre>
+       *
+       * <code>string after = 20 [json_name = "after"];</code>
+       * @param value The bytes for after to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAfterBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        after_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private int limit_ ;
+      /**
+       * <pre>
+       * Default 100, at most 500.
+       * </pre>
+       *
+       * <code>int32 limit = 30 [json_name = "limit"];</code>
+       * @return The limit.
+       */
+      @java.lang.Override
+      public int getLimit() {
+        return limit_;
+      }
+      /**
+       * <pre>
+       * Default 100, at most 500.
+       * </pre>
+       *
+       * <code>int32 limit = 30 [json_name = "limit"];</code>
+       * @param value The limit to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLimit(int value) {
+
+        limit_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Default 100, at most 500.
+       * </pre>
+       *
+       * <code>int32 limit = 30 [json_name = "limit"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLimit() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        limit_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:identity.v1.ListDeletedUsersRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:identity.v1.ListDeletedUsersRequest)
+    private static final identity.v1.Identity.ListDeletedUsersRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new identity.v1.Identity.ListDeletedUsersRequest();
+    }
+
+    public static identity.v1.Identity.ListDeletedUsersRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ListDeletedUsersRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ListDeletedUsersRequest>() {
+      @java.lang.Override
+      public ListDeletedUsersRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ListDeletedUsersRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ListDeletedUsersRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public identity.v1.Identity.ListDeletedUsersRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface DeletedUserOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:identity.v1.DeletedUser)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    java.lang.String getUserId();
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    com.google.protobuf.ByteString
+        getUserIdBytes();
+
+    /**
+     * <code>int64 deleted_at = 20 [json_name = "deletedAt"];</code>
+     * @return The deletedAt.
+     */
+    long getDeletedAt();
+  }
+  /**
+   * Protobuf type {@code identity.v1.DeletedUser}
+   */
+  public static final class DeletedUser extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:identity.v1.DeletedUser)
+      DeletedUserOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        DeletedUser.class.getName());
+    }
+    // Use DeletedUser.newBuilder() to construct.
+    private DeletedUser(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private DeletedUser() {
+      userId_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return identity.v1.Identity.internal_static_identity_v1_DeletedUser_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return identity.v1.Identity.internal_static_identity_v1_DeletedUser_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              identity.v1.Identity.DeletedUser.class, identity.v1.Identity.DeletedUser.Builder.class);
+    }
+
+    public static final int USER_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object userId_ = "";
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    @java.lang.Override
+    public java.lang.String getUserId() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        userId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUserIdBytes() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        userId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int DELETED_AT_FIELD_NUMBER = 20;
+    private long deletedAt_ = 0L;
+    /**
+     * <code>int64 deleted_at = 20 [json_name = "deletedAt"];</code>
+     * @return The deletedAt.
+     */
+    @java.lang.Override
+    public long getDeletedAt() {
+      return deletedAt_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, userId_);
+      }
+      if (deletedAt_ != 0L) {
+        output.writeInt64(20, deletedAt_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, userId_);
+      }
+      if (deletedAt_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(20, deletedAt_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof identity.v1.Identity.DeletedUser)) {
+        return super.equals(obj);
+      }
+      identity.v1.Identity.DeletedUser other = (identity.v1.Identity.DeletedUser) obj;
+
+      if (!getUserId()
+          .equals(other.getUserId())) return false;
+      if (getDeletedAt()
+          != other.getDeletedAt()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + USER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getUserId().hashCode();
+      hash = (37 * hash) + DELETED_AT_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getDeletedAt());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static identity.v1.Identity.DeletedUser parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.DeletedUser parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.DeletedUser parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.DeletedUser parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.DeletedUser parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.DeletedUser parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.DeletedUser parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.DeletedUser parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static identity.v1.Identity.DeletedUser parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static identity.v1.Identity.DeletedUser parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static identity.v1.Identity.DeletedUser parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.DeletedUser parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(identity.v1.Identity.DeletedUser prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code identity.v1.DeletedUser}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:identity.v1.DeletedUser)
+        identity.v1.Identity.DeletedUserOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return identity.v1.Identity.internal_static_identity_v1_DeletedUser_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return identity.v1.Identity.internal_static_identity_v1_DeletedUser_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                identity.v1.Identity.DeletedUser.class, identity.v1.Identity.DeletedUser.Builder.class);
+      }
+
+      // Construct using identity.v1.Identity.DeletedUser.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        userId_ = "";
+        deletedAt_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return identity.v1.Identity.internal_static_identity_v1_DeletedUser_descriptor;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.DeletedUser getDefaultInstanceForType() {
+        return identity.v1.Identity.DeletedUser.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.DeletedUser build() {
+        identity.v1.Identity.DeletedUser result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.DeletedUser buildPartial() {
+        identity.v1.Identity.DeletedUser result = new identity.v1.Identity.DeletedUser(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(identity.v1.Identity.DeletedUser result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.userId_ = userId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.deletedAt_ = deletedAt_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof identity.v1.Identity.DeletedUser) {
+          return mergeFrom((identity.v1.Identity.DeletedUser)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(identity.v1.Identity.DeletedUser other) {
+        if (other == identity.v1.Identity.DeletedUser.getDefaultInstance()) return this;
+        if (!other.getUserId().isEmpty()) {
+          userId_ = other.userId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (other.getDeletedAt() != 0L) {
+          setDeletedAt(other.getDeletedAt());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                userId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 160: {
+                deletedAt_ = input.readInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object userId_ = "";
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The userId.
+       */
+      public java.lang.String getUserId() {
+        java.lang.Object ref = userId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          userId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The bytes for userId.
+       */
+      public com.google.protobuf.ByteString
+          getUserIdBytes() {
+        java.lang.Object ref = userId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          userId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUserId() {
+        userId_ = getDefaultInstance().getUserId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The bytes for userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private long deletedAt_ ;
+      /**
+       * <code>int64 deleted_at = 20 [json_name = "deletedAt"];</code>
+       * @return The deletedAt.
+       */
+      @java.lang.Override
+      public long getDeletedAt() {
+        return deletedAt_;
+      }
+      /**
+       * <code>int64 deleted_at = 20 [json_name = "deletedAt"];</code>
+       * @param value The deletedAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeletedAt(long value) {
+
+        deletedAt_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 deleted_at = 20 [json_name = "deletedAt"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeletedAt() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        deletedAt_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:identity.v1.DeletedUser)
+    }
+
+    // @@protoc_insertion_point(class_scope:identity.v1.DeletedUser)
+    private static final identity.v1.Identity.DeletedUser DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new identity.v1.Identity.DeletedUser();
+    }
+
+    public static identity.v1.Identity.DeletedUser getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<DeletedUser>
+        PARSER = new com.google.protobuf.AbstractParser<DeletedUser>() {
+      @java.lang.Override
+      public DeletedUser parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<DeletedUser> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<DeletedUser> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public identity.v1.Identity.DeletedUser getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ListDeletedUsersResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:identity.v1.ListDeletedUsersResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    java.util.List<identity.v1.Identity.DeletedUser> 
+        getUsersList();
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    identity.v1.Identity.DeletedUser getUsers(int index);
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    int getUsersCount();
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    java.util.List<? extends identity.v1.Identity.DeletedUserOrBuilder> 
+        getUsersOrBuilderList();
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    identity.v1.Identity.DeletedUserOrBuilder getUsersOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code identity.v1.ListDeletedUsersResponse}
+   */
+  public static final class ListDeletedUsersResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:identity.v1.ListDeletedUsersResponse)
+      ListDeletedUsersResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ListDeletedUsersResponse.class.getName());
+    }
+    // Use ListDeletedUsersResponse.newBuilder() to construct.
+    private ListDeletedUsersResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ListDeletedUsersResponse() {
+      users_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              identity.v1.Identity.ListDeletedUsersResponse.class, identity.v1.Identity.ListDeletedUsersResponse.Builder.class);
+    }
+
+    public static final int USERS_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private java.util.List<identity.v1.Identity.DeletedUser> users_;
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<identity.v1.Identity.DeletedUser> getUsersList() {
+      return users_;
+    }
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends identity.v1.Identity.DeletedUserOrBuilder> 
+        getUsersOrBuilderList() {
+      return users_;
+    }
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public int getUsersCount() {
+      return users_.size();
+    }
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public identity.v1.Identity.DeletedUser getUsers(int index) {
+      return users_.get(index);
+    }
+    /**
+     * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+     */
+    @java.lang.Override
+    public identity.v1.Identity.DeletedUserOrBuilder getUsersOrBuilder(
+        int index) {
+      return users_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < users_.size(); i++) {
+        output.writeMessage(10, users_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < users_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(10, users_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof identity.v1.Identity.ListDeletedUsersResponse)) {
+        return super.equals(obj);
+      }
+      identity.v1.Identity.ListDeletedUsersResponse other = (identity.v1.Identity.ListDeletedUsersResponse) obj;
+
+      if (!getUsersList()
+          .equals(other.getUsersList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getUsersCount() > 0) {
+        hash = (37 * hash) + USERS_FIELD_NUMBER;
+        hash = (53 * hash) + getUsersList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static identity.v1.Identity.ListDeletedUsersResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static identity.v1.Identity.ListDeletedUsersResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.ListDeletedUsersResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(identity.v1.Identity.ListDeletedUsersResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code identity.v1.ListDeletedUsersResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:identity.v1.ListDeletedUsersResponse)
+        identity.v1.Identity.ListDeletedUsersResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                identity.v1.Identity.ListDeletedUsersResponse.class, identity.v1.Identity.ListDeletedUsersResponse.Builder.class);
+      }
+
+      // Construct using identity.v1.Identity.ListDeletedUsersResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (usersBuilder_ == null) {
+          users_ = java.util.Collections.emptyList();
+        } else {
+          users_ = null;
+          usersBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return identity.v1.Identity.internal_static_identity_v1_ListDeletedUsersResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.ListDeletedUsersResponse getDefaultInstanceForType() {
+        return identity.v1.Identity.ListDeletedUsersResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.ListDeletedUsersResponse build() {
+        identity.v1.Identity.ListDeletedUsersResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.ListDeletedUsersResponse buildPartial() {
+        identity.v1.Identity.ListDeletedUsersResponse result = new identity.v1.Identity.ListDeletedUsersResponse(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(identity.v1.Identity.ListDeletedUsersResponse result) {
+        if (usersBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            users_ = java.util.Collections.unmodifiableList(users_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.users_ = users_;
+        } else {
+          result.users_ = usersBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(identity.v1.Identity.ListDeletedUsersResponse result) {
+        int from_bitField0_ = bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof identity.v1.Identity.ListDeletedUsersResponse) {
+          return mergeFrom((identity.v1.Identity.ListDeletedUsersResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(identity.v1.Identity.ListDeletedUsersResponse other) {
+        if (other == identity.v1.Identity.ListDeletedUsersResponse.getDefaultInstance()) return this;
+        if (usersBuilder_ == null) {
+          if (!other.users_.isEmpty()) {
+            if (users_.isEmpty()) {
+              users_ = other.users_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureUsersIsMutable();
+              users_.addAll(other.users_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.users_.isEmpty()) {
+            if (usersBuilder_.isEmpty()) {
+              usersBuilder_.dispose();
+              usersBuilder_ = null;
+              users_ = other.users_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              usersBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getUsersFieldBuilder() : null;
+            } else {
+              usersBuilder_.addAllMessages(other.users_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                identity.v1.Identity.DeletedUser m =
+                    input.readMessage(
+                        identity.v1.Identity.DeletedUser.parser(),
+                        extensionRegistry);
+                if (usersBuilder_ == null) {
+                  ensureUsersIsMutable();
+                  users_.add(m);
+                } else {
+                  usersBuilder_.addMessage(m);
+                }
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<identity.v1.Identity.DeletedUser> users_ =
+        java.util.Collections.emptyList();
+      private void ensureUsersIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          users_ = new java.util.ArrayList<identity.v1.Identity.DeletedUser>(users_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          identity.v1.Identity.DeletedUser, identity.v1.Identity.DeletedUser.Builder, identity.v1.Identity.DeletedUserOrBuilder> usersBuilder_;
+
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public java.util.List<identity.v1.Identity.DeletedUser> getUsersList() {
+        if (usersBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(users_);
+        } else {
+          return usersBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public int getUsersCount() {
+        if (usersBuilder_ == null) {
+          return users_.size();
+        } else {
+          return usersBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.DeletedUser getUsers(int index) {
+        if (usersBuilder_ == null) {
+          return users_.get(index);
+        } else {
+          return usersBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public Builder setUsers(
+          int index, identity.v1.Identity.DeletedUser value) {
+        if (usersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureUsersIsMutable();
+          users_.set(index, value);
+          onChanged();
+        } else {
+          usersBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public Builder setUsers(
+          int index, identity.v1.Identity.DeletedUser.Builder builderForValue) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          users_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          usersBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public Builder addUsers(identity.v1.Identity.DeletedUser value) {
+        if (usersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureUsersIsMutable();
+          users_.add(value);
+          onChanged();
+        } else {
+          usersBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public Builder addUsers(
+          int index, identity.v1.Identity.DeletedUser value) {
+        if (usersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureUsersIsMutable();
+          users_.add(index, value);
+          onChanged();
+        } else {
+          usersBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public Builder addUsers(
+          identity.v1.Identity.DeletedUser.Builder builderForValue) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          users_.add(builderForValue.build());
+          onChanged();
+        } else {
+          usersBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public Builder addUsers(
+          int index, identity.v1.Identity.DeletedUser.Builder builderForValue) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          users_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          usersBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public Builder addAllUsers(
+          java.lang.Iterable<? extends identity.v1.Identity.DeletedUser> values) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, users_);
+          onChanged();
+        } else {
+          usersBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public Builder clearUsers() {
+        if (usersBuilder_ == null) {
+          users_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          usersBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public Builder removeUsers(int index) {
+        if (usersBuilder_ == null) {
+          ensureUsersIsMutable();
+          users_.remove(index);
+          onChanged();
+        } else {
+          usersBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.DeletedUser.Builder getUsersBuilder(
+          int index) {
+        return getUsersFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.DeletedUserOrBuilder getUsersOrBuilder(
+          int index) {
+        if (usersBuilder_ == null) {
+          return users_.get(index);  } else {
+          return usersBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public java.util.List<? extends identity.v1.Identity.DeletedUserOrBuilder> 
+           getUsersOrBuilderList() {
+        if (usersBuilder_ != null) {
+          return usersBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(users_);
+        }
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.DeletedUser.Builder addUsersBuilder() {
+        return getUsersFieldBuilder().addBuilder(
+            identity.v1.Identity.DeletedUser.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public identity.v1.Identity.DeletedUser.Builder addUsersBuilder(
+          int index) {
+        return getUsersFieldBuilder().addBuilder(
+            index, identity.v1.Identity.DeletedUser.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .identity.v1.DeletedUser users = 10 [json_name = "users"];</code>
+       */
+      public java.util.List<identity.v1.Identity.DeletedUser.Builder> 
+           getUsersBuilderList() {
+        return getUsersFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          identity.v1.Identity.DeletedUser, identity.v1.Identity.DeletedUser.Builder, identity.v1.Identity.DeletedUserOrBuilder> 
+          getUsersFieldBuilder() {
+        if (usersBuilder_ == null) {
+          usersBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              identity.v1.Identity.DeletedUser, identity.v1.Identity.DeletedUser.Builder, identity.v1.Identity.DeletedUserOrBuilder>(
+                  users_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          users_ = null;
+        }
+        return usersBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:identity.v1.ListDeletedUsersResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:identity.v1.ListDeletedUsersResponse)
+    private static final identity.v1.Identity.ListDeletedUsersResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new identity.v1.Identity.ListDeletedUsersResponse();
+    }
+
+    public static identity.v1.Identity.ListDeletedUsersResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ListDeletedUsersResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ListDeletedUsersResponse>() {
+      @java.lang.Override
+      public ListDeletedUsersResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ListDeletedUsersResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ListDeletedUsersResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public identity.v1.Identity.ListDeletedUsersResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface MarkUserPurgedRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:identity.v1.MarkUserPurgedRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    java.lang.String getUserId();
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    com.google.protobuf.ByteString
+        getUserIdBytes();
+
+    /**
+     * <code>string service = 20 [json_name = "service"];</code>
+     * @return The service.
+     */
+    java.lang.String getService();
+    /**
+     * <code>string service = 20 [json_name = "service"];</code>
+     * @return The bytes for service.
+     */
+    com.google.protobuf.ByteString
+        getServiceBytes();
+
+    /**
+     * <pre>
+     * false clears the mark (data was written after the purge, so the purge must run again).
+     * </pre>
+     *
+     * <code>bool purged = 30 [json_name = "purged"];</code>
+     * @return The purged.
+     */
+    boolean getPurged();
+  }
+  /**
+   * Protobuf type {@code identity.v1.MarkUserPurgedRequest}
+   */
+  public static final class MarkUserPurgedRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:identity.v1.MarkUserPurgedRequest)
+      MarkUserPurgedRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        MarkUserPurgedRequest.class.getName());
+    }
+    // Use MarkUserPurgedRequest.newBuilder() to construct.
+    private MarkUserPurgedRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private MarkUserPurgedRequest() {
+      userId_ = "";
+      service_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              identity.v1.Identity.MarkUserPurgedRequest.class, identity.v1.Identity.MarkUserPurgedRequest.Builder.class);
+    }
+
+    public static final int USER_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object userId_ = "";
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    @java.lang.Override
+    public java.lang.String getUserId() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        userId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUserIdBytes() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        userId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SERVICE_FIELD_NUMBER = 20;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object service_ = "";
+    /**
+     * <code>string service = 20 [json_name = "service"];</code>
+     * @return The service.
+     */
+    @java.lang.Override
+    public java.lang.String getService() {
+      java.lang.Object ref = service_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        service_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string service = 20 [json_name = "service"];</code>
+     * @return The bytes for service.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getServiceBytes() {
+      java.lang.Object ref = service_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        service_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PURGED_FIELD_NUMBER = 30;
+    private boolean purged_ = false;
+    /**
+     * <pre>
+     * false clears the mark (data was written after the purge, so the purge must run again).
+     * </pre>
+     *
+     * <code>bool purged = 30 [json_name = "purged"];</code>
+     * @return The purged.
+     */
+    @java.lang.Override
+    public boolean getPurged() {
+      return purged_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, userId_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(service_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 20, service_);
+      }
+      if (purged_ != false) {
+        output.writeBool(30, purged_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, userId_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(service_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(20, service_);
+      }
+      if (purged_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(30, purged_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof identity.v1.Identity.MarkUserPurgedRequest)) {
+        return super.equals(obj);
+      }
+      identity.v1.Identity.MarkUserPurgedRequest other = (identity.v1.Identity.MarkUserPurgedRequest) obj;
+
+      if (!getUserId()
+          .equals(other.getUserId())) return false;
+      if (!getService()
+          .equals(other.getService())) return false;
+      if (getPurged()
+          != other.getPurged()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + USER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getUserId().hashCode();
+      hash = (37 * hash) + SERVICE_FIELD_NUMBER;
+      hash = (53 * hash) + getService().hashCode();
+      hash = (37 * hash) + PURGED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getPurged());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static identity.v1.Identity.MarkUserPurgedRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static identity.v1.Identity.MarkUserPurgedRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.MarkUserPurgedRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(identity.v1.Identity.MarkUserPurgedRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code identity.v1.MarkUserPurgedRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:identity.v1.MarkUserPurgedRequest)
+        identity.v1.Identity.MarkUserPurgedRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                identity.v1.Identity.MarkUserPurgedRequest.class, identity.v1.Identity.MarkUserPurgedRequest.Builder.class);
+      }
+
+      // Construct using identity.v1.Identity.MarkUserPurgedRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        userId_ = "";
+        service_ = "";
+        purged_ = false;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.MarkUserPurgedRequest getDefaultInstanceForType() {
+        return identity.v1.Identity.MarkUserPurgedRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.MarkUserPurgedRequest build() {
+        identity.v1.Identity.MarkUserPurgedRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.MarkUserPurgedRequest buildPartial() {
+        identity.v1.Identity.MarkUserPurgedRequest result = new identity.v1.Identity.MarkUserPurgedRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(identity.v1.Identity.MarkUserPurgedRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.userId_ = userId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.service_ = service_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.purged_ = purged_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof identity.v1.Identity.MarkUserPurgedRequest) {
+          return mergeFrom((identity.v1.Identity.MarkUserPurgedRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(identity.v1.Identity.MarkUserPurgedRequest other) {
+        if (other == identity.v1.Identity.MarkUserPurgedRequest.getDefaultInstance()) return this;
+        if (!other.getUserId().isEmpty()) {
+          userId_ = other.userId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getService().isEmpty()) {
+          service_ = other.service_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (other.getPurged() != false) {
+          setPurged(other.getPurged());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                userId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 162: {
+                service_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 162
+              case 240: {
+                purged_ = input.readBool();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 240
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object userId_ = "";
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The userId.
+       */
+      public java.lang.String getUserId() {
+        java.lang.Object ref = userId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          userId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The bytes for userId.
+       */
+      public com.google.protobuf.ByteString
+          getUserIdBytes() {
+        java.lang.Object ref = userId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          userId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUserId() {
+        userId_ = getDefaultInstance().getUserId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The bytes for userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object service_ = "";
+      /**
+       * <code>string service = 20 [json_name = "service"];</code>
+       * @return The service.
+       */
+      public java.lang.String getService() {
+        java.lang.Object ref = service_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          service_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string service = 20 [json_name = "service"];</code>
+       * @return The bytes for service.
+       */
+      public com.google.protobuf.ByteString
+          getServiceBytes() {
+        java.lang.Object ref = service_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          service_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string service = 20 [json_name = "service"];</code>
+       * @param value The service to set.
+       * @return This builder for chaining.
+       */
+      public Builder setService(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        service_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string service = 20 [json_name = "service"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearService() {
+        service_ = getDefaultInstance().getService();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string service = 20 [json_name = "service"];</code>
+       * @param value The bytes for service to set.
+       * @return This builder for chaining.
+       */
+      public Builder setServiceBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        service_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private boolean purged_ ;
+      /**
+       * <pre>
+       * false clears the mark (data was written after the purge, so the purge must run again).
+       * </pre>
+       *
+       * <code>bool purged = 30 [json_name = "purged"];</code>
+       * @return The purged.
+       */
+      @java.lang.Override
+      public boolean getPurged() {
+        return purged_;
+      }
+      /**
+       * <pre>
+       * false clears the mark (data was written after the purge, so the purge must run again).
+       * </pre>
+       *
+       * <code>bool purged = 30 [json_name = "purged"];</code>
+       * @param value The purged to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPurged(boolean value) {
+
+        purged_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * false clears the mark (data was written after the purge, so the purge must run again).
+       * </pre>
+       *
+       * <code>bool purged = 30 [json_name = "purged"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPurged() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        purged_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:identity.v1.MarkUserPurgedRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:identity.v1.MarkUserPurgedRequest)
+    private static final identity.v1.Identity.MarkUserPurgedRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new identity.v1.Identity.MarkUserPurgedRequest();
+    }
+
+    public static identity.v1.Identity.MarkUserPurgedRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<MarkUserPurgedRequest>
+        PARSER = new com.google.protobuf.AbstractParser<MarkUserPurgedRequest>() {
+      @java.lang.Override
+      public MarkUserPurgedRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<MarkUserPurgedRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MarkUserPurgedRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public identity.v1.Identity.MarkUserPurgedRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface MarkUserPurgedResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:identity.v1.MarkUserPurgedResponse)
+      com.google.protobuf.MessageOrBuilder {
+  }
+  /**
+   * Protobuf type {@code identity.v1.MarkUserPurgedResponse}
+   */
+  public static final class MarkUserPurgedResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:identity.v1.MarkUserPurgedResponse)
+      MarkUserPurgedResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        MarkUserPurgedResponse.class.getName());
+    }
+    // Use MarkUserPurgedResponse.newBuilder() to construct.
+    private MarkUserPurgedResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private MarkUserPurgedResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              identity.v1.Identity.MarkUserPurgedResponse.class, identity.v1.Identity.MarkUserPurgedResponse.Builder.class);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof identity.v1.Identity.MarkUserPurgedResponse)) {
+        return super.equals(obj);
+      }
+      identity.v1.Identity.MarkUserPurgedResponse other = (identity.v1.Identity.MarkUserPurgedResponse) obj;
+
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static identity.v1.Identity.MarkUserPurgedResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static identity.v1.Identity.MarkUserPurgedResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.MarkUserPurgedResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(identity.v1.Identity.MarkUserPurgedResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code identity.v1.MarkUserPurgedResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:identity.v1.MarkUserPurgedResponse)
+        identity.v1.Identity.MarkUserPurgedResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                identity.v1.Identity.MarkUserPurgedResponse.class, identity.v1.Identity.MarkUserPurgedResponse.Builder.class);
+      }
+
+      // Construct using identity.v1.Identity.MarkUserPurgedResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return identity.v1.Identity.internal_static_identity_v1_MarkUserPurgedResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.MarkUserPurgedResponse getDefaultInstanceForType() {
+        return identity.v1.Identity.MarkUserPurgedResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.MarkUserPurgedResponse build() {
+        identity.v1.Identity.MarkUserPurgedResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.MarkUserPurgedResponse buildPartial() {
+        identity.v1.Identity.MarkUserPurgedResponse result = new identity.v1.Identity.MarkUserPurgedResponse(this);
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof identity.v1.Identity.MarkUserPurgedResponse) {
+          return mergeFrom((identity.v1.Identity.MarkUserPurgedResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(identity.v1.Identity.MarkUserPurgedResponse other) {
+        if (other == identity.v1.Identity.MarkUserPurgedResponse.getDefaultInstance()) return this;
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:identity.v1.MarkUserPurgedResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:identity.v1.MarkUserPurgedResponse)
+    private static final identity.v1.Identity.MarkUserPurgedResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new identity.v1.Identity.MarkUserPurgedResponse();
+    }
+
+    public static identity.v1.Identity.MarkUserPurgedResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<MarkUserPurgedResponse>
+        PARSER = new com.google.protobuf.AbstractParser<MarkUserPurgedResponse>() {
+      @java.lang.Override
+      public MarkUserPurgedResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<MarkUserPurgedResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MarkUserPurgedResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public identity.v1.Identity.MarkUserPurgedResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface FinishUserDeleteRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:identity.v1.FinishUserDeleteRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    java.lang.String getUserId();
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    com.google.protobuf.ByteString
+        getUserIdBytes();
+  }
+  /**
+   * Protobuf type {@code identity.v1.FinishUserDeleteRequest}
+   */
+  public static final class FinishUserDeleteRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:identity.v1.FinishUserDeleteRequest)
+      FinishUserDeleteRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        FinishUserDeleteRequest.class.getName());
+    }
+    // Use FinishUserDeleteRequest.newBuilder() to construct.
+    private FinishUserDeleteRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private FinishUserDeleteRequest() {
+      userId_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              identity.v1.Identity.FinishUserDeleteRequest.class, identity.v1.Identity.FinishUserDeleteRequest.Builder.class);
+    }
+
+    public static final int USER_ID_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object userId_ = "";
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The userId.
+     */
+    @java.lang.Override
+    public java.lang.String getUserId() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        userId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string user_id = 10 [json_name = "userId"];</code>
+     * @return The bytes for userId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUserIdBytes() {
+      java.lang.Object ref = userId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        userId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, userId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, userId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof identity.v1.Identity.FinishUserDeleteRequest)) {
+        return super.equals(obj);
+      }
+      identity.v1.Identity.FinishUserDeleteRequest other = (identity.v1.Identity.FinishUserDeleteRequest) obj;
+
+      if (!getUserId()
+          .equals(other.getUserId())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + USER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getUserId().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static identity.v1.Identity.FinishUserDeleteRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static identity.v1.Identity.FinishUserDeleteRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.FinishUserDeleteRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(identity.v1.Identity.FinishUserDeleteRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code identity.v1.FinishUserDeleteRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:identity.v1.FinishUserDeleteRequest)
+        identity.v1.Identity.FinishUserDeleteRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                identity.v1.Identity.FinishUserDeleteRequest.class, identity.v1.Identity.FinishUserDeleteRequest.Builder.class);
+      }
+
+      // Construct using identity.v1.Identity.FinishUserDeleteRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        userId_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.FinishUserDeleteRequest getDefaultInstanceForType() {
+        return identity.v1.Identity.FinishUserDeleteRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.FinishUserDeleteRequest build() {
+        identity.v1.Identity.FinishUserDeleteRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.FinishUserDeleteRequest buildPartial() {
+        identity.v1.Identity.FinishUserDeleteRequest result = new identity.v1.Identity.FinishUserDeleteRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(identity.v1.Identity.FinishUserDeleteRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.userId_ = userId_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof identity.v1.Identity.FinishUserDeleteRequest) {
+          return mergeFrom((identity.v1.Identity.FinishUserDeleteRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(identity.v1.Identity.FinishUserDeleteRequest other) {
+        if (other == identity.v1.Identity.FinishUserDeleteRequest.getDefaultInstance()) return this;
+        if (!other.getUserId().isEmpty()) {
+          userId_ = other.userId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                userId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object userId_ = "";
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The userId.
+       */
+      public java.lang.String getUserId() {
+        java.lang.Object ref = userId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          userId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return The bytes for userId.
+       */
+      public com.google.protobuf.ByteString
+          getUserIdBytes() {
+        java.lang.Object ref = userId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          userId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUserId() {
+        userId_ = getDefaultInstance().getUserId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string user_id = 10 [json_name = "userId"];</code>
+       * @param value The bytes for userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        userId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:identity.v1.FinishUserDeleteRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:identity.v1.FinishUserDeleteRequest)
+    private static final identity.v1.Identity.FinishUserDeleteRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new identity.v1.Identity.FinishUserDeleteRequest();
+    }
+
+    public static identity.v1.Identity.FinishUserDeleteRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<FinishUserDeleteRequest>
+        PARSER = new com.google.protobuf.AbstractParser<FinishUserDeleteRequest>() {
+      @java.lang.Override
+      public FinishUserDeleteRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<FinishUserDeleteRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<FinishUserDeleteRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public identity.v1.Identity.FinishUserDeleteRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface FinishUserDeleteResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:identity.v1.FinishUserDeleteResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bool deleted = 10 [json_name = "deleted"];</code>
+     * @return The deleted.
+     */
+    boolean getDeleted();
+  }
+  /**
+   * Protobuf type {@code identity.v1.FinishUserDeleteResponse}
+   */
+  public static final class FinishUserDeleteResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:identity.v1.FinishUserDeleteResponse)
+      FinishUserDeleteResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        FinishUserDeleteResponse.class.getName());
+    }
+    // Use FinishUserDeleteResponse.newBuilder() to construct.
+    private FinishUserDeleteResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private FinishUserDeleteResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              identity.v1.Identity.FinishUserDeleteResponse.class, identity.v1.Identity.FinishUserDeleteResponse.Builder.class);
+    }
+
+    public static final int DELETED_FIELD_NUMBER = 10;
+    private boolean deleted_ = false;
+    /**
+     * <code>bool deleted = 10 [json_name = "deleted"];</code>
+     * @return The deleted.
+     */
+    @java.lang.Override
+    public boolean getDeleted() {
+      return deleted_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (deleted_ != false) {
+        output.writeBool(10, deleted_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (deleted_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(10, deleted_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof identity.v1.Identity.FinishUserDeleteResponse)) {
+        return super.equals(obj);
+      }
+      identity.v1.Identity.FinishUserDeleteResponse other = (identity.v1.Identity.FinishUserDeleteResponse) obj;
+
+      if (getDeleted()
+          != other.getDeleted()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + DELETED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getDeleted());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static identity.v1.Identity.FinishUserDeleteResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static identity.v1.Identity.FinishUserDeleteResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static identity.v1.Identity.FinishUserDeleteResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(identity.v1.Identity.FinishUserDeleteResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code identity.v1.FinishUserDeleteResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:identity.v1.FinishUserDeleteResponse)
+        identity.v1.Identity.FinishUserDeleteResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                identity.v1.Identity.FinishUserDeleteResponse.class, identity.v1.Identity.FinishUserDeleteResponse.Builder.class);
+      }
+
+      // Construct using identity.v1.Identity.FinishUserDeleteResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        deleted_ = false;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return identity.v1.Identity.internal_static_identity_v1_FinishUserDeleteResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.FinishUserDeleteResponse getDefaultInstanceForType() {
+        return identity.v1.Identity.FinishUserDeleteResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.FinishUserDeleteResponse build() {
+        identity.v1.Identity.FinishUserDeleteResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public identity.v1.Identity.FinishUserDeleteResponse buildPartial() {
+        identity.v1.Identity.FinishUserDeleteResponse result = new identity.v1.Identity.FinishUserDeleteResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(identity.v1.Identity.FinishUserDeleteResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.deleted_ = deleted_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof identity.v1.Identity.FinishUserDeleteResponse) {
+          return mergeFrom((identity.v1.Identity.FinishUserDeleteResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(identity.v1.Identity.FinishUserDeleteResponse other) {
+        if (other == identity.v1.Identity.FinishUserDeleteResponse.getDefaultInstance()) return this;
+        if (other.getDeleted() != false) {
+          setDeleted(other.getDeleted());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 80: {
+                deleted_ = input.readBool();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 80
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private boolean deleted_ ;
+      /**
+       * <code>bool deleted = 10 [json_name = "deleted"];</code>
+       * @return The deleted.
+       */
+      @java.lang.Override
+      public boolean getDeleted() {
+        return deleted_;
+      }
+      /**
+       * <code>bool deleted = 10 [json_name = "deleted"];</code>
+       * @param value The deleted to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeleted(boolean value) {
+
+        deleted_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool deleted = 10 [json_name = "deleted"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeleted() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        deleted_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:identity.v1.FinishUserDeleteResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:identity.v1.FinishUserDeleteResponse)
+    private static final identity.v1.Identity.FinishUserDeleteResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new identity.v1.Identity.FinishUserDeleteResponse();
+    }
+
+    public static identity.v1.Identity.FinishUserDeleteResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<FinishUserDeleteResponse>
+        PARSER = new com.google.protobuf.AbstractParser<FinishUserDeleteResponse>() {
+      @java.lang.Override
+      public FinishUserDeleteResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<FinishUserDeleteResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<FinishUserDeleteResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public identity.v1.Identity.FinishUserDeleteResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_identity_v1_IntrospectRequest_descriptor;
   private static final 
@@ -88920,6 +94598,51 @@ java.lang.String defaultValue) {
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_identity_v1_SetRegistrationSettingsResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_identity_v1_GetUsersRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_identity_v1_GetUsersRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_identity_v1_GetUsersResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_identity_v1_GetUsersResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_identity_v1_ListDeletedUsersRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_identity_v1_ListDeletedUsersRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_identity_v1_DeletedUser_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_identity_v1_DeletedUser_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_identity_v1_ListDeletedUsersResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_identity_v1_ListDeletedUsersResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_identity_v1_MarkUserPurgedRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_identity_v1_MarkUserPurgedRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_identity_v1_MarkUserPurgedResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_identity_v1_MarkUserPurgedResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_identity_v1_FinishUserDeleteRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_identity_v1_FinishUserDeleteRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_identity_v1_FinishUserDeleteResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_identity_v1_FinishUserDeleteResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -88942,7 +94665,7 @@ java.lang.String defaultValue) {
       "sponse\022\030\n\007allowed\030\n \001(\010R\007allowed\"G\n\022Revo" +
       "keTokenRequest\022\020\n\003jti\030\n \001(\tR\003jti\022\037\n\013ttl_" +
       "seconds\030\024 \001(\003R\nttlSeconds\"\025\n\023RevokeToken" +
-      "Response\"\221\003\n\004User\022\016\n\002id\030\n \001(\tR\002id\022\024\n\005ema" +
+      "Response\"\324\003\n\004User\022\016\n\002id\030\n \001(\tR\002id\022\024\n\005ema" +
       "il\030\024 \001(\tR\005email\022\022\n\004name\030\036 \001(\tR\004name\022\026\n\006l" +
       "ocale\030( \001(\tR\006locale\022\032\n\010disabled\0302 \001(\010R\010d" +
       "isabled\022\024\n\005roles\030< \003(\tR\005roles\022\037\n\013mfa_ena" +
@@ -88952,448 +94675,475 @@ java.lang.String defaultValue) {
       "serStatusR\006status\022\025\n\005theme\030\214\001 \001(\tR\005theme" +
       "\022\035\n\nhas_avatar\030n \001(\010R\thasAvatar\022\026\n\006avata" +
       "r\030x \001(\tR\006avatar\022#\n\rlast_login_at\030\202\001 \001(\003R" +
-      "\013lastLoginAt\"\025\n\023GetUserStatsRequest\"\206\003\n\024" +
-      "GetUserStatsResponse\022\024\n\005total\030\n \001(\003R\005tot" +
-      "al\022\026\n\006active\030\024 \001(\003R\006active\022\030\n\007pending\030\036 " +
-      "\001(\003R\007pending\022\032\n\010disabled\030( \001(\003R\010disabled" +
-      "\022\037\n\013mfa_enabled\0302 \001(\003R\nmfaEnabled\022!\n\014mfa" +
-      "_enforced\030< \001(\003R\013mfaEnforced\022\037\n\013with_ava" +
-      "tar\030F \001(\003R\nwithAvatar\022\"\n\rsigned_in_30d\030P" +
-      " \001(\003R\013signedIn30d\022&\n\017never_signed_in\030Z \001" +
-      "(\003R\rneverSignedIn\022,\n\022created_this_month\030" +
-      "d \001(\003R\020createdThisMonth\022+\n\021awaiting_appr" +
-      "oval\030n \001(\003R\020awaitingApproval\"O\n\016GetUserR" +
-      "equest\022\016\n\002id\030\n \001(\tR\002id\022\024\n\005email\030\024 \001(\tR\005e" +
-      "mail\022\027\n\007user_id\030\036 \001(\tR\006userId\"8\n\017GetUser" +
-      "Response\022%\n\004user\030\n \001(\0132\021.identity.v1.Use" +
-      "rR\004user\"\275\001\n\020ListUsersRequest\022\024\n\005query\030\n " +
-      "\001(\tR\005query\022\033\n\tpage_size\030\024 \001(\005R\010pageSize\022" +
-      "\035\n\npage_token\030\036 \001(\tR\tpageToken\022\022\n\004name\030(" +
-      " \001(\tR\004name\022/\n\006status\0302 \001(\0162\027.identity.v1" +
-      ".UserStatusR\006status\022\022\n\004role\030< \001(\tR\004role\"" +
-      "d\n\021ListUsersResponse\022\'\n\005users\030\n \003(\0132\021.id" +
-      "entity.v1.UserR\005users\022&\n\017next_page_token" +
-      "\030\024 \001(\tR\rnextPageToken\"\252\001\n\021CreateUserRequ" +
-      "est\022\024\n\005email\030\n \001(\tR\005email\022\022\n\004name\030\024 \001(\tR" +
-      "\004name\022\026\n\006locale\030\036 \001(\tR\006locale\022\032\n\010passwor" +
-      "d\030( \001(\tR\010password\022\024\n\005roles\0302 \003(\tR\005roles\022" +
-      "!\n\014send_welcome\030< \001(\010R\013sendWelcome\";\n\022Cr" +
-      "eateUserResponse\022%\n\004user\030\n \001(\0132\021.identit" +
-      "y.v1.UserR\004user\"M\n\026SetUserDisabledReques" +
-      "t\022\027\n\007user_id\030\n \001(\tR\006userId\022\032\n\010disabled\030\024" +
-      " \001(\010R\010disabled\"\031\n\027SetUserDisabledRespons" +
-      "e\",\n\021DeleteUserRequest\022\027\n\007user_id\030\n \001(\tR" +
-      "\006userId\"\024\n\022DeleteUserResponse\"M\n\026SetUser" +
-      "PasswordRequest\022\027\n\007user_id\030\n \001(\tR\006userId" +
-      "\022\032\n\010password\030\024 \001(\tR\010password\"\031\n\027SetUserP" +
-      "asswordResponse\"3\n\030SendPasswordResetRequ" +
-      "est\022\027\n\007user_id\030\n \001(\tR\006userId\"\033\n\031SendPass" +
-      "wordResetResponse\"X\n\021UpdateUserRequest\022\027" +
-      "\n\007user_id\030\n \001(\tR\006userId\022\022\n\004name\030\024 \001(\tR\004n" +
-      "ame\022\026\n\006locale\030\036 \001(\tR\006locale\";\n\022UpdateUse" +
-      "rResponse\022%\n\004user\030\n \001(\0132\021.identity.v1.Us" +
-      "erR\004user\"b\n\024SetUserAvatarRequest\022\027\n\007user" +
-      "_id\030\n \001(\tR\006userId\022\024\n\005image\030\024 \001(\014R\005image\022" +
-      "\033\n\tmime_type\030\036 \001(\tR\010mimeType\"\027\n\025SetUserA" +
-      "vatarResponse\"-\n\022SendWelcomeRequest\022\027\n\007u" +
-      "ser_id\030\n \001(\tR\006userId\"\025\n\023SendWelcomeRespo" +
-      "nse\"-\n\022ApproveUserRequest\022\027\n\007user_id\030\n \001" +
-      "(\tR\006userId\"\025\n\023ApproveUserResponse\",\n\021Rej" +
-      "ectUserRequest\022\027\n\007user_id\030\n \001(\tR\006userId\"" +
-      "\024\n\022RejectUserResponse\"\016\n\014GetMeRequest\"6\n" +
-      "\rGetMeResponse\022%\n\004user\030\n \001(\0132\021.identity." +
-      "v1.UserR\004user\"S\n\017UpdateMeRequest\022\022\n\004name" +
-      "\030\n \001(\tR\004name\022\026\n\006locale\030\024 \001(\tR\006locale\022\024\n\005" +
-      "theme\030\036 \001(\tR\005theme\"9\n\020UpdateMeResponse\022%" +
-      "\n\004user\030\n \001(\0132\021.identity.v1.UserR\004user\"G\n" +
-      "\022SetMyAvatarRequest\022\024\n\005image\030\n \001(\014R\005imag" +
-      "e\022\033\n\tmime_type\030\024 \001(\tR\010mimeType\"\025\n\023SetMyA" +
-      "vatarResponse\"g\n\027ChangeMyPasswordRequest" +
-      "\022)\n\020current_password\030\n \001(\tR\017currentPassw" +
-      "ord\022!\n\014new_password\030\024 \001(\tR\013newPassword\"\032" +
-      "\n\030ChangeMyPasswordResponse\"\021\n\017GetMyMFARe" +
-      "quest\"t\n\020GetMyMFAResponse\022\030\n\007enabled\030\n \001" +
-      "(\010R\007enabled\022\026\n\006forced\030\024 \001(\010R\006forced\022.\n\023r" +
-      "ecovery_codes_left\030\036 \001(\005R\021recoveryCodesL" +
-      "eft\"\023\n\021BeginMyMFARequest\"<\n\022BeginMyMFARe" +
-      "sponse\022\016\n\002qr\030\n \001(\tR\002qr\022\026\n\006secret\030\024 \001(\tR\006" +
-      "secret\")\n\023ConfirmMyMFARequest\022\022\n\004code\030\n " +
-      "\001(\tR\004code\"=\n\024ConfirmMyMFAResponse\022%\n\016rec" +
-      "overy_codes\030\n \003(\tR\rrecoveryCodes\"E\n\023Disa" +
-      "bleMyMFARequest\022\032\n\010password\030\n \001(\tR\010passw" +
-      "ord\022\022\n\004code\030\024 \001(\tR\004code\"\026\n\024DisableMyMFAR" +
-      "esponse\"R\n RegenerateMyRecoveryCodesRequ" +
-      "est\022\032\n\010password\030\n \001(\tR\010password\022\022\n\004code\030" +
-      "\024 \001(\tR\004code\"J\n!RegenerateMyRecoveryCodes" +
-      "Response\022%\n\016recovery_codes\030\n \003(\tR\rrecove" +
-      "ryCodes\"\206\001\n\007Passkey\022\016\n\002id\030\n \001(\tR\002id\022\022\n\004n" +
-      "ame\030\024 \001(\tR\004name\022\035\n\ncreated_at\030\036 \001(\003R\tcre" +
-      "atedAt\022 \n\014last_used_at\030( \001(\003R\nlastUsedAt" +
-      "\022\026\n\006synced\0302 \001(\010R\006synced\"\027\n\025ListMyPasske" +
-      "ysRequest\"\\\n\026ListMyPasskeysResponse\0220\n\010p" +
-      "asskeys\030\n \003(\0132\024.identity.v1.PasskeyR\010pas" +
-      "skeys\022\020\n\003max\030\024 \001(\005R\003max\"3\n\025BeginMyPasske" +
-      "yRequest\022\032\n\010password\030\n \001(\tR\010password\"\\\n\026" +
-      "BeginMyPasskeyResponse\022\037\n\013ceremony_id\030\n " +
-      "\001(\tR\nceremonyId\022!\n\014options_json\030\024 \001(\tR\013o" +
-      "ptionsJson\"v\n\026FinishMyPasskeyRequest\022\037\n\013" +
-      "ceremony_id\030\n \001(\tR\nceremonyId\022\'\n\017credent" +
-      "ial_json\030\024 \001(\tR\016credentialJson\022\022\n\004name\030\036" +
-      " \001(\tR\004name\"I\n\027FinishMyPasskeyResponse\022.\n" +
-      "\007passkey\030\n \001(\0132\024.identity.v1.PasskeyR\007pa" +
-      "sskey\"<\n\026RenameMyPasskeyRequest\022\016\n\002id\030\n " +
-      "\001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004name\"\031\n\027RenameMyP" +
-      "asskeyResponse\"D\n\026DeleteMyPasskeyRequest" +
-      "\022\016\n\002id\030\n \001(\tR\002id\022\032\n\010password\030\024 \001(\tR\010pass" +
-      "word\"\031\n\027DeleteMyPasskeyResponse\"\201\002\n\007Sess" +
-      "ion\022\016\n\002id\030\n \001(\tR\002id\022\016\n\002ip\030\024 \001(\tR\002ip\022\030\n\007b" +
-      "rowser\030\036 \001(\tR\007browser\022\'\n\017browser_version" +
-      "\030# \001(\tR\016browserVersion\022\016\n\002os\030( \001(\tR\002os\022\026" +
-      "\n\006device\0302 \001(\tR\006device\022\020\n\003amr\030< \003(\tR\003amr" +
-      "\022\035\n\ncreated_at\030F \001(\003R\tcreatedAt\022 \n\014last_" +
-      "seen_at\030P \001(\003R\nlastSeenAt\022\030\n\007current\030Z \001" +
-      "(\010R\007current\"\027\n\025ListMySessionsRequest\"J\n\026" +
-      "ListMySessionsResponse\0220\n\010sessions\030\n \003(\013" +
-      "2\024.identity.v1.SessionR\010sessions\"(\n\026Revo" +
-      "keMySessionRequest\022\016\n\002id\030\n \001(\tR\002id\"\031\n\027Re" +
-      "vokeMySessionResponse\"\036\n\034RevokeMyOtherSe" +
-      "ssionsRequest\"9\n\035RevokeMyOtherSessionsRe" +
-      "sponse\022\030\n\007revoked\030\n \001(\005R\007revoked\"2\n\027List" +
-      "UserSessionsRequest\022\027\n\007user_id\030\n \001(\tR\006us" +
-      "erId\"L\n\030ListUserSessionsResponse\0220\n\010sess" +
-      "ions\030\n \003(\0132\024.identity.v1.SessionR\010sessio" +
-      "ns\"4\n\031RevokeUserSessionsRequest\022\027\n\007user_" +
-      "id\030\n \001(\tR\006userId\"6\n\032RevokeUserSessionsRe" +
-      "sponse\022\030\n\007revoked\030\n \001(\005R\007revoked\",\n\030GetM" +
-      "yUserSettingsRequest\022\020\n\003app\030\n \001(\tR\003app\"@" +
-      "\n\031GetMyUserSettingsResponse\022#\n\rsettings_" +
-      "json\030\n \001(\tR\014settingsJson\"Q\n\030PutMyUserSet" +
-      "tingsRequest\022\020\n\003app\030\n \001(\tR\003app\022#\n\rsettin" +
-      "gs_json\030\024 \001(\tR\014settingsJson\"\033\n\031PutMyUser" +
-      "SettingsResponse\"\266\001\n\004Role\022\022\n\004name\030\n \001(\tR" +
-      "\004name\022 \n\013description\030\024 \001(\tR\013description\022" +
-      " \n\013permissions\030\036 \003(\tR\013permissions\022%\n\016ass" +
-      "igned_count\030( \001(\003R\rassignedCount\022/\n\023reti" +
-      "red_permissions\0302 \003(\tR\022retiredPermission" +
-      "s\":\n\021CreateRoleRequest\022%\n\004role\030\n \001(\0132\021.i" +
-      "dentity.v1.RoleR\004role\";\n\022CreateRoleRespo" +
-      "nse\022%\n\004role\030\n \001(\0132\021.identity.v1.RoleR\004ro" +
-      "le\"Q\n\031SetRolePermissionsRequest\022\022\n\004role\030" +
-      "\n \001(\tR\004role\022 \n\013permissions\030\024 \003(\tR\013permis" +
-      "sions\"C\n\032SetRolePermissionsResponse\022%\n\004r" +
-      "ole\030\n \001(\0132\021.identity.v1.RoleR\004role\"k\n\021Up" +
-      "dateRoleRequest\022\022\n\004role\030\n \001(\tR\004role\022 \n\013d" +
-      "escription\030\024 \001(\tR\013description\022 \n\013permiss" +
-      "ions\030\036 \003(\tR\013permissions\";\n\022UpdateRoleRes" +
-      "ponse\022%\n\004role\030\n \001(\0132\021.identity.v1.RoleR\004" +
-      "role\"\'\n\021DeleteRoleRequest\022\022\n\004role\030\n \001(\tR" +
-      "\004role\"\024\n\022DeleteRoleResponse\"d\n\020ListRoles" +
-      "Request\022\024\n\005query\030\n \001(\tR\005query\022\033\n\tpage_si" +
-      "ze\030\024 \001(\005R\010pageSize\022\035\n\npage_token\030\036 \001(\tR\t" +
-      "pageToken\"z\n\021ListRolesResponse\022\'\n\005roles\030" +
-      "\n \003(\0132\021.identity.v1.RoleR\005roles\022&\n\017next_" +
-      "page_token\030\024 \001(\tR\rnextPageToken\022\024\n\005total" +
-      "\030\036 \001(\003R\005total\"\261\001\n\nPermission\022\022\n\004name\030\n \001" +
-      "(\tR\004name\022 \n\013description\030\024 \001(\tR\013descripti" +
-      "on\022\035\n\nrole_count\030\036 \001(\003R\troleCount\022\030\n\007ser" +
-      "vice\030( \001(\tR\007service\022\032\n\010wildcard\0302 \001(\010R\010w" +
-      "ildcard\022\030\n\007retired\030< \001(\010R\007retired\"j\n\026Lis" +
-      "tPermissionsRequest\022\024\n\005query\030\n \001(\tR\005quer" +
-      "y\022\033\n\tpage_size\030\024 \001(\005R\010pageSize\022\035\n\npage_t" +
-      "oken\030\036 \001(\tR\tpageToken\"\222\001\n\027ListPermission" +
-      "sResponse\0229\n\013permissions\030\n \003(\0132\027.identit" +
-      "y.v1.PermissionR\013permissions\022&\n\017next_pag" +
-      "e_token\030\024 \001(\tR\rnextPageToken\022\024\n\005total\030\036 " +
-      "\001(\003R\005total\"p\n\025PermissionDeclaration\022\022\n\004n" +
-      "ame\030\n \001(\tR\004name\022 \n\013description\030\024 \001(\tR\013de" +
-      "scription\022!\n\014renamed_from\030\036 \001(\tR\013renamed" +
-      "From\"|\n\032RegisterPermissionsRequest\022\030\n\007se" +
-      "rvice\030\n \001(\tR\007service\022D\n\013permissions\030\024 \003(" +
-      "\0132\".identity.v1.PermissionDeclarationR\013p" +
-      "ermissions\"\241\001\n\033RegisterPermissionsRespon" +
-      "se\022\032\n\010inserted\030\n \001(\005R\010inserted\022\030\n\007update" +
-      "d\030\024 \001(\005R\007updated\022\030\n\007retired\030\036 \001(\005R\007retir" +
-      "ed\022\030\n\007deleted\030( \001(\005R\007deleted\022\030\n\007renamed\030" +
-      "2 \001(\005R\007renamed\"]\n\021AssignRoleRequest\022\027\n\007u" +
-      "ser_id\030\n \001(\tR\006userId\022\033\n\tclient_id\030\024 \001(\tR" +
-      "\010clientId\022\022\n\004role\030\036 \001(\tR\004role\"\024\n\022AssignR" +
-      "oleResponse\"]\n\021RevokeRoleRequest\022\027\n\007user" +
-      "_id\030\n \001(\tR\006userId\022\033\n\tclient_id\030\024 \001(\tR\010cl" +
-      "ientId\022\022\n\004role\030\036 \001(\tR\004role\"\024\n\022RevokeRole" +
-      "Response\"\230\003\n\006Client\022\033\n\tclient_id\030\n \001(\tR\010" +
-      "clientId\022\022\n\004name\030\024 \001(\tR\004name\022+\n\004type\030\036 \001" +
-      "(\0162\027.identity.v1.ClientTypeR\004type\022#\n\rred" +
-      "irect_uris\030( \003(\tR\014redirectUris\0229\n\031post_l" +
-      "ogout_redirect_uris\0302 \003(\tR\026postLogoutRed" +
-      "irectUris\0224\n\026backchannel_logout_uri\030< \001(" +
-      "\tR\024backchannelLogoutUri\022%\n\016allowed_grant" +
-      "s\030F \003(\tR\rallowedGrants\022%\n\016allowed_scopes" +
-      "\030P \003(\tR\rallowedScopes\022\032\n\010resource\030Z \001(\tR" +
-      "\010resource\022\024\n\005roles\030d \003(\tR\005roles\022\032\n\010disab" +
-      "led\030n \001(\010R\010disabled\"B\n\023CreateClientReque" +
-      "st\022+\n\006client\030\n \001(\0132\023.identity.v1.ClientR" +
-      "\006client\"h\n\024CreateClientResponse\022+\n\006clien" +
-      "t\030\n \001(\0132\023.identity.v1.ClientR\006client\022#\n\r" +
-      "client_secret\030\024 \001(\tR\014clientSecret\"8\n\031Rot" +
-      "ateClientSecretRequest\022\033\n\tclient_id\030\n \001(" +
-      "\tR\010clientId\"A\n\032RotateClientSecretRespons" +
-      "e\022#\n\rclient_secret\030\n \001(\tR\014clientSecret\"\334" +
-      "\002\n\023UpdateClientRequest\022\033\n\tclient_id\030\n \001(" +
-      "\tR\010clientId\022\022\n\004name\030\024 \001(\tR\004name\022#\n\rredir" +
-      "ect_uris\030\036 \003(\tR\014redirectUris\0229\n\031post_log" +
-      "out_redirect_uris\030( \003(\tR\026postLogoutRedir" +
-      "ectUris\0224\n\026backchannel_logout_uri\0302 \001(\tR" +
-      "\024backchannelLogoutUri\022%\n\016allowed_grants\030" +
-      "< \003(\tR\rallowedGrants\022%\n\016allowed_scopes\030F" +
-      " \003(\tR\rallowedScopes\022\032\n\010resource\030P \001(\tR\010r" +
-      "esource\022\024\n\005roles\030Z \003(\tR\005roles\"C\n\024UpdateC" +
-      "lientResponse\022+\n\006client\030\n \001(\0132\023.identity" +
-      ".v1.ClientR\006client\"S\n\030SetClientDisabledR" +
-      "equest\022\033\n\tclient_id\030\n \001(\tR\010clientId\022\032\n\010d" +
-      "isabled\030\024 \001(\010R\010disabled\"H\n\031SetClientDisa" +
-      "bledResponse\022+\n\006client\030\n \001(\0132\023.identity." +
-      "v1.ClientR\006client\"2\n\023DeleteClientRequest" +
-      "\022\033\n\tclient_id\030\n \001(\tR\010clientId\"\026\n\024DeleteC" +
-      "lientResponse\"\223\001\n\022ListClientsRequest\022\024\n\005" +
-      "query\030\n \001(\tR\005query\022+\n\004type\030\024 \001(\0162\027.ident" +
-      "ity.v1.ClientTypeR\004type\022\033\n\tpage_size\030\036 \001" +
-      "(\005R\010pageSize\022\035\n\npage_token\030( \001(\tR\tpageTo" +
-      "ken\"l\n\023ListClientsResponse\022-\n\007clients\030\n " +
-      "\003(\0132\023.identity.v1.ClientR\007clients\022&\n\017nex" +
-      "t_page_token\030\024 \001(\tR\rnextPageToken\"\216\001\n\016Ex" +
-      "changePolicy\022\033\n\tclient_id\030\n \001(\tR\010clientI" +
-      "d\022\032\n\010audience\030\024 \001(\tR\010audience\022\033\n\tmax_sco" +
-      "pe\030\036 \001(\tR\010maxScope\022&\n\017max_chain_depth\030( " +
-      "\001(\005R\rmaxChainDepth\"g\n\030SetExchangePolicyR" +
-      "equest\0223\n\006policy\030\n \001(\0132\033.identity.v1.Exc" +
-      "hangePolicyR\006policy\022\026\n\006delete\030\024 \001(\010R\006del" +
-      "ete\"\033\n\031SetExchangePolicyResponse\"\250\001\n\033Lis" +
-      "tExchangePoliciesRequest\022\033\n\tclient_id\030\n " +
-      "\001(\tR\010clientId\022\024\n\005query\030\024 \001(\tR\005query\022\032\n\010a" +
-      "udience\030\036 \001(\tR\010audience\022\033\n\tpage_size\030( \001" +
-      "(\005R\010pageSize\022\035\n\npage_token\0302 \001(\tR\tpageTo" +
-      "ken\"\177\n\034ListExchangePoliciesResponse\0227\n\010p" +
-      "olicies\030\n \003(\0132\033.identity.v1.ExchangePoli" +
-      "cyR\010policies\022&\n\017next_page_token\030\024 \001(\tR\rn" +
-      "extPageToken\",\n\021GetUserMFARequest\022\027\n\007use" +
-      "r_id\030\n \001(\tR\006userId\"\263\001\n\022GetUserMFARespons" +
-      "e\022\030\n\007enabled\030\n \001(\010R\007enabled\022\032\n\010enforced\030" +
-      "\024 \001(\010R\010enforced\022\022\n\004mode\030\036 \001(\tR\004mode\022.\n\023r" +
-      "ecovery_codes_left\030( \001(\005R\021recoveryCodesL" +
-      "eft\022#\n\rpasskey_count\0302 \001(\005R\014passkeyCount" +
-      "\"F\n\021SetUserMFARequest\022\027\n\007user_id\030\n \001(\tR\006" +
-      "userId\022\030\n\007enabled\030\024 \001(\010R\007enabled\"\024\n\022SetU" +
-      "serMFAResponse\"L\n\025EnforceUserMFARequest\022" +
-      "\027\n\007user_id\030\n \001(\tR\006userId\022\032\n\010enforced\030\024 \001" +
-      "(\010R\010enforced\"\030\n\026EnforceUserMFAResponse\"." +
-      "\n\023ResetUserMFARequest\022\027\n\007user_id\030\n \001(\tR\006" +
-      "userId\"\026\n\024ResetUserMFAResponse\"\023\n\021GetUIS" +
-      "tyleRequest\"\300\001\n\022GetUIStyleResponse\022\031\n\010ui" +
-      "_style\030\n \001(\tR\007uiStyle\022P\n\013ui_palettes\030\024 \003" +
-      "(\0132/.identity.v1.GetUIStyleResponse.UiPa" +
-      "lettesEntryR\nuiPalettes\032=\n\017UiPalettesEnt" +
-      "ry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005val" +
-      "ue:\0028\001\"\276\001\n\021SetUIStyleRequest\022\031\n\010ui_style" +
-      "\030\n \001(\tR\007uiStyle\022O\n\013ui_palettes\030\024 \003(\0132..i" +
-      "dentity.v1.SetUIStyleRequest.UiPalettesE" +
-      "ntryR\nuiPalettes\032=\n\017UiPalettesEntry\022\020\n\003k" +
-      "ey\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"" +
-      "\300\001\n\022SetUIStyleResponse\022\031\n\010ui_style\030\n \001(\t" +
-      "R\007uiStyle\022P\n\013ui_palettes\030\024 \003(\0132/.identit" +
-      "y.v1.SetUIStyleResponse.UiPalettesEntryR" +
-      "\nuiPalettes\032=\n\017UiPalettesEntry\022\020\n\003key\030\001 " +
-      "\001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\" \n\036Ge" +
-      "tRegistrationSettingsRequest\"\201\001\n\037GetRegi" +
-      "strationSettingsResponse\022+\n\021requires_app" +
-      "roval\030\n \001(\010R\020requiresApproval\0221\n\024registr" +
-      "ation_enabled\030\024 \001(\010R\023registrationEnabled" +
-      "\"M\n\036SetRegistrationSettingsRequest\022+\n\021re" +
-      "quires_approval\030\n \001(\010R\020requiresApproval\"" +
-      "\201\001\n\037SetRegistrationSettingsResponse\022+\n\021r" +
-      "equires_approval\030\n \001(\010R\020requiresApproval" +
-      "\0221\n\024registration_enabled\030\024 \001(\010R\023registra" +
-      "tionEnabled*\226\001\n\nUserStatus\022\033\n\027USER_STATU" +
-      "S_UNSPECIFIED\020\000\022\027\n\023USER_STATUS_PENDING\020\n" +
-      "\022\026\n\022USER_STATUS_ACTIVE\020\024\022\030\n\024USER_STATUS_" +
-      "DISABLED\020\036\022 \n\034USER_STATUS_PENDING_APPROV" +
-      "AL\020(*_\n\nClientType\022\033\n\027CLIENT_TYPE_UNSPEC" +
-      "IFIED\020\000\022\026\n\022CLIENT_TYPE_PUBLIC\020\n\022\034\n\030CLIEN" +
-      "T_TYPE_CONFIDENTIAL\020\0242\2126\n\017IdentityServic" +
-      "e\022h\n\nIntrospect\022\036.identity.v1.Introspect" +
-      "Request\032\037.identity.v1.IntrospectResponse" +
-      "\"\031\322\363\030\025R\023identity:token:read\022|\n\017CheckPerm" +
-      "ission\022#.identity.v1.CheckPermissionRequ" +
-      "est\032$.identity.v1.CheckPermissionRespons" +
-      "e\"\036\322\363\030\032R\030identity:permission:read\022l\n\013Rev" +
-      "okeToken\022\037.identity.v1.RevokeTokenReques" +
-      "t\032 .identity.v1.RevokeTokenResponse\"\032\322\363\030" +
-      "\026R\024identity:token:write\022^\n\007GetUser\022\033.ide" +
-      "ntity.v1.GetUserRequest\032\034.identity.v1.Ge" +
-      "tUserResponse\"\030\322\363\030\024R\022identity:user:read\022" +
-      "{\n\tListUsers\022\035.identity.v1.ListUsersRequ" +
-      "est\032\036.identity.v1.ListUsersResponse\"/\322\363\030" +
-      "+R\022identity:user:readR\025identity:user:app" +
-      "rove\022h\n\nCreateUser\022\036.identity.v1.CreateU" +
-      "serRequest\032\037.identity.v1.CreateUserRespo" +
-      "nse\"\031\322\363\030\025R\023identity:user:write\022w\n\017SetUse" +
-      "rDisabled\022#.identity.v1.SetUserDisabledR" +
-      "equest\032$.identity.v1.SetUserDisabledResp" +
-      "onse\"\031\322\363\030\025R\023identity:user:write\022y\n\020ListU" +
-      "serSessions\022$.identity.v1.ListUserSessio" +
-      "nsRequest\032%.identity.v1.ListUserSessions" +
-      "Response\"\030\322\363\030\024R\022identity:user:read\022\200\001\n\022R" +
-      "evokeUserSessions\022&.identity.v1.RevokeUs" +
-      "erSessionsRequest\032\'.identity.v1.RevokeUs" +
-      "erSessionsResponse\"\031\322\363\030\025R\023identity:user:" +
-      "write\022h\n\nDeleteUser\022\036.identity.v1.Delete" +
-      "UserRequest\032\037.identity.v1.DeleteUserResp" +
-      "onse\"\031\322\363\030\025R\023identity:user:write\022w\n\017SetUs" +
-      "erPassword\022#.identity.v1.SetUserPassword" +
-      "Request\032$.identity.v1.SetUserPasswordRes" +
-      "ponse\"\031\322\363\030\025R\023identity:user:write\022}\n\021Send" +
-      "PasswordReset\022%.identity.v1.SendPassword" +
-      "ResetRequest\032&.identity.v1.SendPasswordR" +
-      "esetResponse\"\031\322\363\030\025R\023identity:user:write\022" +
-      "h\n\nUpdateUser\022\036.identity.v1.UpdateUserRe" +
-      "quest\032\037.identity.v1.UpdateUserResponse\"\031" +
-      "\322\363\030\025R\023identity:user:write\022q\n\rSetUserAvat" +
-      "ar\022!.identity.v1.SetUserAvatarRequest\032\"." +
-      "identity.v1.SetUserAvatarResponse\"\031\322\363\030\025R" +
-      "\023identity:user:write\022k\n\013SendWelcome\022\037.id" +
-      "entity.v1.SendWelcomeRequest\032 .identity." +
-      "v1.SendWelcomeResponse\"\031\322\363\030\025R\023identity:u" +
-      "ser:write\022m\n\013ApproveUser\022\037.identity.v1.A" +
-      "pproveUserRequest\032 .identity.v1.ApproveU" +
-      "serResponse\"\033\322\363\030\027R\025identity:user:approve" +
-      "\022j\n\nRejectUser\022\036.identity.v1.RejectUserR" +
-      "equest\032\037.identity.v1.RejectUserResponse\"" +
-      "\033\322\363\030\027R\025identity:user:approve\022m\n\014GetUserS" +
-      "tats\022 .identity.v1.GetUserStatsRequest\032!" +
-      ".identity.v1.GetUserStatsResponse\"\030\322\363\030\024R" +
-      "\022identity:user:read\022G\n\005GetMe\022\031.identity." +
-      "v1.GetMeRequest\032\032.identity.v1.GetMeRespo" +
-      "nse\"\007\322\363\030\003\360\001\001\022P\n\010UpdateMe\022\034.identity.v1.U" +
-      "pdateMeRequest\032\035.identity.v1.UpdateMeRes" +
-      "ponse\"\007\322\363\030\003\360\001\001\022Y\n\013SetMyAvatar\022\037.identity" +
-      ".v1.SetMyAvatarRequest\032 .identity.v1.Set" +
-      "MyAvatarResponse\"\007\322\363\030\003\360\001\001\022h\n\020ChangeMyPas" +
-      "sword\022$.identity.v1.ChangeMyPasswordRequ" +
-      "est\032%.identity.v1.ChangeMyPasswordRespon" +
-      "se\"\007\322\363\030\003\360\001\001\022P\n\010GetMyMFA\022\034.identity.v1.Ge" +
-      "tMyMFARequest\032\035.identity.v1.GetMyMFAResp" +
-      "onse\"\007\322\363\030\003\360\001\001\022V\n\nBeginMyMFA\022\036.identity.v" +
-      "1.BeginMyMFARequest\032\037.identity.v1.BeginM" +
-      "yMFAResponse\"\007\322\363\030\003\360\001\001\022\\\n\014ConfirmMyMFA\022 ." +
-      "identity.v1.ConfirmMyMFARequest\032!.identi" +
-      "ty.v1.ConfirmMyMFAResponse\"\007\322\363\030\003\360\001\001\022\\\n\014D" +
-      "isableMyMFA\022 .identity.v1.DisableMyMFARe" +
-      "quest\032!.identity.v1.DisableMyMFAResponse" +
-      "\"\007\322\363\030\003\360\001\001\022\203\001\n\031RegenerateMyRecoveryCodes\022" +
-      "-.identity.v1.RegenerateMyRecoveryCodesR" +
-      "equest\032..identity.v1.RegenerateMyRecover" +
-      "yCodesResponse\"\007\322\363\030\003\360\001\001\022b\n\016ListMyPasskey" +
-      "s\022\".identity.v1.ListMyPasskeysRequest\032#." +
-      "identity.v1.ListMyPasskeysResponse\"\007\322\363\030\003" +
-      "\360\001\001\022b\n\016BeginMyPasskey\022\".identity.v1.Begi" +
-      "nMyPasskeyRequest\032#.identity.v1.BeginMyP" +
-      "asskeyResponse\"\007\322\363\030\003\360\001\001\022e\n\017FinishMyPassk" +
-      "ey\022#.identity.v1.FinishMyPasskeyRequest\032" +
-      "$.identity.v1.FinishMyPasskeyResponse\"\007\322" +
-      "\363\030\003\360\001\001\022e\n\017RenameMyPasskey\022#.identity.v1." +
-      "RenameMyPasskeyRequest\032$.identity.v1.Ren" +
-      "ameMyPasskeyResponse\"\007\322\363\030\003\360\001\001\022e\n\017DeleteM" +
-      "yPasskey\022#.identity.v1.DeleteMyPasskeyRe" +
-      "quest\032$.identity.v1.DeleteMyPasskeyRespo" +
-      "nse\"\007\322\363\030\003\360\001\001\022b\n\016ListMySessions\022\".identit" +
-      "y.v1.ListMySessionsRequest\032#.identity.v1" +
-      ".ListMySessionsResponse\"\007\322\363\030\003\360\001\001\022e\n\017Revo" +
-      "keMySession\022#.identity.v1.RevokeMySessio" +
-      "nRequest\032$.identity.v1.RevokeMySessionRe" +
-      "sponse\"\007\322\363\030\003\360\001\001\022w\n\025RevokeMyOtherSessions" +
-      "\022).identity.v1.RevokeMyOtherSessionsRequ" +
-      "est\032*.identity.v1.RevokeMyOtherSessionsR" +
-      "esponse\"\007\322\363\030\003\360\001\001\022k\n\021GetMyUserSettings\022%." +
-      "identity.v1.GetMyUserSettingsRequest\032&.i" +
-      "dentity.v1.GetMyUserSettingsResponse\"\007\322\363" +
-      "\030\003\360\001\001\022k\n\021PutMyUserSettings\022%.identity.v1" +
-      ".PutMyUserSettingsRequest\032&.identity.v1." +
-      "PutMyUserSettingsResponse\"\007\322\363\030\003\360\001\001\022h\n\nCr" +
-      "eateRole\022\036.identity.v1.CreateRoleRequest" +
-      "\032\037.identity.v1.CreateRoleResponse\"\031\322\363\030\025R" +
-      "\023identity:role:write\022\200\001\n\022SetRolePermissi" +
-      "ons\022&.identity.v1.SetRolePermissionsRequ" +
-      "est\032\'.identity.v1.SetRolePermissionsResp" +
-      "onse\"\031\322\363\030\025R\023identity:role:write\022d\n\tListR" +
-      "oles\022\035.identity.v1.ListRolesRequest\032\036.id" +
-      "entity.v1.ListRolesResponse\"\030\322\363\030\024R\022ident" +
-      "ity:role:read\022h\n\nUpdateRole\022\036.identity.v" +
-      "1.UpdateRoleRequest\032\037.identity.v1.Update" +
-      "RoleResponse\"\031\322\363\030\025R\023identity:role:write\022",
-      "h\n\nDeleteRole\022\036.identity.v1.DeleteRoleRe" +
-      "quest\032\037.identity.v1.DeleteRoleResponse\"\031" +
-      "\322\363\030\025R\023identity:role:write\022|\n\017ListPermiss" +
-      "ions\022#.identity.v1.ListPermissionsReques" +
-      "t\032$.identity.v1.ListPermissionsResponse\"" +
-      "\036\322\363\030\032R\030identity:permission:read\022\214\001\n\023Regi" +
-      "sterPermissions\022\'.identity.v1.RegisterPe" +
-      "rmissionsRequest\032(.identity.v1.RegisterP" +
-      "ermissionsResponse\"\"\322\363\030\036R\034identity:permi" +
-      "ssion:register\022h\n\nAssignRole\022\036.identity." +
-      "v1.AssignRoleRequest\032\037.identity.v1.Assig" +
-      "nRoleResponse\"\031\322\363\030\025R\023identity:role:write" +
-      "\022h\n\nRevokeRole\022\036.identity.v1.RevokeRoleR" +
-      "equest\032\037.identity.v1.RevokeRoleResponse\"" +
-      "\031\322\363\030\025R\023identity:role:write\022p\n\014CreateClie" +
-      "nt\022 .identity.v1.CreateClientRequest\032!.i" +
-      "dentity.v1.CreateClientResponse\"\033\322\363\030\027R\025i" +
-      "dentity:client:write\022p\n\014UpdateClient\022 .i" +
-      "dentity.v1.UpdateClientRequest\032!.identit" +
-      "y.v1.UpdateClientResponse\"\033\322\363\030\027R\025identit" +
-      "y:client:write\022\177\n\021SetClientDisabled\022%.id" +
-      "entity.v1.SetClientDisabledRequest\032&.ide" +
-      "ntity.v1.SetClientDisabledResponse\"\033\322\363\030\027" +
-      "R\025identity:client:write\022p\n\014DeleteClient\022" +
-      " .identity.v1.DeleteClientRequest\032!.iden" +
-      "tity.v1.DeleteClientResponse\"\033\322\363\030\027R\025iden" +
-      "tity:client:write\022\202\001\n\022RotateClientSecret" +
-      "\022&.identity.v1.RotateClientSecretRequest" +
-      "\032\'.identity.v1.RotateClientSecretRespons" +
-      "e\"\033\322\363\030\027R\025identity:client:write\022l\n\013ListCl" +
-      "ients\022\037.identity.v1.ListClientsRequest\032 " +
-      ".identity.v1.ListClientsResponse\"\032\322\363\030\026R\024" +
-      "identity:client:read\022\201\001\n\021SetExchangePoli" +
-      "cy\022%.identity.v1.SetExchangePolicyReques" +
-      "t\032&.identity.v1.SetExchangePolicyRespons" +
-      "e\"\035\322\363\030\031R\027identity:exchange:write\022\211\001\n\024Lis" +
-      "tExchangePolicies\022(.identity.v1.ListExch" +
-      "angePoliciesRequest\032).identity.v1.ListEx" +
-      "changePoliciesResponse\"\034\322\363\030\030R\026identity:e" +
-      "xchange:read\022f\n\nGetUserMFA\022\036.identity.v1" +
-      ".GetUserMFARequest\032\037.identity.v1.GetUser" +
-      "MFAResponse\"\027\322\363\030\023R\021identity:mfa:read\022g\n\n" +
-      "SetUserMFA\022\036.identity.v1.SetUserMFAReque" +
-      "st\032\037.identity.v1.SetUserMFAResponse\"\030\322\363\030" +
-      "\024R\022identity:mfa:write\022s\n\016EnforceUserMFA\022" +
-      "\".identity.v1.EnforceUserMFARequest\032#.id" +
-      "entity.v1.EnforceUserMFAResponse\"\030\322\363\030\024R\022" +
-      "identity:mfa:write\022m\n\014ResetUserMFA\022 .ide" +
-      "ntity.v1.ResetUserMFARequest\032!.identity." +
-      "v1.ResetUserMFAResponse\"\030\322\363\030\024R\022identity:" +
-      "mfa:write\022V\n\nGetUIStyle\022\036.identity.v1.Ge" +
-      "tUIStyleRequest\032\037.identity.v1.GetUIStyle" +
-      "Response\"\007\322\363\030\003\360\001\001\022l\n\nSetUIStyle\022\036.identi" +
-      "ty.v1.SetUIStyleRequest\032\037.identity.v1.Se" +
-      "tUIStyleResponse\"\035\322\363\030\031R\027identity:setting" +
-      "s:write\022\222\001\n\027GetRegistrationSettings\022+.id" +
-      "entity.v1.GetRegistrationSettingsRequest" +
-      "\032,.identity.v1.GetRegistrationSettingsRe" +
-      "sponse\"\034\322\363\030\030R\026identity:settings:read\022\223\001\n" +
-      "\027SetRegistrationSettings\022+.identity.v1.S" +
-      "etRegistrationSettingsRequest\032,.identity" +
-      ".v1.SetRegistrationSettingsResponse\"\035\322\363\030" +
-      "\031R\027identity:settings:writeB3Z1github.com" +
-      "/huponx/protogen/identity/v1;identityv1b" +
-      "\006proto3"
+      "\013lastLoginAt\022&\n\016email_verified\030\226\001 \001(\010R\re" +
+      "mailVerified\022\031\n\007deleted\030\240\001 \001(\010R\007deleted\"" +
+      "\025\n\023GetUserStatsRequest\"\206\003\n\024GetUserStatsR" +
+      "esponse\022\024\n\005total\030\n \001(\003R\005total\022\026\n\006active\030" +
+      "\024 \001(\003R\006active\022\030\n\007pending\030\036 \001(\003R\007pending\022" +
+      "\032\n\010disabled\030( \001(\003R\010disabled\022\037\n\013mfa_enabl" +
+      "ed\0302 \001(\003R\nmfaEnabled\022!\n\014mfa_enforced\030< \001" +
+      "(\003R\013mfaEnforced\022\037\n\013with_avatar\030F \001(\003R\nwi" +
+      "thAvatar\022\"\n\rsigned_in_30d\030P \001(\003R\013signedI" +
+      "n30d\022&\n\017never_signed_in\030Z \001(\003R\rneverSign" +
+      "edIn\022,\n\022created_this_month\030d \001(\003R\020create" +
+      "dThisMonth\022+\n\021awaiting_approval\030n \001(\003R\020a" +
+      "waitingApproval\"O\n\016GetUserRequest\022\016\n\002id\030" +
+      "\n \001(\tR\002id\022\024\n\005email\030\024 \001(\tR\005email\022\027\n\007user_" +
+      "id\030\036 \001(\tR\006userId\"8\n\017GetUserResponse\022%\n\004u" +
+      "ser\030\n \001(\0132\021.identity.v1.UserR\004user\"\275\001\n\020L" +
+      "istUsersRequest\022\024\n\005query\030\n \001(\tR\005query\022\033\n" +
+      "\tpage_size\030\024 \001(\005R\010pageSize\022\035\n\npage_token" +
+      "\030\036 \001(\tR\tpageToken\022\022\n\004name\030( \001(\tR\004name\022/\n" +
+      "\006status\0302 \001(\0162\027.identity.v1.UserStatusR\006" +
+      "status\022\022\n\004role\030< \001(\tR\004role\"d\n\021ListUsersR" +
+      "esponse\022\'\n\005users\030\n \003(\0132\021.identity.v1.Use" +
+      "rR\005users\022&\n\017next_page_token\030\024 \001(\tR\rnextP" +
+      "ageToken\"\252\001\n\021CreateUserRequest\022\024\n\005email\030" +
+      "\n \001(\tR\005email\022\022\n\004name\030\024 \001(\tR\004name\022\026\n\006loca" +
+      "le\030\036 \001(\tR\006locale\022\032\n\010password\030( \001(\tR\010pass" +
+      "word\022\024\n\005roles\0302 \003(\tR\005roles\022!\n\014send_welco" +
+      "me\030< \001(\010R\013sendWelcome\";\n\022CreateUserRespo" +
+      "nse\022%\n\004user\030\n \001(\0132\021.identity.v1.UserR\004us" +
+      "er\"M\n\026SetUserDisabledRequest\022\027\n\007user_id\030" +
+      "\n \001(\tR\006userId\022\032\n\010disabled\030\024 \001(\010R\010disable" +
+      "d\"\031\n\027SetUserDisabledResponse\",\n\021DeleteUs" +
+      "erRequest\022\027\n\007user_id\030\n \001(\tR\006userId\"\024\n\022De" +
+      "leteUserResponse\"M\n\026SetUserPasswordReque" +
+      "st\022\027\n\007user_id\030\n \001(\tR\006userId\022\032\n\010password\030" +
+      "\024 \001(\tR\010password\"\031\n\027SetUserPasswordRespon" +
+      "se\"3\n\030SendPasswordResetRequest\022\027\n\007user_i" +
+      "d\030\n \001(\tR\006userId\"\033\n\031SendPasswordResetResp" +
+      "onse\"X\n\021UpdateUserRequest\022\027\n\007user_id\030\n \001" +
+      "(\tR\006userId\022\022\n\004name\030\024 \001(\tR\004name\022\026\n\006locale" +
+      "\030\036 \001(\tR\006locale\";\n\022UpdateUserResponse\022%\n\004" +
+      "user\030\n \001(\0132\021.identity.v1.UserR\004user\"b\n\024S" +
+      "etUserAvatarRequest\022\027\n\007user_id\030\n \001(\tR\006us" +
+      "erId\022\024\n\005image\030\024 \001(\014R\005image\022\033\n\tmime_type\030" +
+      "\036 \001(\tR\010mimeType\"\027\n\025SetUserAvatarResponse" +
+      "\"-\n\022SendWelcomeRequest\022\027\n\007user_id\030\n \001(\tR" +
+      "\006userId\"\025\n\023SendWelcomeResponse\"-\n\022Approv" +
+      "eUserRequest\022\027\n\007user_id\030\n \001(\tR\006userId\"\025\n" +
+      "\023ApproveUserResponse\",\n\021RejectUserReques" +
+      "t\022\027\n\007user_id\030\n \001(\tR\006userId\"\024\n\022RejectUser" +
+      "Response\"\016\n\014GetMeRequest\"6\n\rGetMeRespons" +
+      "e\022%\n\004user\030\n \001(\0132\021.identity.v1.UserR\004user" +
+      "\"S\n\017UpdateMeRequest\022\022\n\004name\030\n \001(\tR\004name\022" +
+      "\026\n\006locale\030\024 \001(\tR\006locale\022\024\n\005theme\030\036 \001(\tR\005" +
+      "theme\"9\n\020UpdateMeResponse\022%\n\004user\030\n \001(\0132" +
+      "\021.identity.v1.UserR\004user\"G\n\022SetMyAvatarR" +
+      "equest\022\024\n\005image\030\n \001(\014R\005image\022\033\n\tmime_typ" +
+      "e\030\024 \001(\tR\010mimeType\"\025\n\023SetMyAvatarResponse" +
+      "\"g\n\027ChangeMyPasswordRequest\022)\n\020current_p" +
+      "assword\030\n \001(\tR\017currentPassword\022!\n\014new_pa" +
+      "ssword\030\024 \001(\tR\013newPassword\"\032\n\030ChangeMyPas" +
+      "swordResponse\"\021\n\017GetMyMFARequest\"t\n\020GetM" +
+      "yMFAResponse\022\030\n\007enabled\030\n \001(\010R\007enabled\022\026" +
+      "\n\006forced\030\024 \001(\010R\006forced\022.\n\023recovery_codes" +
+      "_left\030\036 \001(\005R\021recoveryCodesLeft\"\023\n\021BeginM" +
+      "yMFARequest\"<\n\022BeginMyMFAResponse\022\016\n\002qr\030" +
+      "\n \001(\tR\002qr\022\026\n\006secret\030\024 \001(\tR\006secret\")\n\023Con" +
+      "firmMyMFARequest\022\022\n\004code\030\n \001(\tR\004code\"=\n\024" +
+      "ConfirmMyMFAResponse\022%\n\016recovery_codes\030\n" +
+      " \003(\tR\rrecoveryCodes\"E\n\023DisableMyMFAReque" +
+      "st\022\032\n\010password\030\n \001(\tR\010password\022\022\n\004code\030\024" +
+      " \001(\tR\004code\"\026\n\024DisableMyMFAResponse\"R\n Re" +
+      "generateMyRecoveryCodesRequest\022\032\n\010passwo" +
+      "rd\030\n \001(\tR\010password\022\022\n\004code\030\024 \001(\tR\004code\"J" +
+      "\n!RegenerateMyRecoveryCodesResponse\022%\n\016r" +
+      "ecovery_codes\030\n \003(\tR\rrecoveryCodes\"\206\001\n\007P" +
+      "asskey\022\016\n\002id\030\n \001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004na" +
+      "me\022\035\n\ncreated_at\030\036 \001(\003R\tcreatedAt\022 \n\014las" +
+      "t_used_at\030( \001(\003R\nlastUsedAt\022\026\n\006synced\0302 " +
+      "\001(\010R\006synced\"\027\n\025ListMyPasskeysRequest\"\\\n\026" +
+      "ListMyPasskeysResponse\0220\n\010passkeys\030\n \003(\013" +
+      "2\024.identity.v1.PasskeyR\010passkeys\022\020\n\003max\030" +
+      "\024 \001(\005R\003max\"3\n\025BeginMyPasskeyRequest\022\032\n\010p" +
+      "assword\030\n \001(\tR\010password\"\\\n\026BeginMyPasske" +
+      "yResponse\022\037\n\013ceremony_id\030\n \001(\tR\nceremony" +
+      "Id\022!\n\014options_json\030\024 \001(\tR\013optionsJson\"v\n" +
+      "\026FinishMyPasskeyRequest\022\037\n\013ceremony_id\030\n" +
+      " \001(\tR\nceremonyId\022\'\n\017credential_json\030\024 \001(" +
+      "\tR\016credentialJson\022\022\n\004name\030\036 \001(\tR\004name\"I\n" +
+      "\027FinishMyPasskeyResponse\022.\n\007passkey\030\n \001(" +
+      "\0132\024.identity.v1.PasskeyR\007passkey\"<\n\026Rena" +
+      "meMyPasskeyRequest\022\016\n\002id\030\n \001(\tR\002id\022\022\n\004na" +
+      "me\030\024 \001(\tR\004name\"\031\n\027RenameMyPasskeyRespons" +
+      "e\"D\n\026DeleteMyPasskeyRequest\022\016\n\002id\030\n \001(\tR" +
+      "\002id\022\032\n\010password\030\024 \001(\tR\010password\"\031\n\027Delet" +
+      "eMyPasskeyResponse\"\201\002\n\007Session\022\016\n\002id\030\n \001" +
+      "(\tR\002id\022\016\n\002ip\030\024 \001(\tR\002ip\022\030\n\007browser\030\036 \001(\tR" +
+      "\007browser\022\'\n\017browser_version\030# \001(\tR\016brows" +
+      "erVersion\022\016\n\002os\030( \001(\tR\002os\022\026\n\006device\0302 \001(" +
+      "\tR\006device\022\020\n\003amr\030< \003(\tR\003amr\022\035\n\ncreated_a" +
+      "t\030F \001(\003R\tcreatedAt\022 \n\014last_seen_at\030P \001(\003" +
+      "R\nlastSeenAt\022\030\n\007current\030Z \001(\010R\007current\"\027" +
+      "\n\025ListMySessionsRequest\"J\n\026ListMySession" +
+      "sResponse\0220\n\010sessions\030\n \003(\0132\024.identity.v" +
+      "1.SessionR\010sessions\"(\n\026RevokeMySessionRe" +
+      "quest\022\016\n\002id\030\n \001(\tR\002id\"\031\n\027RevokeMySession" +
+      "Response\"\036\n\034RevokeMyOtherSessionsRequest" +
+      "\"9\n\035RevokeMyOtherSessionsResponse\022\030\n\007rev" +
+      "oked\030\n \001(\005R\007revoked\"2\n\027ListUserSessionsR" +
+      "equest\022\027\n\007user_id\030\n \001(\tR\006userId\"L\n\030ListU" +
+      "serSessionsResponse\0220\n\010sessions\030\n \003(\0132\024." +
+      "identity.v1.SessionR\010sessions\"4\n\031RevokeU" +
+      "serSessionsRequest\022\027\n\007user_id\030\n \001(\tR\006use" +
+      "rId\"6\n\032RevokeUserSessionsResponse\022\030\n\007rev" +
+      "oked\030\n \001(\005R\007revoked\",\n\030GetMyUserSettings" +
+      "Request\022\020\n\003app\030\n \001(\tR\003app\"@\n\031GetMyUserSe" +
+      "ttingsResponse\022#\n\rsettings_json\030\n \001(\tR\014s" +
+      "ettingsJson\"Q\n\030PutMyUserSettingsRequest\022" +
+      "\020\n\003app\030\n \001(\tR\003app\022#\n\rsettings_json\030\024 \001(\t" +
+      "R\014settingsJson\"\033\n\031PutMyUserSettingsRespo" +
+      "nse\"\266\001\n\004Role\022\022\n\004name\030\n \001(\tR\004name\022 \n\013desc" +
+      "ription\030\024 \001(\tR\013description\022 \n\013permission" +
+      "s\030\036 \003(\tR\013permissions\022%\n\016assigned_count\030(" +
+      " \001(\003R\rassignedCount\022/\n\023retired_permissio" +
+      "ns\0302 \003(\tR\022retiredPermissions\":\n\021CreateRo" +
+      "leRequest\022%\n\004role\030\n \001(\0132\021.identity.v1.Ro" +
+      "leR\004role\";\n\022CreateRoleResponse\022%\n\004role\030\n" +
+      " \001(\0132\021.identity.v1.RoleR\004role\"Q\n\031SetRole" +
+      "PermissionsRequest\022\022\n\004role\030\n \001(\tR\004role\022 " +
+      "\n\013permissions\030\024 \003(\tR\013permissions\"C\n\032SetR" +
+      "olePermissionsResponse\022%\n\004role\030\n \001(\0132\021.i" +
+      "dentity.v1.RoleR\004role\"k\n\021UpdateRoleReque" +
+      "st\022\022\n\004role\030\n \001(\tR\004role\022 \n\013description\030\024 " +
+      "\001(\tR\013description\022 \n\013permissions\030\036 \003(\tR\013p" +
+      "ermissions\";\n\022UpdateRoleResponse\022%\n\004role" +
+      "\030\n \001(\0132\021.identity.v1.RoleR\004role\"\'\n\021Delet" +
+      "eRoleRequest\022\022\n\004role\030\n \001(\tR\004role\"\024\n\022Dele" +
+      "teRoleResponse\"d\n\020ListRolesRequest\022\024\n\005qu" +
+      "ery\030\n \001(\tR\005query\022\033\n\tpage_size\030\024 \001(\005R\010pag" +
+      "eSize\022\035\n\npage_token\030\036 \001(\tR\tpageToken\"z\n\021" +
+      "ListRolesResponse\022\'\n\005roles\030\n \003(\0132\021.ident" +
+      "ity.v1.RoleR\005roles\022&\n\017next_page_token\030\024 " +
+      "\001(\tR\rnextPageToken\022\024\n\005total\030\036 \001(\003R\005total" +
+      "\"\261\001\n\nPermission\022\022\n\004name\030\n \001(\tR\004name\022 \n\013d" +
+      "escription\030\024 \001(\tR\013description\022\035\n\nrole_co" +
+      "unt\030\036 \001(\003R\troleCount\022\030\n\007service\030( \001(\tR\007s" +
+      "ervice\022\032\n\010wildcard\0302 \001(\010R\010wildcard\022\030\n\007re" +
+      "tired\030< \001(\010R\007retired\"j\n\026ListPermissionsR" +
+      "equest\022\024\n\005query\030\n \001(\tR\005query\022\033\n\tpage_siz" +
+      "e\030\024 \001(\005R\010pageSize\022\035\n\npage_token\030\036 \001(\tR\tp" +
+      "ageToken\"\222\001\n\027ListPermissionsResponse\0229\n\013" +
+      "permissions\030\n \003(\0132\027.identity.v1.Permissi" +
+      "onR\013permissions\022&\n\017next_page_token\030\024 \001(\t" +
+      "R\rnextPageToken\022\024\n\005total\030\036 \001(\003R\005total\"p\n" +
+      "\025PermissionDeclaration\022\022\n\004name\030\n \001(\tR\004na" +
+      "me\022 \n\013description\030\024 \001(\tR\013description\022!\n\014" +
+      "renamed_from\030\036 \001(\tR\013renamedFrom\"|\n\032Regis" +
+      "terPermissionsRequest\022\030\n\007service\030\n \001(\tR\007" +
+      "service\022D\n\013permissions\030\024 \003(\0132\".identity." +
+      "v1.PermissionDeclarationR\013permissions\"\241\001" +
+      "\n\033RegisterPermissionsResponse\022\032\n\010inserte" +
+      "d\030\n \001(\005R\010inserted\022\030\n\007updated\030\024 \001(\005R\007upda" +
+      "ted\022\030\n\007retired\030\036 \001(\005R\007retired\022\030\n\007deleted" +
+      "\030( \001(\005R\007deleted\022\030\n\007renamed\0302 \001(\005R\007rename" +
+      "d\"]\n\021AssignRoleRequest\022\027\n\007user_id\030\n \001(\tR" +
+      "\006userId\022\033\n\tclient_id\030\024 \001(\tR\010clientId\022\022\n\004" +
+      "role\030\036 \001(\tR\004role\"\024\n\022AssignRoleResponse\"]" +
+      "\n\021RevokeRoleRequest\022\027\n\007user_id\030\n \001(\tR\006us" +
+      "erId\022\033\n\tclient_id\030\024 \001(\tR\010clientId\022\022\n\004rol" +
+      "e\030\036 \001(\tR\004role\"\024\n\022RevokeRoleResponse\"\230\003\n\006" +
+      "Client\022\033\n\tclient_id\030\n \001(\tR\010clientId\022\022\n\004n" +
+      "ame\030\024 \001(\tR\004name\022+\n\004type\030\036 \001(\0162\027.identity" +
+      ".v1.ClientTypeR\004type\022#\n\rredirect_uris\030( " +
+      "\003(\tR\014redirectUris\0229\n\031post_logout_redirec" +
+      "t_uris\0302 \003(\tR\026postLogoutRedirectUris\0224\n\026" +
+      "backchannel_logout_uri\030< \001(\tR\024backchanne" +
+      "lLogoutUri\022%\n\016allowed_grants\030F \003(\tR\rallo" +
+      "wedGrants\022%\n\016allowed_scopes\030P \003(\tR\rallow" +
+      "edScopes\022\032\n\010resource\030Z \001(\tR\010resource\022\024\n\005" +
+      "roles\030d \003(\tR\005roles\022\032\n\010disabled\030n \001(\010R\010di" +
+      "sabled\"B\n\023CreateClientRequest\022+\n\006client\030" +
+      "\n \001(\0132\023.identity.v1.ClientR\006client\"h\n\024Cr" +
+      "eateClientResponse\022+\n\006client\030\n \001(\0132\023.ide" +
+      "ntity.v1.ClientR\006client\022#\n\rclient_secret" +
+      "\030\024 \001(\tR\014clientSecret\"8\n\031RotateClientSecr" +
+      "etRequest\022\033\n\tclient_id\030\n \001(\tR\010clientId\"A" +
+      "\n\032RotateClientSecretResponse\022#\n\rclient_s" +
+      "ecret\030\n \001(\tR\014clientSecret\"\334\002\n\023UpdateClie" +
+      "ntRequest\022\033\n\tclient_id\030\n \001(\tR\010clientId\022\022" +
+      "\n\004name\030\024 \001(\tR\004name\022#\n\rredirect_uris\030\036 \003(" +
+      "\tR\014redirectUris\0229\n\031post_logout_redirect_" +
+      "uris\030( \003(\tR\026postLogoutRedirectUris\0224\n\026ba" +
+      "ckchannel_logout_uri\0302 \001(\tR\024backchannelL" +
+      "ogoutUri\022%\n\016allowed_grants\030< \003(\tR\rallowe" +
+      "dGrants\022%\n\016allowed_scopes\030F \003(\tR\rallowed" +
+      "Scopes\022\032\n\010resource\030P \001(\tR\010resource\022\024\n\005ro" +
+      "les\030Z \003(\tR\005roles\"C\n\024UpdateClientResponse" +
+      "\022+\n\006client\030\n \001(\0132\023.identity.v1.ClientR\006c" +
+      "lient\"S\n\030SetClientDisabledRequest\022\033\n\tcli" +
+      "ent_id\030\n \001(\tR\010clientId\022\032\n\010disabled\030\024 \001(\010" +
+      "R\010disabled\"H\n\031SetClientDisabledResponse\022" +
+      "+\n\006client\030\n \001(\0132\023.identity.v1.ClientR\006cl" +
+      "ient\"2\n\023DeleteClientRequest\022\033\n\tclient_id" +
+      "\030\n \001(\tR\010clientId\"\026\n\024DeleteClientResponse" +
+      "\"\223\001\n\022ListClientsRequest\022\024\n\005query\030\n \001(\tR\005" +
+      "query\022+\n\004type\030\024 \001(\0162\027.identity.v1.Client" +
+      "TypeR\004type\022\033\n\tpage_size\030\036 \001(\005R\010pageSize\022" +
+      "\035\n\npage_token\030( \001(\tR\tpageToken\"l\n\023ListCl" +
+      "ientsResponse\022-\n\007clients\030\n \003(\0132\023.identit" +
+      "y.v1.ClientR\007clients\022&\n\017next_page_token\030" +
+      "\024 \001(\tR\rnextPageToken\"\216\001\n\016ExchangePolicy\022" +
+      "\033\n\tclient_id\030\n \001(\tR\010clientId\022\032\n\010audience" +
+      "\030\024 \001(\tR\010audience\022\033\n\tmax_scope\030\036 \001(\tR\010max" +
+      "Scope\022&\n\017max_chain_depth\030( \001(\005R\rmaxChain" +
+      "Depth\"g\n\030SetExchangePolicyRequest\0223\n\006pol" +
+      "icy\030\n \001(\0132\033.identity.v1.ExchangePolicyR\006" +
+      "policy\022\026\n\006delete\030\024 \001(\010R\006delete\"\033\n\031SetExc" +
+      "hangePolicyResponse\"\250\001\n\033ListExchangePoli" +
+      "ciesRequest\022\033\n\tclient_id\030\n \001(\tR\010clientId" +
+      "\022\024\n\005query\030\024 \001(\tR\005query\022\032\n\010audience\030\036 \001(\t" +
+      "R\010audience\022\033\n\tpage_size\030( \001(\005R\010pageSize\022" +
+      "\035\n\npage_token\0302 \001(\tR\tpageToken\"\177\n\034ListEx" +
+      "changePoliciesResponse\0227\n\010policies\030\n \003(\013" +
+      "2\033.identity.v1.ExchangePolicyR\010policies\022" +
+      "&\n\017next_page_token\030\024 \001(\tR\rnextPageToken\"" +
+      ",\n\021GetUserMFARequest\022\027\n\007user_id\030\n \001(\tR\006u" +
+      "serId\"\263\001\n\022GetUserMFAResponse\022\030\n\007enabled\030" +
+      "\n \001(\010R\007enabled\022\032\n\010enforced\030\024 \001(\010R\010enforc" +
+      "ed\022\022\n\004mode\030\036 \001(\tR\004mode\022.\n\023recovery_codes" +
+      "_left\030( \001(\005R\021recoveryCodesLeft\022#\n\rpasske" +
+      "y_count\0302 \001(\005R\014passkeyCount\"F\n\021SetUserMF" +
+      "ARequest\022\027\n\007user_id\030\n \001(\tR\006userId\022\030\n\007ena" +
+      "bled\030\024 \001(\010R\007enabled\"\024\n\022SetUserMFARespons" +
+      "e\"L\n\025EnforceUserMFARequest\022\027\n\007user_id\030\n " +
+      "\001(\tR\006userId\022\032\n\010enforced\030\024 \001(\010R\010enforced\"" +
+      "\030\n\026EnforceUserMFAResponse\".\n\023ResetUserMF" +
+      "ARequest\022\027\n\007user_id\030\n \001(\tR\006userId\"\026\n\024Res" +
+      "etUserMFAResponse\"\023\n\021GetUIStyleRequest\"\300" +
+      "\001\n\022GetUIStyleResponse\022\031\n\010ui_style\030\n \001(\tR" +
+      "\007uiStyle\022P\n\013ui_palettes\030\024 \003(\0132/.identity" +
+      ".v1.GetUIStyleResponse.UiPalettesEntryR\n" +
+      "uiPalettes\032=\n\017UiPalettesEntry\022\020\n\003key\030\001 \001" +
+      "(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\276\001\n\021Se" +
+      "tUIStyleRequest\022\031\n\010ui_style\030\n \001(\tR\007uiSty" +
+      "le\022O\n\013ui_palettes\030\024 \003(\0132..identity.v1.Se" +
+      "tUIStyleRequest.UiPalettesEntryR\nuiPalet" +
+      "tes\032=\n\017UiPalettesEntry\022\020\n\003key\030\001 \001(\tR\003key" +
+      "\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\300\001\n\022SetUIStyl" +
+      "eResponse\022\031\n\010ui_style\030\n \001(\tR\007uiStyle\022P\n\013" +
+      "ui_palettes\030\024 \003(\0132/.identity.v1.SetUISty" +
+      "leResponse.UiPalettesEntryR\nuiPalettes\032=" +
+      "\n\017UiPalettesEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005v" +
+      "alue\030\002 \001(\tR\005value:\0028\001\" \n\036GetRegistration" +
+      "SettingsRequest\"\201\001\n\037GetRegistrationSetti" +
+      "ngsResponse\022+\n\021requires_approval\030\n \001(\010R\020" +
+      "requiresApproval\0221\n\024registration_enabled" +
+      "\030\024 \001(\010R\023registrationEnabled\"M\n\036SetRegist" +
+      "rationSettingsRequest\022+\n\021requires_approv" +
+      "al\030\n \001(\010R\020requiresApproval\"\201\001\n\037SetRegist" +
+      "rationSettingsResponse\022+\n\021requires_appro" +
+      "val\030\n \001(\010R\020requiresApproval\0221\n\024registrat" +
+      "ion_enabled\030\024 \001(\010R\023registrationEnabled\"#" +
+      "\n\017GetUsersRequest\022\020\n\003ids\030\n \003(\tR\003ids\";\n\020G" +
+      "etUsersResponse\022\'\n\005users\030\n \003(\0132\021.identit" +
+      "y.v1.UserR\005users\"_\n\027ListDeletedUsersRequ" +
+      "est\022\030\n\007service\030\n \001(\tR\007service\022\024\n\005after\030\024" +
+      " \001(\tR\005after\022\024\n\005limit\030\036 \001(\005R\005limit\"E\n\013Del" +
+      "etedUser\022\027\n\007user_id\030\n \001(\tR\006userId\022\035\n\ndel" +
+      "eted_at\030\024 \001(\003R\tdeletedAt\"J\n\030ListDeletedU" +
+      "sersResponse\022.\n\005users\030\n \003(\0132\030.identity.v" +
+      "1.DeletedUserR\005users\"b\n\025MarkUserPurgedRe" +
+      "quest\022\027\n\007user_id\030\n \001(\tR\006userId\022\030\n\007servic" +
+      "e\030\024 \001(\tR\007service\022\026\n\006purged\030\036 \001(\010R\006purged" +
+      "\"\030\n\026MarkUserPurgedResponse\"2\n\027FinishUser" +
+      "DeleteRequest\022\027\n\007user_id\030\n \001(\tR\006userId\"4" +
+      "\n\030FinishUserDeleteResponse\022\030\n\007deleted\030\n " +
+      "\001(\010R\007deleted*\226\001\n\nUserStatus\022\033\n\027USER_STAT" +
+      "US_UNSPECIFIED\020\000\022\027\n\023USER_STATUS_PENDING\020" +
+      "\n\022\026\n\022USER_STATUS_ACTIVE\020\024\022\030\n\024USER_STATUS" +
+      "_DISABLED\020\036\022 \n\034USER_STATUS_PENDING_APPRO" +
+      "VAL\020(*_\n\nClientType\022\033\n\027CLIENT_TYPE_UNSPE" +
+      "CIFIED\020\000\022\026\n\022CLIENT_TYPE_PUBLIC\020\n\022\034\n\030CLIE" +
+      "NT_TYPE_CONFIDENTIAL\020\0242\3339\n\017IdentityServi" +
+      "ce\022h\n\nIntrospect\022\036.identity.v1.Introspec" +
+      "tRequest\032\037.identity.v1.IntrospectRespons" +
+      "e\"\031\322\363\030\025R\023identity:token:read\022|\n\017CheckPer" +
+      "mission\022#.identity.v1.CheckPermissionReq" +
+      "uest\032$.identity.v1.CheckPermissionRespon" +
+      "se\"\036\322\363\030\032R\030identity:permission:read\022l\n\013Re" +
+      "vokeToken\022\037.identity.v1.RevokeTokenReque" +
+      "st\032 .identity.v1.RevokeTokenResponse\"\032\322\363" +
+      "\030\026R\024identity:token:write\022^\n\007GetUser\022\033.id" +
+      "entity.v1.GetUserRequest\032\034.identity.v1.G" +
+      "etUserResponse\"\030\322\363\030\024R\022identity:user:read" +
+      "\022a\n\010GetUsers\022\034.identity.v1.GetUsersReque" +
+      "st\032\035.identity.v1.GetUsersResponse\"\030\322\363\030\024R" +
+      "\022identity:user:read\022z\n\020ListDeletedUsers\022" +
+      "$.identity.v1.ListDeletedUsersRequest\032%." +
+      "identity.v1.ListDeletedUsersResponse\"\031\322\363" +
+      "\030\025R\023identity:user:purge\022t\n\016MarkUserPurge" +
+      "d\022\".identity.v1.MarkUserPurgedRequest\032#." +
+      "identity.v1.MarkUserPurgedResponse\"\031\322\363\030\025" +
+      "R\023identity:user:purge\022z\n\020FinishUserDelet" +
+      "e\022$.identity.v1.FinishUserDeleteRequest\032" +
+      "%.identity.v1.FinishUserDeleteResponse\"\031" +
+      "\322\363\030\025R\023identity:user:purge\022{\n\tListUsers\022\035" +
+      ".identity.v1.ListUsersRequest\032\036.identity" +
+      ".v1.ListUsersResponse\"/\322\363\030+R\022identity:us" +
+      "er:readR\025identity:user:approve\022h\n\nCreate" +
+      "User\022\036.identity.v1.CreateUserRequest\032\037.i" +
+      "dentity.v1.CreateUserResponse\"\031\322\363\030\025R\023ide" +
+      "ntity:user:write\022w\n\017SetUserDisabled\022#.id" +
+      "entity.v1.SetUserDisabledRequest\032$.ident" +
+      "ity.v1.SetUserDisabledResponse\"\031\322\363\030\025R\023id" +
+      "entity:user:write\022y\n\020ListUserSessions\022$." +
+      "identity.v1.ListUserSessionsRequest\032%.id" +
+      "entity.v1.ListUserSessionsResponse\"\030\322\363\030\024" +
+      "R\022identity:user:read\022\200\001\n\022RevokeUserSessi" +
+      "ons\022&.identity.v1.RevokeUserSessionsRequ" +
+      "est\032\'.identity.v1.RevokeUserSessionsResp" +
+      "onse\"\031\322\363\030\025R\023identity:user:write\022h\n\nDelet" +
+      "eUser\022\036.identity.v1.DeleteUserRequest\032\037." +
+      "identity.v1.DeleteUserResponse\"\031\322\363\030\025R\023id" +
+      "entity:user:write\022w\n\017SetUserPassword\022#.i" +
+      "dentity.v1.SetUserPasswordRequest\032$.iden" +
+      "tity.v1.SetUserPasswordResponse\"\031\322\363\030\025R\023i" +
+      "dentity:user:write\022}\n\021SendPasswordReset\022" +
+      "%.identity.v1.SendPasswordResetRequest\032&" +
+      ".identity.v1.SendPasswordResetResponse\"\031" +
+      "\322\363\030\025R\023identity:user:write\022h\n\nUpdateUser\022" +
+      "\036.identity.v1.UpdateUserRequest\032\037.identi" +
+      "ty.v1.UpdateUserResponse\"\031\322\363\030\025R\023identity" +
+      ":user:write\022q\n\rSetUserAvatar\022!.identity." +
+      "v1.SetUserAvatarRequest\032\".identity.v1.Se" +
+      "tUserAvatarResponse\"\031\322\363\030\025R\023identity:user" +
+      ":write\022k\n\013SendWelcome\022\037.identity.v1.Send" +
+      "WelcomeRequest\032 .identity.v1.SendWelcome" +
+      "Response\"\031\322\363\030\025R\023identity:user:write\022m\n\013A" +
+      "pproveUser\022\037.identity.v1.ApproveUserRequ" +
+      "est\032 .identity.v1.ApproveUserResponse\"\033\322" +
+      "\363\030\027R\025identity:user:approve\022j\n\nRejectUser" +
+      "\022\036.identity.v1.RejectUserRequest\032\037.ident" +
+      "ity.v1.RejectUserResponse\"\033\322\363\030\027R\025identit" +
+      "y:user:approve\022m\n\014GetUserStats\022 .identit" +
+      "y.v1.GetUserStatsRequest\032!.identity.v1.G" +
+      "etUserStatsResponse\"\030\322\363\030\024R\022identity:user" +
+      ":read\022G\n\005GetMe\022\031.identity.v1.GetMeReques" +
+      "t\032\032.identity.v1.GetMeResponse\"\007\322\363\030\003\360\001\001\022P" +
+      "\n\010UpdateMe\022\034.identity.v1.UpdateMeRequest" +
+      "\032\035.identity.v1.UpdateMeResponse\"\007\322\363\030\003\360\001\001" +
+      "\022Y\n\013SetMyAvatar\022\037.identity.v1.SetMyAvata" +
+      "rRequest\032 .identity.v1.SetMyAvatarRespon" +
+      "se\"\007\322\363\030\003\360\001\001\022h\n\020ChangeMyPassword\022$.identi" +
+      "ty.v1.ChangeMyPasswordRequest\032%.identity" +
+      ".v1.ChangeMyPasswordResponse\"\007\322\363\030\003\360\001\001\022P\n" +
+      "\010GetMyMFA\022\034.identity.v1.GetMyMFARequest\032" +
+      "\035.identity.v1.GetMyMFAResponse\"\007\322\363\030\003\360\001\001\022" +
+      "V\n\nBeginMyMFA\022\036.identity.v1.BeginMyMFARe" +
+      "quest\032\037.identity.v1.BeginMyMFAResponse\"\007" +
+      "\322\363\030\003\360\001\001\022\\\n\014ConfirmMyMFA\022 .identity.v1.Co" +
+      "nfirmMyMFARequest\032!.identity.v1.ConfirmM" +
+      "yMFAResponse\"\007\322\363\030\003\360\001\001\022\\\n\014DisableMyMFA\022 ." +
+      "identity.v1.DisableMyMFARequest\032!.identi" +
+      "ty.v1.DisableMyMFAResponse\"\007\322\363\030\003\360\001\001\022\203\001\n\031" +
+      "RegenerateMyRecoveryCodes\022-.identity.v1." +
+      "RegenerateMyRecoveryCodesRequest\032..ident" +
+      "ity.v1.RegenerateMyRecoveryCodesResponse" +
+      "\"\007\322\363\030\003\360\001\001\022b\n\016ListMyPasskeys\022\".identity.v" +
+      "1.ListMyPasskeysRequest\032#.identity.v1.Li" +
+      "stMyPasskeysResponse\"\007\322\363\030\003\360\001\001\022b\n\016BeginMy" +
+      "Passkey\022\".identity.v1.BeginMyPasskeyRequ" +
+      "est\032#.identity.v1.BeginMyPasskeyResponse" +
+      "\"\007\322\363\030\003\360\001\001\022e\n\017FinishMyPasskey\022#.identity." +
+      "v1.FinishMyPasskeyRequest\032$.identity.v1." +
+      "FinishMyPasskeyResponse\"\007\322\363\030\003\360\001\001\022e\n\017Rena" +
+      "meMyPasskey\022#.identity.v1.RenameMyPasske" +
+      "yRequest\032$.identity.v1.RenameMyPasskeyRe",
+      "sponse\"\007\322\363\030\003\360\001\001\022e\n\017DeleteMyPasskey\022#.ide" +
+      "ntity.v1.DeleteMyPasskeyRequest\032$.identi" +
+      "ty.v1.DeleteMyPasskeyResponse\"\007\322\363\030\003\360\001\001\022b" +
+      "\n\016ListMySessions\022\".identity.v1.ListMySes" +
+      "sionsRequest\032#.identity.v1.ListMySession" +
+      "sResponse\"\007\322\363\030\003\360\001\001\022e\n\017RevokeMySession\022#." +
+      "identity.v1.RevokeMySessionRequest\032$.ide" +
+      "ntity.v1.RevokeMySessionResponse\"\007\322\363\030\003\360\001" +
+      "\001\022w\n\025RevokeMyOtherSessions\022).identity.v1" +
+      ".RevokeMyOtherSessionsRequest\032*.identity" +
+      ".v1.RevokeMyOtherSessionsResponse\"\007\322\363\030\003\360" +
+      "\001\001\022k\n\021GetMyUserSettings\022%.identity.v1.Ge" +
+      "tMyUserSettingsRequest\032&.identity.v1.Get" +
+      "MyUserSettingsResponse\"\007\322\363\030\003\360\001\001\022k\n\021PutMy" +
+      "UserSettings\022%.identity.v1.PutMyUserSett" +
+      "ingsRequest\032&.identity.v1.PutMyUserSetti" +
+      "ngsResponse\"\007\322\363\030\003\360\001\001\022h\n\nCreateRole\022\036.ide" +
+      "ntity.v1.CreateRoleRequest\032\037.identity.v1" +
+      ".CreateRoleResponse\"\031\322\363\030\025R\023identity:role" +
+      ":write\022\200\001\n\022SetRolePermissions\022&.identity" +
+      ".v1.SetRolePermissionsRequest\032\'.identity" +
+      ".v1.SetRolePermissionsResponse\"\031\322\363\030\025R\023id" +
+      "entity:role:write\022d\n\tListRoles\022\035.identit" +
+      "y.v1.ListRolesRequest\032\036.identity.v1.List" +
+      "RolesResponse\"\030\322\363\030\024R\022identity:role:read\022" +
+      "h\n\nUpdateRole\022\036.identity.v1.UpdateRoleRe" +
+      "quest\032\037.identity.v1.UpdateRoleResponse\"\031" +
+      "\322\363\030\025R\023identity:role:write\022h\n\nDeleteRole\022" +
+      "\036.identity.v1.DeleteRoleRequest\032\037.identi" +
+      "ty.v1.DeleteRoleResponse\"\031\322\363\030\025R\023identity" +
+      ":role:write\022|\n\017ListPermissions\022#.identit" +
+      "y.v1.ListPermissionsRequest\032$.identity.v" +
+      "1.ListPermissionsResponse\"\036\322\363\030\032R\030identit" +
+      "y:permission:read\022\214\001\n\023RegisterPermission" +
+      "s\022\'.identity.v1.RegisterPermissionsReque" +
+      "st\032(.identity.v1.RegisterPermissionsResp" +
+      "onse\"\"\322\363\030\036R\034identity:permission:register" +
+      "\022h\n\nAssignRole\022\036.identity.v1.AssignRoleR" +
+      "equest\032\037.identity.v1.AssignRoleResponse\"" +
+      "\031\322\363\030\025R\023identity:role:write\022h\n\nRevokeRole" +
+      "\022\036.identity.v1.RevokeRoleRequest\032\037.ident" +
+      "ity.v1.RevokeRoleResponse\"\031\322\363\030\025R\023identit" +
+      "y:role:write\022p\n\014CreateClient\022 .identity." +
+      "v1.CreateClientRequest\032!.identity.v1.Cre" +
+      "ateClientResponse\"\033\322\363\030\027R\025identity:client" +
+      ":write\022p\n\014UpdateClient\022 .identity.v1.Upd" +
+      "ateClientRequest\032!.identity.v1.UpdateCli" +
+      "entResponse\"\033\322\363\030\027R\025identity:client:write" +
+      "\022\177\n\021SetClientDisabled\022%.identity.v1.SetC" +
+      "lientDisabledRequest\032&.identity.v1.SetCl" +
+      "ientDisabledResponse\"\033\322\363\030\027R\025identity:cli" +
+      "ent:write\022p\n\014DeleteClient\022 .identity.v1." +
+      "DeleteClientRequest\032!.identity.v1.Delete" +
+      "ClientResponse\"\033\322\363\030\027R\025identity:client:wr" +
+      "ite\022\202\001\n\022RotateClientSecret\022&.identity.v1" +
+      ".RotateClientSecretRequest\032\'.identity.v1" +
+      ".RotateClientSecretResponse\"\033\322\363\030\027R\025ident" +
+      "ity:client:write\022l\n\013ListClients\022\037.identi" +
+      "ty.v1.ListClientsRequest\032 .identity.v1.L" +
+      "istClientsResponse\"\032\322\363\030\026R\024identity:clien" +
+      "t:read\022\201\001\n\021SetExchangePolicy\022%.identity." +
+      "v1.SetExchangePolicyRequest\032&.identity.v" +
+      "1.SetExchangePolicyResponse\"\035\322\363\030\031R\027ident" +
+      "ity:exchange:write\022\211\001\n\024ListExchangePolic" +
+      "ies\022(.identity.v1.ListExchangePoliciesRe" +
+      "quest\032).identity.v1.ListExchangePolicies" +
+      "Response\"\034\322\363\030\030R\026identity:exchange:read\022f" +
+      "\n\nGetUserMFA\022\036.identity.v1.GetUserMFAReq" +
+      "uest\032\037.identity.v1.GetUserMFAResponse\"\027\322" +
+      "\363\030\023R\021identity:mfa:read\022g\n\nSetUserMFA\022\036.i" +
+      "dentity.v1.SetUserMFARequest\032\037.identity." +
+      "v1.SetUserMFAResponse\"\030\322\363\030\024R\022identity:mf" +
+      "a:write\022s\n\016EnforceUserMFA\022\".identity.v1." +
+      "EnforceUserMFARequest\032#.identity.v1.Enfo" +
+      "rceUserMFAResponse\"\030\322\363\030\024R\022identity:mfa:w" +
+      "rite\022m\n\014ResetUserMFA\022 .identity.v1.Reset" +
+      "UserMFARequest\032!.identity.v1.ResetUserMF" +
+      "AResponse\"\030\322\363\030\024R\022identity:mfa:write\022V\n\nG" +
+      "etUIStyle\022\036.identity.v1.GetUIStyleReques" +
+      "t\032\037.identity.v1.GetUIStyleResponse\"\007\322\363\030\003" +
+      "\360\001\001\022l\n\nSetUIStyle\022\036.identity.v1.SetUISty" +
+      "leRequest\032\037.identity.v1.SetUIStyleRespon" +
+      "se\"\035\322\363\030\031R\027identity:settings:write\022\222\001\n\027Ge" +
+      "tRegistrationSettings\022+.identity.v1.GetR" +
+      "egistrationSettingsRequest\032,.identity.v1" +
+      ".GetRegistrationSettingsResponse\"\034\322\363\030\030R\026" +
+      "identity:settings:read\022\223\001\n\027SetRegistrati" +
+      "onSettings\022+.identity.v1.SetRegistration" +
+      "SettingsRequest\032,.identity.v1.SetRegistr" +
+      "ationSettingsResponse\"\035\322\363\030\031R\027identity:se" +
+      "ttings:writeB3Z1github.com/huponx/protog" +
+      "en/identity/v1;identityv1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -89441,7 +95191,7 @@ java.lang.String defaultValue) {
     internal_static_identity_v1_User_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_identity_v1_User_descriptor,
-        new java.lang.String[] { "Id", "Email", "Name", "Locale", "Disabled", "Roles", "MfaEnabled", "MfaEnforced", "CreatedAt", "Status", "Theme", "HasAvatar", "Avatar", "LastLoginAt", });
+        new java.lang.String[] { "Id", "Email", "Name", "Locale", "Disabled", "Roles", "MfaEnabled", "MfaEnforced", "CreatedAt", "Status", "Theme", "HasAvatar", "Avatar", "LastLoginAt", "EmailVerified", "Deleted", });
     internal_static_identity_v1_GetUserStatsRequest_descriptor =
       getDescriptor().getMessageTypes().get(7);
     internal_static_identity_v1_GetUserStatsRequest_fieldAccessorTable = new
@@ -90210,6 +95960,60 @@ java.lang.String defaultValue) {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_identity_v1_SetRegistrationSettingsResponse_descriptor,
         new java.lang.String[] { "RequiresApproval", "RegistrationEnabled", });
+    internal_static_identity_v1_GetUsersRequest_descriptor =
+      getDescriptor().getMessageTypes().get(132);
+    internal_static_identity_v1_GetUsersRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_identity_v1_GetUsersRequest_descriptor,
+        new java.lang.String[] { "Ids", });
+    internal_static_identity_v1_GetUsersResponse_descriptor =
+      getDescriptor().getMessageTypes().get(133);
+    internal_static_identity_v1_GetUsersResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_identity_v1_GetUsersResponse_descriptor,
+        new java.lang.String[] { "Users", });
+    internal_static_identity_v1_ListDeletedUsersRequest_descriptor =
+      getDescriptor().getMessageTypes().get(134);
+    internal_static_identity_v1_ListDeletedUsersRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_identity_v1_ListDeletedUsersRequest_descriptor,
+        new java.lang.String[] { "Service", "After", "Limit", });
+    internal_static_identity_v1_DeletedUser_descriptor =
+      getDescriptor().getMessageTypes().get(135);
+    internal_static_identity_v1_DeletedUser_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_identity_v1_DeletedUser_descriptor,
+        new java.lang.String[] { "UserId", "DeletedAt", });
+    internal_static_identity_v1_ListDeletedUsersResponse_descriptor =
+      getDescriptor().getMessageTypes().get(136);
+    internal_static_identity_v1_ListDeletedUsersResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_identity_v1_ListDeletedUsersResponse_descriptor,
+        new java.lang.String[] { "Users", });
+    internal_static_identity_v1_MarkUserPurgedRequest_descriptor =
+      getDescriptor().getMessageTypes().get(137);
+    internal_static_identity_v1_MarkUserPurgedRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_identity_v1_MarkUserPurgedRequest_descriptor,
+        new java.lang.String[] { "UserId", "Service", "Purged", });
+    internal_static_identity_v1_MarkUserPurgedResponse_descriptor =
+      getDescriptor().getMessageTypes().get(138);
+    internal_static_identity_v1_MarkUserPurgedResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_identity_v1_MarkUserPurgedResponse_descriptor,
+        new java.lang.String[] { });
+    internal_static_identity_v1_FinishUserDeleteRequest_descriptor =
+      getDescriptor().getMessageTypes().get(139);
+    internal_static_identity_v1_FinishUserDeleteRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_identity_v1_FinishUserDeleteRequest_descriptor,
+        new java.lang.String[] { "UserId", });
+    internal_static_identity_v1_FinishUserDeleteResponse_descriptor =
+      getDescriptor().getMessageTypes().get(140);
+    internal_static_identity_v1_FinishUserDeleteResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_identity_v1_FinishUserDeleteResponse_descriptor,
+        new java.lang.String[] { "Deleted", });
     descriptor.resolveAllFeaturesImmutable();
     authz.v1.Options.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
