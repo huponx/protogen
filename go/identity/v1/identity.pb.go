@@ -478,6 +478,9 @@ type User struct {
 	Avatar string `protobuf:"bytes,120,opt,name=avatar,proto3" json:"avatar,omitempty"`
 	// Unix seconds of the last completed sign in; 0 when the user never signed in (or did before this was tracked).
 	LastLoginAt   int64 `protobuf:"varint,130,opt,name=last_login_at,json=lastLoginAt,proto3" json:"last_login_at,omitempty"`
+	EmailVerified bool  `protobuf:"varint,150,opt,name=email_verified,json=emailVerified,proto3" json:"email_verified,omitempty"`
+	// The account was deleted (soft); email and name are anonymized.
+	Deleted       bool `protobuf:"varint,160,opt,name=deleted,proto3" json:"deleted,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -608,6 +611,20 @@ func (x *User) GetLastLoginAt() int64 {
 		return x.LastLoginAt
 	}
 	return 0
+}
+
+func (x *User) GetEmailVerified() bool {
+	if x != nil {
+		return x.EmailVerified
+	}
+	return false
+}
+
+func (x *User) GetDeleted() bool {
+	if x != nil {
+		return x.Deleted
+	}
+	return false
 }
 
 type GetUserStatsRequest struct {
@@ -7025,6 +7042,438 @@ func (x *SetRegistrationSettingsResponse) GetRegistrationEnabled() bool {
 	return false
 }
 
+type GetUsersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,10,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUsersRequest) Reset() {
+	*x = GetUsersRequest{}
+	mi := &file_identity_v1_identity_proto_msgTypes[132]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUsersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUsersRequest) ProtoMessage() {}
+
+func (x *GetUsersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[132]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUsersRequest.ProtoReflect.Descriptor instead.
+func (*GetUsersRequest) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{132}
+}
+
+func (x *GetUsersRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type GetUsersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Users         []*User                `protobuf:"bytes,10,rep,name=users,proto3" json:"users,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUsersResponse) Reset() {
+	*x = GetUsersResponse{}
+	mi := &file_identity_v1_identity_proto_msgTypes[133]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUsersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUsersResponse) ProtoMessage() {}
+
+func (x *GetUsersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[133]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUsersResponse.ProtoReflect.Descriptor instead.
+func (*GetUsersResponse) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{133}
+}
+
+func (x *GetUsersResponse) GetUsers() []*User {
+	if x != nil {
+		return x.Users
+	}
+	return nil
+}
+
+type ListDeletedUsersRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The calling service: only users it has not marked purged are returned.
+	Service string `protobuf:"bytes,10,opt,name=service,proto3" json:"service,omitempty"`
+	// The last user_id of the previous page; empty for the first.
+	After string `protobuf:"bytes,20,opt,name=after,proto3" json:"after,omitempty"`
+	// Default 100, at most 500.
+	Limit         int32 `protobuf:"varint,30,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDeletedUsersRequest) Reset() {
+	*x = ListDeletedUsersRequest{}
+	mi := &file_identity_v1_identity_proto_msgTypes[134]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDeletedUsersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDeletedUsersRequest) ProtoMessage() {}
+
+func (x *ListDeletedUsersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[134]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDeletedUsersRequest.ProtoReflect.Descriptor instead.
+func (*ListDeletedUsersRequest) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{134}
+}
+
+func (x *ListDeletedUsersRequest) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *ListDeletedUsersRequest) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
+}
+
+func (x *ListDeletedUsersRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type DeletedUser struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,10,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	DeletedAt     int64                  `protobuf:"varint,20,opt,name=deleted_at,json=deletedAt,proto3" json:"deleted_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletedUser) Reset() {
+	*x = DeletedUser{}
+	mi := &file_identity_v1_identity_proto_msgTypes[135]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletedUser) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletedUser) ProtoMessage() {}
+
+func (x *DeletedUser) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[135]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletedUser.ProtoReflect.Descriptor instead.
+func (*DeletedUser) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{135}
+}
+
+func (x *DeletedUser) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *DeletedUser) GetDeletedAt() int64 {
+	if x != nil {
+		return x.DeletedAt
+	}
+	return 0
+}
+
+type ListDeletedUsersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Users         []*DeletedUser         `protobuf:"bytes,10,rep,name=users,proto3" json:"users,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDeletedUsersResponse) Reset() {
+	*x = ListDeletedUsersResponse{}
+	mi := &file_identity_v1_identity_proto_msgTypes[136]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDeletedUsersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDeletedUsersResponse) ProtoMessage() {}
+
+func (x *ListDeletedUsersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[136]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDeletedUsersResponse.ProtoReflect.Descriptor instead.
+func (*ListDeletedUsersResponse) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{136}
+}
+
+func (x *ListDeletedUsersResponse) GetUsers() []*DeletedUser {
+	if x != nil {
+		return x.Users
+	}
+	return nil
+}
+
+type MarkUserPurgedRequest struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	UserId  string                 `protobuf:"bytes,10,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Service string                 `protobuf:"bytes,20,opt,name=service,proto3" json:"service,omitempty"`
+	// false clears the mark (data was written after the purge, so the purge must run again).
+	Purged        bool `protobuf:"varint,30,opt,name=purged,proto3" json:"purged,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MarkUserPurgedRequest) Reset() {
+	*x = MarkUserPurgedRequest{}
+	mi := &file_identity_v1_identity_proto_msgTypes[137]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MarkUserPurgedRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MarkUserPurgedRequest) ProtoMessage() {}
+
+func (x *MarkUserPurgedRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[137]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MarkUserPurgedRequest.ProtoReflect.Descriptor instead.
+func (*MarkUserPurgedRequest) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{137}
+}
+
+func (x *MarkUserPurgedRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *MarkUserPurgedRequest) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *MarkUserPurgedRequest) GetPurged() bool {
+	if x != nil {
+		return x.Purged
+	}
+	return false
+}
+
+type MarkUserPurgedResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MarkUserPurgedResponse) Reset() {
+	*x = MarkUserPurgedResponse{}
+	mi := &file_identity_v1_identity_proto_msgTypes[138]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MarkUserPurgedResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MarkUserPurgedResponse) ProtoMessage() {}
+
+func (x *MarkUserPurgedResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[138]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MarkUserPurgedResponse.ProtoReflect.Descriptor instead.
+func (*MarkUserPurgedResponse) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{138}
+}
+
+type FinishUserDeleteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,10,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishUserDeleteRequest) Reset() {
+	*x = FinishUserDeleteRequest{}
+	mi := &file_identity_v1_identity_proto_msgTypes[139]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishUserDeleteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishUserDeleteRequest) ProtoMessage() {}
+
+func (x *FinishUserDeleteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[139]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishUserDeleteRequest.ProtoReflect.Descriptor instead.
+func (*FinishUserDeleteRequest) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{139}
+}
+
+func (x *FinishUserDeleteRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type FinishUserDeleteResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Deleted       bool                   `protobuf:"varint,10,opt,name=deleted,proto3" json:"deleted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishUserDeleteResponse) Reset() {
+	*x = FinishUserDeleteResponse{}
+	mi := &file_identity_v1_identity_proto_msgTypes[140]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishUserDeleteResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishUserDeleteResponse) ProtoMessage() {}
+
+func (x *FinishUserDeleteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[140]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishUserDeleteResponse.ProtoReflect.Descriptor instead.
+func (*FinishUserDeleteResponse) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{140}
+}
+
+func (x *FinishUserDeleteResponse) GetDeleted() bool {
+	if x != nil {
+		return x.Deleted
+	}
+	return false
+}
+
 var File_identity_v1_identity_proto protoreflect.FileDescriptor
 
 const file_identity_v1_identity_proto_rawDesc = "" +
@@ -7057,7 +7506,7 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	" \x01(\tR\x03jti\x12\x1f\n" +
 	"\vttl_seconds\x18\x14 \x01(\x03R\n" +
 	"ttlSeconds\"\x15\n" +
-	"\x13RevokeTokenResponse\"\x91\x03\n" +
+	"\x13RevokeTokenResponse\"\xd4\x03\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x14\n" +
@@ -7076,7 +7525,9 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\n" +
 	"has_avatar\x18n \x01(\bR\thasAvatar\x12\x16\n" +
 	"\x06avatar\x18x \x01(\tR\x06avatar\x12#\n" +
-	"\rlast_login_at\x18\x82\x01 \x01(\x03R\vlastLoginAt\"\x15\n" +
+	"\rlast_login_at\x18\x82\x01 \x01(\x03R\vlastLoginAt\x12&\n" +
+	"\x0eemail_verified\x18\x96\x01 \x01(\bR\remailVerified\x12\x19\n" +
+	"\adeleted\x18\xa0\x01 \x01(\bR\adeleted\"\x15\n" +
 	"\x13GetUserStatsRequest\"\x86\x03\n" +
 	"\x14GetUserStatsResponse\x12\x14\n" +
 	"\x05total\x18\n" +
@@ -7547,7 +7998,38 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\x1fSetRegistrationSettingsResponse\x12+\n" +
 	"\x11requires_approval\x18\n" +
 	" \x01(\bR\x10requiresApproval\x121\n" +
-	"\x14registration_enabled\x18\x14 \x01(\bR\x13registrationEnabled*\x96\x01\n" +
+	"\x14registration_enabled\x18\x14 \x01(\bR\x13registrationEnabled\"#\n" +
+	"\x0fGetUsersRequest\x12\x10\n" +
+	"\x03ids\x18\n" +
+	" \x03(\tR\x03ids\";\n" +
+	"\x10GetUsersResponse\x12'\n" +
+	"\x05users\x18\n" +
+	" \x03(\v2\x11.identity.v1.UserR\x05users\"_\n" +
+	"\x17ListDeletedUsersRequest\x12\x18\n" +
+	"\aservice\x18\n" +
+	" \x01(\tR\aservice\x12\x14\n" +
+	"\x05after\x18\x14 \x01(\tR\x05after\x12\x14\n" +
+	"\x05limit\x18\x1e \x01(\x05R\x05limit\"E\n" +
+	"\vDeletedUser\x12\x17\n" +
+	"\auser_id\x18\n" +
+	" \x01(\tR\x06userId\x12\x1d\n" +
+	"\n" +
+	"deleted_at\x18\x14 \x01(\x03R\tdeletedAt\"J\n" +
+	"\x18ListDeletedUsersResponse\x12.\n" +
+	"\x05users\x18\n" +
+	" \x03(\v2\x18.identity.v1.DeletedUserR\x05users\"b\n" +
+	"\x15MarkUserPurgedRequest\x12\x17\n" +
+	"\auser_id\x18\n" +
+	" \x01(\tR\x06userId\x12\x18\n" +
+	"\aservice\x18\x14 \x01(\tR\aservice\x12\x16\n" +
+	"\x06purged\x18\x1e \x01(\bR\x06purged\"\x18\n" +
+	"\x16MarkUserPurgedResponse\"2\n" +
+	"\x17FinishUserDeleteRequest\x12\x17\n" +
+	"\auser_id\x18\n" +
+	" \x01(\tR\x06userId\"4\n" +
+	"\x18FinishUserDeleteResponse\x12\x18\n" +
+	"\adeleted\x18\n" +
+	" \x01(\bR\adeleted*\x96\x01\n" +
 	"\n" +
 	"UserStatus\x12\x1b\n" +
 	"\x17USER_STATUS_UNSPECIFIED\x10\x00\x12\x17\n" +
@@ -7561,13 +8043,17 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\x17CLIENT_TYPE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12CLIENT_TYPE_PUBLIC\x10\n" +
 	"\x12\x1c\n" +
-	"\x18CLIENT_TYPE_CONFIDENTIAL\x10\x142\x8a6\n" +
+	"\x18CLIENT_TYPE_CONFIDENTIAL\x10\x142\xdb9\n" +
 	"\x0fIdentityService\x12h\n" +
 	"\n" +
 	"Introspect\x12\x1e.identity.v1.IntrospectRequest\x1a\x1f.identity.v1.IntrospectResponse\"\x19\xd2\xf3\x18\x15R\x13identity:token:read\x12|\n" +
 	"\x0fCheckPermission\x12#.identity.v1.CheckPermissionRequest\x1a$.identity.v1.CheckPermissionResponse\"\x1e\xd2\xf3\x18\x1aR\x18identity:permission:read\x12l\n" +
 	"\vRevokeToken\x12\x1f.identity.v1.RevokeTokenRequest\x1a .identity.v1.RevokeTokenResponse\"\x1a\xd2\xf3\x18\x16R\x14identity:token:write\x12^\n" +
-	"\aGetUser\x12\x1b.identity.v1.GetUserRequest\x1a\x1c.identity.v1.GetUserResponse\"\x18\xd2\xf3\x18\x14R\x12identity:user:read\x12{\n" +
+	"\aGetUser\x12\x1b.identity.v1.GetUserRequest\x1a\x1c.identity.v1.GetUserResponse\"\x18\xd2\xf3\x18\x14R\x12identity:user:read\x12a\n" +
+	"\bGetUsers\x12\x1c.identity.v1.GetUsersRequest\x1a\x1d.identity.v1.GetUsersResponse\"\x18\xd2\xf3\x18\x14R\x12identity:user:read\x12z\n" +
+	"\x10ListDeletedUsers\x12$.identity.v1.ListDeletedUsersRequest\x1a%.identity.v1.ListDeletedUsersResponse\"\x19\xd2\xf3\x18\x15R\x13identity:user:purge\x12t\n" +
+	"\x0eMarkUserPurged\x12\".identity.v1.MarkUserPurgedRequest\x1a#.identity.v1.MarkUserPurgedResponse\"\x19\xd2\xf3\x18\x15R\x13identity:user:purge\x12z\n" +
+	"\x10FinishUserDelete\x12$.identity.v1.FinishUserDeleteRequest\x1a%.identity.v1.FinishUserDeleteResponse\"\x19\xd2\xf3\x18\x15R\x13identity:user:purge\x12{\n" +
 	"\tListUsers\x12\x1d.identity.v1.ListUsersRequest\x1a\x1e.identity.v1.ListUsersResponse\"/\xd2\xf3\x18+R\x12identity:user:readR\x15identity:user:approve\x12h\n" +
 	"\n" +
 	"CreateUser\x12\x1e.identity.v1.CreateUserRequest\x1a\x1f.identity.v1.CreateUserResponse\"\x19\xd2\xf3\x18\x15R\x13identity:user:write\x12w\n" +
@@ -7655,7 +8141,7 @@ func file_identity_v1_identity_proto_rawDescGZIP() []byte {
 }
 
 var file_identity_v1_identity_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 135)
+var file_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 144)
 var file_identity_v1_identity_proto_goTypes = []any{
 	(UserStatus)(0),                           // 0: identity.v1.UserStatus
 	(ClientType)(0),                           // 1: identity.v1.ClientType
@@ -7791,9 +8277,18 @@ var file_identity_v1_identity_proto_goTypes = []any{
 	(*GetRegistrationSettingsResponse)(nil),   // 131: identity.v1.GetRegistrationSettingsResponse
 	(*SetRegistrationSettingsRequest)(nil),    // 132: identity.v1.SetRegistrationSettingsRequest
 	(*SetRegistrationSettingsResponse)(nil),   // 133: identity.v1.SetRegistrationSettingsResponse
-	nil,                                       // 134: identity.v1.GetUIStyleResponse.UiPalettesEntry
-	nil,                                       // 135: identity.v1.SetUIStyleRequest.UiPalettesEntry
-	nil,                                       // 136: identity.v1.SetUIStyleResponse.UiPalettesEntry
+	(*GetUsersRequest)(nil),                   // 134: identity.v1.GetUsersRequest
+	(*GetUsersResponse)(nil),                  // 135: identity.v1.GetUsersResponse
+	(*ListDeletedUsersRequest)(nil),           // 136: identity.v1.ListDeletedUsersRequest
+	(*DeletedUser)(nil),                       // 137: identity.v1.DeletedUser
+	(*ListDeletedUsersResponse)(nil),          // 138: identity.v1.ListDeletedUsersResponse
+	(*MarkUserPurgedRequest)(nil),             // 139: identity.v1.MarkUserPurgedRequest
+	(*MarkUserPurgedResponse)(nil),            // 140: identity.v1.MarkUserPurgedResponse
+	(*FinishUserDeleteRequest)(nil),           // 141: identity.v1.FinishUserDeleteRequest
+	(*FinishUserDeleteResponse)(nil),          // 142: identity.v1.FinishUserDeleteResponse
+	nil,                                       // 143: identity.v1.GetUIStyleResponse.UiPalettesEntry
+	nil,                                       // 144: identity.v1.SetUIStyleRequest.UiPalettesEntry
+	nil,                                       // 145: identity.v1.SetUIStyleResponse.UiPalettesEntry
 }
 var file_identity_v1_identity_proto_depIdxs = []int32{
 	0,   // 0: identity.v1.User.status:type_name -> identity.v1.UserStatus
@@ -7824,138 +8319,148 @@ var file_identity_v1_identity_proto_depIdxs = []int32{
 	100, // 25: identity.v1.ListClientsResponse.clients:type_name -> identity.v1.Client
 	113, // 26: identity.v1.SetExchangePolicyRequest.policy:type_name -> identity.v1.ExchangePolicy
 	113, // 27: identity.v1.ListExchangePoliciesResponse.policies:type_name -> identity.v1.ExchangePolicy
-	134, // 28: identity.v1.GetUIStyleResponse.ui_palettes:type_name -> identity.v1.GetUIStyleResponse.UiPalettesEntry
-	135, // 29: identity.v1.SetUIStyleRequest.ui_palettes:type_name -> identity.v1.SetUIStyleRequest.UiPalettesEntry
-	136, // 30: identity.v1.SetUIStyleResponse.ui_palettes:type_name -> identity.v1.SetUIStyleResponse.UiPalettesEntry
-	2,   // 31: identity.v1.IdentityService.Introspect:input_type -> identity.v1.IntrospectRequest
-	4,   // 32: identity.v1.IdentityService.CheckPermission:input_type -> identity.v1.CheckPermissionRequest
-	6,   // 33: identity.v1.IdentityService.RevokeToken:input_type -> identity.v1.RevokeTokenRequest
-	11,  // 34: identity.v1.IdentityService.GetUser:input_type -> identity.v1.GetUserRequest
-	13,  // 35: identity.v1.IdentityService.ListUsers:input_type -> identity.v1.ListUsersRequest
-	15,  // 36: identity.v1.IdentityService.CreateUser:input_type -> identity.v1.CreateUserRequest
-	17,  // 37: identity.v1.IdentityService.SetUserDisabled:input_type -> identity.v1.SetUserDisabledRequest
-	71,  // 38: identity.v1.IdentityService.ListUserSessions:input_type -> identity.v1.ListUserSessionsRequest
-	73,  // 39: identity.v1.IdentityService.RevokeUserSessions:input_type -> identity.v1.RevokeUserSessionsRequest
-	19,  // 40: identity.v1.IdentityService.DeleteUser:input_type -> identity.v1.DeleteUserRequest
-	21,  // 41: identity.v1.IdentityService.SetUserPassword:input_type -> identity.v1.SetUserPasswordRequest
-	23,  // 42: identity.v1.IdentityService.SendPasswordReset:input_type -> identity.v1.SendPasswordResetRequest
-	25,  // 43: identity.v1.IdentityService.UpdateUser:input_type -> identity.v1.UpdateUserRequest
-	27,  // 44: identity.v1.IdentityService.SetUserAvatar:input_type -> identity.v1.SetUserAvatarRequest
-	29,  // 45: identity.v1.IdentityService.SendWelcome:input_type -> identity.v1.SendWelcomeRequest
-	31,  // 46: identity.v1.IdentityService.ApproveUser:input_type -> identity.v1.ApproveUserRequest
-	33,  // 47: identity.v1.IdentityService.RejectUser:input_type -> identity.v1.RejectUserRequest
-	9,   // 48: identity.v1.IdentityService.GetUserStats:input_type -> identity.v1.GetUserStatsRequest
-	35,  // 49: identity.v1.IdentityService.GetMe:input_type -> identity.v1.GetMeRequest
-	37,  // 50: identity.v1.IdentityService.UpdateMe:input_type -> identity.v1.UpdateMeRequest
-	39,  // 51: identity.v1.IdentityService.SetMyAvatar:input_type -> identity.v1.SetMyAvatarRequest
-	41,  // 52: identity.v1.IdentityService.ChangeMyPassword:input_type -> identity.v1.ChangeMyPasswordRequest
-	43,  // 53: identity.v1.IdentityService.GetMyMFA:input_type -> identity.v1.GetMyMFARequest
-	45,  // 54: identity.v1.IdentityService.BeginMyMFA:input_type -> identity.v1.BeginMyMFARequest
-	47,  // 55: identity.v1.IdentityService.ConfirmMyMFA:input_type -> identity.v1.ConfirmMyMFARequest
-	49,  // 56: identity.v1.IdentityService.DisableMyMFA:input_type -> identity.v1.DisableMyMFARequest
-	51,  // 57: identity.v1.IdentityService.RegenerateMyRecoveryCodes:input_type -> identity.v1.RegenerateMyRecoveryCodesRequest
-	54,  // 58: identity.v1.IdentityService.ListMyPasskeys:input_type -> identity.v1.ListMyPasskeysRequest
-	56,  // 59: identity.v1.IdentityService.BeginMyPasskey:input_type -> identity.v1.BeginMyPasskeyRequest
-	58,  // 60: identity.v1.IdentityService.FinishMyPasskey:input_type -> identity.v1.FinishMyPasskeyRequest
-	60,  // 61: identity.v1.IdentityService.RenameMyPasskey:input_type -> identity.v1.RenameMyPasskeyRequest
-	62,  // 62: identity.v1.IdentityService.DeleteMyPasskey:input_type -> identity.v1.DeleteMyPasskeyRequest
-	65,  // 63: identity.v1.IdentityService.ListMySessions:input_type -> identity.v1.ListMySessionsRequest
-	67,  // 64: identity.v1.IdentityService.RevokeMySession:input_type -> identity.v1.RevokeMySessionRequest
-	69,  // 65: identity.v1.IdentityService.RevokeMyOtherSessions:input_type -> identity.v1.RevokeMyOtherSessionsRequest
-	75,  // 66: identity.v1.IdentityService.GetMyUserSettings:input_type -> identity.v1.GetMyUserSettingsRequest
-	77,  // 67: identity.v1.IdentityService.PutMyUserSettings:input_type -> identity.v1.PutMyUserSettingsRequest
-	80,  // 68: identity.v1.IdentityService.CreateRole:input_type -> identity.v1.CreateRoleRequest
-	82,  // 69: identity.v1.IdentityService.SetRolePermissions:input_type -> identity.v1.SetRolePermissionsRequest
-	88,  // 70: identity.v1.IdentityService.ListRoles:input_type -> identity.v1.ListRolesRequest
-	84,  // 71: identity.v1.IdentityService.UpdateRole:input_type -> identity.v1.UpdateRoleRequest
-	86,  // 72: identity.v1.IdentityService.DeleteRole:input_type -> identity.v1.DeleteRoleRequest
-	91,  // 73: identity.v1.IdentityService.ListPermissions:input_type -> identity.v1.ListPermissionsRequest
-	94,  // 74: identity.v1.IdentityService.RegisterPermissions:input_type -> identity.v1.RegisterPermissionsRequest
-	96,  // 75: identity.v1.IdentityService.AssignRole:input_type -> identity.v1.AssignRoleRequest
-	98,  // 76: identity.v1.IdentityService.RevokeRole:input_type -> identity.v1.RevokeRoleRequest
-	101, // 77: identity.v1.IdentityService.CreateClient:input_type -> identity.v1.CreateClientRequest
-	105, // 78: identity.v1.IdentityService.UpdateClient:input_type -> identity.v1.UpdateClientRequest
-	107, // 79: identity.v1.IdentityService.SetClientDisabled:input_type -> identity.v1.SetClientDisabledRequest
-	109, // 80: identity.v1.IdentityService.DeleteClient:input_type -> identity.v1.DeleteClientRequest
-	103, // 81: identity.v1.IdentityService.RotateClientSecret:input_type -> identity.v1.RotateClientSecretRequest
-	111, // 82: identity.v1.IdentityService.ListClients:input_type -> identity.v1.ListClientsRequest
-	114, // 83: identity.v1.IdentityService.SetExchangePolicy:input_type -> identity.v1.SetExchangePolicyRequest
-	116, // 84: identity.v1.IdentityService.ListExchangePolicies:input_type -> identity.v1.ListExchangePoliciesRequest
-	118, // 85: identity.v1.IdentityService.GetUserMFA:input_type -> identity.v1.GetUserMFARequest
-	120, // 86: identity.v1.IdentityService.SetUserMFA:input_type -> identity.v1.SetUserMFARequest
-	122, // 87: identity.v1.IdentityService.EnforceUserMFA:input_type -> identity.v1.EnforceUserMFARequest
-	124, // 88: identity.v1.IdentityService.ResetUserMFA:input_type -> identity.v1.ResetUserMFARequest
-	126, // 89: identity.v1.IdentityService.GetUIStyle:input_type -> identity.v1.GetUIStyleRequest
-	128, // 90: identity.v1.IdentityService.SetUIStyle:input_type -> identity.v1.SetUIStyleRequest
-	130, // 91: identity.v1.IdentityService.GetRegistrationSettings:input_type -> identity.v1.GetRegistrationSettingsRequest
-	132, // 92: identity.v1.IdentityService.SetRegistrationSettings:input_type -> identity.v1.SetRegistrationSettingsRequest
-	3,   // 93: identity.v1.IdentityService.Introspect:output_type -> identity.v1.IntrospectResponse
-	5,   // 94: identity.v1.IdentityService.CheckPermission:output_type -> identity.v1.CheckPermissionResponse
-	7,   // 95: identity.v1.IdentityService.RevokeToken:output_type -> identity.v1.RevokeTokenResponse
-	12,  // 96: identity.v1.IdentityService.GetUser:output_type -> identity.v1.GetUserResponse
-	14,  // 97: identity.v1.IdentityService.ListUsers:output_type -> identity.v1.ListUsersResponse
-	16,  // 98: identity.v1.IdentityService.CreateUser:output_type -> identity.v1.CreateUserResponse
-	18,  // 99: identity.v1.IdentityService.SetUserDisabled:output_type -> identity.v1.SetUserDisabledResponse
-	72,  // 100: identity.v1.IdentityService.ListUserSessions:output_type -> identity.v1.ListUserSessionsResponse
-	74,  // 101: identity.v1.IdentityService.RevokeUserSessions:output_type -> identity.v1.RevokeUserSessionsResponse
-	20,  // 102: identity.v1.IdentityService.DeleteUser:output_type -> identity.v1.DeleteUserResponse
-	22,  // 103: identity.v1.IdentityService.SetUserPassword:output_type -> identity.v1.SetUserPasswordResponse
-	24,  // 104: identity.v1.IdentityService.SendPasswordReset:output_type -> identity.v1.SendPasswordResetResponse
-	26,  // 105: identity.v1.IdentityService.UpdateUser:output_type -> identity.v1.UpdateUserResponse
-	28,  // 106: identity.v1.IdentityService.SetUserAvatar:output_type -> identity.v1.SetUserAvatarResponse
-	30,  // 107: identity.v1.IdentityService.SendWelcome:output_type -> identity.v1.SendWelcomeResponse
-	32,  // 108: identity.v1.IdentityService.ApproveUser:output_type -> identity.v1.ApproveUserResponse
-	34,  // 109: identity.v1.IdentityService.RejectUser:output_type -> identity.v1.RejectUserResponse
-	10,  // 110: identity.v1.IdentityService.GetUserStats:output_type -> identity.v1.GetUserStatsResponse
-	36,  // 111: identity.v1.IdentityService.GetMe:output_type -> identity.v1.GetMeResponse
-	38,  // 112: identity.v1.IdentityService.UpdateMe:output_type -> identity.v1.UpdateMeResponse
-	40,  // 113: identity.v1.IdentityService.SetMyAvatar:output_type -> identity.v1.SetMyAvatarResponse
-	42,  // 114: identity.v1.IdentityService.ChangeMyPassword:output_type -> identity.v1.ChangeMyPasswordResponse
-	44,  // 115: identity.v1.IdentityService.GetMyMFA:output_type -> identity.v1.GetMyMFAResponse
-	46,  // 116: identity.v1.IdentityService.BeginMyMFA:output_type -> identity.v1.BeginMyMFAResponse
-	48,  // 117: identity.v1.IdentityService.ConfirmMyMFA:output_type -> identity.v1.ConfirmMyMFAResponse
-	50,  // 118: identity.v1.IdentityService.DisableMyMFA:output_type -> identity.v1.DisableMyMFAResponse
-	52,  // 119: identity.v1.IdentityService.RegenerateMyRecoveryCodes:output_type -> identity.v1.RegenerateMyRecoveryCodesResponse
-	55,  // 120: identity.v1.IdentityService.ListMyPasskeys:output_type -> identity.v1.ListMyPasskeysResponse
-	57,  // 121: identity.v1.IdentityService.BeginMyPasskey:output_type -> identity.v1.BeginMyPasskeyResponse
-	59,  // 122: identity.v1.IdentityService.FinishMyPasskey:output_type -> identity.v1.FinishMyPasskeyResponse
-	61,  // 123: identity.v1.IdentityService.RenameMyPasskey:output_type -> identity.v1.RenameMyPasskeyResponse
-	63,  // 124: identity.v1.IdentityService.DeleteMyPasskey:output_type -> identity.v1.DeleteMyPasskeyResponse
-	66,  // 125: identity.v1.IdentityService.ListMySessions:output_type -> identity.v1.ListMySessionsResponse
-	68,  // 126: identity.v1.IdentityService.RevokeMySession:output_type -> identity.v1.RevokeMySessionResponse
-	70,  // 127: identity.v1.IdentityService.RevokeMyOtherSessions:output_type -> identity.v1.RevokeMyOtherSessionsResponse
-	76,  // 128: identity.v1.IdentityService.GetMyUserSettings:output_type -> identity.v1.GetMyUserSettingsResponse
-	78,  // 129: identity.v1.IdentityService.PutMyUserSettings:output_type -> identity.v1.PutMyUserSettingsResponse
-	81,  // 130: identity.v1.IdentityService.CreateRole:output_type -> identity.v1.CreateRoleResponse
-	83,  // 131: identity.v1.IdentityService.SetRolePermissions:output_type -> identity.v1.SetRolePermissionsResponse
-	89,  // 132: identity.v1.IdentityService.ListRoles:output_type -> identity.v1.ListRolesResponse
-	85,  // 133: identity.v1.IdentityService.UpdateRole:output_type -> identity.v1.UpdateRoleResponse
-	87,  // 134: identity.v1.IdentityService.DeleteRole:output_type -> identity.v1.DeleteRoleResponse
-	92,  // 135: identity.v1.IdentityService.ListPermissions:output_type -> identity.v1.ListPermissionsResponse
-	95,  // 136: identity.v1.IdentityService.RegisterPermissions:output_type -> identity.v1.RegisterPermissionsResponse
-	97,  // 137: identity.v1.IdentityService.AssignRole:output_type -> identity.v1.AssignRoleResponse
-	99,  // 138: identity.v1.IdentityService.RevokeRole:output_type -> identity.v1.RevokeRoleResponse
-	102, // 139: identity.v1.IdentityService.CreateClient:output_type -> identity.v1.CreateClientResponse
-	106, // 140: identity.v1.IdentityService.UpdateClient:output_type -> identity.v1.UpdateClientResponse
-	108, // 141: identity.v1.IdentityService.SetClientDisabled:output_type -> identity.v1.SetClientDisabledResponse
-	110, // 142: identity.v1.IdentityService.DeleteClient:output_type -> identity.v1.DeleteClientResponse
-	104, // 143: identity.v1.IdentityService.RotateClientSecret:output_type -> identity.v1.RotateClientSecretResponse
-	112, // 144: identity.v1.IdentityService.ListClients:output_type -> identity.v1.ListClientsResponse
-	115, // 145: identity.v1.IdentityService.SetExchangePolicy:output_type -> identity.v1.SetExchangePolicyResponse
-	117, // 146: identity.v1.IdentityService.ListExchangePolicies:output_type -> identity.v1.ListExchangePoliciesResponse
-	119, // 147: identity.v1.IdentityService.GetUserMFA:output_type -> identity.v1.GetUserMFAResponse
-	121, // 148: identity.v1.IdentityService.SetUserMFA:output_type -> identity.v1.SetUserMFAResponse
-	123, // 149: identity.v1.IdentityService.EnforceUserMFA:output_type -> identity.v1.EnforceUserMFAResponse
-	125, // 150: identity.v1.IdentityService.ResetUserMFA:output_type -> identity.v1.ResetUserMFAResponse
-	127, // 151: identity.v1.IdentityService.GetUIStyle:output_type -> identity.v1.GetUIStyleResponse
-	129, // 152: identity.v1.IdentityService.SetUIStyle:output_type -> identity.v1.SetUIStyleResponse
-	131, // 153: identity.v1.IdentityService.GetRegistrationSettings:output_type -> identity.v1.GetRegistrationSettingsResponse
-	133, // 154: identity.v1.IdentityService.SetRegistrationSettings:output_type -> identity.v1.SetRegistrationSettingsResponse
-	93,  // [93:155] is the sub-list for method output_type
-	31,  // [31:93] is the sub-list for method input_type
-	31,  // [31:31] is the sub-list for extension type_name
-	31,  // [31:31] is the sub-list for extension extendee
-	0,   // [0:31] is the sub-list for field type_name
+	143, // 28: identity.v1.GetUIStyleResponse.ui_palettes:type_name -> identity.v1.GetUIStyleResponse.UiPalettesEntry
+	144, // 29: identity.v1.SetUIStyleRequest.ui_palettes:type_name -> identity.v1.SetUIStyleRequest.UiPalettesEntry
+	145, // 30: identity.v1.SetUIStyleResponse.ui_palettes:type_name -> identity.v1.SetUIStyleResponse.UiPalettesEntry
+	8,   // 31: identity.v1.GetUsersResponse.users:type_name -> identity.v1.User
+	137, // 32: identity.v1.ListDeletedUsersResponse.users:type_name -> identity.v1.DeletedUser
+	2,   // 33: identity.v1.IdentityService.Introspect:input_type -> identity.v1.IntrospectRequest
+	4,   // 34: identity.v1.IdentityService.CheckPermission:input_type -> identity.v1.CheckPermissionRequest
+	6,   // 35: identity.v1.IdentityService.RevokeToken:input_type -> identity.v1.RevokeTokenRequest
+	11,  // 36: identity.v1.IdentityService.GetUser:input_type -> identity.v1.GetUserRequest
+	134, // 37: identity.v1.IdentityService.GetUsers:input_type -> identity.v1.GetUsersRequest
+	136, // 38: identity.v1.IdentityService.ListDeletedUsers:input_type -> identity.v1.ListDeletedUsersRequest
+	139, // 39: identity.v1.IdentityService.MarkUserPurged:input_type -> identity.v1.MarkUserPurgedRequest
+	141, // 40: identity.v1.IdentityService.FinishUserDelete:input_type -> identity.v1.FinishUserDeleteRequest
+	13,  // 41: identity.v1.IdentityService.ListUsers:input_type -> identity.v1.ListUsersRequest
+	15,  // 42: identity.v1.IdentityService.CreateUser:input_type -> identity.v1.CreateUserRequest
+	17,  // 43: identity.v1.IdentityService.SetUserDisabled:input_type -> identity.v1.SetUserDisabledRequest
+	71,  // 44: identity.v1.IdentityService.ListUserSessions:input_type -> identity.v1.ListUserSessionsRequest
+	73,  // 45: identity.v1.IdentityService.RevokeUserSessions:input_type -> identity.v1.RevokeUserSessionsRequest
+	19,  // 46: identity.v1.IdentityService.DeleteUser:input_type -> identity.v1.DeleteUserRequest
+	21,  // 47: identity.v1.IdentityService.SetUserPassword:input_type -> identity.v1.SetUserPasswordRequest
+	23,  // 48: identity.v1.IdentityService.SendPasswordReset:input_type -> identity.v1.SendPasswordResetRequest
+	25,  // 49: identity.v1.IdentityService.UpdateUser:input_type -> identity.v1.UpdateUserRequest
+	27,  // 50: identity.v1.IdentityService.SetUserAvatar:input_type -> identity.v1.SetUserAvatarRequest
+	29,  // 51: identity.v1.IdentityService.SendWelcome:input_type -> identity.v1.SendWelcomeRequest
+	31,  // 52: identity.v1.IdentityService.ApproveUser:input_type -> identity.v1.ApproveUserRequest
+	33,  // 53: identity.v1.IdentityService.RejectUser:input_type -> identity.v1.RejectUserRequest
+	9,   // 54: identity.v1.IdentityService.GetUserStats:input_type -> identity.v1.GetUserStatsRequest
+	35,  // 55: identity.v1.IdentityService.GetMe:input_type -> identity.v1.GetMeRequest
+	37,  // 56: identity.v1.IdentityService.UpdateMe:input_type -> identity.v1.UpdateMeRequest
+	39,  // 57: identity.v1.IdentityService.SetMyAvatar:input_type -> identity.v1.SetMyAvatarRequest
+	41,  // 58: identity.v1.IdentityService.ChangeMyPassword:input_type -> identity.v1.ChangeMyPasswordRequest
+	43,  // 59: identity.v1.IdentityService.GetMyMFA:input_type -> identity.v1.GetMyMFARequest
+	45,  // 60: identity.v1.IdentityService.BeginMyMFA:input_type -> identity.v1.BeginMyMFARequest
+	47,  // 61: identity.v1.IdentityService.ConfirmMyMFA:input_type -> identity.v1.ConfirmMyMFARequest
+	49,  // 62: identity.v1.IdentityService.DisableMyMFA:input_type -> identity.v1.DisableMyMFARequest
+	51,  // 63: identity.v1.IdentityService.RegenerateMyRecoveryCodes:input_type -> identity.v1.RegenerateMyRecoveryCodesRequest
+	54,  // 64: identity.v1.IdentityService.ListMyPasskeys:input_type -> identity.v1.ListMyPasskeysRequest
+	56,  // 65: identity.v1.IdentityService.BeginMyPasskey:input_type -> identity.v1.BeginMyPasskeyRequest
+	58,  // 66: identity.v1.IdentityService.FinishMyPasskey:input_type -> identity.v1.FinishMyPasskeyRequest
+	60,  // 67: identity.v1.IdentityService.RenameMyPasskey:input_type -> identity.v1.RenameMyPasskeyRequest
+	62,  // 68: identity.v1.IdentityService.DeleteMyPasskey:input_type -> identity.v1.DeleteMyPasskeyRequest
+	65,  // 69: identity.v1.IdentityService.ListMySessions:input_type -> identity.v1.ListMySessionsRequest
+	67,  // 70: identity.v1.IdentityService.RevokeMySession:input_type -> identity.v1.RevokeMySessionRequest
+	69,  // 71: identity.v1.IdentityService.RevokeMyOtherSessions:input_type -> identity.v1.RevokeMyOtherSessionsRequest
+	75,  // 72: identity.v1.IdentityService.GetMyUserSettings:input_type -> identity.v1.GetMyUserSettingsRequest
+	77,  // 73: identity.v1.IdentityService.PutMyUserSettings:input_type -> identity.v1.PutMyUserSettingsRequest
+	80,  // 74: identity.v1.IdentityService.CreateRole:input_type -> identity.v1.CreateRoleRequest
+	82,  // 75: identity.v1.IdentityService.SetRolePermissions:input_type -> identity.v1.SetRolePermissionsRequest
+	88,  // 76: identity.v1.IdentityService.ListRoles:input_type -> identity.v1.ListRolesRequest
+	84,  // 77: identity.v1.IdentityService.UpdateRole:input_type -> identity.v1.UpdateRoleRequest
+	86,  // 78: identity.v1.IdentityService.DeleteRole:input_type -> identity.v1.DeleteRoleRequest
+	91,  // 79: identity.v1.IdentityService.ListPermissions:input_type -> identity.v1.ListPermissionsRequest
+	94,  // 80: identity.v1.IdentityService.RegisterPermissions:input_type -> identity.v1.RegisterPermissionsRequest
+	96,  // 81: identity.v1.IdentityService.AssignRole:input_type -> identity.v1.AssignRoleRequest
+	98,  // 82: identity.v1.IdentityService.RevokeRole:input_type -> identity.v1.RevokeRoleRequest
+	101, // 83: identity.v1.IdentityService.CreateClient:input_type -> identity.v1.CreateClientRequest
+	105, // 84: identity.v1.IdentityService.UpdateClient:input_type -> identity.v1.UpdateClientRequest
+	107, // 85: identity.v1.IdentityService.SetClientDisabled:input_type -> identity.v1.SetClientDisabledRequest
+	109, // 86: identity.v1.IdentityService.DeleteClient:input_type -> identity.v1.DeleteClientRequest
+	103, // 87: identity.v1.IdentityService.RotateClientSecret:input_type -> identity.v1.RotateClientSecretRequest
+	111, // 88: identity.v1.IdentityService.ListClients:input_type -> identity.v1.ListClientsRequest
+	114, // 89: identity.v1.IdentityService.SetExchangePolicy:input_type -> identity.v1.SetExchangePolicyRequest
+	116, // 90: identity.v1.IdentityService.ListExchangePolicies:input_type -> identity.v1.ListExchangePoliciesRequest
+	118, // 91: identity.v1.IdentityService.GetUserMFA:input_type -> identity.v1.GetUserMFARequest
+	120, // 92: identity.v1.IdentityService.SetUserMFA:input_type -> identity.v1.SetUserMFARequest
+	122, // 93: identity.v1.IdentityService.EnforceUserMFA:input_type -> identity.v1.EnforceUserMFARequest
+	124, // 94: identity.v1.IdentityService.ResetUserMFA:input_type -> identity.v1.ResetUserMFARequest
+	126, // 95: identity.v1.IdentityService.GetUIStyle:input_type -> identity.v1.GetUIStyleRequest
+	128, // 96: identity.v1.IdentityService.SetUIStyle:input_type -> identity.v1.SetUIStyleRequest
+	130, // 97: identity.v1.IdentityService.GetRegistrationSettings:input_type -> identity.v1.GetRegistrationSettingsRequest
+	132, // 98: identity.v1.IdentityService.SetRegistrationSettings:input_type -> identity.v1.SetRegistrationSettingsRequest
+	3,   // 99: identity.v1.IdentityService.Introspect:output_type -> identity.v1.IntrospectResponse
+	5,   // 100: identity.v1.IdentityService.CheckPermission:output_type -> identity.v1.CheckPermissionResponse
+	7,   // 101: identity.v1.IdentityService.RevokeToken:output_type -> identity.v1.RevokeTokenResponse
+	12,  // 102: identity.v1.IdentityService.GetUser:output_type -> identity.v1.GetUserResponse
+	135, // 103: identity.v1.IdentityService.GetUsers:output_type -> identity.v1.GetUsersResponse
+	138, // 104: identity.v1.IdentityService.ListDeletedUsers:output_type -> identity.v1.ListDeletedUsersResponse
+	140, // 105: identity.v1.IdentityService.MarkUserPurged:output_type -> identity.v1.MarkUserPurgedResponse
+	142, // 106: identity.v1.IdentityService.FinishUserDelete:output_type -> identity.v1.FinishUserDeleteResponse
+	14,  // 107: identity.v1.IdentityService.ListUsers:output_type -> identity.v1.ListUsersResponse
+	16,  // 108: identity.v1.IdentityService.CreateUser:output_type -> identity.v1.CreateUserResponse
+	18,  // 109: identity.v1.IdentityService.SetUserDisabled:output_type -> identity.v1.SetUserDisabledResponse
+	72,  // 110: identity.v1.IdentityService.ListUserSessions:output_type -> identity.v1.ListUserSessionsResponse
+	74,  // 111: identity.v1.IdentityService.RevokeUserSessions:output_type -> identity.v1.RevokeUserSessionsResponse
+	20,  // 112: identity.v1.IdentityService.DeleteUser:output_type -> identity.v1.DeleteUserResponse
+	22,  // 113: identity.v1.IdentityService.SetUserPassword:output_type -> identity.v1.SetUserPasswordResponse
+	24,  // 114: identity.v1.IdentityService.SendPasswordReset:output_type -> identity.v1.SendPasswordResetResponse
+	26,  // 115: identity.v1.IdentityService.UpdateUser:output_type -> identity.v1.UpdateUserResponse
+	28,  // 116: identity.v1.IdentityService.SetUserAvatar:output_type -> identity.v1.SetUserAvatarResponse
+	30,  // 117: identity.v1.IdentityService.SendWelcome:output_type -> identity.v1.SendWelcomeResponse
+	32,  // 118: identity.v1.IdentityService.ApproveUser:output_type -> identity.v1.ApproveUserResponse
+	34,  // 119: identity.v1.IdentityService.RejectUser:output_type -> identity.v1.RejectUserResponse
+	10,  // 120: identity.v1.IdentityService.GetUserStats:output_type -> identity.v1.GetUserStatsResponse
+	36,  // 121: identity.v1.IdentityService.GetMe:output_type -> identity.v1.GetMeResponse
+	38,  // 122: identity.v1.IdentityService.UpdateMe:output_type -> identity.v1.UpdateMeResponse
+	40,  // 123: identity.v1.IdentityService.SetMyAvatar:output_type -> identity.v1.SetMyAvatarResponse
+	42,  // 124: identity.v1.IdentityService.ChangeMyPassword:output_type -> identity.v1.ChangeMyPasswordResponse
+	44,  // 125: identity.v1.IdentityService.GetMyMFA:output_type -> identity.v1.GetMyMFAResponse
+	46,  // 126: identity.v1.IdentityService.BeginMyMFA:output_type -> identity.v1.BeginMyMFAResponse
+	48,  // 127: identity.v1.IdentityService.ConfirmMyMFA:output_type -> identity.v1.ConfirmMyMFAResponse
+	50,  // 128: identity.v1.IdentityService.DisableMyMFA:output_type -> identity.v1.DisableMyMFAResponse
+	52,  // 129: identity.v1.IdentityService.RegenerateMyRecoveryCodes:output_type -> identity.v1.RegenerateMyRecoveryCodesResponse
+	55,  // 130: identity.v1.IdentityService.ListMyPasskeys:output_type -> identity.v1.ListMyPasskeysResponse
+	57,  // 131: identity.v1.IdentityService.BeginMyPasskey:output_type -> identity.v1.BeginMyPasskeyResponse
+	59,  // 132: identity.v1.IdentityService.FinishMyPasskey:output_type -> identity.v1.FinishMyPasskeyResponse
+	61,  // 133: identity.v1.IdentityService.RenameMyPasskey:output_type -> identity.v1.RenameMyPasskeyResponse
+	63,  // 134: identity.v1.IdentityService.DeleteMyPasskey:output_type -> identity.v1.DeleteMyPasskeyResponse
+	66,  // 135: identity.v1.IdentityService.ListMySessions:output_type -> identity.v1.ListMySessionsResponse
+	68,  // 136: identity.v1.IdentityService.RevokeMySession:output_type -> identity.v1.RevokeMySessionResponse
+	70,  // 137: identity.v1.IdentityService.RevokeMyOtherSessions:output_type -> identity.v1.RevokeMyOtherSessionsResponse
+	76,  // 138: identity.v1.IdentityService.GetMyUserSettings:output_type -> identity.v1.GetMyUserSettingsResponse
+	78,  // 139: identity.v1.IdentityService.PutMyUserSettings:output_type -> identity.v1.PutMyUserSettingsResponse
+	81,  // 140: identity.v1.IdentityService.CreateRole:output_type -> identity.v1.CreateRoleResponse
+	83,  // 141: identity.v1.IdentityService.SetRolePermissions:output_type -> identity.v1.SetRolePermissionsResponse
+	89,  // 142: identity.v1.IdentityService.ListRoles:output_type -> identity.v1.ListRolesResponse
+	85,  // 143: identity.v1.IdentityService.UpdateRole:output_type -> identity.v1.UpdateRoleResponse
+	87,  // 144: identity.v1.IdentityService.DeleteRole:output_type -> identity.v1.DeleteRoleResponse
+	92,  // 145: identity.v1.IdentityService.ListPermissions:output_type -> identity.v1.ListPermissionsResponse
+	95,  // 146: identity.v1.IdentityService.RegisterPermissions:output_type -> identity.v1.RegisterPermissionsResponse
+	97,  // 147: identity.v1.IdentityService.AssignRole:output_type -> identity.v1.AssignRoleResponse
+	99,  // 148: identity.v1.IdentityService.RevokeRole:output_type -> identity.v1.RevokeRoleResponse
+	102, // 149: identity.v1.IdentityService.CreateClient:output_type -> identity.v1.CreateClientResponse
+	106, // 150: identity.v1.IdentityService.UpdateClient:output_type -> identity.v1.UpdateClientResponse
+	108, // 151: identity.v1.IdentityService.SetClientDisabled:output_type -> identity.v1.SetClientDisabledResponse
+	110, // 152: identity.v1.IdentityService.DeleteClient:output_type -> identity.v1.DeleteClientResponse
+	104, // 153: identity.v1.IdentityService.RotateClientSecret:output_type -> identity.v1.RotateClientSecretResponse
+	112, // 154: identity.v1.IdentityService.ListClients:output_type -> identity.v1.ListClientsResponse
+	115, // 155: identity.v1.IdentityService.SetExchangePolicy:output_type -> identity.v1.SetExchangePolicyResponse
+	117, // 156: identity.v1.IdentityService.ListExchangePolicies:output_type -> identity.v1.ListExchangePoliciesResponse
+	119, // 157: identity.v1.IdentityService.GetUserMFA:output_type -> identity.v1.GetUserMFAResponse
+	121, // 158: identity.v1.IdentityService.SetUserMFA:output_type -> identity.v1.SetUserMFAResponse
+	123, // 159: identity.v1.IdentityService.EnforceUserMFA:output_type -> identity.v1.EnforceUserMFAResponse
+	125, // 160: identity.v1.IdentityService.ResetUserMFA:output_type -> identity.v1.ResetUserMFAResponse
+	127, // 161: identity.v1.IdentityService.GetUIStyle:output_type -> identity.v1.GetUIStyleResponse
+	129, // 162: identity.v1.IdentityService.SetUIStyle:output_type -> identity.v1.SetUIStyleResponse
+	131, // 163: identity.v1.IdentityService.GetRegistrationSettings:output_type -> identity.v1.GetRegistrationSettingsResponse
+	133, // 164: identity.v1.IdentityService.SetRegistrationSettings:output_type -> identity.v1.SetRegistrationSettingsResponse
+	99,  // [99:165] is the sub-list for method output_type
+	33,  // [33:99] is the sub-list for method input_type
+	33,  // [33:33] is the sub-list for extension type_name
+	33,  // [33:33] is the sub-list for extension extendee
+	0,   // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_identity_v1_identity_proto_init() }
@@ -7969,7 +8474,7 @@ func file_identity_v1_identity_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_v1_identity_proto_rawDesc), len(file_identity_v1_identity_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   135,
+			NumMessages:   144,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

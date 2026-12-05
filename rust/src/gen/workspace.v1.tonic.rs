@@ -653,6 +653,120 @@ pub mod workspace_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn get_workspace_info(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetWorkspaceInfoRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetWorkspaceInfoResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/workspace.v1.WorkspaceService/GetWorkspaceInfo",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("workspace.v1.WorkspaceService", "GetWorkspaceInfo"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn list_workspace_members(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListWorkspaceMembersRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListWorkspaceMembersResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/workspace.v1.WorkspaceService/ListWorkspaceMembers",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "workspace.v1.WorkspaceService",
+                        "ListWorkspaceMembers",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn is_workspace_member(
+            &mut self,
+            request: impl tonic::IntoRequest<super::IsWorkspaceMemberRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::IsWorkspaceMemberResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/workspace.v1.WorkspaceService/IsWorkspaceMember",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("workspace.v1.WorkspaceService", "IsWorkspaceMember"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn batch_get_workspaces(
+            &mut self,
+            request: impl tonic::IntoRequest<super::BatchGetWorkspacesRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::BatchGetWorkspacesResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/workspace.v1.WorkspaceService/BatchGetWorkspaces",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "workspace.v1.WorkspaceService",
+                        "BatchGetWorkspaces",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -807,6 +921,34 @@ pub mod workspace_service_server {
             request: tonic::Request<super::SetUserLimitRequest>,
         ) -> std::result::Result<
             tonic::Response<super::SetUserLimitResponse>,
+            tonic::Status,
+        >;
+        async fn get_workspace_info(
+            &self,
+            request: tonic::Request<super::GetWorkspaceInfoRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetWorkspaceInfoResponse>,
+            tonic::Status,
+        >;
+        async fn list_workspace_members(
+            &self,
+            request: tonic::Request<super::ListWorkspaceMembersRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListWorkspaceMembersResponse>,
+            tonic::Status,
+        >;
+        async fn is_workspace_member(
+            &self,
+            request: tonic::Request<super::IsWorkspaceMemberRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::IsWorkspaceMemberResponse>,
+            tonic::Status,
+        >;
+        async fn batch_get_workspaces(
+            &self,
+            request: tonic::Request<super::BatchGetWorkspacesRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::BatchGetWorkspacesResponse>,
             tonic::Status,
         >;
     }
@@ -1841,6 +1983,199 @@ pub mod workspace_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = SetUserLimitSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/workspace.v1.WorkspaceService/GetWorkspaceInfo" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetWorkspaceInfoSvc<T: WorkspaceService>(pub Arc<T>);
+                    impl<
+                        T: WorkspaceService,
+                    > tonic::server::UnaryService<super::GetWorkspaceInfoRequest>
+                    for GetWorkspaceInfoSvc<T> {
+                        type Response = super::GetWorkspaceInfoResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetWorkspaceInfoRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as WorkspaceService>::get_workspace_info(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetWorkspaceInfoSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/workspace.v1.WorkspaceService/ListWorkspaceMembers" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListWorkspaceMembersSvc<T: WorkspaceService>(pub Arc<T>);
+                    impl<
+                        T: WorkspaceService,
+                    > tonic::server::UnaryService<super::ListWorkspaceMembersRequest>
+                    for ListWorkspaceMembersSvc<T> {
+                        type Response = super::ListWorkspaceMembersResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListWorkspaceMembersRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as WorkspaceService>::list_workspace_members(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListWorkspaceMembersSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/workspace.v1.WorkspaceService/IsWorkspaceMember" => {
+                    #[allow(non_camel_case_types)]
+                    struct IsWorkspaceMemberSvc<T: WorkspaceService>(pub Arc<T>);
+                    impl<
+                        T: WorkspaceService,
+                    > tonic::server::UnaryService<super::IsWorkspaceMemberRequest>
+                    for IsWorkspaceMemberSvc<T> {
+                        type Response = super::IsWorkspaceMemberResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::IsWorkspaceMemberRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as WorkspaceService>::is_workspace_member(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = IsWorkspaceMemberSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/workspace.v1.WorkspaceService/BatchGetWorkspaces" => {
+                    #[allow(non_camel_case_types)]
+                    struct BatchGetWorkspacesSvc<T: WorkspaceService>(pub Arc<T>);
+                    impl<
+                        T: WorkspaceService,
+                    > tonic::server::UnaryService<super::BatchGetWorkspacesRequest>
+                    for BatchGetWorkspacesSvc<T> {
+                        type Response = super::BatchGetWorkspacesResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::BatchGetWorkspacesRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as WorkspaceService>::batch_get_workspaces(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = BatchGetWorkspacesSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

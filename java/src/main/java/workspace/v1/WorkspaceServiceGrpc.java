@@ -671,6 +671,130 @@ public final class WorkspaceServiceGrpc {
     return getSetUserLimitMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest,
+      workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse> getGetWorkspaceInfoMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetWorkspaceInfo",
+      requestType = workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest,
+      workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse> getGetWorkspaceInfoMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest, workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse> getGetWorkspaceInfoMethod;
+    if ((getGetWorkspaceInfoMethod = WorkspaceServiceGrpc.getGetWorkspaceInfoMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getGetWorkspaceInfoMethod = WorkspaceServiceGrpc.getGetWorkspaceInfoMethod) == null) {
+          WorkspaceServiceGrpc.getGetWorkspaceInfoMethod = getGetWorkspaceInfoMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest, workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetWorkspaceInfo"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("GetWorkspaceInfo"))
+              .build();
+        }
+      }
+    }
+    return getGetWorkspaceInfoMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest,
+      workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse> getListWorkspaceMembersMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListWorkspaceMembers",
+      requestType = workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest,
+      workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse> getListWorkspaceMembersMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest, workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse> getListWorkspaceMembersMethod;
+    if ((getListWorkspaceMembersMethod = WorkspaceServiceGrpc.getListWorkspaceMembersMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getListWorkspaceMembersMethod = WorkspaceServiceGrpc.getListWorkspaceMembersMethod) == null) {
+          WorkspaceServiceGrpc.getListWorkspaceMembersMethod = getListWorkspaceMembersMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest, workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListWorkspaceMembers"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("ListWorkspaceMembers"))
+              .build();
+        }
+      }
+    }
+    return getListWorkspaceMembersMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest,
+      workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse> getIsWorkspaceMemberMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "IsWorkspaceMember",
+      requestType = workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest,
+      workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse> getIsWorkspaceMemberMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest, workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse> getIsWorkspaceMemberMethod;
+    if ((getIsWorkspaceMemberMethod = WorkspaceServiceGrpc.getIsWorkspaceMemberMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getIsWorkspaceMemberMethod = WorkspaceServiceGrpc.getIsWorkspaceMemberMethod) == null) {
+          WorkspaceServiceGrpc.getIsWorkspaceMemberMethod = getIsWorkspaceMemberMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest, workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "IsWorkspaceMember"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("IsWorkspaceMember"))
+              .build();
+        }
+      }
+    }
+    return getIsWorkspaceMemberMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest,
+      workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse> getBatchGetWorkspacesMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "BatchGetWorkspaces",
+      requestType = workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest.class,
+      responseType = workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest,
+      workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse> getBatchGetWorkspacesMethod() {
+    io.grpc.MethodDescriptor<workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest, workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse> getBatchGetWorkspacesMethod;
+    if ((getBatchGetWorkspacesMethod = WorkspaceServiceGrpc.getBatchGetWorkspacesMethod) == null) {
+      synchronized (WorkspaceServiceGrpc.class) {
+        if ((getBatchGetWorkspacesMethod = WorkspaceServiceGrpc.getBatchGetWorkspacesMethod) == null) {
+          WorkspaceServiceGrpc.getBatchGetWorkspacesMethod = getBatchGetWorkspacesMethod =
+              io.grpc.MethodDescriptor.<workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest, workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "BatchGetWorkspaces"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new WorkspaceServiceMethodDescriptorSupplier("BatchGetWorkspaces"))
+              .build();
+        }
+      }
+    }
+    return getBatchGetWorkspacesMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -950,6 +1074,49 @@ public final class WorkspaceServiceGrpc {
     default void setUserLimit(workspace.v1.WorkspaceOuterClass.SetUserLimitRequest request,
         io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.SetUserLimitResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetUserLimitMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetWorkspaceInfo returns the name and kind of a workspace, whoever asks (no caller membership). Internal (no
+     * gateway route): called by finance and billing. NOT_FOUND for an unknown id. Permission: workspace:directory:read.
+     * </pre>
+     */
+    default void getWorkspaceInfo(workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetWorkspaceInfoMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListWorkspaceMembers lists the members of a workspace with their roles, whoever asks. Internal. An unknown id gives
+     * an empty list. Permission: workspace:directory:read.
+     * </pre>
+     */
+    default void listWorkspaceMembers(workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListWorkspaceMembersMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * IsWorkspaceMember tells whether a user is a member of a workspace. Internal. Permission: workspace:directory:read.
+     * </pre>
+     */
+    default void isWorkspaceMember(workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getIsWorkspaceMemberMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * BatchGetWorkspaces returns the info and the members of up to 500 workspaces, for workers that handle many of them.
+     * Unknown ids are left out. Internal. Permission: workspace:directory:read.
+     * </pre>
+     */
+    default void batchGetWorkspaces(workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getBatchGetWorkspacesMethod(), responseObserver);
     }
   }
 
@@ -1238,6 +1405,53 @@ public final class WorkspaceServiceGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getSetUserLimitMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     * <pre>
+     * GetWorkspaceInfo returns the name and kind of a workspace, whoever asks (no caller membership). Internal (no
+     * gateway route): called by finance and billing. NOT_FOUND for an unknown id. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public void getWorkspaceInfo(workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetWorkspaceInfoMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListWorkspaceMembers lists the members of a workspace with their roles, whoever asks. Internal. An unknown id gives
+     * an empty list. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public void listWorkspaceMembers(workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListWorkspaceMembersMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * IsWorkspaceMember tells whether a user is a member of a workspace. Internal. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public void isWorkspaceMember(workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getIsWorkspaceMemberMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * BatchGetWorkspaces returns the info and the members of up to 500 workspaces, for workers that handle many of them.
+     * Unknown ids are left out. Internal. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public void batchGetWorkspaces(workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest request,
+        io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getBatchGetWorkspacesMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -1487,6 +1701,49 @@ public final class WorkspaceServiceGrpc {
     public workspace.v1.WorkspaceOuterClass.SetUserLimitResponse setUserLimit(workspace.v1.WorkspaceOuterClass.SetUserLimitRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getSetUserLimitMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetWorkspaceInfo returns the name and kind of a workspace, whoever asks (no caller membership). Internal (no
+     * gateway route): called by finance and billing. NOT_FOUND for an unknown id. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse getWorkspaceInfo(workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetWorkspaceInfoMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListWorkspaceMembers lists the members of a workspace with their roles, whoever asks. Internal. An unknown id gives
+     * an empty list. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse listWorkspaceMembers(workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListWorkspaceMembersMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * IsWorkspaceMember tells whether a user is a member of a workspace. Internal. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse isWorkspaceMember(workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getIsWorkspaceMemberMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * BatchGetWorkspaces returns the info and the members of up to 500 workspaces, for workers that handle many of them.
+     * Unknown ids are left out. Internal. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse batchGetWorkspaces(workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getBatchGetWorkspacesMethod(), getCallOptions(), request);
     }
   }
 
@@ -1759,6 +2016,53 @@ public final class WorkspaceServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getSetUserLimitMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * GetWorkspaceInfo returns the name and kind of a workspace, whoever asks (no caller membership). Internal (no
+     * gateway route): called by finance and billing. NOT_FOUND for an unknown id. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse> getWorkspaceInfo(
+        workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetWorkspaceInfoMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListWorkspaceMembers lists the members of a workspace with their roles, whoever asks. Internal. An unknown id gives
+     * an empty list. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse> listWorkspaceMembers(
+        workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListWorkspaceMembersMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * IsWorkspaceMember tells whether a user is a member of a workspace. Internal. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse> isWorkspaceMember(
+        workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getIsWorkspaceMemberMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * BatchGetWorkspaces returns the info and the members of up to 500 workspaces, for workers that handle many of them.
+     * Unknown ids are left out. Internal. Permission: workspace:directory:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse> batchGetWorkspaces(
+        workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getBatchGetWorkspacesMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_LIST_WORKSPACES = 0;
@@ -1782,6 +2086,10 @@ public final class WorkspaceServiceGrpc {
   private static final int METHODID_LIST_USER_LIMITS = 18;
   private static final int METHODID_GET_USER_LIMIT = 19;
   private static final int METHODID_SET_USER_LIMIT = 20;
+  private static final int METHODID_GET_WORKSPACE_INFO = 21;
+  private static final int METHODID_LIST_WORKSPACE_MEMBERS = 22;
+  private static final int METHODID_IS_WORKSPACE_MEMBER = 23;
+  private static final int METHODID_BATCH_GET_WORKSPACES = 24;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -1883,6 +2191,22 @@ public final class WorkspaceServiceGrpc {
         case METHODID_SET_USER_LIMIT:
           serviceImpl.setUserLimit((workspace.v1.WorkspaceOuterClass.SetUserLimitRequest) request,
               (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.SetUserLimitResponse>) responseObserver);
+          break;
+        case METHODID_GET_WORKSPACE_INFO:
+          serviceImpl.getWorkspaceInfo((workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse>) responseObserver);
+          break;
+        case METHODID_LIST_WORKSPACE_MEMBERS:
+          serviceImpl.listWorkspaceMembers((workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse>) responseObserver);
+          break;
+        case METHODID_IS_WORKSPACE_MEMBER:
+          serviceImpl.isWorkspaceMember((workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse>) responseObserver);
+          break;
+        case METHODID_BATCH_GET_WORKSPACES:
+          serviceImpl.batchGetWorkspaces((workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest) request,
+              (io.grpc.stub.StreamObserver<workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -2049,6 +2373,34 @@ public final class WorkspaceServiceGrpc {
               workspace.v1.WorkspaceOuterClass.SetUserLimitRequest,
               workspace.v1.WorkspaceOuterClass.SetUserLimitResponse>(
                 service, METHODID_SET_USER_LIMIT)))
+        .addMethod(
+          getGetWorkspaceInfoMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoRequest,
+              workspace.v1.WorkspaceOuterClass.GetWorkspaceInfoResponse>(
+                service, METHODID_GET_WORKSPACE_INFO)))
+        .addMethod(
+          getListWorkspaceMembersMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersRequest,
+              workspace.v1.WorkspaceOuterClass.ListWorkspaceMembersResponse>(
+                service, METHODID_LIST_WORKSPACE_MEMBERS)))
+        .addMethod(
+          getIsWorkspaceMemberMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberRequest,
+              workspace.v1.WorkspaceOuterClass.IsWorkspaceMemberResponse>(
+                service, METHODID_IS_WORKSPACE_MEMBER)))
+        .addMethod(
+          getBatchGetWorkspacesMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesRequest,
+              workspace.v1.WorkspaceOuterClass.BatchGetWorkspacesResponse>(
+                service, METHODID_BATCH_GET_WORKSPACES)))
         .build();
   }
 
@@ -2118,6 +2470,10 @@ public final class WorkspaceServiceGrpc {
               .addMethod(getListUserLimitsMethod())
               .addMethod(getGetUserLimitMethod())
               .addMethod(getSetUserLimitMethod())
+              .addMethod(getGetWorkspaceInfoMethod())
+              .addMethod(getListWorkspaceMembersMethod())
+              .addMethod(getIsWorkspaceMemberMethod())
+              .addMethod(getBatchGetWorkspacesMethod())
               .build();
         }
       }

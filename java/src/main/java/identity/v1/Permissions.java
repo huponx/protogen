@@ -35,36 +35,39 @@ public final class Permissions {
   static {
     java.lang.String[] descriptorData = {
       "\n\035identity/v1/permissions.proto\022\013identit" +
-      "y.v1\032\026authz/v1/options.protoB\365\010Z1github." +
+      "y.v1\032\026authz/v1/options.protoB\373\tZ1github." +
       "com/huponx/protogen/identity/v1;identity" +
-      "v1\312\363\030\275\010R*R\022identity:user:read\242\001\023List and" +
+      "v1\312\363\030\303\tR*R\022identity:user:read\242\001\023List and" +
       " read usersRLR\023identity:user:write\242\0014Cre" +
       "ate and edit users, send welcome and res" +
-      "et emailsRAR\025identity:user:approve\242\001\'App" +
-      "rove or reject self-registered usersR!R\022" +
-      "identity:role:read\242\001\nList rolesRMR\023ident" +
-      "ity:role:write\242\0015Create roles and change" +
-      " what they allow, assign rolesRMR\030identi" +
-      "ty:permission:read\242\0010List the permission" +
-      "s and check what a user holdsRSR\034identit" +
-      "y:permission:register\242\0012Register the per" +
-      "missions of a service at its startR%R\024id" +
-      "entity:client:read\242\001\014List clientsRAR\025ide" +
-      "ntity:client:write\242\001\'Create clients and " +
-      "rotate their secretsR7R\026identity:exchang" +
-      "e:read\242\001\034List token exchange policiesRBR" +
-      "\027identity:exchange:write\242\001&Set and delet" +
-      "e token exchange policiesR:R\021identity:mf" +
-      "a:read\242\001$Read the multi-factor state of " +
-      "usersR@R\022identity:mfa:write\242\001)Change the" +
-      " multi-factor settings of usersR)R\023ident" +
-      "ity:token:read\242\001\021Introspect tokensR&R\024id" +
-      "entity:token:write\242\001\rRevoke tokensRUR\026id" +
-      "entity:settings:read\242\001:See the system se" +
-      "ttings of identity (look of the web apps" +
-      ")RYR\027identity:settings:write\242\001=Change th" +
-      "e system settings of identity (look of t" +
-      "he web apps)b\006proto3"
+      "et emailsR\203\001R\023identity:user:purge\242\001kWork" +
+      " the list of deleted accounts: mark a se" +
+      "rvice\'s data purged, finish the delete (" +
+      "service role, internal)RAR\025identity:user" +
+      ":approve\242\001\'Approve or reject self-regist" +
+      "ered usersR!R\022identity:role:read\242\001\nList " +
+      "rolesRMR\023identity:role:write\242\0015Create ro" +
+      "les and change what they allow, assign r" +
+      "olesRMR\030identity:permission:read\242\0010List " +
+      "the permissions and check what a user ho" +
+      "ldsRSR\034identity:permission:register\242\0012Re" +
+      "gister the permissions of a service at i" +
+      "ts startR%R\024identity:client:read\242\001\014List " +
+      "clientsRAR\025identity:client:write\242\001\'Creat" +
+      "e clients and rotate their secretsR7R\026id" +
+      "entity:exchange:read\242\001\034List token exchan" +
+      "ge policiesRBR\027identity:exchange:write\242\001" +
+      "&Set and delete token exchange policiesR" +
+      ":R\021identity:mfa:read\242\001$Read the multi-fa" +
+      "ctor state of usersR@R\022identity:mfa:writ" +
+      "e\242\001)Change the multi-factor settings of " +
+      "usersR)R\023identity:token:read\242\001\021Introspec" +
+      "t tokensR&R\024identity:token:write\242\001\rRevok" +
+      "e tokensRUR\026identity:settings:read\242\001:See" +
+      " the system settings of identity (look o" +
+      "f the web apps)RYR\027identity:settings:wri" +
+      "te\242\001=Change the system settings of ident" +
+      "ity (look of the web apps)b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

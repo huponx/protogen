@@ -40,6 +40,17 @@ public final class Integration {
      */
     com.google.protobuf.ByteString
         getWorkspaceIdBytes();
+
+    /**
+     * <pre>
+     * true: the workspace is being deleted, so nothing is recreated (settings included) and the call removes every row
+     * the service keeps for it. Same permission, still idempotent.
+     * </pre>
+     *
+     * <code>bool remove = 20 [json_name = "remove"];</code>
+     * @return The remove.
+     */
+    boolean getRemove();
   }
   /**
    * Protobuf type {@code integration.v1.ResetWorkspaceDataRequest}
@@ -118,6 +129,22 @@ public final class Integration {
       }
     }
 
+    public static final int REMOVE_FIELD_NUMBER = 20;
+    private boolean remove_ = false;
+    /**
+     * <pre>
+     * true: the workspace is being deleted, so nothing is recreated (settings included) and the call removes every row
+     * the service keeps for it. Same permission, still idempotent.
+     * </pre>
+     *
+     * <code>bool remove = 20 [json_name = "remove"];</code>
+     * @return The remove.
+     */
+    @java.lang.Override
+    public boolean getRemove() {
+      return remove_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -135,6 +162,9 @@ public final class Integration {
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 10, workspaceId_);
       }
+      if (remove_ != false) {
+        output.writeBool(20, remove_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -146,6 +176,10 @@ public final class Integration {
       size = 0;
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workspaceId_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(10, workspaceId_);
+      }
+      if (remove_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(20, remove_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -164,6 +198,8 @@ public final class Integration {
 
       if (!getWorkspaceId()
           .equals(other.getWorkspaceId())) return false;
+      if (getRemove()
+          != other.getRemove()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -177,6 +213,9 @@ public final class Integration {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + WORKSPACE_ID_FIELD_NUMBER;
       hash = (53 * hash) + getWorkspaceId().hashCode();
+      hash = (37 * hash) + REMOVE_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getRemove());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -309,6 +348,7 @@ public final class Integration {
         super.clear();
         bitField0_ = 0;
         workspaceId_ = "";
+        remove_ = false;
         return this;
       }
 
@@ -345,6 +385,9 @@ public final class Integration {
         if (((from_bitField0_ & 0x00000001) != 0)) {
           result.workspaceId_ = workspaceId_;
         }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.remove_ = remove_;
+        }
       }
 
       @java.lang.Override
@@ -363,6 +406,9 @@ public final class Integration {
           workspaceId_ = other.workspaceId_;
           bitField0_ |= 0x00000001;
           onChanged();
+        }
+        if (other.getRemove() != false) {
+          setRemove(other.getRemove());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -395,6 +441,11 @@ public final class Integration {
                 bitField0_ |= 0x00000001;
                 break;
               } // case 82
+              case 160: {
+                remove_ = input.readBool();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -480,6 +531,53 @@ public final class Integration {
         checkByteStringIsUtf8(value);
         workspaceId_ = value;
         bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private boolean remove_ ;
+      /**
+       * <pre>
+       * true: the workspace is being deleted, so nothing is recreated (settings included) and the call removes every row
+       * the service keeps for it. Same permission, still idempotent.
+       * </pre>
+       *
+       * <code>bool remove = 20 [json_name = "remove"];</code>
+       * @return The remove.
+       */
+      @java.lang.Override
+      public boolean getRemove() {
+        return remove_;
+      }
+      /**
+       * <pre>
+       * true: the workspace is being deleted, so nothing is recreated (settings included) and the call removes every row
+       * the service keeps for it. Same permission, still idempotent.
+       * </pre>
+       *
+       * <code>bool remove = 20 [json_name = "remove"];</code>
+       * @param value The remove to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRemove(boolean value) {
+
+        remove_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * true: the workspace is being deleted, so nothing is recreated (settings included) and the call removes every row
+       * the service keeps for it. Same permission, still idempotent.
+       * </pre>
+       *
+       * <code>bool remove = 20 [json_name = "remove"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRemove() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        remove_ = false;
         onChanged();
         return this;
       }
@@ -40446,228 +40544,229 @@ java.lang.String defaultValue) {
     java.lang.String[] descriptorData = {
       "\n integration/v1/integration.proto\022\016inte" +
       "gration.v1\032\026authz/v1/options.proto\032\037goog" +
-      "le/protobuf/timestamp.proto\">\n\031ResetWork" +
+      "le/protobuf/timestamp.proto\"V\n\031ResetWork" +
       "spaceDataRequest\022!\n\014workspace_id\030\n \001(\tR\013" +
-      "workspaceId\"\034\n\032ResetWorkspaceDataRespons" +
-      "e\"k\n\rProviderField\022\020\n\003key\030\n \001(\tR\003key\022\024\n\005" +
-      "label\030\024 \001(\tR\005label\022\026\n\006secret\030\036 \001(\010R\006secr" +
-      "et\022\032\n\010optional\030( \001(\010R\010optional\"\247\002\n\010Provi" +
-      "der\022\016\n\002id\030\n \001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004name\022" +
-      "\030\n\007enabled\030\036 \001(\010R\007enabled\022!\n\014spec_versio" +
-      "n\030( \001(\005R\013specVersion\0225\n\006fields\0302 \003(\0132\035.i" +
-      "ntegration.v1.ProviderFieldR\006fields\022\024\n\005k" +
-      "inds\030< \003(\tR\005kinds\022\026\n\006tested\030F \001(\010R\006teste" +
-      "d\0229\n\nupdated_at\030P \001(\0132\032.google.protobuf." +
-      "TimestampR\tupdatedAt\022\032\n\010category\030Z \001(\tR\010" +
-      "category\"\253\001\n\017ProviderVersion\022!\n\014spec_ver" +
-      "sion\030\n \001(\005R\013specVersion\022\033\n\tspec_json\030\024 \001" +
-      "(\tR\010specJson\022\035\n\nchanged_by\030\036 \001(\tR\tchange" +
-      "dBy\0229\n\nchanged_at\030( \001(\0132\032.google.protobu" +
-      "f.TimestampR\tchangedAt\"\302\006\n\nConnection\022\016\n" +
-      "\002id\030\n \001(\tR\002id\022!\n\014workspace_id\030\024 \001(\tR\013wor" +
-      "kspaceId\022\031\n\010owner_id\030\036 \001(\tR\007ownerId\022\037\n\013p" +
-      "rovider_id\030( \001(\tR\nproviderId\022#\n\rprovider" +
-      "_name\0302 \001(\tR\014providerName\022\024\n\005label\030< \001(\t" +
-      "R\005label\022>\n\006params\030F \003(\0132&.integration.v1" +
-      ".Connection.ParamsEntryR\006params\022\'\n\017has_c" +
-      "redentials\030P \001(\010R\016hasCredentials\022\034\n\tcons" +
-      "umers\030Z \003(\tR\tconsumers\0224\n\026consumer_setti" +
-      "ngs_json\030d \001(\tR\024consumerSettingsJson\022\026\n\006" +
-      "status\030n \001(\tR\006status\022*\n\021last_error_reaso" +
-      "n\030x \001(\tR\017lastErrorReason\0229\n\nlast_ok_at\030\202" +
-      "\001 \001(\0132\032.google.protobuf.TimestampR\010lastO" +
-      "kAt\022=\n\014last_sync_at\030\214\001 \001(\0132\032.google.prot" +
-      "obuf.TimestampR\nlastSyncAt\022:\n\ncreated_at" +
-      "\030\226\001 \001(\0132\032.google.protobuf.TimestampR\tcre" +
-      "atedAt\022I\n\020challenge_inputs\030\240\001 \003(\0132\035.inte" +
-      "gration.v1.ProviderFieldR\017challengeInput" +
-      "s\022M\n\024challenge_expires_at\030\252\001 \001(\0132\032.googl" +
-      "e.protobuf.TimestampR\022challengeExpiresAt" +
-      "\0329\n\013ParamsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005val" +
-      "ue\030\002 \001(\tR\005value:\0028\001\"\314\002\n\006Record\022\016\n\002id\030\n \001" +
-      "(\tR\002id\022#\n\rconnection_id\030\024 \001(\tR\014connectio" +
-      "nId\022!\n\014workspace_id\030\036 \001(\tR\013workspaceId\022\030" +
-      "\n\007dataset\030( \001(\tR\007dataset\022\022\n\004kind\0302 \001(\tR\004" +
-      "kind\022!\n\014external_key\030< \001(\tR\013externalKey\022" +
-      "!\n\014payload_json\030F \001(\tR\013payloadJson\022;\n\013oc" +
-      "curred_at\030P \001(\0132\032.google.protobuf.Timest" +
-      "ampR\noccurredAt\0229\n\nupdated_at\030Z \001(\0132\032.go" +
-      "ogle.protobuf.TimestampR\tupdatedAt\"\367\001\n\006C" +
-      "hange\022\016\n\002id\030\n \001(\003R\002id\022#\n\rconnection_id\030\024" +
-      " \001(\tR\014connectionId\022!\n\014workspace_id\030\036 \001(\t" +
-      "R\013workspaceId\022\022\n\004kind\030( \001(\tR\004kind\022\033\n\trec" +
-      "ord_id\0302 \001(\tR\010recordId\022\016\n\002op\030< \001(\tR\002op\022\031" +
-      "\n\010owner_id\030F \001(\tR\007ownerId\0229\n\ncreated_at\030" +
-      "P \001(\0132\032.google.protobuf.TimestampR\tcreat" +
-      "edAt\"\026\n\024ListProvidersRequest\"O\n\025ListProv" +
-      "idersResponse\0226\n\tproviders\030\n \003(\0132\030.integ" +
-      "ration.v1.ProviderR\tproviders\"\317\002\n\027Create" +
-      "ConnectionRequest\022!\n\014workspace_id\030\n \001(\tR" +
-      "\013workspaceId\022\037\n\013provider_id\030\024 \001(\tR\nprovi" +
-      "derId\022\024\n\005label\030\036 \001(\tR\005label\022K\n\006values\030( " +
-      "\003(\01323.integration.v1.CreateConnectionReq" +
-      "uest.ValuesEntryR\006values\022\034\n\tconsumers\0302 " +
-      "\003(\tR\tconsumers\0224\n\026consumer_settings_json" +
-      "\030< \001(\tR\024consumerSettingsJson\0329\n\013ValuesEn" +
-      "try\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005va" +
-      "lue:\0028\001\"V\n\030CreateConnectionResponse\022:\n\nc" +
-      "onnection\030\n \001(\0132\032.integration.v1.Connect" +
-      "ionR\nconnection\"\341\003\n\027UpdateConnectionRequ" +
-      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022#" +
-      "\n\rconnection_id\030\024 \001(\tR\014connectionId\022\033\n\ts" +
-      "et_label\030\036 \001(\010R\010setLabel\022\024\n\005label\030( \001(\tR" +
-      "\005label\022K\n\006values\0302 \003(\01323.integration.v1." +
-      "UpdateConnectionRequest.ValuesEntryR\006val" +
-      "ues\022#\n\rset_consumers\030< \001(\010R\014setConsumers" +
-      "\022\034\n\tconsumers\030F \003(\tR\tconsumers\0222\n\025set_co" +
-      "nsumer_settings\030P \001(\010R\023setConsumerSettin" +
-      "gs\0224\n\026consumer_settings_json\030Z \001(\tR\024cons" +
-      "umerSettingsJson\022\026\n\006action\030d \001(\tR\006action" +
-      "\0329\n\013ValuesEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005val" +
-      "ue\030\002 \001(\tR\005value:\0028\001\"V\n\030UpdateConnectionR" +
-      "esponse\022:\n\nconnection\030\n \001(\0132\032.integratio" +
-      "n.v1.ConnectionR\nconnection\"a\n\027DeleteCon" +
-      "nectionRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
-      "rkspaceId\022#\n\rconnection_id\030\024 \001(\tR\014connec" +
-      "tionId\"\032\n\030DeleteConnectionResponse\";\n\026Li" +
-      "stConnectionsRequest\022!\n\014workspace_id\030\n \001" +
-      "(\tR\013workspaceId\"W\n\027ListConnectionsRespon" +
-      "se\022<\n\013connections\030\n \003(\0132\032.integration.v1" +
-      ".ConnectionR\013connections\"_\n\025SyncConnecti" +
-      "onRequest\022!\n\014workspace_id\030\n \001(\tR\013workspa" +
-      "ceId\022#\n\rconnection_id\030\024 \001(\tR\014connectionI" +
-      "d\"T\n\026SyncConnectionResponse\022:\n\nconnectio" +
-      "n\030\n \001(\0132\032.integration.v1.ConnectionR\ncon" +
-      "nection\"\351\001\n\027ResumeConnectionRequest\022!\n\014w" +
-      "orkspace_id\030\n \001(\tR\013workspaceId\022#\n\rconnec" +
-      "tion_id\030\024 \001(\tR\014connectionId\022K\n\006values\030\036 " +
-      "\003(\01323.integration.v1.ResumeConnectionReq" +
-      "uest.ValuesEntryR\006values\0329\n\013ValuesEntry\022" +
+      "workspaceId\022\026\n\006remove\030\024 \001(\010R\006remove\"\034\n\032R" +
+      "esetWorkspaceDataResponse\"k\n\rProviderFie" +
+      "ld\022\020\n\003key\030\n \001(\tR\003key\022\024\n\005label\030\024 \001(\tR\005lab" +
+      "el\022\026\n\006secret\030\036 \001(\010R\006secret\022\032\n\010optional\030(" +
+      " \001(\010R\010optional\"\247\002\n\010Provider\022\016\n\002id\030\n \001(\tR" +
+      "\002id\022\022\n\004name\030\024 \001(\tR\004name\022\030\n\007enabled\030\036 \001(\010" +
+      "R\007enabled\022!\n\014spec_version\030( \001(\005R\013specVer" +
+      "sion\0225\n\006fields\0302 \003(\0132\035.integration.v1.Pr" +
+      "oviderFieldR\006fields\022\024\n\005kinds\030< \003(\tR\005kind" +
+      "s\022\026\n\006tested\030F \001(\010R\006tested\0229\n\nupdated_at\030" +
+      "P \001(\0132\032.google.protobuf.TimestampR\tupdat" +
+      "edAt\022\032\n\010category\030Z \001(\tR\010category\"\253\001\n\017Pro" +
+      "viderVersion\022!\n\014spec_version\030\n \001(\005R\013spec" +
+      "Version\022\033\n\tspec_json\030\024 \001(\tR\010specJson\022\035\n\n" +
+      "changed_by\030\036 \001(\tR\tchangedBy\0229\n\nchanged_a" +
+      "t\030( \001(\0132\032.google.protobuf.TimestampR\tcha" +
+      "ngedAt\"\302\006\n\nConnection\022\016\n\002id\030\n \001(\tR\002id\022!\n" +
+      "\014workspace_id\030\024 \001(\tR\013workspaceId\022\031\n\010owne" +
+      "r_id\030\036 \001(\tR\007ownerId\022\037\n\013provider_id\030( \001(\t" +
+      "R\nproviderId\022#\n\rprovider_name\0302 \001(\tR\014pro" +
+      "viderName\022\024\n\005label\030< \001(\tR\005label\022>\n\006param" +
+      "s\030F \003(\0132&.integration.v1.Connection.Para" +
+      "msEntryR\006params\022\'\n\017has_credentials\030P \001(\010" +
+      "R\016hasCredentials\022\034\n\tconsumers\030Z \003(\tR\tcon" +
+      "sumers\0224\n\026consumer_settings_json\030d \001(\tR\024" +
+      "consumerSettingsJson\022\026\n\006status\030n \001(\tR\006st" +
+      "atus\022*\n\021last_error_reason\030x \001(\tR\017lastErr" +
+      "orReason\0229\n\nlast_ok_at\030\202\001 \001(\0132\032.google.p" +
+      "rotobuf.TimestampR\010lastOkAt\022=\n\014last_sync" +
+      "_at\030\214\001 \001(\0132\032.google.protobuf.TimestampR\n" +
+      "lastSyncAt\022:\n\ncreated_at\030\226\001 \001(\0132\032.google" +
+      ".protobuf.TimestampR\tcreatedAt\022I\n\020challe" +
+      "nge_inputs\030\240\001 \003(\0132\035.integration.v1.Provi" +
+      "derFieldR\017challengeInputs\022M\n\024challenge_e" +
+      "xpires_at\030\252\001 \001(\0132\032.google.protobuf.Times" +
+      "tampR\022challengeExpiresAt\0329\n\013ParamsEntry\022" +
       "\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:" +
-      "\0028\001\"\256\001\n\030ResumeConnectionResponse\022:\n\nconn" +
-      "ection\030\n \001(\0132\032.integration.v1.Connection" +
-      "R\nconnection\022\016\n\002ok\030\024 \001(\010R\002ok\022!\n\014error_re" +
-      "ason\030\036 \001(\tR\013errorReason\022#\n\rerror_message" +
-      "\030( \001(\tR\014errorMessage\"\362\001\n\022ListRecordsRequ" +
-      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022#" +
-      "\n\rconnection_id\030\024 \001(\tR\014connectionId\022\022\n\004k" +
-      "ind\030\036 \001(\tR\004kind\022\022\n\004from\030( \001(\tR\004from\022\016\n\002t" +
-      "o\0302 \001(\tR\002to\022 \n\013granularity\030< \001(\tR\013granul" +
-      "arity\022\033\n\tpage_size\030F \001(\005R\010pageSize\022\035\n\npa" +
-      "ge_token\030P \001(\tR\tpageToken\"o\n\023ListRecords" +
-      "Response\0220\n\007records\030\n \003(\0132\026.integration." +
-      "v1.RecordR\007records\022&\n\017next_page_token\030\024 " +
-      "\001(\tR\rnextPageToken\"8\n\023StreamEventsReques" +
-      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\"b\n\024" +
-      "StreamEventsResponse\022\024\n\005ready\030\n \001(\010R\005rea" +
-      "dy\022\034\n\theartbeat\030\024 \001(\010R\theartbeat\022\026\n\006enti" +
-      "ty\030\036 \001(\tR\006entity\"\033\n\031AdminListProvidersRe" +
-      "quest\"T\n\032AdminListProvidersResponse\0226\n\tp" +
-      "roviders\030\n \003(\0132\030.integration.v1.Provider" +
-      "R\tproviders\":\n\027AdminGetProviderRequest\022\037" +
-      "\n\013provider_id\030\n \001(\tR\nproviderId\"\250\001\n\030Admi" +
-      "nGetProviderResponse\0224\n\010provider\030\n \001(\0132\030" +
-      ".integration.v1.ProviderR\010provider\022\033\n\tsp" +
-      "ec_json\030\024 \001(\tR\010specJson\0229\n\007history\030\036 \003(\013" +
-      "2\037.integration.v1.ProviderVersionR\007histo" +
-      "ry\"\205\001\n\027AdminPutProviderRequest\022\037\n\013provid" +
-      "er_id\030\n \001(\tR\nproviderId\022\022\n\004name\030\024 \001(\tR\004n" +
-      "ame\022\030\n\007enabled\030\036 \001(\010R\007enabled\022\033\n\tspec_js" +
-      "on\030( \001(\tR\010specJson\"P\n\030AdminPutProviderRe" +
-      "sponse\0224\n\010provider\030\n \001(\0132\030.integration.v" +
-      "1.ProviderR\010provider\"\230\001\n\tTraceStep\022\022\n\004st" +
-      "ep\030\n \001(\tR\004step\022\022\n\004host\030\024 \001(\tR\004host\022\026\n\006me" +
-      "thod\030\036 \001(\tR\006method\022\026\n\006status\030( \001(\005R\006stat" +
-      "us\022\022\n\004note\0302 \001(\tR\004note\022\037\n\013duration_ms\030< " +
-      "\001(\003R\ndurationMs\"\373\001\n\030AdminTestProviderReq" +
-      "uest\022\037\n\013provider_id\030\n \001(\tR\nproviderId\022\033\n" +
-      "\tspec_json\030\024 \001(\tR\010specJson\022L\n\006values\030\036 \003" +
-      "(\01324.integration.v1.AdminTestProviderReq" +
-      "uest.ValuesEntryR\006values\022\030\n\007dataset\030( \001(" +
-      "\tR\007dataset\0329\n\013ValuesEntry\022\020\n\003key\030\001 \001(\tR\003" +
-      "key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\371\001\n\031AdminT" +
-      "estProviderResponse\022\016\n\002ok\030\n \001(\010R\002ok\022!\n\014e" +
-      "rror_reason\030\024 \001(\tR\013errorReason\022#\n\rerror_" +
-      "message\030\036 \001(\tR\014errorMessage\022/\n\005trace\030( \003" +
-      "(\0132\031.integration.v1.TraceStepR\005trace\0220\n\007" +
-      "samples\0302 \003(\0132\026.integration.v1.RecordR\007s" +
-      "amples\022!\n\014record_count\030< \001(\005R\013recordCoun" +
-      "t\"7\n\030AdminValidateSpecRequest\022\033\n\tspec_js" +
-      "on\030\n \001(\tR\010specJson\"\306\001\n\031AdminValidateSpec" +
-      "Response\022\016\n\002ok\030\n \001(\010R\002ok\022\024\n\005error\030\024 \001(\tR" +
-      "\005error\0225\n\006fields\030\036 \003(\0132\035.integration.v1." +
-      "ProviderFieldR\006fields\022\032\n\010datasets\030( \003(\tR" +
-      "\010datasets\022\024\n\005kinds\0302 \003(\tR\005kinds\022\032\n\010categ" +
-      "ory\030< \001(\tR\010category\"a\n\022ListChangesReques" +
-      "t\022\032\n\010consumer\030\n \001(\tR\010consumer\022\031\n\010after_i" +
-      "d\030\024 \001(\003R\007afterId\022\024\n\005limit\030\036 \001(\005R\005limit\"\233" +
-      "\001\n\023ListChangesResponse\0220\n\007changes\030\n \003(\0132" +
-      "\026.integration.v1.ChangeR\007changes\022(\n\020min_" +
-      "available_id\030\024 \001(\003R\016minAvailableId\022(\n\020ma" +
-      "x_available_id\030\036 \001(\003R\016maxAvailableId\"A\n\021" +
-      "GetRecordsRequest\022\032\n\010consumer\030\n \001(\tR\010con" +
-      "sumer\022\020\n\003ids\030\024 \003(\tR\003ids\"F\n\022GetRecordsRes" +
-      "ponse\0220\n\007records\030\n \003(\0132\026.integration.v1." +
-      "RecordR\007records2\372\021\n\022IntegrationService\022~" +
-      "\n\rListProviders\022$.integration.v1.ListPro" +
-      "vidersRequest\032%.integration.v1.ListProvi" +
-      "dersResponse\" \322\363\030\034R\032integration:connecti" +
-      "on:use\022\207\001\n\020CreateConnection\022\'.integratio" +
-      "n.v1.CreateConnectionRequest\032(.integrati" +
-      "on.v1.CreateConnectionResponse\" \322\363\030\034R\032in" +
-      "tegration:connection:use\022\207\001\n\020UpdateConne" +
-      "ction\022\'.integration.v1.UpdateConnectionR" +
-      "equest\032(.integration.v1.UpdateConnection" +
-      "Response\" \322\363\030\034R\032integration:connection:u" +
-      "se\022\207\001\n\020DeleteConnection\022\'.integration.v1" +
-      ".DeleteConnectionRequest\032(.integration.v" +
-      "1.DeleteConnectionResponse\" \322\363\030\034R\032integr" +
-      "ation:connection:use\022\204\001\n\017ListConnections" +
-      "\022&.integration.v1.ListConnectionsRequest" +
-      "\032\'.integration.v1.ListConnectionsRespons" +
-      "e\" \322\363\030\034R\032integration:connection:use\022\201\001\n\016" +
-      "SyncConnection\022%.integration.v1.SyncConn" +
-      "ectionRequest\032&.integration.v1.SyncConne" +
-      "ctionResponse\" \322\363\030\034R\032integration:connect" +
-      "ion:use\022\207\001\n\020ResumeConnection\022\'.integrati" +
-      "on.v1.ResumeConnectionRequest\032(.integrat" +
-      "ion.v1.ResumeConnectionResponse\" \322\363\030\034R\032i" +
-      "ntegration:connection:use\022x\n\013ListRecords" +
-      "\022\".integration.v1.ListRecordsRequest\032#.i" +
-      "ntegration.v1.ListRecordsResponse\" \322\363\030\034R" +
-      "\032integration:connection:use\022}\n\014StreamEve" +
-      "nts\022#.integration.v1.StreamEventsRequest" +
-      "\032$.integration.v1.StreamEventsResponse\" " +
-      "\322\363\030\034R\032integration:connection:use0\001\022\215\001\n\022A" +
-      "dminListProviders\022).integration.v1.Admin" +
-      "ListProvidersRequest\032*.integration.v1.Ad" +
-      "minListProvidersResponse\" \322\363\030\034R\032integrat" +
-      "ion:provider:admin\022\207\001\n\020AdminGetProvider\022" +
-      "\'.integration.v1.AdminGetProviderRequest" +
-      "\032(.integration.v1.AdminGetProviderRespon" +
-      "se\" \322\363\030\034R\032integration:provider:admin\022\207\001\n" +
-      "\020AdminPutProvider\022\'.integration.v1.Admin" +
-      "PutProviderRequest\032(.integration.v1.Admi" +
-      "nPutProviderResponse\" \322\363\030\034R\032integration:" +
-      "provider:admin\022\212\001\n\021AdminTestProvider\022(.i" +
-      "ntegration.v1.AdminTestProviderRequest\032)" +
-      ".integration.v1.AdminTestProviderRespons" +
-      "e\" \322\363\030\034R\032integration:provider:admin\022\212\001\n\021" +
-      "AdminValidateSpec\022(.integration.v1.Admin" +
-      "ValidateSpecRequest\032).integration.v1.Adm" +
-      "inValidateSpecResponse\" \322\363\030\034R\032integratio" +
-      "n:provider:admin\022u\n\013ListChanges\022\".integr" +
-      "ation.v1.ListChangesRequest\032#.integratio" +
-      "n.v1.ListChangesResponse\"\035\322\363\030\031R\027integrat" +
-      "ion:record:read\022r\n\nGetRecords\022!.integrat" +
-      "ion.v1.GetRecordsRequest\032\".integration.v" +
-      "1.GetRecordsResponse\"\035\322\363\030\031R\027integration:" +
-      "record:read\022\216\001\n\022ResetWorkspaceData\022).int" +
-      "egration.v1.ResetWorkspaceDataRequest\032*." +
-      "integration.v1.ResetWorkspaceDataRespons" +
-      "e\"!\322\363\030\035R\033integration:workspace:resetB9Z7" +
-      "github.com/huponx/protogen/integration/v" +
-      "1;integrationv1b\006proto3"
+      "\0028\001\"\314\002\n\006Record\022\016\n\002id\030\n \001(\tR\002id\022#\n\rconnec" +
+      "tion_id\030\024 \001(\tR\014connectionId\022!\n\014workspace" +
+      "_id\030\036 \001(\tR\013workspaceId\022\030\n\007dataset\030( \001(\tR" +
+      "\007dataset\022\022\n\004kind\0302 \001(\tR\004kind\022!\n\014external" +
+      "_key\030< \001(\tR\013externalKey\022!\n\014payload_json\030" +
+      "F \001(\tR\013payloadJson\022;\n\013occurred_at\030P \001(\0132" +
+      "\032.google.protobuf.TimestampR\noccurredAt\022" +
+      "9\n\nupdated_at\030Z \001(\0132\032.google.protobuf.Ti" +
+      "mestampR\tupdatedAt\"\367\001\n\006Change\022\016\n\002id\030\n \001(" +
+      "\003R\002id\022#\n\rconnection_id\030\024 \001(\tR\014connection" +
+      "Id\022!\n\014workspace_id\030\036 \001(\tR\013workspaceId\022\022\n" +
+      "\004kind\030( \001(\tR\004kind\022\033\n\trecord_id\0302 \001(\tR\010re" +
+      "cordId\022\016\n\002op\030< \001(\tR\002op\022\031\n\010owner_id\030F \001(\t" +
+      "R\007ownerId\0229\n\ncreated_at\030P \001(\0132\032.google.p" +
+      "rotobuf.TimestampR\tcreatedAt\"\026\n\024ListProv" +
+      "idersRequest\"O\n\025ListProvidersResponse\0226\n" +
+      "\tproviders\030\n \003(\0132\030.integration.v1.Provid" +
+      "erR\tproviders\"\317\002\n\027CreateConnectionReques" +
+      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\037\n\013" +
+      "provider_id\030\024 \001(\tR\nproviderId\022\024\n\005label\030\036" +
+      " \001(\tR\005label\022K\n\006values\030( \003(\01323.integratio" +
+      "n.v1.CreateConnectionRequest.ValuesEntry" +
+      "R\006values\022\034\n\tconsumers\0302 \003(\tR\tconsumers\0224" +
+      "\n\026consumer_settings_json\030< \001(\tR\024consumer" +
+      "SettingsJson\0329\n\013ValuesEntry\022\020\n\003key\030\001 \001(\t" +
+      "R\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"V\n\030Creat" +
+      "eConnectionResponse\022:\n\nconnection\030\n \001(\0132" +
+      "\032.integration.v1.ConnectionR\nconnection\"" +
+      "\341\003\n\027UpdateConnectionRequest\022!\n\014workspace" +
+      "_id\030\n \001(\tR\013workspaceId\022#\n\rconnection_id\030" +
+      "\024 \001(\tR\014connectionId\022\033\n\tset_label\030\036 \001(\010R\010" +
+      "setLabel\022\024\n\005label\030( \001(\tR\005label\022K\n\006values" +
+      "\0302 \003(\01323.integration.v1.UpdateConnection" +
+      "Request.ValuesEntryR\006values\022#\n\rset_consu" +
+      "mers\030< \001(\010R\014setConsumers\022\034\n\tconsumers\030F " +
+      "\003(\tR\tconsumers\0222\n\025set_consumer_settings\030" +
+      "P \001(\010R\023setConsumerSettings\0224\n\026consumer_s" +
+      "ettings_json\030Z \001(\tR\024consumerSettingsJson" +
+      "\022\026\n\006action\030d \001(\tR\006action\0329\n\013ValuesEntry\022" +
+      "\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:" +
+      "\0028\001\"V\n\030UpdateConnectionResponse\022:\n\nconne" +
+      "ction\030\n \001(\0132\032.integration.v1.ConnectionR" +
+      "\nconnection\"a\n\027DeleteConnectionRequest\022!" +
+      "\n\014workspace_id\030\n \001(\tR\013workspaceId\022#\n\rcon" +
+      "nection_id\030\024 \001(\tR\014connectionId\"\032\n\030Delete" +
+      "ConnectionResponse\";\n\026ListConnectionsReq" +
+      "uest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\"" +
+      "W\n\027ListConnectionsResponse\022<\n\013connection" +
+      "s\030\n \003(\0132\032.integration.v1.ConnectionR\013con" +
+      "nections\"_\n\025SyncConnectionRequest\022!\n\014wor" +
+      "kspace_id\030\n \001(\tR\013workspaceId\022#\n\rconnecti" +
+      "on_id\030\024 \001(\tR\014connectionId\"T\n\026SyncConnect" +
+      "ionResponse\022:\n\nconnection\030\n \001(\0132\032.integr" +
+      "ation.v1.ConnectionR\nconnection\"\351\001\n\027Resu" +
+      "meConnectionRequest\022!\n\014workspace_id\030\n \001(" +
+      "\tR\013workspaceId\022#\n\rconnection_id\030\024 \001(\tR\014c" +
+      "onnectionId\022K\n\006values\030\036 \003(\01323.integratio" +
+      "n.v1.ResumeConnectionRequest.ValuesEntry" +
+      "R\006values\0329\n\013ValuesEntry\022\020\n\003key\030\001 \001(\tR\003ke" +
+      "y\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\256\001\n\030ResumeCo" +
+      "nnectionResponse\022:\n\nconnection\030\n \001(\0132\032.i" +
+      "ntegration.v1.ConnectionR\nconnection\022\016\n\002" +
+      "ok\030\024 \001(\010R\002ok\022!\n\014error_reason\030\036 \001(\tR\013erro" +
+      "rReason\022#\n\rerror_message\030( \001(\tR\014errorMes" +
+      "sage\"\362\001\n\022ListRecordsRequest\022!\n\014workspace" +
+      "_id\030\n \001(\tR\013workspaceId\022#\n\rconnection_id\030" +
+      "\024 \001(\tR\014connectionId\022\022\n\004kind\030\036 \001(\tR\004kind\022" +
+      "\022\n\004from\030( \001(\tR\004from\022\016\n\002to\0302 \001(\tR\002to\022 \n\013g" +
+      "ranularity\030< \001(\tR\013granularity\022\033\n\tpage_si" +
+      "ze\030F \001(\005R\010pageSize\022\035\n\npage_token\030P \001(\tR\t" +
+      "pageToken\"o\n\023ListRecordsResponse\0220\n\007reco" +
+      "rds\030\n \003(\0132\026.integration.v1.RecordR\007recor" +
+      "ds\022&\n\017next_page_token\030\024 \001(\tR\rnextPageTok" +
+      "en\"8\n\023StreamEventsRequest\022!\n\014workspace_i" +
+      "d\030\n \001(\tR\013workspaceId\"b\n\024StreamEventsResp" +
+      "onse\022\024\n\005ready\030\n \001(\010R\005ready\022\034\n\theartbeat\030" +
+      "\024 \001(\010R\theartbeat\022\026\n\006entity\030\036 \001(\tR\006entity" +
+      "\"\033\n\031AdminListProvidersRequest\"T\n\032AdminLi" +
+      "stProvidersResponse\0226\n\tproviders\030\n \003(\0132\030" +
+      ".integration.v1.ProviderR\tproviders\":\n\027A" +
+      "dminGetProviderRequest\022\037\n\013provider_id\030\n " +
+      "\001(\tR\nproviderId\"\250\001\n\030AdminGetProviderResp" +
+      "onse\0224\n\010provider\030\n \001(\0132\030.integration.v1." +
+      "ProviderR\010provider\022\033\n\tspec_json\030\024 \001(\tR\010s" +
+      "pecJson\0229\n\007history\030\036 \003(\0132\037.integration.v" +
+      "1.ProviderVersionR\007history\"\205\001\n\027AdminPutP" +
+      "roviderRequest\022\037\n\013provider_id\030\n \001(\tR\npro" +
+      "viderId\022\022\n\004name\030\024 \001(\tR\004name\022\030\n\007enabled\030\036" +
+      " \001(\010R\007enabled\022\033\n\tspec_json\030( \001(\tR\010specJs" +
+      "on\"P\n\030AdminPutProviderResponse\0224\n\010provid" +
+      "er\030\n \001(\0132\030.integration.v1.ProviderR\010prov" +
+      "ider\"\230\001\n\tTraceStep\022\022\n\004step\030\n \001(\tR\004step\022\022" +
+      "\n\004host\030\024 \001(\tR\004host\022\026\n\006method\030\036 \001(\tR\006meth" +
+      "od\022\026\n\006status\030( \001(\005R\006status\022\022\n\004note\0302 \001(\t" +
+      "R\004note\022\037\n\013duration_ms\030< \001(\003R\ndurationMs\"" +
+      "\373\001\n\030AdminTestProviderRequest\022\037\n\013provider" +
+      "_id\030\n \001(\tR\nproviderId\022\033\n\tspec_json\030\024 \001(\t" +
+      "R\010specJson\022L\n\006values\030\036 \003(\01324.integration" +
+      ".v1.AdminTestProviderRequest.ValuesEntry" +
+      "R\006values\022\030\n\007dataset\030( \001(\tR\007dataset\0329\n\013Va" +
+      "luesEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001" +
+      "(\tR\005value:\0028\001\"\371\001\n\031AdminTestProviderRespo" +
+      "nse\022\016\n\002ok\030\n \001(\010R\002ok\022!\n\014error_reason\030\024 \001(" +
+      "\tR\013errorReason\022#\n\rerror_message\030\036 \001(\tR\014e" +
+      "rrorMessage\022/\n\005trace\030( \003(\0132\031.integration" +
+      ".v1.TraceStepR\005trace\0220\n\007samples\0302 \003(\0132\026." +
+      "integration.v1.RecordR\007samples\022!\n\014record" +
+      "_count\030< \001(\005R\013recordCount\"7\n\030AdminValida" +
+      "teSpecRequest\022\033\n\tspec_json\030\n \001(\tR\010specJs" +
+      "on\"\306\001\n\031AdminValidateSpecResponse\022\016\n\002ok\030\n" +
+      " \001(\010R\002ok\022\024\n\005error\030\024 \001(\tR\005error\0225\n\006fields" +
+      "\030\036 \003(\0132\035.integration.v1.ProviderFieldR\006f" +
+      "ields\022\032\n\010datasets\030( \003(\tR\010datasets\022\024\n\005kin" +
+      "ds\0302 \003(\tR\005kinds\022\032\n\010category\030< \001(\tR\010categ" +
+      "ory\"a\n\022ListChangesRequest\022\032\n\010consumer\030\n " +
+      "\001(\tR\010consumer\022\031\n\010after_id\030\024 \001(\003R\007afterId" +
+      "\022\024\n\005limit\030\036 \001(\005R\005limit\"\233\001\n\023ListChangesRe" +
+      "sponse\0220\n\007changes\030\n \003(\0132\026.integration.v1" +
+      ".ChangeR\007changes\022(\n\020min_available_id\030\024 \001" +
+      "(\003R\016minAvailableId\022(\n\020max_available_id\030\036" +
+      " \001(\003R\016maxAvailableId\"A\n\021GetRecordsReques" +
+      "t\022\032\n\010consumer\030\n \001(\tR\010consumer\022\020\n\003ids\030\024 \003" +
+      "(\tR\003ids\"F\n\022GetRecordsResponse\0220\n\007records" +
+      "\030\n \003(\0132\026.integration.v1.RecordR\007records2" +
+      "\372\021\n\022IntegrationService\022~\n\rListProviders\022" +
+      "$.integration.v1.ListProvidersRequest\032%." +
+      "integration.v1.ListProvidersResponse\" \322\363" +
+      "\030\034R\032integration:connection:use\022\207\001\n\020Creat" +
+      "eConnection\022\'.integration.v1.CreateConne" +
+      "ctionRequest\032(.integration.v1.CreateConn" +
+      "ectionResponse\" \322\363\030\034R\032integration:connec" +
+      "tion:use\022\207\001\n\020UpdateConnection\022\'.integrat" +
+      "ion.v1.UpdateConnectionRequest\032(.integra" +
+      "tion.v1.UpdateConnectionResponse\" \322\363\030\034R\032" +
+      "integration:connection:use\022\207\001\n\020DeleteCon" +
+      "nection\022\'.integration.v1.DeleteConnectio" +
+      "nRequest\032(.integration.v1.DeleteConnecti" +
+      "onResponse\" \322\363\030\034R\032integration:connection" +
+      ":use\022\204\001\n\017ListConnections\022&.integration.v" +
+      "1.ListConnectionsRequest\032\'.integration.v" +
+      "1.ListConnectionsResponse\" \322\363\030\034R\032integra" +
+      "tion:connection:use\022\201\001\n\016SyncConnection\022%" +
+      ".integration.v1.SyncConnectionRequest\032&." +
+      "integration.v1.SyncConnectionResponse\" \322" +
+      "\363\030\034R\032integration:connection:use\022\207\001\n\020Resu" +
+      "meConnection\022\'.integration.v1.ResumeConn" +
+      "ectionRequest\032(.integration.v1.ResumeCon" +
+      "nectionResponse\" \322\363\030\034R\032integration:conne" +
+      "ction:use\022x\n\013ListRecords\022\".integration.v" +
+      "1.ListRecordsRequest\032#.integration.v1.Li" +
+      "stRecordsResponse\" \322\363\030\034R\032integration:con" +
+      "nection:use\022}\n\014StreamEvents\022#.integratio" +
+      "n.v1.StreamEventsRequest\032$.integration.v" +
+      "1.StreamEventsResponse\" \322\363\030\034R\032integratio" +
+      "n:connection:use0\001\022\215\001\n\022AdminListProvider" +
+      "s\022).integration.v1.AdminListProvidersReq" +
+      "uest\032*.integration.v1.AdminListProviders" +
+      "Response\" \322\363\030\034R\032integration:provider:adm" +
+      "in\022\207\001\n\020AdminGetProvider\022\'.integration.v1" +
+      ".AdminGetProviderRequest\032(.integration.v" +
+      "1.AdminGetProviderResponse\" \322\363\030\034R\032integr" +
+      "ation:provider:admin\022\207\001\n\020AdminPutProvide" +
+      "r\022\'.integration.v1.AdminPutProviderReque" +
+      "st\032(.integration.v1.AdminPutProviderResp" +
+      "onse\" \322\363\030\034R\032integration:provider:admin\022\212" +
+      "\001\n\021AdminTestProvider\022(.integration.v1.Ad" +
+      "minTestProviderRequest\032).integration.v1." +
+      "AdminTestProviderResponse\" \322\363\030\034R\032integra" +
+      "tion:provider:admin\022\212\001\n\021AdminValidateSpe" +
+      "c\022(.integration.v1.AdminValidateSpecRequ" +
+      "est\032).integration.v1.AdminValidateSpecRe" +
+      "sponse\" \322\363\030\034R\032integration:provider:admin" +
+      "\022u\n\013ListChanges\022\".integration.v1.ListCha" +
+      "ngesRequest\032#.integration.v1.ListChanges" +
+      "Response\"\035\322\363\030\031R\027integration:record:read\022" +
+      "r\n\nGetRecords\022!.integration.v1.GetRecord" +
+      "sRequest\032\".integration.v1.GetRecordsResp" +
+      "onse\"\035\322\363\030\031R\027integration:record:read\022\216\001\n\022" +
+      "ResetWorkspaceData\022).integration.v1.Rese" +
+      "tWorkspaceDataRequest\032*.integration.v1.R" +
+      "esetWorkspaceDataResponse\"!\322\363\030\035R\033integra" +
+      "tion:workspace:resetB9Z7github.com/hupon" +
+      "x/protogen/integration/v1;integrationv1b" +
+      "\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -40680,7 +40779,7 @@ java.lang.String defaultValue) {
     internal_static_integration_v1_ResetWorkspaceDataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_integration_v1_ResetWorkspaceDataRequest_descriptor,
-        new java.lang.String[] { "WorkspaceId", });
+        new java.lang.String[] { "WorkspaceId", "Remove", });
     internal_static_integration_v1_ResetWorkspaceDataResponse_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_integration_v1_ResetWorkspaceDataResponse_fieldAccessorTable = new

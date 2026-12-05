@@ -3540,6 +3540,10 @@ pub struct TransactionEvent {
 pub struct ResetWorkspaceDataRequest {
     #[prost(string, tag="10")]
     pub workspace_id: ::prost::alloc::string::String,
+    /// true: the workspace is being deleted, so nothing is recreated (settings included) and the call removes every row
+    /// the service keeps for it. Same permission, still idempotent.
+    #[prost(bool, tag="20")]
+    pub remove: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]

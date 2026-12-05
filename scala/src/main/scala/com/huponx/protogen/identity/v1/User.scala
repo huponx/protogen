@@ -11,6 +11,8 @@ package com.huponx.protogen.identity.v1
   *   The picture as a data URI ("data:image/webp;base64,..."). Only GetUser fills it, lists do not.
   * @param lastLoginAt
   *   Unix seconds of the last completed sign in; 0 when the user never signed in (or did before this was tracked).
+  * @param deleted
+  *   The account was deleted (soft); email and name are anonymized.
   */
 @SerialVersionUID(0L)
 final case class User(
@@ -28,6 +30,8 @@ final case class User(
     hasAvatar: _root_.scala.Boolean = false,
     avatar: _root_.scala.Predef.String = "",
     lastLoginAt: _root_.scala.Long = 0L,
+    emailVerified: _root_.scala.Boolean = false,
+    deleted: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[User] {
     @transient
@@ -129,6 +133,20 @@ final case class User(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(130, __value)
         }
       };
+      
+      {
+        val __value = emailVerified
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(150, __value)
+        }
+      };
+      
+      {
+        val __value = deleted
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(160, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -224,6 +242,18 @@ final case class User(
           _output__.writeString(140, __v)
         }
       };
+      {
+        val __v = emailVerified
+        if (__v != false) {
+          _output__.writeBool(150, __v)
+        }
+      };
+      {
+        val __v = deleted
+        if (__v != false) {
+          _output__.writeBool(160, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): User = copy(id = __v)
@@ -243,6 +273,8 @@ final case class User(
     def withHasAvatar(__v: _root_.scala.Boolean): User = copy(hasAvatar = __v)
     def withAvatar(__v: _root_.scala.Predef.String): User = copy(avatar = __v)
     def withLastLoginAt(__v: _root_.scala.Long): User = copy(lastLoginAt = __v)
+    def withEmailVerified(__v: _root_.scala.Boolean): User = copy(emailVerified = __v)
+    def withDeleted(__v: _root_.scala.Boolean): User = copy(deleted = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -300,6 +332,14 @@ final case class User(
           val __t = lastLoginAt
           if (__t != 0L) __t else null
         }
+        case 150 => {
+          val __t = emailVerified
+          if (__t != false) __t else null
+        }
+        case 160 => {
+          val __t = deleted
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -319,6 +359,8 @@ final case class User(
         case 110 => _root_.scalapb.descriptors.PBoolean(hasAvatar)
         case 120 => _root_.scalapb.descriptors.PString(avatar)
         case 130 => _root_.scalapb.descriptors.PLong(lastLoginAt)
+        case 150 => _root_.scalapb.descriptors.PBoolean(emailVerified)
+        case 160 => _root_.scalapb.descriptors.PBoolean(deleted)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -343,6 +385,8 @@ object User extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.identi
     var __hasAvatar: _root_.scala.Boolean = false
     var __avatar: _root_.scala.Predef.String = ""
     var __lastLoginAt: _root_.scala.Long = 0L
+    var __emailVerified: _root_.scala.Boolean = false
+    var __deleted: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -377,6 +421,10 @@ object User extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.identi
           __avatar = _input__.readStringRequireUtf8()
         case 1040 =>
           __lastLoginAt = _input__.readInt64()
+        case 1200 =>
+          __emailVerified = _input__.readBool()
+        case 1280 =>
+          __deleted = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -399,6 +447,8 @@ object User extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.identi
         hasAvatar = __hasAvatar,
         avatar = __avatar,
         lastLoginAt = __lastLoginAt,
+        emailVerified = __emailVerified,
+        deleted = __deleted,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -419,7 +469,9 @@ object User extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.identi
         theme = __fieldsMap.get(scalaDescriptor.findFieldByNumber(140).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         hasAvatar = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         avatar = __fieldsMap.get(scalaDescriptor.findFieldByNumber(120).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        lastLoginAt = __fieldsMap.get(scalaDescriptor.findFieldByNumber(130).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        lastLoginAt = __fieldsMap.get(scalaDescriptor.findFieldByNumber(130).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        emailVerified = __fieldsMap.get(scalaDescriptor.findFieldByNumber(150).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
+        deleted = __fieldsMap.get(scalaDescriptor.findFieldByNumber(160).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -446,7 +498,9 @@ object User extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.identi
     theme = "",
     hasAvatar = false,
     avatar = "",
-    lastLoginAt = 0L
+    lastLoginAt = 0L,
+    emailVerified = false,
+    deleted = false
   )
   implicit class UserLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.identity.v1.User]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.identity.v1.User](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -463,6 +517,8 @@ object User extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.identi
     def hasAvatar: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.hasAvatar)((c_, f_) => c_.copy(hasAvatar = f_))
     def avatar: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.avatar)((c_, f_) => c_.copy(avatar = f_))
     def lastLoginAt: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.lastLoginAt)((c_, f_) => c_.copy(lastLoginAt = f_))
+    def emailVerified: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.emailVerified)((c_, f_) => c_.copy(emailVerified = f_))
+    def deleted: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.deleted)((c_, f_) => c_.copy(deleted = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val EMAIL_FIELD_NUMBER = 20
@@ -478,6 +534,8 @@ object User extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.identi
   final val HAS_AVATAR_FIELD_NUMBER = 110
   final val AVATAR_FIELD_NUMBER = 120
   final val LAST_LOGIN_AT_FIELD_NUMBER = 130
+  final val EMAIL_VERIFIED_FIELD_NUMBER = 150
+  final val DELETED_FIELD_NUMBER = 160
   def of(
     id: _root_.scala.Predef.String,
     email: _root_.scala.Predef.String,
@@ -492,7 +550,9 @@ object User extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.identi
     theme: _root_.scala.Predef.String,
     hasAvatar: _root_.scala.Boolean,
     avatar: _root_.scala.Predef.String,
-    lastLoginAt: _root_.scala.Long
+    lastLoginAt: _root_.scala.Long,
+    emailVerified: _root_.scala.Boolean,
+    deleted: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.identity.v1.User = _root_.com.huponx.protogen.identity.v1.User(
     id,
     email,
@@ -507,7 +567,9 @@ object User extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.identi
     theme,
     hasAvatar,
     avatar,
-    lastLoginAt
+    lastLoginAt,
+    emailVerified,
+    deleted
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[identity.v1.User])
 }

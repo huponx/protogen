@@ -23,6 +23,10 @@ const (
 	IdentityService_CheckPermission_FullMethodName           = "/identity.v1.IdentityService/CheckPermission"
 	IdentityService_RevokeToken_FullMethodName               = "/identity.v1.IdentityService/RevokeToken"
 	IdentityService_GetUser_FullMethodName                   = "/identity.v1.IdentityService/GetUser"
+	IdentityService_GetUsers_FullMethodName                  = "/identity.v1.IdentityService/GetUsers"
+	IdentityService_ListDeletedUsers_FullMethodName          = "/identity.v1.IdentityService/ListDeletedUsers"
+	IdentityService_MarkUserPurged_FullMethodName            = "/identity.v1.IdentityService/MarkUserPurged"
+	IdentityService_FinishUserDelete_FullMethodName          = "/identity.v1.IdentityService/FinishUserDelete"
 	IdentityService_ListUsers_FullMethodName                 = "/identity.v1.IdentityService/ListUsers"
 	IdentityService_CreateUser_FullMethodName                = "/identity.v1.IdentityService/CreateUser"
 	IdentityService_SetUserDisabled_FullMethodName           = "/identity.v1.IdentityService/SetUserDisabled"
@@ -99,6 +103,18 @@ type IdentityServiceClient interface {
 	RevokeToken(ctx context.Context, in *RevokeTokenRequest, opts ...grpc.CallOption) (*RevokeTokenResponse, error)
 	// Users. Permission: identity:user:read for Get and List, identity:user:write for the others.
 	GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*GetUserResponse, error)
+	// GetUsers returns the users with the given ids (at most 200), for services that join their rows with users. Unknown
+	// ids are left out. Deleted users are returned with deleted = true. Permission: identity:user:read.
+	GetUsers(ctx context.Context, in *GetUsersRequest, opts ...grpc.CallOption) (*GetUsersResponse, error)
+	// ListDeletedUsers lists the deleted accounts whose data is not yet purged (purged = false), oldest first, after the
+	// given id: the work list of every service that keeps data per user. Internal. Permission: identity:user:purge.
+	ListDeletedUsers(ctx context.Context, in *ListDeletedUsersRequest, opts ...grpc.CallOption) (*ListDeletedUsersResponse, error)
+	// MarkUserPurged records that the calling service holds nothing of the deleted user any more. Internal. Idempotent.
+	// Permission: identity:user:purge.
+	MarkUserPurged(ctx context.Context, in *MarkUserPurgedRequest, opts ...grpc.CallOption) (*MarkUserPurgedResponse, error)
+	// FinishUserDelete deletes the row of a deleted user once every service marked the data purged and the grace period
+	// has passed; false when not yet. Internal. Permission: identity:user:purge.
+	FinishUserDelete(ctx context.Context, in *FinishUserDeleteRequest, opts ...grpc.CallOption) (*FinishUserDeleteResponse, error)
 	ListUsers(ctx context.Context, in *ListUsersRequest, opts ...grpc.CallOption) (*ListUsersResponse, error)
 	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*CreateUserResponse, error)
 	SetUserDisabled(ctx context.Context, in *SetUserDisabledRequest, opts ...grpc.CallOption) (*SetUserDisabledResponse, error)
@@ -253,6 +269,46 @@ func (c *identityServiceClient) GetUser(ctx context.Context, in *GetUserRequest,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetUserResponse)
 	err := c.cc.Invoke(ctx, IdentityService_GetUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *identityServiceClient) GetUsers(ctx context.Context, in *GetUsersRequest, opts ...grpc.CallOption) (*GetUsersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUsersResponse)
+	err := c.cc.Invoke(ctx, IdentityService_GetUsers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *identityServiceClient) ListDeletedUsers(ctx context.Context, in *ListDeletedUsersRequest, opts ...grpc.CallOption) (*ListDeletedUsersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDeletedUsersResponse)
+	err := c.cc.Invoke(ctx, IdentityService_ListDeletedUsers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *identityServiceClient) MarkUserPurged(ctx context.Context, in *MarkUserPurgedRequest, opts ...grpc.CallOption) (*MarkUserPurgedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MarkUserPurgedResponse)
+	err := c.cc.Invoke(ctx, IdentityService_MarkUserPurged_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *identityServiceClient) FinishUserDelete(ctx context.Context, in *FinishUserDeleteRequest, opts ...grpc.CallOption) (*FinishUserDeleteResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FinishUserDeleteResponse)
+	err := c.cc.Invoke(ctx, IdentityService_FinishUserDelete_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -855,6 +911,18 @@ type IdentityServiceServer interface {
 	RevokeToken(context.Context, *RevokeTokenRequest) (*RevokeTokenResponse, error)
 	// Users. Permission: identity:user:read for Get and List, identity:user:write for the others.
 	GetUser(context.Context, *GetUserRequest) (*GetUserResponse, error)
+	// GetUsers returns the users with the given ids (at most 200), for services that join their rows with users. Unknown
+	// ids are left out. Deleted users are returned with deleted = true. Permission: identity:user:read.
+	GetUsers(context.Context, *GetUsersRequest) (*GetUsersResponse, error)
+	// ListDeletedUsers lists the deleted accounts whose data is not yet purged (purged = false), oldest first, after the
+	// given id: the work list of every service that keeps data per user. Internal. Permission: identity:user:purge.
+	ListDeletedUsers(context.Context, *ListDeletedUsersRequest) (*ListDeletedUsersResponse, error)
+	// MarkUserPurged records that the calling service holds nothing of the deleted user any more. Internal. Idempotent.
+	// Permission: identity:user:purge.
+	MarkUserPurged(context.Context, *MarkUserPurgedRequest) (*MarkUserPurgedResponse, error)
+	// FinishUserDelete deletes the row of a deleted user once every service marked the data purged and the grace period
+	// has passed; false when not yet. Internal. Permission: identity:user:purge.
+	FinishUserDelete(context.Context, *FinishUserDeleteRequest) (*FinishUserDeleteResponse, error)
 	ListUsers(context.Context, *ListUsersRequest) (*ListUsersResponse, error)
 	CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error)
 	SetUserDisabled(context.Context, *SetUserDisabledRequest) (*SetUserDisabledResponse, error)
@@ -986,6 +1054,18 @@ func (UnimplementedIdentityServiceServer) RevokeToken(context.Context, *RevokeTo
 }
 func (UnimplementedIdentityServiceServer) GetUser(context.Context, *GetUserRequest) (*GetUserResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUser not implemented")
+}
+func (UnimplementedIdentityServiceServer) GetUsers(context.Context, *GetUsersRequest) (*GetUsersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUsers not implemented")
+}
+func (UnimplementedIdentityServiceServer) ListDeletedUsers(context.Context, *ListDeletedUsersRequest) (*ListDeletedUsersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListDeletedUsers not implemented")
+}
+func (UnimplementedIdentityServiceServer) MarkUserPurged(context.Context, *MarkUserPurgedRequest) (*MarkUserPurgedResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MarkUserPurged not implemented")
+}
+func (UnimplementedIdentityServiceServer) FinishUserDelete(context.Context, *FinishUserDeleteRequest) (*FinishUserDeleteResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FinishUserDelete not implemented")
 }
 func (UnimplementedIdentityServiceServer) ListUsers(context.Context, *ListUsersRequest) (*ListUsersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListUsers not implemented")
@@ -1250,6 +1330,78 @@ func _IdentityService_GetUser_Handler(srv interface{}, ctx context.Context, dec 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IdentityServiceServer).GetUser(ctx, req.(*GetUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IdentityService_GetUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUsersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IdentityServiceServer).GetUsers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IdentityService_GetUsers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IdentityServiceServer).GetUsers(ctx, req.(*GetUsersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IdentityService_ListDeletedUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDeletedUsersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IdentityServiceServer).ListDeletedUsers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IdentityService_ListDeletedUsers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IdentityServiceServer).ListDeletedUsers(ctx, req.(*ListDeletedUsersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IdentityService_MarkUserPurged_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MarkUserPurgedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IdentityServiceServer).MarkUserPurged(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IdentityService_MarkUserPurged_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IdentityServiceServer).MarkUserPurged(ctx, req.(*MarkUserPurgedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IdentityService_FinishUserDelete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FinishUserDeleteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IdentityServiceServer).FinishUserDelete(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IdentityService_FinishUserDelete_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IdentityServiceServer).FinishUserDelete(ctx, req.(*FinishUserDeleteRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2320,6 +2472,22 @@ var IdentityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetUser",
 			Handler:    _IdentityService_GetUser_Handler,
+		},
+		{
+			MethodName: "GetUsers",
+			Handler:    _IdentityService_GetUsers_Handler,
+		},
+		{
+			MethodName: "ListDeletedUsers",
+			Handler:    _IdentityService_ListDeletedUsers_Handler,
+		},
+		{
+			MethodName: "MarkUserPurged",
+			Handler:    _IdentityService_MarkUserPurged_Handler,
+		},
+		{
+			MethodName: "FinishUserDelete",
+			Handler:    _IdentityService_FinishUserDelete_Handler,
 		},
 		{
 			MethodName: "ListUsers",
