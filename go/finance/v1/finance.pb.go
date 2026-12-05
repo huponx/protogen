@@ -12155,6 +12155,13 @@ type GetDashboardResponse struct {
 	OverdueInstallments int32 `protobuf:"varint,250,opt,name=overdue_installments,json=overdueInstallments,proto3" json:"overdue_installments,omitempty"`
 	// The next payment of every card the caller can see with a payment due day and a regular balance, soonest first (up to 10).
 	UpcomingCards []*CardDue `protobuf:"bytes,260,rep,name=upcoming_cards,json=upcomingCards,proto3" json:"upcoming_cards,omitempty"`
+	// How many there are in all behind each of the three lists above (which stop at 10), for a "+N more" line.
+	UpcomingDebtsTotal        int32 `protobuf:"varint,270,opt,name=upcoming_debts_total,json=upcomingDebtsTotal,proto3" json:"upcoming_debts_total,omitempty"`
+	UpcomingInstallmentsTotal int32 `protobuf:"varint,280,opt,name=upcoming_installments_total,json=upcomingInstallmentsTotal,proto3" json:"upcoming_installments_total,omitempty"`
+	UpcomingCardsTotal        int32 `protobuf:"varint,290,opt,name=upcoming_cards_total,json=upcomingCardsTotal,proto3" json:"upcoming_cards_total,omitempty"`
+	// What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+	// cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+	DueThisMonth  []*MonthDue `protobuf:"bytes,300,rep,name=due_this_month,json=dueThisMonth,proto3" json:"due_this_month,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -12371,6 +12378,102 @@ func (x *GetDashboardResponse) GetUpcomingCards() []*CardDue {
 	return nil
 }
 
+func (x *GetDashboardResponse) GetUpcomingDebtsTotal() int32 {
+	if x != nil {
+		return x.UpcomingDebtsTotal
+	}
+	return 0
+}
+
+func (x *GetDashboardResponse) GetUpcomingInstallmentsTotal() int32 {
+	if x != nil {
+		return x.UpcomingInstallmentsTotal
+	}
+	return 0
+}
+
+func (x *GetDashboardResponse) GetUpcomingCardsTotal() int32 {
+	if x != nil {
+		return x.UpcomingCardsTotal
+	}
+	return 0
+}
+
+func (x *GetDashboardResponse) GetDueThisMonth() []*MonthDue {
+	if x != nil {
+		return x.DueThisMonth
+	}
+	return nil
+}
+
+type MonthDue struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Currency          string                 `protobuf:"bytes,10,opt,name=currency,proto3" json:"currency,omitempty"`
+	CardsMinor        int64                  `protobuf:"varint,20,opt,name=cards_minor,json=cardsMinor,proto3" json:"cards_minor,omitempty"`
+	InstallmentsMinor int64                  `protobuf:"varint,30,opt,name=installments_minor,json=installmentsMinor,proto3" json:"installments_minor,omitempty"`
+	DebtsMinor        int64                  `protobuf:"varint,40,opt,name=debts_minor,json=debtsMinor,proto3" json:"debts_minor,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *MonthDue) Reset() {
+	*x = MonthDue{}
+	mi := &file_finance_v1_finance_proto_msgTypes[153]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MonthDue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MonthDue) ProtoMessage() {}
+
+func (x *MonthDue) ProtoReflect() protoreflect.Message {
+	mi := &file_finance_v1_finance_proto_msgTypes[153]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MonthDue.ProtoReflect.Descriptor instead.
+func (*MonthDue) Descriptor() ([]byte, []int) {
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{153}
+}
+
+func (x *MonthDue) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *MonthDue) GetCardsMinor() int64 {
+	if x != nil {
+		return x.CardsMinor
+	}
+	return 0
+}
+
+func (x *MonthDue) GetInstallmentsMinor() int64 {
+	if x != nil {
+		return x.InstallmentsMinor
+	}
+	return 0
+}
+
+func (x *MonthDue) GetDebtsMinor() int64 {
+	if x != nil {
+		return x.DebtsMinor
+	}
+	return 0
+}
+
 type MonthPoint struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Month            string                 `protobuf:"bytes,10,opt,name=month,proto3" json:"month,omitempty"`
@@ -12384,7 +12487,7 @@ type MonthPoint struct {
 
 func (x *MonthPoint) Reset() {
 	*x = MonthPoint{}
-	mi := &file_finance_v1_finance_proto_msgTypes[153]
+	mi := &file_finance_v1_finance_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12396,7 +12499,7 @@ func (x *MonthPoint) String() string {
 func (*MonthPoint) ProtoMessage() {}
 
 func (x *MonthPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[153]
+	mi := &file_finance_v1_finance_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12409,7 +12512,7 @@ func (x *MonthPoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonthPoint.ProtoReflect.Descriptor instead.
 func (*MonthPoint) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{153}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *MonthPoint) GetMonth() string {
@@ -12460,7 +12563,7 @@ type AccountFlow struct {
 
 func (x *AccountFlow) Reset() {
 	*x = AccountFlow{}
-	mi := &file_finance_v1_finance_proto_msgTypes[154]
+	mi := &file_finance_v1_finance_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12472,7 +12575,7 @@ func (x *AccountFlow) String() string {
 func (*AccountFlow) ProtoMessage() {}
 
 func (x *AccountFlow) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[154]
+	mi := &file_finance_v1_finance_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12485,7 +12588,7 @@ func (x *AccountFlow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccountFlow.ProtoReflect.Descriptor instead.
 func (*AccountFlow) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{154}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *AccountFlow) GetAccountId() string {
@@ -12533,7 +12636,7 @@ type CategoryTrend struct {
 
 func (x *CategoryTrend) Reset() {
 	*x = CategoryTrend{}
-	mi := &file_finance_v1_finance_proto_msgTypes[155]
+	mi := &file_finance_v1_finance_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12545,7 +12648,7 @@ func (x *CategoryTrend) String() string {
 func (*CategoryTrend) ProtoMessage() {}
 
 func (x *CategoryTrend) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[155]
+	mi := &file_finance_v1_finance_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12558,7 +12661,7 @@ func (x *CategoryTrend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryTrend.ProtoReflect.Descriptor instead.
 func (*CategoryTrend) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{155}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *CategoryTrend) GetCategoryId() string {
@@ -12589,7 +12692,7 @@ type GetReportRequest struct {
 
 func (x *GetReportRequest) Reset() {
 	*x = GetReportRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[156]
+	mi := &file_finance_v1_finance_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12601,7 +12704,7 @@ func (x *GetReportRequest) String() string {
 func (*GetReportRequest) ProtoMessage() {}
 
 func (x *GetReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[156]
+	mi := &file_finance_v1_finance_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12614,7 +12717,7 @@ func (x *GetReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReportRequest.ProtoReflect.Descriptor instead.
 func (*GetReportRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{156}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *GetReportRequest) GetWorkspaceId() string {
@@ -12668,7 +12771,7 @@ type GetReportResponse struct {
 
 func (x *GetReportResponse) Reset() {
 	*x = GetReportResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[157]
+	mi := &file_finance_v1_finance_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12680,7 +12783,7 @@ func (x *GetReportResponse) String() string {
 func (*GetReportResponse) ProtoMessage() {}
 
 func (x *GetReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[157]
+	mi := &file_finance_v1_finance_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12693,7 +12796,7 @@ func (x *GetReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReportResponse.ProtoReflect.Descriptor instead.
 func (*GetReportResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{157}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *GetReportResponse) GetCurrency() string {
@@ -12810,7 +12913,7 @@ type NotificationSettings struct {
 
 func (x *NotificationSettings) Reset() {
 	*x = NotificationSettings{}
-	mi := &file_finance_v1_finance_proto_msgTypes[158]
+	mi := &file_finance_v1_finance_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12822,7 +12925,7 @@ func (x *NotificationSettings) String() string {
 func (*NotificationSettings) ProtoMessage() {}
 
 func (x *NotificationSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[158]
+	mi := &file_finance_v1_finance_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12835,7 +12938,7 @@ func (x *NotificationSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotificationSettings.ProtoReflect.Descriptor instead.
 func (*NotificationSettings) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{158}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *NotificationSettings) GetBudget() bool {
@@ -12901,7 +13004,7 @@ type Settings struct {
 
 func (x *Settings) Reset() {
 	*x = Settings{}
-	mi := &file_finance_v1_finance_proto_msgTypes[159]
+	mi := &file_finance_v1_finance_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12913,7 +13016,7 @@ func (x *Settings) String() string {
 func (*Settings) ProtoMessage() {}
 
 func (x *Settings) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[159]
+	mi := &file_finance_v1_finance_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12926,7 +13029,7 @@ func (x *Settings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Settings.ProtoReflect.Descriptor instead.
 func (*Settings) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{159}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *Settings) GetCurrency() string {
@@ -12966,7 +13069,7 @@ type GetSettingsRequest struct {
 
 func (x *GetSettingsRequest) Reset() {
 	*x = GetSettingsRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[160]
+	mi := &file_finance_v1_finance_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12978,7 +13081,7 @@ func (x *GetSettingsRequest) String() string {
 func (*GetSettingsRequest) ProtoMessage() {}
 
 func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[160]
+	mi := &file_finance_v1_finance_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12991,7 +13094,7 @@ func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{160}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *GetSettingsRequest) GetWorkspaceId() string {
@@ -13010,7 +13113,7 @@ type GetSettingsResponse struct {
 
 func (x *GetSettingsResponse) Reset() {
 	*x = GetSettingsResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[161]
+	mi := &file_finance_v1_finance_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13022,7 +13125,7 @@ func (x *GetSettingsResponse) String() string {
 func (*GetSettingsResponse) ProtoMessage() {}
 
 func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[161]
+	mi := &file_finance_v1_finance_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13035,7 +13138,7 @@ func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{161}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *GetSettingsResponse) GetSettings() *Settings {
@@ -13058,7 +13161,7 @@ type UpdateSettingsRequest struct {
 
 func (x *UpdateSettingsRequest) Reset() {
 	*x = UpdateSettingsRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[162]
+	mi := &file_finance_v1_finance_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13070,7 +13173,7 @@ func (x *UpdateSettingsRequest) String() string {
 func (*UpdateSettingsRequest) ProtoMessage() {}
 
 func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[162]
+	mi := &file_finance_v1_finance_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13083,7 +13186,7 @@ func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{162}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *UpdateSettingsRequest) GetWorkspaceId() string {
@@ -13130,7 +13233,7 @@ type UpdateSettingsResponse struct {
 
 func (x *UpdateSettingsResponse) Reset() {
 	*x = UpdateSettingsResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[163]
+	mi := &file_finance_v1_finance_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13142,7 +13245,7 @@ func (x *UpdateSettingsResponse) String() string {
 func (*UpdateSettingsResponse) ProtoMessage() {}
 
 func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[163]
+	mi := &file_finance_v1_finance_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13155,7 +13258,7 @@ func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{163}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *UpdateSettingsResponse) GetSettings() *Settings {
@@ -13174,7 +13277,7 @@ type StreamEventsRequest struct {
 
 func (x *StreamEventsRequest) Reset() {
 	*x = StreamEventsRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[164]
+	mi := &file_finance_v1_finance_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13186,7 +13289,7 @@ func (x *StreamEventsRequest) String() string {
 func (*StreamEventsRequest) ProtoMessage() {}
 
 func (x *StreamEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[164]
+	mi := &file_finance_v1_finance_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13199,7 +13302,7 @@ func (x *StreamEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamEventsRequest.ProtoReflect.Descriptor instead.
 func (*StreamEventsRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{164}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *StreamEventsRequest) GetWorkspaceId() string {
@@ -13222,7 +13325,7 @@ type StreamEventsResponse struct {
 
 func (x *StreamEventsResponse) Reset() {
 	*x = StreamEventsResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[165]
+	mi := &file_finance_v1_finance_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13234,7 +13337,7 @@ func (x *StreamEventsResponse) String() string {
 func (*StreamEventsResponse) ProtoMessage() {}
 
 func (x *StreamEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[165]
+	mi := &file_finance_v1_finance_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13247,7 +13350,7 @@ func (x *StreamEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamEventsResponse.ProtoReflect.Descriptor instead.
 func (*StreamEventsResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{165}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *StreamEventsResponse) GetReady() bool {
@@ -13284,7 +13387,7 @@ type SavingsAllocation struct {
 
 func (x *SavingsAllocation) Reset() {
 	*x = SavingsAllocation{}
-	mi := &file_finance_v1_finance_proto_msgTypes[166]
+	mi := &file_finance_v1_finance_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13296,7 +13399,7 @@ func (x *SavingsAllocation) String() string {
 func (*SavingsAllocation) ProtoMessage() {}
 
 func (x *SavingsAllocation) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[166]
+	mi := &file_finance_v1_finance_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13309,7 +13412,7 @@ func (x *SavingsAllocation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavingsAllocation.ProtoReflect.Descriptor instead.
 func (*SavingsAllocation) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{166}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *SavingsAllocation) GetAccountId() string {
@@ -13376,7 +13479,7 @@ type SavingsGoal struct {
 
 func (x *SavingsGoal) Reset() {
 	*x = SavingsGoal{}
-	mi := &file_finance_v1_finance_proto_msgTypes[167]
+	mi := &file_finance_v1_finance_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13388,7 +13491,7 @@ func (x *SavingsGoal) String() string {
 func (*SavingsGoal) ProtoMessage() {}
 
 func (x *SavingsGoal) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[167]
+	mi := &file_finance_v1_finance_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13401,7 +13504,7 @@ func (x *SavingsGoal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavingsGoal.ProtoReflect.Descriptor instead.
 func (*SavingsGoal) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{167}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *SavingsGoal) GetId() string {
@@ -13611,7 +13714,7 @@ type SavingsEntry struct {
 
 func (x *SavingsEntry) Reset() {
 	*x = SavingsEntry{}
-	mi := &file_finance_v1_finance_proto_msgTypes[168]
+	mi := &file_finance_v1_finance_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13623,7 +13726,7 @@ func (x *SavingsEntry) String() string {
 func (*SavingsEntry) ProtoMessage() {}
 
 func (x *SavingsEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[168]
+	mi := &file_finance_v1_finance_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13636,7 +13739,7 @@ func (x *SavingsEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavingsEntry.ProtoReflect.Descriptor instead.
 func (*SavingsEntry) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{168}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *SavingsEntry) GetId() string {
@@ -13752,7 +13855,7 @@ type SavingsUseInput struct {
 
 func (x *SavingsUseInput) Reset() {
 	*x = SavingsUseInput{}
-	mi := &file_finance_v1_finance_proto_msgTypes[169]
+	mi := &file_finance_v1_finance_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13764,7 +13867,7 @@ func (x *SavingsUseInput) String() string {
 func (*SavingsUseInput) ProtoMessage() {}
 
 func (x *SavingsUseInput) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[169]
+	mi := &file_finance_v1_finance_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13777,7 +13880,7 @@ func (x *SavingsUseInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavingsUseInput.ProtoReflect.Descriptor instead.
 func (*SavingsUseInput) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{169}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *SavingsUseInput) GetGoalId() string {
@@ -13820,7 +13923,7 @@ type SavingsUse struct {
 
 func (x *SavingsUse) Reset() {
 	*x = SavingsUse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[170]
+	mi := &file_finance_v1_finance_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13832,7 +13935,7 @@ func (x *SavingsUse) String() string {
 func (*SavingsUse) ProtoMessage() {}
 
 func (x *SavingsUse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[170]
+	mi := &file_finance_v1_finance_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13845,7 +13948,7 @@ func (x *SavingsUse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavingsUse.ProtoReflect.Descriptor instead.
 func (*SavingsUse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{170}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *SavingsUse) GetGoalId() string {
@@ -13884,7 +13987,7 @@ type SavingsMonth struct {
 
 func (x *SavingsMonth) Reset() {
 	*x = SavingsMonth{}
-	mi := &file_finance_v1_finance_proto_msgTypes[171]
+	mi := &file_finance_v1_finance_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13896,7 +13999,7 @@ func (x *SavingsMonth) String() string {
 func (*SavingsMonth) ProtoMessage() {}
 
 func (x *SavingsMonth) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[171]
+	mi := &file_finance_v1_finance_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13909,7 +14012,7 @@ func (x *SavingsMonth) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavingsMonth.ProtoReflect.Descriptor instead.
 func (*SavingsMonth) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{171}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *SavingsMonth) GetMonth() string {
@@ -13966,7 +14069,7 @@ type SavingsReport struct {
 
 func (x *SavingsReport) Reset() {
 	*x = SavingsReport{}
-	mi := &file_finance_v1_finance_proto_msgTypes[172]
+	mi := &file_finance_v1_finance_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13978,7 +14081,7 @@ func (x *SavingsReport) String() string {
 func (*SavingsReport) ProtoMessage() {}
 
 func (x *SavingsReport) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[172]
+	mi := &file_finance_v1_finance_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13991,7 +14094,7 @@ func (x *SavingsReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavingsReport.ProtoReflect.Descriptor instead.
 func (*SavingsReport) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{172}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *SavingsReport) GetCurrency() string {
@@ -14081,7 +14184,7 @@ type ListSavingsGoalsRequest struct {
 
 func (x *ListSavingsGoalsRequest) Reset() {
 	*x = ListSavingsGoalsRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[173]
+	mi := &file_finance_v1_finance_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14093,7 +14196,7 @@ func (x *ListSavingsGoalsRequest) String() string {
 func (*ListSavingsGoalsRequest) ProtoMessage() {}
 
 func (x *ListSavingsGoalsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[173]
+	mi := &file_finance_v1_finance_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14106,7 +14209,7 @@ func (x *ListSavingsGoalsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSavingsGoalsRequest.ProtoReflect.Descriptor instead.
 func (*ListSavingsGoalsRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{173}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *ListSavingsGoalsRequest) GetWorkspaceId() string {
@@ -14169,7 +14272,7 @@ type ListSavingsGoalsResponse struct {
 
 func (x *ListSavingsGoalsResponse) Reset() {
 	*x = ListSavingsGoalsResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[174]
+	mi := &file_finance_v1_finance_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14181,7 +14284,7 @@ func (x *ListSavingsGoalsResponse) String() string {
 func (*ListSavingsGoalsResponse) ProtoMessage() {}
 
 func (x *ListSavingsGoalsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[174]
+	mi := &file_finance_v1_finance_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14194,7 +14297,7 @@ func (x *ListSavingsGoalsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSavingsGoalsResponse.ProtoReflect.Descriptor instead.
 func (*ListSavingsGoalsResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{174}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *ListSavingsGoalsResponse) GetGoals() []*SavingsGoal {
@@ -14256,7 +14359,7 @@ type GetSavingsGoalRequest struct {
 
 func (x *GetSavingsGoalRequest) Reset() {
 	*x = GetSavingsGoalRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[175]
+	mi := &file_finance_v1_finance_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14268,7 +14371,7 @@ func (x *GetSavingsGoalRequest) String() string {
 func (*GetSavingsGoalRequest) ProtoMessage() {}
 
 func (x *GetSavingsGoalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[175]
+	mi := &file_finance_v1_finance_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14281,7 +14384,7 @@ func (x *GetSavingsGoalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSavingsGoalRequest.ProtoReflect.Descriptor instead.
 func (*GetSavingsGoalRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{175}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *GetSavingsGoalRequest) GetWorkspaceId() string {
@@ -14307,7 +14410,7 @@ type GetSavingsGoalResponse struct {
 
 func (x *GetSavingsGoalResponse) Reset() {
 	*x = GetSavingsGoalResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[176]
+	mi := &file_finance_v1_finance_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14319,7 +14422,7 @@ func (x *GetSavingsGoalResponse) String() string {
 func (*GetSavingsGoalResponse) ProtoMessage() {}
 
 func (x *GetSavingsGoalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[176]
+	mi := &file_finance_v1_finance_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14332,7 +14435,7 @@ func (x *GetSavingsGoalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSavingsGoalResponse.ProtoReflect.Descriptor instead.
 func (*GetSavingsGoalResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{176}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *GetSavingsGoalResponse) GetGoal() *SavingsGoal {
@@ -14365,7 +14468,7 @@ type CreateSavingsGoalRequest struct {
 
 func (x *CreateSavingsGoalRequest) Reset() {
 	*x = CreateSavingsGoalRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[177]
+	mi := &file_finance_v1_finance_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14377,7 +14480,7 @@ func (x *CreateSavingsGoalRequest) String() string {
 func (*CreateSavingsGoalRequest) ProtoMessage() {}
 
 func (x *CreateSavingsGoalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[177]
+	mi := &file_finance_v1_finance_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14390,7 +14493,7 @@ func (x *CreateSavingsGoalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSavingsGoalRequest.ProtoReflect.Descriptor instead.
 func (*CreateSavingsGoalRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{177}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *CreateSavingsGoalRequest) GetWorkspaceId() string {
@@ -14487,7 +14590,7 @@ type CreateSavingsGoalResponse struct {
 
 func (x *CreateSavingsGoalResponse) Reset() {
 	*x = CreateSavingsGoalResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[178]
+	mi := &file_finance_v1_finance_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14499,7 +14602,7 @@ func (x *CreateSavingsGoalResponse) String() string {
 func (*CreateSavingsGoalResponse) ProtoMessage() {}
 
 func (x *CreateSavingsGoalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[178]
+	mi := &file_finance_v1_finance_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14512,7 +14615,7 @@ func (x *CreateSavingsGoalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSavingsGoalResponse.ProtoReflect.Descriptor instead.
 func (*CreateSavingsGoalResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{178}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *CreateSavingsGoalResponse) GetGoal() *SavingsGoal {
@@ -14548,7 +14651,7 @@ type UpdateSavingsGoalRequest struct {
 
 func (x *UpdateSavingsGoalRequest) Reset() {
 	*x = UpdateSavingsGoalRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[179]
+	mi := &file_finance_v1_finance_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14560,7 +14663,7 @@ func (x *UpdateSavingsGoalRequest) String() string {
 func (*UpdateSavingsGoalRequest) ProtoMessage() {}
 
 func (x *UpdateSavingsGoalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[179]
+	mi := &file_finance_v1_finance_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14573,7 +14676,7 @@ func (x *UpdateSavingsGoalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSavingsGoalRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSavingsGoalRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{179}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *UpdateSavingsGoalRequest) GetWorkspaceId() string {
@@ -14648,7 +14751,7 @@ type UpdateSavingsGoalResponse struct {
 
 func (x *UpdateSavingsGoalResponse) Reset() {
 	*x = UpdateSavingsGoalResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[180]
+	mi := &file_finance_v1_finance_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14660,7 +14763,7 @@ func (x *UpdateSavingsGoalResponse) String() string {
 func (*UpdateSavingsGoalResponse) ProtoMessage() {}
 
 func (x *UpdateSavingsGoalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[180]
+	mi := &file_finance_v1_finance_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14673,7 +14776,7 @@ func (x *UpdateSavingsGoalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSavingsGoalResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSavingsGoalResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{180}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *UpdateSavingsGoalResponse) GetGoal() *SavingsGoal {
@@ -14696,7 +14799,7 @@ type SetSavingsGoalAccessRequest struct {
 
 func (x *SetSavingsGoalAccessRequest) Reset() {
 	*x = SetSavingsGoalAccessRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[181]
+	mi := &file_finance_v1_finance_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14708,7 +14811,7 @@ func (x *SetSavingsGoalAccessRequest) String() string {
 func (*SetSavingsGoalAccessRequest) ProtoMessage() {}
 
 func (x *SetSavingsGoalAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[181]
+	mi := &file_finance_v1_finance_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14721,7 +14824,7 @@ func (x *SetSavingsGoalAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSavingsGoalAccessRequest.ProtoReflect.Descriptor instead.
 func (*SetSavingsGoalAccessRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{181}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *SetSavingsGoalAccessRequest) GetWorkspaceId() string {
@@ -14768,7 +14871,7 @@ type SetSavingsGoalAccessResponse struct {
 
 func (x *SetSavingsGoalAccessResponse) Reset() {
 	*x = SetSavingsGoalAccessResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[182]
+	mi := &file_finance_v1_finance_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14780,7 +14883,7 @@ func (x *SetSavingsGoalAccessResponse) String() string {
 func (*SetSavingsGoalAccessResponse) ProtoMessage() {}
 
 func (x *SetSavingsGoalAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[182]
+	mi := &file_finance_v1_finance_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14793,7 +14896,7 @@ func (x *SetSavingsGoalAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSavingsGoalAccessResponse.ProtoReflect.Descriptor instead.
 func (*SetSavingsGoalAccessResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{182}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *SetSavingsGoalAccessResponse) GetGoal() *SavingsGoal {
@@ -14813,7 +14916,7 @@ type ArchiveSavingsGoalRequest struct {
 
 func (x *ArchiveSavingsGoalRequest) Reset() {
 	*x = ArchiveSavingsGoalRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[183]
+	mi := &file_finance_v1_finance_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14825,7 +14928,7 @@ func (x *ArchiveSavingsGoalRequest) String() string {
 func (*ArchiveSavingsGoalRequest) ProtoMessage() {}
 
 func (x *ArchiveSavingsGoalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[183]
+	mi := &file_finance_v1_finance_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14838,7 +14941,7 @@ func (x *ArchiveSavingsGoalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveSavingsGoalRequest.ProtoReflect.Descriptor instead.
 func (*ArchiveSavingsGoalRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{183}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *ArchiveSavingsGoalRequest) GetWorkspaceId() string {
@@ -14865,7 +14968,7 @@ type ArchiveSavingsGoalResponse struct {
 
 func (x *ArchiveSavingsGoalResponse) Reset() {
 	*x = ArchiveSavingsGoalResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[184]
+	mi := &file_finance_v1_finance_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14877,7 +14980,7 @@ func (x *ArchiveSavingsGoalResponse) String() string {
 func (*ArchiveSavingsGoalResponse) ProtoMessage() {}
 
 func (x *ArchiveSavingsGoalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[184]
+	mi := &file_finance_v1_finance_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14890,7 +14993,7 @@ func (x *ArchiveSavingsGoalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveSavingsGoalResponse.ProtoReflect.Descriptor instead.
 func (*ArchiveSavingsGoalResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{184}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *ArchiveSavingsGoalResponse) GetGoal() *SavingsGoal {
@@ -14917,7 +15020,7 @@ type RestoreSavingsGoalRequest struct {
 
 func (x *RestoreSavingsGoalRequest) Reset() {
 	*x = RestoreSavingsGoalRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[185]
+	mi := &file_finance_v1_finance_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14929,7 +15032,7 @@ func (x *RestoreSavingsGoalRequest) String() string {
 func (*RestoreSavingsGoalRequest) ProtoMessage() {}
 
 func (x *RestoreSavingsGoalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[185]
+	mi := &file_finance_v1_finance_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14942,7 +15045,7 @@ func (x *RestoreSavingsGoalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreSavingsGoalRequest.ProtoReflect.Descriptor instead.
 func (*RestoreSavingsGoalRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{185}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *RestoreSavingsGoalRequest) GetWorkspaceId() string {
@@ -14969,7 +15072,7 @@ type RestoreSavingsGoalResponse struct {
 
 func (x *RestoreSavingsGoalResponse) Reset() {
 	*x = RestoreSavingsGoalResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[186]
+	mi := &file_finance_v1_finance_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14981,7 +15084,7 @@ func (x *RestoreSavingsGoalResponse) String() string {
 func (*RestoreSavingsGoalResponse) ProtoMessage() {}
 
 func (x *RestoreSavingsGoalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[186]
+	mi := &file_finance_v1_finance_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14994,7 +15097,7 @@ func (x *RestoreSavingsGoalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreSavingsGoalResponse.ProtoReflect.Descriptor instead.
 func (*RestoreSavingsGoalResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{186}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *RestoreSavingsGoalResponse) GetGoal() *SavingsGoal {
@@ -15027,7 +15130,7 @@ type AddSavingsContributionRequest struct {
 
 func (x *AddSavingsContributionRequest) Reset() {
 	*x = AddSavingsContributionRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[187]
+	mi := &file_finance_v1_finance_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15039,7 +15142,7 @@ func (x *AddSavingsContributionRequest) String() string {
 func (*AddSavingsContributionRequest) ProtoMessage() {}
 
 func (x *AddSavingsContributionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[187]
+	mi := &file_finance_v1_finance_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15052,7 +15155,7 @@ func (x *AddSavingsContributionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSavingsContributionRequest.ProtoReflect.Descriptor instead.
 func (*AddSavingsContributionRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{187}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *AddSavingsContributionRequest) GetWorkspaceId() string {
@@ -15115,7 +15218,7 @@ type AddSavingsContributionResponse struct {
 
 func (x *AddSavingsContributionResponse) Reset() {
 	*x = AddSavingsContributionResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[188]
+	mi := &file_finance_v1_finance_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15127,7 +15230,7 @@ func (x *AddSavingsContributionResponse) String() string {
 func (*AddSavingsContributionResponse) ProtoMessage() {}
 
 func (x *AddSavingsContributionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[188]
+	mi := &file_finance_v1_finance_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15140,7 +15243,7 @@ func (x *AddSavingsContributionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSavingsContributionResponse.ProtoReflect.Descriptor instead.
 func (*AddSavingsContributionResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{188}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *AddSavingsContributionResponse) GetGoal() *SavingsGoal {
@@ -15179,7 +15282,7 @@ type WithdrawSavingsRequest struct {
 
 func (x *WithdrawSavingsRequest) Reset() {
 	*x = WithdrawSavingsRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[189]
+	mi := &file_finance_v1_finance_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15191,7 +15294,7 @@ func (x *WithdrawSavingsRequest) String() string {
 func (*WithdrawSavingsRequest) ProtoMessage() {}
 
 func (x *WithdrawSavingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[189]
+	mi := &file_finance_v1_finance_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15204,7 +15307,7 @@ func (x *WithdrawSavingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WithdrawSavingsRequest.ProtoReflect.Descriptor instead.
 func (*WithdrawSavingsRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{189}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *WithdrawSavingsRequest) GetWorkspaceId() string {
@@ -15267,7 +15370,7 @@ type WithdrawSavingsResponse struct {
 
 func (x *WithdrawSavingsResponse) Reset() {
 	*x = WithdrawSavingsResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[190]
+	mi := &file_finance_v1_finance_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15279,7 +15382,7 @@ func (x *WithdrawSavingsResponse) String() string {
 func (*WithdrawSavingsResponse) ProtoMessage() {}
 
 func (x *WithdrawSavingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[190]
+	mi := &file_finance_v1_finance_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15292,7 +15395,7 @@ func (x *WithdrawSavingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WithdrawSavingsResponse.ProtoReflect.Descriptor instead.
 func (*WithdrawSavingsResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{190}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *WithdrawSavingsResponse) GetGoal() *SavingsGoal {
@@ -15333,7 +15436,7 @@ type UseSavingsRequest struct {
 
 func (x *UseSavingsRequest) Reset() {
 	*x = UseSavingsRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[191]
+	mi := &file_finance_v1_finance_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15345,7 +15448,7 @@ func (x *UseSavingsRequest) String() string {
 func (*UseSavingsRequest) ProtoMessage() {}
 
 func (x *UseSavingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[191]
+	mi := &file_finance_v1_finance_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15358,7 +15461,7 @@ func (x *UseSavingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UseSavingsRequest.ProtoReflect.Descriptor instead.
 func (*UseSavingsRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{191}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *UseSavingsRequest) GetWorkspaceId() string {
@@ -15428,7 +15531,7 @@ type UseSavingsResponse struct {
 
 func (x *UseSavingsResponse) Reset() {
 	*x = UseSavingsResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[192]
+	mi := &file_finance_v1_finance_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15440,7 +15543,7 @@ func (x *UseSavingsResponse) String() string {
 func (*UseSavingsResponse) ProtoMessage() {}
 
 func (x *UseSavingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[192]
+	mi := &file_finance_v1_finance_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15453,7 +15556,7 @@ func (x *UseSavingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UseSavingsResponse.ProtoReflect.Descriptor instead.
 func (*UseSavingsResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{192}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *UseSavingsResponse) GetGoal() *SavingsGoal {
@@ -15489,7 +15592,7 @@ type MarkSavingsGoalUsedRequest struct {
 
 func (x *MarkSavingsGoalUsedRequest) Reset() {
 	*x = MarkSavingsGoalUsedRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[193]
+	mi := &file_finance_v1_finance_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15501,7 +15604,7 @@ func (x *MarkSavingsGoalUsedRequest) String() string {
 func (*MarkSavingsGoalUsedRequest) ProtoMessage() {}
 
 func (x *MarkSavingsGoalUsedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[193]
+	mi := &file_finance_v1_finance_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15514,7 +15617,7 @@ func (x *MarkSavingsGoalUsedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkSavingsGoalUsedRequest.ProtoReflect.Descriptor instead.
 func (*MarkSavingsGoalUsedRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{193}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *MarkSavingsGoalUsedRequest) GetWorkspaceId() string {
@@ -15555,7 +15658,7 @@ type MarkSavingsGoalUsedResponse struct {
 
 func (x *MarkSavingsGoalUsedResponse) Reset() {
 	*x = MarkSavingsGoalUsedResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[194]
+	mi := &file_finance_v1_finance_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15567,7 +15670,7 @@ func (x *MarkSavingsGoalUsedResponse) String() string {
 func (*MarkSavingsGoalUsedResponse) ProtoMessage() {}
 
 func (x *MarkSavingsGoalUsedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[194]
+	mi := &file_finance_v1_finance_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15580,7 +15683,7 @@ func (x *MarkSavingsGoalUsedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkSavingsGoalUsedResponse.ProtoReflect.Descriptor instead.
 func (*MarkSavingsGoalUsedResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{194}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *MarkSavingsGoalUsedResponse) GetGoal() *SavingsGoal {
@@ -15607,7 +15710,7 @@ type ReopenSavingsGoalRequest struct {
 
 func (x *ReopenSavingsGoalRequest) Reset() {
 	*x = ReopenSavingsGoalRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[195]
+	mi := &file_finance_v1_finance_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15619,7 +15722,7 @@ func (x *ReopenSavingsGoalRequest) String() string {
 func (*ReopenSavingsGoalRequest) ProtoMessage() {}
 
 func (x *ReopenSavingsGoalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[195]
+	mi := &file_finance_v1_finance_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15632,7 +15735,7 @@ func (x *ReopenSavingsGoalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReopenSavingsGoalRequest.ProtoReflect.Descriptor instead.
 func (*ReopenSavingsGoalRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{195}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *ReopenSavingsGoalRequest) GetWorkspaceId() string {
@@ -15659,7 +15762,7 @@ type ReopenSavingsGoalResponse struct {
 
 func (x *ReopenSavingsGoalResponse) Reset() {
 	*x = ReopenSavingsGoalResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[196]
+	mi := &file_finance_v1_finance_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15671,7 +15774,7 @@ func (x *ReopenSavingsGoalResponse) String() string {
 func (*ReopenSavingsGoalResponse) ProtoMessage() {}
 
 func (x *ReopenSavingsGoalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[196]
+	mi := &file_finance_v1_finance_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15684,7 +15787,7 @@ func (x *ReopenSavingsGoalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReopenSavingsGoalResponse.ProtoReflect.Descriptor instead.
 func (*ReopenSavingsGoalResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{196}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *ReopenSavingsGoalResponse) GetGoal() *SavingsGoal {
@@ -15715,7 +15818,7 @@ type ListSavingsEntriesRequest struct {
 
 func (x *ListSavingsEntriesRequest) Reset() {
 	*x = ListSavingsEntriesRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[197]
+	mi := &file_finance_v1_finance_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15727,7 +15830,7 @@ func (x *ListSavingsEntriesRequest) String() string {
 func (*ListSavingsEntriesRequest) ProtoMessage() {}
 
 func (x *ListSavingsEntriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[197]
+	mi := &file_finance_v1_finance_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15740,7 +15843,7 @@ func (x *ListSavingsEntriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSavingsEntriesRequest.ProtoReflect.Descriptor instead.
 func (*ListSavingsEntriesRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{197}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *ListSavingsEntriesRequest) GetWorkspaceId() string {
@@ -15788,7 +15891,7 @@ type ListSavingsEntriesResponse struct {
 
 func (x *ListSavingsEntriesResponse) Reset() {
 	*x = ListSavingsEntriesResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[198]
+	mi := &file_finance_v1_finance_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15800,7 +15903,7 @@ func (x *ListSavingsEntriesResponse) String() string {
 func (*ListSavingsEntriesResponse) ProtoMessage() {}
 
 func (x *ListSavingsEntriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[198]
+	mi := &file_finance_v1_finance_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15813,7 +15916,7 @@ func (x *ListSavingsEntriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSavingsEntriesResponse.ProtoReflect.Descriptor instead.
 func (*ListSavingsEntriesResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{198}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *ListSavingsEntriesResponse) GetEntries() []*SavingsEntry {
@@ -15843,7 +15946,7 @@ type GetSavingsReportRequest struct {
 
 func (x *GetSavingsReportRequest) Reset() {
 	*x = GetSavingsReportRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[199]
+	mi := &file_finance_v1_finance_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15855,7 +15958,7 @@ func (x *GetSavingsReportRequest) String() string {
 func (*GetSavingsReportRequest) ProtoMessage() {}
 
 func (x *GetSavingsReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[199]
+	mi := &file_finance_v1_finance_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15868,7 +15971,7 @@ func (x *GetSavingsReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSavingsReportRequest.ProtoReflect.Descriptor instead.
 func (*GetSavingsReportRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{199}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *GetSavingsReportRequest) GetWorkspaceId() string {
@@ -15901,7 +16004,7 @@ type GetSavingsReportResponse struct {
 
 func (x *GetSavingsReportResponse) Reset() {
 	*x = GetSavingsReportResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[200]
+	mi := &file_finance_v1_finance_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15913,7 +16016,7 @@ func (x *GetSavingsReportResponse) String() string {
 func (*GetSavingsReportResponse) ProtoMessage() {}
 
 func (x *GetSavingsReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[200]
+	mi := &file_finance_v1_finance_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15926,7 +16029,7 @@ func (x *GetSavingsReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSavingsReportResponse.ProtoReflect.Descriptor instead.
 func (*GetSavingsReportResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{200}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *GetSavingsReportResponse) GetReport() *SavingsReport {
@@ -15951,7 +16054,7 @@ type InstallmentAllocation struct {
 
 func (x *InstallmentAllocation) Reset() {
 	*x = InstallmentAllocation{}
-	mi := &file_finance_v1_finance_proto_msgTypes[201]
+	mi := &file_finance_v1_finance_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15963,7 +16066,7 @@ func (x *InstallmentAllocation) String() string {
 func (*InstallmentAllocation) ProtoMessage() {}
 
 func (x *InstallmentAllocation) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[201]
+	mi := &file_finance_v1_finance_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15976,7 +16079,7 @@ func (x *InstallmentAllocation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallmentAllocation.ProtoReflect.Descriptor instead.
 func (*InstallmentAllocation) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{201}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *InstallmentAllocation) GetId() string {
@@ -16051,7 +16154,7 @@ type InstallmentPeriod struct {
 
 func (x *InstallmentPeriod) Reset() {
 	*x = InstallmentPeriod{}
-	mi := &file_finance_v1_finance_proto_msgTypes[202]
+	mi := &file_finance_v1_finance_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16063,7 +16166,7 @@ func (x *InstallmentPeriod) String() string {
 func (*InstallmentPeriod) ProtoMessage() {}
 
 func (x *InstallmentPeriod) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[202]
+	mi := &file_finance_v1_finance_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16076,7 +16179,7 @@ func (x *InstallmentPeriod) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallmentPeriod.ProtoReflect.Descriptor instead.
 func (*InstallmentPeriod) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{202}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *InstallmentPeriod) GetId() string {
@@ -16239,7 +16342,7 @@ type InstallmentSettlement struct {
 
 func (x *InstallmentSettlement) Reset() {
 	*x = InstallmentSettlement{}
-	mi := &file_finance_v1_finance_proto_msgTypes[203]
+	mi := &file_finance_v1_finance_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16251,7 +16354,7 @@ func (x *InstallmentSettlement) String() string {
 func (*InstallmentSettlement) ProtoMessage() {}
 
 func (x *InstallmentSettlement) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[203]
+	mi := &file_finance_v1_finance_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16264,7 +16367,7 @@ func (x *InstallmentSettlement) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallmentSettlement.ProtoReflect.Descriptor instead.
 func (*InstallmentSettlement) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{203}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *InstallmentSettlement) GetId() string {
@@ -16422,7 +16525,7 @@ type InstallmentPlan struct {
 
 func (x *InstallmentPlan) Reset() {
 	*x = InstallmentPlan{}
-	mi := &file_finance_v1_finance_proto_msgTypes[204]
+	mi := &file_finance_v1_finance_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16434,7 +16537,7 @@ func (x *InstallmentPlan) String() string {
 func (*InstallmentPlan) ProtoMessage() {}
 
 func (x *InstallmentPlan) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[204]
+	mi := &file_finance_v1_finance_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16447,7 +16550,7 @@ func (x *InstallmentPlan) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallmentPlan.ProtoReflect.Descriptor instead.
 func (*InstallmentPlan) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{204}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *InstallmentPlan) GetId() string {
@@ -16681,7 +16784,7 @@ type ListInstallmentPlansRequest struct {
 
 func (x *ListInstallmentPlansRequest) Reset() {
 	*x = ListInstallmentPlansRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[205]
+	mi := &file_finance_v1_finance_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16693,7 +16796,7 @@ func (x *ListInstallmentPlansRequest) String() string {
 func (*ListInstallmentPlansRequest) ProtoMessage() {}
 
 func (x *ListInstallmentPlansRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[205]
+	mi := &file_finance_v1_finance_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16706,7 +16809,7 @@ func (x *ListInstallmentPlansRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstallmentPlansRequest.ProtoReflect.Descriptor instead.
 func (*ListInstallmentPlansRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{205}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *ListInstallmentPlansRequest) GetWorkspaceId() string {
@@ -16762,7 +16865,7 @@ type ListInstallmentPlansResponse struct {
 
 func (x *ListInstallmentPlansResponse) Reset() {
 	*x = ListInstallmentPlansResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[206]
+	mi := &file_finance_v1_finance_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16774,7 +16877,7 @@ func (x *ListInstallmentPlansResponse) String() string {
 func (*ListInstallmentPlansResponse) ProtoMessage() {}
 
 func (x *ListInstallmentPlansResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[206]
+	mi := &file_finance_v1_finance_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16787,7 +16890,7 @@ func (x *ListInstallmentPlansResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstallmentPlansResponse.ProtoReflect.Descriptor instead.
 func (*ListInstallmentPlansResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{206}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *ListInstallmentPlansResponse) GetPlans() []*InstallmentPlan {
@@ -16856,7 +16959,7 @@ type GetInstallmentPlanRequest struct {
 
 func (x *GetInstallmentPlanRequest) Reset() {
 	*x = GetInstallmentPlanRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[207]
+	mi := &file_finance_v1_finance_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16868,7 +16971,7 @@ func (x *GetInstallmentPlanRequest) String() string {
 func (*GetInstallmentPlanRequest) ProtoMessage() {}
 
 func (x *GetInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[207]
+	mi := &file_finance_v1_finance_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16881,7 +16984,7 @@ func (x *GetInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInstallmentPlanRequest.ProtoReflect.Descriptor instead.
 func (*GetInstallmentPlanRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{207}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *GetInstallmentPlanRequest) GetWorkspaceId() string {
@@ -16907,7 +17010,7 @@ type GetInstallmentPlanResponse struct {
 
 func (x *GetInstallmentPlanResponse) Reset() {
 	*x = GetInstallmentPlanResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[208]
+	mi := &file_finance_v1_finance_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16919,7 +17022,7 @@ func (x *GetInstallmentPlanResponse) String() string {
 func (*GetInstallmentPlanResponse) ProtoMessage() {}
 
 func (x *GetInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[208]
+	mi := &file_finance_v1_finance_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16932,7 +17035,7 @@ func (x *GetInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInstallmentPlanResponse.ProtoReflect.Descriptor instead.
 func (*GetInstallmentPlanResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{208}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *GetInstallmentPlanResponse) GetPlan() *InstallmentPlan {
@@ -16953,7 +17056,7 @@ type CreatePurchase struct {
 
 func (x *CreatePurchase) Reset() {
 	*x = CreatePurchase{}
-	mi := &file_finance_v1_finance_proto_msgTypes[209]
+	mi := &file_finance_v1_finance_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16965,7 +17068,7 @@ func (x *CreatePurchase) String() string {
 func (*CreatePurchase) ProtoMessage() {}
 
 func (x *CreatePurchase) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[209]
+	mi := &file_finance_v1_finance_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16978,7 +17081,7 @@ func (x *CreatePurchase) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePurchase.ProtoReflect.Descriptor instead.
 func (*CreatePurchase) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{209}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *CreatePurchase) GetCategoryId() string {
@@ -17046,7 +17149,7 @@ type CreateInstallmentPlanRequest struct {
 
 func (x *CreateInstallmentPlanRequest) Reset() {
 	*x = CreateInstallmentPlanRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[210]
+	mi := &file_finance_v1_finance_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17058,7 +17161,7 @@ func (x *CreateInstallmentPlanRequest) String() string {
 func (*CreateInstallmentPlanRequest) ProtoMessage() {}
 
 func (x *CreateInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[210]
+	mi := &file_finance_v1_finance_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17071,7 +17174,7 @@ func (x *CreateInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInstallmentPlanRequest.ProtoReflect.Descriptor instead.
 func (*CreateInstallmentPlanRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{210}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *CreateInstallmentPlanRequest) GetWorkspaceId() string {
@@ -17254,7 +17357,7 @@ type CreateInstallmentPlanResponse struct {
 
 func (x *CreateInstallmentPlanResponse) Reset() {
 	*x = CreateInstallmentPlanResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[211]
+	mi := &file_finance_v1_finance_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17266,7 +17369,7 @@ func (x *CreateInstallmentPlanResponse) String() string {
 func (*CreateInstallmentPlanResponse) ProtoMessage() {}
 
 func (x *CreateInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[211]
+	mi := &file_finance_v1_finance_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17279,7 +17382,7 @@ func (x *CreateInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInstallmentPlanResponse.ProtoReflect.Descriptor instead.
 func (*CreateInstallmentPlanResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{211}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{212}
 }
 
 func (x *CreateInstallmentPlanResponse) GetPlan() *InstallmentPlan {
@@ -17318,7 +17421,7 @@ type UpdateInstallmentPlanRequest struct {
 
 func (x *UpdateInstallmentPlanRequest) Reset() {
 	*x = UpdateInstallmentPlanRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[212]
+	mi := &file_finance_v1_finance_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17330,7 +17433,7 @@ func (x *UpdateInstallmentPlanRequest) String() string {
 func (*UpdateInstallmentPlanRequest) ProtoMessage() {}
 
 func (x *UpdateInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[212]
+	mi := &file_finance_v1_finance_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17343,7 +17446,7 @@ func (x *UpdateInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateInstallmentPlanRequest.ProtoReflect.Descriptor instead.
 func (*UpdateInstallmentPlanRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{212}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{213}
 }
 
 func (x *UpdateInstallmentPlanRequest) GetWorkspaceId() string {
@@ -17398,7 +17501,7 @@ type UpdateInstallmentPlanResponse struct {
 
 func (x *UpdateInstallmentPlanResponse) Reset() {
 	*x = UpdateInstallmentPlanResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[213]
+	mi := &file_finance_v1_finance_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17410,7 +17513,7 @@ func (x *UpdateInstallmentPlanResponse) String() string {
 func (*UpdateInstallmentPlanResponse) ProtoMessage() {}
 
 func (x *UpdateInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[213]
+	mi := &file_finance_v1_finance_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17423,7 +17526,7 @@ func (x *UpdateInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateInstallmentPlanResponse.ProtoReflect.Descriptor instead.
 func (*UpdateInstallmentPlanResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{213}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{214}
 }
 
 func (x *UpdateInstallmentPlanResponse) GetPlan() *InstallmentPlan {
@@ -17450,7 +17553,7 @@ type CancelInstallmentPlanRequest struct {
 
 func (x *CancelInstallmentPlanRequest) Reset() {
 	*x = CancelInstallmentPlanRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[214]
+	mi := &file_finance_v1_finance_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17462,7 +17565,7 @@ func (x *CancelInstallmentPlanRequest) String() string {
 func (*CancelInstallmentPlanRequest) ProtoMessage() {}
 
 func (x *CancelInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[214]
+	mi := &file_finance_v1_finance_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17475,7 +17578,7 @@ func (x *CancelInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelInstallmentPlanRequest.ProtoReflect.Descriptor instead.
 func (*CancelInstallmentPlanRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{214}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{215}
 }
 
 func (x *CancelInstallmentPlanRequest) GetWorkspaceId() string {
@@ -17502,7 +17605,7 @@ type CancelInstallmentPlanResponse struct {
 
 func (x *CancelInstallmentPlanResponse) Reset() {
 	*x = CancelInstallmentPlanResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[215]
+	mi := &file_finance_v1_finance_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17514,7 +17617,7 @@ func (x *CancelInstallmentPlanResponse) String() string {
 func (*CancelInstallmentPlanResponse) ProtoMessage() {}
 
 func (x *CancelInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[215]
+	mi := &file_finance_v1_finance_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17527,7 +17630,7 @@ func (x *CancelInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelInstallmentPlanResponse.ProtoReflect.Descriptor instead.
 func (*CancelInstallmentPlanResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{215}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *CancelInstallmentPlanResponse) GetPlan() *InstallmentPlan {
@@ -17558,7 +17661,7 @@ type MarkInstallmentChargedRequest struct {
 
 func (x *MarkInstallmentChargedRequest) Reset() {
 	*x = MarkInstallmentChargedRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[216]
+	mi := &file_finance_v1_finance_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17570,7 +17673,7 @@ func (x *MarkInstallmentChargedRequest) String() string {
 func (*MarkInstallmentChargedRequest) ProtoMessage() {}
 
 func (x *MarkInstallmentChargedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[216]
+	mi := &file_finance_v1_finance_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17583,7 +17686,7 @@ func (x *MarkInstallmentChargedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkInstallmentChargedRequest.ProtoReflect.Descriptor instead.
 func (*MarkInstallmentChargedRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{216}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{217}
 }
 
 func (x *MarkInstallmentChargedRequest) GetWorkspaceId() string {
@@ -17624,7 +17727,7 @@ type MarkInstallmentChargedResponse struct {
 
 func (x *MarkInstallmentChargedResponse) Reset() {
 	*x = MarkInstallmentChargedResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[217]
+	mi := &file_finance_v1_finance_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17636,7 +17739,7 @@ func (x *MarkInstallmentChargedResponse) String() string {
 func (*MarkInstallmentChargedResponse) ProtoMessage() {}
 
 func (x *MarkInstallmentChargedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[217]
+	mi := &file_finance_v1_finance_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17649,7 +17752,7 @@ func (x *MarkInstallmentChargedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkInstallmentChargedResponse.ProtoReflect.Descriptor instead.
 func (*MarkInstallmentChargedResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{217}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *MarkInstallmentChargedResponse) GetPlan() *InstallmentPlan {
@@ -17684,7 +17787,7 @@ type RecordInstallmentChargeRequest struct {
 
 func (x *RecordInstallmentChargeRequest) Reset() {
 	*x = RecordInstallmentChargeRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[218]
+	mi := &file_finance_v1_finance_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17696,7 +17799,7 @@ func (x *RecordInstallmentChargeRequest) String() string {
 func (*RecordInstallmentChargeRequest) ProtoMessage() {}
 
 func (x *RecordInstallmentChargeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[218]
+	mi := &file_finance_v1_finance_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17709,7 +17812,7 @@ func (x *RecordInstallmentChargeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordInstallmentChargeRequest.ProtoReflect.Descriptor instead.
 func (*RecordInstallmentChargeRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{218}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *RecordInstallmentChargeRequest) GetWorkspaceId() string {
@@ -17779,7 +17882,7 @@ type RecordInstallmentChargeResponse struct {
 
 func (x *RecordInstallmentChargeResponse) Reset() {
 	*x = RecordInstallmentChargeResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[219]
+	mi := &file_finance_v1_finance_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17791,7 +17894,7 @@ func (x *RecordInstallmentChargeResponse) String() string {
 func (*RecordInstallmentChargeResponse) ProtoMessage() {}
 
 func (x *RecordInstallmentChargeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[219]
+	mi := &file_finance_v1_finance_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17804,7 +17907,7 @@ func (x *RecordInstallmentChargeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordInstallmentChargeResponse.ProtoReflect.Descriptor instead.
 func (*RecordInstallmentChargeResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{219}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *RecordInstallmentChargeResponse) GetPlan() *InstallmentPlan {
@@ -17838,7 +17941,7 @@ type UndoInstallmentChargeRequest struct {
 
 func (x *UndoInstallmentChargeRequest) Reset() {
 	*x = UndoInstallmentChargeRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[220]
+	mi := &file_finance_v1_finance_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17850,7 +17953,7 @@ func (x *UndoInstallmentChargeRequest) String() string {
 func (*UndoInstallmentChargeRequest) ProtoMessage() {}
 
 func (x *UndoInstallmentChargeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[220]
+	mi := &file_finance_v1_finance_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17863,7 +17966,7 @@ func (x *UndoInstallmentChargeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndoInstallmentChargeRequest.ProtoReflect.Descriptor instead.
 func (*UndoInstallmentChargeRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{220}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *UndoInstallmentChargeRequest) GetWorkspaceId() string {
@@ -17890,7 +17993,7 @@ type UndoInstallmentChargeResponse struct {
 
 func (x *UndoInstallmentChargeResponse) Reset() {
 	*x = UndoInstallmentChargeResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[221]
+	mi := &file_finance_v1_finance_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17902,7 +18005,7 @@ func (x *UndoInstallmentChargeResponse) String() string {
 func (*UndoInstallmentChargeResponse) ProtoMessage() {}
 
 func (x *UndoInstallmentChargeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[221]
+	mi := &file_finance_v1_finance_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17915,7 +18018,7 @@ func (x *UndoInstallmentChargeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndoInstallmentChargeResponse.ProtoReflect.Descriptor instead.
 func (*UndoInstallmentChargeResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{221}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *UndoInstallmentChargeResponse) GetPlan() *InstallmentPlan {
@@ -17946,7 +18049,7 @@ type InstallmentTransferSource struct {
 
 func (x *InstallmentTransferSource) Reset() {
 	*x = InstallmentTransferSource{}
-	mi := &file_finance_v1_finance_proto_msgTypes[222]
+	mi := &file_finance_v1_finance_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17958,7 +18061,7 @@ func (x *InstallmentTransferSource) String() string {
 func (*InstallmentTransferSource) ProtoMessage() {}
 
 func (x *InstallmentTransferSource) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[222]
+	mi := &file_finance_v1_finance_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17971,7 +18074,7 @@ func (x *InstallmentTransferSource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallmentTransferSource.ProtoReflect.Descriptor instead.
 func (*InstallmentTransferSource) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{222}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *InstallmentTransferSource) GetFromAccountId() string {
@@ -18012,7 +18115,7 @@ type InstallmentAllocationInput struct {
 
 func (x *InstallmentAllocationInput) Reset() {
 	*x = InstallmentAllocationInput{}
-	mi := &file_finance_v1_finance_proto_msgTypes[223]
+	mi := &file_finance_v1_finance_proto_msgTypes[224]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18024,7 +18127,7 @@ func (x *InstallmentAllocationInput) String() string {
 func (*InstallmentAllocationInput) ProtoMessage() {}
 
 func (x *InstallmentAllocationInput) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[223]
+	mi := &file_finance_v1_finance_proto_msgTypes[224]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18037,7 +18140,7 @@ func (x *InstallmentAllocationInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallmentAllocationInput.ProtoReflect.Descriptor instead.
 func (*InstallmentAllocationInput) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{223}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{224}
 }
 
 func (x *InstallmentAllocationInput) GetPeriodId() string {
@@ -18071,7 +18174,7 @@ type RecordInstallmentPaymentRequest struct {
 
 func (x *RecordInstallmentPaymentRequest) Reset() {
 	*x = RecordInstallmentPaymentRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[224]
+	mi := &file_finance_v1_finance_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18083,7 +18186,7 @@ func (x *RecordInstallmentPaymentRequest) String() string {
 func (*RecordInstallmentPaymentRequest) ProtoMessage() {}
 
 func (x *RecordInstallmentPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[224]
+	mi := &file_finance_v1_finance_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18096,7 +18199,7 @@ func (x *RecordInstallmentPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordInstallmentPaymentRequest.ProtoReflect.Descriptor instead.
 func (*RecordInstallmentPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{224}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{225}
 }
 
 func (x *RecordInstallmentPaymentRequest) GetWorkspaceId() string {
@@ -18185,7 +18288,7 @@ type RecordInstallmentPaymentResponse struct {
 
 func (x *RecordInstallmentPaymentResponse) Reset() {
 	*x = RecordInstallmentPaymentResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[225]
+	mi := &file_finance_v1_finance_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18197,7 +18300,7 @@ func (x *RecordInstallmentPaymentResponse) String() string {
 func (*RecordInstallmentPaymentResponse) ProtoMessage() {}
 
 func (x *RecordInstallmentPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[225]
+	mi := &file_finance_v1_finance_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18210,7 +18313,7 @@ func (x *RecordInstallmentPaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordInstallmentPaymentResponse.ProtoReflect.Descriptor instead.
 func (*RecordInstallmentPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{225}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{226}
 }
 
 func (x *RecordInstallmentPaymentResponse) GetPlan() *InstallmentPlan {
@@ -18272,7 +18375,7 @@ type UndoInstallmentPaymentRequest struct {
 
 func (x *UndoInstallmentPaymentRequest) Reset() {
 	*x = UndoInstallmentPaymentRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[226]
+	mi := &file_finance_v1_finance_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18284,7 +18387,7 @@ func (x *UndoInstallmentPaymentRequest) String() string {
 func (*UndoInstallmentPaymentRequest) ProtoMessage() {}
 
 func (x *UndoInstallmentPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[226]
+	mi := &file_finance_v1_finance_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18297,7 +18400,7 @@ func (x *UndoInstallmentPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndoInstallmentPaymentRequest.ProtoReflect.Descriptor instead.
 func (*UndoInstallmentPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{226}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{227}
 }
 
 func (x *UndoInstallmentPaymentRequest) GetWorkspaceId() string {
@@ -18324,7 +18427,7 @@ type UndoInstallmentPaymentResponse struct {
 
 func (x *UndoInstallmentPaymentResponse) Reset() {
 	*x = UndoInstallmentPaymentResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[227]
+	mi := &file_finance_v1_finance_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18336,7 +18439,7 @@ func (x *UndoInstallmentPaymentResponse) String() string {
 func (*UndoInstallmentPaymentResponse) ProtoMessage() {}
 
 func (x *UndoInstallmentPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[227]
+	mi := &file_finance_v1_finance_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18349,7 +18452,7 @@ func (x *UndoInstallmentPaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndoInstallmentPaymentResponse.ProtoReflect.Descriptor instead.
 func (*UndoInstallmentPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{227}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{228}
 }
 
 func (x *UndoInstallmentPaymentResponse) GetPlan() *InstallmentPlan {
@@ -18376,7 +18479,7 @@ type WaiveInstallmentRequest struct {
 
 func (x *WaiveInstallmentRequest) Reset() {
 	*x = WaiveInstallmentRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[228]
+	mi := &file_finance_v1_finance_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18388,7 +18491,7 @@ func (x *WaiveInstallmentRequest) String() string {
 func (*WaiveInstallmentRequest) ProtoMessage() {}
 
 func (x *WaiveInstallmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[228]
+	mi := &file_finance_v1_finance_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18401,7 +18504,7 @@ func (x *WaiveInstallmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaiveInstallmentRequest.ProtoReflect.Descriptor instead.
 func (*WaiveInstallmentRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{228}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *WaiveInstallmentRequest) GetWorkspaceId() string {
@@ -18427,7 +18530,7 @@ type WaiveInstallmentResponse struct {
 
 func (x *WaiveInstallmentResponse) Reset() {
 	*x = WaiveInstallmentResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[229]
+	mi := &file_finance_v1_finance_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18439,7 +18542,7 @@ func (x *WaiveInstallmentResponse) String() string {
 func (*WaiveInstallmentResponse) ProtoMessage() {}
 
 func (x *WaiveInstallmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[229]
+	mi := &file_finance_v1_finance_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18452,7 +18555,7 @@ func (x *WaiveInstallmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaiveInstallmentResponse.ProtoReflect.Descriptor instead.
 func (*WaiveInstallmentResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{229}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *WaiveInstallmentResponse) GetPlan() *InstallmentPlan {
@@ -18477,7 +18580,7 @@ type LinkableTransfer struct {
 
 func (x *LinkableTransfer) Reset() {
 	*x = LinkableTransfer{}
-	mi := &file_finance_v1_finance_proto_msgTypes[230]
+	mi := &file_finance_v1_finance_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18489,7 +18592,7 @@ func (x *LinkableTransfer) String() string {
 func (*LinkableTransfer) ProtoMessage() {}
 
 func (x *LinkableTransfer) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[230]
+	mi := &file_finance_v1_finance_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18502,7 +18605,7 @@ func (x *LinkableTransfer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LinkableTransfer.ProtoReflect.Descriptor instead.
 func (*LinkableTransfer) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{230}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *LinkableTransfer) GetTransactionId() string {
@@ -18564,7 +18667,7 @@ type ListLinkableTransfersRequest struct {
 
 func (x *ListLinkableTransfersRequest) Reset() {
 	*x = ListLinkableTransfersRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[231]
+	mi := &file_finance_v1_finance_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18576,7 +18679,7 @@ func (x *ListLinkableTransfersRequest) String() string {
 func (*ListLinkableTransfersRequest) ProtoMessage() {}
 
 func (x *ListLinkableTransfersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[231]
+	mi := &file_finance_v1_finance_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18589,7 +18692,7 @@ func (x *ListLinkableTransfersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLinkableTransfersRequest.ProtoReflect.Descriptor instead.
 func (*ListLinkableTransfersRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{231}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *ListLinkableTransfersRequest) GetWorkspaceId() string {
@@ -18615,7 +18718,7 @@ type ListLinkableTransfersResponse struct {
 
 func (x *ListLinkableTransfersResponse) Reset() {
 	*x = ListLinkableTransfersResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[232]
+	mi := &file_finance_v1_finance_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18627,7 +18730,7 @@ func (x *ListLinkableTransfersResponse) String() string {
 func (*ListLinkableTransfersResponse) ProtoMessage() {}
 
 func (x *ListLinkableTransfersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[232]
+	mi := &file_finance_v1_finance_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18640,7 +18743,7 @@ func (x *ListLinkableTransfersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLinkableTransfersResponse.ProtoReflect.Descriptor instead.
 func (*ListLinkableTransfersResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{232}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *ListLinkableTransfersResponse) GetTransfers() []*LinkableTransfer {
@@ -18661,7 +18764,7 @@ type PreviewInstallmentSettlementRequest struct {
 
 func (x *PreviewInstallmentSettlementRequest) Reset() {
 	*x = PreviewInstallmentSettlementRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[233]
+	mi := &file_finance_v1_finance_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18673,7 +18776,7 @@ func (x *PreviewInstallmentSettlementRequest) String() string {
 func (*PreviewInstallmentSettlementRequest) ProtoMessage() {}
 
 func (x *PreviewInstallmentSettlementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[233]
+	mi := &file_finance_v1_finance_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18686,7 +18789,7 @@ func (x *PreviewInstallmentSettlementRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use PreviewInstallmentSettlementRequest.ProtoReflect.Descriptor instead.
 func (*PreviewInstallmentSettlementRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{233}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *PreviewInstallmentSettlementRequest) GetWorkspaceId() string {
@@ -18724,7 +18827,7 @@ type PreviewInstallmentSettlementResponse struct {
 
 func (x *PreviewInstallmentSettlementResponse) Reset() {
 	*x = PreviewInstallmentSettlementResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[234]
+	mi := &file_finance_v1_finance_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18736,7 +18839,7 @@ func (x *PreviewInstallmentSettlementResponse) String() string {
 func (*PreviewInstallmentSettlementResponse) ProtoMessage() {}
 
 func (x *PreviewInstallmentSettlementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[234]
+	mi := &file_finance_v1_finance_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18749,7 +18852,7 @@ func (x *PreviewInstallmentSettlementResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use PreviewInstallmentSettlementResponse.ProtoReflect.Descriptor instead.
 func (*PreviewInstallmentSettlementResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{234}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *PreviewInstallmentSettlementResponse) GetRemainingPrincipalMinor() int64 {
@@ -18792,7 +18895,7 @@ type SettlementPayment struct {
 
 func (x *SettlementPayment) Reset() {
 	*x = SettlementPayment{}
-	mi := &file_finance_v1_finance_proto_msgTypes[235]
+	mi := &file_finance_v1_finance_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18804,7 +18907,7 @@ func (x *SettlementPayment) String() string {
 func (*SettlementPayment) ProtoMessage() {}
 
 func (x *SettlementPayment) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[235]
+	mi := &file_finance_v1_finance_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18817,7 +18920,7 @@ func (x *SettlementPayment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SettlementPayment.ProtoReflect.Descriptor instead.
 func (*SettlementPayment) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{235}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *SettlementPayment) GetFundingAccountId() string {
@@ -18870,7 +18973,7 @@ type SettleInstallmentPlanRequest struct {
 
 func (x *SettleInstallmentPlanRequest) Reset() {
 	*x = SettleInstallmentPlanRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[236]
+	mi := &file_finance_v1_finance_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18882,7 +18985,7 @@ func (x *SettleInstallmentPlanRequest) String() string {
 func (*SettleInstallmentPlanRequest) ProtoMessage() {}
 
 func (x *SettleInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[236]
+	mi := &file_finance_v1_finance_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18895,7 +18998,7 @@ func (x *SettleInstallmentPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SettleInstallmentPlanRequest.ProtoReflect.Descriptor instead.
 func (*SettleInstallmentPlanRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{236}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *SettleInstallmentPlanRequest) GetWorkspaceId() string {
@@ -19027,7 +19130,7 @@ type SettleInstallmentPlanResponse struct {
 
 func (x *SettleInstallmentPlanResponse) Reset() {
 	*x = SettleInstallmentPlanResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[237]
+	mi := &file_finance_v1_finance_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19039,7 +19142,7 @@ func (x *SettleInstallmentPlanResponse) String() string {
 func (*SettleInstallmentPlanResponse) ProtoMessage() {}
 
 func (x *SettleInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[237]
+	mi := &file_finance_v1_finance_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19052,7 +19155,7 @@ func (x *SettleInstallmentPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SettleInstallmentPlanResponse.ProtoReflect.Descriptor instead.
 func (*SettleInstallmentPlanResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{237}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *SettleInstallmentPlanResponse) GetPlan() *InstallmentPlan {
@@ -19086,7 +19189,7 @@ type UndoInstallmentSettlementRequest struct {
 
 func (x *UndoInstallmentSettlementRequest) Reset() {
 	*x = UndoInstallmentSettlementRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[238]
+	mi := &file_finance_v1_finance_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19098,7 +19201,7 @@ func (x *UndoInstallmentSettlementRequest) String() string {
 func (*UndoInstallmentSettlementRequest) ProtoMessage() {}
 
 func (x *UndoInstallmentSettlementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[238]
+	mi := &file_finance_v1_finance_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19111,7 +19214,7 @@ func (x *UndoInstallmentSettlementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndoInstallmentSettlementRequest.ProtoReflect.Descriptor instead.
 func (*UndoInstallmentSettlementRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{238}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *UndoInstallmentSettlementRequest) GetWorkspaceId() string {
@@ -19138,7 +19241,7 @@ type UndoInstallmentSettlementResponse struct {
 
 func (x *UndoInstallmentSettlementResponse) Reset() {
 	*x = UndoInstallmentSettlementResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[239]
+	mi := &file_finance_v1_finance_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19150,7 +19253,7 @@ func (x *UndoInstallmentSettlementResponse) String() string {
 func (*UndoInstallmentSettlementResponse) ProtoMessage() {}
 
 func (x *UndoInstallmentSettlementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[239]
+	mi := &file_finance_v1_finance_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19163,7 +19266,7 @@ func (x *UndoInstallmentSettlementResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UndoInstallmentSettlementResponse.ProtoReflect.Descriptor instead.
 func (*UndoInstallmentSettlementResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{239}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *UndoInstallmentSettlementResponse) GetPlan() *InstallmentPlan {
@@ -19200,7 +19303,7 @@ type TransactionSnapshot struct {
 
 func (x *TransactionSnapshot) Reset() {
 	*x = TransactionSnapshot{}
-	mi := &file_finance_v1_finance_proto_msgTypes[240]
+	mi := &file_finance_v1_finance_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19212,7 +19315,7 @@ func (x *TransactionSnapshot) String() string {
 func (*TransactionSnapshot) ProtoMessage() {}
 
 func (x *TransactionSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[240]
+	mi := &file_finance_v1_finance_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19225,7 +19328,7 @@ func (x *TransactionSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionSnapshot.ProtoReflect.Descriptor instead.
 func (*TransactionSnapshot) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{240}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *TransactionSnapshot) GetWorkspaceId() string {
@@ -19304,7 +19407,7 @@ type TransactionEvent struct {
 
 func (x *TransactionEvent) Reset() {
 	*x = TransactionEvent{}
-	mi := &file_finance_v1_finance_proto_msgTypes[241]
+	mi := &file_finance_v1_finance_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19316,7 +19419,7 @@ func (x *TransactionEvent) String() string {
 func (*TransactionEvent) ProtoMessage() {}
 
 func (x *TransactionEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[241]
+	mi := &file_finance_v1_finance_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19329,7 +19432,7 @@ func (x *TransactionEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionEvent.ProtoReflect.Descriptor instead.
 func (*TransactionEvent) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{241}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *TransactionEvent) GetId() int64 {
@@ -19378,7 +19481,7 @@ type ListTransactionEventsRequest struct {
 
 func (x *ListTransactionEventsRequest) Reset() {
 	*x = ListTransactionEventsRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[242]
+	mi := &file_finance_v1_finance_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19390,7 +19493,7 @@ func (x *ListTransactionEventsRequest) String() string {
 func (*ListTransactionEventsRequest) ProtoMessage() {}
 
 func (x *ListTransactionEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[242]
+	mi := &file_finance_v1_finance_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19403,7 +19506,7 @@ func (x *ListTransactionEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListTransactionEventsRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{242}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{243}
 }
 
 func (x *ListTransactionEventsRequest) GetAfterId() int64 {
@@ -19433,7 +19536,7 @@ type ListTransactionEventsResponse struct {
 
 func (x *ListTransactionEventsResponse) Reset() {
 	*x = ListTransactionEventsResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[243]
+	mi := &file_finance_v1_finance_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19445,7 +19548,7 @@ func (x *ListTransactionEventsResponse) String() string {
 func (*ListTransactionEventsResponse) ProtoMessage() {}
 
 func (x *ListTransactionEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[243]
+	mi := &file_finance_v1_finance_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19458,7 +19561,7 @@ func (x *ListTransactionEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListTransactionEventsResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{243}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *ListTransactionEventsResponse) GetEvents() []*TransactionEvent {
@@ -19492,7 +19595,7 @@ type SourceTransaction struct {
 
 func (x *SourceTransaction) Reset() {
 	*x = SourceTransaction{}
-	mi := &file_finance_v1_finance_proto_msgTypes[244]
+	mi := &file_finance_v1_finance_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19504,7 +19607,7 @@ func (x *SourceTransaction) String() string {
 func (*SourceTransaction) ProtoMessage() {}
 
 func (x *SourceTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[244]
+	mi := &file_finance_v1_finance_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19517,7 +19620,7 @@ func (x *SourceTransaction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceTransaction.ProtoReflect.Descriptor instead.
 func (*SourceTransaction) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{244}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *SourceTransaction) GetSource() *TransactionSource {
@@ -19545,7 +19648,7 @@ type ListTransactionsBySourceRequest struct {
 
 func (x *ListTransactionsBySourceRequest) Reset() {
 	*x = ListTransactionsBySourceRequest{}
-	mi := &file_finance_v1_finance_proto_msgTypes[245]
+	mi := &file_finance_v1_finance_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19557,7 +19660,7 @@ func (x *ListTransactionsBySourceRequest) String() string {
 func (*ListTransactionsBySourceRequest) ProtoMessage() {}
 
 func (x *ListTransactionsBySourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[245]
+	mi := &file_finance_v1_finance_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19570,7 +19673,7 @@ func (x *ListTransactionsBySourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionsBySourceRequest.ProtoReflect.Descriptor instead.
 func (*ListTransactionsBySourceRequest) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{245}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *ListTransactionsBySourceRequest) GetSourceType() string {
@@ -19597,7 +19700,7 @@ type ListTransactionsBySourceResponse struct {
 
 func (x *ListTransactionsBySourceResponse) Reset() {
 	*x = ListTransactionsBySourceResponse{}
-	mi := &file_finance_v1_finance_proto_msgTypes[246]
+	mi := &file_finance_v1_finance_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19609,7 +19712,7 @@ func (x *ListTransactionsBySourceResponse) String() string {
 func (*ListTransactionsBySourceResponse) ProtoMessage() {}
 
 func (x *ListTransactionsBySourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_finance_v1_finance_proto_msgTypes[246]
+	mi := &file_finance_v1_finance_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19622,7 +19725,7 @@ func (x *ListTransactionsBySourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransactionsBySourceResponse.ProtoReflect.Descriptor instead.
 func (*ListTransactionsBySourceResponse) Descriptor() ([]byte, []int) {
-	return file_finance_v1_finance_proto_rawDescGZIP(), []int{246}
+	return file_finance_v1_finance_proto_rawDescGZIP(), []int{247}
 }
 
 func (x *ListTransactionsBySourceResponse) GetTransactions() []*SourceTransaction {
@@ -20710,7 +20813,7 @@ const file_finance_v1_finance_proto_rawDesc = "" +
 	"\x13GetDashboardRequest\x12!\n" +
 	"\fworkspace_id\x18\n" +
 	" \x01(\tR\vworkspaceId\x12\x14\n" +
-	"\x05month\x18\x14 \x01(\tR\x05month\"\x98\v\n" +
+	"\x05month\x18\x14 \x01(\tR\x05month\"\xfc\f\n" +
 	"\x14GetDashboardResponse\x12)\n" +
 	"\x06assets\x18\n" +
 	" \x03(\v2\x11.finance.v1.MoneyR\x06assets\x123\n" +
@@ -20738,7 +20841,19 @@ const file_finance_v1_finance_proto_rawDesc = "" +
 	"\x0eupcoming_debts\x18\xe6\x01 \x03(\v2\x13.finance.v1.DebtDueR\rupcomingDebts\x12P\n" +
 	"\x15upcoming_installments\x18\xf0\x01 \x03(\v2\x1a.finance.v1.InstallmentDueR\x14upcomingInstallments\x122\n" +
 	"\x14overdue_installments\x18\xfa\x01 \x01(\x05R\x13overdueInstallments\x12;\n" +
-	"\x0eupcoming_cards\x18\x84\x02 \x03(\v2\x13.finance.v1.CardDueR\rupcomingCards\"\xb4\x01\n" +
+	"\x0eupcoming_cards\x18\x84\x02 \x03(\v2\x13.finance.v1.CardDueR\rupcomingCards\x121\n" +
+	"\x14upcoming_debts_total\x18\x8e\x02 \x01(\x05R\x12upcomingDebtsTotal\x12?\n" +
+	"\x1bupcoming_installments_total\x18\x98\x02 \x01(\x05R\x19upcomingInstallmentsTotal\x121\n" +
+	"\x14upcoming_cards_total\x18\xa2\x02 \x01(\x05R\x12upcomingCardsTotal\x12;\n" +
+	"\x0edue_this_month\x18\xac\x02 \x03(\v2\x14.finance.v1.MonthDueR\fdueThisMonth\"\x97\x01\n" +
+	"\bMonthDue\x12\x1a\n" +
+	"\bcurrency\x18\n" +
+	" \x01(\tR\bcurrency\x12\x1f\n" +
+	"\vcards_minor\x18\x14 \x01(\x03R\n" +
+	"cardsMinor\x12-\n" +
+	"\x12installments_minor\x18\x1e \x01(\x03R\x11installmentsMinor\x12\x1f\n" +
+	"\vdebts_minor\x18( \x01(\x03R\n" +
+	"debtsMinor\"\xb4\x01\n" +
 	"\n" +
 	"MonthPoint\x12\x14\n" +
 	"\x05month\x18\n" +
@@ -21719,7 +21834,7 @@ func file_finance_v1_finance_proto_rawDescGZIP() []byte {
 }
 
 var file_finance_v1_finance_proto_enumTypes = make([]protoimpl.EnumInfo, 25)
-var file_finance_v1_finance_proto_msgTypes = make([]protoimpl.MessageInfo, 253)
+var file_finance_v1_finance_proto_msgTypes = make([]protoimpl.MessageInfo, 254)
 var file_finance_v1_finance_proto_goTypes = []any{
 	(AccountType)(0),                             // 0: finance.v1.AccountType
 	(AccountVisibility)(0),                       // 1: finance.v1.AccountVisibility
@@ -21899,128 +22014,129 @@ var file_finance_v1_finance_proto_goTypes = []any{
 	(*PrivateAggregate)(nil),                     // 175: finance.v1.PrivateAggregate
 	(*GetDashboardRequest)(nil),                  // 176: finance.v1.GetDashboardRequest
 	(*GetDashboardResponse)(nil),                 // 177: finance.v1.GetDashboardResponse
-	(*MonthPoint)(nil),                           // 178: finance.v1.MonthPoint
-	(*AccountFlow)(nil),                          // 179: finance.v1.AccountFlow
-	(*CategoryTrend)(nil),                        // 180: finance.v1.CategoryTrend
-	(*GetReportRequest)(nil),                     // 181: finance.v1.GetReportRequest
-	(*GetReportResponse)(nil),                    // 182: finance.v1.GetReportResponse
-	(*NotificationSettings)(nil),                 // 183: finance.v1.NotificationSettings
-	(*Settings)(nil),                             // 184: finance.v1.Settings
-	(*GetSettingsRequest)(nil),                   // 185: finance.v1.GetSettingsRequest
-	(*GetSettingsResponse)(nil),                  // 186: finance.v1.GetSettingsResponse
-	(*UpdateSettingsRequest)(nil),                // 187: finance.v1.UpdateSettingsRequest
-	(*UpdateSettingsResponse)(nil),               // 188: finance.v1.UpdateSettingsResponse
-	(*StreamEventsRequest)(nil),                  // 189: finance.v1.StreamEventsRequest
-	(*StreamEventsResponse)(nil),                 // 190: finance.v1.StreamEventsResponse
-	(*SavingsAllocation)(nil),                    // 191: finance.v1.SavingsAllocation
-	(*SavingsGoal)(nil),                          // 192: finance.v1.SavingsGoal
-	(*SavingsEntry)(nil),                         // 193: finance.v1.SavingsEntry
-	(*SavingsUseInput)(nil),                      // 194: finance.v1.SavingsUseInput
-	(*SavingsUse)(nil),                           // 195: finance.v1.SavingsUse
-	(*SavingsMonth)(nil),                         // 196: finance.v1.SavingsMonth
-	(*SavingsReport)(nil),                        // 197: finance.v1.SavingsReport
-	(*ListSavingsGoalsRequest)(nil),              // 198: finance.v1.ListSavingsGoalsRequest
-	(*ListSavingsGoalsResponse)(nil),             // 199: finance.v1.ListSavingsGoalsResponse
-	(*GetSavingsGoalRequest)(nil),                // 200: finance.v1.GetSavingsGoalRequest
-	(*GetSavingsGoalResponse)(nil),               // 201: finance.v1.GetSavingsGoalResponse
-	(*CreateSavingsGoalRequest)(nil),             // 202: finance.v1.CreateSavingsGoalRequest
-	(*CreateSavingsGoalResponse)(nil),            // 203: finance.v1.CreateSavingsGoalResponse
-	(*UpdateSavingsGoalRequest)(nil),             // 204: finance.v1.UpdateSavingsGoalRequest
-	(*UpdateSavingsGoalResponse)(nil),            // 205: finance.v1.UpdateSavingsGoalResponse
-	(*SetSavingsGoalAccessRequest)(nil),          // 206: finance.v1.SetSavingsGoalAccessRequest
-	(*SetSavingsGoalAccessResponse)(nil),         // 207: finance.v1.SetSavingsGoalAccessResponse
-	(*ArchiveSavingsGoalRequest)(nil),            // 208: finance.v1.ArchiveSavingsGoalRequest
-	(*ArchiveSavingsGoalResponse)(nil),           // 209: finance.v1.ArchiveSavingsGoalResponse
-	(*RestoreSavingsGoalRequest)(nil),            // 210: finance.v1.RestoreSavingsGoalRequest
-	(*RestoreSavingsGoalResponse)(nil),           // 211: finance.v1.RestoreSavingsGoalResponse
-	(*AddSavingsContributionRequest)(nil),        // 212: finance.v1.AddSavingsContributionRequest
-	(*AddSavingsContributionResponse)(nil),       // 213: finance.v1.AddSavingsContributionResponse
-	(*WithdrawSavingsRequest)(nil),               // 214: finance.v1.WithdrawSavingsRequest
-	(*WithdrawSavingsResponse)(nil),              // 215: finance.v1.WithdrawSavingsResponse
-	(*UseSavingsRequest)(nil),                    // 216: finance.v1.UseSavingsRequest
-	(*UseSavingsResponse)(nil),                   // 217: finance.v1.UseSavingsResponse
-	(*MarkSavingsGoalUsedRequest)(nil),           // 218: finance.v1.MarkSavingsGoalUsedRequest
-	(*MarkSavingsGoalUsedResponse)(nil),          // 219: finance.v1.MarkSavingsGoalUsedResponse
-	(*ReopenSavingsGoalRequest)(nil),             // 220: finance.v1.ReopenSavingsGoalRequest
-	(*ReopenSavingsGoalResponse)(nil),            // 221: finance.v1.ReopenSavingsGoalResponse
-	(*ListSavingsEntriesRequest)(nil),            // 222: finance.v1.ListSavingsEntriesRequest
-	(*ListSavingsEntriesResponse)(nil),           // 223: finance.v1.ListSavingsEntriesResponse
-	(*GetSavingsReportRequest)(nil),              // 224: finance.v1.GetSavingsReportRequest
-	(*GetSavingsReportResponse)(nil),             // 225: finance.v1.GetSavingsReportResponse
-	(*InstallmentAllocation)(nil),                // 226: finance.v1.InstallmentAllocation
-	(*InstallmentPeriod)(nil),                    // 227: finance.v1.InstallmentPeriod
-	(*InstallmentSettlement)(nil),                // 228: finance.v1.InstallmentSettlement
-	(*InstallmentPlan)(nil),                      // 229: finance.v1.InstallmentPlan
-	(*ListInstallmentPlansRequest)(nil),          // 230: finance.v1.ListInstallmentPlansRequest
-	(*ListInstallmentPlansResponse)(nil),         // 231: finance.v1.ListInstallmentPlansResponse
-	(*GetInstallmentPlanRequest)(nil),            // 232: finance.v1.GetInstallmentPlanRequest
-	(*GetInstallmentPlanResponse)(nil),           // 233: finance.v1.GetInstallmentPlanResponse
-	(*CreatePurchase)(nil),                       // 234: finance.v1.CreatePurchase
-	(*CreateInstallmentPlanRequest)(nil),         // 235: finance.v1.CreateInstallmentPlanRequest
-	(*CreateInstallmentPlanResponse)(nil),        // 236: finance.v1.CreateInstallmentPlanResponse
-	(*UpdateInstallmentPlanRequest)(nil),         // 237: finance.v1.UpdateInstallmentPlanRequest
-	(*UpdateInstallmentPlanResponse)(nil),        // 238: finance.v1.UpdateInstallmentPlanResponse
-	(*CancelInstallmentPlanRequest)(nil),         // 239: finance.v1.CancelInstallmentPlanRequest
-	(*CancelInstallmentPlanResponse)(nil),        // 240: finance.v1.CancelInstallmentPlanResponse
-	(*MarkInstallmentChargedRequest)(nil),        // 241: finance.v1.MarkInstallmentChargedRequest
-	(*MarkInstallmentChargedResponse)(nil),       // 242: finance.v1.MarkInstallmentChargedResponse
-	(*RecordInstallmentChargeRequest)(nil),       // 243: finance.v1.RecordInstallmentChargeRequest
-	(*RecordInstallmentChargeResponse)(nil),      // 244: finance.v1.RecordInstallmentChargeResponse
-	(*UndoInstallmentChargeRequest)(nil),         // 245: finance.v1.UndoInstallmentChargeRequest
-	(*UndoInstallmentChargeResponse)(nil),        // 246: finance.v1.UndoInstallmentChargeResponse
-	(*InstallmentTransferSource)(nil),            // 247: finance.v1.InstallmentTransferSource
-	(*InstallmentAllocationInput)(nil),           // 248: finance.v1.InstallmentAllocationInput
-	(*RecordInstallmentPaymentRequest)(nil),      // 249: finance.v1.RecordInstallmentPaymentRequest
-	(*RecordInstallmentPaymentResponse)(nil),     // 250: finance.v1.RecordInstallmentPaymentResponse
-	(*UndoInstallmentPaymentRequest)(nil),        // 251: finance.v1.UndoInstallmentPaymentRequest
-	(*UndoInstallmentPaymentResponse)(nil),       // 252: finance.v1.UndoInstallmentPaymentResponse
-	(*WaiveInstallmentRequest)(nil),              // 253: finance.v1.WaiveInstallmentRequest
-	(*WaiveInstallmentResponse)(nil),             // 254: finance.v1.WaiveInstallmentResponse
-	(*LinkableTransfer)(nil),                     // 255: finance.v1.LinkableTransfer
-	(*ListLinkableTransfersRequest)(nil),         // 256: finance.v1.ListLinkableTransfersRequest
-	(*ListLinkableTransfersResponse)(nil),        // 257: finance.v1.ListLinkableTransfersResponse
-	(*PreviewInstallmentSettlementRequest)(nil),  // 258: finance.v1.PreviewInstallmentSettlementRequest
-	(*PreviewInstallmentSettlementResponse)(nil), // 259: finance.v1.PreviewInstallmentSettlementResponse
-	(*SettlementPayment)(nil),                    // 260: finance.v1.SettlementPayment
-	(*SettleInstallmentPlanRequest)(nil),         // 261: finance.v1.SettleInstallmentPlanRequest
-	(*SettleInstallmentPlanResponse)(nil),        // 262: finance.v1.SettleInstallmentPlanResponse
-	(*UndoInstallmentSettlementRequest)(nil),     // 263: finance.v1.UndoInstallmentSettlementRequest
-	(*UndoInstallmentSettlementResponse)(nil),    // 264: finance.v1.UndoInstallmentSettlementResponse
-	(*TransactionSnapshot)(nil),                  // 265: finance.v1.TransactionSnapshot
-	(*TransactionEvent)(nil),                     // 266: finance.v1.TransactionEvent
-	(*ListTransactionEventsRequest)(nil),         // 267: finance.v1.ListTransactionEventsRequest
-	(*ListTransactionEventsResponse)(nil),        // 268: finance.v1.ListTransactionEventsResponse
-	(*SourceTransaction)(nil),                    // 269: finance.v1.SourceTransaction
-	(*ListTransactionsBySourceRequest)(nil),      // 270: finance.v1.ListTransactionsBySourceRequest
-	(*ListTransactionsBySourceResponse)(nil),     // 271: finance.v1.ListTransactionsBySourceResponse
-	nil,                                          // 272: finance.v1.Category.NamesEntry
-	nil,                                          // 273: finance.v1.Category.SystemNamesEntry
-	nil,                                          // 274: finance.v1.SystemCategory.NamesEntry
-	nil,                                          // 275: finance.v1.PutSystemCategoryRequest.NamesEntry
-	nil,                                          // 276: finance.v1.CreateCategoryRequest.NamesEntry
-	nil,                                          // 277: finance.v1.UpdateCategoryRequest.NamesEntry
-	(*timestamppb.Timestamp)(nil),                // 278: google.protobuf.Timestamp
+	(*MonthDue)(nil),                             // 178: finance.v1.MonthDue
+	(*MonthPoint)(nil),                           // 179: finance.v1.MonthPoint
+	(*AccountFlow)(nil),                          // 180: finance.v1.AccountFlow
+	(*CategoryTrend)(nil),                        // 181: finance.v1.CategoryTrend
+	(*GetReportRequest)(nil),                     // 182: finance.v1.GetReportRequest
+	(*GetReportResponse)(nil),                    // 183: finance.v1.GetReportResponse
+	(*NotificationSettings)(nil),                 // 184: finance.v1.NotificationSettings
+	(*Settings)(nil),                             // 185: finance.v1.Settings
+	(*GetSettingsRequest)(nil),                   // 186: finance.v1.GetSettingsRequest
+	(*GetSettingsResponse)(nil),                  // 187: finance.v1.GetSettingsResponse
+	(*UpdateSettingsRequest)(nil),                // 188: finance.v1.UpdateSettingsRequest
+	(*UpdateSettingsResponse)(nil),               // 189: finance.v1.UpdateSettingsResponse
+	(*StreamEventsRequest)(nil),                  // 190: finance.v1.StreamEventsRequest
+	(*StreamEventsResponse)(nil),                 // 191: finance.v1.StreamEventsResponse
+	(*SavingsAllocation)(nil),                    // 192: finance.v1.SavingsAllocation
+	(*SavingsGoal)(nil),                          // 193: finance.v1.SavingsGoal
+	(*SavingsEntry)(nil),                         // 194: finance.v1.SavingsEntry
+	(*SavingsUseInput)(nil),                      // 195: finance.v1.SavingsUseInput
+	(*SavingsUse)(nil),                           // 196: finance.v1.SavingsUse
+	(*SavingsMonth)(nil),                         // 197: finance.v1.SavingsMonth
+	(*SavingsReport)(nil),                        // 198: finance.v1.SavingsReport
+	(*ListSavingsGoalsRequest)(nil),              // 199: finance.v1.ListSavingsGoalsRequest
+	(*ListSavingsGoalsResponse)(nil),             // 200: finance.v1.ListSavingsGoalsResponse
+	(*GetSavingsGoalRequest)(nil),                // 201: finance.v1.GetSavingsGoalRequest
+	(*GetSavingsGoalResponse)(nil),               // 202: finance.v1.GetSavingsGoalResponse
+	(*CreateSavingsGoalRequest)(nil),             // 203: finance.v1.CreateSavingsGoalRequest
+	(*CreateSavingsGoalResponse)(nil),            // 204: finance.v1.CreateSavingsGoalResponse
+	(*UpdateSavingsGoalRequest)(nil),             // 205: finance.v1.UpdateSavingsGoalRequest
+	(*UpdateSavingsGoalResponse)(nil),            // 206: finance.v1.UpdateSavingsGoalResponse
+	(*SetSavingsGoalAccessRequest)(nil),          // 207: finance.v1.SetSavingsGoalAccessRequest
+	(*SetSavingsGoalAccessResponse)(nil),         // 208: finance.v1.SetSavingsGoalAccessResponse
+	(*ArchiveSavingsGoalRequest)(nil),            // 209: finance.v1.ArchiveSavingsGoalRequest
+	(*ArchiveSavingsGoalResponse)(nil),           // 210: finance.v1.ArchiveSavingsGoalResponse
+	(*RestoreSavingsGoalRequest)(nil),            // 211: finance.v1.RestoreSavingsGoalRequest
+	(*RestoreSavingsGoalResponse)(nil),           // 212: finance.v1.RestoreSavingsGoalResponse
+	(*AddSavingsContributionRequest)(nil),        // 213: finance.v1.AddSavingsContributionRequest
+	(*AddSavingsContributionResponse)(nil),       // 214: finance.v1.AddSavingsContributionResponse
+	(*WithdrawSavingsRequest)(nil),               // 215: finance.v1.WithdrawSavingsRequest
+	(*WithdrawSavingsResponse)(nil),              // 216: finance.v1.WithdrawSavingsResponse
+	(*UseSavingsRequest)(nil),                    // 217: finance.v1.UseSavingsRequest
+	(*UseSavingsResponse)(nil),                   // 218: finance.v1.UseSavingsResponse
+	(*MarkSavingsGoalUsedRequest)(nil),           // 219: finance.v1.MarkSavingsGoalUsedRequest
+	(*MarkSavingsGoalUsedResponse)(nil),          // 220: finance.v1.MarkSavingsGoalUsedResponse
+	(*ReopenSavingsGoalRequest)(nil),             // 221: finance.v1.ReopenSavingsGoalRequest
+	(*ReopenSavingsGoalResponse)(nil),            // 222: finance.v1.ReopenSavingsGoalResponse
+	(*ListSavingsEntriesRequest)(nil),            // 223: finance.v1.ListSavingsEntriesRequest
+	(*ListSavingsEntriesResponse)(nil),           // 224: finance.v1.ListSavingsEntriesResponse
+	(*GetSavingsReportRequest)(nil),              // 225: finance.v1.GetSavingsReportRequest
+	(*GetSavingsReportResponse)(nil),             // 226: finance.v1.GetSavingsReportResponse
+	(*InstallmentAllocation)(nil),                // 227: finance.v1.InstallmentAllocation
+	(*InstallmentPeriod)(nil),                    // 228: finance.v1.InstallmentPeriod
+	(*InstallmentSettlement)(nil),                // 229: finance.v1.InstallmentSettlement
+	(*InstallmentPlan)(nil),                      // 230: finance.v1.InstallmentPlan
+	(*ListInstallmentPlansRequest)(nil),          // 231: finance.v1.ListInstallmentPlansRequest
+	(*ListInstallmentPlansResponse)(nil),         // 232: finance.v1.ListInstallmentPlansResponse
+	(*GetInstallmentPlanRequest)(nil),            // 233: finance.v1.GetInstallmentPlanRequest
+	(*GetInstallmentPlanResponse)(nil),           // 234: finance.v1.GetInstallmentPlanResponse
+	(*CreatePurchase)(nil),                       // 235: finance.v1.CreatePurchase
+	(*CreateInstallmentPlanRequest)(nil),         // 236: finance.v1.CreateInstallmentPlanRequest
+	(*CreateInstallmentPlanResponse)(nil),        // 237: finance.v1.CreateInstallmentPlanResponse
+	(*UpdateInstallmentPlanRequest)(nil),         // 238: finance.v1.UpdateInstallmentPlanRequest
+	(*UpdateInstallmentPlanResponse)(nil),        // 239: finance.v1.UpdateInstallmentPlanResponse
+	(*CancelInstallmentPlanRequest)(nil),         // 240: finance.v1.CancelInstallmentPlanRequest
+	(*CancelInstallmentPlanResponse)(nil),        // 241: finance.v1.CancelInstallmentPlanResponse
+	(*MarkInstallmentChargedRequest)(nil),        // 242: finance.v1.MarkInstallmentChargedRequest
+	(*MarkInstallmentChargedResponse)(nil),       // 243: finance.v1.MarkInstallmentChargedResponse
+	(*RecordInstallmentChargeRequest)(nil),       // 244: finance.v1.RecordInstallmentChargeRequest
+	(*RecordInstallmentChargeResponse)(nil),      // 245: finance.v1.RecordInstallmentChargeResponse
+	(*UndoInstallmentChargeRequest)(nil),         // 246: finance.v1.UndoInstallmentChargeRequest
+	(*UndoInstallmentChargeResponse)(nil),        // 247: finance.v1.UndoInstallmentChargeResponse
+	(*InstallmentTransferSource)(nil),            // 248: finance.v1.InstallmentTransferSource
+	(*InstallmentAllocationInput)(nil),           // 249: finance.v1.InstallmentAllocationInput
+	(*RecordInstallmentPaymentRequest)(nil),      // 250: finance.v1.RecordInstallmentPaymentRequest
+	(*RecordInstallmentPaymentResponse)(nil),     // 251: finance.v1.RecordInstallmentPaymentResponse
+	(*UndoInstallmentPaymentRequest)(nil),        // 252: finance.v1.UndoInstallmentPaymentRequest
+	(*UndoInstallmentPaymentResponse)(nil),       // 253: finance.v1.UndoInstallmentPaymentResponse
+	(*WaiveInstallmentRequest)(nil),              // 254: finance.v1.WaiveInstallmentRequest
+	(*WaiveInstallmentResponse)(nil),             // 255: finance.v1.WaiveInstallmentResponse
+	(*LinkableTransfer)(nil),                     // 256: finance.v1.LinkableTransfer
+	(*ListLinkableTransfersRequest)(nil),         // 257: finance.v1.ListLinkableTransfersRequest
+	(*ListLinkableTransfersResponse)(nil),        // 258: finance.v1.ListLinkableTransfersResponse
+	(*PreviewInstallmentSettlementRequest)(nil),  // 259: finance.v1.PreviewInstallmentSettlementRequest
+	(*PreviewInstallmentSettlementResponse)(nil), // 260: finance.v1.PreviewInstallmentSettlementResponse
+	(*SettlementPayment)(nil),                    // 261: finance.v1.SettlementPayment
+	(*SettleInstallmentPlanRequest)(nil),         // 262: finance.v1.SettleInstallmentPlanRequest
+	(*SettleInstallmentPlanResponse)(nil),        // 263: finance.v1.SettleInstallmentPlanResponse
+	(*UndoInstallmentSettlementRequest)(nil),     // 264: finance.v1.UndoInstallmentSettlementRequest
+	(*UndoInstallmentSettlementResponse)(nil),    // 265: finance.v1.UndoInstallmentSettlementResponse
+	(*TransactionSnapshot)(nil),                  // 266: finance.v1.TransactionSnapshot
+	(*TransactionEvent)(nil),                     // 267: finance.v1.TransactionEvent
+	(*ListTransactionEventsRequest)(nil),         // 268: finance.v1.ListTransactionEventsRequest
+	(*ListTransactionEventsResponse)(nil),        // 269: finance.v1.ListTransactionEventsResponse
+	(*SourceTransaction)(nil),                    // 270: finance.v1.SourceTransaction
+	(*ListTransactionsBySourceRequest)(nil),      // 271: finance.v1.ListTransactionsBySourceRequest
+	(*ListTransactionsBySourceResponse)(nil),     // 272: finance.v1.ListTransactionsBySourceResponse
+	nil,                                          // 273: finance.v1.Category.NamesEntry
+	nil,                                          // 274: finance.v1.Category.SystemNamesEntry
+	nil,                                          // 275: finance.v1.SystemCategory.NamesEntry
+	nil,                                          // 276: finance.v1.PutSystemCategoryRequest.NamesEntry
+	nil,                                          // 277: finance.v1.CreateCategoryRequest.NamesEntry
+	nil,                                          // 278: finance.v1.UpdateCategoryRequest.NamesEntry
+	(*timestamppb.Timestamp)(nil),                // 279: google.protobuf.Timestamp
 }
 var file_finance_v1_finance_proto_depIdxs = []int32{
 	0,   // 0: finance.v1.Account.type:type_name -> finance.v1.AccountType
 	1,   // 1: finance.v1.Account.visibility:type_name -> finance.v1.AccountVisibility
 	2,   // 2: finance.v1.AccessGrant.level:type_name -> finance.v1.AccessLevel
 	3,   // 3: finance.v1.Category.kind:type_name -> finance.v1.CategoryKind
-	272, // 4: finance.v1.Category.names:type_name -> finance.v1.Category.NamesEntry
-	273, // 5: finance.v1.Category.system_names:type_name -> finance.v1.Category.SystemNamesEntry
+	273, // 4: finance.v1.Category.names:type_name -> finance.v1.Category.NamesEntry
+	274, // 5: finance.v1.Category.system_names:type_name -> finance.v1.Category.SystemNamesEntry
 	3,   // 6: finance.v1.SystemCategory.kind:type_name -> finance.v1.CategoryKind
-	274, // 7: finance.v1.SystemCategory.names:type_name -> finance.v1.SystemCategory.NamesEntry
+	275, // 7: finance.v1.SystemCategory.names:type_name -> finance.v1.SystemCategory.NamesEntry
 	4,   // 8: finance.v1.Transaction.type:type_name -> finance.v1.TransactionType
 	30,  // 9: finance.v1.Transaction.splits:type_name -> finance.v1.Split
-	278, // 10: finance.v1.Transaction.voided_at:type_name -> google.protobuf.Timestamp
-	278, // 11: finance.v1.Transaction.created_at:type_name -> google.protobuf.Timestamp
+	279, // 10: finance.v1.Transaction.voided_at:type_name -> google.protobuf.Timestamp
+	279, // 11: finance.v1.Transaction.created_at:type_name -> google.protobuf.Timestamp
 	5,   // 12: finance.v1.Transaction.status:type_name -> finance.v1.TransactionStatus
-	278, // 13: finance.v1.Transaction.completed_at:type_name -> google.protobuf.Timestamp
-	195, // 14: finance.v1.Transaction.savings_uses:type_name -> finance.v1.SavingsUse
+	279, // 13: finance.v1.Transaction.completed_at:type_name -> google.protobuf.Timestamp
+	196, // 14: finance.v1.Transaction.savings_uses:type_name -> finance.v1.SavingsUse
 	32,  // 15: finance.v1.Transaction.source:type_name -> finance.v1.TransactionSource
 	6,   // 16: finance.v1.LedgerEntry.entry_type:type_name -> finance.v1.EntryType
 	7,   // 17: finance.v1.LedgerEntry.direction:type_name -> finance.v1.Direction
-	278, // 18: finance.v1.LedgerEntry.posted_at:type_name -> google.protobuf.Timestamp
+	279, // 18: finance.v1.LedgerEntry.posted_at:type_name -> google.protobuf.Timestamp
 	10,  // 19: finance.v1.LoanTerms.method:type_name -> finance.v1.LoanMethod
 	11,  // 20: finance.v1.LoanTerms.prepay_mode:type_name -> finance.v1.PrepayEffect
 	36,  // 21: finance.v1.LoanTerms.rate_steps:type_name -> finance.v1.RateStep
@@ -22032,7 +22148,7 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	38,  // 27: finance.v1.Debt.schedule:type_name -> finance.v1.DebtPeriod
 	38,  // 28: finance.v1.Debt.next_period:type_name -> finance.v1.DebtPeriod
 	39,  // 29: finance.v1.Debt.payoff_quote:type_name -> finance.v1.PayoffQuote
-	195, // 30: finance.v1.DebtPayment.savings_uses:type_name -> finance.v1.SavingsUse
+	196, // 30: finance.v1.DebtPayment.savings_uses:type_name -> finance.v1.SavingsUse
 	11,  // 31: finance.v1.DebtPayment.prepay_effect:type_name -> finance.v1.PrepayEffect
 	26,  // 32: finance.v1.ListAccountsResponse.accounts:type_name -> finance.v1.Account
 	25,  // 33: finance.v1.ListAccountsResponse.assets:type_name -> finance.v1.Money
@@ -22057,15 +22173,15 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	26,  // 52: finance.v1.RestoreAccountResponse.account:type_name -> finance.v1.Account
 	29,  // 53: finance.v1.ListSystemCategoriesResponse.categories:type_name -> finance.v1.SystemCategory
 	3,   // 54: finance.v1.PutSystemCategoryRequest.kind:type_name -> finance.v1.CategoryKind
-	275, // 55: finance.v1.PutSystemCategoryRequest.names:type_name -> finance.v1.PutSystemCategoryRequest.NamesEntry
+	276, // 55: finance.v1.PutSystemCategoryRequest.names:type_name -> finance.v1.PutSystemCategoryRequest.NamesEntry
 	29,  // 56: finance.v1.PutSystemCategoryResponse.category:type_name -> finance.v1.SystemCategory
 	29,  // 57: finance.v1.ArchiveSystemCategoryResponse.category:type_name -> finance.v1.SystemCategory
 	29,  // 58: finance.v1.RestoreSystemCategoryResponse.category:type_name -> finance.v1.SystemCategory
 	28,  // 59: finance.v1.ListCategoriesResponse.categories:type_name -> finance.v1.Category
 	3,   // 60: finance.v1.CreateCategoryRequest.kind:type_name -> finance.v1.CategoryKind
-	276, // 61: finance.v1.CreateCategoryRequest.names:type_name -> finance.v1.CreateCategoryRequest.NamesEntry
+	277, // 61: finance.v1.CreateCategoryRequest.names:type_name -> finance.v1.CreateCategoryRequest.NamesEntry
 	28,  // 62: finance.v1.CreateCategoryResponse.category:type_name -> finance.v1.Category
-	277, // 63: finance.v1.UpdateCategoryRequest.names:type_name -> finance.v1.UpdateCategoryRequest.NamesEntry
+	278, // 63: finance.v1.UpdateCategoryRequest.names:type_name -> finance.v1.UpdateCategoryRequest.NamesEntry
 	28,  // 64: finance.v1.UpdateCategoryResponse.category:type_name -> finance.v1.Category
 	28,  // 65: finance.v1.ArchiveCategoryResponse.category:type_name -> finance.v1.Category
 	28,  // 66: finance.v1.RestoreCategoryResponse.category:type_name -> finance.v1.Category
@@ -22084,7 +22200,7 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	31,  // 79: finance.v1.GetTransactionResponse.transaction:type_name -> finance.v1.Transaction
 	4,   // 80: finance.v1.CreateTransactionRequest.type:type_name -> finance.v1.TransactionType
 	30,  // 81: finance.v1.CreateTransactionRequest.splits:type_name -> finance.v1.Split
-	194, // 82: finance.v1.CreateTransactionRequest.savings_use:type_name -> finance.v1.SavingsUseInput
+	195, // 82: finance.v1.CreateTransactionRequest.savings_use:type_name -> finance.v1.SavingsUseInput
 	32,  // 83: finance.v1.CreateTransactionRequest.source:type_name -> finance.v1.TransactionSource
 	31,  // 84: finance.v1.CreateTransactionResponse.transaction:type_name -> finance.v1.Transaction
 	30,  // 85: finance.v1.UpdateTransactionRequest.splits:type_name -> finance.v1.Split
@@ -22097,7 +22213,7 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	31,  // 92: finance.v1.ListRefundsResponse.refunds:type_name -> finance.v1.Transaction
 	30,  // 93: finance.v1.TransferFee.splits:type_name -> finance.v1.Split
 	119, // 94: finance.v1.CreateTransferRequest.fee:type_name -> finance.v1.TransferFee
-	194, // 95: finance.v1.CreateTransferRequest.savings_use:type_name -> finance.v1.SavingsUseInput
+	195, // 95: finance.v1.CreateTransferRequest.savings_use:type_name -> finance.v1.SavingsUseInput
 	31,  // 96: finance.v1.CreateTransferResponse.transaction:type_name -> finance.v1.Transaction
 	119, // 97: finance.v1.UpdateTransferRequest.fee:type_name -> finance.v1.TransferFee
 	31,  // 98: finance.v1.UpdateTransferResponse.transaction:type_name -> finance.v1.Transaction
@@ -22130,7 +22246,7 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	40,  // 125: finance.v1.PreviewDebtScheduleResponse.totals:type_name -> finance.v1.ScheduleTotals
 	44,  // 126: finance.v1.VoidDebtResponse.debt:type_name -> finance.v1.Debt
 	44,  // 127: finance.v1.UndoVoidDebtResponse.debt:type_name -> finance.v1.Debt
-	194, // 128: finance.v1.RecordDebtPaymentRequest.savings_use:type_name -> finance.v1.SavingsUseInput
+	195, // 128: finance.v1.RecordDebtPaymentRequest.savings_use:type_name -> finance.v1.SavingsUseInput
 	11,  // 129: finance.v1.RecordDebtPaymentRequest.prepay_effect:type_name -> finance.v1.PrepayEffect
 	45,  // 130: finance.v1.RecordDebtPaymentResponse.payment:type_name -> finance.v1.DebtPayment
 	44,  // 131: finance.v1.RecordDebtPaymentResponse.debt:type_name -> finance.v1.Debt
@@ -22164,296 +22280,297 @@ var file_finance_v1_finance_proto_depIdxs = []int32{
 	41,  // 159: finance.v1.GetDashboardResponse.upcoming_debts:type_name -> finance.v1.DebtDue
 	42,  // 160: finance.v1.GetDashboardResponse.upcoming_installments:type_name -> finance.v1.InstallmentDue
 	43,  // 161: finance.v1.GetDashboardResponse.upcoming_cards:type_name -> finance.v1.CardDue
-	13,  // 162: finance.v1.GetReportRequest.scope:type_name -> finance.v1.ReportScope
-	174, // 163: finance.v1.GetReportResponse.expense_by_category:type_name -> finance.v1.RankedAmount
-	174, // 164: finance.v1.GetReportResponse.income_by_category:type_name -> finance.v1.RankedAmount
-	174, // 165: finance.v1.GetReportResponse.expense_by_member:type_name -> finance.v1.RankedAmount
-	31,  // 166: finance.v1.GetReportResponse.top_transactions:type_name -> finance.v1.Transaction
-	178, // 167: finance.v1.GetReportResponse.cash_flow:type_name -> finance.v1.MonthPoint
-	179, // 168: finance.v1.GetReportResponse.account_flow:type_name -> finance.v1.AccountFlow
-	180, // 169: finance.v1.GetReportResponse.trends:type_name -> finance.v1.CategoryTrend
-	25,  // 170: finance.v1.GetReportResponse.other_currencies:type_name -> finance.v1.Money
-	183, // 171: finance.v1.Settings.notifications:type_name -> finance.v1.NotificationSettings
-	184, // 172: finance.v1.GetSettingsResponse.settings:type_name -> finance.v1.Settings
-	183, // 173: finance.v1.UpdateSettingsRequest.notifications:type_name -> finance.v1.NotificationSettings
-	184, // 174: finance.v1.UpdateSettingsResponse.settings:type_name -> finance.v1.Settings
-	1,   // 175: finance.v1.SavingsGoal.visibility:type_name -> finance.v1.AccountVisibility
-	15,  // 176: finance.v1.SavingsGoal.pace:type_name -> finance.v1.SavingsPace
-	191, // 177: finance.v1.SavingsGoal.allocations:type_name -> finance.v1.SavingsAllocation
-	278, // 178: finance.v1.SavingsGoal.completed_at:type_name -> google.protobuf.Timestamp
-	14,  // 179: finance.v1.SavingsGoal.status:type_name -> finance.v1.SavingsStatus
-	27,  // 180: finance.v1.SavingsGoal.grants:type_name -> finance.v1.AccessGrant
-	278, // 181: finance.v1.SavingsGoal.used_at:type_name -> google.protobuf.Timestamp
-	16,  // 182: finance.v1.SavingsEntry.kind:type_name -> finance.v1.SavingsEntryKind
-	278, // 183: finance.v1.SavingsEntry.created_at:type_name -> google.protobuf.Timestamp
-	25,  // 184: finance.v1.SavingsReport.allocated:type_name -> finance.v1.Money
-	196, // 185: finance.v1.SavingsReport.months:type_name -> finance.v1.SavingsMonth
-	193, // 186: finance.v1.SavingsReport.recent:type_name -> finance.v1.SavingsEntry
-	17,  // 187: finance.v1.ListSavingsGoalsRequest.group:type_name -> finance.v1.SavingsGroup
-	192, // 188: finance.v1.ListSavingsGoalsResponse.goals:type_name -> finance.v1.SavingsGoal
-	25,  // 189: finance.v1.ListSavingsGoalsResponse.allocated:type_name -> finance.v1.Money
-	192, // 190: finance.v1.GetSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
-	1,   // 191: finance.v1.CreateSavingsGoalRequest.visibility:type_name -> finance.v1.AccountVisibility
-	27,  // 192: finance.v1.CreateSavingsGoalRequest.grants:type_name -> finance.v1.AccessGrant
-	192, // 193: finance.v1.CreateSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
-	192, // 194: finance.v1.UpdateSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
-	1,   // 195: finance.v1.SetSavingsGoalAccessRequest.visibility:type_name -> finance.v1.AccountVisibility
-	27,  // 196: finance.v1.SetSavingsGoalAccessRequest.grants:type_name -> finance.v1.AccessGrant
-	192, // 197: finance.v1.SetSavingsGoalAccessResponse.goal:type_name -> finance.v1.SavingsGoal
-	192, // 198: finance.v1.ArchiveSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
-	192, // 199: finance.v1.RestoreSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
-	192, // 200: finance.v1.AddSavingsContributionResponse.goal:type_name -> finance.v1.SavingsGoal
-	193, // 201: finance.v1.AddSavingsContributionResponse.entry:type_name -> finance.v1.SavingsEntry
-	192, // 202: finance.v1.WithdrawSavingsResponse.goal:type_name -> finance.v1.SavingsGoal
-	193, // 203: finance.v1.WithdrawSavingsResponse.entry:type_name -> finance.v1.SavingsEntry
-	192, // 204: finance.v1.UseSavingsResponse.goal:type_name -> finance.v1.SavingsGoal
-	193, // 205: finance.v1.UseSavingsResponse.entry:type_name -> finance.v1.SavingsEntry
-	192, // 206: finance.v1.MarkSavingsGoalUsedResponse.goal:type_name -> finance.v1.SavingsGoal
-	192, // 207: finance.v1.ReopenSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
-	193, // 208: finance.v1.ListSavingsEntriesResponse.entries:type_name -> finance.v1.SavingsEntry
-	197, // 209: finance.v1.GetSavingsReportResponse.report:type_name -> finance.v1.SavingsReport
-	23,  // 210: finance.v1.InstallmentPeriod.status:type_name -> finance.v1.InstallmentPeriodStatus
-	226, // 211: finance.v1.InstallmentPeriod.allocations:type_name -> finance.v1.InstallmentAllocation
-	21,  // 212: finance.v1.InstallmentSettlement.fee_treatment:type_name -> finance.v1.InstallmentFeeTreatment
-	18,  // 213: finance.v1.InstallmentPlan.plan_type:type_name -> finance.v1.InstallmentPlanType
-	19,  // 214: finance.v1.InstallmentPlan.collection_method:type_name -> finance.v1.InstallmentCollectionMethod
-	20,  // 215: finance.v1.InstallmentPlan.fee_kind:type_name -> finance.v1.InstallmentFeeKind
-	21,  // 216: finance.v1.InstallmentPlan.fee_treatment:type_name -> finance.v1.InstallmentFeeTreatment
-	22,  // 217: finance.v1.InstallmentPlan.status:type_name -> finance.v1.InstallmentPlanStatus
-	227, // 218: finance.v1.InstallmentPlan.periods:type_name -> finance.v1.InstallmentPeriod
-	228, // 219: finance.v1.InstallmentPlan.settlement:type_name -> finance.v1.InstallmentSettlement
-	22,  // 220: finance.v1.ListInstallmentPlansRequest.status:type_name -> finance.v1.InstallmentPlanStatus
-	229, // 221: finance.v1.ListInstallmentPlansResponse.plans:type_name -> finance.v1.InstallmentPlan
-	229, // 222: finance.v1.GetInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
-	18,  // 223: finance.v1.CreateInstallmentPlanRequest.plan_type:type_name -> finance.v1.InstallmentPlanType
-	19,  // 224: finance.v1.CreateInstallmentPlanRequest.collection_method:type_name -> finance.v1.InstallmentCollectionMethod
-	20,  // 225: finance.v1.CreateInstallmentPlanRequest.fee_kind:type_name -> finance.v1.InstallmentFeeKind
-	21,  // 226: finance.v1.CreateInstallmentPlanRequest.fee_treatment:type_name -> finance.v1.InstallmentFeeTreatment
-	234, // 227: finance.v1.CreateInstallmentPlanRequest.create_purchase:type_name -> finance.v1.CreatePurchase
-	229, // 228: finance.v1.CreateInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
-	229, // 229: finance.v1.UpdateInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
-	229, // 230: finance.v1.CancelInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
-	229, // 231: finance.v1.MarkInstallmentChargedResponse.plan:type_name -> finance.v1.InstallmentPlan
-	229, // 232: finance.v1.RecordInstallmentChargeResponse.plan:type_name -> finance.v1.InstallmentPlan
-	229, // 233: finance.v1.UndoInstallmentChargeResponse.plan:type_name -> finance.v1.InstallmentPlan
-	247, // 234: finance.v1.RecordInstallmentPaymentRequest.create:type_name -> finance.v1.InstallmentTransferSource
-	248, // 235: finance.v1.RecordInstallmentPaymentRequest.allocations:type_name -> finance.v1.InstallmentAllocationInput
-	229, // 236: finance.v1.RecordInstallmentPaymentResponse.plan:type_name -> finance.v1.InstallmentPlan
-	226, // 237: finance.v1.RecordInstallmentPaymentResponse.allocations:type_name -> finance.v1.InstallmentAllocation
-	229, // 238: finance.v1.UndoInstallmentPaymentResponse.plan:type_name -> finance.v1.InstallmentPlan
-	229, // 239: finance.v1.WaiveInstallmentResponse.plan:type_name -> finance.v1.InstallmentPlan
-	255, // 240: finance.v1.ListLinkableTransfersResponse.transfers:type_name -> finance.v1.LinkableTransfer
-	21,  // 241: finance.v1.SettleInstallmentPlanRequest.settlement_fee_treatment:type_name -> finance.v1.InstallmentFeeTreatment
-	260, // 242: finance.v1.SettleInstallmentPlanRequest.create:type_name -> finance.v1.SettlementPayment
-	229, // 243: finance.v1.SettleInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
-	228, // 244: finance.v1.SettleInstallmentPlanResponse.settlement:type_name -> finance.v1.InstallmentSettlement
-	229, // 245: finance.v1.UndoInstallmentSettlementResponse.plan:type_name -> finance.v1.InstallmentPlan
-	4,   // 246: finance.v1.TransactionSnapshot.type:type_name -> finance.v1.TransactionType
-	24,  // 247: finance.v1.TransactionEvent.kind:type_name -> finance.v1.TransactionEventKind
-	32,  // 248: finance.v1.TransactionEvent.source:type_name -> finance.v1.TransactionSource
-	265, // 249: finance.v1.TransactionEvent.snapshot:type_name -> finance.v1.TransactionSnapshot
-	278, // 250: finance.v1.TransactionEvent.created_at:type_name -> google.protobuf.Timestamp
-	266, // 251: finance.v1.ListTransactionEventsResponse.events:type_name -> finance.v1.TransactionEvent
-	32,  // 252: finance.v1.SourceTransaction.source:type_name -> finance.v1.TransactionSource
-	265, // 253: finance.v1.SourceTransaction.snapshot:type_name -> finance.v1.TransactionSnapshot
-	269, // 254: finance.v1.ListTransactionsBySourceResponse.transactions:type_name -> finance.v1.SourceTransaction
-	46,  // 255: finance.v1.FinanceService.ListAccounts:input_type -> finance.v1.ListAccountsRequest
-	48,  // 256: finance.v1.FinanceService.GetAccount:input_type -> finance.v1.GetAccountRequest
-	50,  // 257: finance.v1.FinanceService.GetAccountSummary:input_type -> finance.v1.GetAccountSummaryRequest
-	52,  // 258: finance.v1.FinanceService.ListAccountEntries:input_type -> finance.v1.ListAccountEntriesRequest
-	54,  // 259: finance.v1.FinanceService.ListAccountAccess:input_type -> finance.v1.ListAccountAccessRequest
-	78,  // 260: finance.v1.FinanceService.ListCategories:input_type -> finance.v1.ListCategoriesRequest
-	70,  // 261: finance.v1.FinanceService.ListSystemCategories:input_type -> finance.v1.ListSystemCategoriesRequest
-	72,  // 262: finance.v1.FinanceService.PutSystemCategory:input_type -> finance.v1.PutSystemCategoryRequest
-	74,  // 263: finance.v1.FinanceService.ArchiveSystemCategory:input_type -> finance.v1.ArchiveSystemCategoryRequest
-	76,  // 264: finance.v1.FinanceService.RestoreSystemCategory:input_type -> finance.v1.RestoreSystemCategoryRequest
-	101, // 265: finance.v1.FinanceService.ListTransactions:input_type -> finance.v1.ListTransactionsRequest
-	103, // 266: finance.v1.FinanceService.GetTransaction:input_type -> finance.v1.GetTransactionRequest
-	117, // 267: finance.v1.FinanceService.ListRefunds:input_type -> finance.v1.ListRefundsRequest
-	128, // 268: finance.v1.FinanceService.ListBudgets:input_type -> finance.v1.ListBudgetsRequest
-	130, // 269: finance.v1.FinanceService.ListBudgetHistory:input_type -> finance.v1.ListBudgetHistoryRequest
-	138, // 270: finance.v1.FinanceService.ListDebts:input_type -> finance.v1.ListDebtsRequest
-	140, // 271: finance.v1.FinanceService.GetDebt:input_type -> finance.v1.GetDebtRequest
-	163, // 272: finance.v1.FinanceService.ListDebtPayments:input_type -> finance.v1.ListDebtPaymentsRequest
-	172, // 273: finance.v1.FinanceService.GetQuickAdd:input_type -> finance.v1.GetQuickAddRequest
-	176, // 274: finance.v1.FinanceService.GetDashboard:input_type -> finance.v1.GetDashboardRequest
-	181, // 275: finance.v1.FinanceService.GetReport:input_type -> finance.v1.GetReportRequest
-	198, // 276: finance.v1.FinanceService.ListSavingsGoals:input_type -> finance.v1.ListSavingsGoalsRequest
-	200, // 277: finance.v1.FinanceService.GetSavingsGoal:input_type -> finance.v1.GetSavingsGoalRequest
-	222, // 278: finance.v1.FinanceService.ListSavingsEntries:input_type -> finance.v1.ListSavingsEntriesRequest
-	224, // 279: finance.v1.FinanceService.GetSavingsReport:input_type -> finance.v1.GetSavingsReportRequest
-	189, // 280: finance.v1.FinanceService.StreamEvents:input_type -> finance.v1.StreamEventsRequest
-	185, // 281: finance.v1.FinanceService.GetSettings:input_type -> finance.v1.GetSettingsRequest
-	56,  // 282: finance.v1.FinanceService.CreateAccount:input_type -> finance.v1.CreateAccountRequest
-	58,  // 283: finance.v1.FinanceService.UpdateAccount:input_type -> finance.v1.UpdateAccountRequest
-	60,  // 284: finance.v1.FinanceService.AdjustAccountBalance:input_type -> finance.v1.AdjustAccountBalanceRequest
-	62,  // 285: finance.v1.FinanceService.SetAccountAccess:input_type -> finance.v1.SetAccountAccessRequest
-	64,  // 286: finance.v1.FinanceService.ArchiveAccount:input_type -> finance.v1.ArchiveAccountRequest
-	66,  // 287: finance.v1.FinanceService.RestoreAccount:input_type -> finance.v1.RestoreAccountRequest
-	68,  // 288: finance.v1.FinanceService.DeleteAccount:input_type -> finance.v1.DeleteAccountRequest
-	80,  // 289: finance.v1.FinanceService.CreateCategory:input_type -> finance.v1.CreateCategoryRequest
-	82,  // 290: finance.v1.FinanceService.UpdateCategory:input_type -> finance.v1.UpdateCategoryRequest
-	84,  // 291: finance.v1.FinanceService.ArchiveCategory:input_type -> finance.v1.ArchiveCategoryRequest
-	86,  // 292: finance.v1.FinanceService.RestoreCategory:input_type -> finance.v1.RestoreCategoryRequest
-	88,  // 293: finance.v1.FinanceService.DeleteCategory:input_type -> finance.v1.DeleteCategoryRequest
-	90,  // 294: finance.v1.FinanceService.ReassignCategory:input_type -> finance.v1.ReassignCategoryRequest
-	92,  // 295: finance.v1.FinanceService.PreviewAccountMove:input_type -> finance.v1.PreviewAccountMoveRequest
-	99,  // 296: finance.v1.FinanceService.MoveAccounts:input_type -> finance.v1.MoveAccountsRequest
-	105, // 297: finance.v1.FinanceService.CreateTransaction:input_type -> finance.v1.CreateTransactionRequest
-	107, // 298: finance.v1.FinanceService.UpdateTransaction:input_type -> finance.v1.UpdateTransactionRequest
-	267, // 299: finance.v1.FinanceService.ListTransactionEvents:input_type -> finance.v1.ListTransactionEventsRequest
-	270, // 300: finance.v1.FinanceService.ListTransactionsBySource:input_type -> finance.v1.ListTransactionsBySourceRequest
-	109, // 301: finance.v1.FinanceService.DeleteTransaction:input_type -> finance.v1.DeleteTransactionRequest
-	111, // 302: finance.v1.FinanceService.UndoDeleteTransaction:input_type -> finance.v1.UndoDeleteTransactionRequest
-	113, // 303: finance.v1.FinanceService.CompleteTransaction:input_type -> finance.v1.CompleteTransactionRequest
-	115, // 304: finance.v1.FinanceService.CreateRefund:input_type -> finance.v1.CreateRefundRequest
-	120, // 305: finance.v1.FinanceService.CreateTransfer:input_type -> finance.v1.CreateTransferRequest
-	122, // 306: finance.v1.FinanceService.UpdateTransfer:input_type -> finance.v1.UpdateTransferRequest
-	124, // 307: finance.v1.FinanceService.DeleteTransfer:input_type -> finance.v1.DeleteTransferRequest
-	126, // 308: finance.v1.FinanceService.UndoDeleteTransfer:input_type -> finance.v1.UndoDeleteTransferRequest
-	132, // 309: finance.v1.FinanceService.SetWorkspaceBudget:input_type -> finance.v1.SetWorkspaceBudgetRequest
-	134, // 310: finance.v1.FinanceService.SetCategoryBudget:input_type -> finance.v1.SetCategoryBudgetRequest
-	136, // 311: finance.v1.FinanceService.ClearBudget:input_type -> finance.v1.ClearBudgetRequest
-	142, // 312: finance.v1.FinanceService.CreateDebt:input_type -> finance.v1.CreateDebtRequest
-	145, // 313: finance.v1.FinanceService.UpdateDebt:input_type -> finance.v1.UpdateDebtRequest
-	157, // 314: finance.v1.FinanceService.VoidDebt:input_type -> finance.v1.VoidDebtRequest
-	159, // 315: finance.v1.FinanceService.UndoVoidDebt:input_type -> finance.v1.UndoVoidDebtRequest
-	161, // 316: finance.v1.FinanceService.RecordDebtPayment:input_type -> finance.v1.RecordDebtPaymentRequest
-	165, // 317: finance.v1.FinanceService.VoidDebtPayment:input_type -> finance.v1.VoidDebtPaymentRequest
-	167, // 318: finance.v1.FinanceService.UndoVoidDebtPayment:input_type -> finance.v1.UndoVoidDebtPaymentRequest
-	169, // 319: finance.v1.FinanceService.AdjustDebt:input_type -> finance.v1.AdjustDebtRequest
-	147, // 320: finance.v1.FinanceService.ConvertDebtToLoan:input_type -> finance.v1.ConvertDebtToLoanRequest
-	149, // 321: finance.v1.FinanceService.RemoveDebtLoan:input_type -> finance.v1.RemoveDebtLoanRequest
-	151, // 322: finance.v1.FinanceService.SetDebtRate:input_type -> finance.v1.SetDebtRateRequest
-	153, // 323: finance.v1.FinanceService.DeleteDebtRate:input_type -> finance.v1.DeleteDebtRateRequest
-	155, // 324: finance.v1.FinanceService.PreviewDebtSchedule:input_type -> finance.v1.PreviewDebtScheduleRequest
-	202, // 325: finance.v1.FinanceService.CreateSavingsGoal:input_type -> finance.v1.CreateSavingsGoalRequest
-	204, // 326: finance.v1.FinanceService.UpdateSavingsGoal:input_type -> finance.v1.UpdateSavingsGoalRequest
-	206, // 327: finance.v1.FinanceService.SetSavingsGoalAccess:input_type -> finance.v1.SetSavingsGoalAccessRequest
-	208, // 328: finance.v1.FinanceService.ArchiveSavingsGoal:input_type -> finance.v1.ArchiveSavingsGoalRequest
-	210, // 329: finance.v1.FinanceService.RestoreSavingsGoal:input_type -> finance.v1.RestoreSavingsGoalRequest
-	212, // 330: finance.v1.FinanceService.AddSavingsContribution:input_type -> finance.v1.AddSavingsContributionRequest
-	214, // 331: finance.v1.FinanceService.WithdrawSavings:input_type -> finance.v1.WithdrawSavingsRequest
-	216, // 332: finance.v1.FinanceService.UseSavings:input_type -> finance.v1.UseSavingsRequest
-	218, // 333: finance.v1.FinanceService.MarkSavingsGoalUsed:input_type -> finance.v1.MarkSavingsGoalUsedRequest
-	220, // 334: finance.v1.FinanceService.ReopenSavingsGoal:input_type -> finance.v1.ReopenSavingsGoalRequest
-	230, // 335: finance.v1.FinanceService.ListInstallmentPlans:input_type -> finance.v1.ListInstallmentPlansRequest
-	232, // 336: finance.v1.FinanceService.GetInstallmentPlan:input_type -> finance.v1.GetInstallmentPlanRequest
-	256, // 337: finance.v1.FinanceService.ListLinkableTransfers:input_type -> finance.v1.ListLinkableTransfersRequest
-	258, // 338: finance.v1.FinanceService.PreviewInstallmentSettlement:input_type -> finance.v1.PreviewInstallmentSettlementRequest
-	235, // 339: finance.v1.FinanceService.CreateInstallmentPlan:input_type -> finance.v1.CreateInstallmentPlanRequest
-	237, // 340: finance.v1.FinanceService.UpdateInstallmentPlan:input_type -> finance.v1.UpdateInstallmentPlanRequest
-	239, // 341: finance.v1.FinanceService.CancelInstallmentPlan:input_type -> finance.v1.CancelInstallmentPlanRequest
-	241, // 342: finance.v1.FinanceService.MarkInstallmentCharged:input_type -> finance.v1.MarkInstallmentChargedRequest
-	243, // 343: finance.v1.FinanceService.RecordInstallmentCharge:input_type -> finance.v1.RecordInstallmentChargeRequest
-	245, // 344: finance.v1.FinanceService.UndoInstallmentCharge:input_type -> finance.v1.UndoInstallmentChargeRequest
-	249, // 345: finance.v1.FinanceService.RecordInstallmentPayment:input_type -> finance.v1.RecordInstallmentPaymentRequest
-	251, // 346: finance.v1.FinanceService.UndoInstallmentPayment:input_type -> finance.v1.UndoInstallmentPaymentRequest
-	253, // 347: finance.v1.FinanceService.WaiveInstallment:input_type -> finance.v1.WaiveInstallmentRequest
-	261, // 348: finance.v1.FinanceService.SettleInstallmentPlan:input_type -> finance.v1.SettleInstallmentPlanRequest
-	263, // 349: finance.v1.FinanceService.UndoInstallmentSettlement:input_type -> finance.v1.UndoInstallmentSettlementRequest
-	187, // 350: finance.v1.FinanceService.UpdateSettings:input_type -> finance.v1.UpdateSettingsRequest
-	47,  // 351: finance.v1.FinanceService.ListAccounts:output_type -> finance.v1.ListAccountsResponse
-	49,  // 352: finance.v1.FinanceService.GetAccount:output_type -> finance.v1.GetAccountResponse
-	51,  // 353: finance.v1.FinanceService.GetAccountSummary:output_type -> finance.v1.GetAccountSummaryResponse
-	53,  // 354: finance.v1.FinanceService.ListAccountEntries:output_type -> finance.v1.ListAccountEntriesResponse
-	55,  // 355: finance.v1.FinanceService.ListAccountAccess:output_type -> finance.v1.ListAccountAccessResponse
-	79,  // 356: finance.v1.FinanceService.ListCategories:output_type -> finance.v1.ListCategoriesResponse
-	71,  // 357: finance.v1.FinanceService.ListSystemCategories:output_type -> finance.v1.ListSystemCategoriesResponse
-	73,  // 358: finance.v1.FinanceService.PutSystemCategory:output_type -> finance.v1.PutSystemCategoryResponse
-	75,  // 359: finance.v1.FinanceService.ArchiveSystemCategory:output_type -> finance.v1.ArchiveSystemCategoryResponse
-	77,  // 360: finance.v1.FinanceService.RestoreSystemCategory:output_type -> finance.v1.RestoreSystemCategoryResponse
-	102, // 361: finance.v1.FinanceService.ListTransactions:output_type -> finance.v1.ListTransactionsResponse
-	104, // 362: finance.v1.FinanceService.GetTransaction:output_type -> finance.v1.GetTransactionResponse
-	118, // 363: finance.v1.FinanceService.ListRefunds:output_type -> finance.v1.ListRefundsResponse
-	129, // 364: finance.v1.FinanceService.ListBudgets:output_type -> finance.v1.ListBudgetsResponse
-	131, // 365: finance.v1.FinanceService.ListBudgetHistory:output_type -> finance.v1.ListBudgetHistoryResponse
-	139, // 366: finance.v1.FinanceService.ListDebts:output_type -> finance.v1.ListDebtsResponse
-	141, // 367: finance.v1.FinanceService.GetDebt:output_type -> finance.v1.GetDebtResponse
-	164, // 368: finance.v1.FinanceService.ListDebtPayments:output_type -> finance.v1.ListDebtPaymentsResponse
-	173, // 369: finance.v1.FinanceService.GetQuickAdd:output_type -> finance.v1.GetQuickAddResponse
-	177, // 370: finance.v1.FinanceService.GetDashboard:output_type -> finance.v1.GetDashboardResponse
-	182, // 371: finance.v1.FinanceService.GetReport:output_type -> finance.v1.GetReportResponse
-	199, // 372: finance.v1.FinanceService.ListSavingsGoals:output_type -> finance.v1.ListSavingsGoalsResponse
-	201, // 373: finance.v1.FinanceService.GetSavingsGoal:output_type -> finance.v1.GetSavingsGoalResponse
-	223, // 374: finance.v1.FinanceService.ListSavingsEntries:output_type -> finance.v1.ListSavingsEntriesResponse
-	225, // 375: finance.v1.FinanceService.GetSavingsReport:output_type -> finance.v1.GetSavingsReportResponse
-	190, // 376: finance.v1.FinanceService.StreamEvents:output_type -> finance.v1.StreamEventsResponse
-	186, // 377: finance.v1.FinanceService.GetSettings:output_type -> finance.v1.GetSettingsResponse
-	57,  // 378: finance.v1.FinanceService.CreateAccount:output_type -> finance.v1.CreateAccountResponse
-	59,  // 379: finance.v1.FinanceService.UpdateAccount:output_type -> finance.v1.UpdateAccountResponse
-	61,  // 380: finance.v1.FinanceService.AdjustAccountBalance:output_type -> finance.v1.AdjustAccountBalanceResponse
-	63,  // 381: finance.v1.FinanceService.SetAccountAccess:output_type -> finance.v1.SetAccountAccessResponse
-	65,  // 382: finance.v1.FinanceService.ArchiveAccount:output_type -> finance.v1.ArchiveAccountResponse
-	67,  // 383: finance.v1.FinanceService.RestoreAccount:output_type -> finance.v1.RestoreAccountResponse
-	69,  // 384: finance.v1.FinanceService.DeleteAccount:output_type -> finance.v1.DeleteAccountResponse
-	81,  // 385: finance.v1.FinanceService.CreateCategory:output_type -> finance.v1.CreateCategoryResponse
-	83,  // 386: finance.v1.FinanceService.UpdateCategory:output_type -> finance.v1.UpdateCategoryResponse
-	85,  // 387: finance.v1.FinanceService.ArchiveCategory:output_type -> finance.v1.ArchiveCategoryResponse
-	87,  // 388: finance.v1.FinanceService.RestoreCategory:output_type -> finance.v1.RestoreCategoryResponse
-	89,  // 389: finance.v1.FinanceService.DeleteCategory:output_type -> finance.v1.DeleteCategoryResponse
-	91,  // 390: finance.v1.FinanceService.ReassignCategory:output_type -> finance.v1.ReassignCategoryResponse
-	98,  // 391: finance.v1.FinanceService.PreviewAccountMove:output_type -> finance.v1.PreviewAccountMoveResponse
-	100, // 392: finance.v1.FinanceService.MoveAccounts:output_type -> finance.v1.MoveAccountsResponse
-	106, // 393: finance.v1.FinanceService.CreateTransaction:output_type -> finance.v1.CreateTransactionResponse
-	108, // 394: finance.v1.FinanceService.UpdateTransaction:output_type -> finance.v1.UpdateTransactionResponse
-	268, // 395: finance.v1.FinanceService.ListTransactionEvents:output_type -> finance.v1.ListTransactionEventsResponse
-	271, // 396: finance.v1.FinanceService.ListTransactionsBySource:output_type -> finance.v1.ListTransactionsBySourceResponse
-	110, // 397: finance.v1.FinanceService.DeleteTransaction:output_type -> finance.v1.DeleteTransactionResponse
-	112, // 398: finance.v1.FinanceService.UndoDeleteTransaction:output_type -> finance.v1.UndoDeleteTransactionResponse
-	114, // 399: finance.v1.FinanceService.CompleteTransaction:output_type -> finance.v1.CompleteTransactionResponse
-	116, // 400: finance.v1.FinanceService.CreateRefund:output_type -> finance.v1.CreateRefundResponse
-	121, // 401: finance.v1.FinanceService.CreateTransfer:output_type -> finance.v1.CreateTransferResponse
-	123, // 402: finance.v1.FinanceService.UpdateTransfer:output_type -> finance.v1.UpdateTransferResponse
-	125, // 403: finance.v1.FinanceService.DeleteTransfer:output_type -> finance.v1.DeleteTransferResponse
-	127, // 404: finance.v1.FinanceService.UndoDeleteTransfer:output_type -> finance.v1.UndoDeleteTransferResponse
-	133, // 405: finance.v1.FinanceService.SetWorkspaceBudget:output_type -> finance.v1.SetWorkspaceBudgetResponse
-	135, // 406: finance.v1.FinanceService.SetCategoryBudget:output_type -> finance.v1.SetCategoryBudgetResponse
-	137, // 407: finance.v1.FinanceService.ClearBudget:output_type -> finance.v1.ClearBudgetResponse
-	144, // 408: finance.v1.FinanceService.CreateDebt:output_type -> finance.v1.CreateDebtResponse
-	146, // 409: finance.v1.FinanceService.UpdateDebt:output_type -> finance.v1.UpdateDebtResponse
-	158, // 410: finance.v1.FinanceService.VoidDebt:output_type -> finance.v1.VoidDebtResponse
-	160, // 411: finance.v1.FinanceService.UndoVoidDebt:output_type -> finance.v1.UndoVoidDebtResponse
-	162, // 412: finance.v1.FinanceService.RecordDebtPayment:output_type -> finance.v1.RecordDebtPaymentResponse
-	166, // 413: finance.v1.FinanceService.VoidDebtPayment:output_type -> finance.v1.VoidDebtPaymentResponse
-	168, // 414: finance.v1.FinanceService.UndoVoidDebtPayment:output_type -> finance.v1.UndoVoidDebtPaymentResponse
-	170, // 415: finance.v1.FinanceService.AdjustDebt:output_type -> finance.v1.AdjustDebtResponse
-	148, // 416: finance.v1.FinanceService.ConvertDebtToLoan:output_type -> finance.v1.ConvertDebtToLoanResponse
-	150, // 417: finance.v1.FinanceService.RemoveDebtLoan:output_type -> finance.v1.RemoveDebtLoanResponse
-	152, // 418: finance.v1.FinanceService.SetDebtRate:output_type -> finance.v1.SetDebtRateResponse
-	154, // 419: finance.v1.FinanceService.DeleteDebtRate:output_type -> finance.v1.DeleteDebtRateResponse
-	156, // 420: finance.v1.FinanceService.PreviewDebtSchedule:output_type -> finance.v1.PreviewDebtScheduleResponse
-	203, // 421: finance.v1.FinanceService.CreateSavingsGoal:output_type -> finance.v1.CreateSavingsGoalResponse
-	205, // 422: finance.v1.FinanceService.UpdateSavingsGoal:output_type -> finance.v1.UpdateSavingsGoalResponse
-	207, // 423: finance.v1.FinanceService.SetSavingsGoalAccess:output_type -> finance.v1.SetSavingsGoalAccessResponse
-	209, // 424: finance.v1.FinanceService.ArchiveSavingsGoal:output_type -> finance.v1.ArchiveSavingsGoalResponse
-	211, // 425: finance.v1.FinanceService.RestoreSavingsGoal:output_type -> finance.v1.RestoreSavingsGoalResponse
-	213, // 426: finance.v1.FinanceService.AddSavingsContribution:output_type -> finance.v1.AddSavingsContributionResponse
-	215, // 427: finance.v1.FinanceService.WithdrawSavings:output_type -> finance.v1.WithdrawSavingsResponse
-	217, // 428: finance.v1.FinanceService.UseSavings:output_type -> finance.v1.UseSavingsResponse
-	219, // 429: finance.v1.FinanceService.MarkSavingsGoalUsed:output_type -> finance.v1.MarkSavingsGoalUsedResponse
-	221, // 430: finance.v1.FinanceService.ReopenSavingsGoal:output_type -> finance.v1.ReopenSavingsGoalResponse
-	231, // 431: finance.v1.FinanceService.ListInstallmentPlans:output_type -> finance.v1.ListInstallmentPlansResponse
-	233, // 432: finance.v1.FinanceService.GetInstallmentPlan:output_type -> finance.v1.GetInstallmentPlanResponse
-	257, // 433: finance.v1.FinanceService.ListLinkableTransfers:output_type -> finance.v1.ListLinkableTransfersResponse
-	259, // 434: finance.v1.FinanceService.PreviewInstallmentSettlement:output_type -> finance.v1.PreviewInstallmentSettlementResponse
-	236, // 435: finance.v1.FinanceService.CreateInstallmentPlan:output_type -> finance.v1.CreateInstallmentPlanResponse
-	238, // 436: finance.v1.FinanceService.UpdateInstallmentPlan:output_type -> finance.v1.UpdateInstallmentPlanResponse
-	240, // 437: finance.v1.FinanceService.CancelInstallmentPlan:output_type -> finance.v1.CancelInstallmentPlanResponse
-	242, // 438: finance.v1.FinanceService.MarkInstallmentCharged:output_type -> finance.v1.MarkInstallmentChargedResponse
-	244, // 439: finance.v1.FinanceService.RecordInstallmentCharge:output_type -> finance.v1.RecordInstallmentChargeResponse
-	246, // 440: finance.v1.FinanceService.UndoInstallmentCharge:output_type -> finance.v1.UndoInstallmentChargeResponse
-	250, // 441: finance.v1.FinanceService.RecordInstallmentPayment:output_type -> finance.v1.RecordInstallmentPaymentResponse
-	252, // 442: finance.v1.FinanceService.UndoInstallmentPayment:output_type -> finance.v1.UndoInstallmentPaymentResponse
-	254, // 443: finance.v1.FinanceService.WaiveInstallment:output_type -> finance.v1.WaiveInstallmentResponse
-	262, // 444: finance.v1.FinanceService.SettleInstallmentPlan:output_type -> finance.v1.SettleInstallmentPlanResponse
-	264, // 445: finance.v1.FinanceService.UndoInstallmentSettlement:output_type -> finance.v1.UndoInstallmentSettlementResponse
-	188, // 446: finance.v1.FinanceService.UpdateSettings:output_type -> finance.v1.UpdateSettingsResponse
-	351, // [351:447] is the sub-list for method output_type
-	255, // [255:351] is the sub-list for method input_type
-	255, // [255:255] is the sub-list for extension type_name
-	255, // [255:255] is the sub-list for extension extendee
-	0,   // [0:255] is the sub-list for field type_name
+	178, // 162: finance.v1.GetDashboardResponse.due_this_month:type_name -> finance.v1.MonthDue
+	13,  // 163: finance.v1.GetReportRequest.scope:type_name -> finance.v1.ReportScope
+	174, // 164: finance.v1.GetReportResponse.expense_by_category:type_name -> finance.v1.RankedAmount
+	174, // 165: finance.v1.GetReportResponse.income_by_category:type_name -> finance.v1.RankedAmount
+	174, // 166: finance.v1.GetReportResponse.expense_by_member:type_name -> finance.v1.RankedAmount
+	31,  // 167: finance.v1.GetReportResponse.top_transactions:type_name -> finance.v1.Transaction
+	179, // 168: finance.v1.GetReportResponse.cash_flow:type_name -> finance.v1.MonthPoint
+	180, // 169: finance.v1.GetReportResponse.account_flow:type_name -> finance.v1.AccountFlow
+	181, // 170: finance.v1.GetReportResponse.trends:type_name -> finance.v1.CategoryTrend
+	25,  // 171: finance.v1.GetReportResponse.other_currencies:type_name -> finance.v1.Money
+	184, // 172: finance.v1.Settings.notifications:type_name -> finance.v1.NotificationSettings
+	185, // 173: finance.v1.GetSettingsResponse.settings:type_name -> finance.v1.Settings
+	184, // 174: finance.v1.UpdateSettingsRequest.notifications:type_name -> finance.v1.NotificationSettings
+	185, // 175: finance.v1.UpdateSettingsResponse.settings:type_name -> finance.v1.Settings
+	1,   // 176: finance.v1.SavingsGoal.visibility:type_name -> finance.v1.AccountVisibility
+	15,  // 177: finance.v1.SavingsGoal.pace:type_name -> finance.v1.SavingsPace
+	192, // 178: finance.v1.SavingsGoal.allocations:type_name -> finance.v1.SavingsAllocation
+	279, // 179: finance.v1.SavingsGoal.completed_at:type_name -> google.protobuf.Timestamp
+	14,  // 180: finance.v1.SavingsGoal.status:type_name -> finance.v1.SavingsStatus
+	27,  // 181: finance.v1.SavingsGoal.grants:type_name -> finance.v1.AccessGrant
+	279, // 182: finance.v1.SavingsGoal.used_at:type_name -> google.protobuf.Timestamp
+	16,  // 183: finance.v1.SavingsEntry.kind:type_name -> finance.v1.SavingsEntryKind
+	279, // 184: finance.v1.SavingsEntry.created_at:type_name -> google.protobuf.Timestamp
+	25,  // 185: finance.v1.SavingsReport.allocated:type_name -> finance.v1.Money
+	197, // 186: finance.v1.SavingsReport.months:type_name -> finance.v1.SavingsMonth
+	194, // 187: finance.v1.SavingsReport.recent:type_name -> finance.v1.SavingsEntry
+	17,  // 188: finance.v1.ListSavingsGoalsRequest.group:type_name -> finance.v1.SavingsGroup
+	193, // 189: finance.v1.ListSavingsGoalsResponse.goals:type_name -> finance.v1.SavingsGoal
+	25,  // 190: finance.v1.ListSavingsGoalsResponse.allocated:type_name -> finance.v1.Money
+	193, // 191: finance.v1.GetSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
+	1,   // 192: finance.v1.CreateSavingsGoalRequest.visibility:type_name -> finance.v1.AccountVisibility
+	27,  // 193: finance.v1.CreateSavingsGoalRequest.grants:type_name -> finance.v1.AccessGrant
+	193, // 194: finance.v1.CreateSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
+	193, // 195: finance.v1.UpdateSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
+	1,   // 196: finance.v1.SetSavingsGoalAccessRequest.visibility:type_name -> finance.v1.AccountVisibility
+	27,  // 197: finance.v1.SetSavingsGoalAccessRequest.grants:type_name -> finance.v1.AccessGrant
+	193, // 198: finance.v1.SetSavingsGoalAccessResponse.goal:type_name -> finance.v1.SavingsGoal
+	193, // 199: finance.v1.ArchiveSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
+	193, // 200: finance.v1.RestoreSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
+	193, // 201: finance.v1.AddSavingsContributionResponse.goal:type_name -> finance.v1.SavingsGoal
+	194, // 202: finance.v1.AddSavingsContributionResponse.entry:type_name -> finance.v1.SavingsEntry
+	193, // 203: finance.v1.WithdrawSavingsResponse.goal:type_name -> finance.v1.SavingsGoal
+	194, // 204: finance.v1.WithdrawSavingsResponse.entry:type_name -> finance.v1.SavingsEntry
+	193, // 205: finance.v1.UseSavingsResponse.goal:type_name -> finance.v1.SavingsGoal
+	194, // 206: finance.v1.UseSavingsResponse.entry:type_name -> finance.v1.SavingsEntry
+	193, // 207: finance.v1.MarkSavingsGoalUsedResponse.goal:type_name -> finance.v1.SavingsGoal
+	193, // 208: finance.v1.ReopenSavingsGoalResponse.goal:type_name -> finance.v1.SavingsGoal
+	194, // 209: finance.v1.ListSavingsEntriesResponse.entries:type_name -> finance.v1.SavingsEntry
+	198, // 210: finance.v1.GetSavingsReportResponse.report:type_name -> finance.v1.SavingsReport
+	23,  // 211: finance.v1.InstallmentPeriod.status:type_name -> finance.v1.InstallmentPeriodStatus
+	227, // 212: finance.v1.InstallmentPeriod.allocations:type_name -> finance.v1.InstallmentAllocation
+	21,  // 213: finance.v1.InstallmentSettlement.fee_treatment:type_name -> finance.v1.InstallmentFeeTreatment
+	18,  // 214: finance.v1.InstallmentPlan.plan_type:type_name -> finance.v1.InstallmentPlanType
+	19,  // 215: finance.v1.InstallmentPlan.collection_method:type_name -> finance.v1.InstallmentCollectionMethod
+	20,  // 216: finance.v1.InstallmentPlan.fee_kind:type_name -> finance.v1.InstallmentFeeKind
+	21,  // 217: finance.v1.InstallmentPlan.fee_treatment:type_name -> finance.v1.InstallmentFeeTreatment
+	22,  // 218: finance.v1.InstallmentPlan.status:type_name -> finance.v1.InstallmentPlanStatus
+	228, // 219: finance.v1.InstallmentPlan.periods:type_name -> finance.v1.InstallmentPeriod
+	229, // 220: finance.v1.InstallmentPlan.settlement:type_name -> finance.v1.InstallmentSettlement
+	22,  // 221: finance.v1.ListInstallmentPlansRequest.status:type_name -> finance.v1.InstallmentPlanStatus
+	230, // 222: finance.v1.ListInstallmentPlansResponse.plans:type_name -> finance.v1.InstallmentPlan
+	230, // 223: finance.v1.GetInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
+	18,  // 224: finance.v1.CreateInstallmentPlanRequest.plan_type:type_name -> finance.v1.InstallmentPlanType
+	19,  // 225: finance.v1.CreateInstallmentPlanRequest.collection_method:type_name -> finance.v1.InstallmentCollectionMethod
+	20,  // 226: finance.v1.CreateInstallmentPlanRequest.fee_kind:type_name -> finance.v1.InstallmentFeeKind
+	21,  // 227: finance.v1.CreateInstallmentPlanRequest.fee_treatment:type_name -> finance.v1.InstallmentFeeTreatment
+	235, // 228: finance.v1.CreateInstallmentPlanRequest.create_purchase:type_name -> finance.v1.CreatePurchase
+	230, // 229: finance.v1.CreateInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
+	230, // 230: finance.v1.UpdateInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
+	230, // 231: finance.v1.CancelInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
+	230, // 232: finance.v1.MarkInstallmentChargedResponse.plan:type_name -> finance.v1.InstallmentPlan
+	230, // 233: finance.v1.RecordInstallmentChargeResponse.plan:type_name -> finance.v1.InstallmentPlan
+	230, // 234: finance.v1.UndoInstallmentChargeResponse.plan:type_name -> finance.v1.InstallmentPlan
+	248, // 235: finance.v1.RecordInstallmentPaymentRequest.create:type_name -> finance.v1.InstallmentTransferSource
+	249, // 236: finance.v1.RecordInstallmentPaymentRequest.allocations:type_name -> finance.v1.InstallmentAllocationInput
+	230, // 237: finance.v1.RecordInstallmentPaymentResponse.plan:type_name -> finance.v1.InstallmentPlan
+	227, // 238: finance.v1.RecordInstallmentPaymentResponse.allocations:type_name -> finance.v1.InstallmentAllocation
+	230, // 239: finance.v1.UndoInstallmentPaymentResponse.plan:type_name -> finance.v1.InstallmentPlan
+	230, // 240: finance.v1.WaiveInstallmentResponse.plan:type_name -> finance.v1.InstallmentPlan
+	256, // 241: finance.v1.ListLinkableTransfersResponse.transfers:type_name -> finance.v1.LinkableTransfer
+	21,  // 242: finance.v1.SettleInstallmentPlanRequest.settlement_fee_treatment:type_name -> finance.v1.InstallmentFeeTreatment
+	261, // 243: finance.v1.SettleInstallmentPlanRequest.create:type_name -> finance.v1.SettlementPayment
+	230, // 244: finance.v1.SettleInstallmentPlanResponse.plan:type_name -> finance.v1.InstallmentPlan
+	229, // 245: finance.v1.SettleInstallmentPlanResponse.settlement:type_name -> finance.v1.InstallmentSettlement
+	230, // 246: finance.v1.UndoInstallmentSettlementResponse.plan:type_name -> finance.v1.InstallmentPlan
+	4,   // 247: finance.v1.TransactionSnapshot.type:type_name -> finance.v1.TransactionType
+	24,  // 248: finance.v1.TransactionEvent.kind:type_name -> finance.v1.TransactionEventKind
+	32,  // 249: finance.v1.TransactionEvent.source:type_name -> finance.v1.TransactionSource
+	266, // 250: finance.v1.TransactionEvent.snapshot:type_name -> finance.v1.TransactionSnapshot
+	279, // 251: finance.v1.TransactionEvent.created_at:type_name -> google.protobuf.Timestamp
+	267, // 252: finance.v1.ListTransactionEventsResponse.events:type_name -> finance.v1.TransactionEvent
+	32,  // 253: finance.v1.SourceTransaction.source:type_name -> finance.v1.TransactionSource
+	266, // 254: finance.v1.SourceTransaction.snapshot:type_name -> finance.v1.TransactionSnapshot
+	270, // 255: finance.v1.ListTransactionsBySourceResponse.transactions:type_name -> finance.v1.SourceTransaction
+	46,  // 256: finance.v1.FinanceService.ListAccounts:input_type -> finance.v1.ListAccountsRequest
+	48,  // 257: finance.v1.FinanceService.GetAccount:input_type -> finance.v1.GetAccountRequest
+	50,  // 258: finance.v1.FinanceService.GetAccountSummary:input_type -> finance.v1.GetAccountSummaryRequest
+	52,  // 259: finance.v1.FinanceService.ListAccountEntries:input_type -> finance.v1.ListAccountEntriesRequest
+	54,  // 260: finance.v1.FinanceService.ListAccountAccess:input_type -> finance.v1.ListAccountAccessRequest
+	78,  // 261: finance.v1.FinanceService.ListCategories:input_type -> finance.v1.ListCategoriesRequest
+	70,  // 262: finance.v1.FinanceService.ListSystemCategories:input_type -> finance.v1.ListSystemCategoriesRequest
+	72,  // 263: finance.v1.FinanceService.PutSystemCategory:input_type -> finance.v1.PutSystemCategoryRequest
+	74,  // 264: finance.v1.FinanceService.ArchiveSystemCategory:input_type -> finance.v1.ArchiveSystemCategoryRequest
+	76,  // 265: finance.v1.FinanceService.RestoreSystemCategory:input_type -> finance.v1.RestoreSystemCategoryRequest
+	101, // 266: finance.v1.FinanceService.ListTransactions:input_type -> finance.v1.ListTransactionsRequest
+	103, // 267: finance.v1.FinanceService.GetTransaction:input_type -> finance.v1.GetTransactionRequest
+	117, // 268: finance.v1.FinanceService.ListRefunds:input_type -> finance.v1.ListRefundsRequest
+	128, // 269: finance.v1.FinanceService.ListBudgets:input_type -> finance.v1.ListBudgetsRequest
+	130, // 270: finance.v1.FinanceService.ListBudgetHistory:input_type -> finance.v1.ListBudgetHistoryRequest
+	138, // 271: finance.v1.FinanceService.ListDebts:input_type -> finance.v1.ListDebtsRequest
+	140, // 272: finance.v1.FinanceService.GetDebt:input_type -> finance.v1.GetDebtRequest
+	163, // 273: finance.v1.FinanceService.ListDebtPayments:input_type -> finance.v1.ListDebtPaymentsRequest
+	172, // 274: finance.v1.FinanceService.GetQuickAdd:input_type -> finance.v1.GetQuickAddRequest
+	176, // 275: finance.v1.FinanceService.GetDashboard:input_type -> finance.v1.GetDashboardRequest
+	182, // 276: finance.v1.FinanceService.GetReport:input_type -> finance.v1.GetReportRequest
+	199, // 277: finance.v1.FinanceService.ListSavingsGoals:input_type -> finance.v1.ListSavingsGoalsRequest
+	201, // 278: finance.v1.FinanceService.GetSavingsGoal:input_type -> finance.v1.GetSavingsGoalRequest
+	223, // 279: finance.v1.FinanceService.ListSavingsEntries:input_type -> finance.v1.ListSavingsEntriesRequest
+	225, // 280: finance.v1.FinanceService.GetSavingsReport:input_type -> finance.v1.GetSavingsReportRequest
+	190, // 281: finance.v1.FinanceService.StreamEvents:input_type -> finance.v1.StreamEventsRequest
+	186, // 282: finance.v1.FinanceService.GetSettings:input_type -> finance.v1.GetSettingsRequest
+	56,  // 283: finance.v1.FinanceService.CreateAccount:input_type -> finance.v1.CreateAccountRequest
+	58,  // 284: finance.v1.FinanceService.UpdateAccount:input_type -> finance.v1.UpdateAccountRequest
+	60,  // 285: finance.v1.FinanceService.AdjustAccountBalance:input_type -> finance.v1.AdjustAccountBalanceRequest
+	62,  // 286: finance.v1.FinanceService.SetAccountAccess:input_type -> finance.v1.SetAccountAccessRequest
+	64,  // 287: finance.v1.FinanceService.ArchiveAccount:input_type -> finance.v1.ArchiveAccountRequest
+	66,  // 288: finance.v1.FinanceService.RestoreAccount:input_type -> finance.v1.RestoreAccountRequest
+	68,  // 289: finance.v1.FinanceService.DeleteAccount:input_type -> finance.v1.DeleteAccountRequest
+	80,  // 290: finance.v1.FinanceService.CreateCategory:input_type -> finance.v1.CreateCategoryRequest
+	82,  // 291: finance.v1.FinanceService.UpdateCategory:input_type -> finance.v1.UpdateCategoryRequest
+	84,  // 292: finance.v1.FinanceService.ArchiveCategory:input_type -> finance.v1.ArchiveCategoryRequest
+	86,  // 293: finance.v1.FinanceService.RestoreCategory:input_type -> finance.v1.RestoreCategoryRequest
+	88,  // 294: finance.v1.FinanceService.DeleteCategory:input_type -> finance.v1.DeleteCategoryRequest
+	90,  // 295: finance.v1.FinanceService.ReassignCategory:input_type -> finance.v1.ReassignCategoryRequest
+	92,  // 296: finance.v1.FinanceService.PreviewAccountMove:input_type -> finance.v1.PreviewAccountMoveRequest
+	99,  // 297: finance.v1.FinanceService.MoveAccounts:input_type -> finance.v1.MoveAccountsRequest
+	105, // 298: finance.v1.FinanceService.CreateTransaction:input_type -> finance.v1.CreateTransactionRequest
+	107, // 299: finance.v1.FinanceService.UpdateTransaction:input_type -> finance.v1.UpdateTransactionRequest
+	268, // 300: finance.v1.FinanceService.ListTransactionEvents:input_type -> finance.v1.ListTransactionEventsRequest
+	271, // 301: finance.v1.FinanceService.ListTransactionsBySource:input_type -> finance.v1.ListTransactionsBySourceRequest
+	109, // 302: finance.v1.FinanceService.DeleteTransaction:input_type -> finance.v1.DeleteTransactionRequest
+	111, // 303: finance.v1.FinanceService.UndoDeleteTransaction:input_type -> finance.v1.UndoDeleteTransactionRequest
+	113, // 304: finance.v1.FinanceService.CompleteTransaction:input_type -> finance.v1.CompleteTransactionRequest
+	115, // 305: finance.v1.FinanceService.CreateRefund:input_type -> finance.v1.CreateRefundRequest
+	120, // 306: finance.v1.FinanceService.CreateTransfer:input_type -> finance.v1.CreateTransferRequest
+	122, // 307: finance.v1.FinanceService.UpdateTransfer:input_type -> finance.v1.UpdateTransferRequest
+	124, // 308: finance.v1.FinanceService.DeleteTransfer:input_type -> finance.v1.DeleteTransferRequest
+	126, // 309: finance.v1.FinanceService.UndoDeleteTransfer:input_type -> finance.v1.UndoDeleteTransferRequest
+	132, // 310: finance.v1.FinanceService.SetWorkspaceBudget:input_type -> finance.v1.SetWorkspaceBudgetRequest
+	134, // 311: finance.v1.FinanceService.SetCategoryBudget:input_type -> finance.v1.SetCategoryBudgetRequest
+	136, // 312: finance.v1.FinanceService.ClearBudget:input_type -> finance.v1.ClearBudgetRequest
+	142, // 313: finance.v1.FinanceService.CreateDebt:input_type -> finance.v1.CreateDebtRequest
+	145, // 314: finance.v1.FinanceService.UpdateDebt:input_type -> finance.v1.UpdateDebtRequest
+	157, // 315: finance.v1.FinanceService.VoidDebt:input_type -> finance.v1.VoidDebtRequest
+	159, // 316: finance.v1.FinanceService.UndoVoidDebt:input_type -> finance.v1.UndoVoidDebtRequest
+	161, // 317: finance.v1.FinanceService.RecordDebtPayment:input_type -> finance.v1.RecordDebtPaymentRequest
+	165, // 318: finance.v1.FinanceService.VoidDebtPayment:input_type -> finance.v1.VoidDebtPaymentRequest
+	167, // 319: finance.v1.FinanceService.UndoVoidDebtPayment:input_type -> finance.v1.UndoVoidDebtPaymentRequest
+	169, // 320: finance.v1.FinanceService.AdjustDebt:input_type -> finance.v1.AdjustDebtRequest
+	147, // 321: finance.v1.FinanceService.ConvertDebtToLoan:input_type -> finance.v1.ConvertDebtToLoanRequest
+	149, // 322: finance.v1.FinanceService.RemoveDebtLoan:input_type -> finance.v1.RemoveDebtLoanRequest
+	151, // 323: finance.v1.FinanceService.SetDebtRate:input_type -> finance.v1.SetDebtRateRequest
+	153, // 324: finance.v1.FinanceService.DeleteDebtRate:input_type -> finance.v1.DeleteDebtRateRequest
+	155, // 325: finance.v1.FinanceService.PreviewDebtSchedule:input_type -> finance.v1.PreviewDebtScheduleRequest
+	203, // 326: finance.v1.FinanceService.CreateSavingsGoal:input_type -> finance.v1.CreateSavingsGoalRequest
+	205, // 327: finance.v1.FinanceService.UpdateSavingsGoal:input_type -> finance.v1.UpdateSavingsGoalRequest
+	207, // 328: finance.v1.FinanceService.SetSavingsGoalAccess:input_type -> finance.v1.SetSavingsGoalAccessRequest
+	209, // 329: finance.v1.FinanceService.ArchiveSavingsGoal:input_type -> finance.v1.ArchiveSavingsGoalRequest
+	211, // 330: finance.v1.FinanceService.RestoreSavingsGoal:input_type -> finance.v1.RestoreSavingsGoalRequest
+	213, // 331: finance.v1.FinanceService.AddSavingsContribution:input_type -> finance.v1.AddSavingsContributionRequest
+	215, // 332: finance.v1.FinanceService.WithdrawSavings:input_type -> finance.v1.WithdrawSavingsRequest
+	217, // 333: finance.v1.FinanceService.UseSavings:input_type -> finance.v1.UseSavingsRequest
+	219, // 334: finance.v1.FinanceService.MarkSavingsGoalUsed:input_type -> finance.v1.MarkSavingsGoalUsedRequest
+	221, // 335: finance.v1.FinanceService.ReopenSavingsGoal:input_type -> finance.v1.ReopenSavingsGoalRequest
+	231, // 336: finance.v1.FinanceService.ListInstallmentPlans:input_type -> finance.v1.ListInstallmentPlansRequest
+	233, // 337: finance.v1.FinanceService.GetInstallmentPlan:input_type -> finance.v1.GetInstallmentPlanRequest
+	257, // 338: finance.v1.FinanceService.ListLinkableTransfers:input_type -> finance.v1.ListLinkableTransfersRequest
+	259, // 339: finance.v1.FinanceService.PreviewInstallmentSettlement:input_type -> finance.v1.PreviewInstallmentSettlementRequest
+	236, // 340: finance.v1.FinanceService.CreateInstallmentPlan:input_type -> finance.v1.CreateInstallmentPlanRequest
+	238, // 341: finance.v1.FinanceService.UpdateInstallmentPlan:input_type -> finance.v1.UpdateInstallmentPlanRequest
+	240, // 342: finance.v1.FinanceService.CancelInstallmentPlan:input_type -> finance.v1.CancelInstallmentPlanRequest
+	242, // 343: finance.v1.FinanceService.MarkInstallmentCharged:input_type -> finance.v1.MarkInstallmentChargedRequest
+	244, // 344: finance.v1.FinanceService.RecordInstallmentCharge:input_type -> finance.v1.RecordInstallmentChargeRequest
+	246, // 345: finance.v1.FinanceService.UndoInstallmentCharge:input_type -> finance.v1.UndoInstallmentChargeRequest
+	250, // 346: finance.v1.FinanceService.RecordInstallmentPayment:input_type -> finance.v1.RecordInstallmentPaymentRequest
+	252, // 347: finance.v1.FinanceService.UndoInstallmentPayment:input_type -> finance.v1.UndoInstallmentPaymentRequest
+	254, // 348: finance.v1.FinanceService.WaiveInstallment:input_type -> finance.v1.WaiveInstallmentRequest
+	262, // 349: finance.v1.FinanceService.SettleInstallmentPlan:input_type -> finance.v1.SettleInstallmentPlanRequest
+	264, // 350: finance.v1.FinanceService.UndoInstallmentSettlement:input_type -> finance.v1.UndoInstallmentSettlementRequest
+	188, // 351: finance.v1.FinanceService.UpdateSettings:input_type -> finance.v1.UpdateSettingsRequest
+	47,  // 352: finance.v1.FinanceService.ListAccounts:output_type -> finance.v1.ListAccountsResponse
+	49,  // 353: finance.v1.FinanceService.GetAccount:output_type -> finance.v1.GetAccountResponse
+	51,  // 354: finance.v1.FinanceService.GetAccountSummary:output_type -> finance.v1.GetAccountSummaryResponse
+	53,  // 355: finance.v1.FinanceService.ListAccountEntries:output_type -> finance.v1.ListAccountEntriesResponse
+	55,  // 356: finance.v1.FinanceService.ListAccountAccess:output_type -> finance.v1.ListAccountAccessResponse
+	79,  // 357: finance.v1.FinanceService.ListCategories:output_type -> finance.v1.ListCategoriesResponse
+	71,  // 358: finance.v1.FinanceService.ListSystemCategories:output_type -> finance.v1.ListSystemCategoriesResponse
+	73,  // 359: finance.v1.FinanceService.PutSystemCategory:output_type -> finance.v1.PutSystemCategoryResponse
+	75,  // 360: finance.v1.FinanceService.ArchiveSystemCategory:output_type -> finance.v1.ArchiveSystemCategoryResponse
+	77,  // 361: finance.v1.FinanceService.RestoreSystemCategory:output_type -> finance.v1.RestoreSystemCategoryResponse
+	102, // 362: finance.v1.FinanceService.ListTransactions:output_type -> finance.v1.ListTransactionsResponse
+	104, // 363: finance.v1.FinanceService.GetTransaction:output_type -> finance.v1.GetTransactionResponse
+	118, // 364: finance.v1.FinanceService.ListRefunds:output_type -> finance.v1.ListRefundsResponse
+	129, // 365: finance.v1.FinanceService.ListBudgets:output_type -> finance.v1.ListBudgetsResponse
+	131, // 366: finance.v1.FinanceService.ListBudgetHistory:output_type -> finance.v1.ListBudgetHistoryResponse
+	139, // 367: finance.v1.FinanceService.ListDebts:output_type -> finance.v1.ListDebtsResponse
+	141, // 368: finance.v1.FinanceService.GetDebt:output_type -> finance.v1.GetDebtResponse
+	164, // 369: finance.v1.FinanceService.ListDebtPayments:output_type -> finance.v1.ListDebtPaymentsResponse
+	173, // 370: finance.v1.FinanceService.GetQuickAdd:output_type -> finance.v1.GetQuickAddResponse
+	177, // 371: finance.v1.FinanceService.GetDashboard:output_type -> finance.v1.GetDashboardResponse
+	183, // 372: finance.v1.FinanceService.GetReport:output_type -> finance.v1.GetReportResponse
+	200, // 373: finance.v1.FinanceService.ListSavingsGoals:output_type -> finance.v1.ListSavingsGoalsResponse
+	202, // 374: finance.v1.FinanceService.GetSavingsGoal:output_type -> finance.v1.GetSavingsGoalResponse
+	224, // 375: finance.v1.FinanceService.ListSavingsEntries:output_type -> finance.v1.ListSavingsEntriesResponse
+	226, // 376: finance.v1.FinanceService.GetSavingsReport:output_type -> finance.v1.GetSavingsReportResponse
+	191, // 377: finance.v1.FinanceService.StreamEvents:output_type -> finance.v1.StreamEventsResponse
+	187, // 378: finance.v1.FinanceService.GetSettings:output_type -> finance.v1.GetSettingsResponse
+	57,  // 379: finance.v1.FinanceService.CreateAccount:output_type -> finance.v1.CreateAccountResponse
+	59,  // 380: finance.v1.FinanceService.UpdateAccount:output_type -> finance.v1.UpdateAccountResponse
+	61,  // 381: finance.v1.FinanceService.AdjustAccountBalance:output_type -> finance.v1.AdjustAccountBalanceResponse
+	63,  // 382: finance.v1.FinanceService.SetAccountAccess:output_type -> finance.v1.SetAccountAccessResponse
+	65,  // 383: finance.v1.FinanceService.ArchiveAccount:output_type -> finance.v1.ArchiveAccountResponse
+	67,  // 384: finance.v1.FinanceService.RestoreAccount:output_type -> finance.v1.RestoreAccountResponse
+	69,  // 385: finance.v1.FinanceService.DeleteAccount:output_type -> finance.v1.DeleteAccountResponse
+	81,  // 386: finance.v1.FinanceService.CreateCategory:output_type -> finance.v1.CreateCategoryResponse
+	83,  // 387: finance.v1.FinanceService.UpdateCategory:output_type -> finance.v1.UpdateCategoryResponse
+	85,  // 388: finance.v1.FinanceService.ArchiveCategory:output_type -> finance.v1.ArchiveCategoryResponse
+	87,  // 389: finance.v1.FinanceService.RestoreCategory:output_type -> finance.v1.RestoreCategoryResponse
+	89,  // 390: finance.v1.FinanceService.DeleteCategory:output_type -> finance.v1.DeleteCategoryResponse
+	91,  // 391: finance.v1.FinanceService.ReassignCategory:output_type -> finance.v1.ReassignCategoryResponse
+	98,  // 392: finance.v1.FinanceService.PreviewAccountMove:output_type -> finance.v1.PreviewAccountMoveResponse
+	100, // 393: finance.v1.FinanceService.MoveAccounts:output_type -> finance.v1.MoveAccountsResponse
+	106, // 394: finance.v1.FinanceService.CreateTransaction:output_type -> finance.v1.CreateTransactionResponse
+	108, // 395: finance.v1.FinanceService.UpdateTransaction:output_type -> finance.v1.UpdateTransactionResponse
+	269, // 396: finance.v1.FinanceService.ListTransactionEvents:output_type -> finance.v1.ListTransactionEventsResponse
+	272, // 397: finance.v1.FinanceService.ListTransactionsBySource:output_type -> finance.v1.ListTransactionsBySourceResponse
+	110, // 398: finance.v1.FinanceService.DeleteTransaction:output_type -> finance.v1.DeleteTransactionResponse
+	112, // 399: finance.v1.FinanceService.UndoDeleteTransaction:output_type -> finance.v1.UndoDeleteTransactionResponse
+	114, // 400: finance.v1.FinanceService.CompleteTransaction:output_type -> finance.v1.CompleteTransactionResponse
+	116, // 401: finance.v1.FinanceService.CreateRefund:output_type -> finance.v1.CreateRefundResponse
+	121, // 402: finance.v1.FinanceService.CreateTransfer:output_type -> finance.v1.CreateTransferResponse
+	123, // 403: finance.v1.FinanceService.UpdateTransfer:output_type -> finance.v1.UpdateTransferResponse
+	125, // 404: finance.v1.FinanceService.DeleteTransfer:output_type -> finance.v1.DeleteTransferResponse
+	127, // 405: finance.v1.FinanceService.UndoDeleteTransfer:output_type -> finance.v1.UndoDeleteTransferResponse
+	133, // 406: finance.v1.FinanceService.SetWorkspaceBudget:output_type -> finance.v1.SetWorkspaceBudgetResponse
+	135, // 407: finance.v1.FinanceService.SetCategoryBudget:output_type -> finance.v1.SetCategoryBudgetResponse
+	137, // 408: finance.v1.FinanceService.ClearBudget:output_type -> finance.v1.ClearBudgetResponse
+	144, // 409: finance.v1.FinanceService.CreateDebt:output_type -> finance.v1.CreateDebtResponse
+	146, // 410: finance.v1.FinanceService.UpdateDebt:output_type -> finance.v1.UpdateDebtResponse
+	158, // 411: finance.v1.FinanceService.VoidDebt:output_type -> finance.v1.VoidDebtResponse
+	160, // 412: finance.v1.FinanceService.UndoVoidDebt:output_type -> finance.v1.UndoVoidDebtResponse
+	162, // 413: finance.v1.FinanceService.RecordDebtPayment:output_type -> finance.v1.RecordDebtPaymentResponse
+	166, // 414: finance.v1.FinanceService.VoidDebtPayment:output_type -> finance.v1.VoidDebtPaymentResponse
+	168, // 415: finance.v1.FinanceService.UndoVoidDebtPayment:output_type -> finance.v1.UndoVoidDebtPaymentResponse
+	170, // 416: finance.v1.FinanceService.AdjustDebt:output_type -> finance.v1.AdjustDebtResponse
+	148, // 417: finance.v1.FinanceService.ConvertDebtToLoan:output_type -> finance.v1.ConvertDebtToLoanResponse
+	150, // 418: finance.v1.FinanceService.RemoveDebtLoan:output_type -> finance.v1.RemoveDebtLoanResponse
+	152, // 419: finance.v1.FinanceService.SetDebtRate:output_type -> finance.v1.SetDebtRateResponse
+	154, // 420: finance.v1.FinanceService.DeleteDebtRate:output_type -> finance.v1.DeleteDebtRateResponse
+	156, // 421: finance.v1.FinanceService.PreviewDebtSchedule:output_type -> finance.v1.PreviewDebtScheduleResponse
+	204, // 422: finance.v1.FinanceService.CreateSavingsGoal:output_type -> finance.v1.CreateSavingsGoalResponse
+	206, // 423: finance.v1.FinanceService.UpdateSavingsGoal:output_type -> finance.v1.UpdateSavingsGoalResponse
+	208, // 424: finance.v1.FinanceService.SetSavingsGoalAccess:output_type -> finance.v1.SetSavingsGoalAccessResponse
+	210, // 425: finance.v1.FinanceService.ArchiveSavingsGoal:output_type -> finance.v1.ArchiveSavingsGoalResponse
+	212, // 426: finance.v1.FinanceService.RestoreSavingsGoal:output_type -> finance.v1.RestoreSavingsGoalResponse
+	214, // 427: finance.v1.FinanceService.AddSavingsContribution:output_type -> finance.v1.AddSavingsContributionResponse
+	216, // 428: finance.v1.FinanceService.WithdrawSavings:output_type -> finance.v1.WithdrawSavingsResponse
+	218, // 429: finance.v1.FinanceService.UseSavings:output_type -> finance.v1.UseSavingsResponse
+	220, // 430: finance.v1.FinanceService.MarkSavingsGoalUsed:output_type -> finance.v1.MarkSavingsGoalUsedResponse
+	222, // 431: finance.v1.FinanceService.ReopenSavingsGoal:output_type -> finance.v1.ReopenSavingsGoalResponse
+	232, // 432: finance.v1.FinanceService.ListInstallmentPlans:output_type -> finance.v1.ListInstallmentPlansResponse
+	234, // 433: finance.v1.FinanceService.GetInstallmentPlan:output_type -> finance.v1.GetInstallmentPlanResponse
+	258, // 434: finance.v1.FinanceService.ListLinkableTransfers:output_type -> finance.v1.ListLinkableTransfersResponse
+	260, // 435: finance.v1.FinanceService.PreviewInstallmentSettlement:output_type -> finance.v1.PreviewInstallmentSettlementResponse
+	237, // 436: finance.v1.FinanceService.CreateInstallmentPlan:output_type -> finance.v1.CreateInstallmentPlanResponse
+	239, // 437: finance.v1.FinanceService.UpdateInstallmentPlan:output_type -> finance.v1.UpdateInstallmentPlanResponse
+	241, // 438: finance.v1.FinanceService.CancelInstallmentPlan:output_type -> finance.v1.CancelInstallmentPlanResponse
+	243, // 439: finance.v1.FinanceService.MarkInstallmentCharged:output_type -> finance.v1.MarkInstallmentChargedResponse
+	245, // 440: finance.v1.FinanceService.RecordInstallmentCharge:output_type -> finance.v1.RecordInstallmentChargeResponse
+	247, // 441: finance.v1.FinanceService.UndoInstallmentCharge:output_type -> finance.v1.UndoInstallmentChargeResponse
+	251, // 442: finance.v1.FinanceService.RecordInstallmentPayment:output_type -> finance.v1.RecordInstallmentPaymentResponse
+	253, // 443: finance.v1.FinanceService.UndoInstallmentPayment:output_type -> finance.v1.UndoInstallmentPaymentResponse
+	255, // 444: finance.v1.FinanceService.WaiveInstallment:output_type -> finance.v1.WaiveInstallmentResponse
+	263, // 445: finance.v1.FinanceService.SettleInstallmentPlan:output_type -> finance.v1.SettleInstallmentPlanResponse
+	265, // 446: finance.v1.FinanceService.UndoInstallmentSettlement:output_type -> finance.v1.UndoInstallmentSettlementResponse
+	189, // 447: finance.v1.FinanceService.UpdateSettings:output_type -> finance.v1.UpdateSettingsResponse
+	352, // [352:448] is the sub-list for method output_type
+	256, // [256:352] is the sub-list for method input_type
+	256, // [256:256] is the sub-list for extension type_name
+	256, // [256:256] is the sub-list for extension extendee
+	0,   // [0:256] is the sub-list for field type_name
 }
 
 func init() { file_finance_v1_finance_proto_init() }
@@ -22466,12 +22583,12 @@ func file_finance_v1_finance_proto_init() {
 	file_finance_v1_finance_proto_msgTypes[33].OneofWrappers = []any{}
 	file_finance_v1_finance_proto_msgTypes[120].OneofWrappers = []any{}
 	file_finance_v1_finance_proto_msgTypes[136].OneofWrappers = []any{}
-	file_finance_v1_finance_proto_msgTypes[212].OneofWrappers = []any{}
-	file_finance_v1_finance_proto_msgTypes[224].OneofWrappers = []any{
+	file_finance_v1_finance_proto_msgTypes[213].OneofWrappers = []any{}
+	file_finance_v1_finance_proto_msgTypes[225].OneofWrappers = []any{
 		(*RecordInstallmentPaymentRequest_Create)(nil),
 		(*RecordInstallmentPaymentRequest_ExistingTransactionId)(nil),
 	}
-	file_finance_v1_finance_proto_msgTypes[236].OneofWrappers = []any{
+	file_finance_v1_finance_proto_msgTypes[237].OneofWrappers = []any{
 		(*SettleInstallmentPlanRequest_Create)(nil),
 		(*SettleInstallmentPlanRequest_ExistingTransactionId)(nil),
 	}
@@ -22481,7 +22598,7 @@ func file_finance_v1_finance_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_finance_v1_finance_proto_rawDesc), len(file_finance_v1_finance_proto_rawDesc)),
 			NumEnums:      25,
-			NumMessages:   253,
+			NumMessages:   254,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

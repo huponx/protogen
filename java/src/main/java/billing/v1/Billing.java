@@ -2699,6 +2699,26 @@ public final class Billing {
      */
     com.google.protobuf.ByteString
         getSourceLabelBytes();
+
+    /**
+     * <pre>
+     * The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+     * </pre>
+     *
+     * <code>string default_account_id = 330 [json_name = "defaultAccountId"];</code>
+     * @return The defaultAccountId.
+     */
+    java.lang.String getDefaultAccountId();
+    /**
+     * <pre>
+     * The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+     * </pre>
+     *
+     * <code>string default_account_id = 330 [json_name = "defaultAccountId"];</code>
+     * @return The bytes for defaultAccountId.
+     */
+    com.google.protobuf.ByteString
+        getDefaultAccountIdBytes();
   }
   /**
    * Protobuf type {@code billing.v1.Bill}
@@ -2743,6 +2763,7 @@ public final class Billing {
       lastPaidOn_ = "";
       source_ = "";
       sourceLabel_ = "";
+      defaultAccountId_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -3792,6 +3813,53 @@ public final class Billing {
       }
     }
 
+    public static final int DEFAULT_ACCOUNT_ID_FIELD_NUMBER = 330;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object defaultAccountId_ = "";
+    /**
+     * <pre>
+     * The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+     * </pre>
+     *
+     * <code>string default_account_id = 330 [json_name = "defaultAccountId"];</code>
+     * @return The defaultAccountId.
+     */
+    @java.lang.Override
+    public java.lang.String getDefaultAccountId() {
+      java.lang.Object ref = defaultAccountId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        defaultAccountId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+     * </pre>
+     *
+     * <code>string default_account_id = 330 [json_name = "defaultAccountId"];</code>
+     * @return The bytes for defaultAccountId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDefaultAccountIdBytes() {
+      java.lang.Object ref = defaultAccountId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        defaultAccountId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -3901,6 +3969,9 @@ public final class Billing {
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(sourceLabel_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 320, sourceLabel_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(defaultAccountId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 330, defaultAccountId_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -4019,6 +4090,9 @@ public final class Billing {
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(sourceLabel_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(320, sourceLabel_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(defaultAccountId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(330, defaultAccountId_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -4101,6 +4175,8 @@ public final class Billing {
           .equals(other.getSource())) return false;
       if (!getSourceLabel()
           .equals(other.getSourceLabel())) return false;
+      if (!getDefaultAccountId()
+          .equals(other.getDefaultAccountId())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -4189,6 +4265,8 @@ public final class Billing {
       hash = (53 * hash) + getSource().hashCode();
       hash = (37 * hash) + SOURCE_LABEL_FIELD_NUMBER;
       hash = (53 * hash) + getSourceLabel().hashCode();
+      hash = (37 * hash) + DEFAULT_ACCOUNT_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getDefaultAccountId().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -4327,6 +4405,7 @@ public final class Billing {
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
+        bitField1_ = 0;
         id_ = "";
         templateId_ = "";
         periodOn_ = "";
@@ -4369,6 +4448,7 @@ public final class Billing {
         lastPaidOn_ = "";
         source_ = "";
         sourceLabel_ = "";
+        defaultAccountId_ = "";
         return this;
       }
 
@@ -4397,6 +4477,7 @@ public final class Billing {
         billing.v1.Billing.Bill result = new billing.v1.Billing.Bill(this);
         buildPartialRepeatedFields(result);
         if (bitField0_ != 0) { buildPartial0(result); }
+        if (bitField1_ != 0) { buildPartial1(result); }
         onBuilt();
         return result;
       }
@@ -4513,6 +4594,13 @@ public final class Billing {
           result.sourceLabel_ = sourceLabel_;
         }
         result.bitField0_ |= to_bitField0_;
+      }
+
+      private void buildPartial1(billing.v1.Billing.Bill result) {
+        int from_bitField1_ = bitField1_;
+        if (((from_bitField1_ & 0x00000001) != 0)) {
+          result.defaultAccountId_ = defaultAccountId_;
+        }
       }
 
       @java.lang.Override
@@ -4684,6 +4772,11 @@ public final class Billing {
         if (!other.getSourceLabel().isEmpty()) {
           sourceLabel_ = other.sourceLabel_;
           bitField0_ |= 0x80000000;
+          onChanged();
+        }
+        if (!other.getDefaultAccountId().isEmpty()) {
+          defaultAccountId_ = other.defaultAccountId_;
+          bitField1_ |= 0x00000001;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -4882,6 +4975,11 @@ public final class Billing {
                 bitField0_ |= 0x80000000;
                 break;
               } // case 2562
+              case 2642: {
+                defaultAccountId_ = input.readStringRequireUtf8();
+                bitField1_ |= 0x00000001;
+                break;
+              } // case 2642
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -4898,6 +4996,7 @@ public final class Billing {
         return this;
       }
       private int bitField0_;
+      private int bitField1_;
 
       private java.lang.Object id_ = "";
       /**
@@ -7236,6 +7335,98 @@ public final class Billing {
         checkByteStringIsUtf8(value);
         sourceLabel_ = value;
         bitField0_ |= 0x80000000;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object defaultAccountId_ = "";
+      /**
+       * <pre>
+       * The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+       * </pre>
+       *
+       * <code>string default_account_id = 330 [json_name = "defaultAccountId"];</code>
+       * @return The defaultAccountId.
+       */
+      public java.lang.String getDefaultAccountId() {
+        java.lang.Object ref = defaultAccountId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          defaultAccountId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+       * </pre>
+       *
+       * <code>string default_account_id = 330 [json_name = "defaultAccountId"];</code>
+       * @return The bytes for defaultAccountId.
+       */
+      public com.google.protobuf.ByteString
+          getDefaultAccountIdBytes() {
+        java.lang.Object ref = defaultAccountId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          defaultAccountId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+       * </pre>
+       *
+       * <code>string default_account_id = 330 [json_name = "defaultAccountId"];</code>
+       * @param value The defaultAccountId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDefaultAccountId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        defaultAccountId_ = value;
+        bitField1_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+       * </pre>
+       *
+       * <code>string default_account_id = 330 [json_name = "defaultAccountId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDefaultAccountId() {
+        defaultAccountId_ = getDefaultInstance().getDefaultAccountId();
+        bitField1_ = (bitField1_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+       * </pre>
+       *
+       * <code>string default_account_id = 330 [json_name = "defaultAccountId"];</code>
+       * @param value The bytes for defaultAccountId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDefaultAccountIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        defaultAccountId_ = value;
+        bitField1_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -96011,7 +96202,7 @@ public final class Billing {
       "mount_minor\030\036 \001(\003R\017unitAmountMinor\022\032\n\010qu" +
       "antity\030( \001(\005R\010quantity\022!\n\014amount_minor\0302" +
       " \001(\003R\013amountMinor\022.\n\023finance_category_id" +
-      "\030< \001(\tR\021financeCategoryId\"\250\010\n\004Bill\022\016\n\002id" +
+      "\030< \001(\tR\021financeCategoryId\"\327\010\n\004Bill\022\016\n\002id" +
       "\030\n \001(\tR\002id\022\037\n\013template_id\030\024 \001(\tR\ntemplat" +
       "eId\022\033\n\tperiod_on\030\036 \001(\tR\010periodOn\022\034\n\tdire" +
       "ction\030( \001(\tR\tdirection\022\022\n\004name\0302 \001(\tR\004na" +
@@ -96038,472 +96229,473 @@ public final class Billing {
       "tems\022\036\n\nitem_count\030\242\002 \001(\005R\titemCount\022!\n\014" +
       "last_paid_on\030\254\002 \001(\tR\nlastPaidOn\022\027\n\006sourc" +
       "e\030\266\002 \001(\tR\006source\022\"\n\014source_label\030\300\002 \001(\tR" +
-      "\013sourceLabel\"\374\003\n\007Payment\022\016\n\002id\030\n \001(\tR\002id" +
-      "\022\027\n\007bill_id\030\024 \001(\tR\006billId\022!\n\014amount_mino" +
-      "r\030\036 \001(\003R\013amountMinor\022\027\n\007paid_on\030( \001(\tR\006p" +
-      "aidOn\022\026\n\006method\0302 \001(\tR\006method\022\034\n\treferen" +
-      "ce\030< \001(\tR\treference\022\035\n\naccount_id\030F \001(\tR" +
-      "\taccountId\0224\n\026finance_transaction_id\030P \001" +
-      "(\tR\024financeTransactionId\022\024\n\005state\030Z \001(\tR" +
-      "\005state\022\037\n\013void_reason\030d \001(\tR\nvoidReason\022" +
-      "#\n\rreview_reason\030n \001(\tR\014reviewReason\022!\n\014" +
-      "operation_id\030x \001(\tR\013operationId\022\036\n\ncreat" +
-      "ed_by\030\202\001 \001(\tR\tcreatedBy\022:\n\ncreated_at\030\214\001" +
-      " \001(\0132\032.google.protobuf.TimestampR\tcreate" +
-      "dAt\022&\n\016discount_minor\030\226\001 \001(\003R\rdiscountMi" +
-      "nor\"\324\004\n\nAdjustment\022\016\n\002id\030\n \001(\tR\002id\022\027\n\007bi" +
-      "ll_id\030\024 \001(\tR\006billId\022\'\n\017adjustment_type\030\036" +
-      " \001(\tR\016adjustmentType\022\035\n\npayment_id\030( \001(\t" +
-      "R\tpaymentId\0224\n\026reverses_adjustment_id\0302 " +
-      "\001(\tR\024reversesAdjustmentId\022(\n\020old_amount_" +
-      "minor\030< \001(\003R\016oldAmountMinor\022(\n\020new_amoun" +
-      "t_minor\030F \001(\003R\016newAmountMinor\022\037\n\013delta_m" +
-      "inor\030P \001(\003R\ndeltaMinor\022\026\n\006origin\030Z \001(\tR\006" +
-      "origin\022 \n\013provisional\030d \001(\010R\013provisional" +
-      "\022?\n\rsuperseded_at\030n \001(\0132\032.google.protobu" +
-      "f.TimestampR\014supersededAt\022\035\n\npercent_bp\030" +
-      "x \001(\003R\tpercentBp\022\027\n\006reason\030\202\001 \001(\tR\006reaso" +
-      "n\022\036\n\ncreated_by\030\214\001 \001(\tR\tcreatedBy\022:\n\ncre" +
-      "ated_at\030\226\001 \001(\0132\032.google.protobuf.Timesta" +
-      "mpR\tcreatedAt\022\033\n\010reversed\030\240\001 \001(\010R\010revers" +
-      "ed\"\363\003\n\020PaymentOperation\022\016\n\002id\030\n \001(\tR\002id\022" +
-      "\027\n\007bill_id\030\024 \001(\tR\006billId\022\035\n\npayment_id\030\036" +
-      " \001(\tR\tpaymentId\022!\n\014amount_minor\030( \001(\003R\013a" +
-      "mountMinor\0220\n\010discount\0302 \001(\0132\024.billing.v" +
-      "1.DiscountR\010discount\022%\n\016discount_minor\030<" +
-      " \001(\003R\rdiscountMinor\022\026\n\006status\030F \001(\tR\006sta" +
-      "tus\022\024\n\005error\030P \001(\tR\005error\022!\n\014error_reaso" +
-      "n\030Z \001(\tR\013errorReason\0224\n\026finance_transact" +
-      "ion_id\030d \001(\tR\024financeTransactionId\022\035\n\ncr" +
-      "eated_by\030n \001(\tR\tcreatedBy\0229\n\ncreated_at\030" +
-      "x \001(\0132\032.google.protobuf.TimestampR\tcreat" +
-      "edAt\022:\n\nupdated_at\030\202\001 \001(\0132\032.google.proto" +
-      "buf.TimestampR\tupdatedAt\"\253\001\n\nRecurrence\022" +
-      "\022\n\004unit\030\n \001(\tR\004unit\022\024\n\005every\030\024 \001(\005R\005ever" +
-      "y\022\036\n\013day_of_week\030\036 \001(\005R\tdayOfWeek\022 \n\014day" +
-      "_of_month\030( \001(\005R\ndayOfMonth\022\024\n\005month\0302 \001" +
-      "(\005R\005month\022\033\n\tanchor_on\030< \001(\tR\010anchorOn\"\373" +
-      "\005\n\010Template\022\016\n\002id\030\n \001(\tR\002id\022\034\n\tdirection" +
-      "\030\024 \001(\tR\tdirection\022\022\n\004name\030\036 \001(\tR\004name\022.\n" +
-      "\023finance_category_id\030( \001(\tR\021financeCateg" +
-      "oryId\022\"\n\014counterparty\0302 \001(\tR\014counterpart" +
-      "y\022\036\n\nvisibility\030< \001(\tR\nvisibility\022\031\n\010own" +
-      "er_id\030F \001(\tR\007ownerId\022\037\n\013assignee_id\030P \001(" +
-      "\tR\nassigneeId\022,\n\022default_account_id\030Z \001(" +
-      "\tR\020defaultAccountId\022\032\n\010currency\030d \001(\tR\010c" +
-      "urrency\022!\n\014amount_minor\030n \001(\003R\013amountMin" +
-      "or\022?\n\020default_discount\030x \001(\0132\024.billing.v" +
-      "1.DiscountR\017defaultDiscount\0227\n\nrecurrenc" +
-      "e\030\202\001 \001(\0132\026.billing.v1.RecurrenceR\nrecurr" +
-      "ence\022\032\n\010start_on\030\214\001 \001(\tR\007startOn\022\026\n\006end_" +
-      "on\030\226\001 \001(\tR\005endOn\022\027\n\006status\030\240\001 \001(\tR\006statu" +
-      "s\022,\n\021generated_through\030\252\001 \001(\tR\020generated" +
-      "Through\022 \n\013resume_from\030\264\001 \001(\tR\nresumeFro" +
-      "m\022\031\n\007version\030\276\001 \001(\003R\007version\022\023\n\004note\030\310\001 " +
-      "\001(\tR\004note\022\034\n\tcan_write\030\322\001 \001(\010R\010canWrite\022" +
-      "+\n\005items\030\334\001 \003(\0132\024.billing.v1.LineItemR\005i" +
-      "tems\"\357\002\n\020ListBillsRequest\022!\n\014workspace_i" +
-      "d\030\n \001(\tR\013workspaceId\022\020\n\003tab\030\024 \001(\tR\003tab\022\024" +
-      "\n\005query\030\036 \001(\tR\005query\022.\n\023finance_category" +
-      "_id\030( \001(\tR\021financeCategoryId\022\033\n\tmember_i" +
-      "d\0302 \001(\tR\010memberId\022\024\n\005month\030< \001(\tR\005month\022" +
-      "\034\n\tdirection\030F \001(\tR\tdirection\022\022\n\004sort\030P " +
-      "\001(\tR\004sort\022\036\n\ndescending\030Z \001(\005R\ndescendin" +
-      "g\022\037\n\013template_id\030d \001(\tR\ntemplateId\022\033\n\tpa" +
-      "ge_size\030n \001(\005R\010pageSize\022\035\n\npage_token\030x " +
-      "\001(\tR\tpageToken\"c\n\021ListBillsResponse\022&\n\005b" +
-      "ills\030\n \003(\0132\020.billing.v1.BillR\005bills\022&\n\017n" +
-      "ext_page_token\030\024 \001(\tR\rnextPageToken\"L\n\016G" +
-      "etBillRequest\022!\n\014workspace_id\030\n \001(\tR\013wor" +
-      "kspaceId\022\027\n\007bill_id\030\024 \001(\tR\006billId\"\340\001\n\017Ge" +
-      "tBillResponse\022$\n\004bill\030\n \001(\0132\020.billing.v1" +
-      ".BillR\004bill\022/\n\010payments\030\024 \003(\0132\023.billing." +
-      "v1.PaymentR\010payments\0228\n\013adjustments\030\036 \003(" +
-      "\0132\026.billing.v1.AdjustmentR\013adjustments\022<" +
-      "\n\noperations\030( \003(\0132\034.billing.v1.PaymentO" +
-      "perationR\noperations\"\333\003\n\021CreateBillReque" +
-      "st\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\'\n" +
-      "\017idempotency_key\030\024 \001(\tR\016idempotencyKey\022\034" +
-      "\n\tdirection\030\036 \001(\tR\tdirection\022\022\n\004name\030( \001" +
-      "(\tR\004name\022\022\n\004note\0302 \001(\tR\004note\022.\n\023finance_" +
-      "category_id\030< \001(\tR\021financeCategoryId\022\"\n\014" +
-      "counterparty\030F \001(\tR\014counterparty\022\036\n\nvisi" +
-      "bility\030P \001(\tR\nvisibility\022\037\n\013assignee_id\030" +
-      "Z \001(\tR\nassigneeId\022\032\n\010currency\030d \001(\tR\010cur" +
-      "rency\022!\n\014amount_minor\030n \001(\003R\013amountMinor" +
-      "\022\033\n\tissued_on\030x \001(\tR\010issuedOn\022\026\n\006due_on\030" +
-      "\202\001 \001(\tR\005dueOn\022+\n\005items\030\214\001 \003(\0132\024.billing." +
-      "v1.LineItemR\005items\"V\n\022CreateBillResponse" +
-      "\022$\n\004bill\030\n \001(\0132\020.billing.v1.BillR\004bill\022\032" +
-      "\n\010replayed\030\024 \001(\010R\010replayed\"\224\003\n\021UpdateBil" +
-      "lRequest\022!\n\014workspace_id\030\n \001(\tR\013workspac" +
-      "eId\022\027\n\007bill_id\030\024 \001(\tR\006billId\022)\n\020expected" +
-      "_version\030\036 \001(\003R\017expectedVersion\022\'\n\017idemp" +
-      "otency_key\030( \001(\tR\016idempotencyKey\022\022\n\004name" +
-      "\0302 \001(\tR\004name\022\022\n\004note\030< \001(\tR\004note\022.\n\023fina" +
-      "nce_category_id\030F \001(\tR\021financeCategoryId" +
-      "\022\"\n\014counterparty\030P \001(\tR\014counterparty\022\037\n\013" +
-      "assignee_id\030Z \001(\tR\nassigneeId\022\033\n\tissued_" +
-      "on\030d \001(\tR\010issuedOn\022\025\n\006due_on\030n \001(\tR\005dueO" +
-      "n\022\036\n\nvisibility\030x \001(\tR\nvisibility\":\n\022Upd" +
-      "ateBillResponse\022$\n\004bill\030\n \001(\0132\020.billing." +
-      "v1.BillR\004bill\"\324\001\n\026UpdateBillItemsRequest" +
+      "\013sourceLabel\022-\n\022default_account_id\030\312\002 \001(" +
+      "\tR\020defaultAccountId\"\374\003\n\007Payment\022\016\n\002id\030\n " +
+      "\001(\tR\002id\022\027\n\007bill_id\030\024 \001(\tR\006billId\022!\n\014amou" +
+      "nt_minor\030\036 \001(\003R\013amountMinor\022\027\n\007paid_on\030(" +
+      " \001(\tR\006paidOn\022\026\n\006method\0302 \001(\tR\006method\022\034\n\t" +
+      "reference\030< \001(\tR\treference\022\035\n\naccount_id" +
+      "\030F \001(\tR\taccountId\0224\n\026finance_transaction" +
+      "_id\030P \001(\tR\024financeTransactionId\022\024\n\005state" +
+      "\030Z \001(\tR\005state\022\037\n\013void_reason\030d \001(\tR\nvoid" +
+      "Reason\022#\n\rreview_reason\030n \001(\tR\014reviewRea" +
+      "son\022!\n\014operation_id\030x \001(\tR\013operationId\022\036" +
+      "\n\ncreated_by\030\202\001 \001(\tR\tcreatedBy\022:\n\ncreate" +
+      "d_at\030\214\001 \001(\0132\032.google.protobuf.TimestampR" +
+      "\tcreatedAt\022&\n\016discount_minor\030\226\001 \001(\003R\rdis" +
+      "countMinor\"\324\004\n\nAdjustment\022\016\n\002id\030\n \001(\tR\002i" +
+      "d\022\027\n\007bill_id\030\024 \001(\tR\006billId\022\'\n\017adjustment" +
+      "_type\030\036 \001(\tR\016adjustmentType\022\035\n\npayment_i" +
+      "d\030( \001(\tR\tpaymentId\0224\n\026reverses_adjustmen" +
+      "t_id\0302 \001(\tR\024reversesAdjustmentId\022(\n\020old_" +
+      "amount_minor\030< \001(\003R\016oldAmountMinor\022(\n\020ne" +
+      "w_amount_minor\030F \001(\003R\016newAmountMinor\022\037\n\013" +
+      "delta_minor\030P \001(\003R\ndeltaMinor\022\026\n\006origin\030" +
+      "Z \001(\tR\006origin\022 \n\013provisional\030d \001(\010R\013prov" +
+      "isional\022?\n\rsuperseded_at\030n \001(\0132\032.google." +
+      "protobuf.TimestampR\014supersededAt\022\035\n\nperc" +
+      "ent_bp\030x \001(\003R\tpercentBp\022\027\n\006reason\030\202\001 \001(\t" +
+      "R\006reason\022\036\n\ncreated_by\030\214\001 \001(\tR\tcreatedBy" +
+      "\022:\n\ncreated_at\030\226\001 \001(\0132\032.google.protobuf." +
+      "TimestampR\tcreatedAt\022\033\n\010reversed\030\240\001 \001(\010R" +
+      "\010reversed\"\363\003\n\020PaymentOperation\022\016\n\002id\030\n \001" +
+      "(\tR\002id\022\027\n\007bill_id\030\024 \001(\tR\006billId\022\035\n\npayme" +
+      "nt_id\030\036 \001(\tR\tpaymentId\022!\n\014amount_minor\030(" +
+      " \001(\003R\013amountMinor\0220\n\010discount\0302 \001(\0132\024.bi" +
+      "lling.v1.DiscountR\010discount\022%\n\016discount_" +
+      "minor\030< \001(\003R\rdiscountMinor\022\026\n\006status\030F \001" +
+      "(\tR\006status\022\024\n\005error\030P \001(\tR\005error\022!\n\014erro" +
+      "r_reason\030Z \001(\tR\013errorReason\0224\n\026finance_t" +
+      "ransaction_id\030d \001(\tR\024financeTransactionI" +
+      "d\022\035\n\ncreated_by\030n \001(\tR\tcreatedBy\0229\n\ncrea" +
+      "ted_at\030x \001(\0132\032.google.protobuf.Timestamp" +
+      "R\tcreatedAt\022:\n\nupdated_at\030\202\001 \001(\0132\032.googl" +
+      "e.protobuf.TimestampR\tupdatedAt\"\253\001\n\nRecu" +
+      "rrence\022\022\n\004unit\030\n \001(\tR\004unit\022\024\n\005every\030\024 \001(" +
+      "\005R\005every\022\036\n\013day_of_week\030\036 \001(\005R\tdayOfWeek" +
+      "\022 \n\014day_of_month\030( \001(\005R\ndayOfMonth\022\024\n\005mo" +
+      "nth\0302 \001(\005R\005month\022\033\n\tanchor_on\030< \001(\tR\010anc" +
+      "horOn\"\373\005\n\010Template\022\016\n\002id\030\n \001(\tR\002id\022\034\n\tdi" +
+      "rection\030\024 \001(\tR\tdirection\022\022\n\004name\030\036 \001(\tR\004" +
+      "name\022.\n\023finance_category_id\030( \001(\tR\021finan" +
+      "ceCategoryId\022\"\n\014counterparty\0302 \001(\tR\014coun" +
+      "terparty\022\036\n\nvisibility\030< \001(\tR\nvisibility" +
+      "\022\031\n\010owner_id\030F \001(\tR\007ownerId\022\037\n\013assignee_" +
+      "id\030P \001(\tR\nassigneeId\022,\n\022default_account_" +
+      "id\030Z \001(\tR\020defaultAccountId\022\032\n\010currency\030d" +
+      " \001(\tR\010currency\022!\n\014amount_minor\030n \001(\003R\013am" +
+      "ountMinor\022?\n\020default_discount\030x \001(\0132\024.bi" +
+      "lling.v1.DiscountR\017defaultDiscount\0227\n\nre" +
+      "currence\030\202\001 \001(\0132\026.billing.v1.RecurrenceR" +
+      "\nrecurrence\022\032\n\010start_on\030\214\001 \001(\tR\007startOn\022" +
+      "\026\n\006end_on\030\226\001 \001(\tR\005endOn\022\027\n\006status\030\240\001 \001(\t" +
+      "R\006status\022,\n\021generated_through\030\252\001 \001(\tR\020ge" +
+      "neratedThrough\022 \n\013resume_from\030\264\001 \001(\tR\nre" +
+      "sumeFrom\022\031\n\007version\030\276\001 \001(\003R\007version\022\023\n\004n" +
+      "ote\030\310\001 \001(\tR\004note\022\034\n\tcan_write\030\322\001 \001(\010R\010ca" +
+      "nWrite\022+\n\005items\030\334\001 \003(\0132\024.billing.v1.Line" +
+      "ItemR\005items\"\357\002\n\020ListBillsRequest\022!\n\014work" +
+      "space_id\030\n \001(\tR\013workspaceId\022\020\n\003tab\030\024 \001(\t" +
+      "R\003tab\022\024\n\005query\030\036 \001(\tR\005query\022.\n\023finance_c" +
+      "ategory_id\030( \001(\tR\021financeCategoryId\022\033\n\tm" +
+      "ember_id\0302 \001(\tR\010memberId\022\024\n\005month\030< \001(\tR" +
+      "\005month\022\034\n\tdirection\030F \001(\tR\tdirection\022\022\n\004" +
+      "sort\030P \001(\tR\004sort\022\036\n\ndescending\030Z \001(\005R\nde" +
+      "scending\022\037\n\013template_id\030d \001(\tR\ntemplateI" +
+      "d\022\033\n\tpage_size\030n \001(\005R\010pageSize\022\035\n\npage_t" +
+      "oken\030x \001(\tR\tpageToken\"c\n\021ListBillsRespon" +
+      "se\022&\n\005bills\030\n \003(\0132\020.billing.v1.BillR\005bil" +
+      "ls\022&\n\017next_page_token\030\024 \001(\tR\rnextPageTok" +
+      "en\"L\n\016GetBillRequest\022!\n\014workspace_id\030\n \001" +
+      "(\tR\013workspaceId\022\027\n\007bill_id\030\024 \001(\tR\006billId" +
+      "\"\340\001\n\017GetBillResponse\022$\n\004bill\030\n \001(\0132\020.bil" +
+      "ling.v1.BillR\004bill\022/\n\010payments\030\024 \003(\0132\023.b" +
+      "illing.v1.PaymentR\010payments\0228\n\013adjustmen" +
+      "ts\030\036 \003(\0132\026.billing.v1.AdjustmentR\013adjust" +
+      "ments\022<\n\noperations\030( \003(\0132\034.billing.v1.P" +
+      "aymentOperationR\noperations\"\333\003\n\021CreateBi" +
+      "llRequest\022!\n\014workspace_id\030\n \001(\tR\013workspa" +
+      "ceId\022\'\n\017idempotency_key\030\024 \001(\tR\016idempoten" +
+      "cyKey\022\034\n\tdirection\030\036 \001(\tR\tdirection\022\022\n\004n" +
+      "ame\030( \001(\tR\004name\022\022\n\004note\0302 \001(\tR\004note\022.\n\023f" +
+      "inance_category_id\030< \001(\tR\021financeCategor" +
+      "yId\022\"\n\014counterparty\030F \001(\tR\014counterparty\022" +
+      "\036\n\nvisibility\030P \001(\tR\nvisibility\022\037\n\013assig" +
+      "nee_id\030Z \001(\tR\nassigneeId\022\032\n\010currency\030d \001" +
+      "(\tR\010currency\022!\n\014amount_minor\030n \001(\003R\013amou" +
+      "ntMinor\022\033\n\tissued_on\030x \001(\tR\010issuedOn\022\026\n\006" +
+      "due_on\030\202\001 \001(\tR\005dueOn\022+\n\005items\030\214\001 \003(\0132\024.b" +
+      "illing.v1.LineItemR\005items\"V\n\022CreateBillR" +
+      "esponse\022$\n\004bill\030\n \001(\0132\020.billing.v1.BillR" +
+      "\004bill\022\032\n\010replayed\030\024 \001(\010R\010replayed\"\224\003\n\021Up" +
+      "dateBillRequest\022!\n\014workspace_id\030\n \001(\tR\013w" +
+      "orkspaceId\022\027\n\007bill_id\030\024 \001(\tR\006billId\022)\n\020e" +
+      "xpected_version\030\036 \001(\003R\017expectedVersion\022\'" +
+      "\n\017idempotency_key\030( \001(\tR\016idempotencyKey\022" +
+      "\022\n\004name\0302 \001(\tR\004name\022\022\n\004note\030< \001(\tR\004note\022" +
+      ".\n\023finance_category_id\030F \001(\tR\021financeCat" +
+      "egoryId\022\"\n\014counterparty\030P \001(\tR\014counterpa" +
+      "rty\022\037\n\013assignee_id\030Z \001(\tR\nassigneeId\022\033\n\t" +
+      "issued_on\030d \001(\tR\010issuedOn\022\025\n\006due_on\030n \001(" +
+      "\tR\005dueOn\022\036\n\nvisibility\030x \001(\tR\nvisibility" +
+      "\":\n\022UpdateBillResponse\022$\n\004bill\030\n \001(\0132\020.b" +
+      "illing.v1.BillR\004bill\"\324\001\n\026UpdateBillItems" +
+      "Request\022!\n\014workspace_id\030\n \001(\tR\013workspace" +
+      "Id\022\027\n\007bill_id\030\024 \001(\tR\006billId\022)\n\020expected_" +
+      "version\030\036 \001(\003R\017expectedVersion\022\'\n\017idempo" +
+      "tency_key\030( \001(\tR\016idempotencyKey\022*\n\005items" +
+      "\0302 \003(\0132\024.billing.v1.LineItemR\005items\"?\n\027U" +
+      "pdateBillItemsResponse\022$\n\004bill\030\n \001(\0132\020.b" +
+      "illing.v1.BillR\004bill\"\265\001\n\017SkipBillRequest" +
       "\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027\n\007b" +
       "ill_id\030\024 \001(\tR\006billId\022)\n\020expected_version" +
       "\030\036 \001(\003R\017expectedVersion\022\'\n\017idempotency_k" +
-      "ey\030( \001(\tR\016idempotencyKey\022*\n\005items\0302 \003(\0132" +
-      "\024.billing.v1.LineItemR\005items\"?\n\027UpdateBi" +
-      "llItemsResponse\022$\n\004bill\030\n \001(\0132\020.billing." +
-      "v1.BillR\004bill\"\265\001\n\017SkipBillRequest\022!\n\014wor" +
-      "kspace_id\030\n \001(\tR\013workspaceId\022\027\n\007bill_id\030" +
-      "\024 \001(\tR\006billId\022)\n\020expected_version\030\036 \001(\003R" +
-      "\017expectedVersion\022\'\n\017idempotency_key\030( \001(" +
-      "\tR\016idempotencyKey\022\022\n\004undo\0302 \001(\010R\004undo\"8\n" +
-      "\020SkipBillResponse\022$\n\004bill\030\n \001(\0132\020.billin" +
-      "g.v1.BillR\004bill\"\273\001\n\021CancelBillRequest\022!\n" +
-      "\014workspace_id\030\n \001(\tR\013workspaceId\022\027\n\007bill" +
-      "_id\030\024 \001(\tR\006billId\022)\n\020expected_version\030\036 " +
-      "\001(\003R\017expectedVersion\022\'\n\017idempotency_key\030" +
-      "( \001(\tR\016idempotencyKey\022\026\n\006reason\0302 \001(\tR\006r" +
-      "eason\":\n\022CancelBillResponse\022$\n\004bill\030\n \001(" +
-      "\0132\020.billing.v1.BillR\004bill\"\314\001\n\030TransferBi" +
-      "llOwnerRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
-      "rkspaceId\022\027\n\007bill_id\030\024 \001(\tR\006billId\022)\n\020ex" +
-      "pected_version\030\036 \001(\003R\017expectedVersion\022\'\n" +
-      "\017idempotency_key\030( \001(\tR\016idempotencyKey\022 " +
-      "\n\014new_owner_id\0302 \001(\tR\nnewOwnerId\"A\n\031Tran" +
-      "sferBillOwnerResponse\022$\n\004bill\030\n \001(\0132\020.bi" +
-      "lling.v1.BillR\004bill\"T\n\026CountOwnedBillsRe" +
+      "ey\030( \001(\tR\016idempotencyKey\022\022\n\004undo\0302 \001(\010R\004" +
+      "undo\"8\n\020SkipBillResponse\022$\n\004bill\030\n \001(\0132\020" +
+      ".billing.v1.BillR\004bill\"\273\001\n\021CancelBillReq" +
+      "uest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022" +
+      "\027\n\007bill_id\030\024 \001(\tR\006billId\022)\n\020expected_ver" +
+      "sion\030\036 \001(\003R\017expectedVersion\022\'\n\017idempoten" +
+      "cy_key\030( \001(\tR\016idempotencyKey\022\026\n\006reason\0302" +
+      " \001(\tR\006reason\":\n\022CancelBillResponse\022$\n\004bi" +
+      "ll\030\n \001(\0132\020.billing.v1.BillR\004bill\"\314\001\n\030Tra" +
+      "nsferBillOwnerRequest\022!\n\014workspace_id\030\n " +
+      "\001(\tR\013workspaceId\022\027\n\007bill_id\030\024 \001(\tR\006billI" +
+      "d\022)\n\020expected_version\030\036 \001(\003R\017expectedVer" +
+      "sion\022\'\n\017idempotency_key\030( \001(\tR\016idempoten" +
+      "cyKey\022 \n\014new_owner_id\0302 \001(\tR\nnewOwnerId\"" +
+      "A\n\031TransferBillOwnerResponse\022$\n\004bill\030\n \001" +
+      "(\0132\020.billing.v1.BillR\004bill\"T\n\026CountOwned" +
+      "BillsRequest\022!\n\014workspace_id\030\n \001(\tR\013work" +
+      "spaceId\022\027\n\007user_id\030\024 \001(\tR\006userId\"g\n\027Coun" +
+      "tOwnedBillsResponse\022!\n\014shared_bills\030\n \001(" +
+      "\003R\013sharedBills\022)\n\020shared_templates\030\024 \001(\003" +
+      "R\017sharedTemplates\"\322\002\n\024RecordPaymentReque" +
+      "st\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027\n" +
+      "\007bill_id\030\024 \001(\tR\006billId\022\'\n\017idempotency_ke" +
+      "y\030\036 \001(\tR\016idempotencyKey\022!\n\014amount_minor\030" +
+      "( \001(\003R\013amountMinor\022\027\n\007paid_on\0302 \001(\tR\006pai" +
+      "dOn\022\026\n\006method\030< \001(\tR\006method\022\034\n\treference" +
+      "\030F \001(\tR\treference\022\035\n\naccount_id\030P \001(\tR\ta" +
+      "ccountId\0220\n\010discount\030Z \001(\0132\024.billing.v1." +
+      "DiscountR\010discount\022\022\n\004note\030d \001(\tR\004note\"\304" +
+      "\001\n\025RecordPaymentResponse\022:\n\toperation\030\n " +
+      "\001(\0132\034.billing.v1.PaymentOperationR\topera" +
+      "tion\022-\n\007payment\030\024 \001(\0132\023.billing.v1.Payme" +
+      "ntR\007payment\022$\n\004bill\030\036 \001(\0132\020.billing.v1.B" +
+      "illR\004bill\022\032\n\010replayed\030( \001(\010R\010replayed\"\227\001" +
+      "\n\022VoidPaymentRequest\022!\n\014workspace_id\030\n \001" +
+      "(\tR\013workspaceId\022\035\n\npayment_id\030\024 \001(\tR\tpay" +
+      "mentId\022\'\n\017idempotency_key\030\036 \001(\tR\016idempot" +
+      "encyKey\022\026\n\006reason\030( \001(\tR\006reason\"j\n\023VoidP" +
+      "aymentResponse\022-\n\007payment\030\n \001(\0132\023.billin" +
+      "g.v1.PaymentR\007payment\022$\n\004bill\030\024 \001(\0132\020.bi" +
+      "lling.v1.BillR\004bill\"\236\001\n\025ResolvePaymentRe" +
       "quest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId" +
-      "\022\027\n\007user_id\030\024 \001(\tR\006userId\"g\n\027CountOwnedB" +
-      "illsResponse\022!\n\014shared_bills\030\n \001(\003R\013shar" +
-      "edBills\022)\n\020shared_templates\030\024 \001(\003R\017share" +
-      "dTemplates\"\322\002\n\024RecordPaymentRequest\022!\n\014w" +
-      "orkspace_id\030\n \001(\tR\013workspaceId\022\027\n\007bill_i" +
-      "d\030\024 \001(\tR\006billId\022\'\n\017idempotency_key\030\036 \001(\t" +
-      "R\016idempotencyKey\022!\n\014amount_minor\030( \001(\003R\013" +
-      "amountMinor\022\027\n\007paid_on\0302 \001(\tR\006paidOn\022\026\n\006" +
-      "method\030< \001(\tR\006method\022\034\n\treference\030F \001(\tR" +
-      "\treference\022\035\n\naccount_id\030P \001(\tR\taccountI" +
-      "d\0220\n\010discount\030Z \001(\0132\024.billing.v1.Discoun" +
-      "tR\010discount\022\022\n\004note\030d \001(\tR\004note\"\304\001\n\025Reco" +
-      "rdPaymentResponse\022:\n\toperation\030\n \001(\0132\034.b" +
-      "illing.v1.PaymentOperationR\toperation\022-\n" +
-      "\007payment\030\024 \001(\0132\023.billing.v1.PaymentR\007pay" +
-      "ment\022$\n\004bill\030\036 \001(\0132\020.billing.v1.BillR\004bi" +
-      "ll\022\032\n\010replayed\030( \001(\010R\010replayed\"\227\001\n\022VoidP" +
-      "aymentRequest\022!\n\014workspace_id\030\n \001(\tR\013wor" +
-      "kspaceId\022\035\n\npayment_id\030\024 \001(\tR\tpaymentId\022" +
-      "\'\n\017idempotency_key\030\036 \001(\tR\016idempotencyKey" +
-      "\022\026\n\006reason\030( \001(\tR\006reason\"j\n\023VoidPaymentR" +
-      "esponse\022-\n\007payment\030\n \001(\0132\023.billing.v1.Pa" +
-      "ymentR\007payment\022$\n\004bill\030\024 \001(\0132\020.billing.v" +
-      "1.BillR\004bill\"\236\001\n\025ResolvePaymentRequest\022!" +
-      "\n\014workspace_id\030\n \001(\tR\013workspaceId\022\035\n\npay" +
-      "ment_id\030\024 \001(\tR\tpaymentId\022\'\n\017idempotency_" +
-      "key\030\036 \001(\tR\016idempotencyKey\022\032\n\010decision\030( " +
-      "\001(\tR\010decision\"m\n\026ResolvePaymentResponse\022" +
-      "-\n\007payment\030\n \001(\0132\023.billing.v1.PaymentR\007p" +
-      "ayment\022$\n\004bill\030\024 \001(\0132\020.billing.v1.BillR\004" +
-      "bill\"Q\n\023ListPaymentsRequest\022!\n\014workspace" +
-      "_id\030\n \001(\tR\013workspaceId\022\027\n\007bill_id\030\024 \001(\tR" +
-      "\006billId\"G\n\024ListPaymentsResponse\022/\n\010payme" +
-      "nts\030\n \003(\0132\023.billing.v1.PaymentR\010payments" +
-      "\"\301\003\n\021AdjustBillRequest\022!\n\014workspace_id\030\n" +
-      " \001(\tR\013workspaceId\022\027\n\007bill_id\030\024 \001(\tR\006bill" +
+      "\022\035\n\npayment_id\030\024 \001(\tR\tpaymentId\022\'\n\017idemp" +
+      "otency_key\030\036 \001(\tR\016idempotencyKey\022\032\n\010deci" +
+      "sion\030( \001(\tR\010decision\"m\n\026ResolvePaymentRe" +
+      "sponse\022-\n\007payment\030\n \001(\0132\023.billing.v1.Pay" +
+      "mentR\007payment\022$\n\004bill\030\024 \001(\0132\020.billing.v1" +
+      ".BillR\004bill\"Q\n\023ListPaymentsRequest\022!\n\014wo" +
+      "rkspace_id\030\n \001(\tR\013workspaceId\022\027\n\007bill_id" +
+      "\030\024 \001(\tR\006billId\"G\n\024ListPaymentsResponse\022/" +
+      "\n\010payments\030\n \003(\0132\023.billing.v1.PaymentR\010p" +
+      "ayments\"\301\003\n\021AdjustBillRequest\022!\n\014workspa" +
+      "ce_id\030\n \001(\tR\013workspaceId\022\027\n\007bill_id\030\024 \001(" +
+      "\tR\006billId\022)\n\020expected_version\030\036 \001(\003R\017exp" +
+      "ectedVersion\022\'\n\017idempotency_key\030( \001(\tR\016i" +
+      "dempotencyKey\022\026\n\006reason\0302 \001(\tR\006reason\0224\n" +
+      "\026replaces_adjustment_id\030< \001(\tR\024replacesA" +
+      "djustmentId\0226\n\nset_amount\030F \001(\0132\025.billin" +
+      "g.v1.SetAmountH\000R\tsetAmount\022H\n\020discount_" +
+      "percent\030P \001(\0132\033.billing.v1.DiscountPerce" +
+      "ntH\000R\017discountPercent\022B\n\016discount_fixed\030" +
+      "Z \001(\0132\031.billing.v1.DiscountFixedH\000R\rdisc" +
+      "ountFixedB\010\n\006change\"^\n\tSetAmount\022\'\n\017adju" +
+      "stment_type\030\n \001(\tR\016adjustmentType\022(\n\020new" +
+      "_amount_minor\030\024 \001(\003R\016newAmountMinor\"0\n\017D" +
+      "iscountPercent\022\035\n\npercent_bp\030\n \001(\003R\tperc" +
+      "entBp\"2\n\rDiscountFixed\022!\n\014amount_minor\030\n" +
+      " \001(\003R\013amountMinor\"\216\001\n\022AdjustBillResponse" +
+      "\022$\n\004bill\030\n \001(\0132\020.billing.v1.BillR\004bill\0226" +
+      "\n\nadjustment\030\024 \001(\0132\026.billing.v1.Adjustme" +
+      "ntR\nadjustment\022\032\n\010replayed\030\036 \001(\010R\010replay" +
+      "ed\"\316\001\n\030ReverseAdjustmentRequest\022!\n\014works" +
+      "pace_id\030\n \001(\tR\013workspaceId\022#\n\radjustment" +
+      "_id\030\024 \001(\tR\014adjustmentId\022)\n\020expected_vers" +
+      "ion\030\036 \001(\003R\017expectedVersion\022\'\n\017idempotenc" +
+      "y_key\030( \001(\tR\016idempotencyKey\022\026\n\006reason\0302 " +
+      "\001(\tR\006reason\"y\n\031ReverseAdjustmentResponse" +
+      "\022$\n\004bill\030\n \001(\0132\020.billing.v1.BillR\004bill\0226" +
+      "\n\nadjustment\030\024 \001(\0132\026.billing.v1.Adjustme" +
+      "ntR\nadjustment\"T\n\026ListAdjustmentsRequest" +
+      "\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027\n\007b" +
+      "ill_id\030\024 \001(\tR\006billId\"S\n\027ListAdjustmentsR" +
+      "esponse\0228\n\013adjustments\030\n \003(\0132\026.billing.v" +
+      "1.AdjustmentR\013adjustments\"r\n\034ListPayment" +
+      "OperationsRequest\022!\n\014workspace_id\030\n \001(\tR" +
+      "\013workspaceId\022\026\n\006status\030\024 \001(\tR\006status\022\027\n\007" +
+      "bill_id\030\036 \001(\tR\006billId\"]\n\035ListPaymentOper" +
+      "ationsResponse\022<\n\noperations\030\n \003(\0132\034.bil" +
+      "ling.v1.PaymentOperationR\noperations\"7\n\022" +
+      "ListReviewsRequest\022!\n\014workspace_id\030\n \001(\t" +
+      "R\013workspaceId\"\235\001\n\nReviewItem\022$\n\004bill\030\n \001" +
+      "(\0132\020.billing.v1.BillR\004bill\022-\n\007payment\030\024 " +
+      "\001(\0132\023.billing.v1.PaymentR\007payment\022:\n\tope" +
+      "ration\030\036 \001(\0132\034.billing.v1.PaymentOperati" +
+      "onR\toperation\"C\n\023ListReviewsResponse\022,\n\005" +
+      "items\030\n \003(\0132\026.billing.v1.ReviewItemR\005ite" +
+      "ms\"Q\n\024ListTemplatesRequest\022!\n\014workspace_" +
+      "id\030\n \001(\tR\013workspaceId\022\026\n\006status\030\024 \001(\tR\006s" +
+      "tatus\"K\n\025ListTemplatesResponse\0222\n\ttempla" +
+      "tes\030\n \003(\0132\024.billing.v1.TemplateR\ttemplat" +
+      "es\"X\n\022GetTemplateRequest\022!\n\014workspace_id" +
+      "\030\n \001(\tR\013workspaceId\022\037\n\013template_id\030\024 \001(\t" +
+      "R\ntemplateId\"G\n\023GetTemplateResponse\0220\n\010t" +
+      "emplate\030\n \001(\0132\024.billing.v1.TemplateR\010tem" +
+      "plate\"\207\005\n\025CreateTemplateRequest\022!\n\014works" +
+      "pace_id\030\n \001(\tR\013workspaceId\022\'\n\017idempotenc" +
+      "y_key\030\024 \001(\tR\016idempotencyKey\022\034\n\tdirection" +
+      "\030\036 \001(\tR\tdirection\022\022\n\004name\030( \001(\tR\004name\022\022\n" +
+      "\004note\0302 \001(\tR\004note\022.\n\023finance_category_id" +
+      "\030< \001(\tR\021financeCategoryId\022\"\n\014counterpart" +
+      "y\030F \001(\tR\014counterparty\022\036\n\nvisibility\030P \001(" +
+      "\tR\nvisibility\022\037\n\013assignee_id\030Z \001(\tR\nassi" +
+      "gneeId\022,\n\022default_account_id\030d \001(\tR\020defa" +
+      "ultAccountId\022\032\n\010currency\030n \001(\tR\010currency" +
+      "\022!\n\014amount_minor\030x \001(\003R\013amountMinor\022@\n\020d" +
+      "efault_discount\030\202\001 \001(\0132\024.billing.v1.Disc" +
+      "ountR\017defaultDiscount\0227\n\nrecurrence\030\214\001 \001" +
+      "(\0132\026.billing.v1.RecurrenceR\nrecurrence\022\032" +
+      "\n\010start_on\030\226\001 \001(\tR\007startOn\022\026\n\006end_on\030\240\001 " +
+      "\001(\tR\005endOn\022+\n\005items\030\252\001 \003(\0132\024.billing.v1." +
+      "LineItemR\005items\"f\n\026CreateTemplateRespons" +
+      "e\0220\n\010template\030\n \001(\0132\024.billing.v1.Templat" +
+      "eR\010template\022\032\n\010replayed\030\024 \001(\010R\010replayed\"" +
+      "\334\006\n\025UpdateTemplateRequest\022!\n\014workspace_i" +
+      "d\030\n \001(\tR\013workspaceId\022\037\n\013template_id\030\024 \001(" +
+      "\tR\ntemplateId\022)\n\020expected_version\030\036 \001(\003R" +
+      "\017expectedVersion\022\'\n\017idempotency_key\030( \001(" +
+      "\tR\016idempotencyKey\022\022\n\004name\0302 \001(\tR\004name\022\022\n" +
+      "\004note\030< \001(\tR\004note\022.\n\023finance_category_id" +
+      "\030F \001(\tR\021financeCategoryId\022\"\n\014counterpart" +
+      "y\030P \001(\tR\014counterparty\022\037\n\013assignee_id\030Z \001" +
+      "(\tR\nassigneeId\022,\n\022default_account_id\030d \001" +
+      "(\tR\020defaultAccountId\022!\n\014amount_minor\030n \001" +
+      "(\003R\013amountMinor\022?\n\020default_discount\030x \001(" +
+      "\0132\024.billing.v1.DiscountR\017defaultDiscount" +
+      "\0227\n\nrecurrence\030\202\001 \001(\0132\026.billing.v1.Recur" +
+      "renceR\nrecurrence\022\026\n\006end_on\030\214\001 \001(\tR\005endO" +
+      "n\022!\n\014clear_end_on\030\226\001 \001(\010R\nclearEndOn\0225\n\026" +
+      "unset_default_discount\030\240\001 \001(\010R\024unsetDefa" +
+      "ultDiscount\022,\n\021regenerate_future\030\252\001 \001(\010R" +
+      "\020regenerateFuture\0225\n\026reprice_open_instan" +
+      "ces\030\264\001 \001(\010R\024repriceOpenInstances\022\031\n\007prev" +
+      "iew\030\276\001 \001(\010R\007preview\022+\n\005items\030\310\001 \003(\0132\024.bi" +
+      "lling.v1.LineItemR\005items\022$\n\rreplace_item" +
+      "s\030\322\001 \001(\010R\014replaceItems\"\332\001\n\rRepriceResult" +
+      "\022\027\n\007bill_id\030\n \001(\tR\006billId\022\033\n\tperiod_on\030\024" +
+      " \001(\tR\010periodOn\022\030\n\007applied\030\036 \001(\010R\007applied" +
+      "\022%\n\016skipped_reason\030( \001(\tR\rskippedReason\022" +
+      "(\n\020old_amount_minor\0302 \001(\003R\016oldAmountMino" +
+      "r\022(\n\020new_amount_minor\030< \001(\003R\016newAmountMi" +
+      "nor\"\252\001\n\026UpdateTemplateResponse\0220\n\010templa" +
+      "te\030\n \001(\0132\024.billing.v1.TemplateR\010template" +
+      "\0223\n\007reprice\030\024 \003(\0132\031.billing.v1.RepriceRe" +
+      "sultR\007reprice\022)\n\020cancelled_future\030\036 \001(\005R" +
+      "\017cancelledFuture\"\256\001\n\024PauseTemplateReques" +
+      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\037\n\013" +
+      "template_id\030\024 \001(\tR\ntemplateId\022)\n\020expecte" +
+      "d_version\030\036 \001(\003R\017expectedVersion\022\'\n\017idem" +
+      "potency_key\030( \001(\tR\016idempotencyKey\"I\n\025Pau" +
+      "seTemplateResponse\0220\n\010template\030\n \001(\0132\024.b" +
+      "illing.v1.TemplateR\010template\"\257\001\n\025ResumeT" +
+      "emplateRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
+      "rkspaceId\022\037\n\013template_id\030\024 \001(\tR\ntemplate" +
       "Id\022)\n\020expected_version\030\036 \001(\003R\017expectedVe" +
       "rsion\022\'\n\017idempotency_key\030( \001(\tR\016idempote" +
-      "ncyKey\022\026\n\006reason\0302 \001(\tR\006reason\0224\n\026replac" +
-      "es_adjustment_id\030< \001(\tR\024replacesAdjustme" +
-      "ntId\0226\n\nset_amount\030F \001(\0132\025.billing.v1.Se" +
-      "tAmountH\000R\tsetAmount\022H\n\020discount_percent" +
-      "\030P \001(\0132\033.billing.v1.DiscountPercentH\000R\017d" +
-      "iscountPercent\022B\n\016discount_fixed\030Z \001(\0132\031" +
-      ".billing.v1.DiscountFixedH\000R\rdiscountFix" +
-      "edB\010\n\006change\"^\n\tSetAmount\022\'\n\017adjustment_" +
-      "type\030\n \001(\tR\016adjustmentType\022(\n\020new_amount" +
-      "_minor\030\024 \001(\003R\016newAmountMinor\"0\n\017Discount" +
-      "Percent\022\035\n\npercent_bp\030\n \001(\003R\tpercentBp\"2" +
-      "\n\rDiscountFixed\022!\n\014amount_minor\030\n \001(\003R\013a" +
-      "mountMinor\"\216\001\n\022AdjustBillResponse\022$\n\004bil" +
-      "l\030\n \001(\0132\020.billing.v1.BillR\004bill\0226\n\nadjus" +
-      "tment\030\024 \001(\0132\026.billing.v1.AdjustmentR\nadj" +
-      "ustment\022\032\n\010replayed\030\036 \001(\010R\010replayed\"\316\001\n\030" +
-      "ReverseAdjustmentRequest\022!\n\014workspace_id" +
-      "\030\n \001(\tR\013workspaceId\022#\n\radjustment_id\030\024 \001" +
-      "(\tR\014adjustmentId\022)\n\020expected_version\030\036 \001" +
-      "(\003R\017expectedVersion\022\'\n\017idempotency_key\030(" +
-      " \001(\tR\016idempotencyKey\022\026\n\006reason\0302 \001(\tR\006re" +
-      "ason\"y\n\031ReverseAdjustmentResponse\022$\n\004bil" +
-      "l\030\n \001(\0132\020.billing.v1.BillR\004bill\0226\n\nadjus" +
-      "tment\030\024 \001(\0132\026.billing.v1.AdjustmentR\nadj" +
-      "ustment\"T\n\026ListAdjustmentsRequest\022!\n\014wor" +
-      "kspace_id\030\n \001(\tR\013workspaceId\022\027\n\007bill_id\030" +
-      "\024 \001(\tR\006billId\"S\n\027ListAdjustmentsResponse" +
-      "\0228\n\013adjustments\030\n \003(\0132\026.billing.v1.Adjus" +
-      "tmentR\013adjustments\"r\n\034ListPaymentOperati" +
-      "onsRequest\022!\n\014workspace_id\030\n \001(\tR\013worksp" +
-      "aceId\022\026\n\006status\030\024 \001(\tR\006status\022\027\n\007bill_id" +
-      "\030\036 \001(\tR\006billId\"]\n\035ListPaymentOperationsR" +
-      "esponse\022<\n\noperations\030\n \003(\0132\034.billing.v1" +
-      ".PaymentOperationR\noperations\"7\n\022ListRev" +
-      "iewsRequest\022!\n\014workspace_id\030\n \001(\tR\013works" +
-      "paceId\"\235\001\n\nReviewItem\022$\n\004bill\030\n \001(\0132\020.bi" +
-      "lling.v1.BillR\004bill\022-\n\007payment\030\024 \001(\0132\023.b" +
-      "illing.v1.PaymentR\007payment\022:\n\toperation\030" +
-      "\036 \001(\0132\034.billing.v1.PaymentOperationR\tope" +
-      "ration\"C\n\023ListReviewsResponse\022,\n\005items\030\n" +
-      " \003(\0132\026.billing.v1.ReviewItemR\005items\"Q\n\024L" +
-      "istTemplatesRequest\022!\n\014workspace_id\030\n \001(" +
-      "\tR\013workspaceId\022\026\n\006status\030\024 \001(\tR\006status\"K" +
-      "\n\025ListTemplatesResponse\0222\n\ttemplates\030\n \003" +
-      "(\0132\024.billing.v1.TemplateR\ttemplates\"X\n\022G" +
-      "etTemplateRequest\022!\n\014workspace_id\030\n \001(\tR" +
-      "\013workspaceId\022\037\n\013template_id\030\024 \001(\tR\ntempl" +
-      "ateId\"G\n\023GetTemplateResponse\0220\n\010template" +
-      "\030\n \001(\0132\024.billing.v1.TemplateR\010template\"\207" +
-      "\005\n\025CreateTemplateRequest\022!\n\014workspace_id" +
-      "\030\n \001(\tR\013workspaceId\022\'\n\017idempotency_key\030\024" +
-      " \001(\tR\016idempotencyKey\022\034\n\tdirection\030\036 \001(\tR" +
-      "\tdirection\022\022\n\004name\030( \001(\tR\004name\022\022\n\004note\0302" +
-      " \001(\tR\004note\022.\n\023finance_category_id\030< \001(\tR" +
-      "\021financeCategoryId\022\"\n\014counterparty\030F \001(\t" +
-      "R\014counterparty\022\036\n\nvisibility\030P \001(\tR\nvisi" +
-      "bility\022\037\n\013assignee_id\030Z \001(\tR\nassigneeId\022" +
-      ",\n\022default_account_id\030d \001(\tR\020defaultAcco" +
-      "untId\022\032\n\010currency\030n \001(\tR\010currency\022!\n\014amo" +
-      "unt_minor\030x \001(\003R\013amountMinor\022@\n\020default_" +
-      "discount\030\202\001 \001(\0132\024.billing.v1.DiscountR\017d" +
-      "efaultDiscount\0227\n\nrecurrence\030\214\001 \001(\0132\026.bi" +
-      "lling.v1.RecurrenceR\nrecurrence\022\032\n\010start" +
-      "_on\030\226\001 \001(\tR\007startOn\022\026\n\006end_on\030\240\001 \001(\tR\005en" +
-      "dOn\022+\n\005items\030\252\001 \003(\0132\024.billing.v1.LineIte" +
-      "mR\005items\"f\n\026CreateTemplateResponse\0220\n\010te" +
-      "mplate\030\n \001(\0132\024.billing.v1.TemplateR\010temp" +
-      "late\022\032\n\010replayed\030\024 \001(\010R\010replayed\"\334\006\n\025Upd" +
-      "ateTemplateRequest\022!\n\014workspace_id\030\n \001(\t" +
-      "R\013workspaceId\022\037\n\013template_id\030\024 \001(\tR\ntemp" +
-      "lateId\022)\n\020expected_version\030\036 \001(\003R\017expect" +
-      "edVersion\022\'\n\017idempotency_key\030( \001(\tR\016idem" +
-      "potencyKey\022\022\n\004name\0302 \001(\tR\004name\022\022\n\004note\030<" +
-      " \001(\tR\004note\022.\n\023finance_category_id\030F \001(\tR" +
-      "\021financeCategoryId\022\"\n\014counterparty\030P \001(\t" +
-      "R\014counterparty\022\037\n\013assignee_id\030Z \001(\tR\nass" +
-      "igneeId\022,\n\022default_account_id\030d \001(\tR\020def" +
-      "aultAccountId\022!\n\014amount_minor\030n \001(\003R\013amo" +
-      "untMinor\022?\n\020default_discount\030x \001(\0132\024.bil" +
-      "ling.v1.DiscountR\017defaultDiscount\0227\n\nrec" +
-      "urrence\030\202\001 \001(\0132\026.billing.v1.RecurrenceR\n" +
-      "recurrence\022\026\n\006end_on\030\214\001 \001(\tR\005endOn\022!\n\014cl" +
-      "ear_end_on\030\226\001 \001(\010R\nclearEndOn\0225\n\026unset_d" +
-      "efault_discount\030\240\001 \001(\010R\024unsetDefaultDisc" +
-      "ount\022,\n\021regenerate_future\030\252\001 \001(\010R\020regene" +
-      "rateFuture\0225\n\026reprice_open_instances\030\264\001 " +
-      "\001(\010R\024repriceOpenInstances\022\031\n\007preview\030\276\001 " +
-      "\001(\010R\007preview\022+\n\005items\030\310\001 \003(\0132\024.billing.v" +
-      "1.LineItemR\005items\022$\n\rreplace_items\030\322\001 \001(" +
-      "\010R\014replaceItems\"\332\001\n\rRepriceResult\022\027\n\007bil" +
-      "l_id\030\n \001(\tR\006billId\022\033\n\tperiod_on\030\024 \001(\tR\010p" +
-      "eriodOn\022\030\n\007applied\030\036 \001(\010R\007applied\022%\n\016ski" +
-      "pped_reason\030( \001(\tR\rskippedReason\022(\n\020old_" +
-      "amount_minor\0302 \001(\003R\016oldAmountMinor\022(\n\020ne" +
-      "w_amount_minor\030< \001(\003R\016newAmountMinor\"\252\001\n" +
-      "\026UpdateTemplateResponse\0220\n\010template\030\n \001(" +
-      "\0132\024.billing.v1.TemplateR\010template\0223\n\007rep" +
-      "rice\030\024 \003(\0132\031.billing.v1.RepriceResultR\007r" +
-      "eprice\022)\n\020cancelled_future\030\036 \001(\005R\017cancel" +
-      "ledFuture\"\256\001\n\024PauseTemplateRequest\022!\n\014wo" +
-      "rkspace_id\030\n \001(\tR\013workspaceId\022\037\n\013templat" +
-      "e_id\030\024 \001(\tR\ntemplateId\022)\n\020expected_versi" +
-      "on\030\036 \001(\003R\017expectedVersion\022\'\n\017idempotency" +
-      "_key\030( \001(\tR\016idempotencyKey\"I\n\025PauseTempl" +
-      "ateResponse\0220\n\010template\030\n \001(\0132\024.billing." +
-      "v1.TemplateR\010template\"\257\001\n\025ResumeTemplate" +
+      "ncyKey\"J\n\026ResumeTemplateResponse\0220\n\010temp" +
+      "late\030\n \001(\0132\024.billing.v1.TemplateR\010templa" +
+      "te\"\254\001\n\022EndTemplateRequest\022!\n\014workspace_i" +
+      "d\030\n \001(\tR\013workspaceId\022\037\n\013template_id\030\024 \001(" +
+      "\tR\ntemplateId\022)\n\020expected_version\030\036 \001(\003R" +
+      "\017expectedVersion\022\'\n\017idempotency_key\030( \001(" +
+      "\tR\016idempotencyKey\"G\n\023EndTemplateResponse" +
+      "\0220\n\010template\030\n \001(\0132\024.billing.v1.Template" +
+      "R\010template\"\330\001\n\034TransferTemplateOwnerRequ" +
+      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\037" +
+      "\n\013template_id\030\024 \001(\tR\ntemplateId\022)\n\020expec" +
+      "ted_version\030\036 \001(\003R\017expectedVersion\022\'\n\017id" +
+      "empotency_key\030( \001(\tR\016idempotencyKey\022 \n\014n" +
+      "ew_owner_id\0302 \001(\tR\nnewOwnerId\"Q\n\035Transfe" +
+      "rTemplateOwnerResponse\0220\n\010template\030\n \001(\013" +
+      "2\024.billing.v1.TemplateR\010template\"\325\001\n\nSid" +
+      "eTotals\022\032\n\010currency\030\n \001(\tR\010currency\022\037\n\013t" +
+      "otal_minor\030\024 \001(\003R\ntotalMinor\022\035\n\npaid_min" +
+      "or\030\036 \001(\003R\tpaidMinor\022\'\n\017remaining_minor\030(" +
+      " \001(\003R\016remainingMinor\022#\n\roverdue_minor\0302 " +
+      "\001(\003R\014overdueMinor\022\035\n\nbill_count\030< \001(\003R\tb" +
+      "illCount\"M\n\022GetOverviewRequest\022!\n\014worksp" +
+      "ace_id\030\n \001(\tR\013workspaceId\022\024\n\005month\030\024 \001(\t" +
+      "R\005month\"\215\002\n\023GetOverviewResponse\022\024\n\005month" +
+      "\030\n \001(\tR\005month\0220\n\007payable\030\024 \003(\0132\026.billing" +
+      ".v1.SideTotalsR\007payable\0226\n\nreceivable\030\036 " +
+      "\003(\0132\026.billing.v1.SideTotalsR\nreceivable\022" +
+      ",\n\010upcoming\030( \003(\0132\020.billing.v1.BillR\010upc" +
+      "oming\0222\n\025needs_attention_count\0302 \001(\003R\023ne" +
+      "edsAttentionCount\022\024\n\005today\030< \001(\tR\005today\"" +
+      "N\n\023ListActivityRequest\022!\n\014workspace_id\030\n" +
+      " \001(\tR\013workspaceId\022\024\n\005limit\030\024 \001(\005R\005limit\"" +
+      "\324\001\n\014ActivityItem\022\016\n\002id\030\n \001(\tR\002id\022\027\n\007bill" +
+      "_id\030\024 \001(\tR\006billId\022\033\n\tbill_name\030\036 \001(\tR\010bi" +
+      "llName\022\031\n\010actor_id\030( \001(\tR\007actorId\022\026\n\006act" +
+      "ion\0302 \001(\tR\006action\022*\n\002at\030< \001(\0132\032.google.p" +
+      "rotobuf.TimestampR\002at\022\037\n\013detail_json\030F \001" +
+      "(\tR\ndetailJson\"F\n\024ListActivityResponse\022." +
+      "\n\005items\030\n \003(\0132\030.billing.v1.ActivityItemR" +
+      "\005items\"n\n\020GetReportRequest\022!\n\014workspace_" +
+      "id\030\n \001(\tR\013workspaceId\022\024\n\005month\030\024 \001(\tR\005mo" +
+      "nth\022!\n\014trend_months\030\036 \001(\005R\013trendMonths\"\271" +
+      "\001\n\rCategoryTotal\022.\n\023finance_category_id\030" +
+      "\n \001(\tR\021financeCategoryId\022\034\n\tdirection\030\024 " +
+      "\001(\tR\tdirection\022\032\n\010currency\030\036 \001(\tR\010curren" +
+      "cy\022\037\n\013total_minor\030( \001(\003R\ntotalMinor\022\035\n\np" +
+      "aid_minor\0302 \001(\003R\tpaidMinor\"\234\001\n\nTrendPoin" +
+      "t\022\024\n\005month\030\n \001(\tR\005month\022\034\n\tdirection\030\024 \001" +
+      "(\tR\tdirection\022\032\n\010currency\030\036 \001(\tR\010currenc" +
+      "y\022\037\n\013total_minor\030( \001(\003R\ntotalMinor\022\035\n\npa" +
+      "id_minor\0302 \001(\003R\tpaidMinor\"\240\001\n\013MemberTota" +
+      "l\022\027\n\007user_id\030\n \001(\tR\006userId\022\034\n\tdirection\030" +
+      "\024 \001(\tR\tdirection\022\032\n\010currency\030\036 \001(\tR\010curr" +
+      "ency\022\037\n\013total_minor\030( \001(\003R\ntotalMinor\022\035\n" +
+      "\npaid_minor\0302 \001(\003R\tpaidMinor\"z\n\tKindTota" +
+      "l\022\022\n\004kind\030\n \001(\tR\004kind\022\034\n\tdirection\030\024 \001(\t" +
+      "R\tdirection\022\032\n\010currency\030\036 \001(\tR\010currency\022" +
+      "\037\n\013total_minor\030( \001(\003R\ntotalMinor\"p\n\rDisc" +
+      "ountTotal\022\034\n\tdirection\030\n \001(\tR\tdirection\022" +
+      "\032\n\010currency\030\024 \001(\tR\010currency\022%\n\016discount_" +
+      "minor\030\036 \001(\003R\rdiscountMinor\"\234\003\n\021GetReport" +
+      "Response\022\024\n\005month\030\n \001(\tR\005month\0220\n\007payabl" +
+      "e\030\024 \003(\0132\026.billing.v1.SideTotalsR\007payable" +
+      "\0226\n\nreceivable\030\036 \003(\0132\026.billing.v1.SideTo" +
+      "talsR\nreceivable\022:\n\013by_category\030( \003(\0132\031." +
+      "billing.v1.CategoryTotalR\nbyCategory\022.\n\007" +
+      "by_kind\0302 \003(\0132\025.billing.v1.KindTotalR\006by" +
+      "Kind\022,\n\005trend\030< \003(\0132\026.billing.v1.TrendPo" +
+      "intR\005trend\0224\n\tby_member\030F \003(\0132\027.billing." +
+      "v1.MemberTotalR\010byMember\0227\n\tdiscounts\030P " +
+      "\003(\0132\031.billing.v1.DiscountTotalR\tdiscount" +
+      "s\"`\n\024NotificationSettings\022\020\n\003due\030\n \001(\010R\003" +
+      "due\022\036\n\nassignment\030\024 \001(\010R\nassignment\022\026\n\006r" +
+      "eview\030\036 \001(\010R\006review\"n\n\010Settings\022\032\n\010timez" +
+      "one\030\n \001(\tR\010timezone\022F\n\rnotifications\030\024 \001" +
+      "(\0132 .billing.v1.NotificationSettingsR\rno" +
+      "tifications\"7\n\022GetSettingsRequest\022!\n\014wor",
+      "kspace_id\030\n \001(\tR\013workspaceId\"G\n\023GetSetti" +
+      "ngsResponse\0220\n\010settings\030\n \001(\0132\024.billing." +
+      "v1.SettingsR\010settings\"\236\001\n\025UpdateSettings" +
       "Request\022!\n\014workspace_id\030\n \001(\tR\013workspace" +
-      "Id\022\037\n\013template_id\030\024 \001(\tR\ntemplateId\022)\n\020e" +
-      "xpected_version\030\036 \001(\003R\017expectedVersion\022\'" +
-      "\n\017idempotency_key\030( \001(\tR\016idempotencyKey\"" +
-      "J\n\026ResumeTemplateResponse\0220\n\010template\030\n " +
-      "\001(\0132\024.billing.v1.TemplateR\010template\"\254\001\n\022" +
-      "EndTemplateRequest\022!\n\014workspace_id\030\n \001(\t" +
-      "R\013workspaceId\022\037\n\013template_id\030\024 \001(\tR\ntemp" +
-      "lateId\022)\n\020expected_version\030\036 \001(\003R\017expect" +
-      "edVersion\022\'\n\017idempotency_key\030( \001(\tR\016idem" +
-      "potencyKey\"G\n\023EndTemplateResponse\0220\n\010tem" +
-      "plate\030\n \001(\0132\024.billing.v1.TemplateR\010templ" +
-      "ate\"\330\001\n\034TransferTemplateOwnerRequest\022!\n\014" +
-      "workspace_id\030\n \001(\tR\013workspaceId\022\037\n\013templ" +
-      "ate_id\030\024 \001(\tR\ntemplateId\022)\n\020expected_ver" +
-      "sion\030\036 \001(\003R\017expectedVersion\022\'\n\017idempoten" +
-      "cy_key\030( \001(\tR\016idempotencyKey\022 \n\014new_owne" +
-      "r_id\0302 \001(\tR\nnewOwnerId\"Q\n\035TransferTempla" +
-      "teOwnerResponse\0220\n\010template\030\n \001(\0132\024.bill" +
-      "ing.v1.TemplateR\010template\"\325\001\n\nSideTotals" +
-      "\022\032\n\010currency\030\n \001(\tR\010currency\022\037\n\013total_mi" +
-      "nor\030\024 \001(\003R\ntotalMinor\022\035\n\npaid_minor\030\036 \001(" +
-      "\003R\tpaidMinor\022\'\n\017remaining_minor\030( \001(\003R\016r" +
-      "emainingMinor\022#\n\roverdue_minor\0302 \001(\003R\014ov" +
-      "erdueMinor\022\035\n\nbill_count\030< \001(\003R\tbillCoun" +
-      "t\"M\n\022GetOverviewRequest\022!\n\014workspace_id\030" +
-      "\n \001(\tR\013workspaceId\022\024\n\005month\030\024 \001(\tR\005month" +
-      "\"\215\002\n\023GetOverviewResponse\022\024\n\005month\030\n \001(\tR" +
-      "\005month\0220\n\007payable\030\024 \003(\0132\026.billing.v1.Sid" +
-      "eTotalsR\007payable\0226\n\nreceivable\030\036 \003(\0132\026.b" +
-      "illing.v1.SideTotalsR\nreceivable\022,\n\010upco" +
-      "ming\030( \003(\0132\020.billing.v1.BillR\010upcoming\0222" +
-      "\n\025needs_attention_count\0302 \001(\003R\023needsAtte" +
-      "ntionCount\022\024\n\005today\030< \001(\tR\005today\"N\n\023List" +
-      "ActivityRequest\022!\n\014workspace_id\030\n \001(\tR\013w" +
-      "orkspaceId\022\024\n\005limit\030\024 \001(\005R\005limit\"\324\001\n\014Act" +
-      "ivityItem\022\016\n\002id\030\n \001(\tR\002id\022\027\n\007bill_id\030\024 \001" +
-      "(\tR\006billId\022\033\n\tbill_name\030\036 \001(\tR\010billName\022" +
-      "\031\n\010actor_id\030( \001(\tR\007actorId\022\026\n\006action\0302 \001" +
-      "(\tR\006action\022*\n\002at\030< \001(\0132\032.google.protobuf" +
-      ".TimestampR\002at\022\037\n\013detail_json\030F \001(\tR\ndet" +
-      "ailJson\"F\n\024ListActivityResponse\022.\n\005items" +
-      "\030\n \003(\0132\030.billing.v1.ActivityItemR\005items\"" +
-      "n\n\020GetReportRequest\022!\n\014workspace_id\030\n \001(" +
-      "\tR\013workspaceId\022\024\n\005month\030\024 \001(\tR\005month\022!\n\014" +
-      "trend_months\030\036 \001(\005R\013trendMonths\"\271\001\n\rCate" +
-      "goryTotal\022.\n\023finance_category_id\030\n \001(\tR\021" +
-      "financeCategoryId\022\034\n\tdirection\030\024 \001(\tR\tdi" +
-      "rection\022\032\n\010currency\030\036 \001(\tR\010currency\022\037\n\013t" +
-      "otal_minor\030( \001(\003R\ntotalMinor\022\035\n\npaid_min" +
-      "or\0302 \001(\003R\tpaidMinor\"\234\001\n\nTrendPoint\022\024\n\005mo" +
-      "nth\030\n \001(\tR\005month\022\034\n\tdirection\030\024 \001(\tR\tdir" +
-      "ection\022\032\n\010currency\030\036 \001(\tR\010currency\022\037\n\013to" +
-      "tal_minor\030( \001(\003R\ntotalMinor\022\035\n\npaid_mino" +
-      "r\0302 \001(\003R\tpaidMinor\"\240\001\n\013MemberTotal\022\027\n\007us" +
-      "er_id\030\n \001(\tR\006userId\022\034\n\tdirection\030\024 \001(\tR\t" +
-      "direction\022\032\n\010currency\030\036 \001(\tR\010currency\022\037\n" +
-      "\013total_minor\030( \001(\003R\ntotalMinor\022\035\n\npaid_m" +
-      "inor\0302 \001(\003R\tpaidMinor\"z\n\tKindTotal\022\022\n\004ki" +
-      "nd\030\n \001(\tR\004kind\022\034\n\tdirection\030\024 \001(\tR\tdirec" +
-      "tion\022\032\n\010currency\030\036 \001(\tR\010currency\022\037\n\013tota" +
-      "l_minor\030( \001(\003R\ntotalMinor\"p\n\rDiscountTot" +
-      "al\022\034\n\tdirection\030\n \001(\tR\tdirection\022\032\n\010curr" +
-      "ency\030\024 \001(\tR\010currency\022%\n\016discount_minor\030\036" +
-      " \001(\003R\rdiscountMinor\"\234\003\n\021GetReportRespons" +
-      "e\022\024\n\005month\030\n \001(\tR\005month\0220\n\007payable\030\024 \003(\013" +
-      "2\026.billing.v1.SideTotalsR\007payable\0226\n\nrec" +
-      "eivable\030\036 \003(\0132\026.billing.v1.SideTotalsR\nr" +
-      "eceivable\022:\n\013by_category\030( \003(\0132\031.billing" +
-      ".v1.CategoryTotalR\nbyCategory\022.\n\007by_kind" +
-      "\0302 \003(\0132\025.billing.v1.KindTotalR\006byKind\022,\n" +
-      "\005trend\030< \003(\0132\026.billing.v1.TrendPointR\005tr" +
-      "end\0224\n\tby_member\030F \003(\0132\027.billing.v1.Memb" +
-      "erTotalR\010byMember\0227\n\tdiscounts\030P \003(\0132\031.b" +
-      "illing.v1.DiscountTotalR\tdiscounts\"`\n\024No" +
-      "tificationSettings\022\020\n\003due\030\n \001(\010R\003due\022\036\n\n" +
-      "assignment\030\024 \001(\010R\nassignment\022\026\n\006review\030\036" +
-      " \001(\010R\006review\"n\n\010Settings\022\032\n\010timezone\030\n \001" +
-      "(\tR\010timezone\022F\n\rnotifications\030\024 \001(\0132 .bi" +
-      "lling.v1.NotificationSettingsR\rnotificat" +
-      "ions\"7\n\022GetSettingsRequest\022!\n\014workspace_" +
-      "id\030\n \001(\tR\013workspaceId\"G\n\023GetSettingsResp",
-      "onse\0220\n\010settings\030\n \001(\0132\024.billing.v1.Sett" +
-      "ingsR\010settings\"\236\001\n\025UpdateSettingsRequest" +
-      "\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\032\n\010t" +
-      "imezone\030\024 \001(\tR\010timezone\022F\n\rnotifications" +
-      "\030\036 \001(\0132 .billing.v1.NotificationSettings" +
-      "R\rnotifications\"J\n\026UpdateSettingsRespons" +
-      "e\0220\n\010settings\030\n \001(\0132\024.billing.v1.Setting" +
-      "sR\010settings\"8\n\023StreamEventsRequest\022!\n\014wo" +
-      "rkspace_id\030\n \001(\tR\013workspaceId\"b\n\024StreamE" +
-      "ventsResponse\022\024\n\005ready\030\n \001(\010R\005ready\022\034\n\th" +
-      "eartbeat\030\024 \001(\010R\theartbeat\022\026\n\006entity\030\036 \001(" +
-      "\tR\006entity2\377\033\n\016BillingService\022a\n\tListBill" +
-      "s\022\034.billing.v1.ListBillsRequest\032\035.billin" +
-      "g.v1.ListBillsResponse\"\027\322\363\030\023R\021billing:bi" +
-      "ll:read\022[\n\007GetBill\022\032.billing.v1.GetBillR" +
-      "equest\032\033.billing.v1.GetBillResponse\"\027\322\363\030" +
-      "\023R\021billing:bill:read\022e\n\nCreateBill\022\035.bil" +
-      "ling.v1.CreateBillRequest\032\036.billing.v1.C" +
-      "reateBillResponse\"\030\322\363\030\024R\022billing:bill:wr" +
-      "ite\022t\n\017UpdateBillItems\022\".billing.v1.Upda" +
-      "teBillItemsRequest\032#.billing.v1.UpdateBi" +
-      "llItemsResponse\"\030\322\363\030\024R\022billing:bill:writ" +
-      "e\022e\n\nUpdateBill\022\035.billing.v1.UpdateBillR" +
-      "equest\032\036.billing.v1.UpdateBillResponse\"\030" +
-      "\322\363\030\024R\022billing:bill:write\022_\n\010SkipBill\022\033.b" +
-      "illing.v1.SkipBillRequest\032\034.billing.v1.S" +
-      "kipBillResponse\"\030\322\363\030\024R\022billing:bill:writ" +
-      "e\022e\n\nCancelBill\022\035.billing.v1.CancelBillR" +
-      "equest\032\036.billing.v1.CancelBillResponse\"\030" +
-      "\322\363\030\024R\022billing:bill:write\022z\n\021TransferBill" +
-      "Owner\022$.billing.v1.TransferBillOwnerRequ" +
-      "est\032%.billing.v1.TransferBillOwnerRespon" +
-      "se\"\030\322\363\030\024R\022billing:bill:write\022u\n\017CountOwn" +
-      "edBills\022\".billing.v1.CountOwnedBillsRequ" +
-      "est\032#.billing.v1.CountOwnedBillsResponse" +
-      "\"\031\322\363\030\025R\023billing:member:read\022n\n\rRecordPay" +
-      "ment\022 .billing.v1.RecordPaymentRequest\032!" +
-      ".billing.v1.RecordPaymentResponse\"\030\322\363\030\024R" +
-      "\022billing:bill:write\022h\n\013VoidPayment\022\036.bil" +
-      "ling.v1.VoidPaymentRequest\032\037.billing.v1." +
-      "VoidPaymentResponse\"\030\322\363\030\024R\022billing:bill:" +
-      "write\022q\n\016ResolvePayment\022!.billing.v1.Res" +
-      "olvePaymentRequest\032\".billing.v1.ResolveP" +
-      "aymentResponse\"\030\322\363\030\024R\022billing:bill:write" +
-      "\022j\n\014ListPayments\022\037.billing.v1.ListPaymen" +
-      "tsRequest\032 .billing.v1.ListPaymentsRespo" +
-      "nse\"\027\322\363\030\023R\021billing:bill:read\022e\n\nAdjustBi" +
-      "ll\022\035.billing.v1.AdjustBillRequest\032\036.bill" +
-      "ing.v1.AdjustBillResponse\"\030\322\363\030\024R\022billing" +
-      ":bill:write\022z\n\021ReverseAdjustment\022$.billi" +
-      "ng.v1.ReverseAdjustmentRequest\032%.billing" +
-      ".v1.ReverseAdjustmentResponse\"\030\322\363\030\024R\022bil" +
-      "ling:bill:write\022s\n\017ListAdjustments\022\".bil" +
-      "ling.v1.ListAdjustmentsRequest\032#.billing" +
-      ".v1.ListAdjustmentsResponse\"\027\322\363\030\023R\021billi" +
-      "ng:bill:read\022\205\001\n\025ListPaymentOperations\022(" +
-      ".billing.v1.ListPaymentOperationsRequest" +
-      "\032).billing.v1.ListPaymentOperationsRespo" +
-      "nse\"\027\322\363\030\023R\021billing:bill:read\022g\n\013ListRevi" +
-      "ews\022\036.billing.v1.ListReviewsRequest\032\037.bi" +
-      "lling.v1.ListReviewsResponse\"\027\322\363\030\023R\021bill" +
-      "ing:bill:read\022m\n\rListTemplates\022 .billing" +
-      ".v1.ListTemplatesRequest\032!.billing.v1.Li" +
-      "stTemplatesResponse\"\027\322\363\030\023R\021billing:bill:" +
-      "read\022g\n\013GetTemplate\022\036.billing.v1.GetTemp" +
-      "lateRequest\032\037.billing.v1.GetTemplateResp" +
-      "onse\"\027\322\363\030\023R\021billing:bill:read\022u\n\016CreateT" +
-      "emplate\022!.billing.v1.CreateTemplateReque" +
-      "st\032\".billing.v1.CreateTemplateResponse\"\034" +
-      "\322\363\030\030R\026billing:template:write\022u\n\016UpdateTe" +
-      "mplate\022!.billing.v1.UpdateTemplateReques" +
-      "t\032\".billing.v1.UpdateTemplateResponse\"\034\322" +
-      "\363\030\030R\026billing:template:write\022r\n\rPauseTemp" +
-      "late\022 .billing.v1.PauseTemplateRequest\032!" +
-      ".billing.v1.PauseTemplateResponse\"\034\322\363\030\030R" +
-      "\026billing:template:write\022u\n\016ResumeTemplat" +
-      "e\022!.billing.v1.ResumeTemplateRequest\032\".b" +
-      "illing.v1.ResumeTemplateResponse\"\034\322\363\030\030R\026" +
-      "billing:template:write\022l\n\013EndTemplate\022\036." +
-      "billing.v1.EndTemplateRequest\032\037.billing." +
-      "v1.EndTemplateResponse\"\034\322\363\030\030R\026billing:te" +
-      "mplate:write\022\212\001\n\025TransferTemplateOwner\022(" +
-      ".billing.v1.TransferTemplateOwnerRequest" +
-      "\032).billing.v1.TransferTemplateOwnerRespo" +
-      "nse\"\034\322\363\030\030R\026billing:template:write\022g\n\013Get" +
-      "Overview\022\036.billing.v1.GetOverviewRequest" +
-      "\032\037.billing.v1.GetOverviewResponse\"\027\322\363\030\023R" +
-      "\021billing:bill:read\022j\n\014ListActivity\022\037.bil" +
-      "ling.v1.ListActivityRequest\032 .billing.v1" +
-      ".ListActivityResponse\"\027\322\363\030\023R\021billing:bil" +
-      "l:read\022a\n\tGetReport\022\034.billing.v1.GetRepo" +
-      "rtRequest\032\035.billing.v1.GetReportResponse" +
-      "\"\027\322\363\030\023R\021billing:bill:read\022l\n\014StreamEvent" +
-      "s\022\037.billing.v1.StreamEventsRequest\032 .bil" +
-      "ling.v1.StreamEventsResponse\"\027\322\363\030\023R\021bill" +
-      "ing:bill:read0\001\022g\n\013GetSettings\022\036.billing" +
-      ".v1.GetSettingsRequest\032\037.billing.v1.GetS" +
-      "ettingsResponse\"\027\322\363\030\023R\021billing:bill:read" +
-      "\022q\n\016UpdateSettings\022!.billing.v1.UpdateSe" +
-      "ttingsRequest\032\".billing.v1.UpdateSetting" +
-      "sResponse\"\030\322\363\030\024R\022billing:bill:writeB1Z/g" +
-      "ithub.com/huponx/protogen/billing/v1;bil" +
-      "lingv1b\006proto3"
+      "Id\022\032\n\010timezone\030\024 \001(\tR\010timezone\022F\n\rnotifi" +
+      "cations\030\036 \001(\0132 .billing.v1.NotificationS" +
+      "ettingsR\rnotifications\"J\n\026UpdateSettings" +
+      "Response\0220\n\010settings\030\n \001(\0132\024.billing.v1." +
+      "SettingsR\010settings\"8\n\023StreamEventsReques" +
+      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\"b\n\024" +
+      "StreamEventsResponse\022\024\n\005ready\030\n \001(\010R\005rea" +
+      "dy\022\034\n\theartbeat\030\024 \001(\010R\theartbeat\022\026\n\006enti" +
+      "ty\030\036 \001(\tR\006entity2\377\033\n\016BillingService\022a\n\tL" +
+      "istBills\022\034.billing.v1.ListBillsRequest\032\035" +
+      ".billing.v1.ListBillsResponse\"\027\322\363\030\023R\021bil" +
+      "ling:bill:read\022[\n\007GetBill\022\032.billing.v1.G" +
+      "etBillRequest\032\033.billing.v1.GetBillRespon" +
+      "se\"\027\322\363\030\023R\021billing:bill:read\022e\n\nCreateBil" +
+      "l\022\035.billing.v1.CreateBillRequest\032\036.billi" +
+      "ng.v1.CreateBillResponse\"\030\322\363\030\024R\022billing:" +
+      "bill:write\022t\n\017UpdateBillItems\022\".billing." +
+      "v1.UpdateBillItemsRequest\032#.billing.v1.U" +
+      "pdateBillItemsResponse\"\030\322\363\030\024R\022billing:bi" +
+      "ll:write\022e\n\nUpdateBill\022\035.billing.v1.Upda" +
+      "teBillRequest\032\036.billing.v1.UpdateBillRes" +
+      "ponse\"\030\322\363\030\024R\022billing:bill:write\022_\n\010SkipB" +
+      "ill\022\033.billing.v1.SkipBillRequest\032\034.billi" +
+      "ng.v1.SkipBillResponse\"\030\322\363\030\024R\022billing:bi" +
+      "ll:write\022e\n\nCancelBill\022\035.billing.v1.Canc" +
+      "elBillRequest\032\036.billing.v1.CancelBillRes" +
+      "ponse\"\030\322\363\030\024R\022billing:bill:write\022z\n\021Trans" +
+      "ferBillOwner\022$.billing.v1.TransferBillOw" +
+      "nerRequest\032%.billing.v1.TransferBillOwne" +
+      "rResponse\"\030\322\363\030\024R\022billing:bill:write\022u\n\017C" +
+      "ountOwnedBills\022\".billing.v1.CountOwnedBi" +
+      "llsRequest\032#.billing.v1.CountOwnedBillsR" +
+      "esponse\"\031\322\363\030\025R\023billing:member:read\022n\n\rRe" +
+      "cordPayment\022 .billing.v1.RecordPaymentRe" +
+      "quest\032!.billing.v1.RecordPaymentResponse" +
+      "\"\030\322\363\030\024R\022billing:bill:write\022h\n\013VoidPaymen" +
+      "t\022\036.billing.v1.VoidPaymentRequest\032\037.bill" +
+      "ing.v1.VoidPaymentResponse\"\030\322\363\030\024R\022billin" +
+      "g:bill:write\022q\n\016ResolvePayment\022!.billing" +
+      ".v1.ResolvePaymentRequest\032\".billing.v1.R" +
+      "esolvePaymentResponse\"\030\322\363\030\024R\022billing:bil" +
+      "l:write\022j\n\014ListPayments\022\037.billing.v1.Lis" +
+      "tPaymentsRequest\032 .billing.v1.ListPaymen" +
+      "tsResponse\"\027\322\363\030\023R\021billing:bill:read\022e\n\nA" +
+      "djustBill\022\035.billing.v1.AdjustBillRequest" +
+      "\032\036.billing.v1.AdjustBillResponse\"\030\322\363\030\024R\022" +
+      "billing:bill:write\022z\n\021ReverseAdjustment\022" +
+      "$.billing.v1.ReverseAdjustmentRequest\032%." +
+      "billing.v1.ReverseAdjustmentResponse\"\030\322\363" +
+      "\030\024R\022billing:bill:write\022s\n\017ListAdjustment" +
+      "s\022\".billing.v1.ListAdjustmentsRequest\032#." +
+      "billing.v1.ListAdjustmentsResponse\"\027\322\363\030\023" +
+      "R\021billing:bill:read\022\205\001\n\025ListPaymentOpera" +
+      "tions\022(.billing.v1.ListPaymentOperations" +
+      "Request\032).billing.v1.ListPaymentOperatio" +
+      "nsResponse\"\027\322\363\030\023R\021billing:bill:read\022g\n\013L" +
+      "istReviews\022\036.billing.v1.ListReviewsReque" +
+      "st\032\037.billing.v1.ListReviewsResponse\"\027\322\363\030" +
+      "\023R\021billing:bill:read\022m\n\rListTemplates\022 ." +
+      "billing.v1.ListTemplatesRequest\032!.billin" +
+      "g.v1.ListTemplatesResponse\"\027\322\363\030\023R\021billin" +
+      "g:bill:read\022g\n\013GetTemplate\022\036.billing.v1." +
+      "GetTemplateRequest\032\037.billing.v1.GetTempl" +
+      "ateResponse\"\027\322\363\030\023R\021billing:bill:read\022u\n\016" +
+      "CreateTemplate\022!.billing.v1.CreateTempla" +
+      "teRequest\032\".billing.v1.CreateTemplateRes" +
+      "ponse\"\034\322\363\030\030R\026billing:template:write\022u\n\016U" +
+      "pdateTemplate\022!.billing.v1.UpdateTemplat" +
+      "eRequest\032\".billing.v1.UpdateTemplateResp" +
+      "onse\"\034\322\363\030\030R\026billing:template:write\022r\n\rPa" +
+      "useTemplate\022 .billing.v1.PauseTemplateRe" +
+      "quest\032!.billing.v1.PauseTemplateResponse" +
+      "\"\034\322\363\030\030R\026billing:template:write\022u\n\016Resume" +
+      "Template\022!.billing.v1.ResumeTemplateRequ" +
+      "est\032\".billing.v1.ResumeTemplateResponse\"" +
+      "\034\322\363\030\030R\026billing:template:write\022l\n\013EndTemp" +
+      "late\022\036.billing.v1.EndTemplateRequest\032\037.b" +
+      "illing.v1.EndTemplateResponse\"\034\322\363\030\030R\026bil" +
+      "ling:template:write\022\212\001\n\025TransferTemplate" +
+      "Owner\022(.billing.v1.TransferTemplateOwner" +
+      "Request\032).billing.v1.TransferTemplateOwn" +
+      "erResponse\"\034\322\363\030\030R\026billing:template:write" +
+      "\022g\n\013GetOverview\022\036.billing.v1.GetOverview" +
+      "Request\032\037.billing.v1.GetOverviewResponse" +
+      "\"\027\322\363\030\023R\021billing:bill:read\022j\n\014ListActivit" +
+      "y\022\037.billing.v1.ListActivityRequest\032 .bil" +
+      "ling.v1.ListActivityResponse\"\027\322\363\030\023R\021bill" +
+      "ing:bill:read\022a\n\tGetReport\022\034.billing.v1." +
+      "GetReportRequest\032\035.billing.v1.GetReportR" +
+      "esponse\"\027\322\363\030\023R\021billing:bill:read\022l\n\014Stre" +
+      "amEvents\022\037.billing.v1.StreamEventsReques" +
+      "t\032 .billing.v1.StreamEventsResponse\"\027\322\363\030" +
+      "\023R\021billing:bill:read0\001\022g\n\013GetSettings\022\036." +
+      "billing.v1.GetSettingsRequest\032\037.billing." +
+      "v1.GetSettingsResponse\"\027\322\363\030\023R\021billing:bi" +
+      "ll:read\022q\n\016UpdateSettings\022!.billing.v1.U" +
+      "pdateSettingsRequest\032\".billing.v1.Update" +
+      "SettingsResponse\"\030\322\363\030\024R\022billing:bill:wri" +
+      "teB1Z/github.com/huponx/protogen/billing" +
+      "/v1;billingv1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -96534,7 +96726,7 @@ public final class Billing {
     internal_static_billing_v1_Bill_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_billing_v1_Bill_descriptor,
-        new java.lang.String[] { "Id", "TemplateId", "PeriodOn", "Direction", "Name", "Note", "FinanceCategoryId", "Counterparty", "Visibility", "OwnerId", "AssigneeId", "Currency", "ExpectedMinor", "AmountMinor", "PaidMinor", "RemainingMinor", "IssuedOn", "DueOn", "Lifecycle", "Status", "Waived", "DiscountMinor", "NeedsAttentionCount", "Version", "CreatedAt", "CancelReason", "CanWrite", "Items", "ItemCount", "LastPaidOn", "Source", "SourceLabel", });
+        new java.lang.String[] { "Id", "TemplateId", "PeriodOn", "Direction", "Name", "Note", "FinanceCategoryId", "Counterparty", "Visibility", "OwnerId", "AssigneeId", "Currency", "ExpectedMinor", "AmountMinor", "PaidMinor", "RemainingMinor", "IssuedOn", "DueOn", "Lifecycle", "Status", "Waived", "DiscountMinor", "NeedsAttentionCount", "Version", "CreatedAt", "CancelReason", "CanWrite", "Items", "ItemCount", "LastPaidOn", "Source", "SourceLabel", "DefaultAccountId", });
     internal_static_billing_v1_Payment_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_billing_v1_Payment_fieldAccessorTable = new

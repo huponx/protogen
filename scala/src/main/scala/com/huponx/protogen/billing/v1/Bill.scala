@@ -25,6 +25,8 @@ package com.huponx.protogen.billing.v1
   *   manual | template | integration: where the bill came from.
   * @param sourceLabel
   *   For an imported bill, the name of the provider it came from (empty when unknown).
+  * @param defaultAccountId
+  *   The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
   */
 @SerialVersionUID(0L)
 final case class Bill(
@@ -60,6 +62,7 @@ final case class Bill(
     lastPaidOn: _root_.scala.Predef.String = "",
     source: _root_.scala.Predef.String = "",
     sourceLabel: _root_.scala.Predef.String = "",
+    defaultAccountId: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Bill] {
     @transient
@@ -284,6 +287,13 @@ final case class Bill(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(320, __value)
         }
       };
+      
+      {
+        val __value = defaultAccountId
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(330, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -489,6 +499,12 @@ final case class Bill(
           _output__.writeString(320, __v)
         }
       };
+      {
+        val __v = defaultAccountId
+        if (!__v.isEmpty) {
+          _output__.writeString(330, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): Bill = copy(id = __v)
@@ -528,6 +544,7 @@ final case class Bill(
     def withLastPaidOn(__v: _root_.scala.Predef.String): Bill = copy(lastPaidOn = __v)
     def withSource(__v: _root_.scala.Predef.String): Bill = copy(source = __v)
     def withSourceLabel(__v: _root_.scala.Predef.String): Bill = copy(sourceLabel = __v)
+    def withDefaultAccountId(__v: _root_.scala.Predef.String): Bill = copy(defaultAccountId = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -654,6 +671,10 @@ final case class Bill(
           val __t = sourceLabel
           if (__t != "") __t else null
         }
+        case 330 => {
+          val __t = defaultAccountId
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -691,6 +712,7 @@ final case class Bill(
         case 300 => _root_.scalapb.descriptors.PString(lastPaidOn)
         case 310 => _root_.scalapb.descriptors.PString(source)
         case 320 => _root_.scalapb.descriptors.PString(sourceLabel)
+        case 330 => _root_.scalapb.descriptors.PString(defaultAccountId)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -733,6 +755,7 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     var __lastPaidOn: _root_.scala.Predef.String = ""
     var __source: _root_.scala.Predef.String = ""
     var __sourceLabel: _root_.scala.Predef.String = ""
+    var __defaultAccountId: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -803,6 +826,8 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
           __source = _input__.readStringRequireUtf8()
         case 2562 =>
           __sourceLabel = _input__.readStringRequireUtf8()
+        case 2642 =>
+          __defaultAccountId = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -843,6 +868,7 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
         lastPaidOn = __lastPaidOn,
         source = __source,
         sourceLabel = __sourceLabel,
+        defaultAccountId = __defaultAccountId,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -881,7 +907,8 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
         itemCount = __fieldsMap.get(scalaDescriptor.findFieldByNumber(290).get).map(_.as[_root_.scala.Int]).getOrElse(0),
         lastPaidOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(300).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         source = __fieldsMap.get(scalaDescriptor.findFieldByNumber(310).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        sourceLabel = __fieldsMap.get(scalaDescriptor.findFieldByNumber(320).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        sourceLabel = __fieldsMap.get(scalaDescriptor.findFieldByNumber(320).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        defaultAccountId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(330).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -929,7 +956,8 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     itemCount = 0,
     lastPaidOn = "",
     source = "",
-    sourceLabel = ""
+    sourceLabel = "",
+    defaultAccountId = ""
   )
   implicit class BillLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.billing.v1.Bill]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.billing.v1.Bill](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -965,6 +993,7 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     def lastPaidOn: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.lastPaidOn)((c_, f_) => c_.copy(lastPaidOn = f_))
     def source: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.source)((c_, f_) => c_.copy(source = f_))
     def sourceLabel: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.sourceLabel)((c_, f_) => c_.copy(sourceLabel = f_))
+    def defaultAccountId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.defaultAccountId)((c_, f_) => c_.copy(defaultAccountId = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val TEMPLATE_ID_FIELD_NUMBER = 20
@@ -998,6 +1027,7 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
   final val LAST_PAID_ON_FIELD_NUMBER = 300
   final val SOURCE_FIELD_NUMBER = 310
   final val SOURCE_LABEL_FIELD_NUMBER = 320
+  final val DEFAULT_ACCOUNT_ID_FIELD_NUMBER = 330
   def of(
     id: _root_.scala.Predef.String,
     templateId: _root_.scala.Predef.String,
@@ -1030,7 +1060,8 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     itemCount: _root_.scala.Int,
     lastPaidOn: _root_.scala.Predef.String,
     source: _root_.scala.Predef.String,
-    sourceLabel: _root_.scala.Predef.String
+    sourceLabel: _root_.scala.Predef.String,
+    defaultAccountId: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.billing.v1.Bill = _root_.com.huponx.protogen.billing.v1.Bill(
     id,
     templateId,
@@ -1063,7 +1094,8 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     itemCount,
     lastPaidOn,
     source,
-    sourceLabel
+    sourceLabel,
+    defaultAccountId
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[billing.v1.Bill])
 }

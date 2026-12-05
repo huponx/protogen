@@ -17,6 +17,7 @@ final case class AdminValidateSpecResponse(
     fields: _root_.scala.Seq[com.huponx.protogen.integration.v1.ProviderField] = _root_.scala.Seq.empty,
     datasets: _root_.scala.Seq[_root_.scala.Predef.String] = _root_.scala.Seq.empty,
     kinds: _root_.scala.Seq[_root_.scala.Predef.String] = _root_.scala.Seq.empty,
+    category: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[AdminValidateSpecResponse] {
     @transient
@@ -49,6 +50,13 @@ final case class AdminValidateSpecResponse(
         val __value = __item
         __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(50, __value)
       }
+      
+      {
+        val __value = category
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(60, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -88,6 +96,12 @@ final case class AdminValidateSpecResponse(
         val __m = __v
         _output__.writeString(50, __m)
       };
+      {
+        val __v = category
+        if (!__v.isEmpty) {
+          _output__.writeString(60, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withOk(__v: _root_.scala.Boolean): AdminValidateSpecResponse = copy(ok = __v)
@@ -104,6 +118,7 @@ final case class AdminValidateSpecResponse(
     def addKinds(__vs: _root_.scala.Predef.String *): AdminValidateSpecResponse = addAllKinds(__vs)
     def addAllKinds(__vs: Iterable[_root_.scala.Predef.String]): AdminValidateSpecResponse = copy(kinds = kinds ++ __vs)
     def withKinds(__v: _root_.scala.Seq[_root_.scala.Predef.String]): AdminValidateSpecResponse = copy(kinds = __v)
+    def withCategory(__v: _root_.scala.Predef.String): AdminValidateSpecResponse = copy(category = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -119,6 +134,10 @@ final case class AdminValidateSpecResponse(
         case 30 => fields
         case 40 => datasets
         case 50 => kinds
+        case 60 => {
+          val __t = category
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -129,6 +148,7 @@ final case class AdminValidateSpecResponse(
         case 30 => _root_.scalapb.descriptors.PRepeated(fields.iterator.map(_.toPMessage).toVector)
         case 40 => _root_.scalapb.descriptors.PRepeated(datasets.iterator.map(_root_.scalapb.descriptors.PString(_)).toVector)
         case 50 => _root_.scalapb.descriptors.PRepeated(kinds.iterator.map(_root_.scalapb.descriptors.PString(_)).toVector)
+        case 60 => _root_.scalapb.descriptors.PString(category)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -144,6 +164,7 @@ object AdminValidateSpecResponse extends scalapb.GeneratedMessageCompanion[com.h
     val __fields: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.integration.v1.ProviderField] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.integration.v1.ProviderField]
     val __datasets: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
     val __kinds: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
+    var __category: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -160,6 +181,8 @@ object AdminValidateSpecResponse extends scalapb.GeneratedMessageCompanion[com.h
           __datasets += _input__.readStringRequireUtf8()
         case 402 =>
           __kinds += _input__.readStringRequireUtf8()
+        case 482 =>
+          __category = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -173,6 +196,7 @@ object AdminValidateSpecResponse extends scalapb.GeneratedMessageCompanion[com.h
         fields = __fields.result(),
         datasets = __datasets.result(),
         kinds = __kinds.result(),
+        category = __category,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -184,7 +208,8 @@ object AdminValidateSpecResponse extends scalapb.GeneratedMessageCompanion[com.h
         error = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         fields = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.integration.v1.ProviderField]]).getOrElse(_root_.scala.Seq.empty),
         datasets = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Seq[_root_.scala.Predef.String]]).getOrElse(_root_.scala.Seq.empty),
-        kinds = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Seq[_root_.scala.Predef.String]]).getOrElse(_root_.scala.Seq.empty)
+        kinds = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Seq[_root_.scala.Predef.String]]).getOrElse(_root_.scala.Seq.empty),
+        category = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -204,7 +229,8 @@ object AdminValidateSpecResponse extends scalapb.GeneratedMessageCompanion[com.h
     error = "",
     fields = _root_.scala.Seq.empty,
     datasets = _root_.scala.Seq.empty,
-    kinds = _root_.scala.Seq.empty
+    kinds = _root_.scala.Seq.empty,
+    category = ""
   )
   implicit class AdminValidateSpecResponseLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.integration.v1.AdminValidateSpecResponse]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.integration.v1.AdminValidateSpecResponse](_l) {
     def ok: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.ok)((c_, f_) => c_.copy(ok = f_))
@@ -212,24 +238,28 @@ object AdminValidateSpecResponse extends scalapb.GeneratedMessageCompanion[com.h
     def fields: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.integration.v1.ProviderField]] = field(_.fields)((c_, f_) => c_.copy(fields = f_))
     def datasets: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[_root_.scala.Predef.String]] = field(_.datasets)((c_, f_) => c_.copy(datasets = f_))
     def kinds: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[_root_.scala.Predef.String]] = field(_.kinds)((c_, f_) => c_.copy(kinds = f_))
+    def category: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.category)((c_, f_) => c_.copy(category = f_))
   }
   final val OK_FIELD_NUMBER = 10
   final val ERROR_FIELD_NUMBER = 20
   final val FIELDS_FIELD_NUMBER = 30
   final val DATASETS_FIELD_NUMBER = 40
   final val KINDS_FIELD_NUMBER = 50
+  final val CATEGORY_FIELD_NUMBER = 60
   def of(
     ok: _root_.scala.Boolean,
     error: _root_.scala.Predef.String,
     fields: _root_.scala.Seq[com.huponx.protogen.integration.v1.ProviderField],
     datasets: _root_.scala.Seq[_root_.scala.Predef.String],
-    kinds: _root_.scala.Seq[_root_.scala.Predef.String]
+    kinds: _root_.scala.Seq[_root_.scala.Predef.String],
+    category: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.integration.v1.AdminValidateSpecResponse = _root_.com.huponx.protogen.integration.v1.AdminValidateSpecResponse(
     ok,
     error,
     fields,
     datasets,
-    kinds
+    kinds,
+    category
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[integration.v1.AdminValidateSpecResponse])
 }

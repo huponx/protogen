@@ -9,6 +9,8 @@ package com.huponx.protogen.integration.v1
   *   The form of the credentials and parameters.
   * @param kinds
   *   kinds the provider produces (invoice | usage)
+  * @param category
+  *   What the provider is about (electricity, water, internet...), from its spec; empty when the spec says nothing.
   */
 @SerialVersionUID(0L)
 final case class Provider(
@@ -20,6 +22,7 @@ final case class Provider(
     kinds: _root_.scala.Seq[_root_.scala.Predef.String] = _root_.scala.Seq.empty,
     tested: _root_.scala.Boolean = false,
     updatedAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp] = _root_.scala.None,
+    category: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Provider] {
     @transient
@@ -72,6 +75,13 @@ final case class Provider(
       if (updatedAt.isDefined) {
         val __value = updatedAt.get
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
+      
+      {
+        val __value = category
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(90, __value)
+        }
       };
       __size += unknownFields.serializedSize
       __size
@@ -132,6 +142,12 @@ final case class Provider(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      {
+        val __v = category
+        if (!__v.isEmpty) {
+          _output__.writeString(90, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): Provider = copy(id = __v)
@@ -150,6 +166,7 @@ final case class Provider(
     def getUpdatedAt: com.google.protobuf.timestamp.Timestamp = updatedAt.getOrElse(com.google.protobuf.timestamp.Timestamp.defaultInstance)
     def clearUpdatedAt: Provider = copy(updatedAt = _root_.scala.None)
     def withUpdatedAt(__v: com.google.protobuf.timestamp.Timestamp): Provider = copy(updatedAt = Option(__v))
+    def withCategory(__v: _root_.scala.Predef.String): Provider = copy(category = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -177,6 +194,10 @@ final case class Provider(
           if (__t != false) __t else null
         }
         case 80 => updatedAt.orNull
+        case 90 => {
+          val __t = category
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -190,6 +211,7 @@ final case class Provider(
         case 60 => _root_.scalapb.descriptors.PRepeated(kinds.iterator.map(_root_.scalapb.descriptors.PString(_)).toVector)
         case 70 => _root_.scalapb.descriptors.PBoolean(tested)
         case 80 => updatedAt.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 90 => _root_.scalapb.descriptors.PString(category)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -208,6 +230,7 @@ object Provider extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.in
     val __kinds: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
     var __tested: _root_.scala.Boolean = false
     var __updatedAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp] = _root_.scala.None
+    var __category: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -230,6 +253,8 @@ object Provider extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.in
           __tested = _input__.readBool()
         case 642 =>
           __updatedAt = _root_.scala.Option(__updatedAt.fold(_root_.scalapb.LiteParser.readMessage[com.google.protobuf.timestamp.Timestamp](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 722 =>
+          __category = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -246,6 +271,7 @@ object Provider extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.in
         kinds = __kinds.result(),
         tested = __tested,
         updatedAt = __updatedAt,
+        category = __category,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -260,7 +286,8 @@ object Provider extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.in
         fields = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.integration.v1.ProviderField]]).getOrElse(_root_.scala.Seq.empty),
         kinds = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Seq[_root_.scala.Predef.String]]).getOrElse(_root_.scala.Seq.empty),
         tested = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
-        updatedAt = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).flatMap(_.as[_root_.scala.Option[com.google.protobuf.timestamp.Timestamp]])
+        updatedAt = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).flatMap(_.as[_root_.scala.Option[com.google.protobuf.timestamp.Timestamp]]),
+        category = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -284,7 +311,8 @@ object Provider extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.in
     fields = _root_.scala.Seq.empty,
     kinds = _root_.scala.Seq.empty,
     tested = false,
-    updatedAt = _root_.scala.None
+    updatedAt = _root_.scala.None,
+    category = ""
   )
   implicit class ProviderLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.integration.v1.Provider]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.integration.v1.Provider](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -296,6 +324,7 @@ object Provider extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.in
     def tested: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.tested)((c_, f_) => c_.copy(tested = f_))
     def updatedAt: _root_.scalapb.lenses.Lens[UpperPB, com.google.protobuf.timestamp.Timestamp] = field(_.getUpdatedAt)((c_, f_) => c_.copy(updatedAt = _root_.scala.Option(f_)))
     def optionalUpdatedAt: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.google.protobuf.timestamp.Timestamp]] = field(_.updatedAt)((c_, f_) => c_.copy(updatedAt = f_))
+    def category: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.category)((c_, f_) => c_.copy(category = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val NAME_FIELD_NUMBER = 20
@@ -305,6 +334,7 @@ object Provider extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.in
   final val KINDS_FIELD_NUMBER = 60
   final val TESTED_FIELD_NUMBER = 70
   final val UPDATED_AT_FIELD_NUMBER = 80
+  final val CATEGORY_FIELD_NUMBER = 90
   def of(
     id: _root_.scala.Predef.String,
     name: _root_.scala.Predef.String,
@@ -313,7 +343,8 @@ object Provider extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.in
     fields: _root_.scala.Seq[com.huponx.protogen.integration.v1.ProviderField],
     kinds: _root_.scala.Seq[_root_.scala.Predef.String],
     tested: _root_.scala.Boolean,
-    updatedAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp]
+    updatedAt: _root_.scala.Option[com.google.protobuf.timestamp.Timestamp],
+    category: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.integration.v1.Provider = _root_.com.huponx.protogen.integration.v1.Provider(
     id,
     name,
@@ -322,7 +353,8 @@ object Provider extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.in
     fields,
     kinds,
     tested,
-    updatedAt
+    updatedAt,
+    category
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[integration.v1.Provider])
 }

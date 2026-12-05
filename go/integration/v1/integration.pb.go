@@ -100,9 +100,11 @@ type Provider struct {
 	// The form of the credentials and parameters.
 	Fields []*ProviderField `protobuf:"bytes,50,rep,name=fields,proto3" json:"fields,omitempty"`
 	// kinds the provider produces (invoice | usage)
-	Kinds         []string               `protobuf:"bytes,60,rep,name=kinds,proto3" json:"kinds,omitempty"`
-	Tested        bool                   `protobuf:"varint,70,opt,name=tested,proto3" json:"tested,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,80,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	Kinds     []string               `protobuf:"bytes,60,rep,name=kinds,proto3" json:"kinds,omitempty"`
+	Tested    bool                   `protobuf:"varint,70,opt,name=tested,proto3" json:"tested,omitempty"`
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,80,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	// What the provider is about (electricity, water, internet...), from its spec; empty when the spec says nothing.
+	Category      string `protobuf:"bytes,90,opt,name=category,proto3" json:"category,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -191,6 +193,13 @@ func (x *Provider) GetUpdatedAt() *timestamppb.Timestamp {
 		return x.UpdatedAt
 	}
 	return nil
+}
+
+func (x *Provider) GetCategory() string {
+	if x != nil {
+		return x.Category
+	}
+	return ""
 }
 
 type ProviderVersion struct {
@@ -2271,6 +2280,7 @@ type AdminValidateSpecResponse struct {
 	Fields        []*ProviderField `protobuf:"bytes,30,rep,name=fields,proto3" json:"fields,omitempty"`
 	Datasets      []string         `protobuf:"bytes,40,rep,name=datasets,proto3" json:"datasets,omitempty"`
 	Kinds         []string         `protobuf:"bytes,50,rep,name=kinds,proto3" json:"kinds,omitempty"`
+	Category      string           `protobuf:"bytes,60,opt,name=category,proto3" json:"category,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2338,6 +2348,13 @@ func (x *AdminValidateSpecResponse) GetKinds() []string {
 		return x.Kinds
 	}
 	return nil
+}
+
+func (x *AdminValidateSpecResponse) GetCategory() string {
+	if x != nil {
+		return x.Category
+	}
+	return ""
 }
 
 type ListChangesRequest struct {
@@ -2570,7 +2587,7 @@ const file_integration_v1_integration_proto_rawDesc = "" +
 	" \x01(\tR\x03key\x12\x14\n" +
 	"\x05label\x18\x14 \x01(\tR\x05label\x12\x16\n" +
 	"\x06secret\x18\x1e \x01(\bR\x06secret\x12\x1a\n" +
-	"\boptional\x18( \x01(\bR\boptional\"\x8b\x02\n" +
+	"\boptional\x18( \x01(\bR\boptional\"\xa7\x02\n" +
 	"\bProvider\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x12\n" +
@@ -2581,7 +2598,8 @@ const file_integration_v1_integration_proto_rawDesc = "" +
 	"\x05kinds\x18< \x03(\tR\x05kinds\x12\x16\n" +
 	"\x06tested\x18F \x01(\bR\x06tested\x129\n" +
 	"\n" +
-	"updated_at\x18P \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xab\x01\n" +
+	"updated_at\x18P \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1a\n" +
+	"\bcategory\x18Z \x01(\tR\bcategory\"\xab\x01\n" +
 	"\x0fProviderVersion\x12!\n" +
 	"\fspec_version\x18\n" +
 	" \x01(\x05R\vspecVersion\x12\x1b\n" +
@@ -2793,14 +2811,15 @@ const file_integration_v1_integration_proto_rawDesc = "" +
 	"\frecord_count\x18< \x01(\x05R\vrecordCount\"7\n" +
 	"\x18AdminValidateSpecRequest\x12\x1b\n" +
 	"\tspec_json\x18\n" +
-	" \x01(\tR\bspecJson\"\xaa\x01\n" +
+	" \x01(\tR\bspecJson\"\xc6\x01\n" +
 	"\x19AdminValidateSpecResponse\x12\x0e\n" +
 	"\x02ok\x18\n" +
 	" \x01(\bR\x02ok\x12\x14\n" +
 	"\x05error\x18\x14 \x01(\tR\x05error\x125\n" +
 	"\x06fields\x18\x1e \x03(\v2\x1d.integration.v1.ProviderFieldR\x06fields\x12\x1a\n" +
 	"\bdatasets\x18( \x03(\tR\bdatasets\x12\x14\n" +
-	"\x05kinds\x182 \x03(\tR\x05kinds\"a\n" +
+	"\x05kinds\x182 \x03(\tR\x05kinds\x12\x1a\n" +
+	"\bcategory\x18< \x01(\tR\bcategory\"a\n" +
 	"\x12ListChangesRequest\x12\x1a\n" +
 	"\bconsumer\x18\n" +
 	" \x01(\tR\bconsumer\x12\x19\n" +

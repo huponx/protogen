@@ -258,9 +258,11 @@ type Bill struct {
 	// manual | template | integration: where the bill came from.
 	Source string `protobuf:"bytes,310,opt,name=source,proto3" json:"source,omitempty"`
 	// For an imported bill, the name of the provider it came from (empty when unknown).
-	SourceLabel   string `protobuf:"bytes,320,opt,name=source_label,json=sourceLabel,proto3" json:"source_label,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	SourceLabel string `protobuf:"bytes,320,opt,name=source_label,json=sourceLabel,proto3" json:"source_label,omitempty"`
+	// The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+	DefaultAccountId string `protobuf:"bytes,330,opt,name=default_account_id,json=defaultAccountId,proto3" json:"default_account_id,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Bill) Reset() {
@@ -513,6 +515,13 @@ func (x *Bill) GetSource() string {
 func (x *Bill) GetSourceLabel() string {
 	if x != nil {
 		return x.SourceLabel
+	}
+	return ""
+}
+
+func (x *Bill) GetDefaultAccountId() string {
+	if x != nil {
+		return x.DefaultAccountId
 	}
 	return ""
 }
@@ -6497,7 +6506,7 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\x11unit_amount_minor\x18\x1e \x01(\x03R\x0funitAmountMinor\x12\x1a\n" +
 	"\bquantity\x18( \x01(\x05R\bquantity\x12!\n" +
 	"\famount_minor\x182 \x01(\x03R\vamountMinor\x12.\n" +
-	"\x13finance_category_id\x18< \x01(\tR\x11financeCategoryId\"\xa8\b\n" +
+	"\x13finance_category_id\x18< \x01(\tR\x11financeCategoryId\"\xd7\b\n" +
 	"\x04Bill\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x1f\n" +
@@ -6539,7 +6548,8 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\flast_paid_on\x18\xac\x02 \x01(\tR\n" +
 	"lastPaidOn\x12\x17\n" +
 	"\x06source\x18\xb6\x02 \x01(\tR\x06source\x12\"\n" +
-	"\fsource_label\x18\xc0\x02 \x01(\tR\vsourceLabel\"\xfc\x03\n" +
+	"\fsource_label\x18\xc0\x02 \x01(\tR\vsourceLabel\x12-\n" +
+	"\x12default_account_id\x18\xca\x02 \x01(\tR\x10defaultAccountId\"\xfc\x03\n" +
 	"\aPayment\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x17\n" +

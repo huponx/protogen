@@ -157098,6 +157098,77 @@ java.lang.String defaultValue) {
      */
     finance.v1.Finance.CardDueOrBuilder getUpcomingCardsOrBuilder(
         int index);
+
+    /**
+     * <pre>
+     * How many there are in all behind each of the three lists above (which stop at 10), for a "+N more" line.
+     * </pre>
+     *
+     * <code>int32 upcoming_debts_total = 270 [json_name = "upcomingDebtsTotal"];</code>
+     * @return The upcomingDebtsTotal.
+     */
+    int getUpcomingDebtsTotal();
+
+    /**
+     * <code>int32 upcoming_installments_total = 280 [json_name = "upcomingInstallmentsTotal"];</code>
+     * @return The upcomingInstallmentsTotal.
+     */
+    int getUpcomingInstallmentsTotal();
+
+    /**
+     * <code>int32 upcoming_cards_total = 290 [json_name = "upcomingCardsTotal"];</code>
+     * @return The upcomingCardsTotal.
+     */
+    int getUpcomingCardsTotal();
+
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    java.util.List<finance.v1.Finance.MonthDue> 
+        getDueThisMonthList();
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    finance.v1.Finance.MonthDue getDueThisMonth(int index);
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    int getDueThisMonthCount();
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    java.util.List<? extends finance.v1.Finance.MonthDueOrBuilder> 
+        getDueThisMonthOrBuilderList();
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    finance.v1.Finance.MonthDueOrBuilder getDueThisMonthOrBuilder(
+        int index);
   }
   /**
    * Protobuf type {@code finance.v1.GetDashboardResponse}
@@ -157142,6 +157213,7 @@ java.lang.String defaultValue) {
       upcomingDebts_ = java.util.Collections.emptyList();
       upcomingInstallments_ = java.util.Collections.emptyList();
       upcomingCards_ = java.util.Collections.emptyList();
+      dueThisMonth_ = java.util.Collections.emptyList();
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -158248,6 +158320,109 @@ java.lang.String defaultValue) {
       return upcomingCards_.get(index);
     }
 
+    public static final int UPCOMING_DEBTS_TOTAL_FIELD_NUMBER = 270;
+    private int upcomingDebtsTotal_ = 0;
+    /**
+     * <pre>
+     * How many there are in all behind each of the three lists above (which stop at 10), for a "+N more" line.
+     * </pre>
+     *
+     * <code>int32 upcoming_debts_total = 270 [json_name = "upcomingDebtsTotal"];</code>
+     * @return The upcomingDebtsTotal.
+     */
+    @java.lang.Override
+    public int getUpcomingDebtsTotal() {
+      return upcomingDebtsTotal_;
+    }
+
+    public static final int UPCOMING_INSTALLMENTS_TOTAL_FIELD_NUMBER = 280;
+    private int upcomingInstallmentsTotal_ = 0;
+    /**
+     * <code>int32 upcoming_installments_total = 280 [json_name = "upcomingInstallmentsTotal"];</code>
+     * @return The upcomingInstallmentsTotal.
+     */
+    @java.lang.Override
+    public int getUpcomingInstallmentsTotal() {
+      return upcomingInstallmentsTotal_;
+    }
+
+    public static final int UPCOMING_CARDS_TOTAL_FIELD_NUMBER = 290;
+    private int upcomingCardsTotal_ = 0;
+    /**
+     * <code>int32 upcoming_cards_total = 290 [json_name = "upcomingCardsTotal"];</code>
+     * @return The upcomingCardsTotal.
+     */
+    @java.lang.Override
+    public int getUpcomingCardsTotal() {
+      return upcomingCardsTotal_;
+    }
+
+    public static final int DUE_THIS_MONTH_FIELD_NUMBER = 300;
+    @SuppressWarnings("serial")
+    private java.util.List<finance.v1.Finance.MonthDue> dueThisMonth_;
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<finance.v1.Finance.MonthDue> getDueThisMonthList() {
+      return dueThisMonth_;
+    }
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends finance.v1.Finance.MonthDueOrBuilder> 
+        getDueThisMonthOrBuilderList() {
+      return dueThisMonth_;
+    }
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    @java.lang.Override
+    public int getDueThisMonthCount() {
+      return dueThisMonth_.size();
+    }
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    @java.lang.Override
+    public finance.v1.Finance.MonthDue getDueThisMonth(int index) {
+      return dueThisMonth_.get(index);
+    }
+    /**
+     * <pre>
+     * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+     * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+     * </pre>
+     *
+     * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+     */
+    @java.lang.Override
+    public finance.v1.Finance.MonthDueOrBuilder getDueThisMonthOrBuilder(
+        int index) {
+      return dueThisMonth_.get(index);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -158339,6 +158514,18 @@ java.lang.String defaultValue) {
       }
       for (int i = 0; i < upcomingCards_.size(); i++) {
         output.writeMessage(260, upcomingCards_.get(i));
+      }
+      if (upcomingDebtsTotal_ != 0) {
+        output.writeInt32(270, upcomingDebtsTotal_);
+      }
+      if (upcomingInstallmentsTotal_ != 0) {
+        output.writeInt32(280, upcomingInstallmentsTotal_);
+      }
+      if (upcomingCardsTotal_ != 0) {
+        output.writeInt32(290, upcomingCardsTotal_);
+      }
+      for (int i = 0; i < dueThisMonth_.size(); i++) {
+        output.writeMessage(300, dueThisMonth_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -158451,6 +158638,22 @@ java.lang.String defaultValue) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(260, upcomingCards_.get(i));
       }
+      if (upcomingDebtsTotal_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(270, upcomingDebtsTotal_);
+      }
+      if (upcomingInstallmentsTotal_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(280, upcomingInstallmentsTotal_);
+      }
+      if (upcomingCardsTotal_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(290, upcomingCardsTotal_);
+      }
+      for (int i = 0; i < dueThisMonth_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(300, dueThisMonth_.get(i));
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -158524,6 +158727,14 @@ java.lang.String defaultValue) {
           != other.getOverdueInstallments()) return false;
       if (!getUpcomingCardsList()
           .equals(other.getUpcomingCardsList())) return false;
+      if (getUpcomingDebtsTotal()
+          != other.getUpcomingDebtsTotal()) return false;
+      if (getUpcomingInstallmentsTotal()
+          != other.getUpcomingInstallmentsTotal()) return false;
+      if (getUpcomingCardsTotal()
+          != other.getUpcomingCardsTotal()) return false;
+      if (!getDueThisMonthList()
+          .equals(other.getDueThisMonthList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -158628,6 +158839,16 @@ java.lang.String defaultValue) {
       if (getUpcomingCardsCount() > 0) {
         hash = (37 * hash) + UPCOMING_CARDS_FIELD_NUMBER;
         hash = (53 * hash) + getUpcomingCardsList().hashCode();
+      }
+      hash = (37 * hash) + UPCOMING_DEBTS_TOTAL_FIELD_NUMBER;
+      hash = (53 * hash) + getUpcomingDebtsTotal();
+      hash = (37 * hash) + UPCOMING_INSTALLMENTS_TOTAL_FIELD_NUMBER;
+      hash = (53 * hash) + getUpcomingInstallmentsTotal();
+      hash = (37 * hash) + UPCOMING_CARDS_TOTAL_FIELD_NUMBER;
+      hash = (53 * hash) + getUpcomingCardsTotal();
+      if (getDueThisMonthCount() > 0) {
+        hash = (37 * hash) + DUE_THIS_MONTH_FIELD_NUMBER;
+        hash = (53 * hash) + getDueThisMonthList().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -158780,6 +159001,7 @@ java.lang.String defaultValue) {
           getUpcomingDebtsFieldBuilder();
           getUpcomingInstallmentsFieldBuilder();
           getUpcomingCardsFieldBuilder();
+          getDueThisMonthFieldBuilder();
         }
       }
       @java.lang.Override
@@ -158934,6 +159156,16 @@ java.lang.String defaultValue) {
           upcomingCardsBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x02000000);
+        upcomingDebtsTotal_ = 0;
+        upcomingInstallmentsTotal_ = 0;
+        upcomingCardsTotal_ = 0;
+        if (dueThisMonthBuilder_ == null) {
+          dueThisMonth_ = java.util.Collections.emptyList();
+        } else {
+          dueThisMonth_ = null;
+          dueThisMonthBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x20000000);
         return this;
       }
 
@@ -159138,6 +159370,15 @@ java.lang.String defaultValue) {
         } else {
           result.upcomingCards_ = upcomingCardsBuilder_.build();
         }
+        if (dueThisMonthBuilder_ == null) {
+          if (((bitField0_ & 0x20000000) != 0)) {
+            dueThisMonth_ = java.util.Collections.unmodifiableList(dueThisMonth_);
+            bitField0_ = (bitField0_ & ~0x20000000);
+          }
+          result.dueThisMonth_ = dueThisMonth_;
+        } else {
+          result.dueThisMonth_ = dueThisMonthBuilder_.build();
+        }
       }
 
       private void buildPartial0(finance.v1.Finance.GetDashboardResponse result) {
@@ -159169,6 +159410,15 @@ java.lang.String defaultValue) {
         }
         if (((from_bitField0_ & 0x01000000) != 0)) {
           result.overdueInstallments_ = overdueInstallments_;
+        }
+        if (((from_bitField0_ & 0x04000000) != 0)) {
+          result.upcomingDebtsTotal_ = upcomingDebtsTotal_;
+        }
+        if (((from_bitField0_ & 0x08000000) != 0)) {
+          result.upcomingInstallmentsTotal_ = upcomingInstallmentsTotal_;
+        }
+        if (((from_bitField0_ & 0x10000000) != 0)) {
+          result.upcomingCardsTotal_ = upcomingCardsTotal_;
         }
         result.bitField0_ |= to_bitField0_;
       }
@@ -159704,6 +159954,41 @@ java.lang.String defaultValue) {
             }
           }
         }
+        if (other.getUpcomingDebtsTotal() != 0) {
+          setUpcomingDebtsTotal(other.getUpcomingDebtsTotal());
+        }
+        if (other.getUpcomingInstallmentsTotal() != 0) {
+          setUpcomingInstallmentsTotal(other.getUpcomingInstallmentsTotal());
+        }
+        if (other.getUpcomingCardsTotal() != 0) {
+          setUpcomingCardsTotal(other.getUpcomingCardsTotal());
+        }
+        if (dueThisMonthBuilder_ == null) {
+          if (!other.dueThisMonth_.isEmpty()) {
+            if (dueThisMonth_.isEmpty()) {
+              dueThisMonth_ = other.dueThisMonth_;
+              bitField0_ = (bitField0_ & ~0x20000000);
+            } else {
+              ensureDueThisMonthIsMutable();
+              dueThisMonth_.addAll(other.dueThisMonth_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.dueThisMonth_.isEmpty()) {
+            if (dueThisMonthBuilder_.isEmpty()) {
+              dueThisMonthBuilder_.dispose();
+              dueThisMonthBuilder_ = null;
+              dueThisMonth_ = other.dueThisMonth_;
+              bitField0_ = (bitField0_ & ~0x20000000);
+              dueThisMonthBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getDueThisMonthFieldBuilder() : null;
+            } else {
+              dueThisMonthBuilder_.addAllMessages(other.dueThisMonth_);
+            }
+          }
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -160016,6 +160301,34 @@ java.lang.String defaultValue) {
                 }
                 break;
               } // case 2082
+              case 2160: {
+                upcomingDebtsTotal_ = input.readInt32();
+                bitField0_ |= 0x04000000;
+                break;
+              } // case 2160
+              case 2240: {
+                upcomingInstallmentsTotal_ = input.readInt32();
+                bitField0_ |= 0x08000000;
+                break;
+              } // case 2240
+              case 2320: {
+                upcomingCardsTotal_ = input.readInt32();
+                bitField0_ |= 0x10000000;
+                break;
+              } // case 2320
+              case 2402: {
+                finance.v1.Finance.MonthDue m =
+                    input.readMessage(
+                        finance.v1.Finance.MonthDue.parser(),
+                        extensionRegistry);
+                if (dueThisMonthBuilder_ == null) {
+                  ensureDueThisMonthIsMutable();
+                  dueThisMonth_.add(m);
+                } else {
+                  dueThisMonthBuilder_.addMessage(m);
+                }
+                break;
+              } // case 2402
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -165587,6 +165900,444 @@ java.lang.String defaultValue) {
         return upcomingCardsBuilder_;
       }
 
+      private int upcomingDebtsTotal_ ;
+      /**
+       * <pre>
+       * How many there are in all behind each of the three lists above (which stop at 10), for a "+N more" line.
+       * </pre>
+       *
+       * <code>int32 upcoming_debts_total = 270 [json_name = "upcomingDebtsTotal"];</code>
+       * @return The upcomingDebtsTotal.
+       */
+      @java.lang.Override
+      public int getUpcomingDebtsTotal() {
+        return upcomingDebtsTotal_;
+      }
+      /**
+       * <pre>
+       * How many there are in all behind each of the three lists above (which stop at 10), for a "+N more" line.
+       * </pre>
+       *
+       * <code>int32 upcoming_debts_total = 270 [json_name = "upcomingDebtsTotal"];</code>
+       * @param value The upcomingDebtsTotal to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpcomingDebtsTotal(int value) {
+
+        upcomingDebtsTotal_ = value;
+        bitField0_ |= 0x04000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * How many there are in all behind each of the three lists above (which stop at 10), for a "+N more" line.
+       * </pre>
+       *
+       * <code>int32 upcoming_debts_total = 270 [json_name = "upcomingDebtsTotal"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUpcomingDebtsTotal() {
+        bitField0_ = (bitField0_ & ~0x04000000);
+        upcomingDebtsTotal_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int upcomingInstallmentsTotal_ ;
+      /**
+       * <code>int32 upcoming_installments_total = 280 [json_name = "upcomingInstallmentsTotal"];</code>
+       * @return The upcomingInstallmentsTotal.
+       */
+      @java.lang.Override
+      public int getUpcomingInstallmentsTotal() {
+        return upcomingInstallmentsTotal_;
+      }
+      /**
+       * <code>int32 upcoming_installments_total = 280 [json_name = "upcomingInstallmentsTotal"];</code>
+       * @param value The upcomingInstallmentsTotal to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpcomingInstallmentsTotal(int value) {
+
+        upcomingInstallmentsTotal_ = value;
+        bitField0_ |= 0x08000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 upcoming_installments_total = 280 [json_name = "upcomingInstallmentsTotal"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUpcomingInstallmentsTotal() {
+        bitField0_ = (bitField0_ & ~0x08000000);
+        upcomingInstallmentsTotal_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int upcomingCardsTotal_ ;
+      /**
+       * <code>int32 upcoming_cards_total = 290 [json_name = "upcomingCardsTotal"];</code>
+       * @return The upcomingCardsTotal.
+       */
+      @java.lang.Override
+      public int getUpcomingCardsTotal() {
+        return upcomingCardsTotal_;
+      }
+      /**
+       * <code>int32 upcoming_cards_total = 290 [json_name = "upcomingCardsTotal"];</code>
+       * @param value The upcomingCardsTotal to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpcomingCardsTotal(int value) {
+
+        upcomingCardsTotal_ = value;
+        bitField0_ |= 0x10000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 upcoming_cards_total = 290 [json_name = "upcomingCardsTotal"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUpcomingCardsTotal() {
+        bitField0_ = (bitField0_ & ~0x10000000);
+        upcomingCardsTotal_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<finance.v1.Finance.MonthDue> dueThisMonth_ =
+        java.util.Collections.emptyList();
+      private void ensureDueThisMonthIsMutable() {
+        if (!((bitField0_ & 0x20000000) != 0)) {
+          dueThisMonth_ = new java.util.ArrayList<finance.v1.Finance.MonthDue>(dueThisMonth_);
+          bitField0_ |= 0x20000000;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          finance.v1.Finance.MonthDue, finance.v1.Finance.MonthDue.Builder, finance.v1.Finance.MonthDueOrBuilder> dueThisMonthBuilder_;
+
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public java.util.List<finance.v1.Finance.MonthDue> getDueThisMonthList() {
+        if (dueThisMonthBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(dueThisMonth_);
+        } else {
+          return dueThisMonthBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public int getDueThisMonthCount() {
+        if (dueThisMonthBuilder_ == null) {
+          return dueThisMonth_.size();
+        } else {
+          return dueThisMonthBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public finance.v1.Finance.MonthDue getDueThisMonth(int index) {
+        if (dueThisMonthBuilder_ == null) {
+          return dueThisMonth_.get(index);
+        } else {
+          return dueThisMonthBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public Builder setDueThisMonth(
+          int index, finance.v1.Finance.MonthDue value) {
+        if (dueThisMonthBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDueThisMonthIsMutable();
+          dueThisMonth_.set(index, value);
+          onChanged();
+        } else {
+          dueThisMonthBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public Builder setDueThisMonth(
+          int index, finance.v1.Finance.MonthDue.Builder builderForValue) {
+        if (dueThisMonthBuilder_ == null) {
+          ensureDueThisMonthIsMutable();
+          dueThisMonth_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          dueThisMonthBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public Builder addDueThisMonth(finance.v1.Finance.MonthDue value) {
+        if (dueThisMonthBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDueThisMonthIsMutable();
+          dueThisMonth_.add(value);
+          onChanged();
+        } else {
+          dueThisMonthBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public Builder addDueThisMonth(
+          int index, finance.v1.Finance.MonthDue value) {
+        if (dueThisMonthBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDueThisMonthIsMutable();
+          dueThisMonth_.add(index, value);
+          onChanged();
+        } else {
+          dueThisMonthBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public Builder addDueThisMonth(
+          finance.v1.Finance.MonthDue.Builder builderForValue) {
+        if (dueThisMonthBuilder_ == null) {
+          ensureDueThisMonthIsMutable();
+          dueThisMonth_.add(builderForValue.build());
+          onChanged();
+        } else {
+          dueThisMonthBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public Builder addDueThisMonth(
+          int index, finance.v1.Finance.MonthDue.Builder builderForValue) {
+        if (dueThisMonthBuilder_ == null) {
+          ensureDueThisMonthIsMutable();
+          dueThisMonth_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          dueThisMonthBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public Builder addAllDueThisMonth(
+          java.lang.Iterable<? extends finance.v1.Finance.MonthDue> values) {
+        if (dueThisMonthBuilder_ == null) {
+          ensureDueThisMonthIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, dueThisMonth_);
+          onChanged();
+        } else {
+          dueThisMonthBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public Builder clearDueThisMonth() {
+        if (dueThisMonthBuilder_ == null) {
+          dueThisMonth_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x20000000);
+          onChanged();
+        } else {
+          dueThisMonthBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public Builder removeDueThisMonth(int index) {
+        if (dueThisMonthBuilder_ == null) {
+          ensureDueThisMonthIsMutable();
+          dueThisMonth_.remove(index);
+          onChanged();
+        } else {
+          dueThisMonthBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public finance.v1.Finance.MonthDue.Builder getDueThisMonthBuilder(
+          int index) {
+        return getDueThisMonthFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public finance.v1.Finance.MonthDueOrBuilder getDueThisMonthOrBuilder(
+          int index) {
+        if (dueThisMonthBuilder_ == null) {
+          return dueThisMonth_.get(index);  } else {
+          return dueThisMonthBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public java.util.List<? extends finance.v1.Finance.MonthDueOrBuilder> 
+           getDueThisMonthOrBuilderList() {
+        if (dueThisMonthBuilder_ != null) {
+          return dueThisMonthBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(dueThisMonth_);
+        }
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public finance.v1.Finance.MonthDue.Builder addDueThisMonthBuilder() {
+        return getDueThisMonthFieldBuilder().addBuilder(
+            finance.v1.Finance.MonthDue.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public finance.v1.Finance.MonthDue.Builder addDueThisMonthBuilder(
+          int index) {
+        return getDueThisMonthFieldBuilder().addBuilder(
+            index, finance.v1.Finance.MonthDue.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+       * cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+       * </pre>
+       *
+       * <code>repeated .finance.v1.MonthDue due_this_month = 300 [json_name = "dueThisMonth"];</code>
+       */
+      public java.util.List<finance.v1.Finance.MonthDue.Builder> 
+           getDueThisMonthBuilderList() {
+        return getDueThisMonthFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          finance.v1.Finance.MonthDue, finance.v1.Finance.MonthDue.Builder, finance.v1.Finance.MonthDueOrBuilder> 
+          getDueThisMonthFieldBuilder() {
+        if (dueThisMonthBuilder_ == null) {
+          dueThisMonthBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              finance.v1.Finance.MonthDue, finance.v1.Finance.MonthDue.Builder, finance.v1.Finance.MonthDueOrBuilder>(
+                  dueThisMonth_,
+                  ((bitField0_ & 0x20000000) != 0),
+                  getParentForChildren(),
+                  isClean());
+          dueThisMonth_ = null;
+        }
+        return dueThisMonthBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:finance.v1.GetDashboardResponse)
     }
 
@@ -165633,6 +166384,735 @@ java.lang.String defaultValue) {
 
     @java.lang.Override
     public finance.v1.Finance.GetDashboardResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface MonthDueOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:finance.v1.MonthDue)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string currency = 10 [json_name = "currency"];</code>
+     * @return The currency.
+     */
+    java.lang.String getCurrency();
+    /**
+     * <code>string currency = 10 [json_name = "currency"];</code>
+     * @return The bytes for currency.
+     */
+    com.google.protobuf.ByteString
+        getCurrencyBytes();
+
+    /**
+     * <code>int64 cards_minor = 20 [json_name = "cardsMinor"];</code>
+     * @return The cardsMinor.
+     */
+    long getCardsMinor();
+
+    /**
+     * <code>int64 installments_minor = 30 [json_name = "installmentsMinor"];</code>
+     * @return The installmentsMinor.
+     */
+    long getInstallmentsMinor();
+
+    /**
+     * <code>int64 debts_minor = 40 [json_name = "debtsMinor"];</code>
+     * @return The debtsMinor.
+     */
+    long getDebtsMinor();
+  }
+  /**
+   * Protobuf type {@code finance.v1.MonthDue}
+   */
+  public static final class MonthDue extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:finance.v1.MonthDue)
+      MonthDueOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        MonthDue.class.getName());
+    }
+    // Use MonthDue.newBuilder() to construct.
+    private MonthDue(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private MonthDue() {
+      currency_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return finance.v1.Finance.internal_static_finance_v1_MonthDue_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return finance.v1.Finance.internal_static_finance_v1_MonthDue_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              finance.v1.Finance.MonthDue.class, finance.v1.Finance.MonthDue.Builder.class);
+    }
+
+    public static final int CURRENCY_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object currency_ = "";
+    /**
+     * <code>string currency = 10 [json_name = "currency"];</code>
+     * @return The currency.
+     */
+    @java.lang.Override
+    public java.lang.String getCurrency() {
+      java.lang.Object ref = currency_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        currency_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string currency = 10 [json_name = "currency"];</code>
+     * @return The bytes for currency.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCurrencyBytes() {
+      java.lang.Object ref = currency_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        currency_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int CARDS_MINOR_FIELD_NUMBER = 20;
+    private long cardsMinor_ = 0L;
+    /**
+     * <code>int64 cards_minor = 20 [json_name = "cardsMinor"];</code>
+     * @return The cardsMinor.
+     */
+    @java.lang.Override
+    public long getCardsMinor() {
+      return cardsMinor_;
+    }
+
+    public static final int INSTALLMENTS_MINOR_FIELD_NUMBER = 30;
+    private long installmentsMinor_ = 0L;
+    /**
+     * <code>int64 installments_minor = 30 [json_name = "installmentsMinor"];</code>
+     * @return The installmentsMinor.
+     */
+    @java.lang.Override
+    public long getInstallmentsMinor() {
+      return installmentsMinor_;
+    }
+
+    public static final int DEBTS_MINOR_FIELD_NUMBER = 40;
+    private long debtsMinor_ = 0L;
+    /**
+     * <code>int64 debts_minor = 40 [json_name = "debtsMinor"];</code>
+     * @return The debtsMinor.
+     */
+    @java.lang.Override
+    public long getDebtsMinor() {
+      return debtsMinor_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(currency_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, currency_);
+      }
+      if (cardsMinor_ != 0L) {
+        output.writeInt64(20, cardsMinor_);
+      }
+      if (installmentsMinor_ != 0L) {
+        output.writeInt64(30, installmentsMinor_);
+      }
+      if (debtsMinor_ != 0L) {
+        output.writeInt64(40, debtsMinor_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(currency_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, currency_);
+      }
+      if (cardsMinor_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(20, cardsMinor_);
+      }
+      if (installmentsMinor_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(30, installmentsMinor_);
+      }
+      if (debtsMinor_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(40, debtsMinor_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof finance.v1.Finance.MonthDue)) {
+        return super.equals(obj);
+      }
+      finance.v1.Finance.MonthDue other = (finance.v1.Finance.MonthDue) obj;
+
+      if (!getCurrency()
+          .equals(other.getCurrency())) return false;
+      if (getCardsMinor()
+          != other.getCardsMinor()) return false;
+      if (getInstallmentsMinor()
+          != other.getInstallmentsMinor()) return false;
+      if (getDebtsMinor()
+          != other.getDebtsMinor()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + CURRENCY_FIELD_NUMBER;
+      hash = (53 * hash) + getCurrency().hashCode();
+      hash = (37 * hash) + CARDS_MINOR_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getCardsMinor());
+      hash = (37 * hash) + INSTALLMENTS_MINOR_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getInstallmentsMinor());
+      hash = (37 * hash) + DEBTS_MINOR_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getDebtsMinor());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static finance.v1.Finance.MonthDue parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static finance.v1.Finance.MonthDue parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static finance.v1.Finance.MonthDue parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static finance.v1.Finance.MonthDue parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static finance.v1.Finance.MonthDue parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static finance.v1.Finance.MonthDue parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static finance.v1.Finance.MonthDue parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static finance.v1.Finance.MonthDue parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static finance.v1.Finance.MonthDue parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static finance.v1.Finance.MonthDue parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static finance.v1.Finance.MonthDue parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static finance.v1.Finance.MonthDue parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(finance.v1.Finance.MonthDue prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code finance.v1.MonthDue}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:finance.v1.MonthDue)
+        finance.v1.Finance.MonthDueOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return finance.v1.Finance.internal_static_finance_v1_MonthDue_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return finance.v1.Finance.internal_static_finance_v1_MonthDue_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                finance.v1.Finance.MonthDue.class, finance.v1.Finance.MonthDue.Builder.class);
+      }
+
+      // Construct using finance.v1.Finance.MonthDue.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        currency_ = "";
+        cardsMinor_ = 0L;
+        installmentsMinor_ = 0L;
+        debtsMinor_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return finance.v1.Finance.internal_static_finance_v1_MonthDue_descriptor;
+      }
+
+      @java.lang.Override
+      public finance.v1.Finance.MonthDue getDefaultInstanceForType() {
+        return finance.v1.Finance.MonthDue.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public finance.v1.Finance.MonthDue build() {
+        finance.v1.Finance.MonthDue result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public finance.v1.Finance.MonthDue buildPartial() {
+        finance.v1.Finance.MonthDue result = new finance.v1.Finance.MonthDue(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(finance.v1.Finance.MonthDue result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.currency_ = currency_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.cardsMinor_ = cardsMinor_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.installmentsMinor_ = installmentsMinor_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.debtsMinor_ = debtsMinor_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof finance.v1.Finance.MonthDue) {
+          return mergeFrom((finance.v1.Finance.MonthDue)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(finance.v1.Finance.MonthDue other) {
+        if (other == finance.v1.Finance.MonthDue.getDefaultInstance()) return this;
+        if (!other.getCurrency().isEmpty()) {
+          currency_ = other.currency_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (other.getCardsMinor() != 0L) {
+          setCardsMinor(other.getCardsMinor());
+        }
+        if (other.getInstallmentsMinor() != 0L) {
+          setInstallmentsMinor(other.getInstallmentsMinor());
+        }
+        if (other.getDebtsMinor() != 0L) {
+          setDebtsMinor(other.getDebtsMinor());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 82: {
+                currency_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 82
+              case 160: {
+                cardsMinor_ = input.readInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
+              case 240: {
+                installmentsMinor_ = input.readInt64();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 240
+              case 320: {
+                debtsMinor_ = input.readInt64();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 320
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object currency_ = "";
+      /**
+       * <code>string currency = 10 [json_name = "currency"];</code>
+       * @return The currency.
+       */
+      public java.lang.String getCurrency() {
+        java.lang.Object ref = currency_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          currency_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string currency = 10 [json_name = "currency"];</code>
+       * @return The bytes for currency.
+       */
+      public com.google.protobuf.ByteString
+          getCurrencyBytes() {
+        java.lang.Object ref = currency_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          currency_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string currency = 10 [json_name = "currency"];</code>
+       * @param value The currency to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCurrency(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        currency_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string currency = 10 [json_name = "currency"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCurrency() {
+        currency_ = getDefaultInstance().getCurrency();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string currency = 10 [json_name = "currency"];</code>
+       * @param value The bytes for currency to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCurrencyBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        currency_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private long cardsMinor_ ;
+      /**
+       * <code>int64 cards_minor = 20 [json_name = "cardsMinor"];</code>
+       * @return The cardsMinor.
+       */
+      @java.lang.Override
+      public long getCardsMinor() {
+        return cardsMinor_;
+      }
+      /**
+       * <code>int64 cards_minor = 20 [json_name = "cardsMinor"];</code>
+       * @param value The cardsMinor to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCardsMinor(long value) {
+
+        cardsMinor_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 cards_minor = 20 [json_name = "cardsMinor"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCardsMinor() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        cardsMinor_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long installmentsMinor_ ;
+      /**
+       * <code>int64 installments_minor = 30 [json_name = "installmentsMinor"];</code>
+       * @return The installmentsMinor.
+       */
+      @java.lang.Override
+      public long getInstallmentsMinor() {
+        return installmentsMinor_;
+      }
+      /**
+       * <code>int64 installments_minor = 30 [json_name = "installmentsMinor"];</code>
+       * @param value The installmentsMinor to set.
+       * @return This builder for chaining.
+       */
+      public Builder setInstallmentsMinor(long value) {
+
+        installmentsMinor_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 installments_minor = 30 [json_name = "installmentsMinor"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearInstallmentsMinor() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        installmentsMinor_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long debtsMinor_ ;
+      /**
+       * <code>int64 debts_minor = 40 [json_name = "debtsMinor"];</code>
+       * @return The debtsMinor.
+       */
+      @java.lang.Override
+      public long getDebtsMinor() {
+        return debtsMinor_;
+      }
+      /**
+       * <code>int64 debts_minor = 40 [json_name = "debtsMinor"];</code>
+       * @param value The debtsMinor to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDebtsMinor(long value) {
+
+        debtsMinor_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 debts_minor = 40 [json_name = "debtsMinor"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDebtsMinor() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        debtsMinor_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:finance.v1.MonthDue)
+    }
+
+    // @@protoc_insertion_point(class_scope:finance.v1.MonthDue)
+    private static final finance.v1.Finance.MonthDue DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new finance.v1.Finance.MonthDue();
+    }
+
+    public static finance.v1.Finance.MonthDue getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<MonthDue>
+        PARSER = new com.google.protobuf.AbstractParser<MonthDue>() {
+      @java.lang.Override
+      public MonthDue parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<MonthDue> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MonthDue> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public finance.v1.Finance.MonthDue getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -267499,6 +268979,11 @@ java.lang.String defaultValue) {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_finance_v1_GetDashboardResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_finance_v1_MonthDue_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_finance_v1_MonthDue_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_finance_v1_MonthPoint_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -268688,7 +270173,7 @@ java.lang.String defaultValue) {
       "1.MoneyR\006assets\022\032\n\010accounts\030\024 \001(\005R\010accou" +
       "nts\"N\n\023GetDashboardRequest\022!\n\014workspace_" +
       "id\030\n \001(\tR\013workspaceId\022\024\n\005month\030\024 \001(\tR\005mo" +
-      "nth\"\230\013\n\024GetDashboardResponse\022)\n\006assets\030\n" +
+      "nth\"\374\014\n\024GetDashboardResponse\022)\n\006assets\030\n" +
       " \003(\0132\021.finance.v1.MoneyR\006assets\0223\n\013liabi" +
       "lities\030\024 \003(\0132\021.finance.v1.MoneyR\013liabili" +
       "ties\0223\n\013receivables\030\036 \003(\0132\021.finance.v1.M" +
@@ -268723,928 +270208,937 @@ java.lang.String defaultValue) {
       "nance.v1.InstallmentDueR\024upcomingInstall" +
       "ments\0222\n\024overdue_installments\030\372\001 \001(\005R\023ov" +
       "erdueInstallments\022;\n\016upcoming_cards\030\204\002 \003" +
-      "(\0132\023.finance.v1.CardDueR\rupcomingCards\"\264" +
-      "\001\n\nMonthPoint\022\024\n\005month\030\n \001(\tR\005month\022!\n\014i" +
-      "ncome_minor\030\024 \001(\003R\013incomeMinor\022#\n\rexpens" +
-      "e_minor\030\036 \001(\003R\014expenseMinor\022\033\n\tnet_minor" +
-      "\030( \001(\003R\010netMinor\022+\n\021adjustments_minor\0302 " +
-      "\001(\003R\020adjustmentsMinor\"\322\001\n\013AccountFlow\022\035\n" +
-      "\naccount_id\030\n \001(\tR\taccountId\022!\n\014inflow_m" +
-      "inor\030\024 \001(\003R\013inflowMinor\022#\n\routflow_minor" +
-      "\030\036 \001(\003R\014outflowMinor\022,\n\022transfers_in_min" +
-      "or\030( \001(\003R\020transfersInMinor\022.\n\023transfers_" +
-      "out_minor\0302 \001(\003R\021transfersOutMinor\"U\n\rCa" +
-      "tegoryTrend\022\037\n\013category_id\030\n \001(\tR\ncatego" +
-      "ryId\022#\n\rmonthly_minor\030\024 \003(\003R\014monthlyMino" +
-      "r\"\222\001\n\020GetReportRequest\022!\n\014workspace_id\030\n" +
-      " \001(\tR\013workspaceId\022\024\n\005month\030\024 \001(\tR\005month\022" +
-      "\026\n\006months\030\036 \001(\005R\006months\022-\n\005scope\030( \001(\0162\027" +
-      ".finance.v1.ReportScopeR\005scope\"\355\005\n\021GetRe" +
-      "portResponse\022\032\n\010currency\030\n \001(\tR\010currency" +
-      "\022!\n\014income_minor\030\024 \001(\003R\013incomeMinor\022#\n\re" +
-      "xpense_minor\030\036 \001(\003R\014expenseMinor\022\033\n\tnet_" +
-      "minor\030( \001(\003R\010netMinor\0224\n\026previous_expens" +
-      "e_minor\0302 \001(\003R\024previousExpenseMinor\022H\n\023e" +
-      "xpense_by_category\030< \003(\0132\030.finance.v1.Ra" +
-      "nkedAmountR\021expenseByCategory\022F\n\022income_" +
-      "by_category\030F \003(\0132\030.finance.v1.RankedAmo" +
-      "untR\020incomeByCategory\022D\n\021expense_by_memb" +
-      "er\030P \003(\0132\030.finance.v1.RankedAmountR\017expe" +
-      "nseByMember\022B\n\020top_transactions\030Z \003(\0132\027." +
-      "finance.v1.TransactionR\017topTransactions\022" +
-      "3\n\tcash_flow\030d \003(\0132\026.finance.v1.MonthPoi" +
-      "ntR\010cashFlow\022:\n\014account_flow\030n \003(\0132\027.fin" +
-      "ance.v1.AccountFlowR\013accountFlow\0221\n\006tren" +
-      "ds\030x \003(\0132\031.finance.v1.CategoryTrendR\006tre" +
-      "nds\022\"\n\014trend_months\030\202\001 \003(\tR\013trendMonths\022" +
-      "=\n\020other_currencies\030\214\001 \003(\0132\021.finance.v1." +
-      "MoneyR\017otherCurrencies\"\370\001\n\024NotificationS" +
-      "ettings\022\026\n\006budget\030\n \001(\010R\006budget\022\031\n\010debt_" +
-      "due\030\024 \001(\010R\007debtDue\022%\n\016account_access\030\036 \001" +
-      "(\010R\raccountAccess\022\'\n\017member_activity\030( \001" +
-      "(\010R\016memberActivity\022\037\n\013planned_due\0302 \001(\010R" +
-      "\nplannedDue\022\030\n\007savings\030< \001(\010R\007savings\022\"\n" +
-      "\014installments\030F \001(\010R\014installments\"\244\001\n\010Se" +
-      "ttings\022\032\n\010currency\030\n \001(\tR\010currency\022F\n\rno" +
-      "tifications\030\024 \001(\0132 .finance.v1.Notificat" +
-      "ionSettingsR\rnotifications\022\032\n\010timezone\030\036" +
-      " \001(\tR\010timezone\022\030\n\007country\030( \001(\tR\007country" +
-      "\"7\n\022GetSettingsRequest\022!\n\014workspace_id\030\n" +
-      " \001(\tR\013workspaceId\"G\n\023GetSettingsResponse" +
-      "\0220\n\010settings\030\n \001(\0132\024.finance.v1.Settings" +
-      "R\010settings\"\324\001\n\025UpdateSettingsRequest\022!\n\014" +
-      "workspace_id\030\n \001(\tR\013workspaceId\022\032\n\010curre" +
-      "ncy\030\024 \001(\tR\010currency\022F\n\rnotifications\030\036 \001" +
-      "(\0132 .finance.v1.NotificationSettingsR\rno" +
-      "tifications\022\032\n\010timezone\030( \001(\tR\010timezone\022",
-      "\030\n\007country\0302 \001(\tR\007country\"J\n\026UpdateSetti" +
-      "ngsResponse\0220\n\010settings\030\n \001(\0132\024.finance." +
-      "v1.SettingsR\010settings\"8\n\023StreamEventsReq" +
+      "(\0132\023.finance.v1.CardDueR\rupcomingCards\0221" +
+      "\n\024upcoming_debts_total\030\216\002 \001(\005R\022upcomingD" +
+      "ebtsTotal\022?\n\033upcoming_installments_total" +
+      "\030\230\002 \001(\005R\031upcomingInstallmentsTotal\0221\n\024up" +
+      "coming_cards_total\030\242\002 \001(\005R\022upcomingCards" +
+      "Total\022;\n\016due_this_month\030\254\002 \003(\0132\024.finance" +
+      ".v1.MonthDueR\014dueThisMonth\"\227\001\n\010MonthDue\022" +
+      "\032\n\010currency\030\n \001(\tR\010currency\022\037\n\013cards_min" +
+      "or\030\024 \001(\003R\ncardsMinor\022-\n\022installments_min" +
+      "or\030\036 \001(\003R\021installmentsMinor\022\037\n\013debts_min" +
+      "or\030( \001(\003R\ndebtsMinor\"\264\001\n\nMonthPoint\022\024\n\005m" +
+      "onth\030\n \001(\tR\005month\022!\n\014income_minor\030\024 \001(\003R" +
+      "\013incomeMinor\022#\n\rexpense_minor\030\036 \001(\003R\014exp" +
+      "enseMinor\022\033\n\tnet_minor\030( \001(\003R\010netMinor\022+" +
+      "\n\021adjustments_minor\0302 \001(\003R\020adjustmentsMi" +
+      "nor\"\322\001\n\013AccountFlow\022\035\n\naccount_id\030\n \001(\tR" +
+      "\taccountId\022!\n\014inflow_minor\030\024 \001(\003R\013inflow" +
+      "Minor\022#\n\routflow_minor\030\036 \001(\003R\014outflowMin" +
+      "or\022,\n\022transfers_in_minor\030( \001(\003R\020transfer" +
+      "sInMinor\022.\n\023transfers_out_minor\0302 \001(\003R\021t" +
+      "ransfersOutMinor\"U\n\rCategoryTrend\022\037\n\013cat" +
+      "egory_id\030\n \001(\tR\ncategoryId\022#\n\rmonthly_mi" +
+      "nor\030\024 \003(\003R\014monthlyMinor\"\222\001\n\020GetReportReq" +
+      "uest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022" +
+      "\024\n\005month\030\024 \001(\tR\005month\022\026\n\006months\030\036 \001(\005R\006m" +
+      "onths\022-\n\005scope\030( \001(\0162\027.finance.v1.Report" +
+      "ScopeR\005scope\"\355\005\n\021GetReportResponse\022\032\n\010cu" +
+      "rrency\030\n \001(\tR\010currency\022!\n\014income_minor\030\024" +
+      " \001(\003R\013incomeMinor\022#\n\rexpense_minor\030\036 \001(\003" +
+      "R\014expenseMinor\022\033\n\tnet_minor\030( \001(\003R\010netMi" +
+      "nor\0224\n\026previous_expense_minor\0302 \001(\003R\024pre" +
+      "viousExpenseMinor\022H\n\023expense_by_category" +
+      "\030< \003(\0132\030.finance.v1.RankedAmountR\021expens" +
+      "eByCategory\022F\n\022income_by_category\030F \003(\0132" +
+      "\030.finance.v1.RankedAmountR\020incomeByCateg" +
+      "ory\022D\n\021expense_by_member\030P \003(\0132\030.finance" +
+      ".v1.RankedAmountR\017expenseByMember\022B\n\020top" +
+      "_transactions\030Z \003(\0132\027.finance.v1.Transac" +
+      "tionR\017topTransactions\0223\n\tcash_flow\030d \003(\013" +
+      "2\026.finance.v1.MonthPointR\010cashFlow\022:\n\014ac" +
+      "count_flow\030n \003(\0132\027.finance.v1.AccountFlo" +
+      "wR\013accountFlow\0221\n\006trends\030x \003(\0132\031.finance" +
+      ".v1.CategoryTrendR\006trends\022\"\n\014trend_month" +
+      "s\030\202\001 \003(\tR\013trendMonths\022=\n\020other_currencie" +
+      "s\030\214\001 \003(\0132\021.finance.v1.MoneyR\017otherCurren" +
+      "cies\"\370\001\n\024NotificationSettings\022\026\n\006budget\030" +
+      "\n \001(\010R\006budget\022\031\n\010debt_due\030\024 \001(\010R\007debtDue" +
+      "\022%\n\016account_access\030\036 \001(\010R\raccountAccess\022" +
+      "\'\n\017member_activity\030( \001(\010R\016memberActivity" +
+      "\022\037\n\013planned_due\0302 \001(\010R\nplannedDue\022\030\n\007sav" +
+      "ings\030< \001(\010R\007savings\022\"\n\014installments\030F \001(" +
+      "\010R\014installments\"\244\001\n\010Settings\022\032\n\010currency" +
+      "\030\n \001(\tR\010currency\022F\n\rnotifications\030\024 \001(\0132" +
+      " .finance.v1.NotificationSettingsR\rnotif",
+      "ications\022\032\n\010timezone\030\036 \001(\tR\010timezone\022\030\n\007" +
+      "country\030( \001(\tR\007country\"7\n\022GetSettingsReq" +
       "uest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\"" +
-      "b\n\024StreamEventsResponse\022\024\n\005ready\030\n \001(\010R\005" +
-      "ready\022\034\n\theartbeat\030\024 \001(\010R\theartbeat\022\026\n\006e" +
-      "ntity\030\036 \001(\tR\006entity\"m\n\021SavingsAllocation" +
-      "\022\035\n\naccount_id\030\n \001(\tR\taccountId\022\026\n\006maske" +
-      "d\030\024 \001(\010R\006masked\022!\n\014amount_minor\030\036 \001(\003R\013a" +
-      "mountMinor\"\352\007\n\013SavingsGoal\022\016\n\002id\030\n \001(\tR\002" +
-      "id\022\022\n\004name\030\024 \001(\tR\004name\022\022\n\004note\030\036 \001(\tR\004no" +
-      "te\022\032\n\010currency\030( \001(\tR\010currency\022!\n\014target" +
-      "_minor\0302 \001(\003R\013targetMinor\022\035\n\nstart_date\030" +
-      "< \001(\tR\tstartDate\022\037\n\013target_date\030F \001(\tR\nt" +
-      "argetDate\022#\n\rmonthly_minor\030P \001(\003R\014monthl" +
-      "yMinor\022!\n\014reminder_day\030Z \001(\005R\013reminderDa" +
-      "y\022=\n\nvisibility\030d \001(\0162\035.finance.v1.Accou" +
-      "ntVisibilityR\nvisibility\022\"\n\rowner_user_i" +
-      "d\030n \001(\tR\013ownerUserId\022\'\n\017allocated_minor\030" +
-      "x \001(\003R\016allocatedMinor\022\031\n\007percent\030\202\001 \001(\005R" +
-      "\007percent\022&\n\016expected_minor\030\214\001 \001(\003R\rexpec" +
-      "tedMinor\022,\n\004pace\030\226\001 \001(\0162\027.finance.v1.Sav" +
-      "ingsPaceR\004pace\022!\n\013underfunded\030\240\001 \001(\010R\013un" +
-      "derfunded\022(\n\017shortfall_minor\030\252\001 \001(\003R\016sho" +
-      "rtfallMinor\022@\n\013allocations\030\264\001 \003(\0132\035.fina" +
-      "nce.v1.SavingsAllocationR\013allocations\022\034\n" +
-      "\tcan_write\030\276\001 \001(\010R\010canWrite\022\036\n\ncan_manag" +
-      "e\030\310\001 \001(\010R\tcanManage\022>\n\014completed_at\030\322\001 \001" +
-      "(\0132\032.google.protobuf.TimestampR\013complete" +
-      "dAt\022\033\n\010archived\030\334\001 \001(\010R\010archived\022\031\n\007vers" +
-      "ion\030\346\001 \001(\003R\007version\0222\n\006status\030\360\001 \001(\0162\031.f" +
-      "inance.v1.SavingsStatusR\006status\0220\n\006grant" +
-      "s\030\372\001 \003(\0132\027.finance.v1.AccessGrantR\006grant" +
-      "s\0224\n\007used_at\030\204\002 \001(\0132\032.google.protobuf.Ti" +
-      "mestampR\006usedAt\"\350\003\n\014SavingsEntry\022\016\n\002id\030\n" +
-      " \001(\tR\002id\022\027\n\007goal_id\030\024 \001(\tR\006goalId\022\035\n\nacc" +
-      "ount_id\030\036 \001(\tR\taccountId\022%\n\016account_mask" +
-      "ed\030( \001(\010R\raccountMasked\0220\n\004kind\0302 \001(\0162\034." +
-      "finance.v1.SavingsEntryKindR\004kind\022!\n\014amo" +
-      "unt_minor\030< \001(\003R\013amountMinor\022\032\n\010currency" +
-      "\030F \001(\tR\010currency\022\037\n\013occurred_on\030P \001(\tR\no" +
-      "ccurredOn\022\022\n\004note\030Z \001(\tR\004note\022\035\n\ncreated" +
-      "_by\030d \001(\tR\tcreatedBy\0229\n\ncreated_at\030n \001(\013" +
-      "2\032.google.protobuf.TimestampR\tcreatedAt\022" +
-      "%\n\016transaction_id\030x \001(\tR\rtransactionId\022\'" +
-      "\n\017debt_payment_id\030\202\001 \001(\tR\rdebtPaymentId\022" +
-      "\031\n\007closing\030\214\001 \001(\010R\007closing\"\221\001\n\017SavingsUs" +
-      "eInput\022\027\n\007goal_id\030\n \001(\tR\006goalId\022!\n\014amoun" +
-      "t_minor\030\024 \001(\003R\013amountMinor\022\033\n\tmark_used\030" +
-      "\036 \001(\010R\010markUsed\022%\n\016release_unused\030( \001(\010R" +
-      "\rreleaseUnused\"e\n\nSavingsUse\022\027\n\007goal_id\030" +
-      "\n \001(\tR\006goalId\022\033\n\tgoal_name\030\024 \001(\tR\010goalNa" +
-      "me\022!\n\014amount_minor\030\036 \001(\003R\013amountMinor\"\272\001" +
-      "\n\014SavingsMonth\022\024\n\005month\030\n \001(\tR\005month\022+\n\021" +
-      "contributed_minor\030\024 \001(\003R\020contributedMino" +
-      "r\022\'\n\017withdrawn_minor\030\036 \001(\003R\016withdrawnMin" +
-      "or\022\033\n\tnet_minor\030( \001(\003R\010netMinor\022!\n\014incom" +
-      "e_minor\0302 \001(\003R\013incomeMinor\"\247\003\n\rSavingsRe" +
-      "port\022\032\n\010currency\030\n \001(\tR\010currency\022/\n\tallo" +
-      "cated\030\024 \003(\0132\021.finance.v1.MoneyR\tallocate" +
-      "d\0220\n\006months\030\036 \003(\0132\030.finance.v1.SavingsMo" +
-      "nthR\006months\022!\n\014goals_active\030( \001(\005R\013goals" +
-      "Active\022$\n\016goals_on_track\0302 \001(\005R\014goalsOnT" +
-      "rack\022!\n\014goals_behind\030< \001(\005R\013goalsBehind\022" +
-      "#\n\rgoals_overdue\030F \001(\005R\014goalsOverdue\022\'\n\017" +
-      "goals_completed\030P \001(\005R\016goalsCompleted\022+\n" +
-      "\021goals_underfunded\030Z \001(\005R\020goalsUnderfund" +
-      "ed\0220\n\006recent\030d \003(\0132\030.finance.v1.SavingsE" +
-      "ntryR\006recent\"\362\001\n\027ListSavingsGoalsRequest" +
-      "\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022)\n\020i" +
-      "nclude_archived\030\024 \001(\005R\017includeArchived\022." +
-      "\n\005group\030\036 \001(\0162\030.finance.v1.SavingsGroupR" +
-      "\005group\022\033\n\tpage_size\030( \001(\005R\010pageSize\022\035\n\np" +
-      "age_token\0302 \001(\tR\tpageToken\022\035\n\nhide_empty" +
-      "\030< \001(\005R\thideEmpty\"\250\002\n\030ListSavingsGoalsRe" +
-      "sponse\022-\n\005goals\030\n \003(\0132\027.finance.v1.Savin" +
-      "gsGoalR\005goals\022/\n\tallocated\030\024 \003(\0132\021.finan" +
-      "ce.v1.MoneyR\tallocated\022\024\n\005today\030\036 \001(\tR\005t" +
-      "oday\022&\n\017next_page_token\030( \001(\tR\rnextPageT" +
-      "oken\022\035\n\nused_count\0302 \001(\005R\tusedCount\022(\n\020u" +
-      "sed_empty_count\030< \001(\005R\016usedEmptyCount\022%\n" +
-      "\016archived_count\030F \001(\005R\rarchivedCount\"S\n\025" +
-      "GetSavingsGoalRequest\022!\n\014workspace_id\030\n " +
-      "\001(\tR\013workspaceId\022\027\n\007goal_id\030\024 \001(\tR\006goalI" +
-      "d\"E\n\026GetSavingsGoalResponse\022+\n\004goal\030\n \001(" +
-      "\0132\027.finance.v1.SavingsGoalR\004goal\"\305\003\n\030Cre" +
-      "ateSavingsGoalRequest\022!\n\014workspace_id\030\n " +
-      "\001(\tR\013workspaceId\022\'\n\017idempotency_key\030\024 \001(" +
-      "\tR\016idempotencyKey\022\022\n\004name\030\036 \001(\tR\004name\022\022\n" +
-      "\004note\030( \001(\tR\004note\022\032\n\010currency\0302 \001(\tR\010cur" +
-      "rency\022!\n\014target_minor\030< \001(\003R\013targetMinor" +
-      "\022\035\n\nstart_date\030F \001(\tR\tstartDate\022\037\n\013targe" +
-      "t_date\030P \001(\tR\ntargetDate\022#\n\rmonthly_mino" +
-      "r\030Z \001(\003R\014monthlyMinor\022!\n\014reminder_day\030d " +
-      "\001(\005R\013reminderDay\022=\n\nvisibility\030n \001(\0162\035.f" +
-      "inance.v1.AccountVisibilityR\nvisibility\022" +
-      "/\n\006grants\030x \003(\0132\027.finance.v1.AccessGrant" +
-      "R\006grants\"d\n\031CreateSavingsGoalResponse\022+\n" +
-      "\004goal\030\n \001(\0132\027.finance.v1.SavingsGoalR\004go" +
-      "al\022\032\n\010replayed\030\024 \001(\010R\010replayed\"\265\002\n\030Updat" +
-      "eSavingsGoalRequest\022!\n\014workspace_id\030\n \001(" +
-      "\tR\013workspaceId\022\027\n\007goal_id\030\024 \001(\tR\006goalId\022" +
-      ")\n\020expected_version\030\036 \001(\003R\017expectedVersi" +
-      "on\022\022\n\004name\030( \001(\tR\004name\022\022\n\004note\0302 \001(\tR\004no" +
-      "te\022!\n\014target_minor\030< \001(\003R\013targetMinor\022\037\n" +
-      "\013target_date\030F \001(\tR\ntargetDate\022#\n\rmonthl" +
-      "y_minor\030P \001(\003R\014monthlyMinor\022!\n\014reminder_" +
-      "day\030Z \001(\005R\013reminderDay\"H\n\031UpdateSavingsG" +
-      "oalResponse\022+\n\004goal\030\n \001(\0132\027.finance.v1.S" +
-      "avingsGoalR\004goal\"\364\001\n\033SetSavingsGoalAcces" +
-      "sRequest\022!\n\014workspace_id\030\n \001(\tR\013workspac" +
-      "eId\022\027\n\007goal_id\030\024 \001(\tR\006goalId\022)\n\020expected" +
-      "_version\030\036 \001(\003R\017expectedVersion\022=\n\nvisib" +
-      "ility\030( \001(\0162\035.finance.v1.AccountVisibili" +
-      "tyR\nvisibility\022/\n\006grants\0302 \003(\0132\027.finance" +
-      ".v1.AccessGrantR\006grants\"K\n\034SetSavingsGoa" +
-      "lAccessResponse\022+\n\004goal\030\n \001(\0132\027.finance." +
-      "v1.SavingsGoalR\004goal\"W\n\031ArchiveSavingsGo" +
-      "alRequest\022!\n\014workspace_id\030\n \001(\tR\013workspa" +
-      "ceId\022\027\n\007goal_id\030\024 \001(\tR\006goalId\"r\n\032Archive" +
+      "G\n\023GetSettingsResponse\0220\n\010settings\030\n \001(\013" +
+      "2\024.finance.v1.SettingsR\010settings\"\324\001\n\025Upd" +
+      "ateSettingsRequest\022!\n\014workspace_id\030\n \001(\t" +
+      "R\013workspaceId\022\032\n\010currency\030\024 \001(\tR\010currenc" +
+      "y\022F\n\rnotifications\030\036 \001(\0132 .finance.v1.No" +
+      "tificationSettingsR\rnotifications\022\032\n\010tim" +
+      "ezone\030( \001(\tR\010timezone\022\030\n\007country\0302 \001(\tR\007" +
+      "country\"J\n\026UpdateSettingsResponse\0220\n\010set" +
+      "tings\030\n \001(\0132\024.finance.v1.SettingsR\010setti" +
+      "ngs\"8\n\023StreamEventsRequest\022!\n\014workspace_" +
+      "id\030\n \001(\tR\013workspaceId\"b\n\024StreamEventsRes" +
+      "ponse\022\024\n\005ready\030\n \001(\010R\005ready\022\034\n\theartbeat" +
+      "\030\024 \001(\010R\theartbeat\022\026\n\006entity\030\036 \001(\tR\006entit" +
+      "y\"m\n\021SavingsAllocation\022\035\n\naccount_id\030\n \001" +
+      "(\tR\taccountId\022\026\n\006masked\030\024 \001(\010R\006masked\022!\n" +
+      "\014amount_minor\030\036 \001(\003R\013amountMinor\"\352\007\n\013Sav" +
+      "ingsGoal\022\016\n\002id\030\n \001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004" +
+      "name\022\022\n\004note\030\036 \001(\tR\004note\022\032\n\010currency\030( \001" +
+      "(\tR\010currency\022!\n\014target_minor\0302 \001(\003R\013targ" +
+      "etMinor\022\035\n\nstart_date\030< \001(\tR\tstartDate\022\037" +
+      "\n\013target_date\030F \001(\tR\ntargetDate\022#\n\rmonth" +
+      "ly_minor\030P \001(\003R\014monthlyMinor\022!\n\014reminder" +
+      "_day\030Z \001(\005R\013reminderDay\022=\n\nvisibility\030d " +
+      "\001(\0162\035.finance.v1.AccountVisibilityR\nvisi" +
+      "bility\022\"\n\rowner_user_id\030n \001(\tR\013ownerUser" +
+      "Id\022\'\n\017allocated_minor\030x \001(\003R\016allocatedMi" +
+      "nor\022\031\n\007percent\030\202\001 \001(\005R\007percent\022&\n\016expect" +
+      "ed_minor\030\214\001 \001(\003R\rexpectedMinor\022,\n\004pace\030\226" +
+      "\001 \001(\0162\027.finance.v1.SavingsPaceR\004pace\022!\n\013" +
+      "underfunded\030\240\001 \001(\010R\013underfunded\022(\n\017short" +
+      "fall_minor\030\252\001 \001(\003R\016shortfallMinor\022@\n\013all" +
+      "ocations\030\264\001 \003(\0132\035.finance.v1.SavingsAllo" +
+      "cationR\013allocations\022\034\n\tcan_write\030\276\001 \001(\010R" +
+      "\010canWrite\022\036\n\ncan_manage\030\310\001 \001(\010R\tcanManag" +
+      "e\022>\n\014completed_at\030\322\001 \001(\0132\032.google.protob" +
+      "uf.TimestampR\013completedAt\022\033\n\010archived\030\334\001" +
+      " \001(\010R\010archived\022\031\n\007version\030\346\001 \001(\003R\007versio" +
+      "n\0222\n\006status\030\360\001 \001(\0162\031.finance.v1.SavingsS" +
+      "tatusR\006status\0220\n\006grants\030\372\001 \003(\0132\027.finance" +
+      ".v1.AccessGrantR\006grants\0224\n\007used_at\030\204\002 \001(" +
+      "\0132\032.google.protobuf.TimestampR\006usedAt\"\350\003" +
+      "\n\014SavingsEntry\022\016\n\002id\030\n \001(\tR\002id\022\027\n\007goal_i" +
+      "d\030\024 \001(\tR\006goalId\022\035\n\naccount_id\030\036 \001(\tR\tacc" +
+      "ountId\022%\n\016account_masked\030( \001(\010R\raccountM" +
+      "asked\0220\n\004kind\0302 \001(\0162\034.finance.v1.Savings" +
+      "EntryKindR\004kind\022!\n\014amount_minor\030< \001(\003R\013a" +
+      "mountMinor\022\032\n\010currency\030F \001(\tR\010currency\022\037" +
+      "\n\013occurred_on\030P \001(\tR\noccurredOn\022\022\n\004note\030" +
+      "Z \001(\tR\004note\022\035\n\ncreated_by\030d \001(\tR\tcreated" +
+      "By\0229\n\ncreated_at\030n \001(\0132\032.google.protobuf" +
+      ".TimestampR\tcreatedAt\022%\n\016transaction_id\030" +
+      "x \001(\tR\rtransactionId\022\'\n\017debt_payment_id\030" +
+      "\202\001 \001(\tR\rdebtPaymentId\022\031\n\007closing\030\214\001 \001(\010R" +
+      "\007closing\"\221\001\n\017SavingsUseInput\022\027\n\007goal_id\030" +
+      "\n \001(\tR\006goalId\022!\n\014amount_minor\030\024 \001(\003R\013amo" +
+      "untMinor\022\033\n\tmark_used\030\036 \001(\010R\010markUsed\022%\n" +
+      "\016release_unused\030( \001(\010R\rreleaseUnused\"e\n\n" +
+      "SavingsUse\022\027\n\007goal_id\030\n \001(\tR\006goalId\022\033\n\tg" +
+      "oal_name\030\024 \001(\tR\010goalName\022!\n\014amount_minor" +
+      "\030\036 \001(\003R\013amountMinor\"\272\001\n\014SavingsMonth\022\024\n\005" +
+      "month\030\n \001(\tR\005month\022+\n\021contributed_minor\030" +
+      "\024 \001(\003R\020contributedMinor\022\'\n\017withdrawn_min" +
+      "or\030\036 \001(\003R\016withdrawnMinor\022\033\n\tnet_minor\030( " +
+      "\001(\003R\010netMinor\022!\n\014income_minor\0302 \001(\003R\013inc" +
+      "omeMinor\"\247\003\n\rSavingsReport\022\032\n\010currency\030\n" +
+      " \001(\tR\010currency\022/\n\tallocated\030\024 \003(\0132\021.fina" +
+      "nce.v1.MoneyR\tallocated\0220\n\006months\030\036 \003(\0132" +
+      "\030.finance.v1.SavingsMonthR\006months\022!\n\014goa" +
+      "ls_active\030( \001(\005R\013goalsActive\022$\n\016goals_on" +
+      "_track\0302 \001(\005R\014goalsOnTrack\022!\n\014goals_behi" +
+      "nd\030< \001(\005R\013goalsBehind\022#\n\rgoals_overdue\030F" +
+      " \001(\005R\014goalsOverdue\022\'\n\017goals_completed\030P " +
+      "\001(\005R\016goalsCompleted\022+\n\021goals_underfunded" +
+      "\030Z \001(\005R\020goalsUnderfunded\0220\n\006recent\030d \003(\013" +
+      "2\030.finance.v1.SavingsEntryR\006recent\"\362\001\n\027L" +
+      "istSavingsGoalsRequest\022!\n\014workspace_id\030\n" +
+      " \001(\tR\013workspaceId\022)\n\020include_archived\030\024 " +
+      "\001(\005R\017includeArchived\022.\n\005group\030\036 \001(\0162\030.fi" +
+      "nance.v1.SavingsGroupR\005group\022\033\n\tpage_siz" +
+      "e\030( \001(\005R\010pageSize\022\035\n\npage_token\0302 \001(\tR\tp" +
+      "ageToken\022\035\n\nhide_empty\030< \001(\005R\thideEmpty\"" +
+      "\250\002\n\030ListSavingsGoalsResponse\022-\n\005goals\030\n " +
+      "\003(\0132\027.finance.v1.SavingsGoalR\005goals\022/\n\ta" +
+      "llocated\030\024 \003(\0132\021.finance.v1.MoneyR\talloc" +
+      "ated\022\024\n\005today\030\036 \001(\tR\005today\022&\n\017next_page_" +
+      "token\030( \001(\tR\rnextPageToken\022\035\n\nused_count" +
+      "\0302 \001(\005R\tusedCount\022(\n\020used_empty_count\030< " +
+      "\001(\005R\016usedEmptyCount\022%\n\016archived_count\030F " +
+      "\001(\005R\rarchivedCount\"S\n\025GetSavingsGoalRequ" +
+      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027" +
+      "\n\007goal_id\030\024 \001(\tR\006goalId\"E\n\026GetSavingsGoa" +
+      "lResponse\022+\n\004goal\030\n \001(\0132\027.finance.v1.Sav" +
+      "ingsGoalR\004goal\"\305\003\n\030CreateSavingsGoalRequ" +
+      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\'" +
+      "\n\017idempotency_key\030\024 \001(\tR\016idempotencyKey\022" +
+      "\022\n\004name\030\036 \001(\tR\004name\022\022\n\004note\030( \001(\tR\004note\022" +
+      "\032\n\010currency\0302 \001(\tR\010currency\022!\n\014target_mi" +
+      "nor\030< \001(\003R\013targetMinor\022\035\n\nstart_date\030F \001" +
+      "(\tR\tstartDate\022\037\n\013target_date\030P \001(\tR\ntarg" +
+      "etDate\022#\n\rmonthly_minor\030Z \001(\003R\014monthlyMi" +
+      "nor\022!\n\014reminder_day\030d \001(\005R\013reminderDay\022=" +
+      "\n\nvisibility\030n \001(\0162\035.finance.v1.AccountV" +
+      "isibilityR\nvisibility\022/\n\006grants\030x \003(\0132\027." +
+      "finance.v1.AccessGrantR\006grants\"d\n\031Create" +
       "SavingsGoalResponse\022+\n\004goal\030\n \001(\0132\027.fina" +
-      "nce.v1.SavingsGoalR\004goal\022\'\n\017already_appl" +
-      "ied\030\024 \001(\010R\016alreadyApplied\"W\n\031RestoreSavi" +
-      "ngsGoalRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
-      "rkspaceId\022\027\n\007goal_id\030\024 \001(\tR\006goalId\"r\n\032Re" +
-      "storeSavingsGoalResponse\022+\n\004goal\030\n \001(\0132\027" +
-      ".finance.v1.SavingsGoalR\004goal\022\'\n\017already" +
-      "_applied\030\024 \001(\010R\016alreadyApplied\"\373\001\n\035AddSa" +
-      "vingsContributionRequest\022!\n\014workspace_id" +
-      "\030\n \001(\tR\013workspaceId\022\'\n\017idempotency_key\030\024" +
-      " \001(\tR\016idempotencyKey\022\027\n\007goal_id\030\036 \001(\tR\006g" +
-      "oalId\022\035\n\naccount_id\030( \001(\tR\taccountId\022!\n\014" +
-      "amount_minor\0302 \001(\003R\013amountMinor\022\037\n\013occur" +
-      "red_on\030< \001(\tR\noccurredOn\022\022\n\004note\030F \001(\tR\004" +
-      "note\"\231\001\n\036AddSavingsContributionResponse\022" +
-      "+\n\004goal\030\n \001(\0132\027.finance.v1.SavingsGoalR\004" +
-      "goal\022.\n\005entry\030\024 \001(\0132\030.finance.v1.Savings" +
-      "EntryR\005entry\022\032\n\010replayed\030\036 \001(\010R\010replayed" +
-      "\"\364\001\n\026WithdrawSavingsRequest\022!\n\014workspace" +
-      "_id\030\n \001(\tR\013workspaceId\022\'\n\017idempotency_ke" +
-      "y\030\024 \001(\tR\016idempotencyKey\022\027\n\007goal_id\030\036 \001(\t" +
-      "R\006goalId\022\035\n\naccount_id\030( \001(\tR\taccountId\022" +
-      "!\n\014amount_minor\0302 \001(\003R\013amountMinor\022\037\n\013oc" +
-      "curred_on\030< \001(\tR\noccurredOn\022\022\n\004note\030F \001(" +
-      "\tR\004note\"\222\001\n\027WithdrawSavingsResponse\022+\n\004g" +
-      "oal\030\n \001(\0132\027.finance.v1.SavingsGoalR\004goal" +
-      "\022.\n\005entry\030\024 \001(\0132\030.finance.v1.SavingsEntr" +
-      "yR\005entry\022\032\n\010replayed\030\036 \001(\010R\010replayed\"\256\002\n" +
-      "\021UseSavingsRequest\022!\n\014workspace_id\030\n \001(\t" +
+      "nce.v1.SavingsGoalR\004goal\022\032\n\010replayed\030\024 \001" +
+      "(\010R\010replayed\"\265\002\n\030UpdateSavingsGoalReques" +
+      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027\n\007" +
+      "goal_id\030\024 \001(\tR\006goalId\022)\n\020expected_versio" +
+      "n\030\036 \001(\003R\017expectedVersion\022\022\n\004name\030( \001(\tR\004" +
+      "name\022\022\n\004note\0302 \001(\tR\004note\022!\n\014target_minor" +
+      "\030< \001(\003R\013targetMinor\022\037\n\013target_date\030F \001(\t" +
+      "R\ntargetDate\022#\n\rmonthly_minor\030P \001(\003R\014mon" +
+      "thlyMinor\022!\n\014reminder_day\030Z \001(\005R\013reminde" +
+      "rDay\"H\n\031UpdateSavingsGoalResponse\022+\n\004goa" +
+      "l\030\n \001(\0132\027.finance.v1.SavingsGoalR\004goal\"\364" +
+      "\001\n\033SetSavingsGoalAccessRequest\022!\n\014worksp" +
+      "ace_id\030\n \001(\tR\013workspaceId\022\027\n\007goal_id\030\024 \001" +
+      "(\tR\006goalId\022)\n\020expected_version\030\036 \001(\003R\017ex" +
+      "pectedVersion\022=\n\nvisibility\030( \001(\0162\035.fina" +
+      "nce.v1.AccountVisibilityR\nvisibility\022/\n\006" +
+      "grants\0302 \003(\0132\027.finance.v1.AccessGrantR\006g" +
+      "rants\"K\n\034SetSavingsGoalAccessResponse\022+\n" +
+      "\004goal\030\n \001(\0132\027.finance.v1.SavingsGoalR\004go" +
+      "al\"W\n\031ArchiveSavingsGoalRequest\022!\n\014works" +
+      "pace_id\030\n \001(\tR\013workspaceId\022\027\n\007goal_id\030\024 " +
+      "\001(\tR\006goalId\"r\n\032ArchiveSavingsGoalRespons" +
+      "e\022+\n\004goal\030\n \001(\0132\027.finance.v1.SavingsGoal" +
+      "R\004goal\022\'\n\017already_applied\030\024 \001(\010R\016already" +
+      "Applied\"W\n\031RestoreSavingsGoalRequest\022!\n\014" +
+      "workspace_id\030\n \001(\tR\013workspaceId\022\027\n\007goal_" +
+      "id\030\024 \001(\tR\006goalId\"r\n\032RestoreSavingsGoalRe" +
+      "sponse\022+\n\004goal\030\n \001(\0132\027.finance.v1.Saving" +
+      "sGoalR\004goal\022\'\n\017already_applied\030\024 \001(\010R\016al" +
+      "readyApplied\"\373\001\n\035AddSavingsContributionR" +
+      "equest\022!\n\014workspace_id\030\n \001(\tR\013workspaceI" +
+      "d\022\'\n\017idempotency_key\030\024 \001(\tR\016idempotencyK" +
+      "ey\022\027\n\007goal_id\030\036 \001(\tR\006goalId\022\035\n\naccount_i" +
+      "d\030( \001(\tR\taccountId\022!\n\014amount_minor\0302 \001(\003" +
+      "R\013amountMinor\022\037\n\013occurred_on\030< \001(\tR\noccu" +
+      "rredOn\022\022\n\004note\030F \001(\tR\004note\"\231\001\n\036AddSaving" +
+      "sContributionResponse\022+\n\004goal\030\n \001(\0132\027.fi" +
+      "nance.v1.SavingsGoalR\004goal\022.\n\005entry\030\024 \001(" +
+      "\0132\030.finance.v1.SavingsEntryR\005entry\022\032\n\010re" +
+      "played\030\036 \001(\010R\010replayed\"\364\001\n\026WithdrawSavin" +
+      "gsRequest\022!\n\014workspace_id\030\n \001(\tR\013workspa" +
+      "ceId\022\'\n\017idempotency_key\030\024 \001(\tR\016idempoten" +
+      "cyKey\022\027\n\007goal_id\030\036 \001(\tR\006goalId\022\035\n\naccoun" +
+      "t_id\030( \001(\tR\taccountId\022!\n\014amount_minor\0302 " +
+      "\001(\003R\013amountMinor\022\037\n\013occurred_on\030< \001(\tR\no" +
+      "ccurredOn\022\022\n\004note\030F \001(\tR\004note\"\222\001\n\027Withdr" +
+      "awSavingsResponse\022+\n\004goal\030\n \001(\0132\027.financ" +
+      "e.v1.SavingsGoalR\004goal\022.\n\005entry\030\024 \001(\0132\030." +
+      "finance.v1.SavingsEntryR\005entry\022\032\n\010replay" +
+      "ed\030\036 \001(\010R\010replayed\"\256\002\n\021UseSavingsRequest" +
+      "\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\'\n\017i" +
+      "dempotency_key\030\024 \001(\tR\016idempotencyKey\022\027\n\007" +
+      "goal_id\030\036 \001(\tR\006goalId\022%\n\016transaction_id\030" +
+      "( \001(\tR\rtransactionId\022&\n\017debt_payment_id\030" +
+      "2 \001(\tR\rdebtPaymentId\022!\n\014amount_minor\030< \001" +
+      "(\003R\013amountMinor\022\033\n\tmark_used\030F \001(\010R\010mark" +
+      "Used\022%\n\016release_unused\030P \001(\010R\rreleaseUnu" +
+      "sed\"\215\001\n\022UseSavingsResponse\022+\n\004goal\030\n \001(\013" +
+      "2\027.finance.v1.SavingsGoalR\004goal\022.\n\005entry" +
+      "\030\024 \001(\0132\030.finance.v1.SavingsEntryR\005entry\022" +
+      "\032\n\010replayed\030\036 \001(\010R\010replayed\"\250\001\n\032MarkSavi" +
+      "ngsGoalUsedRequest\022!\n\014workspace_id\030\n \001(\t" +
       "R\013workspaceId\022\'\n\017idempotency_key\030\024 \001(\tR\016" +
       "idempotencyKey\022\027\n\007goal_id\030\036 \001(\tR\006goalId\022" +
-      "%\n\016transaction_id\030( \001(\tR\rtransactionId\022&" +
-      "\n\017debt_payment_id\0302 \001(\tR\rdebtPaymentId\022!" +
-      "\n\014amount_minor\030< \001(\003R\013amountMinor\022\033\n\tmar" +
-      "k_used\030F \001(\010R\010markUsed\022%\n\016release_unused" +
-      "\030P \001(\010R\rreleaseUnused\"\215\001\n\022UseSavingsResp" +
-      "onse\022+\n\004goal\030\n \001(\0132\027.finance.v1.SavingsG" +
-      "oalR\004goal\022.\n\005entry\030\024 \001(\0132\030.finance.v1.Sa" +
-      "vingsEntryR\005entry\022\032\n\010replayed\030\036 \001(\010R\010rep" +
-      "layed\"\250\001\n\032MarkSavingsGoalUsedRequest\022!\n\014" +
-      "workspace_id\030\n \001(\tR\013workspaceId\022\'\n\017idemp" +
-      "otency_key\030\024 \001(\tR\016idempotencyKey\022\027\n\007goal" +
-      "_id\030\036 \001(\tR\006goalId\022%\n\016release_unused\030( \001(" +
-      "\010R\rreleaseUnused\"f\n\033MarkSavingsGoalUsedR" +
-      "esponse\022+\n\004goal\030\n \001(\0132\027.finance.v1.Savin" +
-      "gsGoalR\004goal\022\032\n\010replayed\030\024 \001(\010R\010replayed" +
-      "\"V\n\030ReopenSavingsGoalRequest\022!\n\014workspac" +
-      "e_id\030\n \001(\tR\013workspaceId\022\027\n\007goal_id\030\024 \001(\t" +
-      "R\006goalId\"q\n\031ReopenSavingsGoalResponse\022+\n" +
-      "\004goal\030\n \001(\0132\027.finance.v1.SavingsGoalR\004go" +
-      "al\022\'\n\017already_applied\030\024 \001(\010R\016alreadyAppl" +
-      "ied\"\262\001\n\031ListSavingsEntriesRequest\022!\n\014wor" +
-      "kspace_id\030\n \001(\tR\013workspaceId\022\027\n\007goal_id\030" +
-      "\024 \001(\tR\006goalId\022\035\n\naccount_id\030\036 \001(\tR\taccou" +
-      "ntId\022\033\n\tpage_size\030( \001(\005R\010pageSize\022\035\n\npag" +
-      "e_token\0302 \001(\tR\tpageToken\"x\n\032ListSavingsE" +
-      "ntriesResponse\0222\n\007entries\030\n \003(\0132\030.financ" +
-      "e.v1.SavingsEntryR\007entries\022&\n\017next_page_" +
-      "token\030\024 \001(\tR\rnextPageToken\"j\n\027GetSavings" +
-      "ReportRequest\022!\n\014workspace_id\030\n \001(\tR\013wor" +
-      "kspaceId\022\024\n\005month\030\024 \001(\tR\005month\022\026\n\006months" +
-      "\030\036 \001(\005R\006months\"M\n\030GetSavingsReportRespon" +
-      "se\0221\n\006report\030\n \001(\0132\031.finance.v1.SavingsR" +
-      "eportR\006report\"\306\001\n\025InstallmentAllocation\022" +
-      "\016\n\002id\030\n \001(\tR\002id\022\027\n\007plan_id\030\024 \001(\tR\006planId" +
-      "\022\033\n\tperiod_id\030\036 \001(\tR\010periodId\022%\n\016transac" +
-      "tion_id\030( \001(\tR\rtransactionId\022!\n\014amount_m" +
-      "inor\0302 \001(\003R\013amountMinor\022\035\n\ncreated_at\030< " +
-      "\001(\tR\tcreatedAt\"\305\005\n\021InstallmentPeriod\022\016\n\002" +
-      "id\030\n \001(\tR\002id\022\027\n\007plan_id\030\024 \001(\tR\006planId\022\020\n" +
-      "\003seq\030\036 \001(\005R\003seq\022\025\n\006due_on\030( \001(\tR\005dueOn\022\'" +
-      "\n\017principal_minor\0302 \001(\003R\016principalMinor\022" +
-      "%\n\016interest_minor\030< \001(\003R\rinterestMinor\022\033" +
-      "\n\tfee_minor\030F \001(\003R\010feeMinor\022(\n\020amount_du" +
-      "e_minor\030P \001(\003R\016amountDueMinor\022\035\n\npaid_mi" +
-      "nor\030Z \001(\003R\tpaidMinor\022!\n\014waived_minor\030d \001" +
-      "(\003R\013waivedMinor\022\'\n\017remaining_minor\030n \001(\003" +
-      "R\016remainingMinor\022;\n\006status\030x \001(\0162#.finan" +
-      "ce.v1.InstallmentPeriodStatusR\006status\022\021\n" +
-      "\003due\030\202\001 \001(\010R\003due\022\031\n\007overdue\030\214\001 \001(\010R\007over" +
-      "due\022\037\n\nhistorical\030\226\001 \001(\010R\nhistorical\022\036\n\n" +
-      "charged_on\030\240\001 \001(\tR\tchargedOn\0223\n\025charge_t" +
-      "ransaction_id\030\252\001 \001(\tR\023chargeTransactionI" +
-      "d\0225\n\026accrual_transaction_id\030\264\001 \001(\tR\024accr" +
-      "ualTransactionId\022D\n\013allocations\030\276\001 \003(\0132!" +
-      ".finance.v1.InstallmentAllocationR\013alloc" +
-      "ations\"\260\006\n\025InstallmentSettlement\022\016\n\002id\030\n" +
-      " \001(\tR\002id\022\027\n\007plan_id\030\024 \001(\tR\006planId\022\035\n\nset" +
-      "tled_on\030\036 \001(\tR\tsettledOn\0226\n\027principal_se" +
-      "ttled_minor\030( \001(\003R\025principalSettledMinor" +
-      "\0224\n\026principal_waived_minor\0302 \001(\003R\024princi" +
-      "palWaivedMinor\0222\n\025interest_billed_minor\030" +
-      "< \001(\003R\023interestBilledMinor\0222\n\025interest_w" +
-      "aived_minor\030F \001(\003R\023interestWaivedMinor\022\033" +
-      "\n\tfee_minor\030P \001(\003R\010feeMinor\022H\n\rfee_treat" +
-      "ment\030Z \001(\0162#.finance.v1.InstallmentFeeTr" +
-      "eatmentR\014feeTreatment\0226\n\027actual_settleme" +
-      "nt_minor\030d \001(\003R\025actualSettlementMinor\0226\n" +
-      "\027transfer_transaction_id\030n \001(\tR\025transfer" +
-      "TransactionId\0228\n\030transfer_allocated_mino" +
-      "r\030x \001(\003R\026transferAllocatedMinor\022F\n\037inter" +
-      "est_expense_transaction_id\030\202\001 \001(\tR\034inter" +
-      "estExpenseTransactionId\022<\n\032fee_expense_t" +
-      "ransaction_id\030\214\001 \001(\tR\027feeExpenseTransact" +
-      "ionId\022F\n\037balance_adjustment_needed_minor" +
-      "\030\226\001 \001(\003R\034balanceAdjustmentNeededMinor\022\032\n" +
-      "\010can_undo\030\240\001 \001(\010R\007canUndo\"\372\n\n\017Installmen" +
-      "tPlan\022\016\n\002id\030\n \001(\tR\002id\022\035\n\naccount_id\030\024 \001(" +
-      "\tR\taccountId\022*\n\021charge_account_id\030\036 \001(\tR" +
-      "\017chargeAccountId\022<\n\tplan_type\030( \001(\0162\037.fi" +
-      "nance.v1.InstallmentPlanTypeR\010planType\022T" +
-      "\n\021collection_method\0302 \001(\0162\'.finance.v1.I" +
-      "nstallmentCollectionMethodR\020collectionMe" +
-      "thod\022\022\n\004name\030< \001(\tR\004name\022\032\n\010currency\030F \001" +
-      "(\tR\010currency\022\'\n\017principal_minor\030P \001(\003R\016p" +
-      "rincipalMinor\0220\n\024interest_total_minor\030Z " +
-      "\001(\003R\022interestTotalMinor\022!\n\014interest_bps\030" +
-      "d \001(\005R\013interestBps\022\033\n\tfee_minor\030n \001(\003R\010f" +
-      "eeMinor\0229\n\010fee_kind\030x \001(\0162\036.finance.v1.I" +
-      "nstallmentFeeKindR\007feeKind\022I\n\rfee_treatm" +
-      "ent\030\202\001 \001(\0162#.finance.v1.InstallmentFeeTr" +
-      "eatmentR\014feeTreatment\022,\n\021installment_cou" +
-      "nt\030\214\001 \001(\005R\020installmentCount\022!\n\014first_due" +
-      "_on\030\226\001 \001(\tR\nfirstDueOn\0227\n\027original_trans" +
-      "action_id\030\240\001 \001(\tR\025originalTransactionId\022" +
-      "-\n\022fee_transaction_id\030\252\001 \001(\tR\020feeTransac" +
-      "tionId\022\033\n\010imported\030\264\001 \001(\010R\010imported\0227\n\027o" +
-      "pening_remaining_minor\030\276\001 \001(\003R\025openingRe" +
-      "mainingMinor\0220\n\024paid_count_at_import\030\310\001 " +
-      "\001(\005R\021paidCountAtImport\022:\n\006status\030\322\001 \001(\0162" +
-      "!.finance.v1.InstallmentPlanStatusR\006stat" +
-      "us\022\023\n\004note\030\334\001 \001(\tR\004note\022\031\n\007version\030\346\001 \001(" +
-      "\003R\007version\022$\n\rprogress_done\030\360\001 \001(\005R\014prog" +
-      "ressDone\022;\n\031remaining_principal_minor\030\372\001" +
-      " \001(\003R\027remainingPrincipalMinor\022\037\n\013next_du" +
-      "e_on\030\204\002 \001(\tR\tnextDueOn\022%\n\016next_due_minor" +
-      "\030\216\002 \001(\003R\014nextDueMinor\022$\n\roverdue_count\030\230" +
-      "\002 \001(\005R\014overdueCount\0228\n\007periods\030\242\002 \003(\0132\035." +
-      "finance.v1.InstallmentPeriodR\007periods\022B\n" +
-      "\nsettlement\030\254\002 \001(\0132!.finance.v1.Installm" +
-      "entSettlementR\nsettlement\022+\n\021next_busine" +
-      "ss_day\030\266\002 \001(\010R\017nextBusinessDay\"\326\001\n\033ListI" +
-      "nstallmentPlansRequest\022!\n\014workspace_id\030\n" +
-      " \001(\tR\013workspaceId\022\035\n\naccount_id\030\024 \001(\tR\ta" +
-      "ccountId\0229\n\006status\030\036 \001(\0162!.finance.v1.In" +
-      "stallmentPlanStatusR\006status\022\033\n\tpage_size" +
-      "\030( \001(\005R\010pageSize\022\035\n\npage_token\0302 \001(\tR\tpa" +
-      "geToken\"\224\003\n\034ListInstallmentPlansResponse" +
-      "\0221\n\005plans\030\n \003(\0132\033.finance.v1.Installment" +
-      "PlanR\005plans\022&\n\017next_page_token\030\024 \001(\tR\rne" +
-      "xtPageToken\0224\n\026installment_owed_minor\030\036 " +
-      "\001(\003R\024installmentOwedMinor\022,\n\022regular_owe" +
-      "d_minor\030( \001(\003R\020regularOwedMinor\022(\n\020total" +
-      "_owed_minor\0302 \001(\003R\016totalOwedMinor\022,\n\022cre" +
-      "dit_limit_minor\030< \001(\003R\020creditLimitMinor\022" +
-      "\'\n\017available_minor\030F \001(\003R\016availableMinor" +
-      "\0224\n\026future_committed_minor\030P \001(\003R\024future" +
-      "CommittedMinor\"W\n\031GetInstallmentPlanRequ" +
-      "est\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027" +
-      "\n\007plan_id\030\024 \001(\tR\006planId\"M\n\032GetInstallmen" +
-      "tPlanResponse\022/\n\004plan\030\n \001(\0132\033.finance.v1" +
-      ".InstallmentPlanR\004plan\"f\n\016CreatePurchase" +
-      "\022\037\n\013category_id\030\n \001(\tR\ncategoryId\022\037\n\013occ" +
-      "urred_on\030\024 \001(\tR\noccurredOn\022\022\n\004note\030\036 \001(\t" +
-      "R\004note\"\332\010\n\034CreateInstallmentPlanRequest\022" +
-      "!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\'\n\017id" +
-      "empotency_key\030\024 \001(\tR\016idempotencyKey\022\035\n\na" +
-      "ccount_id\030\036 \001(\tR\taccountId\022<\n\tplan_type\030" +
-      "( \001(\0162\037.finance.v1.InstallmentPlanTypeR\010" +
-      "planType\022T\n\021collection_method\0302 \001(\0162\'.fi" +
-      "nance.v1.InstallmentCollectionMethodR\020co" +
-      "llectionMethod\022*\n\021charge_account_id\030< \001(" +
-      "\tR\017chargeAccountId\022\022\n\004name\030F \001(\tR\004name\022\'" +
-      "\n\017principal_minor\030P \001(\003R\016principalMinor\022" +
-      "0\n\024interest_total_minor\030Z \001(\003R\022interestT" +
-      "otalMinor\022!\n\014interest_bps\030d \001(\005R\013interes" +
-      "tBps\022\033\n\tfee_minor\030n \001(\003R\010feeMinor\0229\n\010fee" +
-      "_kind\030x \001(\0162\036.finance.v1.InstallmentFeeK" +
-      "indR\007feeKind\022I\n\rfee_treatment\030\202\001 \001(\0162#.f" +
-      "inance.v1.InstallmentFeeTreatmentR\014feeTr" +
-      "eatment\022,\n\021installment_count\030\214\001 \001(\005R\020ins" +
-      "tallmentCount\022!\n\014first_due_on\030\226\001 \001(\tR\nfi" +
-      "rstDueOn\0227\n\027original_transaction_id\030\240\001 \001" +
-      "(\tR\025originalTransactionId\022D\n\017create_purc" +
-      "hase\030\252\001 \001(\0132\032.finance.v1.CreatePurchaseR" +
-      "\016createPurchase\022\033\n\010imported\030\264\001 \001(\010R\010impo" +
-      "rted\022\036\n\npaid_count\030\276\001 \001(\005R\tpaidCount\022;\n\031" +
-      "remaining_principal_minor\030\310\001 \001(\003R\027remain" +
-      "ingPrincipalMinor\022%\n\016fee_account_id\030\322\001 \001" +
-      "(\tR\014feeAccountId\022\'\n\017fee_category_id\030\334\001 \001" +
-      "(\tR\rfeeCategoryId\022\023\n\004note\030\346\001 \001(\tR\004note\022+" +
-      "\n\021next_business_day\030\360\001 \001(\010R\017nextBusiness" +
-      "Day\"\235\001\n\035CreateInstallmentPlanResponse\022/\n" +
-      "\004plan\030\n \001(\0132\033.finance.v1.InstallmentPlan" +
-      "R\004plan\022\032\n\010replayed\030\024 \001(\010R\010replayed\022/\n\023ca" +
-      "lendar_incomplete\030\036 \001(\010R\022calendarIncompl" +
-      "ete\"\364\001\n\034UpdateInstallmentPlanRequest\022!\n\014" +
+      "%\n\016release_unused\030( \001(\010R\rreleaseUnused\"f" +
+      "\n\033MarkSavingsGoalUsedResponse\022+\n\004goal\030\n " +
+      "\001(\0132\027.finance.v1.SavingsGoalR\004goal\022\032\n\010re" +
+      "played\030\024 \001(\010R\010replayed\"V\n\030ReopenSavingsG" +
+      "oalRequest\022!\n\014workspace_id\030\n \001(\tR\013worksp" +
+      "aceId\022\027\n\007goal_id\030\024 \001(\tR\006goalId\"q\n\031Reopen" +
+      "SavingsGoalResponse\022+\n\004goal\030\n \001(\0132\027.fina" +
+      "nce.v1.SavingsGoalR\004goal\022\'\n\017already_appl" +
+      "ied\030\024 \001(\010R\016alreadyApplied\"\262\001\n\031ListSaving" +
+      "sEntriesRequest\022!\n\014workspace_id\030\n \001(\tR\013w" +
+      "orkspaceId\022\027\n\007goal_id\030\024 \001(\tR\006goalId\022\035\n\na" +
+      "ccount_id\030\036 \001(\tR\taccountId\022\033\n\tpage_size\030" +
+      "( \001(\005R\010pageSize\022\035\n\npage_token\0302 \001(\tR\tpag" +
+      "eToken\"x\n\032ListSavingsEntriesResponse\0222\n\007" +
+      "entries\030\n \003(\0132\030.finance.v1.SavingsEntryR" +
+      "\007entries\022&\n\017next_page_token\030\024 \001(\tR\rnextP" +
+      "ageToken\"j\n\027GetSavingsReportRequest\022!\n\014w" +
+      "orkspace_id\030\n \001(\tR\013workspaceId\022\024\n\005month\030" +
+      "\024 \001(\tR\005month\022\026\n\006months\030\036 \001(\005R\006months\"M\n\030" +
+      "GetSavingsReportResponse\0221\n\006report\030\n \001(\013" +
+      "2\031.finance.v1.SavingsReportR\006report\"\306\001\n\025" +
+      "InstallmentAllocation\022\016\n\002id\030\n \001(\tR\002id\022\027\n" +
+      "\007plan_id\030\024 \001(\tR\006planId\022\033\n\tperiod_id\030\036 \001(" +
+      "\tR\010periodId\022%\n\016transaction_id\030( \001(\tR\rtra" +
+      "nsactionId\022!\n\014amount_minor\0302 \001(\003R\013amount" +
+      "Minor\022\035\n\ncreated_at\030< \001(\tR\tcreatedAt\"\305\005\n" +
+      "\021InstallmentPeriod\022\016\n\002id\030\n \001(\tR\002id\022\027\n\007pl" +
+      "an_id\030\024 \001(\tR\006planId\022\020\n\003seq\030\036 \001(\005R\003seq\022\025\n" +
+      "\006due_on\030( \001(\tR\005dueOn\022\'\n\017principal_minor\030" +
+      "2 \001(\003R\016principalMinor\022%\n\016interest_minor\030" +
+      "< \001(\003R\rinterestMinor\022\033\n\tfee_minor\030F \001(\003R" +
+      "\010feeMinor\022(\n\020amount_due_minor\030P \001(\003R\016amo" +
+      "untDueMinor\022\035\n\npaid_minor\030Z \001(\003R\tpaidMin" +
+      "or\022!\n\014waived_minor\030d \001(\003R\013waivedMinor\022\'\n" +
+      "\017remaining_minor\030n \001(\003R\016remainingMinor\022;" +
+      "\n\006status\030x \001(\0162#.finance.v1.InstallmentP" +
+      "eriodStatusR\006status\022\021\n\003due\030\202\001 \001(\010R\003due\022\031" +
+      "\n\007overdue\030\214\001 \001(\010R\007overdue\022\037\n\nhistorical\030" +
+      "\226\001 \001(\010R\nhistorical\022\036\n\ncharged_on\030\240\001 \001(\tR" +
+      "\tchargedOn\0223\n\025charge_transaction_id\030\252\001 \001" +
+      "(\tR\023chargeTransactionId\0225\n\026accrual_trans" +
+      "action_id\030\264\001 \001(\tR\024accrualTransactionId\022D" +
+      "\n\013allocations\030\276\001 \003(\0132!.finance.v1.Instal" +
+      "lmentAllocationR\013allocations\"\260\006\n\025Install" +
+      "mentSettlement\022\016\n\002id\030\n \001(\tR\002id\022\027\n\007plan_i" +
+      "d\030\024 \001(\tR\006planId\022\035\n\nsettled_on\030\036 \001(\tR\tset" +
+      "tledOn\0226\n\027principal_settled_minor\030( \001(\003R" +
+      "\025principalSettledMinor\0224\n\026principal_waiv" +
+      "ed_minor\0302 \001(\003R\024principalWaivedMinor\0222\n\025" +
+      "interest_billed_minor\030< \001(\003R\023interestBil" +
+      "ledMinor\0222\n\025interest_waived_minor\030F \001(\003R" +
+      "\023interestWaivedMinor\022\033\n\tfee_minor\030P \001(\003R" +
+      "\010feeMinor\022H\n\rfee_treatment\030Z \001(\0162#.finan" +
+      "ce.v1.InstallmentFeeTreatmentR\014feeTreatm" +
+      "ent\0226\n\027actual_settlement_minor\030d \001(\003R\025ac" +
+      "tualSettlementMinor\0226\n\027transfer_transact" +
+      "ion_id\030n \001(\tR\025transferTransactionId\0228\n\030t" +
+      "ransfer_allocated_minor\030x \001(\003R\026transferA" +
+      "llocatedMinor\022F\n\037interest_expense_transa" +
+      "ction_id\030\202\001 \001(\tR\034interestExpenseTransact" +
+      "ionId\022<\n\032fee_expense_transaction_id\030\214\001 \001" +
+      "(\tR\027feeExpenseTransactionId\022F\n\037balance_a" +
+      "djustment_needed_minor\030\226\001 \001(\003R\034balanceAd" +
+      "justmentNeededMinor\022\032\n\010can_undo\030\240\001 \001(\010R\007" +
+      "canUndo\"\372\n\n\017InstallmentPlan\022\016\n\002id\030\n \001(\tR" +
+      "\002id\022\035\n\naccount_id\030\024 \001(\tR\taccountId\022*\n\021ch" +
+      "arge_account_id\030\036 \001(\tR\017chargeAccountId\022<" +
+      "\n\tplan_type\030( \001(\0162\037.finance.v1.Installme" +
+      "ntPlanTypeR\010planType\022T\n\021collection_metho" +
+      "d\0302 \001(\0162\'.finance.v1.InstallmentCollecti" +
+      "onMethodR\020collectionMethod\022\022\n\004name\030< \001(\t" +
+      "R\004name\022\032\n\010currency\030F \001(\tR\010currency\022\'\n\017pr" +
+      "incipal_minor\030P \001(\003R\016principalMinor\0220\n\024i" +
+      "nterest_total_minor\030Z \001(\003R\022interestTotal" +
+      "Minor\022!\n\014interest_bps\030d \001(\005R\013interestBps" +
+      "\022\033\n\tfee_minor\030n \001(\003R\010feeMinor\0229\n\010fee_kin" +
+      "d\030x \001(\0162\036.finance.v1.InstallmentFeeKindR" +
+      "\007feeKind\022I\n\rfee_treatment\030\202\001 \001(\0162#.finan" +
+      "ce.v1.InstallmentFeeTreatmentR\014feeTreatm" +
+      "ent\022,\n\021installment_count\030\214\001 \001(\005R\020install" +
+      "mentCount\022!\n\014first_due_on\030\226\001 \001(\tR\nfirstD" +
+      "ueOn\0227\n\027original_transaction_id\030\240\001 \001(\tR\025" +
+      "originalTransactionId\022-\n\022fee_transaction" +
+      "_id\030\252\001 \001(\tR\020feeTransactionId\022\033\n\010imported" +
+      "\030\264\001 \001(\010R\010imported\0227\n\027opening_remaining_m" +
+      "inor\030\276\001 \001(\003R\025openingRemainingMinor\0220\n\024pa" +
+      "id_count_at_import\030\310\001 \001(\005R\021paidCountAtIm" +
+      "port\022:\n\006status\030\322\001 \001(\0162!.finance.v1.Insta" +
+      "llmentPlanStatusR\006status\022\023\n\004note\030\334\001 \001(\tR" +
+      "\004note\022\031\n\007version\030\346\001 \001(\003R\007version\022$\n\rprog" +
+      "ress_done\030\360\001 \001(\005R\014progressDone\022;\n\031remain" +
+      "ing_principal_minor\030\372\001 \001(\003R\027remainingPri" +
+      "ncipalMinor\022\037\n\013next_due_on\030\204\002 \001(\tR\tnextD" +
+      "ueOn\022%\n\016next_due_minor\030\216\002 \001(\003R\014nextDueMi" +
+      "nor\022$\n\roverdue_count\030\230\002 \001(\005R\014overdueCoun" +
+      "t\0228\n\007periods\030\242\002 \003(\0132\035.finance.v1.Install" +
+      "mentPeriodR\007periods\022B\n\nsettlement\030\254\002 \001(\013" +
+      "2!.finance.v1.InstallmentSettlementR\nset" +
+      "tlement\022+\n\021next_business_day\030\266\002 \001(\010R\017nex" +
+      "tBusinessDay\"\326\001\n\033ListInstallmentPlansReq" +
+      "uest\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022" +
+      "\035\n\naccount_id\030\024 \001(\tR\taccountId\0229\n\006status" +
+      "\030\036 \001(\0162!.finance.v1.InstallmentPlanStatu" +
+      "sR\006status\022\033\n\tpage_size\030( \001(\005R\010pageSize\022\035" +
+      "\n\npage_token\0302 \001(\tR\tpageToken\"\224\003\n\034ListIn" +
+      "stallmentPlansResponse\0221\n\005plans\030\n \003(\0132\033." +
+      "finance.v1.InstallmentPlanR\005plans\022&\n\017nex" +
+      "t_page_token\030\024 \001(\tR\rnextPageToken\0224\n\026ins" +
+      "tallment_owed_minor\030\036 \001(\003R\024installmentOw" +
+      "edMinor\022,\n\022regular_owed_minor\030( \001(\003R\020reg" +
+      "ularOwedMinor\022(\n\020total_owed_minor\0302 \001(\003R" +
+      "\016totalOwedMinor\022,\n\022credit_limit_minor\030< " +
+      "\001(\003R\020creditLimitMinor\022\'\n\017available_minor" +
+      "\030F \001(\003R\016availableMinor\0224\n\026future_committ" +
+      "ed_minor\030P \001(\003R\024futureCommittedMinor\"W\n\031" +
+      "GetInstallmentPlanRequest\022!\n\014workspace_i" +
+      "d\030\n \001(\tR\013workspaceId\022\027\n\007plan_id\030\024 \001(\tR\006p" +
+      "lanId\"M\n\032GetInstallmentPlanResponse\022/\n\004p" +
+      "lan\030\n \001(\0132\033.finance.v1.InstallmentPlanR\004" +
+      "plan\"f\n\016CreatePurchase\022\037\n\013category_id\030\n " +
+      "\001(\tR\ncategoryId\022\037\n\013occurred_on\030\024 \001(\tR\noc" +
+      "curredOn\022\022\n\004note\030\036 \001(\tR\004note\"\332\010\n\034CreateI" +
+      "nstallmentPlanRequest\022!\n\014workspace_id\030\n " +
+      "\001(\tR\013workspaceId\022\'\n\017idempotency_key\030\024 \001(" +
+      "\tR\016idempotencyKey\022\035\n\naccount_id\030\036 \001(\tR\ta" +
+      "ccountId\022<\n\tplan_type\030( \001(\0162\037.finance.v1" +
+      ".InstallmentPlanTypeR\010planType\022T\n\021collec" +
+      "tion_method\0302 \001(\0162\'.finance.v1.Installme" +
+      "ntCollectionMethodR\020collectionMethod\022*\n\021" +
+      "charge_account_id\030< \001(\tR\017chargeAccountId" +
+      "\022\022\n\004name\030F \001(\tR\004name\022\'\n\017principal_minor\030" +
+      "P \001(\003R\016principalMinor\0220\n\024interest_total_" +
+      "minor\030Z \001(\003R\022interestTotalMinor\022!\n\014inter" +
+      "est_bps\030d \001(\005R\013interestBps\022\033\n\tfee_minor\030" +
+      "n \001(\003R\010feeMinor\0229\n\010fee_kind\030x \001(\0162\036.fina" +
+      "nce.v1.InstallmentFeeKindR\007feeKind\022I\n\rfe" +
+      "e_treatment\030\202\001 \001(\0162#.finance.v1.Installm" +
+      "entFeeTreatmentR\014feeTreatment\022,\n\021install" +
+      "ment_count\030\214\001 \001(\005R\020installmentCount\022!\n\014f" +
+      "irst_due_on\030\226\001 \001(\tR\nfirstDueOn\0227\n\027origin" +
+      "al_transaction_id\030\240\001 \001(\tR\025originalTransa" +
+      "ctionId\022D\n\017create_purchase\030\252\001 \001(\0132\032.fina" +
+      "nce.v1.CreatePurchaseR\016createPurchase\022\033\n" +
+      "\010imported\030\264\001 \001(\010R\010imported\022\036\n\npaid_count" +
+      "\030\276\001 \001(\005R\tpaidCount\022;\n\031remaining_principa" +
+      "l_minor\030\310\001 \001(\003R\027remainingPrincipalMinor\022" +
+      "%\n\016fee_account_id\030\322\001 \001(\tR\014feeAccountId\022\'" +
+      "\n\017fee_category_id\030\334\001 \001(\tR\rfeeCategoryId\022" +
+      "\023\n\004note\030\346\001 \001(\tR\004note\022+\n\021next_business_da" +
+      "y\030\360\001 \001(\010R\017nextBusinessDay\"\235\001\n\035CreateInst" +
+      "allmentPlanResponse\022/\n\004plan\030\n \001(\0132\033.fina" +
+      "nce.v1.InstallmentPlanR\004plan\022\032\n\010replayed" +
+      "\030\024 \001(\010R\010replayed\022/\n\023calendar_incomplete\030" +
+      "\036 \001(\010R\022calendarIncomplete\"\364\001\n\034UpdateInst" +
+      "allmentPlanRequest\022!\n\014workspace_id\030\n \001(\t" +
+      "R\013workspaceId\022\027\n\007plan_id\030\024 \001(\tR\006planId\022)" +
+      "\n\020expected_version\030\036 \001(\003R\017expectedVersio" +
+      "n\022\022\n\004name\030( \001(\tR\004name\022\022\n\004note\0302 \001(\tR\004not" +
+      "e\022/\n\021next_business_day\030< \001(\010H\000R\017nextBusi" +
+      "nessDay\210\001\001B\024\n\022_next_business_day\"\201\001\n\035Upd" +
+      "ateInstallmentPlanResponse\022/\n\004plan\030\n \001(\013" +
+      "2\033.finance.v1.InstallmentPlanR\004plan\022/\n\023c" +
+      "alendar_incomplete\030\024 \001(\010R\022calendarIncomp" +
+      "lete\"Z\n\034CancelInstallmentPlanRequest\022!\n\014" +
       "workspace_id\030\n \001(\tR\013workspaceId\022\027\n\007plan_" +
-      "id\030\024 \001(\tR\006planId\022)\n\020expected_version\030\036 \001" +
-      "(\003R\017expectedVersion\022\022\n\004name\030( \001(\tR\004name\022" +
-      "\022\n\004note\0302 \001(\tR\004note\022/\n\021next_business_day" +
-      "\030< \001(\010H\000R\017nextBusinessDay\210\001\001B\024\n\022_next_bu" +
-      "siness_day\"\201\001\n\035UpdateInstallmentPlanResp" +
-      "onse\022/\n\004plan\030\n \001(\0132\033.finance.v1.Installm" +
-      "entPlanR\004plan\022/\n\023calendar_incomplete\030\024 \001" +
-      "(\010R\022calendarIncomplete\"Z\n\034CancelInstallm" +
-      "entPlanRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
-      "rkspaceId\022\027\n\007plan_id\030\024 \001(\tR\006planId\"y\n\035Ca" +
-      "ncelInstallmentPlanResponse\022/\n\004plan\030\n \001(" +
-      "\0132\033.finance.v1.InstallmentPlanR\004plan\022\'\n\017" +
-      "already_applied\030\024 \001(\010R\016alreadyApplied\"\237\001" +
-      "\n\035MarkInstallmentChargedRequest\022!\n\014works" +
-      "pace_id\030\n \001(\tR\013workspaceId\022\033\n\tperiod_id\030" +
-      "\024 \001(\tR\010periodId\022\035\n\ncharged_on\030\036 \001(\tR\tcha" +
-      "rgedOn\022\037\n\013category_id\030( \001(\tR\ncategoryId\"" +
-      "z\n\036MarkInstallmentChargedResponse\022/\n\004pla" +
-      "n\030\n \001(\0132\033.finance.v1.InstallmentPlanR\004pl" +
-      "an\022\'\n\017already_applied\030\024 \001(\010R\016alreadyAppl" +
-      "ied\"\237\002\n\036RecordInstallmentChargeRequest\022!" +
-      "\n\014workspace_id\030\n \001(\tR\013workspaceId\022\'\n\017ide" +
-      "mpotency_key\030\024 \001(\tR\016idempotencyKey\022\033\n\tpe" +
-      "riod_id\030\036 \001(\tR\010periodId\022\035\n\ncharged_on\030( " +
-      "\001(\tR\tchargedOn\022!\n\014amount_minor\0302 \001(\003R\013am" +
-      "ountMinor\022\037\n\013category_id\030< \001(\tR\ncategory" +
-      "Id\022\035\n\naccount_id\030F \001(\tR\taccountId\022\022\n\004not" +
-      "e\030P \001(\tR\004note\"\225\001\n\037RecordInstallmentCharg" +
-      "eResponse\022/\n\004plan\030\n \001(\0132\033.finance.v1.Ins" +
-      "tallmentPlanR\004plan\022%\n\016transaction_id\030\024 \001" +
-      "(\tR\rtransactionId\022\032\n\010replayed\030\036 \001(\010R\010rep" +
-      "layed\"^\n\034UndoInstallmentChargeRequest\022!\n" +
-      "\014workspace_id\030\n \001(\tR\013workspaceId\022\033\n\tperi" +
-      "od_id\030\024 \001(\tR\010periodId\"y\n\035UndoInstallment" +
-      "ChargeResponse\022/\n\004plan\030\n \001(\0132\033.finance.v" +
-      "1.InstallmentPlanR\004plan\022\'\n\017already_appli" +
-      "ed\030\024 \001(\010R\016alreadyApplied\"\244\001\n\031Installment" +
-      "TransferSource\022&\n\017from_account_id\030\n \001(\tR" +
-      "\rfromAccountId\0222\n\025transfer_amount_minor\030" +
-      "\024 \001(\003R\023transferAmountMinor\022\027\n\007paid_on\030\036 " +
-      "\001(\tR\006paidOn\022\022\n\004note\030( \001(\tR\004note\"\\\n\032Insta" +
-      "llmentAllocationInput\022\033\n\tperiod_id\030\n \001(\t" +
-      "R\010periodId\022!\n\014amount_minor\030\024 \001(\003R\013amount" +
-      "Minor\"\325\002\n\037RecordInstallmentPaymentReques" +
-      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\'\n\017" +
-      "idempotency_key\030\024 \001(\tR\016idempotencyKey\022\027\n" +
-      "\007plan_id\030\031 \001(\tR\006planId\022?\n\006create\030\036 \001(\0132%" +
-      ".finance.v1.InstallmentTransferSourceH\000R" +
-      "\006create\0228\n\027existing_transaction_id\030( \001(\t" +
-      "H\000R\025existingTransactionId\022H\n\013allocations" +
-      "\0302 \003(\0132&.finance.v1.InstallmentAllocatio" +
-      "nInputR\013allocationsB\010\n\006source\"\360\002\n Record" +
-      "InstallmentPaymentResponse\022/\n\004plan\030\n \001(\013" +
-      "2\033.finance.v1.InstallmentPlanR\004plan\022C\n\013a" +
-      "llocations\030\024 \003(\0132!.finance.v1.Installmen" +
-      "tAllocationR\013allocations\022%\n\016transaction_" +
-      "id\030\036 \001(\tR\rtransactionId\0222\n\025transfer_amou" +
-      "nt_minor\030( \001(\003R\023transferAmountMinor\0222\n\025a" +
-      "llocated_total_minor\0302 \001(\003R\023allocatedTot" +
-      "alMinor\022+\n\021unallocated_minor\030< \001(\003R\020unal" +
-      "locatedMinor\022\032\n\010replayed\030F \001(\010R\010replayed" +
-      "\"a\n\035UndoInstallmentPaymentRequest\022!\n\014wor" +
-      "kspace_id\030\n \001(\tR\013workspaceId\022\035\n\npayment_" +
-      "id\030\024 \001(\tR\tpaymentId\"z\n\036UndoInstallmentPa" +
-      "ymentResponse\022/\n\004plan\030\n \001(\0132\033.finance.v1" +
-      ".InstallmentPlanR\004plan\022\'\n\017already_applie" +
-      "d\030\024 \001(\010R\016alreadyApplied\"Y\n\027WaiveInstallm" +
-      "entRequest\022!\n\014workspace_id\030\n \001(\tR\013worksp" +
-      "aceId\022\033\n\tperiod_id\030\024 \001(\tR\010periodId\"K\n\030Wa" +
-      "iveInstallmentResponse\022/\n\004plan\030\n \001(\0132\033.f" +
-      "inance.v1.InstallmentPlanR\004plan\"\217\002\n\020Link" +
-      "ableTransfer\022%\n\016transaction_id\030\n \001(\tR\rtr" +
-      "ansactionId\022\037\n\013occurred_on\030\024 \001(\tR\noccurr" +
-      "edOn\022&\n\017from_account_id\030\036 \001(\tR\rfromAccou" +
-      "ntId\022!\n\014amount_minor\030( \001(\003R\013amountMinor\022" +
-      "\'\n\017allocated_minor\0302 \001(\003R\016allocatedMinor" +
-      "\022+\n\021unallocated_minor\030< \001(\003R\020unallocated" +
-      "Minor\022\022\n\004note\030F \001(\tR\004note\"Z\n\034ListLinkabl" +
-      "eTransfersRequest\022!\n\014workspace_id\030\n \001(\tR" +
-      "\013workspaceId\022\027\n\007plan_id\030\024 \001(\tR\006planId\"[\n" +
-      "\035ListLinkableTransfersResponse\022:\n\ttransf" +
-      "ers\030\n \003(\0132\034.finance.v1.LinkableTransferR",
-      "\ttransfers\"\200\001\n#PreviewInstallmentSettlem" +
-      "entRequest\022!\n\014workspace_id\030\n \001(\tR\013worksp" +
-      "aceId\022\027\n\007plan_id\030\024 \001(\tR\006planId\022\035\n\nsettle" +
-      "d_on\030\036 \001(\tR\tsettledOn\"\207\002\n$PreviewInstall" +
-      "mentSettlementResponse\022:\n\031remaining_prin" +
-      "cipal_minor\030\n \001(\003R\027remainingPrincipalMin" +
-      "or\022E\n\037remaining_future_interest_minor\030\024 " +
-      "\001(\003R\034remainingFutureInterestMinor\022*\n\021ope" +
-      "n_period_count\030\036 \001(\005R\017openPeriodCount\0220\n" +
-      "\024charged_unpaid_minor\030( \001(\003R\022chargedUnpa" +
-      "idMinor\"n\n\021SettlementPayment\022,\n\022funding_" +
-      "account_id\030\n \001(\tR\020fundingAccountId\022\027\n\007pa" +
-      "id_on\030\024 \001(\tR\006paidOn\022\022\n\004note\030\036 \001(\tR\004note\"" +
-      "\253\005\n\034SettleInstallmentPlanRequest\022!\n\014work" +
-      "space_id\030\n \001(\tR\013workspaceId\022\'\n\017idempoten" +
-      "cy_key\030\024 \001(\tR\016idempotencyKey\022\027\n\007plan_id\030" +
-      "\036 \001(\tR\006planId\022\035\n\nsettled_on\030( \001(\tR\tsettl" +
-      "edOn\0226\n\027principal_settled_minor\0302 \001(\003R\025p" +
-      "rincipalSettledMinor\0222\n\025interest_billed_" +
-      "minor\030< \001(\003R\023interestBilledMinor\0222\n\025inte" +
-      "rest_waived_minor\030F \001(\003R\023interestWaivedM" +
-      "inor\0220\n\024settlement_fee_minor\030P \001(\003R\022sett" +
-      "lementFeeMinor\022]\n\030settlement_fee_treatme" +
-      "nt\030Z \001(\0162#.finance.v1.InstallmentFeeTrea" +
-      "tmentR\026settlementFeeTreatment\0226\n\027actual_" +
-      "settlement_minor\030d \001(\003R\025actualSettlement" +
-      "Minor\0227\n\006create\030n \001(\0132\035.finance.v1.Settl" +
-      "ementPaymentH\000R\006create\0228\n\027existing_trans" +
-      "action_id\030x \001(\tH\000R\025existingTransactionId" +
-      "\022 \n\013category_id\030\202\001 \001(\tR\ncategoryIdB\t\n\007pa" +
-      "yment\"\257\001\n\035SettleInstallmentPlanResponse\022" +
-      "/\n\004plan\030\n \001(\0132\033.finance.v1.InstallmentPl" +
-      "anR\004plan\022A\n\nsettlement\030\024 \001(\0132!.finance.v" +
-      "1.InstallmentSettlementR\nsettlement\022\032\n\010r" +
-      "eplayed\030\036 \001(\010R\010replayed\"^\n UndoInstallme" +
-      "ntSettlementRequest\022!\n\014workspace_id\030\n \001(" +
-      "\tR\013workspaceId\022\027\n\007plan_id\030\024 \001(\tR\006planId\"" +
-      "}\n!UndoInstallmentSettlementResponse\022/\n\004" +
+      "id\030\024 \001(\tR\006planId\"y\n\035CancelInstallmentPla" +
+      "nResponse\022/\n\004plan\030\n \001(\0132\033.finance.v1.Ins" +
+      "tallmentPlanR\004plan\022\'\n\017already_applied\030\024 " +
+      "\001(\010R\016alreadyApplied\"\237\001\n\035MarkInstallmentC" +
+      "hargedRequest\022!\n\014workspace_id\030\n \001(\tR\013wor" +
+      "kspaceId\022\033\n\tperiod_id\030\024 \001(\tR\010periodId\022\035\n" +
+      "\ncharged_on\030\036 \001(\tR\tchargedOn\022\037\n\013category" +
+      "_id\030( \001(\tR\ncategoryId\"z\n\036MarkInstallment" +
+      "ChargedResponse\022/\n\004plan\030\n \001(\0132\033.finance." +
+      "v1.InstallmentPlanR\004plan\022\'\n\017already_appl" +
+      "ied\030\024 \001(\010R\016alreadyApplied\"\237\002\n\036RecordInst" +
+      "allmentChargeRequest\022!\n\014workspace_id\030\n \001" +
+      "(\tR\013workspaceId\022\'\n\017idempotency_key\030\024 \001(\t" +
+      "R\016idempotencyKey\022\033\n\tperiod_id\030\036 \001(\tR\010per" +
+      "iodId\022\035\n\ncharged_on\030( \001(\tR\tchargedOn\022!\n\014" +
+      "amount_minor\0302 \001(\003R\013amountMinor\022\037\n\013categ" +
+      "ory_id\030< \001(\tR\ncategoryId\022\035\n\naccount_id\030F" +
+      " \001(\tR\taccountId\022\022\n\004note\030P \001(\tR\004note\"\225\001\n\037" +
+      "RecordInstallmentChargeResponse\022/\n\004plan\030" +
+      "\n \001(\0132\033.finance.v1.InstallmentPlanR\004plan" +
+      "\022%\n\016transaction_id\030\024 \001(\tR\rtransactionId\022" +
+      "\032\n\010replayed\030\036 \001(\010R\010replayed\"^\n\034UndoInsta" +
+      "llmentChargeRequest\022!\n\014workspace_id\030\n \001(" +
+      "\tR\013workspaceId\022\033\n\tperiod_id\030\024 \001(\tR\010perio" +
+      "dId\"y\n\035UndoInstallmentChargeResponse\022/\n\004" +
       "plan\030\n \001(\0132\033.finance.v1.InstallmentPlanR" +
       "\004plan\022\'\n\017already_applied\030\024 \001(\010R\016alreadyA" +
-      "pplied\"\302\002\n\023TransactionSnapshot\022!\n\014worksp" +
-      "ace_id\030\n \001(\tR\013workspaceId\022%\n\016transaction" +
-      "_id\030\024 \001(\tR\rtransactionId\022\035\n\naccount_id\030\036" +
-      " \001(\tR\taccountId\022/\n\004type\030( \001(\0162\033.finance." +
-      "v1.TransactionTypeR\004type\022!\n\014amount_minor" +
-      "\0302 \001(\003R\013amountMinor\022\032\n\010currency\030< \001(\tR\010c" +
-      "urrency\022\037\n\013occurred_on\030F \001(\tR\noccurredOn" +
-      "\022\026\n\006active\030P \001(\010R\006active\022\031\n\010actor_id\030Z \001" +
-      "(\tR\007actorId\"\207\002\n\020TransactionEvent\022\016\n\002id\030\n" +
-      " \001(\003R\002id\0224\n\004kind\030\024 \001(\0162 .finance.v1.Tran" +
-      "sactionEventKindR\004kind\0225\n\006source\030\036 \001(\0132\035" +
-      ".finance.v1.TransactionSourceR\006source\022;\n" +
-      "\010snapshot\030( \001(\0132\037.finance.v1.Transaction" +
-      "SnapshotR\010snapshot\0229\n\ncreated_at\0302 \001(\0132\032" +
-      ".google.protobuf.TimestampR\tcreatedAt\"O\n" +
-      "\034ListTransactionEventsRequest\022\031\n\010after_i" +
-      "d\030\n \001(\003R\007afterId\022\024\n\005limit\030\024 \001(\005R\005limit\"\251" +
-      "\001\n\035ListTransactionEventsResponse\0224\n\006even" +
-      "ts\030\n \003(\0132\034.finance.v1.TransactionEventR\006" +
-      "events\022(\n\020min_available_id\030\024 \001(\003R\016minAva" +
-      "ilableId\022(\n\020max_available_id\030\036 \001(\003R\016maxA" +
-      "vailableId\"\207\001\n\021SourceTransaction\0225\n\006sour" +
-      "ce\030\n \001(\0132\035.finance.v1.TransactionSourceR" +
-      "\006source\022;\n\010snapshot\030\024 \001(\0132\037.finance.v1.T" +
-      "ransactionSnapshotR\010snapshot\"a\n\037ListTran" +
-      "sactionsBySourceRequest\022\037\n\013source_type\030\n" +
-      " \001(\tR\nsourceType\022\035\n\nsource_ids\030\024 \003(\tR\tso" +
-      "urceIds\"e\n ListTransactionsBySourceRespo" +
-      "nse\022A\n\014transactions\030\n \003(\0132\035.finance.v1.S" +
-      "ourceTransactionR\014transactions*\303\001\n\013Accou" +
-      "ntType\022\034\n\030ACCOUNT_TYPE_UNSPECIFIED\020\000\022\025\n\021" +
-      "ACCOUNT_TYPE_CASH\020\001\022\025\n\021ACCOUNT_TYPE_BANK" +
-      "\020\002\022\030\n\024ACCOUNT_TYPE_EWALLET\020\003\022\030\n\024ACCOUNT_" +
-      "TYPE_SAVINGS\020\004\022\026\n\022ACCOUNT_TYPE_OTHER\020\005\022\034" +
-      "\n\030ACCOUNT_TYPE_CREDIT_CARD\020\006*\231\001\n\021Account" +
-      "Visibility\022\"\n\036ACCOUNT_VISIBILITY_UNSPECI" +
-      "FIED\020\000\022\035\n\031ACCOUNT_VISIBILITY_SHARED\020\001\022\036\n" +
-      "\032ACCOUNT_VISIBILITY_PRIVATE\020\002\022!\n\035ACCOUNT" +
-      "_VISIBILITY_RESTRICTED\020\003*Z\n\013AccessLevel\022" +
-      "\034\n\030ACCESS_LEVEL_UNSPECIFIED\020\000\022\025\n\021ACCESS_" +
-      "LEVEL_VIEW\020\001\022\026\n\022ACCESS_LEVEL_WRITE\020\002*b\n\014" +
-      "CategoryKind\022\035\n\031CATEGORY_KIND_UNSPECIFIE" +
-      "D\020\000\022\030\n\024CATEGORY_KIND_INCOME\020\001\022\031\n\025CATEGOR" +
-      "Y_KIND_EXPENSE\020\002*\252\001\n\017TransactionType\022 \n\034" +
-      "TRANSACTION_TYPE_UNSPECIFIED\020\000\022\033\n\027TRANSA" +
-      "CTION_TYPE_INCOME\020\001\022\034\n\030TRANSACTION_TYPE_" +
-      "EXPENSE\020\002\022\035\n\031TRANSACTION_TYPE_TRANSFER\020\003" +
-      "\022\033\n\027TRANSACTION_TYPE_REFUND\020\004*v\n\021Transac" +
-      "tionStatus\022\"\n\036TRANSACTION_STATUS_UNSPECI" +
-      "FIED\020\000\022\035\n\031TRANSACTION_STATUS_POSTED\020\001\022\036\n" +
-      "\032TRANSACTION_STATUS_PLANNED\020\002*\254\002\n\tEntryT" +
-      "ype\022\032\n\026ENTRY_TYPE_UNSPECIFIED\020\000\022\036\n\032ENTRY" +
-      "_TYPE_OPENING_BALANCE\020\001\022\025\n\021ENTRY_TYPE_IN" +
-      "COME\020\002\022\026\n\022ENTRY_TYPE_EXPENSE\020\003\022\025\n\021ENTRY_" +
-      "TYPE_REFUND\020\004\022\033\n\027ENTRY_TYPE_TRANSFER_OUT" +
-      "\020\005\022\032\n\026ENTRY_TYPE_TRANSFER_IN\020\006\022\031\n\025ENTRY_" +
-      "TYPE_ADJUSTMENT\020\007\022\023\n\017ENTRY_TYPE_LEND\020\010\022\025" +
-      "\n\021ENTRY_TYPE_BORROW\020\t\022\035\n\031ENTRY_TYPE_DEBT" +
-      "_REPAYMENT\020\n*Q\n\tDirection\022\031\n\025DIRECTION_U" +
-      "NSPECIFIED\020\000\022\024\n\020DIRECTION_CREDIT\020\001\022\023\n\017DI" +
-      "RECTION_DEBIT\020\002*O\n\010DebtKind\022\031\n\025DEBT_KIND" +
-      "_UNSPECIFIED\020\000\022\022\n\016DEBT_KIND_LEND\020\001\022\024\n\020DE" +
-      "BT_KIND_BORROW\020\002*\211\001\n\nDebtStatus\022\033\n\027DEBT_" +
-      "STATUS_UNSPECIFIED\020\000\022\024\n\020DEBT_STATUS_OPEN" +
-      "\020\001\022\027\n\023DEBT_STATUS_OVERDUE\020\002\022\027\n\023DEBT_STAT" +
-      "US_SETTLED\020\003\022\026\n\022DEBT_STATUS_VOIDED\020\004*\230\001\n" +
-      "\nLoanMethod\022\033\n\027LOAN_METHOD_UNSPECIFIED\020\000" +
-      "\022\037\n\033LOAN_METHOD_EQUAL_PRINCIPAL\020\001\022\024\n\020LOA" +
-      "N_METHOD_FLAT\020\002\022\027\n\023LOAN_METHOD_ANNUITY\020\003" +
-      "\022\035\n\031LOAN_METHOD_INTEREST_ONLY\020\004*d\n\014Prepa" +
-      "yEffect\022\035\n\031PREPAY_EFFECT_UNSPECIFIED\020\000\022\033" +
-      "\n\027PREPAY_EFFECT_RECOMPUTE\020\001\022\030\n\024PREPAY_EF" +
-      "FECT_OFFSET\020\002*\274\001\n\020DebtPeriodStatus\022\"\n\036DE" +
-      "BT_PERIOD_STATUS_UNSPECIFIED\020\000\022\036\n\032DEBT_P" +
-      "ERIOD_STATUS_PLANNED\020\001\022%\n!DEBT_PERIOD_ST" +
-      "ATUS_PARTIALLY_PAID\020\002\022\033\n\027DEBT_PERIOD_STA" +
-      "TUS_DONE\020\003\022 \n\034DEBT_PERIOD_STATUS_CANCELL" +
-      "ED\020\004*[\n\013ReportScope\022\034\n\030REPORT_SCOPE_UNSP" +
-      "ECIFIED\020\000\022\027\n\023REPORT_SCOPE_FAMILY\020\001\022\025\n\021RE" +
-      "PORT_SCOPE_MINE\020\002*\236\001\n\rSavingsStatus\022\036\n\032S" +
-      "AVINGS_STATUS_UNSPECIFIED\020\000\022\031\n\025SAVINGS_S" +
-      "TATUS_ACTIVE\020\001\022\034\n\030SAVINGS_STATUS_COMPLET" +
-      "ED\020\002\022\033\n\027SAVINGS_STATUS_ARCHIVED\020\003\022\027\n\023SAV" +
-      "INGS_STATUS_USED\020\004*\263\001\n\013SavingsPace\022\034\n\030SA" +
-      "VINGS_PACE_UNSPECIFIED\020\000\022\034\n\030SAVINGS_PACE" +
-      "_NO_DEADLINE\020\001\022\031\n\025SAVINGS_PACE_ON_TRACK\020" +
-      "\002\022\027\n\023SAVINGS_PACE_BEHIND\020\003\022\030\n\024SAVINGS_PA" +
-      "CE_OVERDUE\020\004\022\032\n\026SAVINGS_PACE_COMPLETED\020\005" +
-      "*\270\001\n\020SavingsEntryKind\022\"\n\036SAVINGS_ENTRY_K" +
-      "IND_UNSPECIFIED\020\000\022#\n\037SAVINGS_ENTRY_KIND_" +
-      "CONTRIBUTION\020\001\022!\n\035SAVINGS_ENTRY_KIND_WIT" +
-      "HDRAWAL\020\002\022\032\n\026SAVINGS_ENTRY_KIND_USE\020\003\022\034\n" +
-      "\030SAVINGS_ENTRY_KIND_UNUSE\020\004*{\n\014SavingsGr" +
-      "oup\022\035\n\031SAVINGS_GROUP_UNSPECIFIED\020\000\022\030\n\024SA" +
-      "VINGS_GROUP_ACTIVE\020\001\022\026\n\022SAVINGS_GROUP_US" +
-      "ED\020\002\022\032\n\026SAVINGS_GROUP_ARCHIVED\020\003*\213\001\n\023Ins" +
-      "tallmentPlanType\022%\n!INSTALLMENT_PLAN_TYP" +
-      "E_UNSPECIFIED\020\000\022)\n%INSTALLMENT_PLAN_TYPE" +
-      "_BANK_CONVERSION\020\001\022\"\n\036INSTALLMENT_PLAN_T" +
-      "YPE_MERCHANT\020\002*\257\001\n\033InstallmentCollection" +
-      "Method\022-\n)INSTALLMENT_COLLECTION_METHOD_" +
-      "UNSPECIFIED\020\000\022.\n*INSTALLMENT_COLLECTION_" +
-      "METHOD_FULL_UPFRONT\020\001\0221\n-INSTALLMENT_COL" +
-      "LECTION_METHOD_MONTHLY_CHARGES\020\002*\202\001\n\022Ins" +
-      "tallmentFeeKind\022$\n INSTALLMENT_FEE_KIND_" +
-      "UNSPECIFIED\020\000\022#\n\037INSTALLMENT_FEE_KIND_CO" +
-      "NVERSION\020\001\022!\n\035INSTALLMENT_FEE_KIND_MERCH" +
-      "ANT\020\002*\330\001\n\027InstallmentFeeTreatment\022)\n%INS" +
-      "TALLMENT_FEE_TREATMENT_UNSPECIFIED\020\000\022-\n)" +
-      "INSTALLMENT_FEE_TREATMENT_CHARGED_TO_CAR" +
-      "D\020\001\022,\n(INSTALLMENT_FEE_TREATMENT_PAID_FR" +
-      "OM_BANK\020\002\0225\n1INSTALLMENT_FEE_TREATMENT_I" +
-      "NCLUDED_IN_INSTALLMENT\020\003*\260\001\n\025Installment" +
-      "PlanStatus\022\'\n#INSTALLMENT_PLAN_STATUS_UN" +
-      "SPECIFIED\020\000\022\"\n\036INSTALLMENT_PLAN_STATUS_A" +
-      "CTIVE\020\001\022#\n\037INSTALLMENT_PLAN_STATUS_SETTL" +
-      "ED\020\002\022%\n!INSTALLMENT_PLAN_STATUS_CANCELLE" +
-      "D\020\003*\263\002\n\027InstallmentPeriodStatus\022)\n%INSTA" +
-      "LLMENT_PERIOD_STATUS_UNSPECIFIED\020\000\022%\n!IN" +
-      "STALLMENT_PERIOD_STATUS_PLANNED\020\001\022%\n!INS" +
-      "TALLMENT_PERIOD_STATUS_CHARGED\020\002\022,\n(INST" +
-      "ALLMENT_PERIOD_STATUS_PARTIALLY_PAID\020\003\022\"" +
-      "\n\036INSTALLMENT_PERIOD_STATUS_PAID\020\004\022$\n IN" +
-      "STALLMENT_PERIOD_STATUS_WAIVED\020\005\022\'\n#INST" +
-      "ALLMENT_PERIOD_STATUS_CANCELLED\020\006*\252\001\n\024Tr" +
-      "ansactionEventKind\022&\n\"TRANSACTION_EVENT_" +
-      "KIND_UNSPECIFIED\020\000\022\"\n\036TRANSACTION_EVENT_" +
-      "KIND_CREATED\020\001\022!\n\035TRANSACTION_EVENT_KIND" +
-      "_VOIDED\020\002\022#\n\037TRANSACTION_EVENT_KIND_REST" +
-      "ORED\020\0032\325\\\n\016FinanceService\022l\n\014ListAccount" +
-      "s\022\037.finance.v1.ListAccountsRequest\032 .fin" +
-      "ance.v1.ListAccountsResponse\"\031\322\363\030\025R\023fina" +
-      "nce:ledger:read\022f\n\nGetAccount\022\035.finance." +
-      "v1.GetAccountRequest\032\036.finance.v1.GetAcc" +
-      "ountResponse\"\031\322\363\030\025R\023finance:ledger:read\022" +
-      "{\n\021GetAccountSummary\022$.finance.v1.GetAcc" +
-      "ountSummaryRequest\032%.finance.v1.GetAccou" +
-      "ntSummaryResponse\"\031\322\363\030\025R\023finance:ledger:" +
-      "read\022~\n\022ListAccountEntries\022%.finance.v1." +
-      "ListAccountEntriesRequest\032&.finance.v1.L" +
-      "istAccountEntriesResponse\"\031\322\363\030\025R\023finance" +
-      ":ledger:read\022{\n\021ListAccountAccess\022$.fina" +
-      "nce.v1.ListAccountAccessRequest\032%.financ" +
-      "e.v1.ListAccountAccessResponse\"\031\322\363\030\025R\023fi" +
-      "nance:ledger:read\022r\n\016ListCategories\022!.fi" +
-      "nance.v1.ListCategoriesRequest\032\".finance" +
-      ".v1.ListCategoriesResponse\"\031\322\363\030\025R\023financ" +
-      "e:ledger:read\022\205\001\n\024ListSystemCategories\022\'" +
-      ".finance.v1.ListSystemCategoriesRequest\032" +
-      "(.finance.v1.ListSystemCategoriesRespons" +
-      "e\"\032\322\363\030\026R\024finance:system:write\022|\n\021PutSyst" +
-      "emCategory\022$.finance.v1.PutSystemCategor" +
-      "yRequest\032%.finance.v1.PutSystemCategoryR" +
-      "esponse\"\032\322\363\030\026R\024finance:system:write\022\210\001\n\025" +
-      "ArchiveSystemCategory\022(.finance.v1.Archi" +
-      "veSystemCategoryRequest\032).finance.v1.Arc" +
-      "hiveSystemCategoryResponse\"\032\322\363\030\026R\024financ" +
-      "e:system:write\022\210\001\n\025RestoreSystemCategory" +
-      "\022(.finance.v1.RestoreSystemCategoryReque" +
-      "st\032).finance.v1.RestoreSystemCategoryRes" +
-      "ponse\"\032\322\363\030\026R\024finance:system:write\022x\n\020Lis" +
-      "tTransactions\022#.finance.v1.ListTransacti" +
-      "onsRequest\032$.finance.v1.ListTransactions" +
-      "Response\"\031\322\363\030\025R\023finance:ledger:read\022r\n\016G" +
-      "etTransaction\022!.finance.v1.GetTransactio" +
-      "nRequest\032\".finance.v1.GetTransactionResp" +
-      "onse\"\031\322\363\030\025R\023finance:ledger:read\022i\n\013ListR" +
-      "efunds\022\036.finance.v1.ListRefundsRequest\032\037" +
-      ".finance.v1.ListRefundsResponse\"\031\322\363\030\025R\023f" +
-      "inance:ledger:read\022i\n\013ListBudgets\022\036.fina" +
-      "nce.v1.ListBudgetsRequest\032\037.finance.v1.L" +
-      "istBudgetsResponse\"\031\322\363\030\025R\023finance:ledger" +
-      ":read\022{\n\021ListBudgetHistory\022$.finance.v1." +
-      "ListBudgetHistoryRequest\032%.finance.v1.Li" +
-      "stBudgetHistoryResponse\"\031\322\363\030\025R\023finance:l" +
-      "edger:read\022c\n\tListDebts\022\034.finance.v1.Lis" +
-      "tDebtsRequest\032\035.finance.v1.ListDebtsResp" +
-      "onse\"\031\322\363\030\025R\023finance:ledger:read\022]\n\007GetDe" +
-      "bt\022\032.finance.v1.GetDebtRequest\032\033.finance" +
-      ".v1.GetDebtResponse\"\031\322\363\030\025R\023finance:ledge" +
-      "r:read\022x\n\020ListDebtPayments\022#.finance.v1." +
-      "ListDebtPaymentsRequest\032$.finance.v1.Lis" +
-      "tDebtPaymentsResponse\"\031\322\363\030\025R\023finance:led" +
-      "ger:read\022i\n\013GetQuickAdd\022\036.finance.v1.Get" +
-      "QuickAddRequest\032\037.finance.v1.GetQuickAdd" +
-      "Response\"\031\322\363\030\025R\023finance:ledger:read\022l\n\014G" +
-      "etDashboard\022\037.finance.v1.GetDashboardReq" +
-      "uest\032 .finance.v1.GetDashboardResponse\"\031" +
-      "\322\363\030\025R\023finance:ledger:read\022c\n\tGetReport\022\034" +
-      ".finance.v1.GetReportRequest\032\035.finance.v" +
-      "1.GetReportResponse\"\031\322\363\030\025R\023finance:ledge" +
-      "r:read\022x\n\020ListSavingsGoals\022#.finance.v1." +
-      "ListSavingsGoalsRequest\032$.finance.v1.Lis" +
-      "tSavingsGoalsResponse\"\031\322\363\030\025R\023finance:led" +
-      "ger:read\022r\n\016GetSavingsGoal\022!.finance.v1." +
-      "GetSavingsGoalRequest\032\".finance.v1.GetSa" +
-      "vingsGoalResponse\"\031\322\363\030\025R\023finance:ledger:" +
-      "read\022~\n\022ListSavingsEntries\022%.finance.v1." +
-      "ListSavingsEntriesRequest\032&.finance.v1.L" +
-      "istSavingsEntriesResponse\"\031\322\363\030\025R\023finance" +
-      ":ledger:read\022x\n\020GetSavingsReport\022#.finan" +
-      "ce.v1.GetSavingsReportRequest\032$.finance." +
-      "v1.GetSavingsReportResponse\"\031\322\363\030\025R\023finan" +
-      "ce:ledger:read\022n\n\014StreamEvents\022\037.finance" +
-      ".v1.StreamEventsRequest\032 .finance.v1.Str" +
-      "eamEventsResponse\"\031\322\363\030\025R\023finance:ledger:" +
-      "read0\001\022i\n\013GetSettings\022\036.finance.v1.GetSe" +
-      "ttingsRequest\032\037.finance.v1.GetSettingsRe" +
-      "sponse\"\031\322\363\030\025R\023finance:ledger:read\022p\n\rCre" +
-      "ateAccount\022 .finance.v1.CreateAccountReq" +
-      "uest\032!.finance.v1.CreateAccountResponse\"" +
-      "\032\322\363\030\026R\024finance:ledger:write\022p\n\rUpdateAcc" +
-      "ount\022 .finance.v1.UpdateAccountRequest\032!" +
-      ".finance.v1.UpdateAccountResponse\"\032\322\363\030\026R" +
-      "\024finance:ledger:write\022\205\001\n\024AdjustAccountB" +
-      "alance\022\'.finance.v1.AdjustAccountBalance" +
-      "Request\032(.finance.v1.AdjustAccountBalanc" +
-      "eResponse\"\032\322\363\030\026R\024finance:ledger:write\022y\n" +
-      "\020SetAccountAccess\022#.finance.v1.SetAccoun" +
-      "tAccessRequest\032$.finance.v1.SetAccountAc" +
-      "cessResponse\"\032\322\363\030\026R\024finance:ledger:write" +
-      "\022s\n\016ArchiveAccount\022!.finance.v1.ArchiveA" +
-      "ccountRequest\032\".finance.v1.ArchiveAccoun" +
-      "tResponse\"\032\322\363\030\026R\024finance:ledger:write\022s\n" +
-      "\016RestoreAccount\022!.finance.v1.RestoreAcco" +
-      "untRequest\032\".finance.v1.RestoreAccountRe" +
-      "sponse\"\032\322\363\030\026R\024finance:ledger:write\022p\n\rDe" +
-      "leteAccount\022 .finance.v1.DeleteAccountRe" +
-      "quest\032!.finance.v1.DeleteAccountResponse" +
-      "\"\032\322\363\030\026R\024finance:ledger:write\022s\n\016CreateCa" +
-      "tegory\022!.finance.v1.CreateCategoryReques" +
-      "t\032\".finance.v1.CreateCategoryResponse\"\032\322" +
-      "\363\030\026R\024finance:ledger:write\022s\n\016UpdateCateg" +
-      "ory\022!.finance.v1.UpdateCategoryRequest\032\"" +
-      ".finance.v1.UpdateCategoryResponse\"\032\322\363\030\026" +
-      "R\024finance:ledger:write\022v\n\017ArchiveCategor" +
-      "y\022\".finance.v1.ArchiveCategoryRequest\032#." +
-      "finance.v1.ArchiveCategoryResponse\"\032\322\363\030\026" +
-      "R\024finance:ledger:write\022v\n\017RestoreCategor" +
-      "y\022\".finance.v1.RestoreCategoryRequest\032#." +
-      "finance.v1.RestoreCategoryResponse\"\032\322\363\030\026" +
-      "R\024finance:ledger:write\022s\n\016DeleteCategory" +
-      "\022!.finance.v1.DeleteCategoryRequest\032\".fi" +
-      "nance.v1.DeleteCategoryResponse\"\032\322\363\030\026R\024f" +
-      "inance:ledger:write\022y\n\020ReassignCategory\022" +
-      "#.finance.v1.ReassignCategoryRequest\032$.f" +
-      "inance.v1.ReassignCategoryResponse\"\032\322\363\030\026" +
-      "R\024finance:ledger:write\022\177\n\022PreviewAccount" +
-      "Move\022%.finance.v1.PreviewAccountMoveRequ" +
-      "est\032&.finance.v1.PreviewAccountMoveRespo" +
-      "nse\"\032\322\363\030\026R\024finance:ledger:write\022m\n\014MoveA" +
-      "ccounts\022\037.finance.v1.MoveAccountsRequest" +
-      "\032 .finance.v1.MoveAccountsResponse\"\032\322\363\030\026" +
-      "R\024finance:ledger:write\022|\n\021CreateTransact" +
-      "ion\022$.finance.v1.CreateTransactionReques" +
-      "t\032%.finance.v1.CreateTransactionResponse" +
-      "\"\032\322\363\030\026R\024finance:ledger:write\022|\n\021UpdateTr" +
-      "ansaction\022$.finance.v1.UpdateTransaction" +
-      "Request\032%.finance.v1.UpdateTransactionRe" +
-      "sponse\"\032\322\363\030\026R\024finance:ledger:write\022\206\001\n\025L" +
-      "istTransactionEvents\022(.finance.v1.ListTr" +
-      "ansactionEventsRequest\032).finance.v1.List" +
-      "TransactionEventsResponse\"\030\322\363\030\024R\022finance" +
-      ":event:read\022\217\001\n\030ListTransactionsBySource" +
-      "\022+.finance.v1.ListTransactionsBySourceRe" +
-      "quest\032,.finance.v1.ListTransactionsBySou" +
-      "rceResponse\"\030\322\363\030\024R\022finance:event:read\022|\n" +
-      "\021DeleteTransaction\022$.finance.v1.DeleteTr" +
-      "ansactionRequest\032%.finance.v1.DeleteTran" +
-      "sactionResponse\"\032\322\363\030\026R\024finance:ledger:wr" +
-      "ite\022\210\001\n\025UndoDeleteTransaction\022(.finance." +
-      "v1.UndoDeleteTransactionRequest\032).financ" +
-      "e.v1.UndoDeleteTransactionResponse\"\032\322\363\030\026" +
-      "R\024finance:ledger:write\022\202\001\n\023CompleteTrans" +
-      "action\022&.finance.v1.CompleteTransactionR" +
-      "equest\032\'.finance.v1.CompleteTransactionR" +
-      "esponse\"\032\322\363\030\026R\024finance:ledger:write\022m\n\014C" +
-      "reateRefund\022\037.finance.v1.CreateRefundReq" +
-      "uest\032 .finance.v1.CreateRefundResponse\"\032" +
-      "\322\363\030\026R\024finance:ledger:write\022s\n\016CreateTran" +
-      "sfer\022!.finance.v1.CreateTransferRequest\032" +
-      "\".finance.v1.CreateTransferResponse\"\032\322\363\030" +
-      "\026R\024finance:ledger:write\022s\n\016UpdateTransfe" +
-      "r\022!.finance.v1.UpdateTransferRequest\032\".f" +
-      "inance.v1.UpdateTransferResponse\"\032\322\363\030\026R\024" +
-      "finance:ledger:write\022s\n\016DeleteTransfer\022!" +
-      ".finance.v1.DeleteTransferRequest\032\".fina" +
-      "nce.v1.DeleteTransferResponse\"\032\322\363\030\026R\024fin" +
-      "ance:ledger:write\022\177\n\022UndoDeleteTransfer\022" +
-      "%.finance.v1.UndoDeleteTransferRequest\032&" +
-      ".finance.v1.UndoDeleteTransferResponse\"\032" +
-      "\322\363\030\026R\024finance:ledger:write\022\177\n\022SetWorkspa" +
-      "ceBudget\022%.finance.v1.SetWorkspaceBudget" +
-      "Request\032&.finance.v1.SetWorkspaceBudgetR" +
-      "esponse\"\032\322\363\030\026R\024finance:ledger:write\022|\n\021S" +
-      "etCategoryBudget\022$.finance.v1.SetCategor" +
-      "yBudgetRequest\032%.finance.v1.SetCategoryB" +
-      "udgetResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
-      "e\022j\n\013ClearBudget\022\036.finance.v1.ClearBudge" +
-      "tRequest\032\037.finance.v1.ClearBudgetRespons" +
-      "e\"\032\322\363\030\026R\024finance:ledger:write\022g\n\nCreateD" +
-      "ebt\022\035.finance.v1.CreateDebtRequest\032\036.fin" +
-      "ance.v1.CreateDebtResponse\"\032\322\363\030\026R\024financ" +
-      "e:ledger:write\022g\n\nUpdateDebt\022\035.finance.v" +
-      "1.UpdateDebtRequest\032\036.finance.v1.UpdateD" +
-      "ebtResponse\"\032\322\363\030\026R\024finance:ledger:write\022" +
-      "a\n\010VoidDebt\022\033.finance.v1.VoidDebtRequest" +
-      "\032\034.finance.v1.VoidDebtResponse\"\032\322\363\030\026R\024fi" +
-      "nance:ledger:write\022m\n\014UndoVoidDebt\022\037.fin" +
-      "ance.v1.UndoVoidDebtRequest\032 .finance.v1" +
-      ".UndoVoidDebtResponse\"\032\322\363\030\026R\024finance:led" +
-      "ger:write\022|\n\021RecordDebtPayment\022$.finance" +
-      ".v1.RecordDebtPaymentRequest\032%.finance.v" +
-      "1.RecordDebtPaymentResponse\"\032\322\363\030\026R\024finan" +
-      "ce:ledger:write\022v\n\017VoidDebtPayment\022\".fin" +
-      "ance.v1.VoidDebtPaymentRequest\032#.finance" +
-      ".v1.VoidDebtPaymentResponse\"\032\322\363\030\026R\024finan" +
-      "ce:ledger:write\022\202\001\n\023UndoVoidDebtPayment\022" +
-      "&.finance.v1.UndoVoidDebtPaymentRequest\032" +
-      "\'.finance.v1.UndoVoidDebtPaymentResponse" +
-      "\"\032\322\363\030\026R\024finance:ledger:write\022g\n\nAdjustDe" +
-      "bt\022\035.finance.v1.AdjustDebtRequest\032\036.fina" +
-      "nce.v1.AdjustDebtResponse\"\032\322\363\030\026R\024finance" +
-      ":ledger:write\022|\n\021ConvertDebtToLoan\022$.fin" +
-      "ance.v1.ConvertDebtToLoanRequest\032%.finan" +
-      "ce.v1.ConvertDebtToLoanResponse\"\032\322\363\030\026R\024f" +
-      "inance:ledger:write\022s\n\016RemoveDebtLoan\022!." +
-      "finance.v1.RemoveDebtLoanRequest\032\".finan" +
-      "ce.v1.RemoveDebtLoanResponse\"\032\322\363\030\026R\024fina" +
-      "nce:ledger:write\022j\n\013SetDebtRate\022\036.financ" +
-      "e.v1.SetDebtRateRequest\032\037.finance.v1.Set" +
-      "DebtRateResponse\"\032\322\363\030\026R\024finance:ledger:w" +
-      "rite\022s\n\016DeleteDebtRate\022!.finance.v1.Dele" +
-      "teDebtRateRequest\032\".finance.v1.DeleteDeb" +
-      "tRateResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
-      "e\022\201\001\n\023PreviewDebtSchedule\022&.finance.v1.P" +
-      "reviewDebtScheduleRequest\032\'.finance.v1.P" +
-      "reviewDebtScheduleResponse\"\031\322\363\030\025R\023financ" +
-      "e:ledger:read\022|\n\021CreateSavingsGoal\022$.fin" +
-      "ance.v1.CreateSavingsGoalRequest\032%.finan" +
-      "ce.v1.CreateSavingsGoalResponse\"\032\322\363\030\026R\024f" +
-      "inance:ledger:write\022|\n\021UpdateSavingsGoal" +
-      "\022$.finance.v1.UpdateSavingsGoalRequest\032%" +
-      ".finance.v1.UpdateSavingsGoalResponse\"\032\322" +
-      "\363\030\026R\024finance:ledger:write\022\205\001\n\024SetSavings" +
-      "GoalAccess\022\'.finance.v1.SetSavingsGoalAc" +
-      "cessRequest\032(.finance.v1.SetSavingsGoalA" +
-      "ccessResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
-      "e\022\177\n\022ArchiveSavingsGoal\022%.finance.v1.Arc" +
-      "hiveSavingsGoalRequest\032&.finance.v1.Arch" +
-      "iveSavingsGoalResponse\"\032\322\363\030\026R\024finance:le" +
-      "dger:write\022\177\n\022RestoreSavingsGoal\022%.finan" +
-      "ce.v1.RestoreSavingsGoalRequest\032&.financ" +
-      "e.v1.RestoreSavingsGoalResponse\"\032\322\363\030\026R\024f" +
-      "inance:ledger:write\022\213\001\n\026AddSavingsContri" +
-      "bution\022).finance.v1.AddSavingsContributi" +
-      "onRequest\032*.finance.v1.AddSavingsContrib" +
-      "utionResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
-      "e\022v\n\017WithdrawSavings\022\".finance.v1.Withdr" +
-      "awSavingsRequest\032#.finance.v1.WithdrawSa",
-      "vingsResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
-      "e\022g\n\nUseSavings\022\035.finance.v1.UseSavingsR" +
-      "equest\032\036.finance.v1.UseSavingsResponse\"\032" +
-      "\322\363\030\026R\024finance:ledger:write\022\202\001\n\023MarkSavin" +
-      "gsGoalUsed\022&.finance.v1.MarkSavingsGoalU" +
-      "sedRequest\032\'.finance.v1.MarkSavingsGoalU" +
-      "sedResponse\"\032\322\363\030\026R\024finance:ledger:write\022" +
-      "|\n\021ReopenSavingsGoal\022$.finance.v1.Reopen" +
-      "SavingsGoalRequest\032%.finance.v1.ReopenSa" +
-      "vingsGoalResponse\"\032\322\363\030\026R\024finance:ledger:" +
-      "write\022\204\001\n\024ListInstallmentPlans\022\'.finance" +
-      ".v1.ListInstallmentPlansRequest\032(.financ" +
-      "e.v1.ListInstallmentPlansResponse\"\031\322\363\030\025R" +
-      "\023finance:ledger:read\022~\n\022GetInstallmentPl" +
-      "an\022%.finance.v1.GetInstallmentPlanReques" +
-      "t\032&.finance.v1.GetInstallmentPlanRespons" +
-      "e\"\031\322\363\030\025R\023finance:ledger:read\022\207\001\n\025ListLin" +
-      "kableTransfers\022(.finance.v1.ListLinkable" +
-      "TransfersRequest\032).finance.v1.ListLinkab" +
-      "leTransfersResponse\"\031\322\363\030\025R\023finance:ledge" +
-      "r:read\022\234\001\n\034PreviewInstallmentSettlement\022" +
-      "/.finance.v1.PreviewInstallmentSettlemen" +
-      "tRequest\0320.finance.v1.PreviewInstallment" +
-      "SettlementResponse\"\031\322\363\030\025R\023finance:ledger" +
-      ":read\022\210\001\n\025CreateInstallmentPlan\022(.financ" +
-      "e.v1.CreateInstallmentPlanRequest\032).fina" +
-      "nce.v1.CreateInstallmentPlanResponse\"\032\322\363" +
-      "\030\026R\024finance:ledger:write\022\210\001\n\025UpdateInsta" +
-      "llmentPlan\022(.finance.v1.UpdateInstallmen" +
-      "tPlanRequest\032).finance.v1.UpdateInstallm" +
-      "entPlanResponse\"\032\322\363\030\026R\024finance:ledger:wr" +
-      "ite\022\210\001\n\025CancelInstallmentPlan\022(.finance." +
-      "v1.CancelInstallmentPlanRequest\032).financ" +
-      "e.v1.CancelInstallmentPlanResponse\"\032\322\363\030\026" +
-      "R\024finance:ledger:write\022\213\001\n\026MarkInstallme" +
-      "ntCharged\022).finance.v1.MarkInstallmentCh" +
-      "argedRequest\032*.finance.v1.MarkInstallmen" +
-      "tChargedResponse\"\032\322\363\030\026R\024finance:ledger:w" +
-      "rite\022\216\001\n\027RecordInstallmentCharge\022*.finan" +
-      "ce.v1.RecordInstallmentChargeRequest\032+.f" +
-      "inance.v1.RecordInstallmentChargeRespons" +
-      "e\"\032\322\363\030\026R\024finance:ledger:write\022\210\001\n\025UndoIn" +
-      "stallmentCharge\022(.finance.v1.UndoInstall" +
-      "mentChargeRequest\032).finance.v1.UndoInsta" +
-      "llmentChargeResponse\"\032\322\363\030\026R\024finance:ledg" +
-      "er:write\022\221\001\n\030RecordInstallmentPayment\022+." +
-      "finance.v1.RecordInstallmentPaymentReque" +
-      "st\032,.finance.v1.RecordInstallmentPayment" +
-      "Response\"\032\322\363\030\026R\024finance:ledger:write\022\213\001\n" +
-      "\026UndoInstallmentPayment\022).finance.v1.Und" +
-      "oInstallmentPaymentRequest\032*.finance.v1." +
-      "UndoInstallmentPaymentResponse\"\032\322\363\030\026R\024fi" +
-      "nance:ledger:write\022y\n\020WaiveInstallment\022#" +
-      ".finance.v1.WaiveInstallmentRequest\032$.fi" +
-      "nance.v1.WaiveInstallmentResponse\"\032\322\363\030\026R" +
-      "\024finance:ledger:write\022\210\001\n\025SettleInstallm" +
-      "entPlan\022(.finance.v1.SettleInstallmentPl" +
-      "anRequest\032).finance.v1.SettleInstallment" +
-      "PlanResponse\"\032\322\363\030\026R\024finance:ledger:write" +
-      "\022\224\001\n\031UndoInstallmentSettlement\022,.finance" +
-      ".v1.UndoInstallmentSettlementRequest\032-.f" +
-      "inance.v1.UndoInstallmentSettlementRespo" +
-      "nse\"\032\322\363\030\026R\024finance:ledger:write\022u\n\016Updat" +
-      "eSettings\022!.finance.v1.UpdateSettingsReq" +
-      "uest\032\".finance.v1.UpdateSettingsResponse" +
-      "\"\034\322\363\030\030R\026finance:settings:writeB1Z/github" +
-      ".com/huponx/protogen/finance/v1;financev" +
-      "1b\006proto3"
+      "pplied\"\244\001\n\031InstallmentTransferSource\022&\n\017" +
+      "from_account_id\030\n \001(\tR\rfromAccountId\0222\n\025" +
+      "transfer_amount_minor\030\024 \001(\003R\023transferAmo" +
+      "untMinor\022\027\n\007paid_on\030\036 \001(\tR\006paidOn\022\022\n\004not" +
+      "e\030( \001(\tR\004note\"\\\n\032InstallmentAllocationIn" +
+      "put\022\033\n\tperiod_id\030\n \001(\tR\010periodId\022!\n\014amou" +
+      "nt_minor\030\024 \001(\003R\013amountMinor\"\325\002\n\037RecordIn" +
+      "stallmentPaymentRequest\022!\n\014workspace_id\030" +
+      "\n \001(\tR\013workspaceId\022\'\n\017idempotency_key\030\024 " +
+      "\001(\tR\016idempotencyKey\022\027\n\007plan_id\030\031 \001(\tR\006pl" +
+      "anId\022?\n\006create\030\036 \001(\0132%.finance.v1.Instal" +
+      "lmentTransferSourceH\000R\006create\0228\n\027existin" +
+      "g_transaction_id\030( \001(\tH\000R\025existingTransa" +
+      "ctionId\022H\n\013allocations\0302 \003(\0132&.finance.v" +
+      "1.InstallmentAllocationInputR\013allocation" +
+      "sB\010\n\006source\"\360\002\n RecordInstallmentPayment" +
+      "Response\022/\n\004plan\030\n \001(\0132\033.finance.v1.Inst" +
+      "allmentPlanR\004plan\022C\n\013allocations\030\024 \003(\0132!" +
+      ".finance.v1.InstallmentAllocationR\013alloc" +
+      "ations\022%\n\016transaction_id\030\036 \001(\tR\rtransact" +
+      "ionId\0222\n\025transfer_amount_minor\030( \001(\003R\023tr" +
+      "ansferAmountMinor\0222\n\025allocated_total_min" +
+      "or\0302 \001(\003R\023allocatedTotalMinor\022+\n\021unalloc" +
+      "ated_minor\030< \001(\003R\020unallocatedMinor\022\032\n\010re" +
+      "played\030F \001(\010R\010replayed\"a\n\035UndoInstallmen" +
+      "tPaymentRequest\022!\n\014workspace_id\030\n \001(\tR\013w" +
+      "orkspaceId\022\035\n\npayment_id\030\024 \001(\tR\tpaymentI" +
+      "d\"z\n\036UndoInstallmentPaymentResponse\022/\n\004p" +
+      "lan\030\n \001(\0132\033.finance.v1.InstallmentPlanR\004" +
+      "plan\022\'\n\017already_applied\030\024 \001(\010R\016alreadyAp" +
+      "plied\"Y\n\027WaiveInstallmentRequest\022!\n\014work" +
+      "space_id\030\n \001(\tR\013workspaceId\022\033\n\tperiod_id" +
+      "\030\024 \001(\tR\010periodId\"K\n\030WaiveInstallmentResp" +
+      "onse\022/\n\004plan\030\n \001(\0132\033.finance.v1.Installm" +
+      "entPlanR\004plan\"\217\002\n\020LinkableTransfer\022%\n\016tr" +
+      "ansaction_id\030\n \001(\tR\rtransactionId\022\037\n\013occ",
+      "urred_on\030\024 \001(\tR\noccurredOn\022&\n\017from_accou" +
+      "nt_id\030\036 \001(\tR\rfromAccountId\022!\n\014amount_min" +
+      "or\030( \001(\003R\013amountMinor\022\'\n\017allocated_minor" +
+      "\0302 \001(\003R\016allocatedMinor\022+\n\021unallocated_mi" +
+      "nor\030< \001(\003R\020unallocatedMinor\022\022\n\004note\030F \001(" +
+      "\tR\004note\"Z\n\034ListLinkableTransfersRequest\022" +
+      "!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027\n\007pl" +
+      "an_id\030\024 \001(\tR\006planId\"[\n\035ListLinkableTrans" +
+      "fersResponse\022:\n\ttransfers\030\n \003(\0132\034.financ" +
+      "e.v1.LinkableTransferR\ttransfers\"\200\001\n#Pre" +
+      "viewInstallmentSettlementRequest\022!\n\014work" +
+      "space_id\030\n \001(\tR\013workspaceId\022\027\n\007plan_id\030\024" +
+      " \001(\tR\006planId\022\035\n\nsettled_on\030\036 \001(\tR\tsettle" +
+      "dOn\"\207\002\n$PreviewInstallmentSettlementResp" +
+      "onse\022:\n\031remaining_principal_minor\030\n \001(\003R" +
+      "\027remainingPrincipalMinor\022E\n\037remaining_fu" +
+      "ture_interest_minor\030\024 \001(\003R\034remainingFutu" +
+      "reInterestMinor\022*\n\021open_period_count\030\036 \001" +
+      "(\005R\017openPeriodCount\0220\n\024charged_unpaid_mi" +
+      "nor\030( \001(\003R\022chargedUnpaidMinor\"n\n\021Settlem" +
+      "entPayment\022,\n\022funding_account_id\030\n \001(\tR\020" +
+      "fundingAccountId\022\027\n\007paid_on\030\024 \001(\tR\006paidO" +
+      "n\022\022\n\004note\030\036 \001(\tR\004note\"\253\005\n\034SettleInstallm" +
+      "entPlanRequest\022!\n\014workspace_id\030\n \001(\tR\013wo" +
+      "rkspaceId\022\'\n\017idempotency_key\030\024 \001(\tR\016idem" +
+      "potencyKey\022\027\n\007plan_id\030\036 \001(\tR\006planId\022\035\n\ns" +
+      "ettled_on\030( \001(\tR\tsettledOn\0226\n\027principal_" +
+      "settled_minor\0302 \001(\003R\025principalSettledMin" +
+      "or\0222\n\025interest_billed_minor\030< \001(\003R\023inter" +
+      "estBilledMinor\0222\n\025interest_waived_minor\030" +
+      "F \001(\003R\023interestWaivedMinor\0220\n\024settlement" +
+      "_fee_minor\030P \001(\003R\022settlementFeeMinor\022]\n\030" +
+      "settlement_fee_treatment\030Z \001(\0162#.finance" +
+      ".v1.InstallmentFeeTreatmentR\026settlementF" +
+      "eeTreatment\0226\n\027actual_settlement_minor\030d" +
+      " \001(\003R\025actualSettlementMinor\0227\n\006create\030n " +
+      "\001(\0132\035.finance.v1.SettlementPaymentH\000R\006cr" +
+      "eate\0228\n\027existing_transaction_id\030x \001(\tH\000R" +
+      "\025existingTransactionId\022 \n\013category_id\030\202\001" +
+      " \001(\tR\ncategoryIdB\t\n\007payment\"\257\001\n\035SettleIn" +
+      "stallmentPlanResponse\022/\n\004plan\030\n \001(\0132\033.fi" +
+      "nance.v1.InstallmentPlanR\004plan\022A\n\nsettle" +
+      "ment\030\024 \001(\0132!.finance.v1.InstallmentSettl" +
+      "ementR\nsettlement\022\032\n\010replayed\030\036 \001(\010R\010rep" +
+      "layed\"^\n UndoInstallmentSettlementReques" +
+      "t\022!\n\014workspace_id\030\n \001(\tR\013workspaceId\022\027\n\007" +
+      "plan_id\030\024 \001(\tR\006planId\"}\n!UndoInstallment" +
+      "SettlementResponse\022/\n\004plan\030\n \001(\0132\033.finan" +
+      "ce.v1.InstallmentPlanR\004plan\022\'\n\017already_a" +
+      "pplied\030\024 \001(\010R\016alreadyApplied\"\302\002\n\023Transac" +
+      "tionSnapshot\022!\n\014workspace_id\030\n \001(\tR\013work" +
+      "spaceId\022%\n\016transaction_id\030\024 \001(\tR\rtransac" +
+      "tionId\022\035\n\naccount_id\030\036 \001(\tR\taccountId\022/\n" +
+      "\004type\030( \001(\0162\033.finance.v1.TransactionType" +
+      "R\004type\022!\n\014amount_minor\0302 \001(\003R\013amountMino" +
+      "r\022\032\n\010currency\030< \001(\tR\010currency\022\037\n\013occurre" +
+      "d_on\030F \001(\tR\noccurredOn\022\026\n\006active\030P \001(\010R\006" +
+      "active\022\031\n\010actor_id\030Z \001(\tR\007actorId\"\207\002\n\020Tr" +
+      "ansactionEvent\022\016\n\002id\030\n \001(\003R\002id\0224\n\004kind\030\024" +
+      " \001(\0162 .finance.v1.TransactionEventKindR\004" +
+      "kind\0225\n\006source\030\036 \001(\0132\035.finance.v1.Transa" +
+      "ctionSourceR\006source\022;\n\010snapshot\030( \001(\0132\037." +
+      "finance.v1.TransactionSnapshotR\010snapshot" +
+      "\0229\n\ncreated_at\0302 \001(\0132\032.google.protobuf.T" +
+      "imestampR\tcreatedAt\"O\n\034ListTransactionEv" +
+      "entsRequest\022\031\n\010after_id\030\n \001(\003R\007afterId\022\024" +
+      "\n\005limit\030\024 \001(\005R\005limit\"\251\001\n\035ListTransaction" +
+      "EventsResponse\0224\n\006events\030\n \003(\0132\034.finance" +
+      ".v1.TransactionEventR\006events\022(\n\020min_avai" +
+      "lable_id\030\024 \001(\003R\016minAvailableId\022(\n\020max_av" +
+      "ailable_id\030\036 \001(\003R\016maxAvailableId\"\207\001\n\021Sou" +
+      "rceTransaction\0225\n\006source\030\n \001(\0132\035.finance" +
+      ".v1.TransactionSourceR\006source\022;\n\010snapsho" +
+      "t\030\024 \001(\0132\037.finance.v1.TransactionSnapshot" +
+      "R\010snapshot\"a\n\037ListTransactionsBySourceRe" +
+      "quest\022\037\n\013source_type\030\n \001(\tR\nsourceType\022\035" +
+      "\n\nsource_ids\030\024 \003(\tR\tsourceIds\"e\n ListTra" +
+      "nsactionsBySourceResponse\022A\n\014transaction" +
+      "s\030\n \003(\0132\035.finance.v1.SourceTransactionR\014" +
+      "transactions*\303\001\n\013AccountType\022\034\n\030ACCOUNT_" +
+      "TYPE_UNSPECIFIED\020\000\022\025\n\021ACCOUNT_TYPE_CASH\020" +
+      "\001\022\025\n\021ACCOUNT_TYPE_BANK\020\002\022\030\n\024ACCOUNT_TYPE" +
+      "_EWALLET\020\003\022\030\n\024ACCOUNT_TYPE_SAVINGS\020\004\022\026\n\022" +
+      "ACCOUNT_TYPE_OTHER\020\005\022\034\n\030ACCOUNT_TYPE_CRE" +
+      "DIT_CARD\020\006*\231\001\n\021AccountVisibility\022\"\n\036ACCO" +
+      "UNT_VISIBILITY_UNSPECIFIED\020\000\022\035\n\031ACCOUNT_" +
+      "VISIBILITY_SHARED\020\001\022\036\n\032ACCOUNT_VISIBILIT" +
+      "Y_PRIVATE\020\002\022!\n\035ACCOUNT_VISIBILITY_RESTRI" +
+      "CTED\020\003*Z\n\013AccessLevel\022\034\n\030ACCESS_LEVEL_UN" +
+      "SPECIFIED\020\000\022\025\n\021ACCESS_LEVEL_VIEW\020\001\022\026\n\022AC" +
+      "CESS_LEVEL_WRITE\020\002*b\n\014CategoryKind\022\035\n\031CA" +
+      "TEGORY_KIND_UNSPECIFIED\020\000\022\030\n\024CATEGORY_KI" +
+      "ND_INCOME\020\001\022\031\n\025CATEGORY_KIND_EXPENSE\020\002*\252" +
+      "\001\n\017TransactionType\022 \n\034TRANSACTION_TYPE_U" +
+      "NSPECIFIED\020\000\022\033\n\027TRANSACTION_TYPE_INCOME\020" +
+      "\001\022\034\n\030TRANSACTION_TYPE_EXPENSE\020\002\022\035\n\031TRANS" +
+      "ACTION_TYPE_TRANSFER\020\003\022\033\n\027TRANSACTION_TY" +
+      "PE_REFUND\020\004*v\n\021TransactionStatus\022\"\n\036TRAN" +
+      "SACTION_STATUS_UNSPECIFIED\020\000\022\035\n\031TRANSACT" +
+      "ION_STATUS_POSTED\020\001\022\036\n\032TRANSACTION_STATU" +
+      "S_PLANNED\020\002*\254\002\n\tEntryType\022\032\n\026ENTRY_TYPE_" +
+      "UNSPECIFIED\020\000\022\036\n\032ENTRY_TYPE_OPENING_BALA" +
+      "NCE\020\001\022\025\n\021ENTRY_TYPE_INCOME\020\002\022\026\n\022ENTRY_TY" +
+      "PE_EXPENSE\020\003\022\025\n\021ENTRY_TYPE_REFUND\020\004\022\033\n\027E" +
+      "NTRY_TYPE_TRANSFER_OUT\020\005\022\032\n\026ENTRY_TYPE_T" +
+      "RANSFER_IN\020\006\022\031\n\025ENTRY_TYPE_ADJUSTMENT\020\007\022" +
+      "\023\n\017ENTRY_TYPE_LEND\020\010\022\025\n\021ENTRY_TYPE_BORRO" +
+      "W\020\t\022\035\n\031ENTRY_TYPE_DEBT_REPAYMENT\020\n*Q\n\tDi" +
+      "rection\022\031\n\025DIRECTION_UNSPECIFIED\020\000\022\024\n\020DI" +
+      "RECTION_CREDIT\020\001\022\023\n\017DIRECTION_DEBIT\020\002*O\n" +
+      "\010DebtKind\022\031\n\025DEBT_KIND_UNSPECIFIED\020\000\022\022\n\016" +
+      "DEBT_KIND_LEND\020\001\022\024\n\020DEBT_KIND_BORROW\020\002*\211" +
+      "\001\n\nDebtStatus\022\033\n\027DEBT_STATUS_UNSPECIFIED" +
+      "\020\000\022\024\n\020DEBT_STATUS_OPEN\020\001\022\027\n\023DEBT_STATUS_" +
+      "OVERDUE\020\002\022\027\n\023DEBT_STATUS_SETTLED\020\003\022\026\n\022DE" +
+      "BT_STATUS_VOIDED\020\004*\230\001\n\nLoanMethod\022\033\n\027LOA" +
+      "N_METHOD_UNSPECIFIED\020\000\022\037\n\033LOAN_METHOD_EQ" +
+      "UAL_PRINCIPAL\020\001\022\024\n\020LOAN_METHOD_FLAT\020\002\022\027\n" +
+      "\023LOAN_METHOD_ANNUITY\020\003\022\035\n\031LOAN_METHOD_IN" +
+      "TEREST_ONLY\020\004*d\n\014PrepayEffect\022\035\n\031PREPAY_" +
+      "EFFECT_UNSPECIFIED\020\000\022\033\n\027PREPAY_EFFECT_RE" +
+      "COMPUTE\020\001\022\030\n\024PREPAY_EFFECT_OFFSET\020\002*\274\001\n\020" +
+      "DebtPeriodStatus\022\"\n\036DEBT_PERIOD_STATUS_U" +
+      "NSPECIFIED\020\000\022\036\n\032DEBT_PERIOD_STATUS_PLANN" +
+      "ED\020\001\022%\n!DEBT_PERIOD_STATUS_PARTIALLY_PAI" +
+      "D\020\002\022\033\n\027DEBT_PERIOD_STATUS_DONE\020\003\022 \n\034DEBT" +
+      "_PERIOD_STATUS_CANCELLED\020\004*[\n\013ReportScop" +
+      "e\022\034\n\030REPORT_SCOPE_UNSPECIFIED\020\000\022\027\n\023REPOR" +
+      "T_SCOPE_FAMILY\020\001\022\025\n\021REPORT_SCOPE_MINE\020\002*" +
+      "\236\001\n\rSavingsStatus\022\036\n\032SAVINGS_STATUS_UNSP" +
+      "ECIFIED\020\000\022\031\n\025SAVINGS_STATUS_ACTIVE\020\001\022\034\n\030" +
+      "SAVINGS_STATUS_COMPLETED\020\002\022\033\n\027SAVINGS_ST" +
+      "ATUS_ARCHIVED\020\003\022\027\n\023SAVINGS_STATUS_USED\020\004" +
+      "*\263\001\n\013SavingsPace\022\034\n\030SAVINGS_PACE_UNSPECI" +
+      "FIED\020\000\022\034\n\030SAVINGS_PACE_NO_DEADLINE\020\001\022\031\n\025" +
+      "SAVINGS_PACE_ON_TRACK\020\002\022\027\n\023SAVINGS_PACE_" +
+      "BEHIND\020\003\022\030\n\024SAVINGS_PACE_OVERDUE\020\004\022\032\n\026SA" +
+      "VINGS_PACE_COMPLETED\020\005*\270\001\n\020SavingsEntryK" +
+      "ind\022\"\n\036SAVINGS_ENTRY_KIND_UNSPECIFIED\020\000\022" +
+      "#\n\037SAVINGS_ENTRY_KIND_CONTRIBUTION\020\001\022!\n\035" +
+      "SAVINGS_ENTRY_KIND_WITHDRAWAL\020\002\022\032\n\026SAVIN" +
+      "GS_ENTRY_KIND_USE\020\003\022\034\n\030SAVINGS_ENTRY_KIN" +
+      "D_UNUSE\020\004*{\n\014SavingsGroup\022\035\n\031SAVINGS_GRO" +
+      "UP_UNSPECIFIED\020\000\022\030\n\024SAVINGS_GROUP_ACTIVE" +
+      "\020\001\022\026\n\022SAVINGS_GROUP_USED\020\002\022\032\n\026SAVINGS_GR" +
+      "OUP_ARCHIVED\020\003*\213\001\n\023InstallmentPlanType\022%" +
+      "\n!INSTALLMENT_PLAN_TYPE_UNSPECIFIED\020\000\022)\n" +
+      "%INSTALLMENT_PLAN_TYPE_BANK_CONVERSION\020\001" +
+      "\022\"\n\036INSTALLMENT_PLAN_TYPE_MERCHANT\020\002*\257\001\n" +
+      "\033InstallmentCollectionMethod\022-\n)INSTALLM" +
+      "ENT_COLLECTION_METHOD_UNSPECIFIED\020\000\022.\n*I" +
+      "NSTALLMENT_COLLECTION_METHOD_FULL_UPFRON" +
+      "T\020\001\0221\n-INSTALLMENT_COLLECTION_METHOD_MON" +
+      "THLY_CHARGES\020\002*\202\001\n\022InstallmentFeeKind\022$\n" +
+      " INSTALLMENT_FEE_KIND_UNSPECIFIED\020\000\022#\n\037I" +
+      "NSTALLMENT_FEE_KIND_CONVERSION\020\001\022!\n\035INST" +
+      "ALLMENT_FEE_KIND_MERCHANT\020\002*\330\001\n\027Installm" +
+      "entFeeTreatment\022)\n%INSTALLMENT_FEE_TREAT" +
+      "MENT_UNSPECIFIED\020\000\022-\n)INSTALLMENT_FEE_TR" +
+      "EATMENT_CHARGED_TO_CARD\020\001\022,\n(INSTALLMENT" +
+      "_FEE_TREATMENT_PAID_FROM_BANK\020\002\0225\n1INSTA" +
+      "LLMENT_FEE_TREATMENT_INCLUDED_IN_INSTALL" +
+      "MENT\020\003*\260\001\n\025InstallmentPlanStatus\022\'\n#INST" +
+      "ALLMENT_PLAN_STATUS_UNSPECIFIED\020\000\022\"\n\036INS" +
+      "TALLMENT_PLAN_STATUS_ACTIVE\020\001\022#\n\037INSTALL" +
+      "MENT_PLAN_STATUS_SETTLED\020\002\022%\n!INSTALLMEN" +
+      "T_PLAN_STATUS_CANCELLED\020\003*\263\002\n\027Installmen" +
+      "tPeriodStatus\022)\n%INSTALLMENT_PERIOD_STAT" +
+      "US_UNSPECIFIED\020\000\022%\n!INSTALLMENT_PERIOD_S" +
+      "TATUS_PLANNED\020\001\022%\n!INSTALLMENT_PERIOD_ST" +
+      "ATUS_CHARGED\020\002\022,\n(INSTALLMENT_PERIOD_STA" +
+      "TUS_PARTIALLY_PAID\020\003\022\"\n\036INSTALLMENT_PERI" +
+      "OD_STATUS_PAID\020\004\022$\n INSTALLMENT_PERIOD_S" +
+      "TATUS_WAIVED\020\005\022\'\n#INSTALLMENT_PERIOD_STA" +
+      "TUS_CANCELLED\020\006*\252\001\n\024TransactionEventKind" +
+      "\022&\n\"TRANSACTION_EVENT_KIND_UNSPECIFIED\020\000" +
+      "\022\"\n\036TRANSACTION_EVENT_KIND_CREATED\020\001\022!\n\035" +
+      "TRANSACTION_EVENT_KIND_VOIDED\020\002\022#\n\037TRANS" +
+      "ACTION_EVENT_KIND_RESTORED\020\0032\325\\\n\016Finance" +
+      "Service\022l\n\014ListAccounts\022\037.finance.v1.Lis" +
+      "tAccountsRequest\032 .finance.v1.ListAccoun" +
+      "tsResponse\"\031\322\363\030\025R\023finance:ledger:read\022f\n" +
+      "\nGetAccount\022\035.finance.v1.GetAccountReque" +
+      "st\032\036.finance.v1.GetAccountResponse\"\031\322\363\030\025" +
+      "R\023finance:ledger:read\022{\n\021GetAccountSumma" +
+      "ry\022$.finance.v1.GetAccountSummaryRequest" +
+      "\032%.finance.v1.GetAccountSummaryResponse\"" +
+      "\031\322\363\030\025R\023finance:ledger:read\022~\n\022ListAccoun" +
+      "tEntries\022%.finance.v1.ListAccountEntries" +
+      "Request\032&.finance.v1.ListAccountEntriesR" +
+      "esponse\"\031\322\363\030\025R\023finance:ledger:read\022{\n\021Li" +
+      "stAccountAccess\022$.finance.v1.ListAccount" +
+      "AccessRequest\032%.finance.v1.ListAccountAc" +
+      "cessResponse\"\031\322\363\030\025R\023finance:ledger:read\022" +
+      "r\n\016ListCategories\022!.finance.v1.ListCateg" +
+      "oriesRequest\032\".finance.v1.ListCategories" +
+      "Response\"\031\322\363\030\025R\023finance:ledger:read\022\205\001\n\024" +
+      "ListSystemCategories\022\'.finance.v1.ListSy" +
+      "stemCategoriesRequest\032(.finance.v1.ListS" +
+      "ystemCategoriesResponse\"\032\322\363\030\026R\024finance:s" +
+      "ystem:write\022|\n\021PutSystemCategory\022$.finan" +
+      "ce.v1.PutSystemCategoryRequest\032%.finance" +
+      ".v1.PutSystemCategoryResponse\"\032\322\363\030\026R\024fin" +
+      "ance:system:write\022\210\001\n\025ArchiveSystemCateg" +
+      "ory\022(.finance.v1.ArchiveSystemCategoryRe" +
+      "quest\032).finance.v1.ArchiveSystemCategory" +
+      "Response\"\032\322\363\030\026R\024finance:system:write\022\210\001\n" +
+      "\025RestoreSystemCategory\022(.finance.v1.Rest" +
+      "oreSystemCategoryRequest\032).finance.v1.Re" +
+      "storeSystemCategoryResponse\"\032\322\363\030\026R\024finan" +
+      "ce:system:write\022x\n\020ListTransactions\022#.fi" +
+      "nance.v1.ListTransactionsRequest\032$.finan" +
+      "ce.v1.ListTransactionsResponse\"\031\322\363\030\025R\023fi" +
+      "nance:ledger:read\022r\n\016GetTransaction\022!.fi" +
+      "nance.v1.GetTransactionRequest\032\".finance" +
+      ".v1.GetTransactionResponse\"\031\322\363\030\025R\023financ" +
+      "e:ledger:read\022i\n\013ListRefunds\022\036.finance.v" +
+      "1.ListRefundsRequest\032\037.finance.v1.ListRe" +
+      "fundsResponse\"\031\322\363\030\025R\023finance:ledger:read" +
+      "\022i\n\013ListBudgets\022\036.finance.v1.ListBudgets" +
+      "Request\032\037.finance.v1.ListBudgetsResponse" +
+      "\"\031\322\363\030\025R\023finance:ledger:read\022{\n\021ListBudge" +
+      "tHistory\022$.finance.v1.ListBudgetHistoryR" +
+      "equest\032%.finance.v1.ListBudgetHistoryRes" +
+      "ponse\"\031\322\363\030\025R\023finance:ledger:read\022c\n\tList" +
+      "Debts\022\034.finance.v1.ListDebtsRequest\032\035.fi" +
+      "nance.v1.ListDebtsResponse\"\031\322\363\030\025R\023financ" +
+      "e:ledger:read\022]\n\007GetDebt\022\032.finance.v1.Ge" +
+      "tDebtRequest\032\033.finance.v1.GetDebtRespons" +
+      "e\"\031\322\363\030\025R\023finance:ledger:read\022x\n\020ListDebt" +
+      "Payments\022#.finance.v1.ListDebtPaymentsRe" +
+      "quest\032$.finance.v1.ListDebtPaymentsRespo" +
+      "nse\"\031\322\363\030\025R\023finance:ledger:read\022i\n\013GetQui" +
+      "ckAdd\022\036.finance.v1.GetQuickAddRequest\032\037." +
+      "finance.v1.GetQuickAddResponse\"\031\322\363\030\025R\023fi" +
+      "nance:ledger:read\022l\n\014GetDashboard\022\037.fina" +
+      "nce.v1.GetDashboardRequest\032 .finance.v1." +
+      "GetDashboardResponse\"\031\322\363\030\025R\023finance:ledg" +
+      "er:read\022c\n\tGetReport\022\034.finance.v1.GetRep" +
+      "ortRequest\032\035.finance.v1.GetReportRespons" +
+      "e\"\031\322\363\030\025R\023finance:ledger:read\022x\n\020ListSavi" +
+      "ngsGoals\022#.finance.v1.ListSavingsGoalsRe" +
+      "quest\032$.finance.v1.ListSavingsGoalsRespo" +
+      "nse\"\031\322\363\030\025R\023finance:ledger:read\022r\n\016GetSav" +
+      "ingsGoal\022!.finance.v1.GetSavingsGoalRequ" +
+      "est\032\".finance.v1.GetSavingsGoalResponse\"" +
+      "\031\322\363\030\025R\023finance:ledger:read\022~\n\022ListSaving" +
+      "sEntries\022%.finance.v1.ListSavingsEntries" +
+      "Request\032&.finance.v1.ListSavingsEntriesR" +
+      "esponse\"\031\322\363\030\025R\023finance:ledger:read\022x\n\020Ge" +
+      "tSavingsReport\022#.finance.v1.GetSavingsRe" +
+      "portRequest\032$.finance.v1.GetSavingsRepor" +
+      "tResponse\"\031\322\363\030\025R\023finance:ledger:read\022n\n\014" +
+      "StreamEvents\022\037.finance.v1.StreamEventsRe" +
+      "quest\032 .finance.v1.StreamEventsResponse\"" +
+      "\031\322\363\030\025R\023finance:ledger:read0\001\022i\n\013GetSetti" +
+      "ngs\022\036.finance.v1.GetSettingsRequest\032\037.fi" +
+      "nance.v1.GetSettingsResponse\"\031\322\363\030\025R\023fina" +
+      "nce:ledger:read\022p\n\rCreateAccount\022 .finan" +
+      "ce.v1.CreateAccountRequest\032!.finance.v1." +
+      "CreateAccountResponse\"\032\322\363\030\026R\024finance:led" +
+      "ger:write\022p\n\rUpdateAccount\022 .finance.v1." +
+      "UpdateAccountRequest\032!.finance.v1.Update" +
+      "AccountResponse\"\032\322\363\030\026R\024finance:ledger:wr" +
+      "ite\022\205\001\n\024AdjustAccountBalance\022\'.finance.v" +
+      "1.AdjustAccountBalanceRequest\032(.finance." +
+      "v1.AdjustAccountBalanceResponse\"\032\322\363\030\026R\024f" +
+      "inance:ledger:write\022y\n\020SetAccountAccess\022" +
+      "#.finance.v1.SetAccountAccessRequest\032$.f" +
+      "inance.v1.SetAccountAccessResponse\"\032\322\363\030\026" +
+      "R\024finance:ledger:write\022s\n\016ArchiveAccount" +
+      "\022!.finance.v1.ArchiveAccountRequest\032\".fi" +
+      "nance.v1.ArchiveAccountResponse\"\032\322\363\030\026R\024f" +
+      "inance:ledger:write\022s\n\016RestoreAccount\022!." +
+      "finance.v1.RestoreAccountRequest\032\".finan" +
+      "ce.v1.RestoreAccountResponse\"\032\322\363\030\026R\024fina" +
+      "nce:ledger:write\022p\n\rDeleteAccount\022 .fina" +
+      "nce.v1.DeleteAccountRequest\032!.finance.v1" +
+      ".DeleteAccountResponse\"\032\322\363\030\026R\024finance:le" +
+      "dger:write\022s\n\016CreateCategory\022!.finance.v" +
+      "1.CreateCategoryRequest\032\".finance.v1.Cre" +
+      "ateCategoryResponse\"\032\322\363\030\026R\024finance:ledge" +
+      "r:write\022s\n\016UpdateCategory\022!.finance.v1.U" +
+      "pdateCategoryRequest\032\".finance.v1.Update" +
+      "CategoryResponse\"\032\322\363\030\026R\024finance:ledger:w" +
+      "rite\022v\n\017ArchiveCategory\022\".finance.v1.Arc" +
+      "hiveCategoryRequest\032#.finance.v1.Archive" +
+      "CategoryResponse\"\032\322\363\030\026R\024finance:ledger:w" +
+      "rite\022v\n\017RestoreCategory\022\".finance.v1.Res" +
+      "toreCategoryRequest\032#.finance.v1.Restore" +
+      "CategoryResponse\"\032\322\363\030\026R\024finance:ledger:w" +
+      "rite\022s\n\016DeleteCategory\022!.finance.v1.Dele" +
+      "teCategoryRequest\032\".finance.v1.DeleteCat" +
+      "egoryResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
+      "e\022y\n\020ReassignCategory\022#.finance.v1.Reass" +
+      "ignCategoryRequest\032$.finance.v1.Reassign" +
+      "CategoryResponse\"\032\322\363\030\026R\024finance:ledger:w" +
+      "rite\022\177\n\022PreviewAccountMove\022%.finance.v1." +
+      "PreviewAccountMoveRequest\032&.finance.v1.P" +
+      "reviewAccountMoveResponse\"\032\322\363\030\026R\024finance" +
+      ":ledger:write\022m\n\014MoveAccounts\022\037.finance." +
+      "v1.MoveAccountsRequest\032 .finance.v1.Move" +
+      "AccountsResponse\"\032\322\363\030\026R\024finance:ledger:w" +
+      "rite\022|\n\021CreateTransaction\022$.finance.v1.C" +
+      "reateTransactionRequest\032%.finance.v1.Cre" +
+      "ateTransactionResponse\"\032\322\363\030\026R\024finance:le" +
+      "dger:write\022|\n\021UpdateTransaction\022$.financ" +
+      "e.v1.UpdateTransactionRequest\032%.finance." +
+      "v1.UpdateTransactionResponse\"\032\322\363\030\026R\024fina" +
+      "nce:ledger:write\022\206\001\n\025ListTransactionEven" +
+      "ts\022(.finance.v1.ListTransactionEventsReq" +
+      "uest\032).finance.v1.ListTransactionEventsR" +
+      "esponse\"\030\322\363\030\024R\022finance:event:read\022\217\001\n\030Li" +
+      "stTransactionsBySource\022+.finance.v1.List" +
+      "TransactionsBySourceRequest\032,.finance.v1" +
+      ".ListTransactionsBySourceResponse\"\030\322\363\030\024R" +
+      "\022finance:event:read\022|\n\021DeleteTransaction" +
+      "\022$.finance.v1.DeleteTransactionRequest\032%" +
+      ".finance.v1.DeleteTransactionResponse\"\032\322" +
+      "\363\030\026R\024finance:ledger:write\022\210\001\n\025UndoDelete" +
+      "Transaction\022(.finance.v1.UndoDeleteTrans" +
+      "actionRequest\032).finance.v1.UndoDeleteTra" +
+      "nsactionResponse\"\032\322\363\030\026R\024finance:ledger:w" +
+      "rite\022\202\001\n\023CompleteTransaction\022&.finance.v" +
+      "1.CompleteTransactionRequest\032\'.finance.v" +
+      "1.CompleteTransactionResponse\"\032\322\363\030\026R\024fin" +
+      "ance:ledger:write\022m\n\014CreateRefund\022\037.fina" +
+      "nce.v1.CreateRefundRequest\032 .finance.v1." +
+      "CreateRefundResponse\"\032\322\363\030\026R\024finance:ledg" +
+      "er:write\022s\n\016CreateTransfer\022!.finance.v1." +
+      "CreateTransferRequest\032\".finance.v1.Creat" +
+      "eTransferResponse\"\032\322\363\030\026R\024finance:ledger:" +
+      "write\022s\n\016UpdateTransfer\022!.finance.v1.Upd" +
+      "ateTransferRequest\032\".finance.v1.UpdateTr" +
+      "ansferResponse\"\032\322\363\030\026R\024finance:ledger:wri" +
+      "te\022s\n\016DeleteTransfer\022!.finance.v1.Delete" +
+      "TransferRequest\032\".finance.v1.DeleteTrans" +
+      "ferResponse\"\032\322\363\030\026R\024finance:ledger:write\022" +
+      "\177\n\022UndoDeleteTransfer\022%.finance.v1.UndoD" +
+      "eleteTransferRequest\032&.finance.v1.UndoDe" +
+      "leteTransferResponse\"\032\322\363\030\026R\024finance:ledg" +
+      "er:write\022\177\n\022SetWorkspaceBudget\022%.finance" +
+      ".v1.SetWorkspaceBudgetRequest\032&.finance." +
+      "v1.SetWorkspaceBudgetResponse\"\032\322\363\030\026R\024fin" +
+      "ance:ledger:write\022|\n\021SetCategoryBudget\022$" +
+      ".finance.v1.SetCategoryBudgetRequest\032%.f" +
+      "inance.v1.SetCategoryBudgetResponse\"\032\322\363\030" +
+      "\026R\024finance:ledger:write\022j\n\013ClearBudget\022\036" +
+      ".finance.v1.ClearBudgetRequest\032\037.finance" +
+      ".v1.ClearBudgetResponse\"\032\322\363\030\026R\024finance:l" +
+      "edger:write\022g\n\nCreateDebt\022\035.finance.v1.C" +
+      "reateDebtRequest\032\036.finance.v1.CreateDebt" +
+      "Response\"\032\322\363\030\026R\024finance:ledger:write\022g\n\n" +
+      "UpdateDebt\022\035.finance.v1.UpdateDebtReques" +
+      "t\032\036.finance.v1.UpdateDebtResponse\"\032\322\363\030\026R" +
+      "\024finance:ledger:write\022a\n\010VoidDebt\022\033.fina" +
+      "nce.v1.VoidDebtRequest\032\034.finance.v1.Void" +
+      "DebtResponse\"\032\322\363\030\026R\024finance:ledger:write" +
+      "\022m\n\014UndoVoidDebt\022\037.finance.v1.UndoVoidDe" +
+      "btRequest\032 .finance.v1.UndoVoidDebtRespo" +
+      "nse\"\032\322\363\030\026R\024finance:ledger:write\022|\n\021Recor" +
+      "dDebtPayment\022$.finance.v1.RecordDebtPaym" +
+      "entRequest\032%.finance.v1.RecordDebtPaymen" +
+      "tResponse\"\032\322\363\030\026R\024finance:ledger:write\022v\n" +
+      "\017VoidDebtPayment\022\".finance.v1.VoidDebtPa" +
+      "ymentRequest\032#.finance.v1.VoidDebtPaymen" +
+      "tResponse\"\032\322\363\030\026R\024finance:ledger:write\022\202\001" +
+      "\n\023UndoVoidDebtPayment\022&.finance.v1.UndoV" +
+      "oidDebtPaymentRequest\032\'.finance.v1.UndoV" +
+      "oidDebtPaymentResponse\"\032\322\363\030\026R\024finance:le" +
+      "dger:write\022g\n\nAdjustDebt\022\035.finance.v1.Ad" +
+      "justDebtRequest\032\036.finance.v1.AdjustDebtR" +
+      "esponse\"\032\322\363\030\026R\024finance:ledger:write\022|\n\021C" +
+      "onvertDebtToLoan\022$.finance.v1.ConvertDeb" +
+      "tToLoanRequest\032%.finance.v1.ConvertDebtT" +
+      "oLoanResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
+      "e\022s\n\016RemoveDebtLoan\022!.finance.v1.RemoveD" +
+      "ebtLoanRequest\032\".finance.v1.RemoveDebtLo" +
+      "anResponse\"\032\322\363\030\026R\024finance:ledger:write\022j" +
+      "\n\013SetDebtRate\022\036.finance.v1.SetDebtRateRe" +
+      "quest\032\037.finance.v1.SetDebtRateResponse\"\032" +
+      "\322\363\030\026R\024finance:ledger:write\022s\n\016DeleteDebt" +
+      "Rate\022!.finance.v1.DeleteDebtRateRequest\032" +
+      "\".finance.v1.DeleteDebtRateResponse\"\032\322\363\030" +
+      "\026R\024finance:ledger:write\022\201\001\n\023PreviewDebtS" +
+      "chedule\022&.finance.v1.PreviewDebtSchedule" +
+      "Request\032\'.finance.v1.PreviewDebtSchedule" +
+      "Response\"\031\322\363\030\025R\023finance:ledger:read\022|\n\021C" +
+      "reateSavingsGoal\022$.finance.v1.CreateSavi" +
+      "ngsGoalRequest\032%.finance.v1.CreateSaving" +
+      "sGoalResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
+      "e\022|\n\021UpdateSavingsGoal\022$.finance.v1.Upda" +
+      "teSavingsGoalRequest\032%.finance.v1.Update" +
+      "SavingsGoalResponse\"\032\322\363\030\026R\024finance:ledge" +
+      "r:write\022\205\001\n\024SetSavingsGoalAccess\022\'.finan" +
+      "ce.v1.SetSavingsGoalAccessRequest\032(.fina" +
+      "nce.v1.SetSavingsGoalAccessResponse\"\032\322\363\030" +
+      "\026R\024finance:ledger:write\022\177\n\022ArchiveSaving" +
+      "sGoal\022%.finance.v1.ArchiveSavingsGoalReq" +
+      "uest\032&.finance.v1.ArchiveSavingsGoalResp",
+      "onse\"\032\322\363\030\026R\024finance:ledger:write\022\177\n\022Rest" +
+      "oreSavingsGoal\022%.finance.v1.RestoreSavin" +
+      "gsGoalRequest\032&.finance.v1.RestoreSaving" +
+      "sGoalResponse\"\032\322\363\030\026R\024finance:ledger:writ" +
+      "e\022\213\001\n\026AddSavingsContribution\022).finance.v" +
+      "1.AddSavingsContributionRequest\032*.financ" +
+      "e.v1.AddSavingsContributionResponse\"\032\322\363\030" +
+      "\026R\024finance:ledger:write\022v\n\017WithdrawSavin" +
+      "gs\022\".finance.v1.WithdrawSavingsRequest\032#" +
+      ".finance.v1.WithdrawSavingsResponse\"\032\322\363\030" +
+      "\026R\024finance:ledger:write\022g\n\nUseSavings\022\035." +
+      "finance.v1.UseSavingsRequest\032\036.finance.v" +
+      "1.UseSavingsResponse\"\032\322\363\030\026R\024finance:ledg" +
+      "er:write\022\202\001\n\023MarkSavingsGoalUsed\022&.finan" +
+      "ce.v1.MarkSavingsGoalUsedRequest\032\'.finan" +
+      "ce.v1.MarkSavingsGoalUsedResponse\"\032\322\363\030\026R" +
+      "\024finance:ledger:write\022|\n\021ReopenSavingsGo" +
+      "al\022$.finance.v1.ReopenSavingsGoalRequest" +
+      "\032%.finance.v1.ReopenSavingsGoalResponse\"" +
+      "\032\322\363\030\026R\024finance:ledger:write\022\204\001\n\024ListInst" +
+      "allmentPlans\022\'.finance.v1.ListInstallmen" +
+      "tPlansRequest\032(.finance.v1.ListInstallme" +
+      "ntPlansResponse\"\031\322\363\030\025R\023finance:ledger:re" +
+      "ad\022~\n\022GetInstallmentPlan\022%.finance.v1.Ge" +
+      "tInstallmentPlanRequest\032&.finance.v1.Get" +
+      "InstallmentPlanResponse\"\031\322\363\030\025R\023finance:l" +
+      "edger:read\022\207\001\n\025ListLinkableTransfers\022(.f" +
+      "inance.v1.ListLinkableTransfersRequest\032)" +
+      ".finance.v1.ListLinkableTransfersRespons" +
+      "e\"\031\322\363\030\025R\023finance:ledger:read\022\234\001\n\034Preview" +
+      "InstallmentSettlement\022/.finance.v1.Previ" +
+      "ewInstallmentSettlementRequest\0320.finance" +
+      ".v1.PreviewInstallmentSettlementResponse" +
+      "\"\031\322\363\030\025R\023finance:ledger:read\022\210\001\n\025CreateIn" +
+      "stallmentPlan\022(.finance.v1.CreateInstall" +
+      "mentPlanRequest\032).finance.v1.CreateInsta" +
+      "llmentPlanResponse\"\032\322\363\030\026R\024finance:ledger" +
+      ":write\022\210\001\n\025UpdateInstallmentPlan\022(.finan" +
+      "ce.v1.UpdateInstallmentPlanRequest\032).fin" +
+      "ance.v1.UpdateInstallmentPlanResponse\"\032\322" +
+      "\363\030\026R\024finance:ledger:write\022\210\001\n\025CancelInst" +
+      "allmentPlan\022(.finance.v1.CancelInstallme" +
+      "ntPlanRequest\032).finance.v1.CancelInstall" +
+      "mentPlanResponse\"\032\322\363\030\026R\024finance:ledger:w" +
+      "rite\022\213\001\n\026MarkInstallmentCharged\022).financ" +
+      "e.v1.MarkInstallmentChargedRequest\032*.fin" +
+      "ance.v1.MarkInstallmentChargedResponse\"\032" +
+      "\322\363\030\026R\024finance:ledger:write\022\216\001\n\027RecordIns" +
+      "tallmentCharge\022*.finance.v1.RecordInstal" +
+      "lmentChargeRequest\032+.finance.v1.RecordIn" +
+      "stallmentChargeResponse\"\032\322\363\030\026R\024finance:l" +
+      "edger:write\022\210\001\n\025UndoInstallmentCharge\022(." +
+      "finance.v1.UndoInstallmentChargeRequest\032" +
+      ").finance.v1.UndoInstallmentChargeRespon" +
+      "se\"\032\322\363\030\026R\024finance:ledger:write\022\221\001\n\030Recor" +
+      "dInstallmentPayment\022+.finance.v1.RecordI" +
+      "nstallmentPaymentRequest\032,.finance.v1.Re" +
+      "cordInstallmentPaymentResponse\"\032\322\363\030\026R\024fi" +
+      "nance:ledger:write\022\213\001\n\026UndoInstallmentPa" +
+      "yment\022).finance.v1.UndoInstallmentPaymen" +
+      "tRequest\032*.finance.v1.UndoInstallmentPay" +
+      "mentResponse\"\032\322\363\030\026R\024finance:ledger:write" +
+      "\022y\n\020WaiveInstallment\022#.finance.v1.WaiveI" +
+      "nstallmentRequest\032$.finance.v1.WaiveInst" +
+      "allmentResponse\"\032\322\363\030\026R\024finance:ledger:wr" +
+      "ite\022\210\001\n\025SettleInstallmentPlan\022(.finance." +
+      "v1.SettleInstallmentPlanRequest\032).financ" +
+      "e.v1.SettleInstallmentPlanResponse\"\032\322\363\030\026" +
+      "R\024finance:ledger:write\022\224\001\n\031UndoInstallme" +
+      "ntSettlement\022,.finance.v1.UndoInstallmen" +
+      "tSettlementRequest\032-.finance.v1.UndoInst" +
+      "allmentSettlementResponse\"\032\322\363\030\026R\024finance" +
+      ":ledger:write\022u\n\016UpdateSettings\022!.financ" +
+      "e.v1.UpdateSettingsRequest\032\".finance.v1." +
+      "UpdateSettingsResponse\"\034\322\363\030\030R\026finance:se" +
+      "ttings:writeB1Z/github.com/huponx/protog" +
+      "en/finance/v1;financev1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -270605,567 +272099,573 @@ java.lang.String defaultValue) {
     internal_static_finance_v1_GetDashboardResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetDashboardResponse_descriptor,
-        new java.lang.String[] { "Assets", "Liabilities", "Receivables", "Payables", "NetWorth", "Income", "Expense", "PreviousIncome", "PreviousExpense", "Accounts", "WorkspaceBudget", "CategoryBudgets", "ExpenseByCategory", "ExpenseByMember", "Recent", "PrivateAccounts", "OverdueDebts", "Currency", "Upcoming", "Today", "SavingsTotal", "UnderfundedGoals", "UpcomingDebts", "UpcomingInstallments", "OverdueInstallments", "UpcomingCards", });
-    internal_static_finance_v1_MonthPoint_descriptor =
+        new java.lang.String[] { "Assets", "Liabilities", "Receivables", "Payables", "NetWorth", "Income", "Expense", "PreviousIncome", "PreviousExpense", "Accounts", "WorkspaceBudget", "CategoryBudgets", "ExpenseByCategory", "ExpenseByMember", "Recent", "PrivateAccounts", "OverdueDebts", "Currency", "Upcoming", "Today", "SavingsTotal", "UnderfundedGoals", "UpcomingDebts", "UpcomingInstallments", "OverdueInstallments", "UpcomingCards", "UpcomingDebtsTotal", "UpcomingInstallmentsTotal", "UpcomingCardsTotal", "DueThisMonth", });
+    internal_static_finance_v1_MonthDue_descriptor =
       getDescriptor().getMessageTypes().get(153);
+    internal_static_finance_v1_MonthDue_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_finance_v1_MonthDue_descriptor,
+        new java.lang.String[] { "Currency", "CardsMinor", "InstallmentsMinor", "DebtsMinor", });
+    internal_static_finance_v1_MonthPoint_descriptor =
+      getDescriptor().getMessageTypes().get(154);
     internal_static_finance_v1_MonthPoint_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_MonthPoint_descriptor,
         new java.lang.String[] { "Month", "IncomeMinor", "ExpenseMinor", "NetMinor", "AdjustmentsMinor", });
     internal_static_finance_v1_AccountFlow_descriptor =
-      getDescriptor().getMessageTypes().get(154);
+      getDescriptor().getMessageTypes().get(155);
     internal_static_finance_v1_AccountFlow_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_AccountFlow_descriptor,
         new java.lang.String[] { "AccountId", "InflowMinor", "OutflowMinor", "TransfersInMinor", "TransfersOutMinor", });
     internal_static_finance_v1_CategoryTrend_descriptor =
-      getDescriptor().getMessageTypes().get(155);
+      getDescriptor().getMessageTypes().get(156);
     internal_static_finance_v1_CategoryTrend_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_CategoryTrend_descriptor,
         new java.lang.String[] { "CategoryId", "MonthlyMinor", });
     internal_static_finance_v1_GetReportRequest_descriptor =
-      getDescriptor().getMessageTypes().get(156);
+      getDescriptor().getMessageTypes().get(157);
     internal_static_finance_v1_GetReportRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetReportRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Month", "Months", "Scope", });
     internal_static_finance_v1_GetReportResponse_descriptor =
-      getDescriptor().getMessageTypes().get(157);
+      getDescriptor().getMessageTypes().get(158);
     internal_static_finance_v1_GetReportResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetReportResponse_descriptor,
         new java.lang.String[] { "Currency", "IncomeMinor", "ExpenseMinor", "NetMinor", "PreviousExpenseMinor", "ExpenseByCategory", "IncomeByCategory", "ExpenseByMember", "TopTransactions", "CashFlow", "AccountFlow", "Trends", "TrendMonths", "OtherCurrencies", });
     internal_static_finance_v1_NotificationSettings_descriptor =
-      getDescriptor().getMessageTypes().get(158);
+      getDescriptor().getMessageTypes().get(159);
     internal_static_finance_v1_NotificationSettings_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_NotificationSettings_descriptor,
         new java.lang.String[] { "Budget", "DebtDue", "AccountAccess", "MemberActivity", "PlannedDue", "Savings", "Installments", });
     internal_static_finance_v1_Settings_descriptor =
-      getDescriptor().getMessageTypes().get(159);
+      getDescriptor().getMessageTypes().get(160);
     internal_static_finance_v1_Settings_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_Settings_descriptor,
         new java.lang.String[] { "Currency", "Notifications", "Timezone", "Country", });
     internal_static_finance_v1_GetSettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(160);
+      getDescriptor().getMessageTypes().get(161);
     internal_static_finance_v1_GetSettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetSettingsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_finance_v1_GetSettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(161);
+      getDescriptor().getMessageTypes().get(162);
     internal_static_finance_v1_GetSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetSettingsResponse_descriptor,
         new java.lang.String[] { "Settings", });
     internal_static_finance_v1_UpdateSettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(162);
+      getDescriptor().getMessageTypes().get(163);
     internal_static_finance_v1_UpdateSettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UpdateSettingsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Currency", "Notifications", "Timezone", "Country", });
     internal_static_finance_v1_UpdateSettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(163);
+      getDescriptor().getMessageTypes().get(164);
     internal_static_finance_v1_UpdateSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UpdateSettingsResponse_descriptor,
         new java.lang.String[] { "Settings", });
     internal_static_finance_v1_StreamEventsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(164);
+      getDescriptor().getMessageTypes().get(165);
     internal_static_finance_v1_StreamEventsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_StreamEventsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", });
     internal_static_finance_v1_StreamEventsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(165);
+      getDescriptor().getMessageTypes().get(166);
     internal_static_finance_v1_StreamEventsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_StreamEventsResponse_descriptor,
         new java.lang.String[] { "Ready", "Heartbeat", "Entity", });
     internal_static_finance_v1_SavingsAllocation_descriptor =
-      getDescriptor().getMessageTypes().get(166);
+      getDescriptor().getMessageTypes().get(167);
     internal_static_finance_v1_SavingsAllocation_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SavingsAllocation_descriptor,
         new java.lang.String[] { "AccountId", "Masked", "AmountMinor", });
     internal_static_finance_v1_SavingsGoal_descriptor =
-      getDescriptor().getMessageTypes().get(167);
+      getDescriptor().getMessageTypes().get(168);
     internal_static_finance_v1_SavingsGoal_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SavingsGoal_descriptor,
         new java.lang.String[] { "Id", "Name", "Note", "Currency", "TargetMinor", "StartDate", "TargetDate", "MonthlyMinor", "ReminderDay", "Visibility", "OwnerUserId", "AllocatedMinor", "Percent", "ExpectedMinor", "Pace", "Underfunded", "ShortfallMinor", "Allocations", "CanWrite", "CanManage", "CompletedAt", "Archived", "Version", "Status", "Grants", "UsedAt", });
     internal_static_finance_v1_SavingsEntry_descriptor =
-      getDescriptor().getMessageTypes().get(168);
+      getDescriptor().getMessageTypes().get(169);
     internal_static_finance_v1_SavingsEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SavingsEntry_descriptor,
         new java.lang.String[] { "Id", "GoalId", "AccountId", "AccountMasked", "Kind", "AmountMinor", "Currency", "OccurredOn", "Note", "CreatedBy", "CreatedAt", "TransactionId", "DebtPaymentId", "Closing", });
     internal_static_finance_v1_SavingsUseInput_descriptor =
-      getDescriptor().getMessageTypes().get(169);
+      getDescriptor().getMessageTypes().get(170);
     internal_static_finance_v1_SavingsUseInput_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SavingsUseInput_descriptor,
         new java.lang.String[] { "GoalId", "AmountMinor", "MarkUsed", "ReleaseUnused", });
     internal_static_finance_v1_SavingsUse_descriptor =
-      getDescriptor().getMessageTypes().get(170);
+      getDescriptor().getMessageTypes().get(171);
     internal_static_finance_v1_SavingsUse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SavingsUse_descriptor,
         new java.lang.String[] { "GoalId", "GoalName", "AmountMinor", });
     internal_static_finance_v1_SavingsMonth_descriptor =
-      getDescriptor().getMessageTypes().get(171);
+      getDescriptor().getMessageTypes().get(172);
     internal_static_finance_v1_SavingsMonth_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SavingsMonth_descriptor,
         new java.lang.String[] { "Month", "ContributedMinor", "WithdrawnMinor", "NetMinor", "IncomeMinor", });
     internal_static_finance_v1_SavingsReport_descriptor =
-      getDescriptor().getMessageTypes().get(172);
+      getDescriptor().getMessageTypes().get(173);
     internal_static_finance_v1_SavingsReport_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SavingsReport_descriptor,
         new java.lang.String[] { "Currency", "Allocated", "Months", "GoalsActive", "GoalsOnTrack", "GoalsBehind", "GoalsOverdue", "GoalsCompleted", "GoalsUnderfunded", "Recent", });
     internal_static_finance_v1_ListSavingsGoalsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(173);
+      getDescriptor().getMessageTypes().get(174);
     internal_static_finance_v1_ListSavingsGoalsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListSavingsGoalsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IncludeArchived", "Group", "PageSize", "PageToken", "HideEmpty", });
     internal_static_finance_v1_ListSavingsGoalsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(174);
+      getDescriptor().getMessageTypes().get(175);
     internal_static_finance_v1_ListSavingsGoalsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListSavingsGoalsResponse_descriptor,
         new java.lang.String[] { "Goals", "Allocated", "Today", "NextPageToken", "UsedCount", "UsedEmptyCount", "ArchivedCount", });
     internal_static_finance_v1_GetSavingsGoalRequest_descriptor =
-      getDescriptor().getMessageTypes().get(175);
+      getDescriptor().getMessageTypes().get(176);
     internal_static_finance_v1_GetSavingsGoalRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetSavingsGoalRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "GoalId", });
     internal_static_finance_v1_GetSavingsGoalResponse_descriptor =
-      getDescriptor().getMessageTypes().get(176);
+      getDescriptor().getMessageTypes().get(177);
     internal_static_finance_v1_GetSavingsGoalResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetSavingsGoalResponse_descriptor,
         new java.lang.String[] { "Goal", });
     internal_static_finance_v1_CreateSavingsGoalRequest_descriptor =
-      getDescriptor().getMessageTypes().get(177);
+      getDescriptor().getMessageTypes().get(178);
     internal_static_finance_v1_CreateSavingsGoalRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_CreateSavingsGoalRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "Name", "Note", "Currency", "TargetMinor", "StartDate", "TargetDate", "MonthlyMinor", "ReminderDay", "Visibility", "Grants", });
     internal_static_finance_v1_CreateSavingsGoalResponse_descriptor =
-      getDescriptor().getMessageTypes().get(178);
+      getDescriptor().getMessageTypes().get(179);
     internal_static_finance_v1_CreateSavingsGoalResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_CreateSavingsGoalResponse_descriptor,
         new java.lang.String[] { "Goal", "Replayed", });
     internal_static_finance_v1_UpdateSavingsGoalRequest_descriptor =
-      getDescriptor().getMessageTypes().get(179);
+      getDescriptor().getMessageTypes().get(180);
     internal_static_finance_v1_UpdateSavingsGoalRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UpdateSavingsGoalRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "GoalId", "ExpectedVersion", "Name", "Note", "TargetMinor", "TargetDate", "MonthlyMinor", "ReminderDay", });
     internal_static_finance_v1_UpdateSavingsGoalResponse_descriptor =
-      getDescriptor().getMessageTypes().get(180);
+      getDescriptor().getMessageTypes().get(181);
     internal_static_finance_v1_UpdateSavingsGoalResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UpdateSavingsGoalResponse_descriptor,
         new java.lang.String[] { "Goal", });
     internal_static_finance_v1_SetSavingsGoalAccessRequest_descriptor =
-      getDescriptor().getMessageTypes().get(181);
+      getDescriptor().getMessageTypes().get(182);
     internal_static_finance_v1_SetSavingsGoalAccessRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SetSavingsGoalAccessRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "GoalId", "ExpectedVersion", "Visibility", "Grants", });
     internal_static_finance_v1_SetSavingsGoalAccessResponse_descriptor =
-      getDescriptor().getMessageTypes().get(182);
+      getDescriptor().getMessageTypes().get(183);
     internal_static_finance_v1_SetSavingsGoalAccessResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SetSavingsGoalAccessResponse_descriptor,
         new java.lang.String[] { "Goal", });
     internal_static_finance_v1_ArchiveSavingsGoalRequest_descriptor =
-      getDescriptor().getMessageTypes().get(183);
+      getDescriptor().getMessageTypes().get(184);
     internal_static_finance_v1_ArchiveSavingsGoalRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ArchiveSavingsGoalRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "GoalId", });
     internal_static_finance_v1_ArchiveSavingsGoalResponse_descriptor =
-      getDescriptor().getMessageTypes().get(184);
+      getDescriptor().getMessageTypes().get(185);
     internal_static_finance_v1_ArchiveSavingsGoalResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ArchiveSavingsGoalResponse_descriptor,
         new java.lang.String[] { "Goal", "AlreadyApplied", });
     internal_static_finance_v1_RestoreSavingsGoalRequest_descriptor =
-      getDescriptor().getMessageTypes().get(185);
+      getDescriptor().getMessageTypes().get(186);
     internal_static_finance_v1_RestoreSavingsGoalRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_RestoreSavingsGoalRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "GoalId", });
     internal_static_finance_v1_RestoreSavingsGoalResponse_descriptor =
-      getDescriptor().getMessageTypes().get(186);
+      getDescriptor().getMessageTypes().get(187);
     internal_static_finance_v1_RestoreSavingsGoalResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_RestoreSavingsGoalResponse_descriptor,
         new java.lang.String[] { "Goal", "AlreadyApplied", });
     internal_static_finance_v1_AddSavingsContributionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(187);
+      getDescriptor().getMessageTypes().get(188);
     internal_static_finance_v1_AddSavingsContributionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_AddSavingsContributionRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "GoalId", "AccountId", "AmountMinor", "OccurredOn", "Note", });
     internal_static_finance_v1_AddSavingsContributionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(188);
+      getDescriptor().getMessageTypes().get(189);
     internal_static_finance_v1_AddSavingsContributionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_AddSavingsContributionResponse_descriptor,
         new java.lang.String[] { "Goal", "Entry", "Replayed", });
     internal_static_finance_v1_WithdrawSavingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(189);
+      getDescriptor().getMessageTypes().get(190);
     internal_static_finance_v1_WithdrawSavingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_WithdrawSavingsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "GoalId", "AccountId", "AmountMinor", "OccurredOn", "Note", });
     internal_static_finance_v1_WithdrawSavingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(190);
+      getDescriptor().getMessageTypes().get(191);
     internal_static_finance_v1_WithdrawSavingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_WithdrawSavingsResponse_descriptor,
         new java.lang.String[] { "Goal", "Entry", "Replayed", });
     internal_static_finance_v1_UseSavingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(191);
+      getDescriptor().getMessageTypes().get(192);
     internal_static_finance_v1_UseSavingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UseSavingsRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "GoalId", "TransactionId", "DebtPaymentId", "AmountMinor", "MarkUsed", "ReleaseUnused", });
     internal_static_finance_v1_UseSavingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(192);
+      getDescriptor().getMessageTypes().get(193);
     internal_static_finance_v1_UseSavingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UseSavingsResponse_descriptor,
         new java.lang.String[] { "Goal", "Entry", "Replayed", });
     internal_static_finance_v1_MarkSavingsGoalUsedRequest_descriptor =
-      getDescriptor().getMessageTypes().get(193);
+      getDescriptor().getMessageTypes().get(194);
     internal_static_finance_v1_MarkSavingsGoalUsedRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_MarkSavingsGoalUsedRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "GoalId", "ReleaseUnused", });
     internal_static_finance_v1_MarkSavingsGoalUsedResponse_descriptor =
-      getDescriptor().getMessageTypes().get(194);
+      getDescriptor().getMessageTypes().get(195);
     internal_static_finance_v1_MarkSavingsGoalUsedResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_MarkSavingsGoalUsedResponse_descriptor,
         new java.lang.String[] { "Goal", "Replayed", });
     internal_static_finance_v1_ReopenSavingsGoalRequest_descriptor =
-      getDescriptor().getMessageTypes().get(195);
+      getDescriptor().getMessageTypes().get(196);
     internal_static_finance_v1_ReopenSavingsGoalRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ReopenSavingsGoalRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "GoalId", });
     internal_static_finance_v1_ReopenSavingsGoalResponse_descriptor =
-      getDescriptor().getMessageTypes().get(196);
+      getDescriptor().getMessageTypes().get(197);
     internal_static_finance_v1_ReopenSavingsGoalResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ReopenSavingsGoalResponse_descriptor,
         new java.lang.String[] { "Goal", "AlreadyApplied", });
     internal_static_finance_v1_ListSavingsEntriesRequest_descriptor =
-      getDescriptor().getMessageTypes().get(197);
+      getDescriptor().getMessageTypes().get(198);
     internal_static_finance_v1_ListSavingsEntriesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListSavingsEntriesRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "GoalId", "AccountId", "PageSize", "PageToken", });
     internal_static_finance_v1_ListSavingsEntriesResponse_descriptor =
-      getDescriptor().getMessageTypes().get(198);
+      getDescriptor().getMessageTypes().get(199);
     internal_static_finance_v1_ListSavingsEntriesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListSavingsEntriesResponse_descriptor,
         new java.lang.String[] { "Entries", "NextPageToken", });
     internal_static_finance_v1_GetSavingsReportRequest_descriptor =
-      getDescriptor().getMessageTypes().get(199);
+      getDescriptor().getMessageTypes().get(200);
     internal_static_finance_v1_GetSavingsReportRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetSavingsReportRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "Month", "Months", });
     internal_static_finance_v1_GetSavingsReportResponse_descriptor =
-      getDescriptor().getMessageTypes().get(200);
+      getDescriptor().getMessageTypes().get(201);
     internal_static_finance_v1_GetSavingsReportResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetSavingsReportResponse_descriptor,
         new java.lang.String[] { "Report", });
     internal_static_finance_v1_InstallmentAllocation_descriptor =
-      getDescriptor().getMessageTypes().get(201);
+      getDescriptor().getMessageTypes().get(202);
     internal_static_finance_v1_InstallmentAllocation_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_InstallmentAllocation_descriptor,
         new java.lang.String[] { "Id", "PlanId", "PeriodId", "TransactionId", "AmountMinor", "CreatedAt", });
     internal_static_finance_v1_InstallmentPeriod_descriptor =
-      getDescriptor().getMessageTypes().get(202);
+      getDescriptor().getMessageTypes().get(203);
     internal_static_finance_v1_InstallmentPeriod_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_InstallmentPeriod_descriptor,
         new java.lang.String[] { "Id", "PlanId", "Seq", "DueOn", "PrincipalMinor", "InterestMinor", "FeeMinor", "AmountDueMinor", "PaidMinor", "WaivedMinor", "RemainingMinor", "Status", "Due", "Overdue", "Historical", "ChargedOn", "ChargeTransactionId", "AccrualTransactionId", "Allocations", });
     internal_static_finance_v1_InstallmentSettlement_descriptor =
-      getDescriptor().getMessageTypes().get(203);
+      getDescriptor().getMessageTypes().get(204);
     internal_static_finance_v1_InstallmentSettlement_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_InstallmentSettlement_descriptor,
         new java.lang.String[] { "Id", "PlanId", "SettledOn", "PrincipalSettledMinor", "PrincipalWaivedMinor", "InterestBilledMinor", "InterestWaivedMinor", "FeeMinor", "FeeTreatment", "ActualSettlementMinor", "TransferTransactionId", "TransferAllocatedMinor", "InterestExpenseTransactionId", "FeeExpenseTransactionId", "BalanceAdjustmentNeededMinor", "CanUndo", });
     internal_static_finance_v1_InstallmentPlan_descriptor =
-      getDescriptor().getMessageTypes().get(204);
+      getDescriptor().getMessageTypes().get(205);
     internal_static_finance_v1_InstallmentPlan_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_InstallmentPlan_descriptor,
         new java.lang.String[] { "Id", "AccountId", "ChargeAccountId", "PlanType", "CollectionMethod", "Name", "Currency", "PrincipalMinor", "InterestTotalMinor", "InterestBps", "FeeMinor", "FeeKind", "FeeTreatment", "InstallmentCount", "FirstDueOn", "OriginalTransactionId", "FeeTransactionId", "Imported", "OpeningRemainingMinor", "PaidCountAtImport", "Status", "Note", "Version", "ProgressDone", "RemainingPrincipalMinor", "NextDueOn", "NextDueMinor", "OverdueCount", "Periods", "Settlement", "NextBusinessDay", });
     internal_static_finance_v1_ListInstallmentPlansRequest_descriptor =
-      getDescriptor().getMessageTypes().get(205);
+      getDescriptor().getMessageTypes().get(206);
     internal_static_finance_v1_ListInstallmentPlansRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListInstallmentPlansRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "AccountId", "Status", "PageSize", "PageToken", });
     internal_static_finance_v1_ListInstallmentPlansResponse_descriptor =
-      getDescriptor().getMessageTypes().get(206);
+      getDescriptor().getMessageTypes().get(207);
     internal_static_finance_v1_ListInstallmentPlansResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListInstallmentPlansResponse_descriptor,
         new java.lang.String[] { "Plans", "NextPageToken", "InstallmentOwedMinor", "RegularOwedMinor", "TotalOwedMinor", "CreditLimitMinor", "AvailableMinor", "FutureCommittedMinor", });
     internal_static_finance_v1_GetInstallmentPlanRequest_descriptor =
-      getDescriptor().getMessageTypes().get(207);
+      getDescriptor().getMessageTypes().get(208);
     internal_static_finance_v1_GetInstallmentPlanRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetInstallmentPlanRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PlanId", });
     internal_static_finance_v1_GetInstallmentPlanResponse_descriptor =
-      getDescriptor().getMessageTypes().get(208);
+      getDescriptor().getMessageTypes().get(209);
     internal_static_finance_v1_GetInstallmentPlanResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_GetInstallmentPlanResponse_descriptor,
         new java.lang.String[] { "Plan", });
     internal_static_finance_v1_CreatePurchase_descriptor =
-      getDescriptor().getMessageTypes().get(209);
+      getDescriptor().getMessageTypes().get(210);
     internal_static_finance_v1_CreatePurchase_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_CreatePurchase_descriptor,
         new java.lang.String[] { "CategoryId", "OccurredOn", "Note", });
     internal_static_finance_v1_CreateInstallmentPlanRequest_descriptor =
-      getDescriptor().getMessageTypes().get(210);
+      getDescriptor().getMessageTypes().get(211);
     internal_static_finance_v1_CreateInstallmentPlanRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_CreateInstallmentPlanRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "AccountId", "PlanType", "CollectionMethod", "ChargeAccountId", "Name", "PrincipalMinor", "InterestTotalMinor", "InterestBps", "FeeMinor", "FeeKind", "FeeTreatment", "InstallmentCount", "FirstDueOn", "OriginalTransactionId", "CreatePurchase", "Imported", "PaidCount", "RemainingPrincipalMinor", "FeeAccountId", "FeeCategoryId", "Note", "NextBusinessDay", });
     internal_static_finance_v1_CreateInstallmentPlanResponse_descriptor =
-      getDescriptor().getMessageTypes().get(211);
+      getDescriptor().getMessageTypes().get(212);
     internal_static_finance_v1_CreateInstallmentPlanResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_CreateInstallmentPlanResponse_descriptor,
         new java.lang.String[] { "Plan", "Replayed", "CalendarIncomplete", });
     internal_static_finance_v1_UpdateInstallmentPlanRequest_descriptor =
-      getDescriptor().getMessageTypes().get(212);
+      getDescriptor().getMessageTypes().get(213);
     internal_static_finance_v1_UpdateInstallmentPlanRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UpdateInstallmentPlanRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PlanId", "ExpectedVersion", "Name", "Note", "NextBusinessDay", });
     internal_static_finance_v1_UpdateInstallmentPlanResponse_descriptor =
-      getDescriptor().getMessageTypes().get(213);
+      getDescriptor().getMessageTypes().get(214);
     internal_static_finance_v1_UpdateInstallmentPlanResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UpdateInstallmentPlanResponse_descriptor,
         new java.lang.String[] { "Plan", "CalendarIncomplete", });
     internal_static_finance_v1_CancelInstallmentPlanRequest_descriptor =
-      getDescriptor().getMessageTypes().get(214);
+      getDescriptor().getMessageTypes().get(215);
     internal_static_finance_v1_CancelInstallmentPlanRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_CancelInstallmentPlanRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PlanId", });
     internal_static_finance_v1_CancelInstallmentPlanResponse_descriptor =
-      getDescriptor().getMessageTypes().get(215);
+      getDescriptor().getMessageTypes().get(216);
     internal_static_finance_v1_CancelInstallmentPlanResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_CancelInstallmentPlanResponse_descriptor,
         new java.lang.String[] { "Plan", "AlreadyApplied", });
     internal_static_finance_v1_MarkInstallmentChargedRequest_descriptor =
-      getDescriptor().getMessageTypes().get(216);
+      getDescriptor().getMessageTypes().get(217);
     internal_static_finance_v1_MarkInstallmentChargedRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_MarkInstallmentChargedRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PeriodId", "ChargedOn", "CategoryId", });
     internal_static_finance_v1_MarkInstallmentChargedResponse_descriptor =
-      getDescriptor().getMessageTypes().get(217);
+      getDescriptor().getMessageTypes().get(218);
     internal_static_finance_v1_MarkInstallmentChargedResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_MarkInstallmentChargedResponse_descriptor,
         new java.lang.String[] { "Plan", "AlreadyApplied", });
     internal_static_finance_v1_RecordInstallmentChargeRequest_descriptor =
-      getDescriptor().getMessageTypes().get(218);
+      getDescriptor().getMessageTypes().get(219);
     internal_static_finance_v1_RecordInstallmentChargeRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_RecordInstallmentChargeRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "PeriodId", "ChargedOn", "AmountMinor", "CategoryId", "AccountId", "Note", });
     internal_static_finance_v1_RecordInstallmentChargeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(219);
+      getDescriptor().getMessageTypes().get(220);
     internal_static_finance_v1_RecordInstallmentChargeResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_RecordInstallmentChargeResponse_descriptor,
         new java.lang.String[] { "Plan", "TransactionId", "Replayed", });
     internal_static_finance_v1_UndoInstallmentChargeRequest_descriptor =
-      getDescriptor().getMessageTypes().get(220);
+      getDescriptor().getMessageTypes().get(221);
     internal_static_finance_v1_UndoInstallmentChargeRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UndoInstallmentChargeRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PeriodId", });
     internal_static_finance_v1_UndoInstallmentChargeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(221);
+      getDescriptor().getMessageTypes().get(222);
     internal_static_finance_v1_UndoInstallmentChargeResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UndoInstallmentChargeResponse_descriptor,
         new java.lang.String[] { "Plan", "AlreadyApplied", });
     internal_static_finance_v1_InstallmentTransferSource_descriptor =
-      getDescriptor().getMessageTypes().get(222);
+      getDescriptor().getMessageTypes().get(223);
     internal_static_finance_v1_InstallmentTransferSource_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_InstallmentTransferSource_descriptor,
         new java.lang.String[] { "FromAccountId", "TransferAmountMinor", "PaidOn", "Note", });
     internal_static_finance_v1_InstallmentAllocationInput_descriptor =
-      getDescriptor().getMessageTypes().get(223);
+      getDescriptor().getMessageTypes().get(224);
     internal_static_finance_v1_InstallmentAllocationInput_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_InstallmentAllocationInput_descriptor,
         new java.lang.String[] { "PeriodId", "AmountMinor", });
     internal_static_finance_v1_RecordInstallmentPaymentRequest_descriptor =
-      getDescriptor().getMessageTypes().get(224);
+      getDescriptor().getMessageTypes().get(225);
     internal_static_finance_v1_RecordInstallmentPaymentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_RecordInstallmentPaymentRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "PlanId", "Create", "ExistingTransactionId", "Allocations", "Source", });
     internal_static_finance_v1_RecordInstallmentPaymentResponse_descriptor =
-      getDescriptor().getMessageTypes().get(225);
+      getDescriptor().getMessageTypes().get(226);
     internal_static_finance_v1_RecordInstallmentPaymentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_RecordInstallmentPaymentResponse_descriptor,
         new java.lang.String[] { "Plan", "Allocations", "TransactionId", "TransferAmountMinor", "AllocatedTotalMinor", "UnallocatedMinor", "Replayed", });
     internal_static_finance_v1_UndoInstallmentPaymentRequest_descriptor =
-      getDescriptor().getMessageTypes().get(226);
+      getDescriptor().getMessageTypes().get(227);
     internal_static_finance_v1_UndoInstallmentPaymentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UndoInstallmentPaymentRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PaymentId", });
     internal_static_finance_v1_UndoInstallmentPaymentResponse_descriptor =
-      getDescriptor().getMessageTypes().get(227);
+      getDescriptor().getMessageTypes().get(228);
     internal_static_finance_v1_UndoInstallmentPaymentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UndoInstallmentPaymentResponse_descriptor,
         new java.lang.String[] { "Plan", "AlreadyApplied", });
     internal_static_finance_v1_WaiveInstallmentRequest_descriptor =
-      getDescriptor().getMessageTypes().get(228);
+      getDescriptor().getMessageTypes().get(229);
     internal_static_finance_v1_WaiveInstallmentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_WaiveInstallmentRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PeriodId", });
     internal_static_finance_v1_WaiveInstallmentResponse_descriptor =
-      getDescriptor().getMessageTypes().get(229);
+      getDescriptor().getMessageTypes().get(230);
     internal_static_finance_v1_WaiveInstallmentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_WaiveInstallmentResponse_descriptor,
         new java.lang.String[] { "Plan", });
     internal_static_finance_v1_LinkableTransfer_descriptor =
-      getDescriptor().getMessageTypes().get(230);
+      getDescriptor().getMessageTypes().get(231);
     internal_static_finance_v1_LinkableTransfer_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_LinkableTransfer_descriptor,
         new java.lang.String[] { "TransactionId", "OccurredOn", "FromAccountId", "AmountMinor", "AllocatedMinor", "UnallocatedMinor", "Note", });
     internal_static_finance_v1_ListLinkableTransfersRequest_descriptor =
-      getDescriptor().getMessageTypes().get(231);
+      getDescriptor().getMessageTypes().get(232);
     internal_static_finance_v1_ListLinkableTransfersRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListLinkableTransfersRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PlanId", });
     internal_static_finance_v1_ListLinkableTransfersResponse_descriptor =
-      getDescriptor().getMessageTypes().get(232);
+      getDescriptor().getMessageTypes().get(233);
     internal_static_finance_v1_ListLinkableTransfersResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListLinkableTransfersResponse_descriptor,
         new java.lang.String[] { "Transfers", });
     internal_static_finance_v1_PreviewInstallmentSettlementRequest_descriptor =
-      getDescriptor().getMessageTypes().get(233);
+      getDescriptor().getMessageTypes().get(234);
     internal_static_finance_v1_PreviewInstallmentSettlementRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_PreviewInstallmentSettlementRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PlanId", "SettledOn", });
     internal_static_finance_v1_PreviewInstallmentSettlementResponse_descriptor =
-      getDescriptor().getMessageTypes().get(234);
+      getDescriptor().getMessageTypes().get(235);
     internal_static_finance_v1_PreviewInstallmentSettlementResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_PreviewInstallmentSettlementResponse_descriptor,
         new java.lang.String[] { "RemainingPrincipalMinor", "RemainingFutureInterestMinor", "OpenPeriodCount", "ChargedUnpaidMinor", });
     internal_static_finance_v1_SettlementPayment_descriptor =
-      getDescriptor().getMessageTypes().get(235);
+      getDescriptor().getMessageTypes().get(236);
     internal_static_finance_v1_SettlementPayment_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SettlementPayment_descriptor,
         new java.lang.String[] { "FundingAccountId", "PaidOn", "Note", });
     internal_static_finance_v1_SettleInstallmentPlanRequest_descriptor =
-      getDescriptor().getMessageTypes().get(236);
+      getDescriptor().getMessageTypes().get(237);
     internal_static_finance_v1_SettleInstallmentPlanRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SettleInstallmentPlanRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "IdempotencyKey", "PlanId", "SettledOn", "PrincipalSettledMinor", "InterestBilledMinor", "InterestWaivedMinor", "SettlementFeeMinor", "SettlementFeeTreatment", "ActualSettlementMinor", "Create", "ExistingTransactionId", "CategoryId", "Payment", });
     internal_static_finance_v1_SettleInstallmentPlanResponse_descriptor =
-      getDescriptor().getMessageTypes().get(237);
+      getDescriptor().getMessageTypes().get(238);
     internal_static_finance_v1_SettleInstallmentPlanResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SettleInstallmentPlanResponse_descriptor,
         new java.lang.String[] { "Plan", "Settlement", "Replayed", });
     internal_static_finance_v1_UndoInstallmentSettlementRequest_descriptor =
-      getDescriptor().getMessageTypes().get(238);
+      getDescriptor().getMessageTypes().get(239);
     internal_static_finance_v1_UndoInstallmentSettlementRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UndoInstallmentSettlementRequest_descriptor,
         new java.lang.String[] { "WorkspaceId", "PlanId", });
     internal_static_finance_v1_UndoInstallmentSettlementResponse_descriptor =
-      getDescriptor().getMessageTypes().get(239);
+      getDescriptor().getMessageTypes().get(240);
     internal_static_finance_v1_UndoInstallmentSettlementResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_UndoInstallmentSettlementResponse_descriptor,
         new java.lang.String[] { "Plan", "AlreadyApplied", });
     internal_static_finance_v1_TransactionSnapshot_descriptor =
-      getDescriptor().getMessageTypes().get(240);
+      getDescriptor().getMessageTypes().get(241);
     internal_static_finance_v1_TransactionSnapshot_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_TransactionSnapshot_descriptor,
         new java.lang.String[] { "WorkspaceId", "TransactionId", "AccountId", "Type", "AmountMinor", "Currency", "OccurredOn", "Active", "ActorId", });
     internal_static_finance_v1_TransactionEvent_descriptor =
-      getDescriptor().getMessageTypes().get(241);
+      getDescriptor().getMessageTypes().get(242);
     internal_static_finance_v1_TransactionEvent_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_TransactionEvent_descriptor,
         new java.lang.String[] { "Id", "Kind", "Source", "Snapshot", "CreatedAt", });
     internal_static_finance_v1_ListTransactionEventsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(242);
+      getDescriptor().getMessageTypes().get(243);
     internal_static_finance_v1_ListTransactionEventsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListTransactionEventsRequest_descriptor,
         new java.lang.String[] { "AfterId", "Limit", });
     internal_static_finance_v1_ListTransactionEventsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(243);
+      getDescriptor().getMessageTypes().get(244);
     internal_static_finance_v1_ListTransactionEventsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListTransactionEventsResponse_descriptor,
         new java.lang.String[] { "Events", "MinAvailableId", "MaxAvailableId", });
     internal_static_finance_v1_SourceTransaction_descriptor =
-      getDescriptor().getMessageTypes().get(244);
+      getDescriptor().getMessageTypes().get(245);
     internal_static_finance_v1_SourceTransaction_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_SourceTransaction_descriptor,
         new java.lang.String[] { "Source", "Snapshot", });
     internal_static_finance_v1_ListTransactionsBySourceRequest_descriptor =
-      getDescriptor().getMessageTypes().get(245);
+      getDescriptor().getMessageTypes().get(246);
     internal_static_finance_v1_ListTransactionsBySourceRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListTransactionsBySourceRequest_descriptor,
         new java.lang.String[] { "SourceType", "SourceIds", });
     internal_static_finance_v1_ListTransactionsBySourceResponse_descriptor =
-      getDescriptor().getMessageTypes().get(246);
+      getDescriptor().getMessageTypes().get(247);
     internal_static_finance_v1_ListTransactionsBySourceResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_finance_v1_ListTransactionsBySourceResponse_descriptor,

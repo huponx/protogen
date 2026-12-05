@@ -2125,6 +2125,29 @@ pub struct GetDashboardResponse {
     /// The next payment of every card the caller can see with a payment due day and a regular balance, soonest first (up to 10).
     #[prost(message, repeated, tag="260")]
     pub upcoming_cards: ::prost::alloc::vec::Vec<CardDue>,
+    /// How many there are in all behind each of the three lists above (which stop at 10), for a "+N more" line.
+    #[prost(int32, tag="270")]
+    pub upcoming_debts_total: i32,
+    #[prost(int32, tag="280")]
+    pub upcoming_installments_total: i32,
+    #[prost(int32, tag="290")]
+    pub upcoming_cards_total: i32,
+    /// What is to be paid by the end of the current month (the workspace's), overdue included, per currency: the payments of the
+    /// cards, the open installment periods and the loans borrowed. Debts to collect are not in it.
+    #[prost(message, repeated, tag="300")]
+    pub due_this_month: ::prost::alloc::vec::Vec<MonthDue>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MonthDue {
+    #[prost(string, tag="10")]
+    pub currency: ::prost::alloc::string::String,
+    #[prost(int64, tag="20")]
+    pub cards_minor: i64,
+    #[prost(int64, tag="30")]
+    pub installments_minor: i64,
+    #[prost(int64, tag="40")]
+    pub debts_minor: i64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
