@@ -25,7 +25,7 @@ var File_system_v1_permissions_proto protoreflect.FileDescriptor
 
 const file_system_v1_permissions_proto_rawDesc = "" +
 	"\n" +
-	"\x1bsystem/v1/permissions.proto\x12\tsystem.v1\x1a\x16authz/v1/options.protoB\xf7\x01\xca\xf3\x18[RYR\x12system:status:read\xa2\x01BSee the status of the applications (ArgoCD) on the admin home page\n" +
+	"\x1bsystem/v1/permissions.proto\x12\tsystem.v1\x1a\x16authz/v1/options.protoB\xf0\x02\xca\xf3\x18\xd3\x01RYR\x12system:status:read\xa2\x01BSee the status of the applications (ArgoCD) on the admin home pageRvR\x18system:maintenance:write\xa2\x01YTurn the maintenance mode of the gateway on and off (banner and block) from the admin app\n" +
 	"\rcom.system.v1B\x10PermissionsProtoP\x01Z0github.com/huponx/protogen/go/system/v1;systemv1\xa2\x02\x03SXX\xaa\x02\tSystem.V1\xca\x02\tSystem\\V1\xe2\x02\x15System\\V1\\GPBMetadata\xea\x02\n" +
 	"System::V1b\x06proto3"
 
