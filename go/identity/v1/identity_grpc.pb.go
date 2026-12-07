@@ -44,6 +44,7 @@ const (
 	IdentityService_GetMe_FullMethodName                     = "/identity.v1.IdentityService/GetMe"
 	IdentityService_UpdateMe_FullMethodName                  = "/identity.v1.IdentityService/UpdateMe"
 	IdentityService_SetMyAvatar_FullMethodName               = "/identity.v1.IdentityService/SetMyAvatar"
+	IdentityService_GetUserAvatar_FullMethodName             = "/identity.v1.IdentityService/GetUserAvatar"
 	IdentityService_ChangeMyPassword_FullMethodName          = "/identity.v1.IdentityService/ChangeMyPassword"
 	IdentityService_GetMyMFA_FullMethodName                  = "/identity.v1.IdentityService/GetMyMFA"
 	IdentityService_BeginMyMFA_FullMethodName                = "/identity.v1.IdentityService/BeginMyMFA"
@@ -146,6 +147,11 @@ type IdentityServiceClient interface {
 	// UpdateMe changes the own name and locale; an empty field keeps the current value.
 	UpdateMe(ctx context.Context, in *UpdateMeRequest, opts ...grpc.CallOption) (*UpdateMeResponse, error)
 	SetMyAvatar(ctx context.Context, in *SetMyAvatarRequest, opts ...grpc.CallOption) (*SetMyAvatarResponse, error)
+	// GetUserAvatar returns the picture of any user, by id, to any signed-in user (a user token; service tokens are refused):
+	// apps show the other players, members and authors with it. Only the picture is returned, nothing else of the user.
+	// A user without a picture, an unknown id and a deleted or disabled account all answer the same, with an empty avatar,
+	// so the call cannot be used to find out which ids exist.
+	GetUserAvatar(ctx context.Context, in *GetUserAvatarRequest, opts ...grpc.CallOption) (*GetUserAvatarResponse, error)
 	// ChangeMyPassword checks the current password and sets a new one (the password policy applies). Like SetUserPassword it
 	// ends every session and token of the user, the caller's too: the user signs in again.
 	ChangeMyPassword(ctx context.Context, in *ChangeMyPasswordRequest, opts ...grpc.CallOption) (*ChangeMyPasswordResponse, error)
@@ -479,6 +485,16 @@ func (c *identityServiceClient) SetMyAvatar(ctx context.Context, in *SetMyAvatar
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SetMyAvatarResponse)
 	err := c.cc.Invoke(ctx, IdentityService_SetMyAvatar_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *identityServiceClient) GetUserAvatar(ctx context.Context, in *GetUserAvatarRequest, opts ...grpc.CallOption) (*GetUserAvatarResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserAvatarResponse)
+	err := c.cc.Invoke(ctx, IdentityService_GetUserAvatar_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -954,6 +970,11 @@ type IdentityServiceServer interface {
 	// UpdateMe changes the own name and locale; an empty field keeps the current value.
 	UpdateMe(context.Context, *UpdateMeRequest) (*UpdateMeResponse, error)
 	SetMyAvatar(context.Context, *SetMyAvatarRequest) (*SetMyAvatarResponse, error)
+	// GetUserAvatar returns the picture of any user, by id, to any signed-in user (a user token; service tokens are refused):
+	// apps show the other players, members and authors with it. Only the picture is returned, nothing else of the user.
+	// A user without a picture, an unknown id and a deleted or disabled account all answer the same, with an empty avatar,
+	// so the call cannot be used to find out which ids exist.
+	GetUserAvatar(context.Context, *GetUserAvatarRequest) (*GetUserAvatarResponse, error)
 	// ChangeMyPassword checks the current password and sets a new one (the password policy applies). Like SetUserPassword it
 	// ends every session and token of the user, the caller's too: the user signs in again.
 	ChangeMyPassword(context.Context, *ChangeMyPasswordRequest) (*ChangeMyPasswordResponse, error)
@@ -1117,6 +1138,9 @@ func (UnimplementedIdentityServiceServer) UpdateMe(context.Context, *UpdateMeReq
 }
 func (UnimplementedIdentityServiceServer) SetMyAvatar(context.Context, *SetMyAvatarRequest) (*SetMyAvatarResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetMyAvatar not implemented")
+}
+func (UnimplementedIdentityServiceServer) GetUserAvatar(context.Context, *GetUserAvatarRequest) (*GetUserAvatarResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserAvatar not implemented")
 }
 func (UnimplementedIdentityServiceServer) ChangeMyPassword(context.Context, *ChangeMyPasswordRequest) (*ChangeMyPasswordResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ChangeMyPassword not implemented")
@@ -1708,6 +1732,24 @@ func _IdentityService_SetMyAvatar_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IdentityServiceServer).SetMyAvatar(ctx, req.(*SetMyAvatarRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IdentityService_GetUserAvatar_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserAvatarRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IdentityServiceServer).GetUserAvatar(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IdentityService_GetUserAvatar_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IdentityServiceServer).GetUserAvatar(ctx, req.(*GetUserAvatarRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2556,6 +2598,10 @@ var IdentityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetMyAvatar",
 			Handler:    _IdentityService_SetMyAvatar_Handler,
+		},
+		{
+			MethodName: "GetUserAvatar",
+			Handler:    _IdentityService_GetUserAvatar_Handler,
 		},
 		{
 			MethodName: "ChangeMyPassword",

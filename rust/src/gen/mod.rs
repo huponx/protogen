@@ -34,6 +34,13 @@ pub mod calendar {
         // @@protoc_insertion_point(calendar.v1)
     }
 }
+pub mod chess {
+    // @@protoc_insertion_point(attribute:chess.v1)
+    pub mod v1 {
+        include!("chess.v1.rs");
+        // @@protoc_insertion_point(chess.v1)
+    }
+}
 pub mod courier {
     // @@protoc_insertion_point(attribute:courier.v1)
     pub mod v1 {
