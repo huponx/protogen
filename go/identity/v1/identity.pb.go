@@ -2228,6 +2228,95 @@ func (*SetMyAvatarResponse) Descriptor() ([]byte, []int) {
 	return file_identity_v1_identity_proto_rawDescGZIP(), []int{38}
 }
 
+type GetUserAvatarRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,10,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserAvatarRequest) Reset() {
+	*x = GetUserAvatarRequest{}
+	mi := &file_identity_v1_identity_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserAvatarRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserAvatarRequest) ProtoMessage() {}
+
+func (x *GetUserAvatarRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserAvatarRequest.ProtoReflect.Descriptor instead.
+func (*GetUserAvatarRequest) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *GetUserAvatarRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type GetUserAvatarResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The picture as a data URI (like User.avatar); empty when there is none to show.
+	Avatar        string `protobuf:"bytes,10,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserAvatarResponse) Reset() {
+	*x = GetUserAvatarResponse{}
+	mi := &file_identity_v1_identity_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserAvatarResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserAvatarResponse) ProtoMessage() {}
+
+func (x *GetUserAvatarResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserAvatarResponse.ProtoReflect.Descriptor instead.
+func (*GetUserAvatarResponse) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *GetUserAvatarResponse) GetAvatar() string {
+	if x != nil {
+		return x.Avatar
+	}
+	return ""
+}
+
 type ChangeMyPasswordRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	CurrentPassword string                 `protobuf:"bytes,10,opt,name=current_password,json=currentPassword,proto3" json:"current_password,omitempty"`
@@ -2238,7 +2327,7 @@ type ChangeMyPasswordRequest struct {
 
 func (x *ChangeMyPasswordRequest) Reset() {
 	*x = ChangeMyPasswordRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[39]
+	mi := &file_identity_v1_identity_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2250,7 +2339,7 @@ func (x *ChangeMyPasswordRequest) String() string {
 func (*ChangeMyPasswordRequest) ProtoMessage() {}
 
 func (x *ChangeMyPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[39]
+	mi := &file_identity_v1_identity_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2263,7 +2352,7 @@ func (x *ChangeMyPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeMyPasswordRequest.ProtoReflect.Descriptor instead.
 func (*ChangeMyPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{39}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ChangeMyPasswordRequest) GetCurrentPassword() string {
@@ -2288,7 +2377,7 @@ type ChangeMyPasswordResponse struct {
 
 func (x *ChangeMyPasswordResponse) Reset() {
 	*x = ChangeMyPasswordResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[40]
+	mi := &file_identity_v1_identity_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2300,7 +2389,7 @@ func (x *ChangeMyPasswordResponse) String() string {
 func (*ChangeMyPasswordResponse) ProtoMessage() {}
 
 func (x *ChangeMyPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[40]
+	mi := &file_identity_v1_identity_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2313,7 +2402,7 @@ func (x *ChangeMyPasswordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeMyPasswordResponse.ProtoReflect.Descriptor instead.
 func (*ChangeMyPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{40}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{42}
 }
 
 type GetMyMFARequest struct {
@@ -2324,7 +2413,7 @@ type GetMyMFARequest struct {
 
 func (x *GetMyMFARequest) Reset() {
 	*x = GetMyMFARequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[41]
+	mi := &file_identity_v1_identity_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2336,7 +2425,7 @@ func (x *GetMyMFARequest) String() string {
 func (*GetMyMFARequest) ProtoMessage() {}
 
 func (x *GetMyMFARequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[41]
+	mi := &file_identity_v1_identity_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2349,7 +2438,7 @@ func (x *GetMyMFARequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyMFARequest.ProtoReflect.Descriptor instead.
 func (*GetMyMFARequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{41}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{43}
 }
 
 type GetMyMFAResponse struct {
@@ -2364,7 +2453,7 @@ type GetMyMFAResponse struct {
 
 func (x *GetMyMFAResponse) Reset() {
 	*x = GetMyMFAResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[42]
+	mi := &file_identity_v1_identity_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2376,7 +2465,7 @@ func (x *GetMyMFAResponse) String() string {
 func (*GetMyMFAResponse) ProtoMessage() {}
 
 func (x *GetMyMFAResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[42]
+	mi := &file_identity_v1_identity_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2389,7 +2478,7 @@ func (x *GetMyMFAResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyMFAResponse.ProtoReflect.Descriptor instead.
 func (*GetMyMFAResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{42}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *GetMyMFAResponse) GetEnabled() bool {
@@ -2421,7 +2510,7 @@ type BeginMyMFARequest struct {
 
 func (x *BeginMyMFARequest) Reset() {
 	*x = BeginMyMFARequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[43]
+	mi := &file_identity_v1_identity_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2433,7 +2522,7 @@ func (x *BeginMyMFARequest) String() string {
 func (*BeginMyMFARequest) ProtoMessage() {}
 
 func (x *BeginMyMFARequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[43]
+	mi := &file_identity_v1_identity_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2446,7 +2535,7 @@ func (x *BeginMyMFARequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginMyMFARequest.ProtoReflect.Descriptor instead.
 func (*BeginMyMFARequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{43}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{45}
 }
 
 type BeginMyMFAResponse struct {
@@ -2460,7 +2549,7 @@ type BeginMyMFAResponse struct {
 
 func (x *BeginMyMFAResponse) Reset() {
 	*x = BeginMyMFAResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[44]
+	mi := &file_identity_v1_identity_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2472,7 +2561,7 @@ func (x *BeginMyMFAResponse) String() string {
 func (*BeginMyMFAResponse) ProtoMessage() {}
 
 func (x *BeginMyMFAResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[44]
+	mi := &file_identity_v1_identity_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2485,7 +2574,7 @@ func (x *BeginMyMFAResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginMyMFAResponse.ProtoReflect.Descriptor instead.
 func (*BeginMyMFAResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{44}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *BeginMyMFAResponse) GetQr() string {
@@ -2511,7 +2600,7 @@ type ConfirmMyMFARequest struct {
 
 func (x *ConfirmMyMFARequest) Reset() {
 	*x = ConfirmMyMFARequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[45]
+	mi := &file_identity_v1_identity_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2523,7 +2612,7 @@ func (x *ConfirmMyMFARequest) String() string {
 func (*ConfirmMyMFARequest) ProtoMessage() {}
 
 func (x *ConfirmMyMFARequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[45]
+	mi := &file_identity_v1_identity_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2536,7 +2625,7 @@ func (x *ConfirmMyMFARequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmMyMFARequest.ProtoReflect.Descriptor instead.
 func (*ConfirmMyMFARequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{45}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ConfirmMyMFARequest) GetCode() string {
@@ -2555,7 +2644,7 @@ type ConfirmMyMFAResponse struct {
 
 func (x *ConfirmMyMFAResponse) Reset() {
 	*x = ConfirmMyMFAResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[46]
+	mi := &file_identity_v1_identity_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2567,7 +2656,7 @@ func (x *ConfirmMyMFAResponse) String() string {
 func (*ConfirmMyMFAResponse) ProtoMessage() {}
 
 func (x *ConfirmMyMFAResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[46]
+	mi := &file_identity_v1_identity_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2580,7 +2669,7 @@ func (x *ConfirmMyMFAResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmMyMFAResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmMyMFAResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{46}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ConfirmMyMFAResponse) GetRecoveryCodes() []string {
@@ -2601,7 +2690,7 @@ type DisableMyMFARequest struct {
 
 func (x *DisableMyMFARequest) Reset() {
 	*x = DisableMyMFARequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[47]
+	mi := &file_identity_v1_identity_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2613,7 +2702,7 @@ func (x *DisableMyMFARequest) String() string {
 func (*DisableMyMFARequest) ProtoMessage() {}
 
 func (x *DisableMyMFARequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[47]
+	mi := &file_identity_v1_identity_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2626,7 +2715,7 @@ func (x *DisableMyMFARequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableMyMFARequest.ProtoReflect.Descriptor instead.
 func (*DisableMyMFARequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{47}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *DisableMyMFARequest) GetPassword() string {
@@ -2651,7 +2740,7 @@ type DisableMyMFAResponse struct {
 
 func (x *DisableMyMFAResponse) Reset() {
 	*x = DisableMyMFAResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[48]
+	mi := &file_identity_v1_identity_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2663,7 +2752,7 @@ func (x *DisableMyMFAResponse) String() string {
 func (*DisableMyMFAResponse) ProtoMessage() {}
 
 func (x *DisableMyMFAResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[48]
+	mi := &file_identity_v1_identity_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2676,7 +2765,7 @@ func (x *DisableMyMFAResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableMyMFAResponse.ProtoReflect.Descriptor instead.
 func (*DisableMyMFAResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{48}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{50}
 }
 
 type RegenerateMyRecoveryCodesRequest struct {
@@ -2690,7 +2779,7 @@ type RegenerateMyRecoveryCodesRequest struct {
 
 func (x *RegenerateMyRecoveryCodesRequest) Reset() {
 	*x = RegenerateMyRecoveryCodesRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[49]
+	mi := &file_identity_v1_identity_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2702,7 +2791,7 @@ func (x *RegenerateMyRecoveryCodesRequest) String() string {
 func (*RegenerateMyRecoveryCodesRequest) ProtoMessage() {}
 
 func (x *RegenerateMyRecoveryCodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[49]
+	mi := &file_identity_v1_identity_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2715,7 +2804,7 @@ func (x *RegenerateMyRecoveryCodesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegenerateMyRecoveryCodesRequest.ProtoReflect.Descriptor instead.
 func (*RegenerateMyRecoveryCodesRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{49}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *RegenerateMyRecoveryCodesRequest) GetPassword() string {
@@ -2741,7 +2830,7 @@ type RegenerateMyRecoveryCodesResponse struct {
 
 func (x *RegenerateMyRecoveryCodesResponse) Reset() {
 	*x = RegenerateMyRecoveryCodesResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[50]
+	mi := &file_identity_v1_identity_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2753,7 +2842,7 @@ func (x *RegenerateMyRecoveryCodesResponse) String() string {
 func (*RegenerateMyRecoveryCodesResponse) ProtoMessage() {}
 
 func (x *RegenerateMyRecoveryCodesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[50]
+	mi := &file_identity_v1_identity_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2766,7 +2855,7 @@ func (x *RegenerateMyRecoveryCodesResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RegenerateMyRecoveryCodesResponse.ProtoReflect.Descriptor instead.
 func (*RegenerateMyRecoveryCodesResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{50}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *RegenerateMyRecoveryCodesResponse) GetRecoveryCodes() []string {
@@ -2791,7 +2880,7 @@ type Passkey struct {
 
 func (x *Passkey) Reset() {
 	*x = Passkey{}
-	mi := &file_identity_v1_identity_proto_msgTypes[51]
+	mi := &file_identity_v1_identity_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2803,7 +2892,7 @@ func (x *Passkey) String() string {
 func (*Passkey) ProtoMessage() {}
 
 func (x *Passkey) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[51]
+	mi := &file_identity_v1_identity_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2816,7 +2905,7 @@ func (x *Passkey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Passkey.ProtoReflect.Descriptor instead.
 func (*Passkey) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{51}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *Passkey) GetId() string {
@@ -2862,7 +2951,7 @@ type ListMyPasskeysRequest struct {
 
 func (x *ListMyPasskeysRequest) Reset() {
 	*x = ListMyPasskeysRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[52]
+	mi := &file_identity_v1_identity_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2874,7 +2963,7 @@ func (x *ListMyPasskeysRequest) String() string {
 func (*ListMyPasskeysRequest) ProtoMessage() {}
 
 func (x *ListMyPasskeysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[52]
+	mi := &file_identity_v1_identity_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2887,7 +2976,7 @@ func (x *ListMyPasskeysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyPasskeysRequest.ProtoReflect.Descriptor instead.
 func (*ListMyPasskeysRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{52}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{54}
 }
 
 type ListMyPasskeysResponse struct {
@@ -2901,7 +2990,7 @@ type ListMyPasskeysResponse struct {
 
 func (x *ListMyPasskeysResponse) Reset() {
 	*x = ListMyPasskeysResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[53]
+	mi := &file_identity_v1_identity_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2913,7 +3002,7 @@ func (x *ListMyPasskeysResponse) String() string {
 func (*ListMyPasskeysResponse) ProtoMessage() {}
 
 func (x *ListMyPasskeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[53]
+	mi := &file_identity_v1_identity_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2926,7 +3015,7 @@ func (x *ListMyPasskeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyPasskeysResponse.ProtoReflect.Descriptor instead.
 func (*ListMyPasskeysResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{53}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListMyPasskeysResponse) GetPasskeys() []*Passkey {
@@ -2953,7 +3042,7 @@ type BeginMyPasskeyRequest struct {
 
 func (x *BeginMyPasskeyRequest) Reset() {
 	*x = BeginMyPasskeyRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[54]
+	mi := &file_identity_v1_identity_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2965,7 +3054,7 @@ func (x *BeginMyPasskeyRequest) String() string {
 func (*BeginMyPasskeyRequest) ProtoMessage() {}
 
 func (x *BeginMyPasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[54]
+	mi := &file_identity_v1_identity_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2978,7 +3067,7 @@ func (x *BeginMyPasskeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginMyPasskeyRequest.ProtoReflect.Descriptor instead.
 func (*BeginMyPasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{54}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *BeginMyPasskeyRequest) GetPassword() string {
@@ -3000,7 +3089,7 @@ type BeginMyPasskeyResponse struct {
 
 func (x *BeginMyPasskeyResponse) Reset() {
 	*x = BeginMyPasskeyResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[55]
+	mi := &file_identity_v1_identity_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3012,7 +3101,7 @@ func (x *BeginMyPasskeyResponse) String() string {
 func (*BeginMyPasskeyResponse) ProtoMessage() {}
 
 func (x *BeginMyPasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[55]
+	mi := &file_identity_v1_identity_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3025,7 +3114,7 @@ func (x *BeginMyPasskeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginMyPasskeyResponse.ProtoReflect.Descriptor instead.
 func (*BeginMyPasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{55}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *BeginMyPasskeyResponse) GetCeremonyId() string {
@@ -3055,7 +3144,7 @@ type FinishMyPasskeyRequest struct {
 
 func (x *FinishMyPasskeyRequest) Reset() {
 	*x = FinishMyPasskeyRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[56]
+	mi := &file_identity_v1_identity_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3067,7 +3156,7 @@ func (x *FinishMyPasskeyRequest) String() string {
 func (*FinishMyPasskeyRequest) ProtoMessage() {}
 
 func (x *FinishMyPasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[56]
+	mi := &file_identity_v1_identity_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3080,7 +3169,7 @@ func (x *FinishMyPasskeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinishMyPasskeyRequest.ProtoReflect.Descriptor instead.
 func (*FinishMyPasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{56}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *FinishMyPasskeyRequest) GetCeremonyId() string {
@@ -3113,7 +3202,7 @@ type FinishMyPasskeyResponse struct {
 
 func (x *FinishMyPasskeyResponse) Reset() {
 	*x = FinishMyPasskeyResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[57]
+	mi := &file_identity_v1_identity_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3125,7 +3214,7 @@ func (x *FinishMyPasskeyResponse) String() string {
 func (*FinishMyPasskeyResponse) ProtoMessage() {}
 
 func (x *FinishMyPasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[57]
+	mi := &file_identity_v1_identity_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3138,7 +3227,7 @@ func (x *FinishMyPasskeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinishMyPasskeyResponse.ProtoReflect.Descriptor instead.
 func (*FinishMyPasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{57}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *FinishMyPasskeyResponse) GetPasskey() *Passkey {
@@ -3158,7 +3247,7 @@ type RenameMyPasskeyRequest struct {
 
 func (x *RenameMyPasskeyRequest) Reset() {
 	*x = RenameMyPasskeyRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[58]
+	mi := &file_identity_v1_identity_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3170,7 +3259,7 @@ func (x *RenameMyPasskeyRequest) String() string {
 func (*RenameMyPasskeyRequest) ProtoMessage() {}
 
 func (x *RenameMyPasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[58]
+	mi := &file_identity_v1_identity_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3183,7 +3272,7 @@ func (x *RenameMyPasskeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenameMyPasskeyRequest.ProtoReflect.Descriptor instead.
 func (*RenameMyPasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{58}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *RenameMyPasskeyRequest) GetId() string {
@@ -3208,7 +3297,7 @@ type RenameMyPasskeyResponse struct {
 
 func (x *RenameMyPasskeyResponse) Reset() {
 	*x = RenameMyPasskeyResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[59]
+	mi := &file_identity_v1_identity_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3220,7 +3309,7 @@ func (x *RenameMyPasskeyResponse) String() string {
 func (*RenameMyPasskeyResponse) ProtoMessage() {}
 
 func (x *RenameMyPasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[59]
+	mi := &file_identity_v1_identity_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3233,7 +3322,7 @@ func (x *RenameMyPasskeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenameMyPasskeyResponse.ProtoReflect.Descriptor instead.
 func (*RenameMyPasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{59}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{61}
 }
 
 type DeleteMyPasskeyRequest struct {
@@ -3247,7 +3336,7 @@ type DeleteMyPasskeyRequest struct {
 
 func (x *DeleteMyPasskeyRequest) Reset() {
 	*x = DeleteMyPasskeyRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[60]
+	mi := &file_identity_v1_identity_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3259,7 +3348,7 @@ func (x *DeleteMyPasskeyRequest) String() string {
 func (*DeleteMyPasskeyRequest) ProtoMessage() {}
 
 func (x *DeleteMyPasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[60]
+	mi := &file_identity_v1_identity_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3272,7 +3361,7 @@ func (x *DeleteMyPasskeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteMyPasskeyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteMyPasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{60}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *DeleteMyPasskeyRequest) GetId() string {
@@ -3297,7 +3386,7 @@ type DeleteMyPasskeyResponse struct {
 
 func (x *DeleteMyPasskeyResponse) Reset() {
 	*x = DeleteMyPasskeyResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[61]
+	mi := &file_identity_v1_identity_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3309,7 +3398,7 @@ func (x *DeleteMyPasskeyResponse) String() string {
 func (*DeleteMyPasskeyResponse) ProtoMessage() {}
 
 func (x *DeleteMyPasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[61]
+	mi := &file_identity_v1_identity_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3322,7 +3411,7 @@ func (x *DeleteMyPasskeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteMyPasskeyResponse.ProtoReflect.Descriptor instead.
 func (*DeleteMyPasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{61}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{63}
 }
 
 // An SSO session: one sign in on one browser or device. The browser, os and device are read from the User-Agent when
@@ -3352,7 +3441,7 @@ type Session struct {
 
 func (x *Session) Reset() {
 	*x = Session{}
-	mi := &file_identity_v1_identity_proto_msgTypes[62]
+	mi := &file_identity_v1_identity_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3364,7 +3453,7 @@ func (x *Session) String() string {
 func (*Session) ProtoMessage() {}
 
 func (x *Session) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[62]
+	mi := &file_identity_v1_identity_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3377,7 +3466,7 @@ func (x *Session) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Session.ProtoReflect.Descriptor instead.
 func (*Session) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{62}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *Session) GetId() string {
@@ -3458,7 +3547,7 @@ type ListMySessionsRequest struct {
 
 func (x *ListMySessionsRequest) Reset() {
 	*x = ListMySessionsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[63]
+	mi := &file_identity_v1_identity_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3470,7 +3559,7 @@ func (x *ListMySessionsRequest) String() string {
 func (*ListMySessionsRequest) ProtoMessage() {}
 
 func (x *ListMySessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[63]
+	mi := &file_identity_v1_identity_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3483,7 +3572,7 @@ func (x *ListMySessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMySessionsRequest.ProtoReflect.Descriptor instead.
 func (*ListMySessionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{63}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{65}
 }
 
 type ListMySessionsResponse struct {
@@ -3496,7 +3585,7 @@ type ListMySessionsResponse struct {
 
 func (x *ListMySessionsResponse) Reset() {
 	*x = ListMySessionsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[64]
+	mi := &file_identity_v1_identity_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3508,7 +3597,7 @@ func (x *ListMySessionsResponse) String() string {
 func (*ListMySessionsResponse) ProtoMessage() {}
 
 func (x *ListMySessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[64]
+	mi := &file_identity_v1_identity_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3521,7 +3610,7 @@ func (x *ListMySessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMySessionsResponse.ProtoReflect.Descriptor instead.
 func (*ListMySessionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{64}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ListMySessionsResponse) GetSessions() []*Session {
@@ -3540,7 +3629,7 @@ type RevokeMySessionRequest struct {
 
 func (x *RevokeMySessionRequest) Reset() {
 	*x = RevokeMySessionRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[65]
+	mi := &file_identity_v1_identity_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3552,7 +3641,7 @@ func (x *RevokeMySessionRequest) String() string {
 func (*RevokeMySessionRequest) ProtoMessage() {}
 
 func (x *RevokeMySessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[65]
+	mi := &file_identity_v1_identity_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3565,7 +3654,7 @@ func (x *RevokeMySessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMySessionRequest.ProtoReflect.Descriptor instead.
 func (*RevokeMySessionRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{65}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *RevokeMySessionRequest) GetId() string {
@@ -3583,7 +3672,7 @@ type RevokeMySessionResponse struct {
 
 func (x *RevokeMySessionResponse) Reset() {
 	*x = RevokeMySessionResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[66]
+	mi := &file_identity_v1_identity_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3595,7 +3684,7 @@ func (x *RevokeMySessionResponse) String() string {
 func (*RevokeMySessionResponse) ProtoMessage() {}
 
 func (x *RevokeMySessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[66]
+	mi := &file_identity_v1_identity_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3608,7 +3697,7 @@ func (x *RevokeMySessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMySessionResponse.ProtoReflect.Descriptor instead.
 func (*RevokeMySessionResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{66}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{68}
 }
 
 type RevokeMyOtherSessionsRequest struct {
@@ -3619,7 +3708,7 @@ type RevokeMyOtherSessionsRequest struct {
 
 func (x *RevokeMyOtherSessionsRequest) Reset() {
 	*x = RevokeMyOtherSessionsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[67]
+	mi := &file_identity_v1_identity_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3631,7 +3720,7 @@ func (x *RevokeMyOtherSessionsRequest) String() string {
 func (*RevokeMyOtherSessionsRequest) ProtoMessage() {}
 
 func (x *RevokeMyOtherSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[67]
+	mi := &file_identity_v1_identity_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3644,7 +3733,7 @@ func (x *RevokeMyOtherSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMyOtherSessionsRequest.ProtoReflect.Descriptor instead.
 func (*RevokeMyOtherSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{67}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{69}
 }
 
 type RevokeMyOtherSessionsResponse struct {
@@ -3656,7 +3745,7 @@ type RevokeMyOtherSessionsResponse struct {
 
 func (x *RevokeMyOtherSessionsResponse) Reset() {
 	*x = RevokeMyOtherSessionsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[68]
+	mi := &file_identity_v1_identity_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3668,7 +3757,7 @@ func (x *RevokeMyOtherSessionsResponse) String() string {
 func (*RevokeMyOtherSessionsResponse) ProtoMessage() {}
 
 func (x *RevokeMyOtherSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[68]
+	mi := &file_identity_v1_identity_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3681,7 +3770,7 @@ func (x *RevokeMyOtherSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMyOtherSessionsResponse.ProtoReflect.Descriptor instead.
 func (*RevokeMyOtherSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{68}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *RevokeMyOtherSessionsResponse) GetRevoked() int32 {
@@ -3700,7 +3789,7 @@ type ListUserSessionsRequest struct {
 
 func (x *ListUserSessionsRequest) Reset() {
 	*x = ListUserSessionsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[69]
+	mi := &file_identity_v1_identity_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3712,7 +3801,7 @@ func (x *ListUserSessionsRequest) String() string {
 func (*ListUserSessionsRequest) ProtoMessage() {}
 
 func (x *ListUserSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[69]
+	mi := &file_identity_v1_identity_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3725,7 +3814,7 @@ func (x *ListUserSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUserSessionsRequest.ProtoReflect.Descriptor instead.
 func (*ListUserSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{69}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ListUserSessionsRequest) GetUserId() string {
@@ -3744,7 +3833,7 @@ type ListUserSessionsResponse struct {
 
 func (x *ListUserSessionsResponse) Reset() {
 	*x = ListUserSessionsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[70]
+	mi := &file_identity_v1_identity_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3756,7 +3845,7 @@ func (x *ListUserSessionsResponse) String() string {
 func (*ListUserSessionsResponse) ProtoMessage() {}
 
 func (x *ListUserSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[70]
+	mi := &file_identity_v1_identity_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3769,7 +3858,7 @@ func (x *ListUserSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUserSessionsResponse.ProtoReflect.Descriptor instead.
 func (*ListUserSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{70}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ListUserSessionsResponse) GetSessions() []*Session {
@@ -3788,7 +3877,7 @@ type RevokeUserSessionsRequest struct {
 
 func (x *RevokeUserSessionsRequest) Reset() {
 	*x = RevokeUserSessionsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[71]
+	mi := &file_identity_v1_identity_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3800,7 +3889,7 @@ func (x *RevokeUserSessionsRequest) String() string {
 func (*RevokeUserSessionsRequest) ProtoMessage() {}
 
 func (x *RevokeUserSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[71]
+	mi := &file_identity_v1_identity_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3813,7 +3902,7 @@ func (x *RevokeUserSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeUserSessionsRequest.ProtoReflect.Descriptor instead.
 func (*RevokeUserSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{71}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *RevokeUserSessionsRequest) GetUserId() string {
@@ -3832,7 +3921,7 @@ type RevokeUserSessionsResponse struct {
 
 func (x *RevokeUserSessionsResponse) Reset() {
 	*x = RevokeUserSessionsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[72]
+	mi := &file_identity_v1_identity_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3844,7 +3933,7 @@ func (x *RevokeUserSessionsResponse) String() string {
 func (*RevokeUserSessionsResponse) ProtoMessage() {}
 
 func (x *RevokeUserSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[72]
+	mi := &file_identity_v1_identity_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3857,7 +3946,7 @@ func (x *RevokeUserSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeUserSessionsResponse.ProtoReflect.Descriptor instead.
 func (*RevokeUserSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{72}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *RevokeUserSessionsResponse) GetRevoked() int32 {
@@ -3877,7 +3966,7 @@ type GetMyUserSettingsRequest struct {
 
 func (x *GetMyUserSettingsRequest) Reset() {
 	*x = GetMyUserSettingsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[73]
+	mi := &file_identity_v1_identity_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3889,7 +3978,7 @@ func (x *GetMyUserSettingsRequest) String() string {
 func (*GetMyUserSettingsRequest) ProtoMessage() {}
 
 func (x *GetMyUserSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[73]
+	mi := &file_identity_v1_identity_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3902,7 +3991,7 @@ func (x *GetMyUserSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyUserSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetMyUserSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{73}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *GetMyUserSettingsRequest) GetApp() string {
@@ -3922,7 +4011,7 @@ type GetMyUserSettingsResponse struct {
 
 func (x *GetMyUserSettingsResponse) Reset() {
 	*x = GetMyUserSettingsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[74]
+	mi := &file_identity_v1_identity_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3934,7 +4023,7 @@ func (x *GetMyUserSettingsResponse) String() string {
 func (*GetMyUserSettingsResponse) ProtoMessage() {}
 
 func (x *GetMyUserSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[74]
+	mi := &file_identity_v1_identity_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3947,7 +4036,7 @@ func (x *GetMyUserSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyUserSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetMyUserSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{74}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *GetMyUserSettingsResponse) GetSettingsJson() string {
@@ -3968,7 +4057,7 @@ type PutMyUserSettingsRequest struct {
 
 func (x *PutMyUserSettingsRequest) Reset() {
 	*x = PutMyUserSettingsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[75]
+	mi := &file_identity_v1_identity_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3980,7 +4069,7 @@ func (x *PutMyUserSettingsRequest) String() string {
 func (*PutMyUserSettingsRequest) ProtoMessage() {}
 
 func (x *PutMyUserSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[75]
+	mi := &file_identity_v1_identity_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3993,7 +4082,7 @@ func (x *PutMyUserSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutMyUserSettingsRequest.ProtoReflect.Descriptor instead.
 func (*PutMyUserSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{75}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *PutMyUserSettingsRequest) GetApp() string {
@@ -4018,7 +4107,7 @@ type PutMyUserSettingsResponse struct {
 
 func (x *PutMyUserSettingsResponse) Reset() {
 	*x = PutMyUserSettingsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[76]
+	mi := &file_identity_v1_identity_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4030,7 +4119,7 @@ func (x *PutMyUserSettingsResponse) String() string {
 func (*PutMyUserSettingsResponse) ProtoMessage() {}
 
 func (x *PutMyUserSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[76]
+	mi := &file_identity_v1_identity_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4043,7 +4132,7 @@ func (x *PutMyUserSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutMyUserSettingsResponse.ProtoReflect.Descriptor instead.
 func (*PutMyUserSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{76}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{78}
 }
 
 type Role struct {
@@ -4063,7 +4152,7 @@ type Role struct {
 
 func (x *Role) Reset() {
 	*x = Role{}
-	mi := &file_identity_v1_identity_proto_msgTypes[77]
+	mi := &file_identity_v1_identity_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4075,7 +4164,7 @@ func (x *Role) String() string {
 func (*Role) ProtoMessage() {}
 
 func (x *Role) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[77]
+	mi := &file_identity_v1_identity_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4088,7 +4177,7 @@ func (x *Role) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Role.ProtoReflect.Descriptor instead.
 func (*Role) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{77}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *Role) GetName() string {
@@ -4135,7 +4224,7 @@ type CreateRoleRequest struct {
 
 func (x *CreateRoleRequest) Reset() {
 	*x = CreateRoleRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[78]
+	mi := &file_identity_v1_identity_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4147,7 +4236,7 @@ func (x *CreateRoleRequest) String() string {
 func (*CreateRoleRequest) ProtoMessage() {}
 
 func (x *CreateRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[78]
+	mi := &file_identity_v1_identity_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4160,7 +4249,7 @@ func (x *CreateRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRoleRequest.ProtoReflect.Descriptor instead.
 func (*CreateRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{78}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *CreateRoleRequest) GetRole() *Role {
@@ -4179,7 +4268,7 @@ type CreateRoleResponse struct {
 
 func (x *CreateRoleResponse) Reset() {
 	*x = CreateRoleResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[79]
+	mi := &file_identity_v1_identity_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4191,7 +4280,7 @@ func (x *CreateRoleResponse) String() string {
 func (*CreateRoleResponse) ProtoMessage() {}
 
 func (x *CreateRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[79]
+	mi := &file_identity_v1_identity_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4204,7 +4293,7 @@ func (x *CreateRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRoleResponse.ProtoReflect.Descriptor instead.
 func (*CreateRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{79}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *CreateRoleResponse) GetRole() *Role {
@@ -4224,7 +4313,7 @@ type SetRolePermissionsRequest struct {
 
 func (x *SetRolePermissionsRequest) Reset() {
 	*x = SetRolePermissionsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[80]
+	mi := &file_identity_v1_identity_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4236,7 +4325,7 @@ func (x *SetRolePermissionsRequest) String() string {
 func (*SetRolePermissionsRequest) ProtoMessage() {}
 
 func (x *SetRolePermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[80]
+	mi := &file_identity_v1_identity_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4249,7 +4338,7 @@ func (x *SetRolePermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRolePermissionsRequest.ProtoReflect.Descriptor instead.
 func (*SetRolePermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{80}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *SetRolePermissionsRequest) GetRole() string {
@@ -4275,7 +4364,7 @@ type SetRolePermissionsResponse struct {
 
 func (x *SetRolePermissionsResponse) Reset() {
 	*x = SetRolePermissionsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[81]
+	mi := &file_identity_v1_identity_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4287,7 +4376,7 @@ func (x *SetRolePermissionsResponse) String() string {
 func (*SetRolePermissionsResponse) ProtoMessage() {}
 
 func (x *SetRolePermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[81]
+	mi := &file_identity_v1_identity_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4300,7 +4389,7 @@ func (x *SetRolePermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRolePermissionsResponse.ProtoReflect.Descriptor instead.
 func (*SetRolePermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{81}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *SetRolePermissionsResponse) GetRole() *Role {
@@ -4322,7 +4411,7 @@ type UpdateRoleRequest struct {
 
 func (x *UpdateRoleRequest) Reset() {
 	*x = UpdateRoleRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[82]
+	mi := &file_identity_v1_identity_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4334,7 +4423,7 @@ func (x *UpdateRoleRequest) String() string {
 func (*UpdateRoleRequest) ProtoMessage() {}
 
 func (x *UpdateRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[82]
+	mi := &file_identity_v1_identity_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4347,7 +4436,7 @@ func (x *UpdateRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{82}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *UpdateRoleRequest) GetRole() string {
@@ -4380,7 +4469,7 @@ type UpdateRoleResponse struct {
 
 func (x *UpdateRoleResponse) Reset() {
 	*x = UpdateRoleResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[83]
+	mi := &file_identity_v1_identity_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4392,7 +4481,7 @@ func (x *UpdateRoleResponse) String() string {
 func (*UpdateRoleResponse) ProtoMessage() {}
 
 func (x *UpdateRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[83]
+	mi := &file_identity_v1_identity_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4405,7 +4494,7 @@ func (x *UpdateRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{83}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *UpdateRoleResponse) GetRole() *Role {
@@ -4425,7 +4514,7 @@ type DeleteRoleRequest struct {
 
 func (x *DeleteRoleRequest) Reset() {
 	*x = DeleteRoleRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[84]
+	mi := &file_identity_v1_identity_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4437,7 +4526,7 @@ func (x *DeleteRoleRequest) String() string {
 func (*DeleteRoleRequest) ProtoMessage() {}
 
 func (x *DeleteRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[84]
+	mi := &file_identity_v1_identity_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4450,7 +4539,7 @@ func (x *DeleteRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{84}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *DeleteRoleRequest) GetRole() string {
@@ -4468,7 +4557,7 @@ type DeleteRoleResponse struct {
 
 func (x *DeleteRoleResponse) Reset() {
 	*x = DeleteRoleResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[85]
+	mi := &file_identity_v1_identity_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4480,7 +4569,7 @@ func (x *DeleteRoleResponse) String() string {
 func (*DeleteRoleResponse) ProtoMessage() {}
 
 func (x *DeleteRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[85]
+	mi := &file_identity_v1_identity_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4493,7 +4582,7 @@ func (x *DeleteRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{85}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{87}
 }
 
 type ListRolesRequest struct {
@@ -4511,7 +4600,7 @@ type ListRolesRequest struct {
 
 func (x *ListRolesRequest) Reset() {
 	*x = ListRolesRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[86]
+	mi := &file_identity_v1_identity_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4523,7 +4612,7 @@ func (x *ListRolesRequest) String() string {
 func (*ListRolesRequest) ProtoMessage() {}
 
 func (x *ListRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[86]
+	mi := &file_identity_v1_identity_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4536,7 +4625,7 @@ func (x *ListRolesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolesRequest.ProtoReflect.Descriptor instead.
 func (*ListRolesRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{86}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ListRolesRequest) GetQuery() string {
@@ -4573,7 +4662,7 @@ type ListRolesResponse struct {
 
 func (x *ListRolesResponse) Reset() {
 	*x = ListRolesResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[87]
+	mi := &file_identity_v1_identity_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4585,7 +4674,7 @@ func (x *ListRolesResponse) String() string {
 func (*ListRolesResponse) ProtoMessage() {}
 
 func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[87]
+	mi := &file_identity_v1_identity_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4598,7 +4687,7 @@ func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolesResponse.ProtoReflect.Descriptor instead.
 func (*ListRolesResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{87}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ListRolesResponse) GetRoles() []*Role {
@@ -4641,7 +4730,7 @@ type Permission struct {
 
 func (x *Permission) Reset() {
 	*x = Permission{}
-	mi := &file_identity_v1_identity_proto_msgTypes[88]
+	mi := &file_identity_v1_identity_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4653,7 +4742,7 @@ func (x *Permission) String() string {
 func (*Permission) ProtoMessage() {}
 
 func (x *Permission) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[88]
+	mi := &file_identity_v1_identity_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4666,7 +4755,7 @@ func (x *Permission) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Permission.ProtoReflect.Descriptor instead.
 func (*Permission) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{88}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *Permission) GetName() string {
@@ -4725,7 +4814,7 @@ type ListPermissionsRequest struct {
 
 func (x *ListPermissionsRequest) Reset() {
 	*x = ListPermissionsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[89]
+	mi := &file_identity_v1_identity_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4737,7 +4826,7 @@ func (x *ListPermissionsRequest) String() string {
 func (*ListPermissionsRequest) ProtoMessage() {}
 
 func (x *ListPermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[89]
+	mi := &file_identity_v1_identity_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4750,7 +4839,7 @@ func (x *ListPermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPermissionsRequest.ProtoReflect.Descriptor instead.
 func (*ListPermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{89}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ListPermissionsRequest) GetQuery() string {
@@ -4787,7 +4876,7 @@ type ListPermissionsResponse struct {
 
 func (x *ListPermissionsResponse) Reset() {
 	*x = ListPermissionsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[90]
+	mi := &file_identity_v1_identity_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4799,7 +4888,7 @@ func (x *ListPermissionsResponse) String() string {
 func (*ListPermissionsResponse) ProtoMessage() {}
 
 func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[90]
+	mi := &file_identity_v1_identity_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4812,7 +4901,7 @@ func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPermissionsResponse.ProtoReflect.Descriptor instead.
 func (*ListPermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{90}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ListPermissionsResponse) GetPermissions() []*Permission {
@@ -4849,7 +4938,7 @@ type PermissionDeclaration struct {
 
 func (x *PermissionDeclaration) Reset() {
 	*x = PermissionDeclaration{}
-	mi := &file_identity_v1_identity_proto_msgTypes[91]
+	mi := &file_identity_v1_identity_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4861,7 +4950,7 @@ func (x *PermissionDeclaration) String() string {
 func (*PermissionDeclaration) ProtoMessage() {}
 
 func (x *PermissionDeclaration) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[91]
+	mi := &file_identity_v1_identity_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4874,7 +4963,7 @@ func (x *PermissionDeclaration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PermissionDeclaration.ProtoReflect.Descriptor instead.
 func (*PermissionDeclaration) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{91}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *PermissionDeclaration) GetName() string {
@@ -4909,7 +4998,7 @@ type RegisterPermissionsRequest struct {
 
 func (x *RegisterPermissionsRequest) Reset() {
 	*x = RegisterPermissionsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[92]
+	mi := &file_identity_v1_identity_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4921,7 +5010,7 @@ func (x *RegisterPermissionsRequest) String() string {
 func (*RegisterPermissionsRequest) ProtoMessage() {}
 
 func (x *RegisterPermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[92]
+	mi := &file_identity_v1_identity_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4934,7 +5023,7 @@ func (x *RegisterPermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterPermissionsRequest.ProtoReflect.Descriptor instead.
 func (*RegisterPermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{92}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *RegisterPermissionsRequest) GetService() string {
@@ -4964,7 +5053,7 @@ type RegisterPermissionsResponse struct {
 
 func (x *RegisterPermissionsResponse) Reset() {
 	*x = RegisterPermissionsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[93]
+	mi := &file_identity_v1_identity_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4976,7 +5065,7 @@ func (x *RegisterPermissionsResponse) String() string {
 func (*RegisterPermissionsResponse) ProtoMessage() {}
 
 func (x *RegisterPermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[93]
+	mi := &file_identity_v1_identity_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4989,7 +5078,7 @@ func (x *RegisterPermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterPermissionsResponse.ProtoReflect.Descriptor instead.
 func (*RegisterPermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{93}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *RegisterPermissionsResponse) GetInserted() int32 {
@@ -5039,7 +5128,7 @@ type AssignRoleRequest struct {
 
 func (x *AssignRoleRequest) Reset() {
 	*x = AssignRoleRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[94]
+	mi := &file_identity_v1_identity_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5051,7 +5140,7 @@ func (x *AssignRoleRequest) String() string {
 func (*AssignRoleRequest) ProtoMessage() {}
 
 func (x *AssignRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[94]
+	mi := &file_identity_v1_identity_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5064,7 +5153,7 @@ func (x *AssignRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignRoleRequest.ProtoReflect.Descriptor instead.
 func (*AssignRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{94}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *AssignRoleRequest) GetUserId() string {
@@ -5096,7 +5185,7 @@ type AssignRoleResponse struct {
 
 func (x *AssignRoleResponse) Reset() {
 	*x = AssignRoleResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[95]
+	mi := &file_identity_v1_identity_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5108,7 +5197,7 @@ func (x *AssignRoleResponse) String() string {
 func (*AssignRoleResponse) ProtoMessage() {}
 
 func (x *AssignRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[95]
+	mi := &file_identity_v1_identity_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5121,7 +5210,7 @@ func (x *AssignRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignRoleResponse.ProtoReflect.Descriptor instead.
 func (*AssignRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{95}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{97}
 }
 
 type RevokeRoleRequest struct {
@@ -5135,7 +5224,7 @@ type RevokeRoleRequest struct {
 
 func (x *RevokeRoleRequest) Reset() {
 	*x = RevokeRoleRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[96]
+	mi := &file_identity_v1_identity_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5147,7 +5236,7 @@ func (x *RevokeRoleRequest) String() string {
 func (*RevokeRoleRequest) ProtoMessage() {}
 
 func (x *RevokeRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[96]
+	mi := &file_identity_v1_identity_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5160,7 +5249,7 @@ func (x *RevokeRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeRoleRequest.ProtoReflect.Descriptor instead.
 func (*RevokeRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{96}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *RevokeRoleRequest) GetUserId() string {
@@ -5192,7 +5281,7 @@ type RevokeRoleResponse struct {
 
 func (x *RevokeRoleResponse) Reset() {
 	*x = RevokeRoleResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[97]
+	mi := &file_identity_v1_identity_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5204,7 +5293,7 @@ func (x *RevokeRoleResponse) String() string {
 func (*RevokeRoleResponse) ProtoMessage() {}
 
 func (x *RevokeRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[97]
+	mi := &file_identity_v1_identity_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5217,7 +5306,7 @@ func (x *RevokeRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeRoleResponse.ProtoReflect.Descriptor instead.
 func (*RevokeRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{97}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{99}
 }
 
 type Client struct {
@@ -5241,7 +5330,7 @@ type Client struct {
 
 func (x *Client) Reset() {
 	*x = Client{}
-	mi := &file_identity_v1_identity_proto_msgTypes[98]
+	mi := &file_identity_v1_identity_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5253,7 +5342,7 @@ func (x *Client) String() string {
 func (*Client) ProtoMessage() {}
 
 func (x *Client) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[98]
+	mi := &file_identity_v1_identity_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5266,7 +5355,7 @@ func (x *Client) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Client.ProtoReflect.Descriptor instead.
 func (*Client) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{98}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *Client) GetClientId() string {
@@ -5355,7 +5444,7 @@ type CreateClientRequest struct {
 
 func (x *CreateClientRequest) Reset() {
 	*x = CreateClientRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[99]
+	mi := &file_identity_v1_identity_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5367,7 +5456,7 @@ func (x *CreateClientRequest) String() string {
 func (*CreateClientRequest) ProtoMessage() {}
 
 func (x *CreateClientRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[99]
+	mi := &file_identity_v1_identity_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5380,7 +5469,7 @@ func (x *CreateClientRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateClientRequest.ProtoReflect.Descriptor instead.
 func (*CreateClientRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{99}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *CreateClientRequest) GetClient() *Client {
@@ -5401,7 +5490,7 @@ type CreateClientResponse struct {
 
 func (x *CreateClientResponse) Reset() {
 	*x = CreateClientResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[100]
+	mi := &file_identity_v1_identity_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5413,7 +5502,7 @@ func (x *CreateClientResponse) String() string {
 func (*CreateClientResponse) ProtoMessage() {}
 
 func (x *CreateClientResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[100]
+	mi := &file_identity_v1_identity_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5426,7 +5515,7 @@ func (x *CreateClientResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateClientResponse.ProtoReflect.Descriptor instead.
 func (*CreateClientResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{100}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *CreateClientResponse) GetClient() *Client {
@@ -5452,7 +5541,7 @@ type RotateClientSecretRequest struct {
 
 func (x *RotateClientSecretRequest) Reset() {
 	*x = RotateClientSecretRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[101]
+	mi := &file_identity_v1_identity_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5464,7 +5553,7 @@ func (x *RotateClientSecretRequest) String() string {
 func (*RotateClientSecretRequest) ProtoMessage() {}
 
 func (x *RotateClientSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[101]
+	mi := &file_identity_v1_identity_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5477,7 +5566,7 @@ func (x *RotateClientSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RotateClientSecretRequest.ProtoReflect.Descriptor instead.
 func (*RotateClientSecretRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{101}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *RotateClientSecretRequest) GetClientId() string {
@@ -5497,7 +5586,7 @@ type RotateClientSecretResponse struct {
 
 func (x *RotateClientSecretResponse) Reset() {
 	*x = RotateClientSecretResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[102]
+	mi := &file_identity_v1_identity_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5509,7 +5598,7 @@ func (x *RotateClientSecretResponse) String() string {
 func (*RotateClientSecretResponse) ProtoMessage() {}
 
 func (x *RotateClientSecretResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[102]
+	mi := &file_identity_v1_identity_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5522,7 +5611,7 @@ func (x *RotateClientSecretResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RotateClientSecretResponse.ProtoReflect.Descriptor instead.
 func (*RotateClientSecretResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{102}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *RotateClientSecretResponse) GetClientSecret() string {
@@ -5550,7 +5639,7 @@ type UpdateClientRequest struct {
 
 func (x *UpdateClientRequest) Reset() {
 	*x = UpdateClientRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[103]
+	mi := &file_identity_v1_identity_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5562,7 +5651,7 @@ func (x *UpdateClientRequest) String() string {
 func (*UpdateClientRequest) ProtoMessage() {}
 
 func (x *UpdateClientRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[103]
+	mi := &file_identity_v1_identity_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5575,7 +5664,7 @@ func (x *UpdateClientRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateClientRequest.ProtoReflect.Descriptor instead.
 func (*UpdateClientRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{103}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *UpdateClientRequest) GetClientId() string {
@@ -5650,7 +5739,7 @@ type UpdateClientResponse struct {
 
 func (x *UpdateClientResponse) Reset() {
 	*x = UpdateClientResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[104]
+	mi := &file_identity_v1_identity_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5662,7 +5751,7 @@ func (x *UpdateClientResponse) String() string {
 func (*UpdateClientResponse) ProtoMessage() {}
 
 func (x *UpdateClientResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[104]
+	mi := &file_identity_v1_identity_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5675,7 +5764,7 @@ func (x *UpdateClientResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateClientResponse.ProtoReflect.Descriptor instead.
 func (*UpdateClientResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{104}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *UpdateClientResponse) GetClient() *Client {
@@ -5695,7 +5784,7 @@ type SetClientDisabledRequest struct {
 
 func (x *SetClientDisabledRequest) Reset() {
 	*x = SetClientDisabledRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[105]
+	mi := &file_identity_v1_identity_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5707,7 +5796,7 @@ func (x *SetClientDisabledRequest) String() string {
 func (*SetClientDisabledRequest) ProtoMessage() {}
 
 func (x *SetClientDisabledRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[105]
+	mi := &file_identity_v1_identity_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5720,7 +5809,7 @@ func (x *SetClientDisabledRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetClientDisabledRequest.ProtoReflect.Descriptor instead.
 func (*SetClientDisabledRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{105}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *SetClientDisabledRequest) GetClientId() string {
@@ -5746,7 +5835,7 @@ type SetClientDisabledResponse struct {
 
 func (x *SetClientDisabledResponse) Reset() {
 	*x = SetClientDisabledResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[106]
+	mi := &file_identity_v1_identity_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5758,7 +5847,7 @@ func (x *SetClientDisabledResponse) String() string {
 func (*SetClientDisabledResponse) ProtoMessage() {}
 
 func (x *SetClientDisabledResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[106]
+	mi := &file_identity_v1_identity_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5771,7 +5860,7 @@ func (x *SetClientDisabledResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetClientDisabledResponse.ProtoReflect.Descriptor instead.
 func (*SetClientDisabledResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{106}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *SetClientDisabledResponse) GetClient() *Client {
@@ -5792,7 +5881,7 @@ type DeleteClientRequest struct {
 
 func (x *DeleteClientRequest) Reset() {
 	*x = DeleteClientRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[107]
+	mi := &file_identity_v1_identity_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5804,7 +5893,7 @@ func (x *DeleteClientRequest) String() string {
 func (*DeleteClientRequest) ProtoMessage() {}
 
 func (x *DeleteClientRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[107]
+	mi := &file_identity_v1_identity_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5817,7 +5906,7 @@ func (x *DeleteClientRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteClientRequest.ProtoReflect.Descriptor instead.
 func (*DeleteClientRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{107}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *DeleteClientRequest) GetClientId() string {
@@ -5835,7 +5924,7 @@ type DeleteClientResponse struct {
 
 func (x *DeleteClientResponse) Reset() {
 	*x = DeleteClientResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[108]
+	mi := &file_identity_v1_identity_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5847,7 +5936,7 @@ func (x *DeleteClientResponse) String() string {
 func (*DeleteClientResponse) ProtoMessage() {}
 
 func (x *DeleteClientResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[108]
+	mi := &file_identity_v1_identity_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5860,7 +5949,7 @@ func (x *DeleteClientResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteClientResponse.ProtoReflect.Descriptor instead.
 func (*DeleteClientResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{108}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{110}
 }
 
 type ListClientsRequest struct {
@@ -5880,7 +5969,7 @@ type ListClientsRequest struct {
 
 func (x *ListClientsRequest) Reset() {
 	*x = ListClientsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[109]
+	mi := &file_identity_v1_identity_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5892,7 +5981,7 @@ func (x *ListClientsRequest) String() string {
 func (*ListClientsRequest) ProtoMessage() {}
 
 func (x *ListClientsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[109]
+	mi := &file_identity_v1_identity_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5905,7 +5994,7 @@ func (x *ListClientsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListClientsRequest.ProtoReflect.Descriptor instead.
 func (*ListClientsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{109}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ListClientsRequest) GetQuery() string {
@@ -5947,7 +6036,7 @@ type ListClientsResponse struct {
 
 func (x *ListClientsResponse) Reset() {
 	*x = ListClientsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[110]
+	mi := &file_identity_v1_identity_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5959,7 +6048,7 @@ func (x *ListClientsResponse) String() string {
 func (*ListClientsResponse) ProtoMessage() {}
 
 func (x *ListClientsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[110]
+	mi := &file_identity_v1_identity_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5972,7 +6061,7 @@ func (x *ListClientsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListClientsResponse.ProtoReflect.Descriptor instead.
 func (*ListClientsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{110}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *ListClientsResponse) GetClients() []*Client {
@@ -6003,7 +6092,7 @@ type ExchangePolicy struct {
 
 func (x *ExchangePolicy) Reset() {
 	*x = ExchangePolicy{}
-	mi := &file_identity_v1_identity_proto_msgTypes[111]
+	mi := &file_identity_v1_identity_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6015,7 +6104,7 @@ func (x *ExchangePolicy) String() string {
 func (*ExchangePolicy) ProtoMessage() {}
 
 func (x *ExchangePolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[111]
+	mi := &file_identity_v1_identity_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6028,7 +6117,7 @@ func (x *ExchangePolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExchangePolicy.ProtoReflect.Descriptor instead.
 func (*ExchangePolicy) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{111}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ExchangePolicy) GetClientId() string {
@@ -6070,7 +6159,7 @@ type SetExchangePolicyRequest struct {
 
 func (x *SetExchangePolicyRequest) Reset() {
 	*x = SetExchangePolicyRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[112]
+	mi := &file_identity_v1_identity_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6082,7 +6171,7 @@ func (x *SetExchangePolicyRequest) String() string {
 func (*SetExchangePolicyRequest) ProtoMessage() {}
 
 func (x *SetExchangePolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[112]
+	mi := &file_identity_v1_identity_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6095,7 +6184,7 @@ func (x *SetExchangePolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetExchangePolicyRequest.ProtoReflect.Descriptor instead.
 func (*SetExchangePolicyRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{112}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *SetExchangePolicyRequest) GetPolicy() *ExchangePolicy {
@@ -6120,7 +6209,7 @@ type SetExchangePolicyResponse struct {
 
 func (x *SetExchangePolicyResponse) Reset() {
 	*x = SetExchangePolicyResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[113]
+	mi := &file_identity_v1_identity_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6132,7 +6221,7 @@ func (x *SetExchangePolicyResponse) String() string {
 func (*SetExchangePolicyResponse) ProtoMessage() {}
 
 func (x *SetExchangePolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[113]
+	mi := &file_identity_v1_identity_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6145,7 +6234,7 @@ func (x *SetExchangePolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetExchangePolicyResponse.ProtoReflect.Descriptor instead.
 func (*SetExchangePolicyResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{113}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{115}
 }
 
 type ListExchangePoliciesRequest struct {
@@ -6166,7 +6255,7 @@ type ListExchangePoliciesRequest struct {
 
 func (x *ListExchangePoliciesRequest) Reset() {
 	*x = ListExchangePoliciesRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[114]
+	mi := &file_identity_v1_identity_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6178,7 +6267,7 @@ func (x *ListExchangePoliciesRequest) String() string {
 func (*ListExchangePoliciesRequest) ProtoMessage() {}
 
 func (x *ListExchangePoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[114]
+	mi := &file_identity_v1_identity_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6191,7 +6280,7 @@ func (x *ListExchangePoliciesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExchangePoliciesRequest.ProtoReflect.Descriptor instead.
 func (*ListExchangePoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{114}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *ListExchangePoliciesRequest) GetClientId() string {
@@ -6240,7 +6329,7 @@ type ListExchangePoliciesResponse struct {
 
 func (x *ListExchangePoliciesResponse) Reset() {
 	*x = ListExchangePoliciesResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[115]
+	mi := &file_identity_v1_identity_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6252,7 +6341,7 @@ func (x *ListExchangePoliciesResponse) String() string {
 func (*ListExchangePoliciesResponse) ProtoMessage() {}
 
 func (x *ListExchangePoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[115]
+	mi := &file_identity_v1_identity_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6265,7 +6354,7 @@ func (x *ListExchangePoliciesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExchangePoliciesResponse.ProtoReflect.Descriptor instead.
 func (*ListExchangePoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{115}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *ListExchangePoliciesResponse) GetPolicies() []*ExchangePolicy {
@@ -6291,7 +6380,7 @@ type GetUserMFARequest struct {
 
 func (x *GetUserMFARequest) Reset() {
 	*x = GetUserMFARequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[116]
+	mi := &file_identity_v1_identity_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6303,7 +6392,7 @@ func (x *GetUserMFARequest) String() string {
 func (*GetUserMFARequest) ProtoMessage() {}
 
 func (x *GetUserMFARequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[116]
+	mi := &file_identity_v1_identity_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6316,7 +6405,7 @@ func (x *GetUserMFARequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserMFARequest.ProtoReflect.Descriptor instead.
 func (*GetUserMFARequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{116}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *GetUserMFARequest) GetUserId() string {
@@ -6341,7 +6430,7 @@ type GetUserMFAResponse struct {
 
 func (x *GetUserMFAResponse) Reset() {
 	*x = GetUserMFAResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[117]
+	mi := &file_identity_v1_identity_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6353,7 +6442,7 @@ func (x *GetUserMFAResponse) String() string {
 func (*GetUserMFAResponse) ProtoMessage() {}
 
 func (x *GetUserMFAResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[117]
+	mi := &file_identity_v1_identity_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6366,7 +6455,7 @@ func (x *GetUserMFAResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserMFAResponse.ProtoReflect.Descriptor instead.
 func (*GetUserMFAResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{117}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *GetUserMFAResponse) GetEnabled() bool {
@@ -6415,7 +6504,7 @@ type SetUserMFARequest struct {
 
 func (x *SetUserMFARequest) Reset() {
 	*x = SetUserMFARequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[118]
+	mi := &file_identity_v1_identity_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6427,7 +6516,7 @@ func (x *SetUserMFARequest) String() string {
 func (*SetUserMFARequest) ProtoMessage() {}
 
 func (x *SetUserMFARequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[118]
+	mi := &file_identity_v1_identity_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6440,7 +6529,7 @@ func (x *SetUserMFARequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUserMFARequest.ProtoReflect.Descriptor instead.
 func (*SetUserMFARequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{118}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *SetUserMFARequest) GetUserId() string {
@@ -6465,7 +6554,7 @@ type SetUserMFAResponse struct {
 
 func (x *SetUserMFAResponse) Reset() {
 	*x = SetUserMFAResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[119]
+	mi := &file_identity_v1_identity_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6477,7 +6566,7 @@ func (x *SetUserMFAResponse) String() string {
 func (*SetUserMFAResponse) ProtoMessage() {}
 
 func (x *SetUserMFAResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[119]
+	mi := &file_identity_v1_identity_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6490,7 +6579,7 @@ func (x *SetUserMFAResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUserMFAResponse.ProtoReflect.Descriptor instead.
 func (*SetUserMFAResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{119}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{121}
 }
 
 type EnforceUserMFARequest struct {
@@ -6503,7 +6592,7 @@ type EnforceUserMFARequest struct {
 
 func (x *EnforceUserMFARequest) Reset() {
 	*x = EnforceUserMFARequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[120]
+	mi := &file_identity_v1_identity_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6515,7 +6604,7 @@ func (x *EnforceUserMFARequest) String() string {
 func (*EnforceUserMFARequest) ProtoMessage() {}
 
 func (x *EnforceUserMFARequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[120]
+	mi := &file_identity_v1_identity_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6528,7 +6617,7 @@ func (x *EnforceUserMFARequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnforceUserMFARequest.ProtoReflect.Descriptor instead.
 func (*EnforceUserMFARequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{120}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *EnforceUserMFARequest) GetUserId() string {
@@ -6553,7 +6642,7 @@ type EnforceUserMFAResponse struct {
 
 func (x *EnforceUserMFAResponse) Reset() {
 	*x = EnforceUserMFAResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[121]
+	mi := &file_identity_v1_identity_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6565,7 +6654,7 @@ func (x *EnforceUserMFAResponse) String() string {
 func (*EnforceUserMFAResponse) ProtoMessage() {}
 
 func (x *EnforceUserMFAResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[121]
+	mi := &file_identity_v1_identity_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6578,7 +6667,7 @@ func (x *EnforceUserMFAResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnforceUserMFAResponse.ProtoReflect.Descriptor instead.
 func (*EnforceUserMFAResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{121}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{123}
 }
 
 type ResetUserMFARequest struct {
@@ -6590,7 +6679,7 @@ type ResetUserMFARequest struct {
 
 func (x *ResetUserMFARequest) Reset() {
 	*x = ResetUserMFARequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[122]
+	mi := &file_identity_v1_identity_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6602,7 +6691,7 @@ func (x *ResetUserMFARequest) String() string {
 func (*ResetUserMFARequest) ProtoMessage() {}
 
 func (x *ResetUserMFARequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[122]
+	mi := &file_identity_v1_identity_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6615,7 +6704,7 @@ func (x *ResetUserMFARequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetUserMFARequest.ProtoReflect.Descriptor instead.
 func (*ResetUserMFARequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{122}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *ResetUserMFARequest) GetUserId() string {
@@ -6633,7 +6722,7 @@ type ResetUserMFAResponse struct {
 
 func (x *ResetUserMFAResponse) Reset() {
 	*x = ResetUserMFAResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[123]
+	mi := &file_identity_v1_identity_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6645,7 +6734,7 @@ func (x *ResetUserMFAResponse) String() string {
 func (*ResetUserMFAResponse) ProtoMessage() {}
 
 func (x *ResetUserMFAResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[123]
+	mi := &file_identity_v1_identity_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6658,7 +6747,7 @@ func (x *ResetUserMFAResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetUserMFAResponse.ProtoReflect.Descriptor instead.
 func (*ResetUserMFAResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{123}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{125}
 }
 
 type GetUIStyleRequest struct {
@@ -6669,7 +6758,7 @@ type GetUIStyleRequest struct {
 
 func (x *GetUIStyleRequest) Reset() {
 	*x = GetUIStyleRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[124]
+	mi := &file_identity_v1_identity_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6681,7 +6770,7 @@ func (x *GetUIStyleRequest) String() string {
 func (*GetUIStyleRequest) ProtoMessage() {}
 
 func (x *GetUIStyleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[124]
+	mi := &file_identity_v1_identity_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6694,7 +6783,7 @@ func (x *GetUIStyleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUIStyleRequest.ProtoReflect.Descriptor instead.
 func (*GetUIStyleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{124}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{126}
 }
 
 type GetUIStyleResponse struct {
@@ -6709,7 +6798,7 @@ type GetUIStyleResponse struct {
 
 func (x *GetUIStyleResponse) Reset() {
 	*x = GetUIStyleResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[125]
+	mi := &file_identity_v1_identity_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6721,7 +6810,7 @@ func (x *GetUIStyleResponse) String() string {
 func (*GetUIStyleResponse) ProtoMessage() {}
 
 func (x *GetUIStyleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[125]
+	mi := &file_identity_v1_identity_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6734,7 +6823,7 @@ func (x *GetUIStyleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUIStyleResponse.ProtoReflect.Descriptor instead.
 func (*GetUIStyleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{125}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *GetUIStyleResponse) GetUiStyle() string {
@@ -6762,7 +6851,7 @@ type SetUIStyleRequest struct {
 
 func (x *SetUIStyleRequest) Reset() {
 	*x = SetUIStyleRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[126]
+	mi := &file_identity_v1_identity_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6774,7 +6863,7 @@ func (x *SetUIStyleRequest) String() string {
 func (*SetUIStyleRequest) ProtoMessage() {}
 
 func (x *SetUIStyleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[126]
+	mi := &file_identity_v1_identity_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6787,7 +6876,7 @@ func (x *SetUIStyleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUIStyleRequest.ProtoReflect.Descriptor instead.
 func (*SetUIStyleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{126}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *SetUIStyleRequest) GetUiStyle() string {
@@ -6814,7 +6903,7 @@ type SetUIStyleResponse struct {
 
 func (x *SetUIStyleResponse) Reset() {
 	*x = SetUIStyleResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[127]
+	mi := &file_identity_v1_identity_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6826,7 +6915,7 @@ func (x *SetUIStyleResponse) String() string {
 func (*SetUIStyleResponse) ProtoMessage() {}
 
 func (x *SetUIStyleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[127]
+	mi := &file_identity_v1_identity_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6839,7 +6928,7 @@ func (x *SetUIStyleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUIStyleResponse.ProtoReflect.Descriptor instead.
 func (*SetUIStyleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{127}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *SetUIStyleResponse) GetUiStyle() string {
@@ -6864,7 +6953,7 @@ type GetRegistrationSettingsRequest struct {
 
 func (x *GetRegistrationSettingsRequest) Reset() {
 	*x = GetRegistrationSettingsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[128]
+	mi := &file_identity_v1_identity_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6876,7 +6965,7 @@ func (x *GetRegistrationSettingsRequest) String() string {
 func (*GetRegistrationSettingsRequest) ProtoMessage() {}
 
 func (x *GetRegistrationSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[128]
+	mi := &file_identity_v1_identity_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6889,7 +6978,7 @@ func (x *GetRegistrationSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRegistrationSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetRegistrationSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{128}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{130}
 }
 
 type GetRegistrationSettingsResponse struct {
@@ -6904,7 +6993,7 @@ type GetRegistrationSettingsResponse struct {
 
 func (x *GetRegistrationSettingsResponse) Reset() {
 	*x = GetRegistrationSettingsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[129]
+	mi := &file_identity_v1_identity_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6916,7 +7005,7 @@ func (x *GetRegistrationSettingsResponse) String() string {
 func (*GetRegistrationSettingsResponse) ProtoMessage() {}
 
 func (x *GetRegistrationSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[129]
+	mi := &file_identity_v1_identity_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6929,7 +7018,7 @@ func (x *GetRegistrationSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRegistrationSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetRegistrationSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{129}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *GetRegistrationSettingsResponse) GetRequiresApproval() bool {
@@ -6955,7 +7044,7 @@ type SetRegistrationSettingsRequest struct {
 
 func (x *SetRegistrationSettingsRequest) Reset() {
 	*x = SetRegistrationSettingsRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[130]
+	mi := &file_identity_v1_identity_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6967,7 +7056,7 @@ func (x *SetRegistrationSettingsRequest) String() string {
 func (*SetRegistrationSettingsRequest) ProtoMessage() {}
 
 func (x *SetRegistrationSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[130]
+	mi := &file_identity_v1_identity_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6980,7 +7069,7 @@ func (x *SetRegistrationSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRegistrationSettingsRequest.ProtoReflect.Descriptor instead.
 func (*SetRegistrationSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{130}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *SetRegistrationSettingsRequest) GetRequiresApproval() bool {
@@ -7000,7 +7089,7 @@ type SetRegistrationSettingsResponse struct {
 
 func (x *SetRegistrationSettingsResponse) Reset() {
 	*x = SetRegistrationSettingsResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[131]
+	mi := &file_identity_v1_identity_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7012,7 +7101,7 @@ func (x *SetRegistrationSettingsResponse) String() string {
 func (*SetRegistrationSettingsResponse) ProtoMessage() {}
 
 func (x *SetRegistrationSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[131]
+	mi := &file_identity_v1_identity_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7025,7 +7114,7 @@ func (x *SetRegistrationSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRegistrationSettingsResponse.ProtoReflect.Descriptor instead.
 func (*SetRegistrationSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{131}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *SetRegistrationSettingsResponse) GetRequiresApproval() bool {
@@ -7051,7 +7140,7 @@ type GetUsersRequest struct {
 
 func (x *GetUsersRequest) Reset() {
 	*x = GetUsersRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[132]
+	mi := &file_identity_v1_identity_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7063,7 +7152,7 @@ func (x *GetUsersRequest) String() string {
 func (*GetUsersRequest) ProtoMessage() {}
 
 func (x *GetUsersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[132]
+	mi := &file_identity_v1_identity_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7076,7 +7165,7 @@ func (x *GetUsersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUsersRequest.ProtoReflect.Descriptor instead.
 func (*GetUsersRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{132}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *GetUsersRequest) GetIds() []string {
@@ -7095,7 +7184,7 @@ type GetUsersResponse struct {
 
 func (x *GetUsersResponse) Reset() {
 	*x = GetUsersResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[133]
+	mi := &file_identity_v1_identity_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7107,7 +7196,7 @@ func (x *GetUsersResponse) String() string {
 func (*GetUsersResponse) ProtoMessage() {}
 
 func (x *GetUsersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[133]
+	mi := &file_identity_v1_identity_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7120,7 +7209,7 @@ func (x *GetUsersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUsersResponse.ProtoReflect.Descriptor instead.
 func (*GetUsersResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{133}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *GetUsersResponse) GetUsers() []*User {
@@ -7144,7 +7233,7 @@ type ListDeletedUsersRequest struct {
 
 func (x *ListDeletedUsersRequest) Reset() {
 	*x = ListDeletedUsersRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[134]
+	mi := &file_identity_v1_identity_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7156,7 +7245,7 @@ func (x *ListDeletedUsersRequest) String() string {
 func (*ListDeletedUsersRequest) ProtoMessage() {}
 
 func (x *ListDeletedUsersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[134]
+	mi := &file_identity_v1_identity_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7169,7 +7258,7 @@ func (x *ListDeletedUsersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeletedUsersRequest.ProtoReflect.Descriptor instead.
 func (*ListDeletedUsersRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{134}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *ListDeletedUsersRequest) GetService() string {
@@ -7203,7 +7292,7 @@ type DeletedUser struct {
 
 func (x *DeletedUser) Reset() {
 	*x = DeletedUser{}
-	mi := &file_identity_v1_identity_proto_msgTypes[135]
+	mi := &file_identity_v1_identity_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7215,7 +7304,7 @@ func (x *DeletedUser) String() string {
 func (*DeletedUser) ProtoMessage() {}
 
 func (x *DeletedUser) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[135]
+	mi := &file_identity_v1_identity_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7228,7 +7317,7 @@ func (x *DeletedUser) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletedUser.ProtoReflect.Descriptor instead.
 func (*DeletedUser) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{135}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *DeletedUser) GetUserId() string {
@@ -7254,7 +7343,7 @@ type ListDeletedUsersResponse struct {
 
 func (x *ListDeletedUsersResponse) Reset() {
 	*x = ListDeletedUsersResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[136]
+	mi := &file_identity_v1_identity_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7266,7 +7355,7 @@ func (x *ListDeletedUsersResponse) String() string {
 func (*ListDeletedUsersResponse) ProtoMessage() {}
 
 func (x *ListDeletedUsersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[136]
+	mi := &file_identity_v1_identity_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7279,7 +7368,7 @@ func (x *ListDeletedUsersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeletedUsersResponse.ProtoReflect.Descriptor instead.
 func (*ListDeletedUsersResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{136}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *ListDeletedUsersResponse) GetUsers() []*DeletedUser {
@@ -7301,7 +7390,7 @@ type MarkUserPurgedRequest struct {
 
 func (x *MarkUserPurgedRequest) Reset() {
 	*x = MarkUserPurgedRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[137]
+	mi := &file_identity_v1_identity_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7313,7 +7402,7 @@ func (x *MarkUserPurgedRequest) String() string {
 func (*MarkUserPurgedRequest) ProtoMessage() {}
 
 func (x *MarkUserPurgedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[137]
+	mi := &file_identity_v1_identity_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7326,7 +7415,7 @@ func (x *MarkUserPurgedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkUserPurgedRequest.ProtoReflect.Descriptor instead.
 func (*MarkUserPurgedRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{137}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *MarkUserPurgedRequest) GetUserId() string {
@@ -7358,7 +7447,7 @@ type MarkUserPurgedResponse struct {
 
 func (x *MarkUserPurgedResponse) Reset() {
 	*x = MarkUserPurgedResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[138]
+	mi := &file_identity_v1_identity_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7370,7 +7459,7 @@ func (x *MarkUserPurgedResponse) String() string {
 func (*MarkUserPurgedResponse) ProtoMessage() {}
 
 func (x *MarkUserPurgedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[138]
+	mi := &file_identity_v1_identity_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7383,7 +7472,7 @@ func (x *MarkUserPurgedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkUserPurgedResponse.ProtoReflect.Descriptor instead.
 func (*MarkUserPurgedResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{138}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{140}
 }
 
 type FinishUserDeleteRequest struct {
@@ -7395,7 +7484,7 @@ type FinishUserDeleteRequest struct {
 
 func (x *FinishUserDeleteRequest) Reset() {
 	*x = FinishUserDeleteRequest{}
-	mi := &file_identity_v1_identity_proto_msgTypes[139]
+	mi := &file_identity_v1_identity_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7407,7 +7496,7 @@ func (x *FinishUserDeleteRequest) String() string {
 func (*FinishUserDeleteRequest) ProtoMessage() {}
 
 func (x *FinishUserDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[139]
+	mi := &file_identity_v1_identity_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7420,7 +7509,7 @@ func (x *FinishUserDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinishUserDeleteRequest.ProtoReflect.Descriptor instead.
 func (*FinishUserDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{139}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *FinishUserDeleteRequest) GetUserId() string {
@@ -7439,7 +7528,7 @@ type FinishUserDeleteResponse struct {
 
 func (x *FinishUserDeleteResponse) Reset() {
 	*x = FinishUserDeleteResponse{}
-	mi := &file_identity_v1_identity_proto_msgTypes[140]
+	mi := &file_identity_v1_identity_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7451,7 +7540,7 @@ func (x *FinishUserDeleteResponse) String() string {
 func (*FinishUserDeleteResponse) ProtoMessage() {}
 
 func (x *FinishUserDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_identity_proto_msgTypes[140]
+	mi := &file_identity_v1_identity_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7464,7 +7553,7 @@ func (x *FinishUserDeleteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinishUserDeleteResponse.ProtoReflect.Descriptor instead.
 func (*FinishUserDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_identity_proto_rawDescGZIP(), []int{140}
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *FinishUserDeleteResponse) GetDeleted() bool {
@@ -7636,7 +7725,13 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\x05image\x18\n" +
 	" \x01(\fR\x05image\x12\x1b\n" +
 	"\tmime_type\x18\x14 \x01(\tR\bmimeType\"\x15\n" +
-	"\x13SetMyAvatarResponse\"g\n" +
+	"\x13SetMyAvatarResponse\"/\n" +
+	"\x14GetUserAvatarRequest\x12\x17\n" +
+	"\auser_id\x18\n" +
+	" \x01(\tR\x06userId\"/\n" +
+	"\x15GetUserAvatarResponse\x12\x16\n" +
+	"\x06avatar\x18\n" +
+	" \x01(\tR\x06avatar\"g\n" +
 	"\x17ChangeMyPasswordRequest\x12)\n" +
 	"\x10current_password\x18\n" +
 	" \x01(\tR\x0fcurrentPassword\x12!\n" +
@@ -8043,7 +8138,7 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\x17CLIENT_TYPE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12CLIENT_TYPE_PUBLIC\x10\n" +
 	"\x12\x1c\n" +
-	"\x18CLIENT_TYPE_CONFIDENTIAL\x10\x142\xdb9\n" +
+	"\x18CLIENT_TYPE_CONFIDENTIAL\x10\x142\xbc:\n" +
 	"\x0fIdentityService\x12h\n" +
 	"\n" +
 	"Introspect\x12\x1e.identity.v1.IntrospectRequest\x1a\x1f.identity.v1.IntrospectResponse\"\x19\xd2\xf3\x18\x15R\x13identity:token:read\x12|\n" +
@@ -8074,7 +8169,8 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\fGetUserStats\x12 .identity.v1.GetUserStatsRequest\x1a!.identity.v1.GetUserStatsResponse\"\x18\xd2\xf3\x18\x14R\x12identity:user:read\x12G\n" +
 	"\x05GetMe\x12\x19.identity.v1.GetMeRequest\x1a\x1a.identity.v1.GetMeResponse\"\a\xd2\xf3\x18\x03\xf0\x01\x01\x12P\n" +
 	"\bUpdateMe\x12\x1c.identity.v1.UpdateMeRequest\x1a\x1d.identity.v1.UpdateMeResponse\"\a\xd2\xf3\x18\x03\xf0\x01\x01\x12Y\n" +
-	"\vSetMyAvatar\x12\x1f.identity.v1.SetMyAvatarRequest\x1a .identity.v1.SetMyAvatarResponse\"\a\xd2\xf3\x18\x03\xf0\x01\x01\x12h\n" +
+	"\vSetMyAvatar\x12\x1f.identity.v1.SetMyAvatarRequest\x1a .identity.v1.SetMyAvatarResponse\"\a\xd2\xf3\x18\x03\xf0\x01\x01\x12_\n" +
+	"\rGetUserAvatar\x12!.identity.v1.GetUserAvatarRequest\x1a\".identity.v1.GetUserAvatarResponse\"\a\xd2\xf3\x18\x03\xf0\x01\x01\x12h\n" +
 	"\x10ChangeMyPassword\x12$.identity.v1.ChangeMyPasswordRequest\x1a%.identity.v1.ChangeMyPasswordResponse\"\a\xd2\xf3\x18\x03\xf0\x01\x01\x12P\n" +
 	"\bGetMyMFA\x12\x1c.identity.v1.GetMyMFARequest\x1a\x1d.identity.v1.GetMyMFAResponse\"\a\xd2\xf3\x18\x03\xf0\x01\x01\x12V\n" +
 	"\n" +
@@ -8141,7 +8237,7 @@ func file_identity_v1_identity_proto_rawDescGZIP() []byte {
 }
 
 var file_identity_v1_identity_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 144)
+var file_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 146)
 var file_identity_v1_identity_proto_goTypes = []any{
 	(UserStatus)(0),                           // 0: identity.v1.UserStatus
 	(ClientType)(0),                           // 1: identity.v1.ClientType
@@ -8184,111 +8280,113 @@ var file_identity_v1_identity_proto_goTypes = []any{
 	(*UpdateMeResponse)(nil),                  // 38: identity.v1.UpdateMeResponse
 	(*SetMyAvatarRequest)(nil),                // 39: identity.v1.SetMyAvatarRequest
 	(*SetMyAvatarResponse)(nil),               // 40: identity.v1.SetMyAvatarResponse
-	(*ChangeMyPasswordRequest)(nil),           // 41: identity.v1.ChangeMyPasswordRequest
-	(*ChangeMyPasswordResponse)(nil),          // 42: identity.v1.ChangeMyPasswordResponse
-	(*GetMyMFARequest)(nil),                   // 43: identity.v1.GetMyMFARequest
-	(*GetMyMFAResponse)(nil),                  // 44: identity.v1.GetMyMFAResponse
-	(*BeginMyMFARequest)(nil),                 // 45: identity.v1.BeginMyMFARequest
-	(*BeginMyMFAResponse)(nil),                // 46: identity.v1.BeginMyMFAResponse
-	(*ConfirmMyMFARequest)(nil),               // 47: identity.v1.ConfirmMyMFARequest
-	(*ConfirmMyMFAResponse)(nil),              // 48: identity.v1.ConfirmMyMFAResponse
-	(*DisableMyMFARequest)(nil),               // 49: identity.v1.DisableMyMFARequest
-	(*DisableMyMFAResponse)(nil),              // 50: identity.v1.DisableMyMFAResponse
-	(*RegenerateMyRecoveryCodesRequest)(nil),  // 51: identity.v1.RegenerateMyRecoveryCodesRequest
-	(*RegenerateMyRecoveryCodesResponse)(nil), // 52: identity.v1.RegenerateMyRecoveryCodesResponse
-	(*Passkey)(nil),                           // 53: identity.v1.Passkey
-	(*ListMyPasskeysRequest)(nil),             // 54: identity.v1.ListMyPasskeysRequest
-	(*ListMyPasskeysResponse)(nil),            // 55: identity.v1.ListMyPasskeysResponse
-	(*BeginMyPasskeyRequest)(nil),             // 56: identity.v1.BeginMyPasskeyRequest
-	(*BeginMyPasskeyResponse)(nil),            // 57: identity.v1.BeginMyPasskeyResponse
-	(*FinishMyPasskeyRequest)(nil),            // 58: identity.v1.FinishMyPasskeyRequest
-	(*FinishMyPasskeyResponse)(nil),           // 59: identity.v1.FinishMyPasskeyResponse
-	(*RenameMyPasskeyRequest)(nil),            // 60: identity.v1.RenameMyPasskeyRequest
-	(*RenameMyPasskeyResponse)(nil),           // 61: identity.v1.RenameMyPasskeyResponse
-	(*DeleteMyPasskeyRequest)(nil),            // 62: identity.v1.DeleteMyPasskeyRequest
-	(*DeleteMyPasskeyResponse)(nil),           // 63: identity.v1.DeleteMyPasskeyResponse
-	(*Session)(nil),                           // 64: identity.v1.Session
-	(*ListMySessionsRequest)(nil),             // 65: identity.v1.ListMySessionsRequest
-	(*ListMySessionsResponse)(nil),            // 66: identity.v1.ListMySessionsResponse
-	(*RevokeMySessionRequest)(nil),            // 67: identity.v1.RevokeMySessionRequest
-	(*RevokeMySessionResponse)(nil),           // 68: identity.v1.RevokeMySessionResponse
-	(*RevokeMyOtherSessionsRequest)(nil),      // 69: identity.v1.RevokeMyOtherSessionsRequest
-	(*RevokeMyOtherSessionsResponse)(nil),     // 70: identity.v1.RevokeMyOtherSessionsResponse
-	(*ListUserSessionsRequest)(nil),           // 71: identity.v1.ListUserSessionsRequest
-	(*ListUserSessionsResponse)(nil),          // 72: identity.v1.ListUserSessionsResponse
-	(*RevokeUserSessionsRequest)(nil),         // 73: identity.v1.RevokeUserSessionsRequest
-	(*RevokeUserSessionsResponse)(nil),        // 74: identity.v1.RevokeUserSessionsResponse
-	(*GetMyUserSettingsRequest)(nil),          // 75: identity.v1.GetMyUserSettingsRequest
-	(*GetMyUserSettingsResponse)(nil),         // 76: identity.v1.GetMyUserSettingsResponse
-	(*PutMyUserSettingsRequest)(nil),          // 77: identity.v1.PutMyUserSettingsRequest
-	(*PutMyUserSettingsResponse)(nil),         // 78: identity.v1.PutMyUserSettingsResponse
-	(*Role)(nil),                              // 79: identity.v1.Role
-	(*CreateRoleRequest)(nil),                 // 80: identity.v1.CreateRoleRequest
-	(*CreateRoleResponse)(nil),                // 81: identity.v1.CreateRoleResponse
-	(*SetRolePermissionsRequest)(nil),         // 82: identity.v1.SetRolePermissionsRequest
-	(*SetRolePermissionsResponse)(nil),        // 83: identity.v1.SetRolePermissionsResponse
-	(*UpdateRoleRequest)(nil),                 // 84: identity.v1.UpdateRoleRequest
-	(*UpdateRoleResponse)(nil),                // 85: identity.v1.UpdateRoleResponse
-	(*DeleteRoleRequest)(nil),                 // 86: identity.v1.DeleteRoleRequest
-	(*DeleteRoleResponse)(nil),                // 87: identity.v1.DeleteRoleResponse
-	(*ListRolesRequest)(nil),                  // 88: identity.v1.ListRolesRequest
-	(*ListRolesResponse)(nil),                 // 89: identity.v1.ListRolesResponse
-	(*Permission)(nil),                        // 90: identity.v1.Permission
-	(*ListPermissionsRequest)(nil),            // 91: identity.v1.ListPermissionsRequest
-	(*ListPermissionsResponse)(nil),           // 92: identity.v1.ListPermissionsResponse
-	(*PermissionDeclaration)(nil),             // 93: identity.v1.PermissionDeclaration
-	(*RegisterPermissionsRequest)(nil),        // 94: identity.v1.RegisterPermissionsRequest
-	(*RegisterPermissionsResponse)(nil),       // 95: identity.v1.RegisterPermissionsResponse
-	(*AssignRoleRequest)(nil),                 // 96: identity.v1.AssignRoleRequest
-	(*AssignRoleResponse)(nil),                // 97: identity.v1.AssignRoleResponse
-	(*RevokeRoleRequest)(nil),                 // 98: identity.v1.RevokeRoleRequest
-	(*RevokeRoleResponse)(nil),                // 99: identity.v1.RevokeRoleResponse
-	(*Client)(nil),                            // 100: identity.v1.Client
-	(*CreateClientRequest)(nil),               // 101: identity.v1.CreateClientRequest
-	(*CreateClientResponse)(nil),              // 102: identity.v1.CreateClientResponse
-	(*RotateClientSecretRequest)(nil),         // 103: identity.v1.RotateClientSecretRequest
-	(*RotateClientSecretResponse)(nil),        // 104: identity.v1.RotateClientSecretResponse
-	(*UpdateClientRequest)(nil),               // 105: identity.v1.UpdateClientRequest
-	(*UpdateClientResponse)(nil),              // 106: identity.v1.UpdateClientResponse
-	(*SetClientDisabledRequest)(nil),          // 107: identity.v1.SetClientDisabledRequest
-	(*SetClientDisabledResponse)(nil),         // 108: identity.v1.SetClientDisabledResponse
-	(*DeleteClientRequest)(nil),               // 109: identity.v1.DeleteClientRequest
-	(*DeleteClientResponse)(nil),              // 110: identity.v1.DeleteClientResponse
-	(*ListClientsRequest)(nil),                // 111: identity.v1.ListClientsRequest
-	(*ListClientsResponse)(nil),               // 112: identity.v1.ListClientsResponse
-	(*ExchangePolicy)(nil),                    // 113: identity.v1.ExchangePolicy
-	(*SetExchangePolicyRequest)(nil),          // 114: identity.v1.SetExchangePolicyRequest
-	(*SetExchangePolicyResponse)(nil),         // 115: identity.v1.SetExchangePolicyResponse
-	(*ListExchangePoliciesRequest)(nil),       // 116: identity.v1.ListExchangePoliciesRequest
-	(*ListExchangePoliciesResponse)(nil),      // 117: identity.v1.ListExchangePoliciesResponse
-	(*GetUserMFARequest)(nil),                 // 118: identity.v1.GetUserMFARequest
-	(*GetUserMFAResponse)(nil),                // 119: identity.v1.GetUserMFAResponse
-	(*SetUserMFARequest)(nil),                 // 120: identity.v1.SetUserMFARequest
-	(*SetUserMFAResponse)(nil),                // 121: identity.v1.SetUserMFAResponse
-	(*EnforceUserMFARequest)(nil),             // 122: identity.v1.EnforceUserMFARequest
-	(*EnforceUserMFAResponse)(nil),            // 123: identity.v1.EnforceUserMFAResponse
-	(*ResetUserMFARequest)(nil),               // 124: identity.v1.ResetUserMFARequest
-	(*ResetUserMFAResponse)(nil),              // 125: identity.v1.ResetUserMFAResponse
-	(*GetUIStyleRequest)(nil),                 // 126: identity.v1.GetUIStyleRequest
-	(*GetUIStyleResponse)(nil),                // 127: identity.v1.GetUIStyleResponse
-	(*SetUIStyleRequest)(nil),                 // 128: identity.v1.SetUIStyleRequest
-	(*SetUIStyleResponse)(nil),                // 129: identity.v1.SetUIStyleResponse
-	(*GetRegistrationSettingsRequest)(nil),    // 130: identity.v1.GetRegistrationSettingsRequest
-	(*GetRegistrationSettingsResponse)(nil),   // 131: identity.v1.GetRegistrationSettingsResponse
-	(*SetRegistrationSettingsRequest)(nil),    // 132: identity.v1.SetRegistrationSettingsRequest
-	(*SetRegistrationSettingsResponse)(nil),   // 133: identity.v1.SetRegistrationSettingsResponse
-	(*GetUsersRequest)(nil),                   // 134: identity.v1.GetUsersRequest
-	(*GetUsersResponse)(nil),                  // 135: identity.v1.GetUsersResponse
-	(*ListDeletedUsersRequest)(nil),           // 136: identity.v1.ListDeletedUsersRequest
-	(*DeletedUser)(nil),                       // 137: identity.v1.DeletedUser
-	(*ListDeletedUsersResponse)(nil),          // 138: identity.v1.ListDeletedUsersResponse
-	(*MarkUserPurgedRequest)(nil),             // 139: identity.v1.MarkUserPurgedRequest
-	(*MarkUserPurgedResponse)(nil),            // 140: identity.v1.MarkUserPurgedResponse
-	(*FinishUserDeleteRequest)(nil),           // 141: identity.v1.FinishUserDeleteRequest
-	(*FinishUserDeleteResponse)(nil),          // 142: identity.v1.FinishUserDeleteResponse
-	nil,                                       // 143: identity.v1.GetUIStyleResponse.UiPalettesEntry
-	nil,                                       // 144: identity.v1.SetUIStyleRequest.UiPalettesEntry
-	nil,                                       // 145: identity.v1.SetUIStyleResponse.UiPalettesEntry
+	(*GetUserAvatarRequest)(nil),              // 41: identity.v1.GetUserAvatarRequest
+	(*GetUserAvatarResponse)(nil),             // 42: identity.v1.GetUserAvatarResponse
+	(*ChangeMyPasswordRequest)(nil),           // 43: identity.v1.ChangeMyPasswordRequest
+	(*ChangeMyPasswordResponse)(nil),          // 44: identity.v1.ChangeMyPasswordResponse
+	(*GetMyMFARequest)(nil),                   // 45: identity.v1.GetMyMFARequest
+	(*GetMyMFAResponse)(nil),                  // 46: identity.v1.GetMyMFAResponse
+	(*BeginMyMFARequest)(nil),                 // 47: identity.v1.BeginMyMFARequest
+	(*BeginMyMFAResponse)(nil),                // 48: identity.v1.BeginMyMFAResponse
+	(*ConfirmMyMFARequest)(nil),               // 49: identity.v1.ConfirmMyMFARequest
+	(*ConfirmMyMFAResponse)(nil),              // 50: identity.v1.ConfirmMyMFAResponse
+	(*DisableMyMFARequest)(nil),               // 51: identity.v1.DisableMyMFARequest
+	(*DisableMyMFAResponse)(nil),              // 52: identity.v1.DisableMyMFAResponse
+	(*RegenerateMyRecoveryCodesRequest)(nil),  // 53: identity.v1.RegenerateMyRecoveryCodesRequest
+	(*RegenerateMyRecoveryCodesResponse)(nil), // 54: identity.v1.RegenerateMyRecoveryCodesResponse
+	(*Passkey)(nil),                           // 55: identity.v1.Passkey
+	(*ListMyPasskeysRequest)(nil),             // 56: identity.v1.ListMyPasskeysRequest
+	(*ListMyPasskeysResponse)(nil),            // 57: identity.v1.ListMyPasskeysResponse
+	(*BeginMyPasskeyRequest)(nil),             // 58: identity.v1.BeginMyPasskeyRequest
+	(*BeginMyPasskeyResponse)(nil),            // 59: identity.v1.BeginMyPasskeyResponse
+	(*FinishMyPasskeyRequest)(nil),            // 60: identity.v1.FinishMyPasskeyRequest
+	(*FinishMyPasskeyResponse)(nil),           // 61: identity.v1.FinishMyPasskeyResponse
+	(*RenameMyPasskeyRequest)(nil),            // 62: identity.v1.RenameMyPasskeyRequest
+	(*RenameMyPasskeyResponse)(nil),           // 63: identity.v1.RenameMyPasskeyResponse
+	(*DeleteMyPasskeyRequest)(nil),            // 64: identity.v1.DeleteMyPasskeyRequest
+	(*DeleteMyPasskeyResponse)(nil),           // 65: identity.v1.DeleteMyPasskeyResponse
+	(*Session)(nil),                           // 66: identity.v1.Session
+	(*ListMySessionsRequest)(nil),             // 67: identity.v1.ListMySessionsRequest
+	(*ListMySessionsResponse)(nil),            // 68: identity.v1.ListMySessionsResponse
+	(*RevokeMySessionRequest)(nil),            // 69: identity.v1.RevokeMySessionRequest
+	(*RevokeMySessionResponse)(nil),           // 70: identity.v1.RevokeMySessionResponse
+	(*RevokeMyOtherSessionsRequest)(nil),      // 71: identity.v1.RevokeMyOtherSessionsRequest
+	(*RevokeMyOtherSessionsResponse)(nil),     // 72: identity.v1.RevokeMyOtherSessionsResponse
+	(*ListUserSessionsRequest)(nil),           // 73: identity.v1.ListUserSessionsRequest
+	(*ListUserSessionsResponse)(nil),          // 74: identity.v1.ListUserSessionsResponse
+	(*RevokeUserSessionsRequest)(nil),         // 75: identity.v1.RevokeUserSessionsRequest
+	(*RevokeUserSessionsResponse)(nil),        // 76: identity.v1.RevokeUserSessionsResponse
+	(*GetMyUserSettingsRequest)(nil),          // 77: identity.v1.GetMyUserSettingsRequest
+	(*GetMyUserSettingsResponse)(nil),         // 78: identity.v1.GetMyUserSettingsResponse
+	(*PutMyUserSettingsRequest)(nil),          // 79: identity.v1.PutMyUserSettingsRequest
+	(*PutMyUserSettingsResponse)(nil),         // 80: identity.v1.PutMyUserSettingsResponse
+	(*Role)(nil),                              // 81: identity.v1.Role
+	(*CreateRoleRequest)(nil),                 // 82: identity.v1.CreateRoleRequest
+	(*CreateRoleResponse)(nil),                // 83: identity.v1.CreateRoleResponse
+	(*SetRolePermissionsRequest)(nil),         // 84: identity.v1.SetRolePermissionsRequest
+	(*SetRolePermissionsResponse)(nil),        // 85: identity.v1.SetRolePermissionsResponse
+	(*UpdateRoleRequest)(nil),                 // 86: identity.v1.UpdateRoleRequest
+	(*UpdateRoleResponse)(nil),                // 87: identity.v1.UpdateRoleResponse
+	(*DeleteRoleRequest)(nil),                 // 88: identity.v1.DeleteRoleRequest
+	(*DeleteRoleResponse)(nil),                // 89: identity.v1.DeleteRoleResponse
+	(*ListRolesRequest)(nil),                  // 90: identity.v1.ListRolesRequest
+	(*ListRolesResponse)(nil),                 // 91: identity.v1.ListRolesResponse
+	(*Permission)(nil),                        // 92: identity.v1.Permission
+	(*ListPermissionsRequest)(nil),            // 93: identity.v1.ListPermissionsRequest
+	(*ListPermissionsResponse)(nil),           // 94: identity.v1.ListPermissionsResponse
+	(*PermissionDeclaration)(nil),             // 95: identity.v1.PermissionDeclaration
+	(*RegisterPermissionsRequest)(nil),        // 96: identity.v1.RegisterPermissionsRequest
+	(*RegisterPermissionsResponse)(nil),       // 97: identity.v1.RegisterPermissionsResponse
+	(*AssignRoleRequest)(nil),                 // 98: identity.v1.AssignRoleRequest
+	(*AssignRoleResponse)(nil),                // 99: identity.v1.AssignRoleResponse
+	(*RevokeRoleRequest)(nil),                 // 100: identity.v1.RevokeRoleRequest
+	(*RevokeRoleResponse)(nil),                // 101: identity.v1.RevokeRoleResponse
+	(*Client)(nil),                            // 102: identity.v1.Client
+	(*CreateClientRequest)(nil),               // 103: identity.v1.CreateClientRequest
+	(*CreateClientResponse)(nil),              // 104: identity.v1.CreateClientResponse
+	(*RotateClientSecretRequest)(nil),         // 105: identity.v1.RotateClientSecretRequest
+	(*RotateClientSecretResponse)(nil),        // 106: identity.v1.RotateClientSecretResponse
+	(*UpdateClientRequest)(nil),               // 107: identity.v1.UpdateClientRequest
+	(*UpdateClientResponse)(nil),              // 108: identity.v1.UpdateClientResponse
+	(*SetClientDisabledRequest)(nil),          // 109: identity.v1.SetClientDisabledRequest
+	(*SetClientDisabledResponse)(nil),         // 110: identity.v1.SetClientDisabledResponse
+	(*DeleteClientRequest)(nil),               // 111: identity.v1.DeleteClientRequest
+	(*DeleteClientResponse)(nil),              // 112: identity.v1.DeleteClientResponse
+	(*ListClientsRequest)(nil),                // 113: identity.v1.ListClientsRequest
+	(*ListClientsResponse)(nil),               // 114: identity.v1.ListClientsResponse
+	(*ExchangePolicy)(nil),                    // 115: identity.v1.ExchangePolicy
+	(*SetExchangePolicyRequest)(nil),          // 116: identity.v1.SetExchangePolicyRequest
+	(*SetExchangePolicyResponse)(nil),         // 117: identity.v1.SetExchangePolicyResponse
+	(*ListExchangePoliciesRequest)(nil),       // 118: identity.v1.ListExchangePoliciesRequest
+	(*ListExchangePoliciesResponse)(nil),      // 119: identity.v1.ListExchangePoliciesResponse
+	(*GetUserMFARequest)(nil),                 // 120: identity.v1.GetUserMFARequest
+	(*GetUserMFAResponse)(nil),                // 121: identity.v1.GetUserMFAResponse
+	(*SetUserMFARequest)(nil),                 // 122: identity.v1.SetUserMFARequest
+	(*SetUserMFAResponse)(nil),                // 123: identity.v1.SetUserMFAResponse
+	(*EnforceUserMFARequest)(nil),             // 124: identity.v1.EnforceUserMFARequest
+	(*EnforceUserMFAResponse)(nil),            // 125: identity.v1.EnforceUserMFAResponse
+	(*ResetUserMFARequest)(nil),               // 126: identity.v1.ResetUserMFARequest
+	(*ResetUserMFAResponse)(nil),              // 127: identity.v1.ResetUserMFAResponse
+	(*GetUIStyleRequest)(nil),                 // 128: identity.v1.GetUIStyleRequest
+	(*GetUIStyleResponse)(nil),                // 129: identity.v1.GetUIStyleResponse
+	(*SetUIStyleRequest)(nil),                 // 130: identity.v1.SetUIStyleRequest
+	(*SetUIStyleResponse)(nil),                // 131: identity.v1.SetUIStyleResponse
+	(*GetRegistrationSettingsRequest)(nil),    // 132: identity.v1.GetRegistrationSettingsRequest
+	(*GetRegistrationSettingsResponse)(nil),   // 133: identity.v1.GetRegistrationSettingsResponse
+	(*SetRegistrationSettingsRequest)(nil),    // 134: identity.v1.SetRegistrationSettingsRequest
+	(*SetRegistrationSettingsResponse)(nil),   // 135: identity.v1.SetRegistrationSettingsResponse
+	(*GetUsersRequest)(nil),                   // 136: identity.v1.GetUsersRequest
+	(*GetUsersResponse)(nil),                  // 137: identity.v1.GetUsersResponse
+	(*ListDeletedUsersRequest)(nil),           // 138: identity.v1.ListDeletedUsersRequest
+	(*DeletedUser)(nil),                       // 139: identity.v1.DeletedUser
+	(*ListDeletedUsersResponse)(nil),          // 140: identity.v1.ListDeletedUsersResponse
+	(*MarkUserPurgedRequest)(nil),             // 141: identity.v1.MarkUserPurgedRequest
+	(*MarkUserPurgedResponse)(nil),            // 142: identity.v1.MarkUserPurgedResponse
+	(*FinishUserDeleteRequest)(nil),           // 143: identity.v1.FinishUserDeleteRequest
+	(*FinishUserDeleteResponse)(nil),          // 144: identity.v1.FinishUserDeleteResponse
+	nil,                                       // 145: identity.v1.GetUIStyleResponse.UiPalettesEntry
+	nil,                                       // 146: identity.v1.SetUIStyleRequest.UiPalettesEntry
+	nil,                                       // 147: identity.v1.SetUIStyleResponse.UiPalettesEntry
 }
 var file_identity_v1_identity_proto_depIdxs = []int32{
 	0,   // 0: identity.v1.User.status:type_name -> identity.v1.UserStatus
@@ -8299,44 +8397,44 @@ var file_identity_v1_identity_proto_depIdxs = []int32{
 	8,   // 5: identity.v1.UpdateUserResponse.user:type_name -> identity.v1.User
 	8,   // 6: identity.v1.GetMeResponse.user:type_name -> identity.v1.User
 	8,   // 7: identity.v1.UpdateMeResponse.user:type_name -> identity.v1.User
-	53,  // 8: identity.v1.ListMyPasskeysResponse.passkeys:type_name -> identity.v1.Passkey
-	53,  // 9: identity.v1.FinishMyPasskeyResponse.passkey:type_name -> identity.v1.Passkey
-	64,  // 10: identity.v1.ListMySessionsResponse.sessions:type_name -> identity.v1.Session
-	64,  // 11: identity.v1.ListUserSessionsResponse.sessions:type_name -> identity.v1.Session
-	79,  // 12: identity.v1.CreateRoleRequest.role:type_name -> identity.v1.Role
-	79,  // 13: identity.v1.CreateRoleResponse.role:type_name -> identity.v1.Role
-	79,  // 14: identity.v1.SetRolePermissionsResponse.role:type_name -> identity.v1.Role
-	79,  // 15: identity.v1.UpdateRoleResponse.role:type_name -> identity.v1.Role
-	79,  // 16: identity.v1.ListRolesResponse.roles:type_name -> identity.v1.Role
-	90,  // 17: identity.v1.ListPermissionsResponse.permissions:type_name -> identity.v1.Permission
-	93,  // 18: identity.v1.RegisterPermissionsRequest.permissions:type_name -> identity.v1.PermissionDeclaration
+	55,  // 8: identity.v1.ListMyPasskeysResponse.passkeys:type_name -> identity.v1.Passkey
+	55,  // 9: identity.v1.FinishMyPasskeyResponse.passkey:type_name -> identity.v1.Passkey
+	66,  // 10: identity.v1.ListMySessionsResponse.sessions:type_name -> identity.v1.Session
+	66,  // 11: identity.v1.ListUserSessionsResponse.sessions:type_name -> identity.v1.Session
+	81,  // 12: identity.v1.CreateRoleRequest.role:type_name -> identity.v1.Role
+	81,  // 13: identity.v1.CreateRoleResponse.role:type_name -> identity.v1.Role
+	81,  // 14: identity.v1.SetRolePermissionsResponse.role:type_name -> identity.v1.Role
+	81,  // 15: identity.v1.UpdateRoleResponse.role:type_name -> identity.v1.Role
+	81,  // 16: identity.v1.ListRolesResponse.roles:type_name -> identity.v1.Role
+	92,  // 17: identity.v1.ListPermissionsResponse.permissions:type_name -> identity.v1.Permission
+	95,  // 18: identity.v1.RegisterPermissionsRequest.permissions:type_name -> identity.v1.PermissionDeclaration
 	1,   // 19: identity.v1.Client.type:type_name -> identity.v1.ClientType
-	100, // 20: identity.v1.CreateClientRequest.client:type_name -> identity.v1.Client
-	100, // 21: identity.v1.CreateClientResponse.client:type_name -> identity.v1.Client
-	100, // 22: identity.v1.UpdateClientResponse.client:type_name -> identity.v1.Client
-	100, // 23: identity.v1.SetClientDisabledResponse.client:type_name -> identity.v1.Client
+	102, // 20: identity.v1.CreateClientRequest.client:type_name -> identity.v1.Client
+	102, // 21: identity.v1.CreateClientResponse.client:type_name -> identity.v1.Client
+	102, // 22: identity.v1.UpdateClientResponse.client:type_name -> identity.v1.Client
+	102, // 23: identity.v1.SetClientDisabledResponse.client:type_name -> identity.v1.Client
 	1,   // 24: identity.v1.ListClientsRequest.type:type_name -> identity.v1.ClientType
-	100, // 25: identity.v1.ListClientsResponse.clients:type_name -> identity.v1.Client
-	113, // 26: identity.v1.SetExchangePolicyRequest.policy:type_name -> identity.v1.ExchangePolicy
-	113, // 27: identity.v1.ListExchangePoliciesResponse.policies:type_name -> identity.v1.ExchangePolicy
-	143, // 28: identity.v1.GetUIStyleResponse.ui_palettes:type_name -> identity.v1.GetUIStyleResponse.UiPalettesEntry
-	144, // 29: identity.v1.SetUIStyleRequest.ui_palettes:type_name -> identity.v1.SetUIStyleRequest.UiPalettesEntry
-	145, // 30: identity.v1.SetUIStyleResponse.ui_palettes:type_name -> identity.v1.SetUIStyleResponse.UiPalettesEntry
+	102, // 25: identity.v1.ListClientsResponse.clients:type_name -> identity.v1.Client
+	115, // 26: identity.v1.SetExchangePolicyRequest.policy:type_name -> identity.v1.ExchangePolicy
+	115, // 27: identity.v1.ListExchangePoliciesResponse.policies:type_name -> identity.v1.ExchangePolicy
+	145, // 28: identity.v1.GetUIStyleResponse.ui_palettes:type_name -> identity.v1.GetUIStyleResponse.UiPalettesEntry
+	146, // 29: identity.v1.SetUIStyleRequest.ui_palettes:type_name -> identity.v1.SetUIStyleRequest.UiPalettesEntry
+	147, // 30: identity.v1.SetUIStyleResponse.ui_palettes:type_name -> identity.v1.SetUIStyleResponse.UiPalettesEntry
 	8,   // 31: identity.v1.GetUsersResponse.users:type_name -> identity.v1.User
-	137, // 32: identity.v1.ListDeletedUsersResponse.users:type_name -> identity.v1.DeletedUser
+	139, // 32: identity.v1.ListDeletedUsersResponse.users:type_name -> identity.v1.DeletedUser
 	2,   // 33: identity.v1.IdentityService.Introspect:input_type -> identity.v1.IntrospectRequest
 	4,   // 34: identity.v1.IdentityService.CheckPermission:input_type -> identity.v1.CheckPermissionRequest
 	6,   // 35: identity.v1.IdentityService.RevokeToken:input_type -> identity.v1.RevokeTokenRequest
 	11,  // 36: identity.v1.IdentityService.GetUser:input_type -> identity.v1.GetUserRequest
-	134, // 37: identity.v1.IdentityService.GetUsers:input_type -> identity.v1.GetUsersRequest
-	136, // 38: identity.v1.IdentityService.ListDeletedUsers:input_type -> identity.v1.ListDeletedUsersRequest
-	139, // 39: identity.v1.IdentityService.MarkUserPurged:input_type -> identity.v1.MarkUserPurgedRequest
-	141, // 40: identity.v1.IdentityService.FinishUserDelete:input_type -> identity.v1.FinishUserDeleteRequest
+	136, // 37: identity.v1.IdentityService.GetUsers:input_type -> identity.v1.GetUsersRequest
+	138, // 38: identity.v1.IdentityService.ListDeletedUsers:input_type -> identity.v1.ListDeletedUsersRequest
+	141, // 39: identity.v1.IdentityService.MarkUserPurged:input_type -> identity.v1.MarkUserPurgedRequest
+	143, // 40: identity.v1.IdentityService.FinishUserDelete:input_type -> identity.v1.FinishUserDeleteRequest
 	13,  // 41: identity.v1.IdentityService.ListUsers:input_type -> identity.v1.ListUsersRequest
 	15,  // 42: identity.v1.IdentityService.CreateUser:input_type -> identity.v1.CreateUserRequest
 	17,  // 43: identity.v1.IdentityService.SetUserDisabled:input_type -> identity.v1.SetUserDisabledRequest
-	71,  // 44: identity.v1.IdentityService.ListUserSessions:input_type -> identity.v1.ListUserSessionsRequest
-	73,  // 45: identity.v1.IdentityService.RevokeUserSessions:input_type -> identity.v1.RevokeUserSessionsRequest
+	73,  // 44: identity.v1.IdentityService.ListUserSessions:input_type -> identity.v1.ListUserSessionsRequest
+	75,  // 45: identity.v1.IdentityService.RevokeUserSessions:input_type -> identity.v1.RevokeUserSessionsRequest
 	19,  // 46: identity.v1.IdentityService.DeleteUser:input_type -> identity.v1.DeleteUserRequest
 	21,  // 47: identity.v1.IdentityService.SetUserPassword:input_type -> identity.v1.SetUserPasswordRequest
 	23,  // 48: identity.v1.IdentityService.SendPasswordReset:input_type -> identity.v1.SendPasswordResetRequest
@@ -8349,115 +8447,117 @@ var file_identity_v1_identity_proto_depIdxs = []int32{
 	35,  // 55: identity.v1.IdentityService.GetMe:input_type -> identity.v1.GetMeRequest
 	37,  // 56: identity.v1.IdentityService.UpdateMe:input_type -> identity.v1.UpdateMeRequest
 	39,  // 57: identity.v1.IdentityService.SetMyAvatar:input_type -> identity.v1.SetMyAvatarRequest
-	41,  // 58: identity.v1.IdentityService.ChangeMyPassword:input_type -> identity.v1.ChangeMyPasswordRequest
-	43,  // 59: identity.v1.IdentityService.GetMyMFA:input_type -> identity.v1.GetMyMFARequest
-	45,  // 60: identity.v1.IdentityService.BeginMyMFA:input_type -> identity.v1.BeginMyMFARequest
-	47,  // 61: identity.v1.IdentityService.ConfirmMyMFA:input_type -> identity.v1.ConfirmMyMFARequest
-	49,  // 62: identity.v1.IdentityService.DisableMyMFA:input_type -> identity.v1.DisableMyMFARequest
-	51,  // 63: identity.v1.IdentityService.RegenerateMyRecoveryCodes:input_type -> identity.v1.RegenerateMyRecoveryCodesRequest
-	54,  // 64: identity.v1.IdentityService.ListMyPasskeys:input_type -> identity.v1.ListMyPasskeysRequest
-	56,  // 65: identity.v1.IdentityService.BeginMyPasskey:input_type -> identity.v1.BeginMyPasskeyRequest
-	58,  // 66: identity.v1.IdentityService.FinishMyPasskey:input_type -> identity.v1.FinishMyPasskeyRequest
-	60,  // 67: identity.v1.IdentityService.RenameMyPasskey:input_type -> identity.v1.RenameMyPasskeyRequest
-	62,  // 68: identity.v1.IdentityService.DeleteMyPasskey:input_type -> identity.v1.DeleteMyPasskeyRequest
-	65,  // 69: identity.v1.IdentityService.ListMySessions:input_type -> identity.v1.ListMySessionsRequest
-	67,  // 70: identity.v1.IdentityService.RevokeMySession:input_type -> identity.v1.RevokeMySessionRequest
-	69,  // 71: identity.v1.IdentityService.RevokeMyOtherSessions:input_type -> identity.v1.RevokeMyOtherSessionsRequest
-	75,  // 72: identity.v1.IdentityService.GetMyUserSettings:input_type -> identity.v1.GetMyUserSettingsRequest
-	77,  // 73: identity.v1.IdentityService.PutMyUserSettings:input_type -> identity.v1.PutMyUserSettingsRequest
-	80,  // 74: identity.v1.IdentityService.CreateRole:input_type -> identity.v1.CreateRoleRequest
-	82,  // 75: identity.v1.IdentityService.SetRolePermissions:input_type -> identity.v1.SetRolePermissionsRequest
-	88,  // 76: identity.v1.IdentityService.ListRoles:input_type -> identity.v1.ListRolesRequest
-	84,  // 77: identity.v1.IdentityService.UpdateRole:input_type -> identity.v1.UpdateRoleRequest
-	86,  // 78: identity.v1.IdentityService.DeleteRole:input_type -> identity.v1.DeleteRoleRequest
-	91,  // 79: identity.v1.IdentityService.ListPermissions:input_type -> identity.v1.ListPermissionsRequest
-	94,  // 80: identity.v1.IdentityService.RegisterPermissions:input_type -> identity.v1.RegisterPermissionsRequest
-	96,  // 81: identity.v1.IdentityService.AssignRole:input_type -> identity.v1.AssignRoleRequest
-	98,  // 82: identity.v1.IdentityService.RevokeRole:input_type -> identity.v1.RevokeRoleRequest
-	101, // 83: identity.v1.IdentityService.CreateClient:input_type -> identity.v1.CreateClientRequest
-	105, // 84: identity.v1.IdentityService.UpdateClient:input_type -> identity.v1.UpdateClientRequest
-	107, // 85: identity.v1.IdentityService.SetClientDisabled:input_type -> identity.v1.SetClientDisabledRequest
-	109, // 86: identity.v1.IdentityService.DeleteClient:input_type -> identity.v1.DeleteClientRequest
-	103, // 87: identity.v1.IdentityService.RotateClientSecret:input_type -> identity.v1.RotateClientSecretRequest
-	111, // 88: identity.v1.IdentityService.ListClients:input_type -> identity.v1.ListClientsRequest
-	114, // 89: identity.v1.IdentityService.SetExchangePolicy:input_type -> identity.v1.SetExchangePolicyRequest
-	116, // 90: identity.v1.IdentityService.ListExchangePolicies:input_type -> identity.v1.ListExchangePoliciesRequest
-	118, // 91: identity.v1.IdentityService.GetUserMFA:input_type -> identity.v1.GetUserMFARequest
-	120, // 92: identity.v1.IdentityService.SetUserMFA:input_type -> identity.v1.SetUserMFARequest
-	122, // 93: identity.v1.IdentityService.EnforceUserMFA:input_type -> identity.v1.EnforceUserMFARequest
-	124, // 94: identity.v1.IdentityService.ResetUserMFA:input_type -> identity.v1.ResetUserMFARequest
-	126, // 95: identity.v1.IdentityService.GetUIStyle:input_type -> identity.v1.GetUIStyleRequest
-	128, // 96: identity.v1.IdentityService.SetUIStyle:input_type -> identity.v1.SetUIStyleRequest
-	130, // 97: identity.v1.IdentityService.GetRegistrationSettings:input_type -> identity.v1.GetRegistrationSettingsRequest
-	132, // 98: identity.v1.IdentityService.SetRegistrationSettings:input_type -> identity.v1.SetRegistrationSettingsRequest
-	3,   // 99: identity.v1.IdentityService.Introspect:output_type -> identity.v1.IntrospectResponse
-	5,   // 100: identity.v1.IdentityService.CheckPermission:output_type -> identity.v1.CheckPermissionResponse
-	7,   // 101: identity.v1.IdentityService.RevokeToken:output_type -> identity.v1.RevokeTokenResponse
-	12,  // 102: identity.v1.IdentityService.GetUser:output_type -> identity.v1.GetUserResponse
-	135, // 103: identity.v1.IdentityService.GetUsers:output_type -> identity.v1.GetUsersResponse
-	138, // 104: identity.v1.IdentityService.ListDeletedUsers:output_type -> identity.v1.ListDeletedUsersResponse
-	140, // 105: identity.v1.IdentityService.MarkUserPurged:output_type -> identity.v1.MarkUserPurgedResponse
-	142, // 106: identity.v1.IdentityService.FinishUserDelete:output_type -> identity.v1.FinishUserDeleteResponse
-	14,  // 107: identity.v1.IdentityService.ListUsers:output_type -> identity.v1.ListUsersResponse
-	16,  // 108: identity.v1.IdentityService.CreateUser:output_type -> identity.v1.CreateUserResponse
-	18,  // 109: identity.v1.IdentityService.SetUserDisabled:output_type -> identity.v1.SetUserDisabledResponse
-	72,  // 110: identity.v1.IdentityService.ListUserSessions:output_type -> identity.v1.ListUserSessionsResponse
-	74,  // 111: identity.v1.IdentityService.RevokeUserSessions:output_type -> identity.v1.RevokeUserSessionsResponse
-	20,  // 112: identity.v1.IdentityService.DeleteUser:output_type -> identity.v1.DeleteUserResponse
-	22,  // 113: identity.v1.IdentityService.SetUserPassword:output_type -> identity.v1.SetUserPasswordResponse
-	24,  // 114: identity.v1.IdentityService.SendPasswordReset:output_type -> identity.v1.SendPasswordResetResponse
-	26,  // 115: identity.v1.IdentityService.UpdateUser:output_type -> identity.v1.UpdateUserResponse
-	28,  // 116: identity.v1.IdentityService.SetUserAvatar:output_type -> identity.v1.SetUserAvatarResponse
-	30,  // 117: identity.v1.IdentityService.SendWelcome:output_type -> identity.v1.SendWelcomeResponse
-	32,  // 118: identity.v1.IdentityService.ApproveUser:output_type -> identity.v1.ApproveUserResponse
-	34,  // 119: identity.v1.IdentityService.RejectUser:output_type -> identity.v1.RejectUserResponse
-	10,  // 120: identity.v1.IdentityService.GetUserStats:output_type -> identity.v1.GetUserStatsResponse
-	36,  // 121: identity.v1.IdentityService.GetMe:output_type -> identity.v1.GetMeResponse
-	38,  // 122: identity.v1.IdentityService.UpdateMe:output_type -> identity.v1.UpdateMeResponse
-	40,  // 123: identity.v1.IdentityService.SetMyAvatar:output_type -> identity.v1.SetMyAvatarResponse
-	42,  // 124: identity.v1.IdentityService.ChangeMyPassword:output_type -> identity.v1.ChangeMyPasswordResponse
-	44,  // 125: identity.v1.IdentityService.GetMyMFA:output_type -> identity.v1.GetMyMFAResponse
-	46,  // 126: identity.v1.IdentityService.BeginMyMFA:output_type -> identity.v1.BeginMyMFAResponse
-	48,  // 127: identity.v1.IdentityService.ConfirmMyMFA:output_type -> identity.v1.ConfirmMyMFAResponse
-	50,  // 128: identity.v1.IdentityService.DisableMyMFA:output_type -> identity.v1.DisableMyMFAResponse
-	52,  // 129: identity.v1.IdentityService.RegenerateMyRecoveryCodes:output_type -> identity.v1.RegenerateMyRecoveryCodesResponse
-	55,  // 130: identity.v1.IdentityService.ListMyPasskeys:output_type -> identity.v1.ListMyPasskeysResponse
-	57,  // 131: identity.v1.IdentityService.BeginMyPasskey:output_type -> identity.v1.BeginMyPasskeyResponse
-	59,  // 132: identity.v1.IdentityService.FinishMyPasskey:output_type -> identity.v1.FinishMyPasskeyResponse
-	61,  // 133: identity.v1.IdentityService.RenameMyPasskey:output_type -> identity.v1.RenameMyPasskeyResponse
-	63,  // 134: identity.v1.IdentityService.DeleteMyPasskey:output_type -> identity.v1.DeleteMyPasskeyResponse
-	66,  // 135: identity.v1.IdentityService.ListMySessions:output_type -> identity.v1.ListMySessionsResponse
-	68,  // 136: identity.v1.IdentityService.RevokeMySession:output_type -> identity.v1.RevokeMySessionResponse
-	70,  // 137: identity.v1.IdentityService.RevokeMyOtherSessions:output_type -> identity.v1.RevokeMyOtherSessionsResponse
-	76,  // 138: identity.v1.IdentityService.GetMyUserSettings:output_type -> identity.v1.GetMyUserSettingsResponse
-	78,  // 139: identity.v1.IdentityService.PutMyUserSettings:output_type -> identity.v1.PutMyUserSettingsResponse
-	81,  // 140: identity.v1.IdentityService.CreateRole:output_type -> identity.v1.CreateRoleResponse
-	83,  // 141: identity.v1.IdentityService.SetRolePermissions:output_type -> identity.v1.SetRolePermissionsResponse
-	89,  // 142: identity.v1.IdentityService.ListRoles:output_type -> identity.v1.ListRolesResponse
-	85,  // 143: identity.v1.IdentityService.UpdateRole:output_type -> identity.v1.UpdateRoleResponse
-	87,  // 144: identity.v1.IdentityService.DeleteRole:output_type -> identity.v1.DeleteRoleResponse
-	92,  // 145: identity.v1.IdentityService.ListPermissions:output_type -> identity.v1.ListPermissionsResponse
-	95,  // 146: identity.v1.IdentityService.RegisterPermissions:output_type -> identity.v1.RegisterPermissionsResponse
-	97,  // 147: identity.v1.IdentityService.AssignRole:output_type -> identity.v1.AssignRoleResponse
-	99,  // 148: identity.v1.IdentityService.RevokeRole:output_type -> identity.v1.RevokeRoleResponse
-	102, // 149: identity.v1.IdentityService.CreateClient:output_type -> identity.v1.CreateClientResponse
-	106, // 150: identity.v1.IdentityService.UpdateClient:output_type -> identity.v1.UpdateClientResponse
-	108, // 151: identity.v1.IdentityService.SetClientDisabled:output_type -> identity.v1.SetClientDisabledResponse
-	110, // 152: identity.v1.IdentityService.DeleteClient:output_type -> identity.v1.DeleteClientResponse
-	104, // 153: identity.v1.IdentityService.RotateClientSecret:output_type -> identity.v1.RotateClientSecretResponse
-	112, // 154: identity.v1.IdentityService.ListClients:output_type -> identity.v1.ListClientsResponse
-	115, // 155: identity.v1.IdentityService.SetExchangePolicy:output_type -> identity.v1.SetExchangePolicyResponse
-	117, // 156: identity.v1.IdentityService.ListExchangePolicies:output_type -> identity.v1.ListExchangePoliciesResponse
-	119, // 157: identity.v1.IdentityService.GetUserMFA:output_type -> identity.v1.GetUserMFAResponse
-	121, // 158: identity.v1.IdentityService.SetUserMFA:output_type -> identity.v1.SetUserMFAResponse
-	123, // 159: identity.v1.IdentityService.EnforceUserMFA:output_type -> identity.v1.EnforceUserMFAResponse
-	125, // 160: identity.v1.IdentityService.ResetUserMFA:output_type -> identity.v1.ResetUserMFAResponse
-	127, // 161: identity.v1.IdentityService.GetUIStyle:output_type -> identity.v1.GetUIStyleResponse
-	129, // 162: identity.v1.IdentityService.SetUIStyle:output_type -> identity.v1.SetUIStyleResponse
-	131, // 163: identity.v1.IdentityService.GetRegistrationSettings:output_type -> identity.v1.GetRegistrationSettingsResponse
-	133, // 164: identity.v1.IdentityService.SetRegistrationSettings:output_type -> identity.v1.SetRegistrationSettingsResponse
-	99,  // [99:165] is the sub-list for method output_type
-	33,  // [33:99] is the sub-list for method input_type
+	41,  // 58: identity.v1.IdentityService.GetUserAvatar:input_type -> identity.v1.GetUserAvatarRequest
+	43,  // 59: identity.v1.IdentityService.ChangeMyPassword:input_type -> identity.v1.ChangeMyPasswordRequest
+	45,  // 60: identity.v1.IdentityService.GetMyMFA:input_type -> identity.v1.GetMyMFARequest
+	47,  // 61: identity.v1.IdentityService.BeginMyMFA:input_type -> identity.v1.BeginMyMFARequest
+	49,  // 62: identity.v1.IdentityService.ConfirmMyMFA:input_type -> identity.v1.ConfirmMyMFARequest
+	51,  // 63: identity.v1.IdentityService.DisableMyMFA:input_type -> identity.v1.DisableMyMFARequest
+	53,  // 64: identity.v1.IdentityService.RegenerateMyRecoveryCodes:input_type -> identity.v1.RegenerateMyRecoveryCodesRequest
+	56,  // 65: identity.v1.IdentityService.ListMyPasskeys:input_type -> identity.v1.ListMyPasskeysRequest
+	58,  // 66: identity.v1.IdentityService.BeginMyPasskey:input_type -> identity.v1.BeginMyPasskeyRequest
+	60,  // 67: identity.v1.IdentityService.FinishMyPasskey:input_type -> identity.v1.FinishMyPasskeyRequest
+	62,  // 68: identity.v1.IdentityService.RenameMyPasskey:input_type -> identity.v1.RenameMyPasskeyRequest
+	64,  // 69: identity.v1.IdentityService.DeleteMyPasskey:input_type -> identity.v1.DeleteMyPasskeyRequest
+	67,  // 70: identity.v1.IdentityService.ListMySessions:input_type -> identity.v1.ListMySessionsRequest
+	69,  // 71: identity.v1.IdentityService.RevokeMySession:input_type -> identity.v1.RevokeMySessionRequest
+	71,  // 72: identity.v1.IdentityService.RevokeMyOtherSessions:input_type -> identity.v1.RevokeMyOtherSessionsRequest
+	77,  // 73: identity.v1.IdentityService.GetMyUserSettings:input_type -> identity.v1.GetMyUserSettingsRequest
+	79,  // 74: identity.v1.IdentityService.PutMyUserSettings:input_type -> identity.v1.PutMyUserSettingsRequest
+	82,  // 75: identity.v1.IdentityService.CreateRole:input_type -> identity.v1.CreateRoleRequest
+	84,  // 76: identity.v1.IdentityService.SetRolePermissions:input_type -> identity.v1.SetRolePermissionsRequest
+	90,  // 77: identity.v1.IdentityService.ListRoles:input_type -> identity.v1.ListRolesRequest
+	86,  // 78: identity.v1.IdentityService.UpdateRole:input_type -> identity.v1.UpdateRoleRequest
+	88,  // 79: identity.v1.IdentityService.DeleteRole:input_type -> identity.v1.DeleteRoleRequest
+	93,  // 80: identity.v1.IdentityService.ListPermissions:input_type -> identity.v1.ListPermissionsRequest
+	96,  // 81: identity.v1.IdentityService.RegisterPermissions:input_type -> identity.v1.RegisterPermissionsRequest
+	98,  // 82: identity.v1.IdentityService.AssignRole:input_type -> identity.v1.AssignRoleRequest
+	100, // 83: identity.v1.IdentityService.RevokeRole:input_type -> identity.v1.RevokeRoleRequest
+	103, // 84: identity.v1.IdentityService.CreateClient:input_type -> identity.v1.CreateClientRequest
+	107, // 85: identity.v1.IdentityService.UpdateClient:input_type -> identity.v1.UpdateClientRequest
+	109, // 86: identity.v1.IdentityService.SetClientDisabled:input_type -> identity.v1.SetClientDisabledRequest
+	111, // 87: identity.v1.IdentityService.DeleteClient:input_type -> identity.v1.DeleteClientRequest
+	105, // 88: identity.v1.IdentityService.RotateClientSecret:input_type -> identity.v1.RotateClientSecretRequest
+	113, // 89: identity.v1.IdentityService.ListClients:input_type -> identity.v1.ListClientsRequest
+	116, // 90: identity.v1.IdentityService.SetExchangePolicy:input_type -> identity.v1.SetExchangePolicyRequest
+	118, // 91: identity.v1.IdentityService.ListExchangePolicies:input_type -> identity.v1.ListExchangePoliciesRequest
+	120, // 92: identity.v1.IdentityService.GetUserMFA:input_type -> identity.v1.GetUserMFARequest
+	122, // 93: identity.v1.IdentityService.SetUserMFA:input_type -> identity.v1.SetUserMFARequest
+	124, // 94: identity.v1.IdentityService.EnforceUserMFA:input_type -> identity.v1.EnforceUserMFARequest
+	126, // 95: identity.v1.IdentityService.ResetUserMFA:input_type -> identity.v1.ResetUserMFARequest
+	128, // 96: identity.v1.IdentityService.GetUIStyle:input_type -> identity.v1.GetUIStyleRequest
+	130, // 97: identity.v1.IdentityService.SetUIStyle:input_type -> identity.v1.SetUIStyleRequest
+	132, // 98: identity.v1.IdentityService.GetRegistrationSettings:input_type -> identity.v1.GetRegistrationSettingsRequest
+	134, // 99: identity.v1.IdentityService.SetRegistrationSettings:input_type -> identity.v1.SetRegistrationSettingsRequest
+	3,   // 100: identity.v1.IdentityService.Introspect:output_type -> identity.v1.IntrospectResponse
+	5,   // 101: identity.v1.IdentityService.CheckPermission:output_type -> identity.v1.CheckPermissionResponse
+	7,   // 102: identity.v1.IdentityService.RevokeToken:output_type -> identity.v1.RevokeTokenResponse
+	12,  // 103: identity.v1.IdentityService.GetUser:output_type -> identity.v1.GetUserResponse
+	137, // 104: identity.v1.IdentityService.GetUsers:output_type -> identity.v1.GetUsersResponse
+	140, // 105: identity.v1.IdentityService.ListDeletedUsers:output_type -> identity.v1.ListDeletedUsersResponse
+	142, // 106: identity.v1.IdentityService.MarkUserPurged:output_type -> identity.v1.MarkUserPurgedResponse
+	144, // 107: identity.v1.IdentityService.FinishUserDelete:output_type -> identity.v1.FinishUserDeleteResponse
+	14,  // 108: identity.v1.IdentityService.ListUsers:output_type -> identity.v1.ListUsersResponse
+	16,  // 109: identity.v1.IdentityService.CreateUser:output_type -> identity.v1.CreateUserResponse
+	18,  // 110: identity.v1.IdentityService.SetUserDisabled:output_type -> identity.v1.SetUserDisabledResponse
+	74,  // 111: identity.v1.IdentityService.ListUserSessions:output_type -> identity.v1.ListUserSessionsResponse
+	76,  // 112: identity.v1.IdentityService.RevokeUserSessions:output_type -> identity.v1.RevokeUserSessionsResponse
+	20,  // 113: identity.v1.IdentityService.DeleteUser:output_type -> identity.v1.DeleteUserResponse
+	22,  // 114: identity.v1.IdentityService.SetUserPassword:output_type -> identity.v1.SetUserPasswordResponse
+	24,  // 115: identity.v1.IdentityService.SendPasswordReset:output_type -> identity.v1.SendPasswordResetResponse
+	26,  // 116: identity.v1.IdentityService.UpdateUser:output_type -> identity.v1.UpdateUserResponse
+	28,  // 117: identity.v1.IdentityService.SetUserAvatar:output_type -> identity.v1.SetUserAvatarResponse
+	30,  // 118: identity.v1.IdentityService.SendWelcome:output_type -> identity.v1.SendWelcomeResponse
+	32,  // 119: identity.v1.IdentityService.ApproveUser:output_type -> identity.v1.ApproveUserResponse
+	34,  // 120: identity.v1.IdentityService.RejectUser:output_type -> identity.v1.RejectUserResponse
+	10,  // 121: identity.v1.IdentityService.GetUserStats:output_type -> identity.v1.GetUserStatsResponse
+	36,  // 122: identity.v1.IdentityService.GetMe:output_type -> identity.v1.GetMeResponse
+	38,  // 123: identity.v1.IdentityService.UpdateMe:output_type -> identity.v1.UpdateMeResponse
+	40,  // 124: identity.v1.IdentityService.SetMyAvatar:output_type -> identity.v1.SetMyAvatarResponse
+	42,  // 125: identity.v1.IdentityService.GetUserAvatar:output_type -> identity.v1.GetUserAvatarResponse
+	44,  // 126: identity.v1.IdentityService.ChangeMyPassword:output_type -> identity.v1.ChangeMyPasswordResponse
+	46,  // 127: identity.v1.IdentityService.GetMyMFA:output_type -> identity.v1.GetMyMFAResponse
+	48,  // 128: identity.v1.IdentityService.BeginMyMFA:output_type -> identity.v1.BeginMyMFAResponse
+	50,  // 129: identity.v1.IdentityService.ConfirmMyMFA:output_type -> identity.v1.ConfirmMyMFAResponse
+	52,  // 130: identity.v1.IdentityService.DisableMyMFA:output_type -> identity.v1.DisableMyMFAResponse
+	54,  // 131: identity.v1.IdentityService.RegenerateMyRecoveryCodes:output_type -> identity.v1.RegenerateMyRecoveryCodesResponse
+	57,  // 132: identity.v1.IdentityService.ListMyPasskeys:output_type -> identity.v1.ListMyPasskeysResponse
+	59,  // 133: identity.v1.IdentityService.BeginMyPasskey:output_type -> identity.v1.BeginMyPasskeyResponse
+	61,  // 134: identity.v1.IdentityService.FinishMyPasskey:output_type -> identity.v1.FinishMyPasskeyResponse
+	63,  // 135: identity.v1.IdentityService.RenameMyPasskey:output_type -> identity.v1.RenameMyPasskeyResponse
+	65,  // 136: identity.v1.IdentityService.DeleteMyPasskey:output_type -> identity.v1.DeleteMyPasskeyResponse
+	68,  // 137: identity.v1.IdentityService.ListMySessions:output_type -> identity.v1.ListMySessionsResponse
+	70,  // 138: identity.v1.IdentityService.RevokeMySession:output_type -> identity.v1.RevokeMySessionResponse
+	72,  // 139: identity.v1.IdentityService.RevokeMyOtherSessions:output_type -> identity.v1.RevokeMyOtherSessionsResponse
+	78,  // 140: identity.v1.IdentityService.GetMyUserSettings:output_type -> identity.v1.GetMyUserSettingsResponse
+	80,  // 141: identity.v1.IdentityService.PutMyUserSettings:output_type -> identity.v1.PutMyUserSettingsResponse
+	83,  // 142: identity.v1.IdentityService.CreateRole:output_type -> identity.v1.CreateRoleResponse
+	85,  // 143: identity.v1.IdentityService.SetRolePermissions:output_type -> identity.v1.SetRolePermissionsResponse
+	91,  // 144: identity.v1.IdentityService.ListRoles:output_type -> identity.v1.ListRolesResponse
+	87,  // 145: identity.v1.IdentityService.UpdateRole:output_type -> identity.v1.UpdateRoleResponse
+	89,  // 146: identity.v1.IdentityService.DeleteRole:output_type -> identity.v1.DeleteRoleResponse
+	94,  // 147: identity.v1.IdentityService.ListPermissions:output_type -> identity.v1.ListPermissionsResponse
+	97,  // 148: identity.v1.IdentityService.RegisterPermissions:output_type -> identity.v1.RegisterPermissionsResponse
+	99,  // 149: identity.v1.IdentityService.AssignRole:output_type -> identity.v1.AssignRoleResponse
+	101, // 150: identity.v1.IdentityService.RevokeRole:output_type -> identity.v1.RevokeRoleResponse
+	104, // 151: identity.v1.IdentityService.CreateClient:output_type -> identity.v1.CreateClientResponse
+	108, // 152: identity.v1.IdentityService.UpdateClient:output_type -> identity.v1.UpdateClientResponse
+	110, // 153: identity.v1.IdentityService.SetClientDisabled:output_type -> identity.v1.SetClientDisabledResponse
+	112, // 154: identity.v1.IdentityService.DeleteClient:output_type -> identity.v1.DeleteClientResponse
+	106, // 155: identity.v1.IdentityService.RotateClientSecret:output_type -> identity.v1.RotateClientSecretResponse
+	114, // 156: identity.v1.IdentityService.ListClients:output_type -> identity.v1.ListClientsResponse
+	117, // 157: identity.v1.IdentityService.SetExchangePolicy:output_type -> identity.v1.SetExchangePolicyResponse
+	119, // 158: identity.v1.IdentityService.ListExchangePolicies:output_type -> identity.v1.ListExchangePoliciesResponse
+	121, // 159: identity.v1.IdentityService.GetUserMFA:output_type -> identity.v1.GetUserMFAResponse
+	123, // 160: identity.v1.IdentityService.SetUserMFA:output_type -> identity.v1.SetUserMFAResponse
+	125, // 161: identity.v1.IdentityService.EnforceUserMFA:output_type -> identity.v1.EnforceUserMFAResponse
+	127, // 162: identity.v1.IdentityService.ResetUserMFA:output_type -> identity.v1.ResetUserMFAResponse
+	129, // 163: identity.v1.IdentityService.GetUIStyle:output_type -> identity.v1.GetUIStyleResponse
+	131, // 164: identity.v1.IdentityService.SetUIStyle:output_type -> identity.v1.SetUIStyleResponse
+	133, // 165: identity.v1.IdentityService.GetRegistrationSettings:output_type -> identity.v1.GetRegistrationSettingsResponse
+	135, // 166: identity.v1.IdentityService.SetRegistrationSettings:output_type -> identity.v1.SetRegistrationSettingsResponse
+	100, // [100:167] is the sub-list for method output_type
+	33,  // [33:100] is the sub-list for method input_type
 	33,  // [33:33] is the sub-list for extension type_name
 	33,  // [33:33] is the sub-list for extension extendee
 	0,   // [0:33] is the sub-list for field type_name
@@ -8474,7 +8574,7 @@ func file_identity_v1_identity_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_v1_identity_proto_rawDesc), len(file_identity_v1_identity_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   144,
+			NumMessages:   146,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

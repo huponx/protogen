@@ -357,6 +357,19 @@ pub struct SetMyAvatarResponse {
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetUserAvatarRequest {
+    #[prost(string, tag="10")]
+    pub user_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetUserAvatarResponse {
+    /// The picture as a data URI (like User.avatar); empty when there is none to show.
+    #[prost(string, tag="10")]
+    pub avatar: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ChangeMyPasswordRequest {
     #[prost(string, tag="10")]
     pub current_password: ::prost::alloc::string::String,

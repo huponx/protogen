@@ -795,6 +795,37 @@ public final class IdentityServiceGrpc {
     return getSetMyAvatarMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<identity.v1.Identity.GetUserAvatarRequest,
+      identity.v1.Identity.GetUserAvatarResponse> getGetUserAvatarMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetUserAvatar",
+      requestType = identity.v1.Identity.GetUserAvatarRequest.class,
+      responseType = identity.v1.Identity.GetUserAvatarResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<identity.v1.Identity.GetUserAvatarRequest,
+      identity.v1.Identity.GetUserAvatarResponse> getGetUserAvatarMethod() {
+    io.grpc.MethodDescriptor<identity.v1.Identity.GetUserAvatarRequest, identity.v1.Identity.GetUserAvatarResponse> getGetUserAvatarMethod;
+    if ((getGetUserAvatarMethod = IdentityServiceGrpc.getGetUserAvatarMethod) == null) {
+      synchronized (IdentityServiceGrpc.class) {
+        if ((getGetUserAvatarMethod = IdentityServiceGrpc.getGetUserAvatarMethod) == null) {
+          IdentityServiceGrpc.getGetUserAvatarMethod = getGetUserAvatarMethod =
+              io.grpc.MethodDescriptor.<identity.v1.Identity.GetUserAvatarRequest, identity.v1.Identity.GetUserAvatarResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetUserAvatar"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.GetUserAvatarRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  identity.v1.Identity.GetUserAvatarResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new IdentityServiceMethodDescriptorSupplier("GetUserAvatar"))
+              .build();
+        }
+      }
+    }
+    return getGetUserAvatarMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<identity.v1.Identity.ChangeMyPasswordRequest,
       identity.v1.Identity.ChangeMyPasswordResponse> getChangeMyPasswordMethod;
 
@@ -2354,6 +2385,19 @@ public final class IdentityServiceGrpc {
 
     /**
      * <pre>
+     * GetUserAvatar returns the picture of any user, by id, to any signed-in user (a user token; service tokens are refused):
+     * apps show the other players, members and authors with it. Only the picture is returned, nothing else of the user.
+     * A user without a picture, an unknown id and a deleted or disabled account all answer the same, with an empty avatar,
+     * so the call cannot be used to find out which ids exist.
+     * </pre>
+     */
+    default void getUserAvatar(identity.v1.Identity.GetUserAvatarRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.GetUserAvatarResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetUserAvatarMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * ChangeMyPassword checks the current password and sets a new one (the password policy applies). Like SetUserPassword it
      * ends every session and token of the user, the caller's too: the user signs in again.
      * </pre>
@@ -3005,6 +3049,20 @@ public final class IdentityServiceGrpc {
         io.grpc.stub.StreamObserver<identity.v1.Identity.SetMyAvatarResponse> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getSetMyAvatarMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetUserAvatar returns the picture of any user, by id, to any signed-in user (a user token; service tokens are refused):
+     * apps show the other players, members and authors with it. Only the picture is returned, nothing else of the user.
+     * A user without a picture, an unknown id and a deleted or disabled account all answer the same, with an empty avatar,
+     * so the call cannot be used to find out which ids exist.
+     * </pre>
+     */
+    public void getUserAvatar(identity.v1.Identity.GetUserAvatarRequest request,
+        io.grpc.stub.StreamObserver<identity.v1.Identity.GetUserAvatarResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetUserAvatarMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
@@ -3664,6 +3722,19 @@ public final class IdentityServiceGrpc {
 
     /**
      * <pre>
+     * GetUserAvatar returns the picture of any user, by id, to any signed-in user (a user token; service tokens are refused):
+     * apps show the other players, members and authors with it. Only the picture is returned, nothing else of the user.
+     * A user without a picture, an unknown id and a deleted or disabled account all answer the same, with an empty avatar,
+     * so the call cannot be used to find out which ids exist.
+     * </pre>
+     */
+    public identity.v1.Identity.GetUserAvatarResponse getUserAvatar(identity.v1.Identity.GetUserAvatarRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetUserAvatarMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * ChangeMyPassword checks the current password and sets a new one (the password policy applies). Like SetUserPassword it
      * ends every session and token of the user, the caller's too: the user signs in again.
      * </pre>
@@ -4303,6 +4374,20 @@ public final class IdentityServiceGrpc {
 
     /**
      * <pre>
+     * GetUserAvatar returns the picture of any user, by id, to any signed-in user (a user token; service tokens are refused):
+     * apps show the other players, members and authors with it. Only the picture is returned, nothing else of the user.
+     * A user without a picture, an unknown id and a deleted or disabled account all answer the same, with an empty avatar,
+     * so the call cannot be used to find out which ids exist.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<identity.v1.Identity.GetUserAvatarResponse> getUserAvatar(
+        identity.v1.Identity.GetUserAvatarRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetUserAvatarMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * ChangeMyPassword checks the current password and sets a new one (the password policy applies). Like SetUserPassword it
      * ends every session and token of the user, the caller's too: the user signs in again.
      * </pre>
@@ -4727,47 +4812,48 @@ public final class IdentityServiceGrpc {
   private static final int METHODID_GET_ME = 22;
   private static final int METHODID_UPDATE_ME = 23;
   private static final int METHODID_SET_MY_AVATAR = 24;
-  private static final int METHODID_CHANGE_MY_PASSWORD = 25;
-  private static final int METHODID_GET_MY_MFA = 26;
-  private static final int METHODID_BEGIN_MY_MFA = 27;
-  private static final int METHODID_CONFIRM_MY_MFA = 28;
-  private static final int METHODID_DISABLE_MY_MFA = 29;
-  private static final int METHODID_REGENERATE_MY_RECOVERY_CODES = 30;
-  private static final int METHODID_LIST_MY_PASSKEYS = 31;
-  private static final int METHODID_BEGIN_MY_PASSKEY = 32;
-  private static final int METHODID_FINISH_MY_PASSKEY = 33;
-  private static final int METHODID_RENAME_MY_PASSKEY = 34;
-  private static final int METHODID_DELETE_MY_PASSKEY = 35;
-  private static final int METHODID_LIST_MY_SESSIONS = 36;
-  private static final int METHODID_REVOKE_MY_SESSION = 37;
-  private static final int METHODID_REVOKE_MY_OTHER_SESSIONS = 38;
-  private static final int METHODID_GET_MY_USER_SETTINGS = 39;
-  private static final int METHODID_PUT_MY_USER_SETTINGS = 40;
-  private static final int METHODID_CREATE_ROLE = 41;
-  private static final int METHODID_SET_ROLE_PERMISSIONS = 42;
-  private static final int METHODID_LIST_ROLES = 43;
-  private static final int METHODID_UPDATE_ROLE = 44;
-  private static final int METHODID_DELETE_ROLE = 45;
-  private static final int METHODID_LIST_PERMISSIONS = 46;
-  private static final int METHODID_REGISTER_PERMISSIONS = 47;
-  private static final int METHODID_ASSIGN_ROLE = 48;
-  private static final int METHODID_REVOKE_ROLE = 49;
-  private static final int METHODID_CREATE_CLIENT = 50;
-  private static final int METHODID_UPDATE_CLIENT = 51;
-  private static final int METHODID_SET_CLIENT_DISABLED = 52;
-  private static final int METHODID_DELETE_CLIENT = 53;
-  private static final int METHODID_ROTATE_CLIENT_SECRET = 54;
-  private static final int METHODID_LIST_CLIENTS = 55;
-  private static final int METHODID_SET_EXCHANGE_POLICY = 56;
-  private static final int METHODID_LIST_EXCHANGE_POLICIES = 57;
-  private static final int METHODID_GET_USER_MFA = 58;
-  private static final int METHODID_SET_USER_MFA = 59;
-  private static final int METHODID_ENFORCE_USER_MFA = 60;
-  private static final int METHODID_RESET_USER_MFA = 61;
-  private static final int METHODID_GET_UISTYLE = 62;
-  private static final int METHODID_SET_UISTYLE = 63;
-  private static final int METHODID_GET_REGISTRATION_SETTINGS = 64;
-  private static final int METHODID_SET_REGISTRATION_SETTINGS = 65;
+  private static final int METHODID_GET_USER_AVATAR = 25;
+  private static final int METHODID_CHANGE_MY_PASSWORD = 26;
+  private static final int METHODID_GET_MY_MFA = 27;
+  private static final int METHODID_BEGIN_MY_MFA = 28;
+  private static final int METHODID_CONFIRM_MY_MFA = 29;
+  private static final int METHODID_DISABLE_MY_MFA = 30;
+  private static final int METHODID_REGENERATE_MY_RECOVERY_CODES = 31;
+  private static final int METHODID_LIST_MY_PASSKEYS = 32;
+  private static final int METHODID_BEGIN_MY_PASSKEY = 33;
+  private static final int METHODID_FINISH_MY_PASSKEY = 34;
+  private static final int METHODID_RENAME_MY_PASSKEY = 35;
+  private static final int METHODID_DELETE_MY_PASSKEY = 36;
+  private static final int METHODID_LIST_MY_SESSIONS = 37;
+  private static final int METHODID_REVOKE_MY_SESSION = 38;
+  private static final int METHODID_REVOKE_MY_OTHER_SESSIONS = 39;
+  private static final int METHODID_GET_MY_USER_SETTINGS = 40;
+  private static final int METHODID_PUT_MY_USER_SETTINGS = 41;
+  private static final int METHODID_CREATE_ROLE = 42;
+  private static final int METHODID_SET_ROLE_PERMISSIONS = 43;
+  private static final int METHODID_LIST_ROLES = 44;
+  private static final int METHODID_UPDATE_ROLE = 45;
+  private static final int METHODID_DELETE_ROLE = 46;
+  private static final int METHODID_LIST_PERMISSIONS = 47;
+  private static final int METHODID_REGISTER_PERMISSIONS = 48;
+  private static final int METHODID_ASSIGN_ROLE = 49;
+  private static final int METHODID_REVOKE_ROLE = 50;
+  private static final int METHODID_CREATE_CLIENT = 51;
+  private static final int METHODID_UPDATE_CLIENT = 52;
+  private static final int METHODID_SET_CLIENT_DISABLED = 53;
+  private static final int METHODID_DELETE_CLIENT = 54;
+  private static final int METHODID_ROTATE_CLIENT_SECRET = 55;
+  private static final int METHODID_LIST_CLIENTS = 56;
+  private static final int METHODID_SET_EXCHANGE_POLICY = 57;
+  private static final int METHODID_LIST_EXCHANGE_POLICIES = 58;
+  private static final int METHODID_GET_USER_MFA = 59;
+  private static final int METHODID_SET_USER_MFA = 60;
+  private static final int METHODID_ENFORCE_USER_MFA = 61;
+  private static final int METHODID_RESET_USER_MFA = 62;
+  private static final int METHODID_GET_UISTYLE = 63;
+  private static final int METHODID_SET_UISTYLE = 64;
+  private static final int METHODID_GET_REGISTRATION_SETTINGS = 65;
+  private static final int METHODID_SET_REGISTRATION_SETTINGS = 66;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -4885,6 +4971,10 @@ public final class IdentityServiceGrpc {
         case METHODID_SET_MY_AVATAR:
           serviceImpl.setMyAvatar((identity.v1.Identity.SetMyAvatarRequest) request,
               (io.grpc.stub.StreamObserver<identity.v1.Identity.SetMyAvatarResponse>) responseObserver);
+          break;
+        case METHODID_GET_USER_AVATAR:
+          serviceImpl.getUserAvatar((identity.v1.Identity.GetUserAvatarRequest) request,
+              (io.grpc.stub.StreamObserver<identity.v1.Identity.GetUserAvatarResponse>) responseObserver);
           break;
         case METHODID_CHANGE_MY_PASSWORD:
           serviceImpl.changeMyPassword((identity.v1.Identity.ChangeMyPasswordRequest) request,
@@ -5243,6 +5333,13 @@ public final class IdentityServiceGrpc {
               identity.v1.Identity.SetMyAvatarRequest,
               identity.v1.Identity.SetMyAvatarResponse>(
                 service, METHODID_SET_MY_AVATAR)))
+        .addMethod(
+          getGetUserAvatarMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              identity.v1.Identity.GetUserAvatarRequest,
+              identity.v1.Identity.GetUserAvatarResponse>(
+                service, METHODID_GET_USER_AVATAR)))
         .addMethod(
           getChangeMyPasswordMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -5603,6 +5700,7 @@ public final class IdentityServiceGrpc {
               .addMethod(getGetMeMethod())
               .addMethod(getUpdateMeMethod())
               .addMethod(getSetMyAvatarMethod())
+              .addMethod(getGetUserAvatarMethod())
               .addMethod(getChangeMyPasswordMethod())
               .addMethod(getGetMyMFAMethod())
               .addMethod(getBeginMyMFAMethod())
