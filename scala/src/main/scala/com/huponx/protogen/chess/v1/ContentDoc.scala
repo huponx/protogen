@@ -8,6 +8,9 @@ package com.huponx.protogen.chess.v1
 /** ContentDoc is one document of the Learn page. `kind` is "lesson", "topic" or "path" (the id is unique within its kind).
   * `doc_json` is the document and `texts_json` the texts it refers to by key, as {"en": {key: text}, "vi": {key: text}}.
   * Both are JSON text: the shape is checked by the apps.
+  *
+  * @param usedIn
+  *   how many documents of the kind above name this one (topics that teach a lesson, paths that go through a topic); set by the paged admin list only
   */
 @SerialVersionUID(0L)
 final case class ContentDoc(
@@ -19,6 +22,7 @@ final case class ContentDoc(
     textsJson: _root_.scala.Predef.String = "",
     version: _root_.scala.Int = 0,
     updatedMs: _root_.scala.Long = 0L,
+    usedIn: _root_.scala.Int = 0,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[ContentDoc] {
     @transient
@@ -79,6 +83,13 @@ final case class ContentDoc(
         val __value = updatedMs
         if (__value != 0L) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(8, __value)
+        }
+      };
+      
+      {
+        val __value = usedIn
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(9, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -142,6 +153,12 @@ final case class ContentDoc(
           _output__.writeInt64(8, __v)
         }
       };
+      {
+        val __v = usedIn
+        if (__v != 0) {
+          _output__.writeInt32(9, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withKind(__v: _root_.scala.Predef.String): ContentDoc = copy(kind = __v)
@@ -152,6 +169,7 @@ final case class ContentDoc(
     def withTextsJson(__v: _root_.scala.Predef.String): ContentDoc = copy(textsJson = __v)
     def withVersion(__v: _root_.scala.Int): ContentDoc = copy(version = __v)
     def withUpdatedMs(__v: _root_.scala.Long): ContentDoc = copy(updatedMs = __v)
+    def withUsedIn(__v: _root_.scala.Int): ContentDoc = copy(usedIn = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -188,6 +206,10 @@ final case class ContentDoc(
           val __t = updatedMs
           if (__t != 0L) __t else null
         }
+        case 9 => {
+          val __t = usedIn
+          if (__t != 0) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -201,6 +223,7 @@ final case class ContentDoc(
         case 6 => _root_.scalapb.descriptors.PString(textsJson)
         case 7 => _root_.scalapb.descriptors.PInt(version)
         case 8 => _root_.scalapb.descriptors.PLong(updatedMs)
+        case 9 => _root_.scalapb.descriptors.PInt(usedIn)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -219,6 +242,7 @@ object ContentDoc extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     var __textsJson: _root_.scala.Predef.String = ""
     var __version: _root_.scala.Int = 0
     var __updatedMs: _root_.scala.Long = 0L
+    var __usedIn: _root_.scala.Int = 0
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -241,6 +265,8 @@ object ContentDoc extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
           __version = _input__.readInt32()
         case 64 =>
           __updatedMs = _input__.readInt64()
+        case 72 =>
+          __usedIn = _input__.readInt32()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -257,6 +283,7 @@ object ContentDoc extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         textsJson = __textsJson,
         version = __version,
         updatedMs = __updatedMs,
+        usedIn = __usedIn,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -271,7 +298,8 @@ object ContentDoc extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         docJson = __fieldsMap.get(scalaDescriptor.findFieldByNumber(5).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         textsJson = __fieldsMap.get(scalaDescriptor.findFieldByNumber(6).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         version = __fieldsMap.get(scalaDescriptor.findFieldByNumber(7).get).map(_.as[_root_.scala.Int]).getOrElse(0),
-        updatedMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(8).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        updatedMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(8).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        usedIn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(9).get).map(_.as[_root_.scala.Int]).getOrElse(0)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -288,7 +316,8 @@ object ContentDoc extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     docJson = "",
     textsJson = "",
     version = 0,
-    updatedMs = 0L
+    updatedMs = 0L,
+    usedIn = 0
   )
   implicit class ContentDocLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.chess.v1.ContentDoc]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.chess.v1.ContentDoc](_l) {
     def kind: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.kind)((c_, f_) => c_.copy(kind = f_))
@@ -299,6 +328,7 @@ object ContentDoc extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     def textsJson: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.textsJson)((c_, f_) => c_.copy(textsJson = f_))
     def version: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.version)((c_, f_) => c_.copy(version = f_))
     def updatedMs: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.updatedMs)((c_, f_) => c_.copy(updatedMs = f_))
+    def usedIn: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.usedIn)((c_, f_) => c_.copy(usedIn = f_))
   }
   final val KIND_FIELD_NUMBER = 1
   final val ID_FIELD_NUMBER = 2
@@ -308,6 +338,7 @@ object ContentDoc extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
   final val TEXTS_JSON_FIELD_NUMBER = 6
   final val VERSION_FIELD_NUMBER = 7
   final val UPDATED_MS_FIELD_NUMBER = 8
+  final val USED_IN_FIELD_NUMBER = 9
   def of(
     kind: _root_.scala.Predef.String,
     id: _root_.scala.Predef.String,
@@ -316,7 +347,8 @@ object ContentDoc extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     docJson: _root_.scala.Predef.String,
     textsJson: _root_.scala.Predef.String,
     version: _root_.scala.Int,
-    updatedMs: _root_.scala.Long
+    updatedMs: _root_.scala.Long,
+    usedIn: _root_.scala.Int
   ): _root_.com.huponx.protogen.chess.v1.ContentDoc = _root_.com.huponx.protogen.chess.v1.ContentDoc(
     kind,
     id,
@@ -325,7 +357,8 @@ object ContentDoc extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     docJson,
     textsJson,
     version,
-    updatedMs
+    updatedMs,
+    usedIn
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[chess.v1.ContentDoc])
 }

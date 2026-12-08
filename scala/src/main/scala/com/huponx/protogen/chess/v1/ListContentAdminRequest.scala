@@ -5,14 +5,64 @@
 
 package com.huponx.protogen.chess.v1
 
+/** Without page_size the whole list is returned (the editors need every document to offer their pickers). With it the list is paged,
+  * narrowed by kind, status and a search of the id and the titles, and every document carries used_in.
+  *
+  * @param kind
+  *   lesson, topic or path; empty is every kind
+  * @param query
+  *   part of the id or of the title (any language), case-insensitive
+  * @param status
+  *   active, retired or empty (both)
+  */
 @SerialVersionUID(0L)
 final case class ListContentAdminRequest(
+    kind: _root_.scala.Predef.String = "",
+    query: _root_.scala.Predef.String = "",
+    status: _root_.scala.Predef.String = "",
+    pageSize: _root_.scala.Int = 0,
+    pageToken: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[ListContentAdminRequest] {
     @transient
     private[this] var __serializedSizeMemoized: _root_.scala.Int = 0
     private[this] def __computeSerializedSize(): _root_.scala.Int = {
       var __size = 0
+      
+      {
+        val __value = kind
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(1, __value)
+        }
+      };
+      
+      {
+        val __value = query
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(2, __value)
+        }
+      };
+      
+      {
+        val __value = status
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(3, __value)
+        }
+      };
+      
+      {
+        val __value = pageSize
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(4, __value)
+        }
+      };
+      
+      {
+        val __value = pageToken
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(5, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -26,12 +76,79 @@ final case class ListContentAdminRequest(
       
     }
     def writeTo(`_output__`: _root_.com.google.protobuf.CodedOutputStream): _root_.scala.Unit = {
+      {
+        val __v = kind
+        if (!__v.isEmpty) {
+          _output__.writeString(1, __v)
+        }
+      };
+      {
+        val __v = query
+        if (!__v.isEmpty) {
+          _output__.writeString(2, __v)
+        }
+      };
+      {
+        val __v = status
+        if (!__v.isEmpty) {
+          _output__.writeString(3, __v)
+        }
+      };
+      {
+        val __v = pageSize
+        if (__v != 0) {
+          _output__.writeInt32(4, __v)
+        }
+      };
+      {
+        val __v = pageToken
+        if (!__v.isEmpty) {
+          _output__.writeString(5, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
+    def withKind(__v: _root_.scala.Predef.String): ListContentAdminRequest = copy(kind = __v)
+    def withQuery(__v: _root_.scala.Predef.String): ListContentAdminRequest = copy(query = __v)
+    def withStatus(__v: _root_.scala.Predef.String): ListContentAdminRequest = copy(status = __v)
+    def withPageSize(__v: _root_.scala.Int): ListContentAdminRequest = copy(pageSize = __v)
+    def withPageToken(__v: _root_.scala.Predef.String): ListContentAdminRequest = copy(pageToken = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
-    def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = throw new MatchError(__fieldNumber)
-    def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = throw new MatchError(__field)
+    def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
+      (__fieldNumber: @_root_.scala.unchecked) match {
+        case 1 => {
+          val __t = kind
+          if (__t != "") __t else null
+        }
+        case 2 => {
+          val __t = query
+          if (__t != "") __t else null
+        }
+        case 3 => {
+          val __t = status
+          if (__t != "") __t else null
+        }
+        case 4 => {
+          val __t = pageSize
+          if (__t != 0) __t else null
+        }
+        case 5 => {
+          val __t = pageToken
+          if (__t != "") __t else null
+        }
+      }
+    }
+    def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
+      _root_.scala.Predef.require(__field.containingMessage eq companion.scalaDescriptor)
+      (__field.number: @_root_.scala.unchecked) match {
+        case 1 => _root_.scalapb.descriptors.PString(kind)
+        case 2 => _root_.scalapb.descriptors.PString(query)
+        case 3 => _root_.scalapb.descriptors.PString(status)
+        case 4 => _root_.scalapb.descriptors.PInt(pageSize)
+        case 5 => _root_.scalapb.descriptors.PString(pageToken)
+      }
+    }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
     def companion: com.huponx.protogen.chess.v1.ListContentAdminRequest.type = com.huponx.protogen.chess.v1.ListContentAdminRequest
     // @@protoc_insertion_point(GeneratedMessage[chess.v1.ListContentAdminRequest])
@@ -40,12 +157,27 @@ final case class ListContentAdminRequest(
 object ListContentAdminRequest extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.chess.v1.ListContentAdminRequest] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[com.huponx.protogen.chess.v1.ListContentAdminRequest] = this
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): com.huponx.protogen.chess.v1.ListContentAdminRequest = {
+    var __kind: _root_.scala.Predef.String = ""
+    var __query: _root_.scala.Predef.String = ""
+    var __status: _root_.scala.Predef.String = ""
+    var __pageSize: _root_.scala.Int = 0
+    var __pageToken: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
       _tag__ match {
         case 0 => _done__ = true
+        case 10 =>
+          __kind = _input__.readStringRequireUtf8()
+        case 18 =>
+          __query = _input__.readStringRequireUtf8()
+        case 26 =>
+          __status = _input__.readStringRequireUtf8()
+        case 32 =>
+          __pageSize = _input__.readInt32()
+        case 42 =>
+          __pageToken = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -54,6 +186,11 @@ object ListContentAdminRequest extends scalapb.GeneratedMessageCompanion[com.hup
       }
     }
     com.huponx.protogen.chess.v1.ListContentAdminRequest(
+        kind = __kind,
+        query = __query,
+        status = __status,
+        pageSize = __pageSize,
+        pageToken = __pageToken,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -61,6 +198,11 @@ object ListContentAdminRequest extends scalapb.GeneratedMessageCompanion[com.hup
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       com.huponx.protogen.chess.v1.ListContentAdminRequest(
+        kind = __fieldsMap.get(scalaDescriptor.findFieldByNumber(1).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        query = __fieldsMap.get(scalaDescriptor.findFieldByNumber(2).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        status = __fieldsMap.get(scalaDescriptor.findFieldByNumber(3).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        pageSize = __fieldsMap.get(scalaDescriptor.findFieldByNumber(4).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        pageToken = __fieldsMap.get(scalaDescriptor.findFieldByNumber(5).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -70,11 +212,36 @@ object ListContentAdminRequest extends scalapb.GeneratedMessageCompanion[com.hup
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = com.huponx.protogen.chess.v1.ListContentAdminRequest(
+    kind = "",
+    query = "",
+    status = "",
+    pageSize = 0,
+    pageToken = ""
   )
   implicit class ListContentAdminRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.chess.v1.ListContentAdminRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.chess.v1.ListContentAdminRequest](_l) {
+    def kind: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.kind)((c_, f_) => c_.copy(kind = f_))
+    def query: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.query)((c_, f_) => c_.copy(query = f_))
+    def status: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.status)((c_, f_) => c_.copy(status = f_))
+    def pageSize: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.pageSize)((c_, f_) => c_.copy(pageSize = f_))
+    def pageToken: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.pageToken)((c_, f_) => c_.copy(pageToken = f_))
   }
+  final val KIND_FIELD_NUMBER = 1
+  final val QUERY_FIELD_NUMBER = 2
+  final val STATUS_FIELD_NUMBER = 3
+  final val PAGE_SIZE_FIELD_NUMBER = 4
+  final val PAGE_TOKEN_FIELD_NUMBER = 5
   def of(
+    kind: _root_.scala.Predef.String,
+    query: _root_.scala.Predef.String,
+    status: _root_.scala.Predef.String,
+    pageSize: _root_.scala.Int,
+    pageToken: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.chess.v1.ListContentAdminRequest = _root_.com.huponx.protogen.chess.v1.ListContentAdminRequest(
+    kind,
+    query,
+    status,
+    pageSize,
+    pageToken
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[chess.v1.ListContentAdminRequest])
 }
