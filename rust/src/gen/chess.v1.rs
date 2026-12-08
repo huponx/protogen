@@ -2487,6 +2487,9 @@ pub struct ContentDoc {
     pub version: i32,
     #[prost(int64, tag="8")]
     pub updated_ms: i64,
+    /// how many documents of the kind above name this one (topics that teach a lesson, paths that go through a topic); set by the paged admin list only
+    #[prost(int32, tag="9")]
+    pub used_in: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
@@ -2498,15 +2501,35 @@ pub struct ListContentResponse {
     #[prost(message, repeated, tag="1")]
     pub docs: ::prost::alloc::vec::Vec<ContentDoc>,
 }
+/// Without page_size the whole list is returned (the editors need every document to offer their pickers). With it the list is paged,
+/// narrowed by kind, status and a search of the id and the titles, and every document carries used_in.
 #[allow(clippy::derive_partial_eq_without_eq)]
-#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListContentAdminRequest {
+    /// lesson, topic or path; empty is every kind
+    #[prost(string, tag="1")]
+    pub kind: ::prost::alloc::string::String,
+    /// part of the id or of the title (any language), case-insensitive
+    #[prost(string, tag="2")]
+    pub query: ::prost::alloc::string::String,
+    /// active, retired or empty (both)
+    #[prost(string, tag="3")]
+    pub status: ::prost::alloc::string::String,
+    #[prost(int32, tag="4")]
+    pub page_size: i32,
+    #[prost(string, tag="5")]
+    pub page_token: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListContentAdminResponse {
     #[prost(message, repeated, tag="1")]
     pub docs: ::prost::alloc::vec::Vec<ContentDoc>,
+    #[prost(string, tag="2")]
+    pub next_page_token: ::prost::alloc::string::String,
+    /// how many documents match, over all pages (set when paged)
+    #[prost(int32, tag="3")]
+    pub total: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

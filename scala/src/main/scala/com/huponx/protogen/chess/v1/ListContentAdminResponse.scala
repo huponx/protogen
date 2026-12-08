@@ -5,9 +5,14 @@
 
 package com.huponx.protogen.chess.v1
 
+/** @param total
+  *   how many documents match, over all pages (set when paged)
+  */
 @SerialVersionUID(0L)
 final case class ListContentAdminResponse(
     docs: _root_.scala.Seq[com.huponx.protogen.chess.v1.ContentDoc] = _root_.scala.Seq.empty,
+    nextPageToken: _root_.scala.Predef.String = "",
+    total: _root_.scala.Int = 0,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[ListContentAdminResponse] {
     @transient
@@ -18,6 +23,20 @@ final case class ListContentAdminResponse(
         val __value = __item
         __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       }
+      
+      {
+        val __value = nextPageToken
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(2, __value)
+        }
+      };
+      
+      {
+        val __value = total
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(3, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -37,23 +56,47 @@ final case class ListContentAdminResponse(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      {
+        val __v = nextPageToken
+        if (!__v.isEmpty) {
+          _output__.writeString(2, __v)
+        }
+      };
+      {
+        val __v = total
+        if (__v != 0) {
+          _output__.writeInt32(3, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def clearDocs = copy(docs = _root_.scala.Seq.empty)
     def addDocs(__vs: com.huponx.protogen.chess.v1.ContentDoc *): ListContentAdminResponse = addAllDocs(__vs)
     def addAllDocs(__vs: Iterable[com.huponx.protogen.chess.v1.ContentDoc]): ListContentAdminResponse = copy(docs = docs ++ __vs)
     def withDocs(__v: _root_.scala.Seq[com.huponx.protogen.chess.v1.ContentDoc]): ListContentAdminResponse = copy(docs = __v)
+    def withNextPageToken(__v: _root_.scala.Predef.String): ListContentAdminResponse = copy(nextPageToken = __v)
+    def withTotal(__v: _root_.scala.Int): ListContentAdminResponse = copy(total = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
       (__fieldNumber: @_root_.scala.unchecked) match {
         case 1 => docs
+        case 2 => {
+          val __t = nextPageToken
+          if (__t != "") __t else null
+        }
+        case 3 => {
+          val __t = total
+          if (__t != 0) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
       _root_.scala.Predef.require(__field.containingMessage eq companion.scalaDescriptor)
       (__field.number: @_root_.scala.unchecked) match {
         case 1 => _root_.scalapb.descriptors.PRepeated(docs.iterator.map(_.toPMessage).toVector)
+        case 2 => _root_.scalapb.descriptors.PString(nextPageToken)
+        case 3 => _root_.scalapb.descriptors.PInt(total)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -65,6 +108,8 @@ object ListContentAdminResponse extends scalapb.GeneratedMessageCompanion[com.hu
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[com.huponx.protogen.chess.v1.ListContentAdminResponse] = this
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): com.huponx.protogen.chess.v1.ListContentAdminResponse = {
     val __docs: _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.chess.v1.ContentDoc] = new _root_.scala.collection.immutable.VectorBuilder[com.huponx.protogen.chess.v1.ContentDoc]
+    var __nextPageToken: _root_.scala.Predef.String = ""
+    var __total: _root_.scala.Int = 0
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -73,6 +118,10 @@ object ListContentAdminResponse extends scalapb.GeneratedMessageCompanion[com.hu
         case 0 => _done__ = true
         case 10 =>
           __docs += _root_.scalapb.LiteParser.readMessage[com.huponx.protogen.chess.v1.ContentDoc](_input__)
+        case 18 =>
+          __nextPageToken = _input__.readStringRequireUtf8()
+        case 24 =>
+          __total = _input__.readInt32()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -82,6 +131,8 @@ object ListContentAdminResponse extends scalapb.GeneratedMessageCompanion[com.hu
     }
     com.huponx.protogen.chess.v1.ListContentAdminResponse(
         docs = __docs.result(),
+        nextPageToken = __nextPageToken,
+        total = __total,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -89,7 +140,9 @@ object ListContentAdminResponse extends scalapb.GeneratedMessageCompanion[com.hu
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       com.huponx.protogen.chess.v1.ListContentAdminResponse(
-        docs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(1).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.chess.v1.ContentDoc]]).getOrElse(_root_.scala.Seq.empty)
+        docs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(1).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.chess.v1.ContentDoc]]).getOrElse(_root_.scala.Seq.empty),
+        nextPageToken = __fieldsMap.get(scalaDescriptor.findFieldByNumber(2).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        total = __fieldsMap.get(scalaDescriptor.findFieldByNumber(3).get).map(_.as[_root_.scala.Int]).getOrElse(0)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -105,16 +158,26 @@ object ListContentAdminResponse extends scalapb.GeneratedMessageCompanion[com.hu
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = com.huponx.protogen.chess.v1.ListContentAdminResponse(
-    docs = _root_.scala.Seq.empty
+    docs = _root_.scala.Seq.empty,
+    nextPageToken = "",
+    total = 0
   )
   implicit class ListContentAdminResponseLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.chess.v1.ListContentAdminResponse]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.chess.v1.ListContentAdminResponse](_l) {
     def docs: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[com.huponx.protogen.chess.v1.ContentDoc]] = field(_.docs)((c_, f_) => c_.copy(docs = f_))
+    def nextPageToken: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.nextPageToken)((c_, f_) => c_.copy(nextPageToken = f_))
+    def total: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.total)((c_, f_) => c_.copy(total = f_))
   }
   final val DOCS_FIELD_NUMBER = 1
+  final val NEXT_PAGE_TOKEN_FIELD_NUMBER = 2
+  final val TOTAL_FIELD_NUMBER = 3
   def of(
-    docs: _root_.scala.Seq[com.huponx.protogen.chess.v1.ContentDoc]
+    docs: _root_.scala.Seq[com.huponx.protogen.chess.v1.ContentDoc],
+    nextPageToken: _root_.scala.Predef.String,
+    total: _root_.scala.Int
   ): _root_.com.huponx.protogen.chess.v1.ListContentAdminResponse = _root_.com.huponx.protogen.chess.v1.ListContentAdminResponse(
-    docs
+    docs,
+    nextPageToken,
+    total
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[chess.v1.ListContentAdminResponse])
 }

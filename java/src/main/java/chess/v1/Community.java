@@ -101340,6 +101340,16 @@ public final class Community {
      * @return The updatedMs.
      */
     long getUpdatedMs();
+
+    /**
+     * <pre>
+     * how many documents of the kind above name this one (topics that teach a lesson, paths that go through a topic); set by the paged admin list only
+     * </pre>
+     *
+     * <code>int32 used_in = 9 [json_name = "usedIn"];</code>
+     * @return The usedIn.
+     */
+    int getUsedIn();
   }
   /**
    * <pre>
@@ -101588,6 +101598,21 @@ public final class Community {
       return updatedMs_;
     }
 
+    public static final int USED_IN_FIELD_NUMBER = 9;
+    private int usedIn_ = 0;
+    /**
+     * <pre>
+     * how many documents of the kind above name this one (topics that teach a lesson, paths that go through a topic); set by the paged admin list only
+     * </pre>
+     *
+     * <code>int32 used_in = 9 [json_name = "usedIn"];</code>
+     * @return The usedIn.
+     */
+    @java.lang.Override
+    public int getUsedIn() {
+      return usedIn_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -101626,6 +101651,9 @@ public final class Community {
       if (updatedMs_ != 0L) {
         output.writeInt64(8, updatedMs_);
       }
+      if (usedIn_ != 0) {
+        output.writeInt32(9, usedIn_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -101663,6 +101691,10 @@ public final class Community {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(8, updatedMs_);
       }
+      if (usedIn_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(9, usedIn_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -101694,6 +101726,8 @@ public final class Community {
           != other.getVersion()) return false;
       if (getUpdatedMs()
           != other.getUpdatedMs()) return false;
+      if (getUsedIn()
+          != other.getUsedIn()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -101723,6 +101757,8 @@ public final class Community {
       hash = (37 * hash) + UPDATED_MS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getUpdatedMs());
+      hash = (37 * hash) + USED_IN_FIELD_NUMBER;
+      hash = (53 * hash) + getUsedIn();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -101868,6 +101904,7 @@ public final class Community {
         textsJson_ = "";
         version_ = 0;
         updatedMs_ = 0L;
+        usedIn_ = 0;
         return this;
       }
 
@@ -101925,6 +101962,9 @@ public final class Community {
         if (((from_bitField0_ & 0x00000080) != 0)) {
           result.updatedMs_ = updatedMs_;
         }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.usedIn_ = usedIn_;
+        }
       }
 
       @java.lang.Override
@@ -101970,6 +102010,9 @@ public final class Community {
         }
         if (other.getUpdatedMs() != 0L) {
           setUpdatedMs(other.getUpdatedMs());
+        }
+        if (other.getUsedIn() != 0) {
+          setUsedIn(other.getUsedIn());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -102037,6 +102080,11 @@ public final class Community {
                 bitField0_ |= 0x00000080;
                 break;
               } // case 64
+              case 72: {
+                usedIn_ = input.readInt32();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 72
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -102466,6 +102514,50 @@ public final class Community {
       public Builder clearUpdatedMs() {
         bitField0_ = (bitField0_ & ~0x00000080);
         updatedMs_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int usedIn_ ;
+      /**
+       * <pre>
+       * how many documents of the kind above name this one (topics that teach a lesson, paths that go through a topic); set by the paged admin list only
+       * </pre>
+       *
+       * <code>int32 used_in = 9 [json_name = "usedIn"];</code>
+       * @return The usedIn.
+       */
+      @java.lang.Override
+      public int getUsedIn() {
+        return usedIn_;
+      }
+      /**
+       * <pre>
+       * how many documents of the kind above name this one (topics that teach a lesson, paths that go through a topic); set by the paged admin list only
+       * </pre>
+       *
+       * <code>int32 used_in = 9 [json_name = "usedIn"];</code>
+       * @param value The usedIn to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUsedIn(int value) {
+
+        usedIn_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * how many documents of the kind above name this one (topics that teach a lesson, paths that go through a topic); set by the paged admin list only
+       * </pre>
+       *
+       * <code>int32 used_in = 9 [json_name = "usedIn"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUsedIn() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        usedIn_ = 0;
         onChanged();
         return this;
       }
@@ -103619,8 +103711,91 @@ public final class Community {
   public interface ListContentAdminRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:chess.v1.ListContentAdminRequest)
       com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * lesson, topic or path; empty is every kind
+     * </pre>
+     *
+     * <code>string kind = 1 [json_name = "kind"];</code>
+     * @return The kind.
+     */
+    java.lang.String getKind();
+    /**
+     * <pre>
+     * lesson, topic or path; empty is every kind
+     * </pre>
+     *
+     * <code>string kind = 1 [json_name = "kind"];</code>
+     * @return The bytes for kind.
+     */
+    com.google.protobuf.ByteString
+        getKindBytes();
+
+    /**
+     * <pre>
+     * part of the id or of the title (any language), case-insensitive
+     * </pre>
+     *
+     * <code>string query = 2 [json_name = "query"];</code>
+     * @return The query.
+     */
+    java.lang.String getQuery();
+    /**
+     * <pre>
+     * part of the id or of the title (any language), case-insensitive
+     * </pre>
+     *
+     * <code>string query = 2 [json_name = "query"];</code>
+     * @return The bytes for query.
+     */
+    com.google.protobuf.ByteString
+        getQueryBytes();
+
+    /**
+     * <pre>
+     * active, retired or empty (both)
+     * </pre>
+     *
+     * <code>string status = 3 [json_name = "status"];</code>
+     * @return The status.
+     */
+    java.lang.String getStatus();
+    /**
+     * <pre>
+     * active, retired or empty (both)
+     * </pre>
+     *
+     * <code>string status = 3 [json_name = "status"];</code>
+     * @return The bytes for status.
+     */
+    com.google.protobuf.ByteString
+        getStatusBytes();
+
+    /**
+     * <code>int32 page_size = 4 [json_name = "pageSize"];</code>
+     * @return The pageSize.
+     */
+    int getPageSize();
+
+    /**
+     * <code>string page_token = 5 [json_name = "pageToken"];</code>
+     * @return The pageToken.
+     */
+    java.lang.String getPageToken();
+    /**
+     * <code>string page_token = 5 [json_name = "pageToken"];</code>
+     * @return The bytes for pageToken.
+     */
+    com.google.protobuf.ByteString
+        getPageTokenBytes();
   }
   /**
+   * <pre>
+   * Without page_size the whole list is returned (the editors need every document to offer their pickers). With it the list is paged,
+   * narrowed by kind, status and a search of the id and the titles, and every document carries used_in.
+   * </pre>
+   *
    * Protobuf type {@code chess.v1.ListContentAdminRequest}
    */
   public static final class ListContentAdminRequest extends
@@ -103642,6 +103817,10 @@ public final class Community {
       super(builder);
     }
     private ListContentAdminRequest() {
+      kind_ = "";
+      query_ = "";
+      status_ = "";
+      pageToken_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -103655,6 +103834,197 @@ public final class Community {
       return chess.v1.Community.internal_static_chess_v1_ListContentAdminRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
               chess.v1.Community.ListContentAdminRequest.class, chess.v1.Community.ListContentAdminRequest.Builder.class);
+    }
+
+    public static final int KIND_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object kind_ = "";
+    /**
+     * <pre>
+     * lesson, topic or path; empty is every kind
+     * </pre>
+     *
+     * <code>string kind = 1 [json_name = "kind"];</code>
+     * @return The kind.
+     */
+    @java.lang.Override
+    public java.lang.String getKind() {
+      java.lang.Object ref = kind_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        kind_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * lesson, topic or path; empty is every kind
+     * </pre>
+     *
+     * <code>string kind = 1 [json_name = "kind"];</code>
+     * @return The bytes for kind.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getKindBytes() {
+      java.lang.Object ref = kind_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        kind_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int QUERY_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object query_ = "";
+    /**
+     * <pre>
+     * part of the id or of the title (any language), case-insensitive
+     * </pre>
+     *
+     * <code>string query = 2 [json_name = "query"];</code>
+     * @return The query.
+     */
+    @java.lang.Override
+    public java.lang.String getQuery() {
+      java.lang.Object ref = query_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        query_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * part of the id or of the title (any language), case-insensitive
+     * </pre>
+     *
+     * <code>string query = 2 [json_name = "query"];</code>
+     * @return The bytes for query.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getQueryBytes() {
+      java.lang.Object ref = query_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        query_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int STATUS_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object status_ = "";
+    /**
+     * <pre>
+     * active, retired or empty (both)
+     * </pre>
+     *
+     * <code>string status = 3 [json_name = "status"];</code>
+     * @return The status.
+     */
+    @java.lang.Override
+    public java.lang.String getStatus() {
+      java.lang.Object ref = status_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        status_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * active, retired or empty (both)
+     * </pre>
+     *
+     * <code>string status = 3 [json_name = "status"];</code>
+     * @return The bytes for status.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getStatusBytes() {
+      java.lang.Object ref = status_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        status_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PAGE_SIZE_FIELD_NUMBER = 4;
+    private int pageSize_ = 0;
+    /**
+     * <code>int32 page_size = 4 [json_name = "pageSize"];</code>
+     * @return The pageSize.
+     */
+    @java.lang.Override
+    public int getPageSize() {
+      return pageSize_;
+    }
+
+    public static final int PAGE_TOKEN_FIELD_NUMBER = 5;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object pageToken_ = "";
+    /**
+     * <code>string page_token = 5 [json_name = "pageToken"];</code>
+     * @return The pageToken.
+     */
+    @java.lang.Override
+    public java.lang.String getPageToken() {
+      java.lang.Object ref = pageToken_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        pageToken_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string page_token = 5 [json_name = "pageToken"];</code>
+     * @return The bytes for pageToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getPageTokenBytes() {
+      java.lang.Object ref = pageToken_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        pageToken_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     private byte memoizedIsInitialized = -1;
@@ -103671,6 +104041,21 @@ public final class Community {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(kind_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, kind_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(query_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, query_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 3, status_);
+      }
+      if (pageSize_ != 0) {
+        output.writeInt32(4, pageSize_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(pageToken_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 5, pageToken_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -103680,6 +104065,22 @@ public final class Community {
       if (size != -1) return size;
 
       size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(kind_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, kind_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(query_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, query_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(3, status_);
+      }
+      if (pageSize_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, pageSize_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(pageToken_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(5, pageToken_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -103695,6 +104096,16 @@ public final class Community {
       }
       chess.v1.Community.ListContentAdminRequest other = (chess.v1.Community.ListContentAdminRequest) obj;
 
+      if (!getKind()
+          .equals(other.getKind())) return false;
+      if (!getQuery()
+          .equals(other.getQuery())) return false;
+      if (!getStatus()
+          .equals(other.getStatus())) return false;
+      if (getPageSize()
+          != other.getPageSize()) return false;
+      if (!getPageToken()
+          .equals(other.getPageToken())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -103706,6 +104117,16 @@ public final class Community {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + KIND_FIELD_NUMBER;
+      hash = (53 * hash) + getKind().hashCode();
+      hash = (37 * hash) + QUERY_FIELD_NUMBER;
+      hash = (53 * hash) + getQuery().hashCode();
+      hash = (37 * hash) + STATUS_FIELD_NUMBER;
+      hash = (53 * hash) + getStatus().hashCode();
+      hash = (37 * hash) + PAGE_SIZE_FIELD_NUMBER;
+      hash = (53 * hash) + getPageSize();
+      hash = (37 * hash) + PAGE_TOKEN_FIELD_NUMBER;
+      hash = (53 * hash) + getPageToken().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -103804,6 +104225,11 @@ public final class Community {
       return builder;
     }
     /**
+     * <pre>
+     * Without page_size the whole list is returned (the editors need every document to offer their pickers). With it the list is paged,
+     * narrowed by kind, status and a search of the id and the titles, and every document carries used_in.
+     * </pre>
+     *
      * Protobuf type {@code chess.v1.ListContentAdminRequest}
      */
     public static final class Builder extends
@@ -103836,6 +104262,12 @@ public final class Community {
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
+        kind_ = "";
+        query_ = "";
+        status_ = "";
+        pageSize_ = 0;
+        pageToken_ = "";
         return this;
       }
 
@@ -103862,8 +104294,28 @@ public final class Community {
       @java.lang.Override
       public chess.v1.Community.ListContentAdminRequest buildPartial() {
         chess.v1.Community.ListContentAdminRequest result = new chess.v1.Community.ListContentAdminRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
+      }
+
+      private void buildPartial0(chess.v1.Community.ListContentAdminRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.kind_ = kind_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.query_ = query_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.status_ = status_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.pageSize_ = pageSize_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.pageToken_ = pageToken_;
+        }
       }
 
       @java.lang.Override
@@ -103878,6 +104330,29 @@ public final class Community {
 
       public Builder mergeFrom(chess.v1.Community.ListContentAdminRequest other) {
         if (other == chess.v1.Community.ListContentAdminRequest.getDefaultInstance()) return this;
+        if (!other.getKind().isEmpty()) {
+          kind_ = other.kind_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getQuery().isEmpty()) {
+          query_ = other.query_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (!other.getStatus().isEmpty()) {
+          status_ = other.status_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        if (other.getPageSize() != 0) {
+          setPageSize(other.getPageSize());
+        }
+        if (!other.getPageToken().isEmpty()) {
+          pageToken_ = other.pageToken_;
+          bitField0_ |= 0x00000010;
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -103904,6 +104379,31 @@ public final class Community {
               case 0:
                 done = true;
                 break;
+              case 10: {
+                kind_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                query_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                status_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              case 32: {
+                pageSize_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 42: {
+                pageToken_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 42
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -103917,6 +104417,387 @@ public final class Community {
         } finally {
           onChanged();
         } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object kind_ = "";
+      /**
+       * <pre>
+       * lesson, topic or path; empty is every kind
+       * </pre>
+       *
+       * <code>string kind = 1 [json_name = "kind"];</code>
+       * @return The kind.
+       */
+      public java.lang.String getKind() {
+        java.lang.Object ref = kind_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          kind_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * lesson, topic or path; empty is every kind
+       * </pre>
+       *
+       * <code>string kind = 1 [json_name = "kind"];</code>
+       * @return The bytes for kind.
+       */
+      public com.google.protobuf.ByteString
+          getKindBytes() {
+        java.lang.Object ref = kind_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          kind_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * lesson, topic or path; empty is every kind
+       * </pre>
+       *
+       * <code>string kind = 1 [json_name = "kind"];</code>
+       * @param value The kind to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKind(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        kind_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * lesson, topic or path; empty is every kind
+       * </pre>
+       *
+       * <code>string kind = 1 [json_name = "kind"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKind() {
+        kind_ = getDefaultInstance().getKind();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * lesson, topic or path; empty is every kind
+       * </pre>
+       *
+       * <code>string kind = 1 [json_name = "kind"];</code>
+       * @param value The bytes for kind to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKindBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        kind_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object query_ = "";
+      /**
+       * <pre>
+       * part of the id or of the title (any language), case-insensitive
+       * </pre>
+       *
+       * <code>string query = 2 [json_name = "query"];</code>
+       * @return The query.
+       */
+      public java.lang.String getQuery() {
+        java.lang.Object ref = query_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          query_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * part of the id or of the title (any language), case-insensitive
+       * </pre>
+       *
+       * <code>string query = 2 [json_name = "query"];</code>
+       * @return The bytes for query.
+       */
+      public com.google.protobuf.ByteString
+          getQueryBytes() {
+        java.lang.Object ref = query_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          query_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * part of the id or of the title (any language), case-insensitive
+       * </pre>
+       *
+       * <code>string query = 2 [json_name = "query"];</code>
+       * @param value The query to set.
+       * @return This builder for chaining.
+       */
+      public Builder setQuery(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        query_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * part of the id or of the title (any language), case-insensitive
+       * </pre>
+       *
+       * <code>string query = 2 [json_name = "query"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearQuery() {
+        query_ = getDefaultInstance().getQuery();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * part of the id or of the title (any language), case-insensitive
+       * </pre>
+       *
+       * <code>string query = 2 [json_name = "query"];</code>
+       * @param value The bytes for query to set.
+       * @return This builder for chaining.
+       */
+      public Builder setQueryBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        query_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object status_ = "";
+      /**
+       * <pre>
+       * active, retired or empty (both)
+       * </pre>
+       *
+       * <code>string status = 3 [json_name = "status"];</code>
+       * @return The status.
+       */
+      public java.lang.String getStatus() {
+        java.lang.Object ref = status_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          status_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * active, retired or empty (both)
+       * </pre>
+       *
+       * <code>string status = 3 [json_name = "status"];</code>
+       * @return The bytes for status.
+       */
+      public com.google.protobuf.ByteString
+          getStatusBytes() {
+        java.lang.Object ref = status_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          status_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * active, retired or empty (both)
+       * </pre>
+       *
+       * <code>string status = 3 [json_name = "status"];</code>
+       * @param value The status to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStatus(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        status_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * active, retired or empty (both)
+       * </pre>
+       *
+       * <code>string status = 3 [json_name = "status"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStatus() {
+        status_ = getDefaultInstance().getStatus();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * active, retired or empty (both)
+       * </pre>
+       *
+       * <code>string status = 3 [json_name = "status"];</code>
+       * @param value The bytes for status to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStatusBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        status_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      private int pageSize_ ;
+      /**
+       * <code>int32 page_size = 4 [json_name = "pageSize"];</code>
+       * @return The pageSize.
+       */
+      @java.lang.Override
+      public int getPageSize() {
+        return pageSize_;
+      }
+      /**
+       * <code>int32 page_size = 4 [json_name = "pageSize"];</code>
+       * @param value The pageSize to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPageSize(int value) {
+
+        pageSize_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 page_size = 4 [json_name = "pageSize"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPageSize() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        pageSize_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object pageToken_ = "";
+      /**
+       * <code>string page_token = 5 [json_name = "pageToken"];</code>
+       * @return The pageToken.
+       */
+      public java.lang.String getPageToken() {
+        java.lang.Object ref = pageToken_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          pageToken_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string page_token = 5 [json_name = "pageToken"];</code>
+       * @return The bytes for pageToken.
+       */
+      public com.google.protobuf.ByteString
+          getPageTokenBytes() {
+        java.lang.Object ref = pageToken_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          pageToken_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string page_token = 5 [json_name = "pageToken"];</code>
+       * @param value The pageToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPageToken(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        pageToken_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string page_token = 5 [json_name = "pageToken"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPageToken() {
+        pageToken_ = getDefaultInstance().getPageToken();
+        bitField0_ = (bitField0_ & ~0x00000010);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string page_token = 5 [json_name = "pageToken"];</code>
+       * @param value The bytes for pageToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPageTokenBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        pageToken_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
         return this;
       }
 
@@ -103998,6 +104879,28 @@ public final class Community {
      */
     chess.v1.Community.ContentDocOrBuilder getDocsOrBuilder(
         int index);
+
+    /**
+     * <code>string next_page_token = 2 [json_name = "nextPageToken"];</code>
+     * @return The nextPageToken.
+     */
+    java.lang.String getNextPageToken();
+    /**
+     * <code>string next_page_token = 2 [json_name = "nextPageToken"];</code>
+     * @return The bytes for nextPageToken.
+     */
+    com.google.protobuf.ByteString
+        getNextPageTokenBytes();
+
+    /**
+     * <pre>
+     * how many documents match, over all pages (set when paged)
+     * </pre>
+     *
+     * <code>int32 total = 3 [json_name = "total"];</code>
+     * @return The total.
+     */
+    int getTotal();
   }
   /**
    * Protobuf type {@code chess.v1.ListContentAdminResponse}
@@ -104022,6 +104925,7 @@ public final class Community {
     }
     private ListContentAdminResponse() {
       docs_ = java.util.Collections.emptyList();
+      nextPageToken_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -104078,6 +104982,60 @@ public final class Community {
       return docs_.get(index);
     }
 
+    public static final int NEXT_PAGE_TOKEN_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object nextPageToken_ = "";
+    /**
+     * <code>string next_page_token = 2 [json_name = "nextPageToken"];</code>
+     * @return The nextPageToken.
+     */
+    @java.lang.Override
+    public java.lang.String getNextPageToken() {
+      java.lang.Object ref = nextPageToken_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        nextPageToken_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string next_page_token = 2 [json_name = "nextPageToken"];</code>
+     * @return The bytes for nextPageToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getNextPageTokenBytes() {
+      java.lang.Object ref = nextPageToken_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        nextPageToken_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TOTAL_FIELD_NUMBER = 3;
+    private int total_ = 0;
+    /**
+     * <pre>
+     * how many documents match, over all pages (set when paged)
+     * </pre>
+     *
+     * <code>int32 total = 3 [json_name = "total"];</code>
+     * @return The total.
+     */
+    @java.lang.Override
+    public int getTotal() {
+      return total_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -104095,6 +105053,12 @@ public final class Community {
       for (int i = 0; i < docs_.size(); i++) {
         output.writeMessage(1, docs_.get(i));
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(nextPageToken_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, nextPageToken_);
+      }
+      if (total_ != 0) {
+        output.writeInt32(3, total_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -104107,6 +105071,13 @@ public final class Community {
       for (int i = 0; i < docs_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, docs_.get(i));
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(nextPageToken_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, nextPageToken_);
+      }
+      if (total_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, total_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -104125,6 +105096,10 @@ public final class Community {
 
       if (!getDocsList()
           .equals(other.getDocsList())) return false;
+      if (!getNextPageToken()
+          .equals(other.getNextPageToken())) return false;
+      if (getTotal()
+          != other.getTotal()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -104140,6 +105115,10 @@ public final class Community {
         hash = (37 * hash) + DOCS_FIELD_NUMBER;
         hash = (53 * hash) + getDocsList().hashCode();
       }
+      hash = (37 * hash) + NEXT_PAGE_TOKEN_FIELD_NUMBER;
+      hash = (53 * hash) + getNextPageToken().hashCode();
+      hash = (37 * hash) + TOTAL_FIELD_NUMBER;
+      hash = (53 * hash) + getTotal();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -104278,6 +105257,8 @@ public final class Community {
           docsBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000001);
+        nextPageToken_ = "";
+        total_ = 0;
         return this;
       }
 
@@ -104324,6 +105305,12 @@ public final class Community {
 
       private void buildPartial0(chess.v1.Community.ListContentAdminResponse result) {
         int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.nextPageToken_ = nextPageToken_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.total_ = total_;
+        }
       }
 
       @java.lang.Override
@@ -104364,6 +105351,14 @@ public final class Community {
             }
           }
         }
+        if (!other.getNextPageToken().isEmpty()) {
+          nextPageToken_ = other.nextPageToken_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (other.getTotal() != 0) {
+          setTotal(other.getTotal());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -104403,6 +105398,16 @@ public final class Community {
                 }
                 break;
               } // case 10
+              case 18: {
+                nextPageToken_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 24: {
+                total_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -104658,6 +105663,122 @@ public final class Community {
           docs_ = null;
         }
         return docsBuilder_;
+      }
+
+      private java.lang.Object nextPageToken_ = "";
+      /**
+       * <code>string next_page_token = 2 [json_name = "nextPageToken"];</code>
+       * @return The nextPageToken.
+       */
+      public java.lang.String getNextPageToken() {
+        java.lang.Object ref = nextPageToken_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          nextPageToken_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string next_page_token = 2 [json_name = "nextPageToken"];</code>
+       * @return The bytes for nextPageToken.
+       */
+      public com.google.protobuf.ByteString
+          getNextPageTokenBytes() {
+        java.lang.Object ref = nextPageToken_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          nextPageToken_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string next_page_token = 2 [json_name = "nextPageToken"];</code>
+       * @param value The nextPageToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNextPageToken(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        nextPageToken_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string next_page_token = 2 [json_name = "nextPageToken"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearNextPageToken() {
+        nextPageToken_ = getDefaultInstance().getNextPageToken();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string next_page_token = 2 [json_name = "nextPageToken"];</code>
+       * @param value The bytes for nextPageToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNextPageTokenBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        nextPageToken_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private int total_ ;
+      /**
+       * <pre>
+       * how many documents match, over all pages (set when paged)
+       * </pre>
+       *
+       * <code>int32 total = 3 [json_name = "total"];</code>
+       * @return The total.
+       */
+      @java.lang.Override
+      public int getTotal() {
+        return total_;
+      }
+      /**
+       * <pre>
+       * how many documents match, over all pages (set when paged)
+       * </pre>
+       *
+       * <code>int32 total = 3 [json_name = "total"];</code>
+       * @param value The total to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTotal(int value) {
+
+        total_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * how many documents match, over all pages (set when paged)
+       * </pre>
+       *
+       * <code>int32 total = 3 [json_name = "total"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTotal() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        total_ = 0;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:chess.v1.ListContentAdminResponse)
@@ -119830,243 +120951,248 @@ java.lang.String defaultValue) {
       "line_key\030\001 \001(\tR\007lineKey\022\030\n\007perfect\030\002 \001(\010" +
       "R\007perfect\"i\n\025ReviewOpeningResponse\022\031\n\010li" +
       "ne_key\030\001 \001(\tR\007lineKey\0225\n\010progress\030\002 \001(\0132" +
-      "\031.chess.v1.OpeningProgressR\010progress\"\333\001\n" +
+      "\031.chess.v1.OpeningProgressR\010progress\"\364\001\n" +
       "\nContentDoc\022\022\n\004kind\030\001 \001(\tR\004kind\022\016\n\002id\030\002 " +
       "\001(\tR\002id\022\032\n\010position\030\003 \001(\005R\010position\022\032\n\010a" +
       "rchived\030\004 \001(\010R\010archived\022\031\n\010doc_json\030\005 \001(" +
       "\tR\007docJson\022\035\n\ntexts_json\030\006 \001(\tR\ttextsJso" +
       "n\022\030\n\007version\030\007 \001(\005R\007version\022\035\n\nupdated_m" +
-      "s\030\010 \001(\003R\tupdatedMs\"\024\n\022ListContentRequest" +
-      "\"?\n\023ListContentResponse\022(\n\004docs\030\001 \003(\0132\024." +
-      "chess.v1.ContentDocR\004docs\"\031\n\027ListContent" +
-      "AdminRequest\"D\n\030ListContentAdminResponse" +
-      "\022(\n\004docs\030\001 \003(\0132\024.chess.v1.ContentDocR\004do" +
-      "cs\"\304\001\n\022SaveContentRequest\022\022\n\004kind\030\001 \001(\tR" +
-      "\004kind\022\016\n\002id\030\002 \001(\tR\002id\022\032\n\010position\030\003 \001(\005R" +
-      "\010position\022\032\n\010archived\030\004 \001(\010R\010archived\022\031\n" +
-      "\010doc_json\030\005 \001(\tR\007docJson\022\035\n\ntexts_json\030\006" +
-      " \001(\tR\ttextsJson\022\030\n\007version\030\007 \001(\005R\007versio" +
-      "n\"=\n\023SaveContentResponse\022&\n\003doc\030\001 \001(\0132\024." +
-      "chess.v1.ContentDocR\003doc\"\276\002\n\010BadgeDef\022\016\n" +
-      "\002id\030\001 \001(\tR\002id\022\026\n\006metric\030\002 \001(\tR\006metric\022\026\n" +
-      "\006target\030\003 \001(\005R\006target\022\022\n\004icon\030\004 \001(\tR\004ico" +
-      "n\022\032\n\010position\030\005 \001(\005R\010position\022\032\n\010archive" +
-      "d\030\006 \001(\010R\010archived\0223\n\005names\030\007 \003(\0132\035.chess" +
-      ".v1.BadgeDef.NamesEntryR\005names\022\030\n\007versio" +
-      "n\030\010 \001(\005R\007version\022\035\n\nupdated_ms\030\t \001(\003R\tup" +
-      "datedMs\0328\n\nNamesEntry\022\020\n\003key\030\001 \001(\tR\003key\022" +
-      "\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\023\n\021ListBadgesR" +
-      "equest\"p\n\022ListBadgesResponse\022*\n\006badges\030\001" +
-      " \003(\0132\022.chess.v1.BadgeDefR\006badges\022\030\n\007metr" +
-      "ics\030\002 \003(\tR\007metrics\022\024\n\005icons\030\003 \003(\tR\005icons" +
-      "\"\257\002\n\020SaveBadgeRequest\022\016\n\002id\030\001 \001(\tR\002id\022\026\n" +
-      "\006metric\030\002 \001(\tR\006metric\022\026\n\006target\030\003 \001(\005R\006t" +
-      "arget\022\022\n\004icon\030\004 \001(\tR\004icon\022\032\n\010position\030\005 " +
-      "\001(\005R\010position\022\032\n\010archived\030\006 \001(\010R\010archive",
-      "d\022;\n\005names\030\007 \003(\0132%.chess.v1.SaveBadgeReq" +
-      "uest.NamesEntryR\005names\022\030\n\007version\030\010 \001(\005R" +
-      "\007version\0328\n\nNamesEntry\022\020\n\003key\030\001 \001(\tR\003key" +
-      "\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"=\n\021SaveBadgeR" +
-      "esponse\022(\n\005badge\030\001 \001(\0132\022.chess.v1.BadgeD" +
-      "efR\005badge\"\027\n\025GetPuzzleStatsRequest\"\233\001\n\026G" +
-      "etPuzzleStatsResponse\022\024\n\005total\030\001 \001(\005R\005to" +
-      "tal\022\035\n\nmin_rating\030\002 \001(\005R\tminRating\022\035\n\nma" +
-      "x_rating\030\003 \001(\005R\tmaxRating\022-\n\006themes\030\004 \003(" +
-      "\0132\025.chess.v1.PuzzleThemeR\006themes\"v\n\014Impo" +
-      "rtPuzzle\022\016\n\002id\030\001 \001(\tR\002id\022\020\n\003fen\030\002 \001(\tR\003f" +
-      "en\022\024\n\005moves\030\003 \003(\tR\005moves\022\026\n\006rating\030\004 \001(\005" +
-      "R\006rating\022\026\n\006themes\030\005 \003(\tR\006themes\"H\n\024Impo" +
-      "rtPuzzlesRequest\0220\n\007puzzles\030\001 \003(\0132\026.ches" +
-      "s.v1.ImportPuzzleR\007puzzles\"8\n\016RejectedPu" +
-      "zzle\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006reason\030\002 \001(\tR\006re" +
-      "ason\"\220\001\n\025ImportPuzzlesResponse\022\032\n\010import" +
-      "ed\030\001 \001(\005R\010imported\0224\n\010rejected\030\002 \003(\0132\030.c" +
-      "hess.v1.RejectedPuzzleR\010rejected\022%\n\016reje" +
-      "cted_count\030\003 \001(\005R\rrejectedCount\"\024\n\022GetSe" +
-      "ttingsRequest\")\n\023GetSettingsResponse\022\022\n\004" +
-      "data\030\001 \001(\tR\004data\"+\n\025UpdateSettingsReques" +
-      "t\022\022\n\004data\030\001 \001(\tR\004data\",\n\026UpdateSettingsR" +
-      "esponse\022\022\n\004data\030\001 \001(\tR\004data2\200\016\n\016ProfileS" +
-      "ervice\022f\n\013GetProfiles\022\034.chess.v1.GetProf" +
-      "ilesRequest\032\035.chess.v1.GetProfilesRespon" +
-      "se\"\032\322\363\030\026R\024chess:profile:manage\022i\n\014SetPar" +
-      "entPin\022\035.chess.v1.SetParentPinRequest\032\036." +
-      "chess.v1.SetParentPinResponse\"\032\322\363\030\026R\024che" +
-      "ss:profile:manage\022l\n\rCreateProfile\022\036.che" +
-      "ss.v1.CreateProfileRequest\032\037.chess.v1.Cr" +
-      "eateProfileResponse\"\032\322\363\030\026R\024chess:profile" +
-      ":manage\022l\n\rDeleteProfile\022\036.chess.v1.Dele" +
-      "teProfileRequest\032\037.chess.v1.DeleteProfil" +
-      "eResponse\"\032\322\363\030\026R\024chess:profile:manage\022l\n" +
-      "\rSwitchProfile\022\036.chess.v1.SwitchProfileR" +
-      "equest\032\037.chess.v1.SwitchProfileResponse\"" +
-      "\032\322\363\030\026R\024chess:profile:manage\022o\n\016InviteGua" +
-      "rdian\022\037.chess.v1.InviteGuardianRequest\032 " +
-      ".chess.v1.InviteGuardianResponse\"\032\322\363\030\026R\024" +
-      "chess:profile:manage\022{\n\022ListProfileInvit" +
-      "es\022#.chess.v1.ListProfileInvitesRequest\032" +
-      "$.chess.v1.ListProfileInvitesResponse\"\032\322" +
-      "\363\030\026R\024chess:profile:manage\022\201\001\n\024RespondPro" +
-      "fileInvite\022%.chess.v1.RespondProfileInvi" +
-      "teRequest\032&.chess.v1.RespondProfileInvit" +
-      "eResponse\"\032\322\363\030\026R\024chess:profile:manage\022~\n" +
-      "\023CancelProfileInvite\022$.chess.v1.CancelPr" +
-      "ofileInviteRequest\032%.chess.v1.CancelProf" +
-      "ileInviteResponse\"\032\322\363\030\026R\024chess:profile:m" +
-      "anage\022o\n\016RemoveGuardian\022\037.chess.v1.Remov" +
-      "eGuardianRequest\032 .chess.v1.RemoveGuardi" +
-      "anResponse\"\032\322\363\030\026R\024chess:profile:manage\022l" +
-      "\n\rRenameProfile\022\036.chess.v1.RenameProfile" +
-      "Request\032\037.chess.v1.RenameProfileResponse" +
-      "\"\032\322\363\030\026R\024chess:profile:manage\022\201\001\n\024CreateG" +
-      "raduationCode\022%.chess.v1.CreateGraduatio" +
-      "nCodeRequest\032&.chess.v1.CreateGraduation" +
-      "CodeResponse\"\032\322\363\030\026R\024chess:profile:manage" +
-      "\022\201\001\n\024RedeemGraduationCode\022%.chess.v1.Red" +
-      "eemGraduationCodeRequest\032&.chess.v1.Rede" +
-      "emGraduationCodeResponse\"\032\322\363\030\026R\024chess:pr" +
-      "ofile:manage\022{\n\022CreateTransferCode\022#.che" +
-      "ss.v1.CreateTransferCodeRequest\032$.chess." +
-      "v1.CreateTransferCodeResponse\"\032\322\363\030\026R\024che" +
-      "ss:profile:manage\022{\n\022RedeemTransferCode\022" +
-      "#.chess.v1.RedeemTransferCodeRequest\032$.c" +
-      "hess.v1.RedeemTransferCodeResponse\"\032\322\363\030\026" +
-      "R\024chess:profile:manage2\212\017\n\rSocialService" +
-      "\022m\n\017ListPublicGames\022 .chess.v1.ListPubli" +
-      "cGamesRequest\032!.chess.v1.ListPublicGames" +
-      "Response\"\025\322\363\030\021R\017chess:game:read\022v\n\022ListW" +
-      "orkspaceGames\022#.chess.v1.ListWorkspaceGa" +
-      "mesRequest\032$.chess.v1.ListWorkspaceGames" +
-      "Response\"\025\322\363\030\021R\017chess:game:read\022\205\001\n\027GetW" +
-      "orkspaceLeaderboard\022(.chess.v1.GetWorksp" +
-      "aceLeaderboardRequest\032).chess.v1.GetWork" +
-      "spaceLeaderboardResponse\"\025\322\363\030\021R\017chess:ga" +
-      "me:read\022a\n\013GetSettings\022\034.chess.v1.GetSet" +
-      "tingsRequest\032\035.chess.v1.GetSettingsRespo" +
-      "nse\"\025\322\363\030\021R\017chess:game:play\022j\n\016UpdateSett" +
-      "ings\022\037.chess.v1.UpdateSettingsRequest\032 ." +
-      "chess.v1.UpdateSettingsResponse\"\025\322\363\030\021R\017c" +
-      "hess:game:play\022p\n\020GetQueueCooldown\022!.che" +
-      "ss.v1.GetQueueCooldownRequest\032\".chess.v1" +
-      ".GetQueueCooldownResponse\"\025\322\363\030\021R\017chess:g" +
-      "ame:play\022c\n\013SendMessage\022\034.chess.v1.SendM" +
-      "essageRequest\032\035.chess.v1.SendMessageResp" +
-      "onse\"\027\322\363\030\023R\021chess:social:play\022d\n\014ListMes" +
-      "sages\022\035.chess.v1.ListMessagesRequest\032\036.c" +
-      "hess.v1.ListMessagesResponse\"\025\322\363\030\021R\017ches" +
-      "s:game:read\022W\n\007SetMute\022\030.chess.v1.SetMut" +
-      "eRequest\032\031.chess.v1.SetMuteResponse\"\027\322\363\030" +
-      "\023R\021chess:social:play\022]\n\tHeartbeat\022\032.ches" +
-      "s.v1.HeartbeatRequest\032\033.chess.v1.Heartbe" +
-      "atResponse\"\027\322\363\030\023R\021chess:social:play\022\201\001\n\025" +
-      "ListWorkspacePresence\022&.chess.v1.ListWor" +
-      "kspacePresenceRequest\032\'.chess.v1.ListWor" +
-      "kspacePresenceResponse\"\027\322\363\030\023R\021chess:soci" +
-      "al:play\022c\n\013ListFriends\022\034.chess.v1.ListFr" +
-      "iendsRequest\032\035.chess.v1.ListFriendsRespo" +
-      "nse\"\027\322\363\030\023R\021chess:social:play\022i\n\rRequestF" +
-      "riend\022\036.chess.v1.RequestFriendRequest\032\037." +
-      "chess.v1.RequestFriendResponse\"\027\322\363\030\023R\021ch" +
-      "ess:social:play\022i\n\rRespondFriend\022\036.chess" +
-      ".v1.RespondFriendRequest\032\037.chess.v1.Resp" +
-      "ondFriendResponse\"\027\322\363\030\023R\021chess:social:pl" +
-      "ay\022f\n\014RemoveFriend\022\035.chess.v1.RemoveFrie" +
-      "ndRequest\032\036.chess.v1.RemoveFriendRespons" +
-      "e\"\027\322\363\030\023R\021chess:social:play\022Z\n\010SetBlock\022\031" +
-      ".chess.v1.SetBlockRequest\032\032.chess.v1.Set" +
-      "BlockResponse\"\027\322\363\030\023R\021chess:social:play\022l" +
-      "\n\016ListChallenges\022\037.chess.v1.ListChalleng" +
-      "esRequest\032 .chess.v1.ListChallengesRespo" +
-      "nse\"\027\322\363\030\023R\021chess:social:play\022U\n\007Rematch\022" +
-      "\030.chess.v1.RematchRequest\032\031.chess.v1.Rem" +
-      "atchResponse\"\025\322\363\030\021R\017chess:game:play2\363\017\n\021" +
-      "TournamentService\022x\n\020CreateTournament\022!." +
-      "chess.v1.CreateTournamentRequest\032\".chess" +
-      ".v1.CreateTournamentResponse\"\035\322\363\030\031R\027ches" +
-      "s:tournament:create\022s\n\017ListTournaments\022 " +
-      ".chess.v1.ListTournamentsRequest\032!.chess" +
-      ".v1.ListTournamentsResponse\"\033\322\363\030\027R\025chess" +
-      ":tournament:play\022m\n\rGetTournament\022\036.ches" +
-      "s.v1.GetTournamentRequest\032\037.chess.v1.Get" +
-      "TournamentResponse\"\033\322\363\030\027R\025chess:tourname" +
-      "nt:play\022p\n\016JoinTournament\022\037.chess.v1.Joi" +
-      "nTournamentRequest\032 .chess.v1.JoinTourna" +
-      "mentResponse\"\033\322\363\030\027R\025chess:tournament:pla" +
-      "y\022|\n\022WithdrawTournament\022#.chess.v1.Withd" +
-      "rawTournamentRequest\032$.chess.v1.Withdraw" +
-      "TournamentResponse\"\033\322\363\030\027R\025chess:tourname" +
-      "nt:play\022x\n\020CancelTournament\022!.chess.v1.C" +
-      "ancelTournamentRequest\032\".chess.v1.Cancel" +
-      "TournamentResponse\"\035\322\363\030\031R\027chess:tourname" +
-      "nt:create\022x\n\020UpdateTournament\022!.chess.v1" +
-      ".UpdateTournamentRequest\032\".chess.v1.Upda" +
-      "teTournamentResponse\"\035\322\363\030\031R\027chess:tourna" +
-      "ment:create\022\204\001\n\024TransitionTournament\022%.c" +
-      "hess.v1.TransitionTournamentRequest\032&.ch" +
-      "ess.v1.TransitionTournamentResponse\"\035\322\363\030" +
-      "\031R\027chess:tournament:create\022v\n\020ListPartic" +
-      "ipants\022!.chess.v1.ListParticipantsReques" +
-      "t\032\".chess.v1.ListParticipantsResponse\"\033\322" +
-      "\363\030\027R\025chess:tournament:play\022~\n\022ReviewRegi" +
-      "stration\022#.chess.v1.ReviewRegistrationRe" +
-      "quest\032$.chess.v1.ReviewRegistrationRespo" +
-      "nse\"\035\322\363\030\031R\027chess:tournament:create\022~\n\022In" +
-      "viteToTournament\022#.chess.v1.InviteToTour" +
-      "namentRequest\032$.chess.v1.InviteToTournam" +
-      "entResponse\"\035\322\363\030\031R\027chess:tournament:crea" +
-      "te\022x\n\020DisqualifyPlayer\022!.chess.v1.Disqua" +
-      "lifyPlayerRequest\032\".chess.v1.DisqualifyP" +
-      "layerResponse\"\035\322\363\030\031R\027chess:tournament:cr" +
-      "eate\022`\n\010SetSeeds\022\031.chess.v1.SetSeedsRequ" +
-      "est\032\032.chess.v1.SetSeedsResponse\"\035\322\363\030\031R\027c" +
-      "hess:tournament:create\022l\n\014SetOrganizer\022\035" +
-      ".chess.v1.SetOrganizerRequest\032\036.chess.v1" +
-      ".SetOrganizerResponse\"\035\322\363\030\031R\027chess:tourn" +
-      "ament:create\022u\n\017RemoveOrganizer\022 .chess." +
-      "v1.RemoveOrganizerRequest\032!.chess.v1.Rem" +
-      "oveOrganizerResponse\"\035\322\363\030\031R\027chess:tourna" +
-      "ment:create\022p\n\016SetMatchResult\022\037.chess.v1" +
-      ".SetMatchResultRequest\032 .chess.v1.SetMat" +
-      "chResultResponse\"\033\322\363\030\027R\025chess:tournament" +
-      ":play\022j\n\014DisputeMatch\022\035.chess.v1.Dispute" +
-      "MatchRequest\032\036.chess.v1.DisputeMatchResp" +
-      "onse\"\033\322\363\030\027R\025chess:tournament:play2\236\004\n\016Co" +
-      "ntentService\022f\n\013ListContent\022\034.chess.v1.L" +
-      "istContentRequest\032\035.chess.v1.ListContent" +
-      "Response\"\032\322\363\030\026R\024chess:progress:write\022u\n\020" +
-      "ListContentAdmin\022!.chess.v1.ListContentA" +
-      "dminRequest\032\".chess.v1.ListContentAdminR" +
-      "esponse\"\032\322\363\030\026R\024chess:content:manage\022c\n\nL" +
-      "istBadges\022\033.chess.v1.ListBadgesRequest\032\034" +
-      ".chess.v1.ListBadgesResponse\"\032\322\363\030\026R\024ches" +
-      "s:content:manage\022`\n\tSaveBadge\022\032.chess.v1" +
-      ".SaveBadgeRequest\032\033.chess.v1.SaveBadgeRe" +
-      "sponse\"\032\322\363\030\026R\024chess:content:manage\022f\n\013Sa" +
-      "veContent\022\034.chess.v1.SaveContentRequest\032" +
-      "\035.chess.v1.SaveContentResponse\"\032\322\363\030\026R\024ch" +
-      "ess:content:manage2\363\001\n\022PuzzleAdminServic" +
-      "e\022o\n\016GetPuzzleStats\022\037.chess.v1.GetPuzzle" +
-      "StatsRequest\032 .chess.v1.GetPuzzleStatsRe" +
-      "sponse\"\032\322\363\030\026R\024chess:content:manage\022l\n\rIm" +
-      "portPuzzles\022\036.chess.v1.ImportPuzzlesRequ" +
-      "est\032\037.chess.v1.ImportPuzzlesResponse\"\032\322\363" +
-      "\030\026R\024chess:content:manage2\257\004\n\016OpeningServ" +
-      "ice\022g\n\014ListOpenings\022\035.chess.v1.ListOpeni" +
-      "ngsRequest\032\036.chess.v1.ListOpeningsRespon" +
-      "se\"\030\322\363\030\024R\022chess:opening:play\022j\n\rReviewOp" +
-      "ening\022\036.chess.v1.ReviewOpeningRequest\032\037." +
-      "chess.v1.ReviewOpeningResponse\"\030\322\363\030\024R\022ch" +
-      "ess:opening:play\022j\n\rGetRepertoire\022\036.ches" +
-      "s.v1.GetRepertoireRequest\032\037.chess.v1.Get" +
-      "RepertoireResponse\"\030\322\363\030\024R\022chess:opening:" +
-      "play\022v\n\021SetRepertoireLine\022\".chess.v1.Set" +
-      "RepertoireLineRequest\032#.chess.v1.SetRepe" +
-      "rtoireLineResponse\"\030\322\363\030\024R\022chess:opening:" +
-      "play\022d\n\013SetMoveNote\022\034.chess.v1.SetMoveNo" +
-      "teRequest\032\035.chess.v1.SetMoveNoteResponse" +
-      "\"\030\322\363\030\024R\022chess:opening:playB-Z+github.com" +
-      "/huponx/protogen/chess/v1;chessv1b\006proto" +
-      "3"
+      "s\030\010 \001(\003R\tupdatedMs\022\027\n\007used_in\030\t \001(\005R\006use" +
+      "dIn\"\024\n\022ListContentRequest\"?\n\023ListContent" +
+      "Response\022(\n\004docs\030\001 \003(\0132\024.chess.v1.Conten" +
+      "tDocR\004docs\"\227\001\n\027ListContentAdminRequest\022\022" +
+      "\n\004kind\030\001 \001(\tR\004kind\022\024\n\005query\030\002 \001(\tR\005query" +
+      "\022\026\n\006status\030\003 \001(\tR\006status\022\033\n\tpage_size\030\004 " +
+      "\001(\005R\010pageSize\022\035\n\npage_token\030\005 \001(\tR\tpageT" +
+      "oken\"\202\001\n\030ListContentAdminResponse\022(\n\004doc" +
+      "s\030\001 \003(\0132\024.chess.v1.ContentDocR\004docs\022&\n\017n" +
+      "ext_page_token\030\002 \001(\tR\rnextPageToken\022\024\n\005t" +
+      "otal\030\003 \001(\005R\005total\"\304\001\n\022SaveContentRequest" +
+      "\022\022\n\004kind\030\001 \001(\tR\004kind\022\016\n\002id\030\002 \001(\tR\002id\022\032\n\010" +
+      "position\030\003 \001(\005R\010position\022\032\n\010archived\030\004 \001" +
+      "(\010R\010archived\022\031\n\010doc_json\030\005 \001(\tR\007docJson\022" +
+      "\035\n\ntexts_json\030\006 \001(\tR\ttextsJson\022\030\n\007versio" +
+      "n\030\007 \001(\005R\007version\"=\n\023SaveContentResponse\022" +
+      "&\n\003doc\030\001 \001(\0132\024.chess.v1.ContentDocR\003doc\"" +
+      "\276\002\n\010BadgeDef\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006metric\030\002" +
+      " \001(\tR\006metric\022\026\n\006target\030\003 \001(\005R\006target\022\022\n\004" +
+      "icon\030\004 \001(\tR\004icon\022\032\n\010position\030\005 \001(\005R\010posi" +
+      "tion\022\032\n\010archived\030\006 \001(\010R\010archived\0223\n\005name" +
+      "s\030\007 \003(\0132\035.chess.v1.BadgeDef.NamesEntryR\005" +
+      "names\022\030\n\007version\030\010 \001(\005R\007version\022\035\n\nupdat" +
+      "ed_ms\030\t \001(\003R\tupdatedMs\0328\n\nNamesEntry\022\020\n\003" +
+      "key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001" +
+      "\"\023\n\021ListBadgesRequest\"p\n\022ListBadgesRespo" +
+      "nse\022*\n\006badges\030\001 \003(\0132\022.chess.v1.BadgeDefR",
+      "\006badges\022\030\n\007metrics\030\002 \003(\tR\007metrics\022\024\n\005ico" +
+      "ns\030\003 \003(\tR\005icons\"\257\002\n\020SaveBadgeRequest\022\016\n\002" +
+      "id\030\001 \001(\tR\002id\022\026\n\006metric\030\002 \001(\tR\006metric\022\026\n\006" +
+      "target\030\003 \001(\005R\006target\022\022\n\004icon\030\004 \001(\tR\004icon" +
+      "\022\032\n\010position\030\005 \001(\005R\010position\022\032\n\010archived" +
+      "\030\006 \001(\010R\010archived\022;\n\005names\030\007 \003(\0132%.chess." +
+      "v1.SaveBadgeRequest.NamesEntryR\005names\022\030\n" +
+      "\007version\030\010 \001(\005R\007version\0328\n\nNamesEntry\022\020\n" +
+      "\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028" +
+      "\001\"=\n\021SaveBadgeResponse\022(\n\005badge\030\001 \001(\0132\022." +
+      "chess.v1.BadgeDefR\005badge\"\027\n\025GetPuzzleSta" +
+      "tsRequest\"\233\001\n\026GetPuzzleStatsResponse\022\024\n\005" +
+      "total\030\001 \001(\005R\005total\022\035\n\nmin_rating\030\002 \001(\005R\t" +
+      "minRating\022\035\n\nmax_rating\030\003 \001(\005R\tmaxRating" +
+      "\022-\n\006themes\030\004 \003(\0132\025.chess.v1.PuzzleThemeR" +
+      "\006themes\"v\n\014ImportPuzzle\022\016\n\002id\030\001 \001(\tR\002id\022" +
+      "\020\n\003fen\030\002 \001(\tR\003fen\022\024\n\005moves\030\003 \003(\tR\005moves\022" +
+      "\026\n\006rating\030\004 \001(\005R\006rating\022\026\n\006themes\030\005 \003(\tR" +
+      "\006themes\"H\n\024ImportPuzzlesRequest\0220\n\007puzzl" +
+      "es\030\001 \003(\0132\026.chess.v1.ImportPuzzleR\007puzzle" +
+      "s\"8\n\016RejectedPuzzle\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006r" +
+      "eason\030\002 \001(\tR\006reason\"\220\001\n\025ImportPuzzlesRes" +
+      "ponse\022\032\n\010imported\030\001 \001(\005R\010imported\0224\n\010rej" +
+      "ected\030\002 \003(\0132\030.chess.v1.RejectedPuzzleR\010r" +
+      "ejected\022%\n\016rejected_count\030\003 \001(\005R\rrejecte" +
+      "dCount\"\024\n\022GetSettingsRequest\")\n\023GetSetti" +
+      "ngsResponse\022\022\n\004data\030\001 \001(\tR\004data\"+\n\025Updat" +
+      "eSettingsRequest\022\022\n\004data\030\001 \001(\tR\004data\",\n\026" +
+      "UpdateSettingsResponse\022\022\n\004data\030\001 \001(\tR\004da" +
+      "ta2\200\016\n\016ProfileService\022f\n\013GetProfiles\022\034.c" +
+      "hess.v1.GetProfilesRequest\032\035.chess.v1.Ge" +
+      "tProfilesResponse\"\032\322\363\030\026R\024chess:profile:m" +
+      "anage\022i\n\014SetParentPin\022\035.chess.v1.SetPare" +
+      "ntPinRequest\032\036.chess.v1.SetParentPinResp" +
+      "onse\"\032\322\363\030\026R\024chess:profile:manage\022l\n\rCrea" +
+      "teProfile\022\036.chess.v1.CreateProfileReques" +
+      "t\032\037.chess.v1.CreateProfileResponse\"\032\322\363\030\026" +
+      "R\024chess:profile:manage\022l\n\rDeleteProfile\022" +
+      "\036.chess.v1.DeleteProfileRequest\032\037.chess." +
+      "v1.DeleteProfileResponse\"\032\322\363\030\026R\024chess:pr" +
+      "ofile:manage\022l\n\rSwitchProfile\022\036.chess.v1" +
+      ".SwitchProfileRequest\032\037.chess.v1.SwitchP" +
+      "rofileResponse\"\032\322\363\030\026R\024chess:profile:mana" +
+      "ge\022o\n\016InviteGuardian\022\037.chess.v1.InviteGu" +
+      "ardianRequest\032 .chess.v1.InviteGuardianR" +
+      "esponse\"\032\322\363\030\026R\024chess:profile:manage\022{\n\022L" +
+      "istProfileInvites\022#.chess.v1.ListProfile" +
+      "InvitesRequest\032$.chess.v1.ListProfileInv" +
+      "itesResponse\"\032\322\363\030\026R\024chess:profile:manage" +
+      "\022\201\001\n\024RespondProfileInvite\022%.chess.v1.Res" +
+      "pondProfileInviteRequest\032&.chess.v1.Resp" +
+      "ondProfileInviteResponse\"\032\322\363\030\026R\024chess:pr" +
+      "ofile:manage\022~\n\023CancelProfileInvite\022$.ch" +
+      "ess.v1.CancelProfileInviteRequest\032%.ches" +
+      "s.v1.CancelProfileInviteResponse\"\032\322\363\030\026R\024" +
+      "chess:profile:manage\022o\n\016RemoveGuardian\022\037" +
+      ".chess.v1.RemoveGuardianRequest\032 .chess." +
+      "v1.RemoveGuardianResponse\"\032\322\363\030\026R\024chess:p" +
+      "rofile:manage\022l\n\rRenameProfile\022\036.chess.v" +
+      "1.RenameProfileRequest\032\037.chess.v1.Rename" +
+      "ProfileResponse\"\032\322\363\030\026R\024chess:profile:man" +
+      "age\022\201\001\n\024CreateGraduationCode\022%.chess.v1." +
+      "CreateGraduationCodeRequest\032&.chess.v1.C" +
+      "reateGraduationCodeResponse\"\032\322\363\030\026R\024chess" +
+      ":profile:manage\022\201\001\n\024RedeemGraduationCode" +
+      "\022%.chess.v1.RedeemGraduationCodeRequest\032" +
+      "&.chess.v1.RedeemGraduationCodeResponse\"" +
+      "\032\322\363\030\026R\024chess:profile:manage\022{\n\022CreateTra" +
+      "nsferCode\022#.chess.v1.CreateTransferCodeR" +
+      "equest\032$.chess.v1.CreateTransferCodeResp" +
+      "onse\"\032\322\363\030\026R\024chess:profile:manage\022{\n\022Rede" +
+      "emTransferCode\022#.chess.v1.RedeemTransfer" +
+      "CodeRequest\032$.chess.v1.RedeemTransferCod" +
+      "eResponse\"\032\322\363\030\026R\024chess:profile:manage2\212\017" +
+      "\n\rSocialService\022m\n\017ListPublicGames\022 .che" +
+      "ss.v1.ListPublicGamesRequest\032!.chess.v1." +
+      "ListPublicGamesResponse\"\025\322\363\030\021R\017chess:gam" +
+      "e:read\022v\n\022ListWorkspaceGames\022#.chess.v1." +
+      "ListWorkspaceGamesRequest\032$.chess.v1.Lis" +
+      "tWorkspaceGamesResponse\"\025\322\363\030\021R\017chess:gam" +
+      "e:read\022\205\001\n\027GetWorkspaceLeaderboard\022(.che" +
+      "ss.v1.GetWorkspaceLeaderboardRequest\032).c" +
+      "hess.v1.GetWorkspaceLeaderboardResponse\"" +
+      "\025\322\363\030\021R\017chess:game:read\022a\n\013GetSettings\022\034." +
+      "chess.v1.GetSettingsRequest\032\035.chess.v1.G" +
+      "etSettingsResponse\"\025\322\363\030\021R\017chess:game:pla" +
+      "y\022j\n\016UpdateSettings\022\037.chess.v1.UpdateSet" +
+      "tingsRequest\032 .chess.v1.UpdateSettingsRe" +
+      "sponse\"\025\322\363\030\021R\017chess:game:play\022p\n\020GetQueu" +
+      "eCooldown\022!.chess.v1.GetQueueCooldownReq" +
+      "uest\032\".chess.v1.GetQueueCooldownResponse" +
+      "\"\025\322\363\030\021R\017chess:game:play\022c\n\013SendMessage\022\034" +
+      ".chess.v1.SendMessageRequest\032\035.chess.v1." +
+      "SendMessageResponse\"\027\322\363\030\023R\021chess:social:" +
+      "play\022d\n\014ListMessages\022\035.chess.v1.ListMess" +
+      "agesRequest\032\036.chess.v1.ListMessagesRespo" +
+      "nse\"\025\322\363\030\021R\017chess:game:read\022W\n\007SetMute\022\030." +
+      "chess.v1.SetMuteRequest\032\031.chess.v1.SetMu" +
+      "teResponse\"\027\322\363\030\023R\021chess:social:play\022]\n\tH" +
+      "eartbeat\022\032.chess.v1.HeartbeatRequest\032\033.c" +
+      "hess.v1.HeartbeatResponse\"\027\322\363\030\023R\021chess:s" +
+      "ocial:play\022\201\001\n\025ListWorkspacePresence\022&.c" +
+      "hess.v1.ListWorkspacePresenceRequest\032\'.c" +
+      "hess.v1.ListWorkspacePresenceResponse\"\027\322" +
+      "\363\030\023R\021chess:social:play\022c\n\013ListFriends\022\034." +
+      "chess.v1.ListFriendsRequest\032\035.chess.v1.L" +
+      "istFriendsResponse\"\027\322\363\030\023R\021chess:social:p" +
+      "lay\022i\n\rRequestFriend\022\036.chess.v1.RequestF" +
+      "riendRequest\032\037.chess.v1.RequestFriendRes" +
+      "ponse\"\027\322\363\030\023R\021chess:social:play\022i\n\rRespon" +
+      "dFriend\022\036.chess.v1.RespondFriendRequest\032" +
+      "\037.chess.v1.RespondFriendResponse\"\027\322\363\030\023R\021" +
+      "chess:social:play\022f\n\014RemoveFriend\022\035.ches" +
+      "s.v1.RemoveFriendRequest\032\036.chess.v1.Remo" +
+      "veFriendResponse\"\027\322\363\030\023R\021chess:social:pla" +
+      "y\022Z\n\010SetBlock\022\031.chess.v1.SetBlockRequest" +
+      "\032\032.chess.v1.SetBlockResponse\"\027\322\363\030\023R\021ches" +
+      "s:social:play\022l\n\016ListChallenges\022\037.chess." +
+      "v1.ListChallengesRequest\032 .chess.v1.List" +
+      "ChallengesResponse\"\027\322\363\030\023R\021chess:social:p" +
+      "lay\022U\n\007Rematch\022\030.chess.v1.RematchRequest" +
+      "\032\031.chess.v1.RematchResponse\"\025\322\363\030\021R\017chess" +
+      ":game:play2\363\017\n\021TournamentService\022x\n\020Crea" +
+      "teTournament\022!.chess.v1.CreateTournament" +
+      "Request\032\".chess.v1.CreateTournamentRespo" +
+      "nse\"\035\322\363\030\031R\027chess:tournament:create\022s\n\017Li" +
+      "stTournaments\022 .chess.v1.ListTournaments" +
+      "Request\032!.chess.v1.ListTournamentsRespon" +
+      "se\"\033\322\363\030\027R\025chess:tournament:play\022m\n\rGetTo" +
+      "urnament\022\036.chess.v1.GetTournamentRequest" +
+      "\032\037.chess.v1.GetTournamentResponse\"\033\322\363\030\027R" +
+      "\025chess:tournament:play\022p\n\016JoinTournament" +
+      "\022\037.chess.v1.JoinTournamentRequest\032 .ches" +
+      "s.v1.JoinTournamentResponse\"\033\322\363\030\027R\025chess" +
+      ":tournament:play\022|\n\022WithdrawTournament\022#" +
+      ".chess.v1.WithdrawTournamentRequest\032$.ch" +
+      "ess.v1.WithdrawTournamentResponse\"\033\322\363\030\027R" +
+      "\025chess:tournament:play\022x\n\020CancelTourname" +
+      "nt\022!.chess.v1.CancelTournamentRequest\032\"." +
+      "chess.v1.CancelTournamentResponse\"\035\322\363\030\031R" +
+      "\027chess:tournament:create\022x\n\020UpdateTourna" +
+      "ment\022!.chess.v1.UpdateTournamentRequest\032" +
+      "\".chess.v1.UpdateTournamentResponse\"\035\322\363\030" +
+      "\031R\027chess:tournament:create\022\204\001\n\024Transitio" +
+      "nTournament\022%.chess.v1.TransitionTournam" +
+      "entRequest\032&.chess.v1.TransitionTourname" +
+      "ntResponse\"\035\322\363\030\031R\027chess:tournament:creat" +
+      "e\022v\n\020ListParticipants\022!.chess.v1.ListPar" +
+      "ticipantsRequest\032\".chess.v1.ListParticip" +
+      "antsResponse\"\033\322\363\030\027R\025chess:tournament:pla" +
+      "y\022~\n\022ReviewRegistration\022#.chess.v1.Revie" +
+      "wRegistrationRequest\032$.chess.v1.ReviewRe" +
+      "gistrationResponse\"\035\322\363\030\031R\027chess:tourname" +
+      "nt:create\022~\n\022InviteToTournament\022#.chess." +
+      "v1.InviteToTournamentRequest\032$.chess.v1." +
+      "InviteToTournamentResponse\"\035\322\363\030\031R\027chess:" +
+      "tournament:create\022x\n\020DisqualifyPlayer\022!." +
+      "chess.v1.DisqualifyPlayerRequest\032\".chess" +
+      ".v1.DisqualifyPlayerResponse\"\035\322\363\030\031R\027ches" +
+      "s:tournament:create\022`\n\010SetSeeds\022\031.chess." +
+      "v1.SetSeedsRequest\032\032.chess.v1.SetSeedsRe" +
+      "sponse\"\035\322\363\030\031R\027chess:tournament:create\022l\n" +
+      "\014SetOrganizer\022\035.chess.v1.SetOrganizerReq" +
+      "uest\032\036.chess.v1.SetOrganizerResponse\"\035\322\363" +
+      "\030\031R\027chess:tournament:create\022u\n\017RemoveOrg" +
+      "anizer\022 .chess.v1.RemoveOrganizerRequest" +
+      "\032!.chess.v1.RemoveOrganizerResponse\"\035\322\363\030" +
+      "\031R\027chess:tournament:create\022p\n\016SetMatchRe" +
+      "sult\022\037.chess.v1.SetMatchResultRequest\032 ." +
+      "chess.v1.SetMatchResultResponse\"\033\322\363\030\027R\025c" +
+      "hess:tournament:play\022j\n\014DisputeMatch\022\035.c" +
+      "hess.v1.DisputeMatchRequest\032\036.chess.v1.D" +
+      "isputeMatchResponse\"\033\322\363\030\027R\025chess:tournam" +
+      "ent:play2\236\004\n\016ContentService\022f\n\013ListConte" +
+      "nt\022\034.chess.v1.ListContentRequest\032\035.chess" +
+      ".v1.ListContentResponse\"\032\322\363\030\026R\024chess:pro" +
+      "gress:write\022u\n\020ListContentAdmin\022!.chess." +
+      "v1.ListContentAdminRequest\032\".chess.v1.Li" +
+      "stContentAdminResponse\"\032\322\363\030\026R\024chess:cont" +
+      "ent:manage\022c\n\nListBadges\022\033.chess.v1.List" +
+      "BadgesRequest\032\034.chess.v1.ListBadgesRespo" +
+      "nse\"\032\322\363\030\026R\024chess:content:manage\022`\n\tSaveB" +
+      "adge\022\032.chess.v1.SaveBadgeRequest\032\033.chess" +
+      ".v1.SaveBadgeResponse\"\032\322\363\030\026R\024chess:conte" +
+      "nt:manage\022f\n\013SaveContent\022\034.chess.v1.Save" +
+      "ContentRequest\032\035.chess.v1.SaveContentRes" +
+      "ponse\"\032\322\363\030\026R\024chess:content:manage2\363\001\n\022Pu" +
+      "zzleAdminService\022o\n\016GetPuzzleStats\022\037.che" +
+      "ss.v1.GetPuzzleStatsRequest\032 .chess.v1.G" +
+      "etPuzzleStatsResponse\"\032\322\363\030\026R\024chess:conte" +
+      "nt:manage\022l\n\rImportPuzzles\022\036.chess.v1.Im" +
+      "portPuzzlesRequest\032\037.chess.v1.ImportPuzz" +
+      "lesResponse\"\032\322\363\030\026R\024chess:content:manage2" +
+      "\257\004\n\016OpeningService\022g\n\014ListOpenings\022\035.che" +
+      "ss.v1.ListOpeningsRequest\032\036.chess.v1.Lis" +
+      "tOpeningsResponse\"\030\322\363\030\024R\022chess:opening:p" +
+      "lay\022j\n\rReviewOpening\022\036.chess.v1.ReviewOp" +
+      "eningRequest\032\037.chess.v1.ReviewOpeningRes" +
+      "ponse\"\030\322\363\030\024R\022chess:opening:play\022j\n\rGetRe" +
+      "pertoire\022\036.chess.v1.GetRepertoireRequest" +
+      "\032\037.chess.v1.GetRepertoireResponse\"\030\322\363\030\024R" +
+      "\022chess:opening:play\022v\n\021SetRepertoireLine" +
+      "\022\".chess.v1.SetRepertoireLineRequest\032#.c" +
+      "hess.v1.SetRepertoireLineResponse\"\030\322\363\030\024R" +
+      "\022chess:opening:play\022d\n\013SetMoveNote\022\034.che" +
+      "ss.v1.SetMoveNoteRequest\032\035.chess.v1.SetM" +
+      "oveNoteResponse\"\030\322\363\030\024R\022chess:opening:pla" +
+      "yB-Z+github.com/huponx/protogen/chess/v1" +
+      ";chessv1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -120871,7 +121997,7 @@ java.lang.String defaultValue) {
     internal_static_chess_v1_ContentDoc_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ContentDoc_descriptor,
-        new java.lang.String[] { "Kind", "Id", "Position", "Archived", "DocJson", "TextsJson", "Version", "UpdatedMs", });
+        new java.lang.String[] { "Kind", "Id", "Position", "Archived", "DocJson", "TextsJson", "Version", "UpdatedMs", "UsedIn", });
     internal_static_chess_v1_ListContentRequest_descriptor =
       getDescriptor().getMessageTypes().get(131);
     internal_static_chess_v1_ListContentRequest_fieldAccessorTable = new
@@ -120889,13 +122015,13 @@ java.lang.String defaultValue) {
     internal_static_chess_v1_ListContentAdminRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ListContentAdminRequest_descriptor,
-        new java.lang.String[] { });
+        new java.lang.String[] { "Kind", "Query", "Status", "PageSize", "PageToken", });
     internal_static_chess_v1_ListContentAdminResponse_descriptor =
       getDescriptor().getMessageTypes().get(134);
     internal_static_chess_v1_ListContentAdminResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ListContentAdminResponse_descriptor,
-        new java.lang.String[] { "Docs", });
+        new java.lang.String[] { "Docs", "NextPageToken", "Total", });
     internal_static_chess_v1_SaveContentRequest_descriptor =
       getDescriptor().getMessageTypes().get(135);
     internal_static_chess_v1_SaveContentRequest_fieldAccessorTable = new

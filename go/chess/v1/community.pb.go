@@ -7618,15 +7618,17 @@ func (x *ReviewOpeningResponse) GetProgress() *OpeningProgress {
 // `doc_json` is the document and `texts_json` the texts it refers to by key, as {"en": {key: text}, "vi": {key: text}}.
 // Both are JSON text: the shape is checked by the apps.
 type ContentDoc struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	Position      int32                  `protobuf:"varint,3,opt,name=position,proto3" json:"position,omitempty"`
-	Archived      bool                   `protobuf:"varint,4,opt,name=archived,proto3" json:"archived,omitempty"`
-	DocJson       string                 `protobuf:"bytes,5,opt,name=doc_json,json=docJson,proto3" json:"doc_json,omitempty"`
-	TextsJson     string                 `protobuf:"bytes,6,opt,name=texts_json,json=textsJson,proto3" json:"texts_json,omitempty"`
-	Version       int32                  `protobuf:"varint,7,opt,name=version,proto3" json:"version,omitempty"`
-	UpdatedMs     int64                  `protobuf:"varint,8,opt,name=updated_ms,json=updatedMs,proto3" json:"updated_ms,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Kind      string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	Id        string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Position  int32                  `protobuf:"varint,3,opt,name=position,proto3" json:"position,omitempty"`
+	Archived  bool                   `protobuf:"varint,4,opt,name=archived,proto3" json:"archived,omitempty"`
+	DocJson   string                 `protobuf:"bytes,5,opt,name=doc_json,json=docJson,proto3" json:"doc_json,omitempty"`
+	TextsJson string                 `protobuf:"bytes,6,opt,name=texts_json,json=textsJson,proto3" json:"texts_json,omitempty"`
+	Version   int32                  `protobuf:"varint,7,opt,name=version,proto3" json:"version,omitempty"`
+	UpdatedMs int64                  `protobuf:"varint,8,opt,name=updated_ms,json=updatedMs,proto3" json:"updated_ms,omitempty"`
+	// how many documents of the kind above name this one (topics that teach a lesson, paths that go through a topic); set by the paged admin list only
+	UsedIn        int32 `protobuf:"varint,9,opt,name=used_in,json=usedIn,proto3" json:"used_in,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7717,6 +7719,13 @@ func (x *ContentDoc) GetUpdatedMs() int64 {
 	return 0
 }
 
+func (x *ContentDoc) GetUsedIn() int32 {
+	if x != nil {
+		return x.UsedIn
+	}
+	return 0
+}
+
 type ListContentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -7797,8 +7806,18 @@ func (x *ListContentResponse) GetDocs() []*ContentDoc {
 	return nil
 }
 
+// Without page_size the whole list is returned (the editors need every document to offer their pickers). With it the list is paged,
+// narrowed by kind, status and a search of the id and the titles, and every document carries used_in.
 type ListContentAdminRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// lesson, topic or path; empty is every kind
+	Kind string `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	// part of the id or of the title (any language), case-insensitive
+	Query string `protobuf:"bytes,2,opt,name=query,proto3" json:"query,omitempty"`
+	// active, retired or empty (both)
+	Status        string `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	PageSize      int32  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string `protobuf:"bytes,5,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7833,9 +7852,47 @@ func (*ListContentAdminRequest) Descriptor() ([]byte, []int) {
 	return file_chess_v1_community_proto_rawDescGZIP(), []int{133}
 }
 
+func (x *ListContentAdminRequest) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *ListContentAdminRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+func (x *ListContentAdminRequest) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ListContentAdminRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListContentAdminRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type ListContentAdminResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Docs          []*ContentDoc          `protobuf:"bytes,1,rep,name=docs,proto3" json:"docs,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	// how many documents match, over all pages (set when paged)
+	Total         int32 `protobuf:"varint,3,opt,name=total,proto3" json:"total,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7875,6 +7932,20 @@ func (x *ListContentAdminResponse) GetDocs() []*ContentDoc {
 		return x.Docs
 	}
 	return nil
+}
+
+func (x *ListContentAdminResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+func (x *ListContentAdminResponse) GetTotal() int32 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
 }
 
 type SaveContentRequest struct {
@@ -9433,7 +9504,7 @@ const file_chess_v1_community_proto_rawDesc = "" +
 	"\aperfect\x18\x02 \x01(\bR\aperfect\"i\n" +
 	"\x15ReviewOpeningResponse\x12\x19\n" +
 	"\bline_key\x18\x01 \x01(\tR\alineKey\x125\n" +
-	"\bprogress\x18\x02 \x01(\v2\x19.chess.v1.OpeningProgressR\bprogress\"\xdb\x01\n" +
+	"\bprogress\x18\x02 \x01(\v2\x19.chess.v1.OpeningProgressR\bprogress\"\xf4\x01\n" +
 	"\n" +
 	"ContentDoc\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
@@ -9445,13 +9516,22 @@ const file_chess_v1_community_proto_rawDesc = "" +
 	"texts_json\x18\x06 \x01(\tR\ttextsJson\x12\x18\n" +
 	"\aversion\x18\a \x01(\x05R\aversion\x12\x1d\n" +
 	"\n" +
-	"updated_ms\x18\b \x01(\x03R\tupdatedMs\"\x14\n" +
+	"updated_ms\x18\b \x01(\x03R\tupdatedMs\x12\x17\n" +
+	"\aused_in\x18\t \x01(\x05R\x06usedIn\"\x14\n" +
 	"\x12ListContentRequest\"?\n" +
 	"\x13ListContentResponse\x12(\n" +
-	"\x04docs\x18\x01 \x03(\v2\x14.chess.v1.ContentDocR\x04docs\"\x19\n" +
-	"\x17ListContentAdminRequest\"D\n" +
+	"\x04docs\x18\x01 \x03(\v2\x14.chess.v1.ContentDocR\x04docs\"\x97\x01\n" +
+	"\x17ListContentAdminRequest\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x14\n" +
+	"\x05query\x18\x02 \x01(\tR\x05query\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x05 \x01(\tR\tpageToken\"\x82\x01\n" +
 	"\x18ListContentAdminResponse\x12(\n" +
-	"\x04docs\x18\x01 \x03(\v2\x14.chess.v1.ContentDocR\x04docs\"\xc4\x01\n" +
+	"\x04docs\x18\x01 \x03(\v2\x14.chess.v1.ContentDocR\x04docs\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x14\n" +
+	"\x05total\x18\x03 \x01(\x05R\x05total\"\xc4\x01\n" +
 	"\x12SaveContentRequest\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1a\n" +
