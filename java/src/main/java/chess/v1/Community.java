@@ -115139,6 +115139,1622 @@ java.lang.String defaultValue) {
 
   }
 
+  public interface ImportPuzzlesFromURLRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.ImportPuzzlesFromURLRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+     * </pre>
+     *
+     * <code>string url = 1 [json_name = "url"];</code>
+     * @return The url.
+     */
+    java.lang.String getUrl();
+    /**
+     * <pre>
+     * An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+     * </pre>
+     *
+     * <code>string url = 1 [json_name = "url"];</code>
+     * @return The bytes for url.
+     */
+    com.google.protobuf.ByteString
+        getUrlBytes();
+
+    /**
+     * <pre>
+     * The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+     * </pre>
+     *
+     * <code>string filename = 2 [json_name = "filename"];</code>
+     * @return The filename.
+     */
+    java.lang.String getFilename();
+    /**
+     * <pre>
+     * The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+     * </pre>
+     *
+     * <code>string filename = 2 [json_name = "filename"];</code>
+     * @return The bytes for filename.
+     */
+    com.google.protobuf.ByteString
+        getFilenameBytes();
+
+    /**
+     * <pre>
+     * The filters, as in UploadPuzzleImportRequest.
+     * </pre>
+     *
+     * <code>int32 min_popularity = 3 [json_name = "minPopularity"];</code>
+     * @return The minPopularity.
+     */
+    int getMinPopularity();
+
+    /**
+     * <code>int32 min_rating = 4 [json_name = "minRating"];</code>
+     * @return The minRating.
+     */
+    int getMinRating();
+
+    /**
+     * <code>int32 max_rating = 5 [json_name = "maxRating"];</code>
+     * @return The maxRating.
+     */
+    int getMaxRating();
+
+    /**
+     * <code>int32 limit = 6 [json_name = "limit"];</code>
+     * @return The limit.
+     */
+    int getLimit();
+  }
+  /**
+   * <pre>
+   * The import of a file that the worker downloads.
+   * </pre>
+   *
+   * Protobuf type {@code chess.v1.ImportPuzzlesFromURLRequest}
+   */
+  public static final class ImportPuzzlesFromURLRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.ImportPuzzlesFromURLRequest)
+      ImportPuzzlesFromURLRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ImportPuzzlesFromURLRequest.class.getName());
+    }
+    // Use ImportPuzzlesFromURLRequest.newBuilder() to construct.
+    private ImportPuzzlesFromURLRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ImportPuzzlesFromURLRequest() {
+      url_ = "";
+      filename_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Community.ImportPuzzlesFromURLRequest.class, chess.v1.Community.ImportPuzzlesFromURLRequest.Builder.class);
+    }
+
+    public static final int URL_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object url_ = "";
+    /**
+     * <pre>
+     * An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+     * </pre>
+     *
+     * <code>string url = 1 [json_name = "url"];</code>
+     * @return The url.
+     */
+    @java.lang.Override
+    public java.lang.String getUrl() {
+      java.lang.Object ref = url_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        url_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+     * </pre>
+     *
+     * <code>string url = 1 [json_name = "url"];</code>
+     * @return The bytes for url.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUrlBytes() {
+      java.lang.Object ref = url_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        url_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int FILENAME_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object filename_ = "";
+    /**
+     * <pre>
+     * The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+     * </pre>
+     *
+     * <code>string filename = 2 [json_name = "filename"];</code>
+     * @return The filename.
+     */
+    @java.lang.Override
+    public java.lang.String getFilename() {
+      java.lang.Object ref = filename_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        filename_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+     * </pre>
+     *
+     * <code>string filename = 2 [json_name = "filename"];</code>
+     * @return The bytes for filename.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getFilenameBytes() {
+      java.lang.Object ref = filename_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        filename_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int MIN_POPULARITY_FIELD_NUMBER = 3;
+    private int minPopularity_ = 0;
+    /**
+     * <pre>
+     * The filters, as in UploadPuzzleImportRequest.
+     * </pre>
+     *
+     * <code>int32 min_popularity = 3 [json_name = "minPopularity"];</code>
+     * @return The minPopularity.
+     */
+    @java.lang.Override
+    public int getMinPopularity() {
+      return minPopularity_;
+    }
+
+    public static final int MIN_RATING_FIELD_NUMBER = 4;
+    private int minRating_ = 0;
+    /**
+     * <code>int32 min_rating = 4 [json_name = "minRating"];</code>
+     * @return The minRating.
+     */
+    @java.lang.Override
+    public int getMinRating() {
+      return minRating_;
+    }
+
+    public static final int MAX_RATING_FIELD_NUMBER = 5;
+    private int maxRating_ = 0;
+    /**
+     * <code>int32 max_rating = 5 [json_name = "maxRating"];</code>
+     * @return The maxRating.
+     */
+    @java.lang.Override
+    public int getMaxRating() {
+      return maxRating_;
+    }
+
+    public static final int LIMIT_FIELD_NUMBER = 6;
+    private int limit_ = 0;
+    /**
+     * <code>int32 limit = 6 [json_name = "limit"];</code>
+     * @return The limit.
+     */
+    @java.lang.Override
+    public int getLimit() {
+      return limit_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(url_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, url_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(filename_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, filename_);
+      }
+      if (minPopularity_ != 0) {
+        output.writeInt32(3, minPopularity_);
+      }
+      if (minRating_ != 0) {
+        output.writeInt32(4, minRating_);
+      }
+      if (maxRating_ != 0) {
+        output.writeInt32(5, maxRating_);
+      }
+      if (limit_ != 0) {
+        output.writeInt32(6, limit_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(url_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, url_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(filename_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, filename_);
+      }
+      if (minPopularity_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, minPopularity_);
+      }
+      if (minRating_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, minRating_);
+      }
+      if (maxRating_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, maxRating_);
+      }
+      if (limit_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, limit_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Community.ImportPuzzlesFromURLRequest)) {
+        return super.equals(obj);
+      }
+      chess.v1.Community.ImportPuzzlesFromURLRequest other = (chess.v1.Community.ImportPuzzlesFromURLRequest) obj;
+
+      if (!getUrl()
+          .equals(other.getUrl())) return false;
+      if (!getFilename()
+          .equals(other.getFilename())) return false;
+      if (getMinPopularity()
+          != other.getMinPopularity()) return false;
+      if (getMinRating()
+          != other.getMinRating()) return false;
+      if (getMaxRating()
+          != other.getMaxRating()) return false;
+      if (getLimit()
+          != other.getLimit()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + URL_FIELD_NUMBER;
+      hash = (53 * hash) + getUrl().hashCode();
+      hash = (37 * hash) + FILENAME_FIELD_NUMBER;
+      hash = (53 * hash) + getFilename().hashCode();
+      hash = (37 * hash) + MIN_POPULARITY_FIELD_NUMBER;
+      hash = (53 * hash) + getMinPopularity();
+      hash = (37 * hash) + MIN_RATING_FIELD_NUMBER;
+      hash = (53 * hash) + getMinRating();
+      hash = (37 * hash) + MAX_RATING_FIELD_NUMBER;
+      hash = (53 * hash) + getMaxRating();
+      hash = (37 * hash) + LIMIT_FIELD_NUMBER;
+      hash = (53 * hash) + getLimit();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Community.ImportPuzzlesFromURLRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * The import of a file that the worker downloads.
+     * </pre>
+     *
+     * Protobuf type {@code chess.v1.ImportPuzzlesFromURLRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.ImportPuzzlesFromURLRequest)
+        chess.v1.Community.ImportPuzzlesFromURLRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Community.ImportPuzzlesFromURLRequest.class, chess.v1.Community.ImportPuzzlesFromURLRequest.Builder.class);
+      }
+
+      // Construct using chess.v1.Community.ImportPuzzlesFromURLRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        url_ = "";
+        filename_ = "";
+        minPopularity_ = 0;
+        minRating_ = 0;
+        maxRating_ = 0;
+        limit_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Community.ImportPuzzlesFromURLRequest getDefaultInstanceForType() {
+        return chess.v1.Community.ImportPuzzlesFromURLRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Community.ImportPuzzlesFromURLRequest build() {
+        chess.v1.Community.ImportPuzzlesFromURLRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Community.ImportPuzzlesFromURLRequest buildPartial() {
+        chess.v1.Community.ImportPuzzlesFromURLRequest result = new chess.v1.Community.ImportPuzzlesFromURLRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Community.ImportPuzzlesFromURLRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.url_ = url_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.filename_ = filename_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.minPopularity_ = minPopularity_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.minRating_ = minRating_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.maxRating_ = maxRating_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.limit_ = limit_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Community.ImportPuzzlesFromURLRequest) {
+          return mergeFrom((chess.v1.Community.ImportPuzzlesFromURLRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Community.ImportPuzzlesFromURLRequest other) {
+        if (other == chess.v1.Community.ImportPuzzlesFromURLRequest.getDefaultInstance()) return this;
+        if (!other.getUrl().isEmpty()) {
+          url_ = other.url_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getFilename().isEmpty()) {
+          filename_ = other.filename_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (other.getMinPopularity() != 0) {
+          setMinPopularity(other.getMinPopularity());
+        }
+        if (other.getMinRating() != 0) {
+          setMinRating(other.getMinRating());
+        }
+        if (other.getMaxRating() != 0) {
+          setMaxRating(other.getMaxRating());
+        }
+        if (other.getLimit() != 0) {
+          setLimit(other.getLimit());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                url_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                filename_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 24: {
+                minPopularity_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 32: {
+                minRating_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                maxRating_ = input.readInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              case 48: {
+                limit_ = input.readInt32();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 48
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object url_ = "";
+      /**
+       * <pre>
+       * An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+       * </pre>
+       *
+       * <code>string url = 1 [json_name = "url"];</code>
+       * @return The url.
+       */
+      public java.lang.String getUrl() {
+        java.lang.Object ref = url_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          url_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+       * </pre>
+       *
+       * <code>string url = 1 [json_name = "url"];</code>
+       * @return The bytes for url.
+       */
+      public com.google.protobuf.ByteString
+          getUrlBytes() {
+        java.lang.Object ref = url_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          url_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+       * </pre>
+       *
+       * <code>string url = 1 [json_name = "url"];</code>
+       * @param value The url to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUrl(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        url_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+       * </pre>
+       *
+       * <code>string url = 1 [json_name = "url"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUrl() {
+        url_ = getDefaultInstance().getUrl();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+       * </pre>
+       *
+       * <code>string url = 1 [json_name = "url"];</code>
+       * @param value The bytes for url to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        url_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object filename_ = "";
+      /**
+       * <pre>
+       * The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+       * </pre>
+       *
+       * <code>string filename = 2 [json_name = "filename"];</code>
+       * @return The filename.
+       */
+      public java.lang.String getFilename() {
+        java.lang.Object ref = filename_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          filename_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+       * </pre>
+       *
+       * <code>string filename = 2 [json_name = "filename"];</code>
+       * @return The bytes for filename.
+       */
+      public com.google.protobuf.ByteString
+          getFilenameBytes() {
+        java.lang.Object ref = filename_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          filename_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+       * </pre>
+       *
+       * <code>string filename = 2 [json_name = "filename"];</code>
+       * @param value The filename to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFilename(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        filename_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+       * </pre>
+       *
+       * <code>string filename = 2 [json_name = "filename"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFilename() {
+        filename_ = getDefaultInstance().getFilename();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+       * </pre>
+       *
+       * <code>string filename = 2 [json_name = "filename"];</code>
+       * @param value The bytes for filename to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFilenameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        filename_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private int minPopularity_ ;
+      /**
+       * <pre>
+       * The filters, as in UploadPuzzleImportRequest.
+       * </pre>
+       *
+       * <code>int32 min_popularity = 3 [json_name = "minPopularity"];</code>
+       * @return The minPopularity.
+       */
+      @java.lang.Override
+      public int getMinPopularity() {
+        return minPopularity_;
+      }
+      /**
+       * <pre>
+       * The filters, as in UploadPuzzleImportRequest.
+       * </pre>
+       *
+       * <code>int32 min_popularity = 3 [json_name = "minPopularity"];</code>
+       * @param value The minPopularity to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMinPopularity(int value) {
+
+        minPopularity_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The filters, as in UploadPuzzleImportRequest.
+       * </pre>
+       *
+       * <code>int32 min_popularity = 3 [json_name = "minPopularity"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMinPopularity() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        minPopularity_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int minRating_ ;
+      /**
+       * <code>int32 min_rating = 4 [json_name = "minRating"];</code>
+       * @return The minRating.
+       */
+      @java.lang.Override
+      public int getMinRating() {
+        return minRating_;
+      }
+      /**
+       * <code>int32 min_rating = 4 [json_name = "minRating"];</code>
+       * @param value The minRating to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMinRating(int value) {
+
+        minRating_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 min_rating = 4 [json_name = "minRating"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMinRating() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        minRating_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int maxRating_ ;
+      /**
+       * <code>int32 max_rating = 5 [json_name = "maxRating"];</code>
+       * @return The maxRating.
+       */
+      @java.lang.Override
+      public int getMaxRating() {
+        return maxRating_;
+      }
+      /**
+       * <code>int32 max_rating = 5 [json_name = "maxRating"];</code>
+       * @param value The maxRating to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxRating(int value) {
+
+        maxRating_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 max_rating = 5 [json_name = "maxRating"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxRating() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        maxRating_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int limit_ ;
+      /**
+       * <code>int32 limit = 6 [json_name = "limit"];</code>
+       * @return The limit.
+       */
+      @java.lang.Override
+      public int getLimit() {
+        return limit_;
+      }
+      /**
+       * <code>int32 limit = 6 [json_name = "limit"];</code>
+       * @param value The limit to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLimit(int value) {
+
+        limit_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 limit = 6 [json_name = "limit"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLimit() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        limit_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.ImportPuzzlesFromURLRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.ImportPuzzlesFromURLRequest)
+    private static final chess.v1.Community.ImportPuzzlesFromURLRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Community.ImportPuzzlesFromURLRequest();
+    }
+
+    public static chess.v1.Community.ImportPuzzlesFromURLRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ImportPuzzlesFromURLRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ImportPuzzlesFromURLRequest>() {
+      @java.lang.Override
+      public ImportPuzzlesFromURLRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ImportPuzzlesFromURLRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ImportPuzzlesFromURLRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Community.ImportPuzzlesFromURLRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ImportPuzzlesFromURLResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.ImportPuzzlesFromURLResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+     * @return Whether the job field is set.
+     */
+    boolean hasJob();
+    /**
+     * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+     * @return The job.
+     */
+    chess.v1.Community.PuzzleImport getJob();
+    /**
+     * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+     */
+    chess.v1.Community.PuzzleImportOrBuilder getJobOrBuilder();
+  }
+  /**
+   * Protobuf type {@code chess.v1.ImportPuzzlesFromURLResponse}
+   */
+  public static final class ImportPuzzlesFromURLResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.ImportPuzzlesFromURLResponse)
+      ImportPuzzlesFromURLResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ImportPuzzlesFromURLResponse.class.getName());
+    }
+    // Use ImportPuzzlesFromURLResponse.newBuilder() to construct.
+    private ImportPuzzlesFromURLResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ImportPuzzlesFromURLResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Community.ImportPuzzlesFromURLResponse.class, chess.v1.Community.ImportPuzzlesFromURLResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int JOB_FIELD_NUMBER = 1;
+    private chess.v1.Community.PuzzleImport job_;
+    /**
+     * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+     * @return Whether the job field is set.
+     */
+    @java.lang.Override
+    public boolean hasJob() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+     * @return The job.
+     */
+    @java.lang.Override
+    public chess.v1.Community.PuzzleImport getJob() {
+      return job_ == null ? chess.v1.Community.PuzzleImport.getDefaultInstance() : job_;
+    }
+    /**
+     * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Community.PuzzleImportOrBuilder getJobOrBuilder() {
+      return job_ == null ? chess.v1.Community.PuzzleImport.getDefaultInstance() : job_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(1, getJob());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, getJob());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Community.ImportPuzzlesFromURLResponse)) {
+        return super.equals(obj);
+      }
+      chess.v1.Community.ImportPuzzlesFromURLResponse other = (chess.v1.Community.ImportPuzzlesFromURLResponse) obj;
+
+      if (hasJob() != other.hasJob()) return false;
+      if (hasJob()) {
+        if (!getJob()
+            .equals(other.getJob())) return false;
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasJob()) {
+        hash = (37 * hash) + JOB_FIELD_NUMBER;
+        hash = (53 * hash) + getJob().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Community.ImportPuzzlesFromURLResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.ImportPuzzlesFromURLResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.ImportPuzzlesFromURLResponse)
+        chess.v1.Community.ImportPuzzlesFromURLResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Community.ImportPuzzlesFromURLResponse.class, chess.v1.Community.ImportPuzzlesFromURLResponse.Builder.class);
+      }
+
+      // Construct using chess.v1.Community.ImportPuzzlesFromURLResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage
+                .alwaysUseFieldBuilders) {
+          getJobFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        job_ = null;
+        if (jobBuilder_ != null) {
+          jobBuilder_.dispose();
+          jobBuilder_ = null;
+        }
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Community.internal_static_chess_v1_ImportPuzzlesFromURLResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Community.ImportPuzzlesFromURLResponse getDefaultInstanceForType() {
+        return chess.v1.Community.ImportPuzzlesFromURLResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Community.ImportPuzzlesFromURLResponse build() {
+        chess.v1.Community.ImportPuzzlesFromURLResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Community.ImportPuzzlesFromURLResponse buildPartial() {
+        chess.v1.Community.ImportPuzzlesFromURLResponse result = new chess.v1.Community.ImportPuzzlesFromURLResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Community.ImportPuzzlesFromURLResponse result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.job_ = jobBuilder_ == null
+              ? job_
+              : jobBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Community.ImportPuzzlesFromURLResponse) {
+          return mergeFrom((chess.v1.Community.ImportPuzzlesFromURLResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Community.ImportPuzzlesFromURLResponse other) {
+        if (other == chess.v1.Community.ImportPuzzlesFromURLResponse.getDefaultInstance()) return this;
+        if (other.hasJob()) {
+          mergeJob(other.getJob());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                input.readMessage(
+                    getJobFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private chess.v1.Community.PuzzleImport job_;
+      private com.google.protobuf.SingleFieldBuilder<
+          chess.v1.Community.PuzzleImport, chess.v1.Community.PuzzleImport.Builder, chess.v1.Community.PuzzleImportOrBuilder> jobBuilder_;
+      /**
+       * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+       * @return Whether the job field is set.
+       */
+      public boolean hasJob() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+       * @return The job.
+       */
+      public chess.v1.Community.PuzzleImport getJob() {
+        if (jobBuilder_ == null) {
+          return job_ == null ? chess.v1.Community.PuzzleImport.getDefaultInstance() : job_;
+        } else {
+          return jobBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+       */
+      public Builder setJob(chess.v1.Community.PuzzleImport value) {
+        if (jobBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          job_ = value;
+        } else {
+          jobBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+       */
+      public Builder setJob(
+          chess.v1.Community.PuzzleImport.Builder builderForValue) {
+        if (jobBuilder_ == null) {
+          job_ = builderForValue.build();
+        } else {
+          jobBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+       */
+      public Builder mergeJob(chess.v1.Community.PuzzleImport value) {
+        if (jobBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0) &&
+            job_ != null &&
+            job_ != chess.v1.Community.PuzzleImport.getDefaultInstance()) {
+            getJobBuilder().mergeFrom(value);
+          } else {
+            job_ = value;
+          }
+        } else {
+          jobBuilder_.mergeFrom(value);
+        }
+        if (job_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+       */
+      public Builder clearJob() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        job_ = null;
+        if (jobBuilder_ != null) {
+          jobBuilder_.dispose();
+          jobBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+       */
+      public chess.v1.Community.PuzzleImport.Builder getJobBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getJobFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+       */
+      public chess.v1.Community.PuzzleImportOrBuilder getJobOrBuilder() {
+        if (jobBuilder_ != null) {
+          return jobBuilder_.getMessageOrBuilder();
+        } else {
+          return job_ == null ?
+              chess.v1.Community.PuzzleImport.getDefaultInstance() : job_;
+        }
+      }
+      /**
+       * <code>.chess.v1.PuzzleImport job = 1 [json_name = "job"];</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          chess.v1.Community.PuzzleImport, chess.v1.Community.PuzzleImport.Builder, chess.v1.Community.PuzzleImportOrBuilder> 
+          getJobFieldBuilder() {
+        if (jobBuilder_ == null) {
+          jobBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              chess.v1.Community.PuzzleImport, chess.v1.Community.PuzzleImport.Builder, chess.v1.Community.PuzzleImportOrBuilder>(
+                  getJob(),
+                  getParentForChildren(),
+                  isClean());
+          job_ = null;
+        }
+        return jobBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.ImportPuzzlesFromURLResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.ImportPuzzlesFromURLResponse)
+    private static final chess.v1.Community.ImportPuzzlesFromURLResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Community.ImportPuzzlesFromURLResponse();
+    }
+
+    public static chess.v1.Community.ImportPuzzlesFromURLResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ImportPuzzlesFromURLResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ImportPuzzlesFromURLResponse>() {
+      @java.lang.Override
+      public ImportPuzzlesFromURLResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ImportPuzzlesFromURLResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ImportPuzzlesFromURLResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Community.ImportPuzzlesFromURLResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface GetPuzzleImportRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:chess.v1.GetPuzzleImportRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -119843,6 +121459,26 @@ java.lang.String defaultValue) {
      * @return The finishedAtMs.
      */
     long getFinishedAtMs();
+
+    /**
+     * <pre>
+     * The address the worker downloads the file from; empty for an upload.
+     * </pre>
+     *
+     * <code>string source_url = 21 [json_name = "sourceUrl"];</code>
+     * @return The sourceUrl.
+     */
+    java.lang.String getSourceUrl();
+    /**
+     * <pre>
+     * The address the worker downloads the file from; empty for an upload.
+     * </pre>
+     *
+     * <code>string source_url = 21 [json_name = "sourceUrl"];</code>
+     * @return The bytes for sourceUrl.
+     */
+    com.google.protobuf.ByteString
+        getSourceUrlBytes();
   }
   /**
    * <pre>
@@ -119876,6 +121512,7 @@ java.lang.String defaultValue) {
       reasons_ = java.util.Collections.emptyList();
       error_ = "";
       createdBy_ = "";
+      sourceUrl_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -120323,6 +121960,53 @@ java.lang.String defaultValue) {
       return finishedAtMs_;
     }
 
+    public static final int SOURCE_URL_FIELD_NUMBER = 21;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object sourceUrl_ = "";
+    /**
+     * <pre>
+     * The address the worker downloads the file from; empty for an upload.
+     * </pre>
+     *
+     * <code>string source_url = 21 [json_name = "sourceUrl"];</code>
+     * @return The sourceUrl.
+     */
+    @java.lang.Override
+    public java.lang.String getSourceUrl() {
+      java.lang.Object ref = sourceUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        sourceUrl_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The address the worker downloads the file from; empty for an upload.
+     * </pre>
+     *
+     * <code>string source_url = 21 [json_name = "sourceUrl"];</code>
+     * @return The bytes for sourceUrl.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSourceUrlBytes() {
+      java.lang.Object ref = sourceUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sourceUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -120396,6 +122080,9 @@ java.lang.String defaultValue) {
       }
       if (finishedAtMs_ != 0L) {
         output.writeInt64(20, finishedAtMs_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(sourceUrl_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 21, sourceUrl_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -120481,6 +122168,9 @@ java.lang.String defaultValue) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(20, finishedAtMs_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(sourceUrl_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(21, sourceUrl_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -120536,6 +122226,8 @@ java.lang.String defaultValue) {
           != other.getStartedAtMs()) return false;
       if (getFinishedAtMs()
           != other.getFinishedAtMs()) return false;
+      if (!getSourceUrl()
+          .equals(other.getSourceUrl())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -120599,6 +122291,8 @@ java.lang.String defaultValue) {
       hash = (37 * hash) + FINISHED_AT_MS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getFinishedAtMs());
+      hash = (37 * hash) + SOURCE_URL_FIELD_NUMBER;
+      hash = (53 * hash) + getSourceUrl().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -120760,6 +122454,7 @@ java.lang.String defaultValue) {
         createdAtMs_ = 0L;
         startedAtMs_ = 0L;
         finishedAtMs_ = 0L;
+        sourceUrl_ = "";
         return this;
       }
 
@@ -120862,6 +122557,9 @@ java.lang.String defaultValue) {
         }
         if (((from_bitField0_ & 0x00080000) != 0)) {
           result.finishedAtMs_ = finishedAtMs_;
+        }
+        if (((from_bitField0_ & 0x00100000) != 0)) {
+          result.sourceUrl_ = sourceUrl_;
         }
       }
 
@@ -120969,6 +122667,11 @@ java.lang.String defaultValue) {
         }
         if (other.getFinishedAtMs() != 0L) {
           setFinishedAtMs(other.getFinishedAtMs());
+        }
+        if (!other.getSourceUrl().isEmpty()) {
+          sourceUrl_ = other.sourceUrl_;
+          bitField0_ |= 0x00100000;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -121104,6 +122807,11 @@ java.lang.String defaultValue) {
                 bitField0_ |= 0x00080000;
                 break;
               } // case 160
+              case 170: {
+                sourceUrl_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00100000;
+                break;
+              } // case 170
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -122294,6 +124002,98 @@ java.lang.String defaultValue) {
       public Builder clearFinishedAtMs() {
         bitField0_ = (bitField0_ & ~0x00080000);
         finishedAtMs_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sourceUrl_ = "";
+      /**
+       * <pre>
+       * The address the worker downloads the file from; empty for an upload.
+       * </pre>
+       *
+       * <code>string source_url = 21 [json_name = "sourceUrl"];</code>
+       * @return The sourceUrl.
+       */
+      public java.lang.String getSourceUrl() {
+        java.lang.Object ref = sourceUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          sourceUrl_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The address the worker downloads the file from; empty for an upload.
+       * </pre>
+       *
+       * <code>string source_url = 21 [json_name = "sourceUrl"];</code>
+       * @return The bytes for sourceUrl.
+       */
+      public com.google.protobuf.ByteString
+          getSourceUrlBytes() {
+        java.lang.Object ref = sourceUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sourceUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The address the worker downloads the file from; empty for an upload.
+       * </pre>
+       *
+       * <code>string source_url = 21 [json_name = "sourceUrl"];</code>
+       * @param value The sourceUrl to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSourceUrl(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        sourceUrl_ = value;
+        bitField0_ |= 0x00100000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The address the worker downloads the file from; empty for an upload.
+       * </pre>
+       *
+       * <code>string source_url = 21 [json_name = "sourceUrl"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSourceUrl() {
+        sourceUrl_ = getDefaultInstance().getSourceUrl();
+        bitField0_ = (bitField0_ & ~0x00100000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The address the worker downloads the file from; empty for an upload.
+       * </pre>
+       *
+       * <code>string source_url = 21 [json_name = "sourceUrl"];</code>
+       * @param value The bytes for sourceUrl to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSourceUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        sourceUrl_ = value;
+        bitField0_ |= 0x00100000;
         onChanged();
         return this;
       }
@@ -125052,6 +126852,16 @@ java.lang.String defaultValue) {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_chess_v1_UploadPuzzleImportRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_ImportPuzzlesFromURLRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_ImportPuzzlesFromURLRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_ImportPuzzlesFromURLResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_ImportPuzzlesFromURLResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_chess_v1_GetPuzzleImportRequest_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -125545,226 +127355,237 @@ java.lang.String defaultValue) {
       "ity\030\002 \001(\005R\rminPopularity\022\035\n\nmin_rating\030\003" +
       " \001(\005R\tminRating\022\035\n\nmax_rating\030\004 \001(\005R\tmax" +
       "Rating\022\024\n\005limit\030\005 \001(\005R\005limit\022\022\n\004data\030\006 \001" +
-      "(\014R\004data\"(\n\026GetPuzzleImportRequest\022\016\n\002id" +
-      "\030\001 \001(\tR\002id\"C\n\027GetPuzzleImportResponse\022(\n" +
-      "\003job\030\001 \001(\0132\026.chess.v1.PuzzleImportR\003job\"" +
-      "F\n\032UploadPuzzleImportResponse\022(\n\003job\030\001 \001" +
-      "(\0132\026.chess.v1.PuzzleImportR\003job\"F\n\032Cance" +
-      "lPuzzleImportResponse\022(\n\003job\030\001 \001(\0132\026.che" +
-      "ss.v1.PuzzleImportR\003job\"\032\n\030ListPuzzleImp" +
-      "ortsRequest\"M\n\031ListPuzzleImportsResponse" +
-      "\0220\n\007imports\030\001 \003(\0132\026.chess.v1.PuzzleImpor" +
-      "tR\007imports\"+\n\031CancelPuzzleImportRequest\022" +
-      "\016\n\002id\030\001 \001(\tR\002id\"8\n\016RejectedPuzzle\022\016\n\002id\030" +
-      "\001 \001(\tR\002id\022\026\n\006reason\030\002 \001(\tR\006reason\"\342\004\n\014Pu" +
-      "zzleImport\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006status\030\002 \001" +
-      "(\tR\006status\022\032\n\010filename\030\003 \001(\tR\010filename\022%" +
-      "\n\016min_popularity\030\004 \001(\005R\rminPopularity\022\035\n" +
-      "\nmin_rating\030\005 \001(\005R\tminRating\022\035\n\nmax_rati" +
-      "ng\030\006 \001(\005R\tmaxRating\022\024\n\005limit\030\007 \001(\005R\005limi" +
-      "t\022\022\n\004size\030\010 \001(\003R\004size\022!\n\014shards_total\030\t " +
-      "\001(\003R\013shardsTotal\022\037\n\013shards_done\030\n \001(\003R\ns" +
-      "hardsDone\022\022\n\004read\030\013 \001(\003R\004read\022\030\n\007skipped" +
-      "\030\014 \001(\003R\007skipped\022\032\n\010imported\030\r \001(\003R\010impor" +
-      "ted\022\032\n\010rejected\030\016 \001(\003R\010rejected\0222\n\007reaso" +
-      "ns\030\017 \003(\0132\030.chess.v1.RejectedPuzzleR\007reas" +
-      "ons\022\024\n\005error\030\020 \001(\tR\005error\022\035\n\ncreated_by\030" +
-      "\021 \001(\tR\tcreatedBy\022\"\n\rcreated_at_ms\030\022 \001(\003R" +
-      "\013createdAtMs\022\"\n\rstarted_at_ms\030\023 \001(\003R\013sta" +
-      "rtedAtMs\022$\n\016finished_at_ms\030\024 \001(\003R\014finish" +
-      "edAtMs\"\024\n\022GetSettingsRequest\")\n\023GetSetti" +
-      "ngsResponse\022\022\n\004data\030\001 \001(\tR\004data\"+\n\025Updat" +
-      "eSettingsRequest\022\022\n\004data\030\001 \001(\tR\004data\",\n\026" +
-      "UpdateSettingsResponse\022\022\n\004data\030\001 \001(\tR\004da" +
-      "ta2\200\016\n\016ProfileService\022f\n\013GetProfiles\022\034.c" +
-      "hess.v1.GetProfilesRequest\032\035.chess.v1.Ge" +
-      "tProfilesResponse\"\032\322\363\030\026R\024chess:profile:m" +
-      "anage\022i\n\014SetParentPin\022\035.chess.v1.SetPare" +
-      "ntPinRequest\032\036.chess.v1.SetParentPinResp" +
-      "onse\"\032\322\363\030\026R\024chess:profile:manage\022l\n\rCrea" +
-      "teProfile\022\036.chess.v1.CreateProfileReques" +
-      "t\032\037.chess.v1.CreateProfileResponse\"\032\322\363\030\026" +
-      "R\024chess:profile:manage\022l\n\rDeleteProfile\022" +
-      "\036.chess.v1.DeleteProfileRequest\032\037.chess." +
-      "v1.DeleteProfileResponse\"\032\322\363\030\026R\024chess:pr" +
-      "ofile:manage\022l\n\rSwitchProfile\022\036.chess.v1" +
-      ".SwitchProfileRequest\032\037.chess.v1.SwitchP" +
-      "rofileResponse\"\032\322\363\030\026R\024chess:profile:mana" +
-      "ge\022o\n\016InviteGuardian\022\037.chess.v1.InviteGu" +
-      "ardianRequest\032 .chess.v1.InviteGuardianR" +
-      "esponse\"\032\322\363\030\026R\024chess:profile:manage\022{\n\022L" +
-      "istProfileInvites\022#.chess.v1.ListProfile" +
-      "InvitesRequest\032$.chess.v1.ListProfileInv" +
-      "itesResponse\"\032\322\363\030\026R\024chess:profile:manage" +
-      "\022\201\001\n\024RespondProfileInvite\022%.chess.v1.Res" +
-      "pondProfileInviteRequest\032&.chess.v1.Resp" +
-      "ondProfileInviteResponse\"\032\322\363\030\026R\024chess:pr" +
-      "ofile:manage\022~\n\023CancelProfileInvite\022$.ch" +
-      "ess.v1.CancelProfileInviteRequest\032%.ches" +
-      "s.v1.CancelProfileInviteResponse\"\032\322\363\030\026R\024" +
-      "chess:profile:manage\022o\n\016RemoveGuardian\022\037" +
-      ".chess.v1.RemoveGuardianRequest\032 .chess." +
-      "v1.RemoveGuardianResponse\"\032\322\363\030\026R\024chess:p" +
-      "rofile:manage\022l\n\rRenameProfile\022\036.chess.v" +
-      "1.RenameProfileRequest\032\037.chess.v1.Rename" +
-      "ProfileResponse\"\032\322\363\030\026R\024chess:profile:man" +
-      "age\022\201\001\n\024CreateGraduationCode\022%.chess.v1." +
-      "CreateGraduationCodeRequest\032&.chess.v1.C" +
-      "reateGraduationCodeResponse\"\032\322\363\030\026R\024chess" +
-      ":profile:manage\022\201\001\n\024RedeemGraduationCode" +
-      "\022%.chess.v1.RedeemGraduationCodeRequest\032" +
-      "&.chess.v1.RedeemGraduationCodeResponse\"" +
-      "\032\322\363\030\026R\024chess:profile:manage\022{\n\022CreateTra" +
-      "nsferCode\022#.chess.v1.CreateTransferCodeR" +
-      "equest\032$.chess.v1.CreateTransferCodeResp" +
-      "onse\"\032\322\363\030\026R\024chess:profile:manage\022{\n\022Rede" +
-      "emTransferCode\022#.chess.v1.RedeemTransfer" +
-      "CodeRequest\032$.chess.v1.RedeemTransferCod" +
-      "eResponse\"\032\322\363\030\026R\024chess:profile:manage2\212\017" +
-      "\n\rSocialService\022m\n\017ListPublicGames\022 .che" +
-      "ss.v1.ListPublicGamesRequest\032!.chess.v1." +
-      "ListPublicGamesResponse\"\025\322\363\030\021R\017chess:gam" +
-      "e:read\022v\n\022ListWorkspaceGames\022#.chess.v1." +
-      "ListWorkspaceGamesRequest\032$.chess.v1.Lis" +
-      "tWorkspaceGamesResponse\"\025\322\363\030\021R\017chess:gam" +
-      "e:read\022\205\001\n\027GetWorkspaceLeaderboard\022(.che" +
-      "ss.v1.GetWorkspaceLeaderboardRequest\032).c" +
-      "hess.v1.GetWorkspaceLeaderboardResponse\"" +
-      "\025\322\363\030\021R\017chess:game:read\022a\n\013GetSettings\022\034." +
-      "chess.v1.GetSettingsRequest\032\035.chess.v1.G" +
-      "etSettingsResponse\"\025\322\363\030\021R\017chess:game:pla" +
-      "y\022j\n\016UpdateSettings\022\037.chess.v1.UpdateSet" +
-      "tingsRequest\032 .chess.v1.UpdateSettingsRe" +
-      "sponse\"\025\322\363\030\021R\017chess:game:play\022p\n\020GetQueu" +
-      "eCooldown\022!.chess.v1.GetQueueCooldownReq" +
-      "uest\032\".chess.v1.GetQueueCooldownResponse" +
-      "\"\025\322\363\030\021R\017chess:game:play\022c\n\013SendMessage\022\034" +
-      ".chess.v1.SendMessageRequest\032\035.chess.v1." +
-      "SendMessageResponse\"\027\322\363\030\023R\021chess:social:" +
-      "play\022d\n\014ListMessages\022\035.chess.v1.ListMess" +
-      "agesRequest\032\036.chess.v1.ListMessagesRespo" +
-      "nse\"\025\322\363\030\021R\017chess:game:read\022W\n\007SetMute\022\030." +
-      "chess.v1.SetMuteRequest\032\031.chess.v1.SetMu" +
-      "teResponse\"\027\322\363\030\023R\021chess:social:play\022]\n\tH" +
-      "eartbeat\022\032.chess.v1.HeartbeatRequest\032\033.c" +
-      "hess.v1.HeartbeatResponse\"\027\322\363\030\023R\021chess:s" +
-      "ocial:play\022\201\001\n\025ListWorkspacePresence\022&.c" +
-      "hess.v1.ListWorkspacePresenceRequest\032\'.c" +
-      "hess.v1.ListWorkspacePresenceResponse\"\027\322" +
-      "\363\030\023R\021chess:social:play\022c\n\013ListFriends\022\034." +
-      "chess.v1.ListFriendsRequest\032\035.chess.v1.L" +
-      "istFriendsResponse\"\027\322\363\030\023R\021chess:social:p" +
-      "lay\022i\n\rRequestFriend\022\036.chess.v1.RequestF" +
-      "riendRequest\032\037.chess.v1.RequestFriendRes" +
-      "ponse\"\027\322\363\030\023R\021chess:social:play\022i\n\rRespon" +
-      "dFriend\022\036.chess.v1.RespondFriendRequest\032" +
-      "\037.chess.v1.RespondFriendResponse\"\027\322\363\030\023R\021" +
-      "chess:social:play\022f\n\014RemoveFriend\022\035.ches" +
-      "s.v1.RemoveFriendRequest\032\036.chess.v1.Remo" +
-      "veFriendResponse\"\027\322\363\030\023R\021chess:social:pla" +
-      "y\022Z\n\010SetBlock\022\031.chess.v1.SetBlockRequest" +
-      "\032\032.chess.v1.SetBlockResponse\"\027\322\363\030\023R\021ches" +
-      "s:social:play\022l\n\016ListChallenges\022\037.chess." +
-      "v1.ListChallengesRequest\032 .chess.v1.List" +
-      "ChallengesResponse\"\027\322\363\030\023R\021chess:social:p" +
-      "lay\022U\n\007Rematch\022\030.chess.v1.RematchRequest" +
-      "\032\031.chess.v1.RematchResponse\"\025\322\363\030\021R\017chess" +
-      ":game:play2\363\017\n\021TournamentService\022x\n\020Crea" +
-      "teTournament\022!.chess.v1.CreateTournament" +
-      "Request\032\".chess.v1.CreateTournamentRespo" +
-      "nse\"\035\322\363\030\031R\027chess:tournament:create\022s\n\017Li" +
-      "stTournaments\022 .chess.v1.ListTournaments" +
-      "Request\032!.chess.v1.ListTournamentsRespon" +
-      "se\"\033\322\363\030\027R\025chess:tournament:play\022m\n\rGetTo" +
-      "urnament\022\036.chess.v1.GetTournamentRequest" +
-      "\032\037.chess.v1.GetTournamentResponse\"\033\322\363\030\027R" +
-      "\025chess:tournament:play\022p\n\016JoinTournament" +
-      "\022\037.chess.v1.JoinTournamentRequest\032 .ches" +
-      "s.v1.JoinTournamentResponse\"\033\322\363\030\027R\025chess" +
-      ":tournament:play\022|\n\022WithdrawTournament\022#" +
-      ".chess.v1.WithdrawTournamentRequest\032$.ch" +
-      "ess.v1.WithdrawTournamentResponse\"\033\322\363\030\027R" +
-      "\025chess:tournament:play\022x\n\020CancelTourname" +
-      "nt\022!.chess.v1.CancelTournamentRequest\032\"." +
-      "chess.v1.CancelTournamentResponse\"\035\322\363\030\031R" +
-      "\027chess:tournament:create\022x\n\020UpdateTourna" +
-      "ment\022!.chess.v1.UpdateTournamentRequest\032" +
-      "\".chess.v1.UpdateTournamentResponse\"\035\322\363\030" +
-      "\031R\027chess:tournament:create\022\204\001\n\024Transitio" +
-      "nTournament\022%.chess.v1.TransitionTournam" +
-      "entRequest\032&.chess.v1.TransitionTourname" +
-      "ntResponse\"\035\322\363\030\031R\027chess:tournament:creat" +
-      "e\022v\n\020ListParticipants\022!.chess.v1.ListPar" +
-      "ticipantsRequest\032\".chess.v1.ListParticip" +
-      "antsResponse\"\033\322\363\030\027R\025chess:tournament:pla" +
-      "y\022~\n\022ReviewRegistration\022#.chess.v1.Revie" +
-      "wRegistrationRequest\032$.chess.v1.ReviewRe" +
-      "gistrationResponse\"\035\322\363\030\031R\027chess:tourname" +
-      "nt:create\022~\n\022InviteToTournament\022#.chess." +
-      "v1.InviteToTournamentRequest\032$.chess.v1." +
-      "InviteToTournamentResponse\"\035\322\363\030\031R\027chess:" +
-      "tournament:create\022x\n\020DisqualifyPlayer\022!." +
-      "chess.v1.DisqualifyPlayerRequest\032\".chess" +
-      ".v1.DisqualifyPlayerResponse\"\035\322\363\030\031R\027ches" +
-      "s:tournament:create\022`\n\010SetSeeds\022\031.chess." +
-      "v1.SetSeedsRequest\032\032.chess.v1.SetSeedsRe" +
-      "sponse\"\035\322\363\030\031R\027chess:tournament:create\022l\n" +
-      "\014SetOrganizer\022\035.chess.v1.SetOrganizerReq" +
-      "uest\032\036.chess.v1.SetOrganizerResponse\"\035\322\363" +
-      "\030\031R\027chess:tournament:create\022u\n\017RemoveOrg" +
-      "anizer\022 .chess.v1.RemoveOrganizerRequest" +
-      "\032!.chess.v1.RemoveOrganizerResponse\"\035\322\363\030" +
-      "\031R\027chess:tournament:create\022p\n\016SetMatchRe" +
-      "sult\022\037.chess.v1.SetMatchResultRequest\032 ." +
-      "chess.v1.SetMatchResultResponse\"\033\322\363\030\027R\025c" +
-      "hess:tournament:play\022j\n\014DisputeMatch\022\035.c" +
-      "hess.v1.DisputeMatchRequest\032\036.chess.v1.D" +
-      "isputeMatchResponse\"\033\322\363\030\027R\025chess:tournam" +
-      "ent:play2\236\004\n\016ContentService\022f\n\013ListConte" +
-      "nt\022\034.chess.v1.ListContentRequest\032\035.chess" +
-      ".v1.ListContentResponse\"\032\322\363\030\026R\024chess:pro" +
-      "gress:write\022u\n\020ListContentAdmin\022!.chess." +
-      "v1.ListContentAdminRequest\032\".chess.v1.Li" +
-      "stContentAdminResponse\"\032\322\363\030\026R\024chess:cont" +
-      "ent:manage\022c\n\nListBadges\022\033.chess.v1.List" +
-      "BadgesRequest\032\034.chess.v1.ListBadgesRespo" +
-      "nse\"\032\322\363\030\026R\024chess:content:manage\022`\n\tSaveB" +
-      "adge\022\032.chess.v1.SaveBadgeRequest\032\033.chess" +
-      ".v1.SaveBadgeResponse\"\032\322\363\030\026R\024chess:conte" +
-      "nt:manage\022f\n\013SaveContent\022\034.chess.v1.Save" +
-      "ContentRequest\032\035.chess.v1.SaveContentRes" +
-      "ponse\"\032\322\363\030\026R\024chess:content:manage2\357\004\n\022Pu" +
-      "zzleAdminService\022o\n\016GetPuzzleStats\022\037.che" +
-      "ss.v1.GetPuzzleStatsRequest\032 .chess.v1.G" +
-      "etPuzzleStatsResponse\"\032\322\363\030\026R\024chess:conte" +
-      "nt:manage\022}\n\022UploadPuzzleImport\022#.chess." +
-      "v1.UploadPuzzleImportRequest\032$.chess.v1." +
-      "UploadPuzzleImportResponse\"\032\322\363\030\026R\024chess:" +
-      "content:manage(\001\022r\n\017GetPuzzleImport\022 .ch" +
-      "ess.v1.GetPuzzleImportRequest\032!.chess.v1" +
-      ".GetPuzzleImportResponse\"\032\322\363\030\026R\024chess:co" +
-      "ntent:manage\022x\n\021ListPuzzleImports\022\".ches" +
-      "s.v1.ListPuzzleImportsRequest\032#.chess.v1" +
-      ".ListPuzzleImportsResponse\"\032\322\363\030\026R\024chess:" +
-      "content:manage\022{\n\022CancelPuzzleImport\022#.c" +
-      "hess.v1.CancelPuzzleImportRequest\032$.ches" +
-      "s.v1.CancelPuzzleImportResponse\"\032\322\363\030\026R\024c" +
-      "hess:content:manage2\257\004\n\016OpeningService\022g" +
-      "\n\014ListOpenings\022\035.chess.v1.ListOpeningsRe" +
-      "quest\032\036.chess.v1.ListOpeningsResponse\"\030\322" +
-      "\363\030\024R\022chess:opening:play\022j\n\rReviewOpening" +
-      "\022\036.chess.v1.ReviewOpeningRequest\032\037.chess" +
-      ".v1.ReviewOpeningResponse\"\030\322\363\030\024R\022chess:o" +
-      "pening:play\022j\n\rGetRepertoire\022\036.chess.v1." +
-      "GetRepertoireRequest\032\037.chess.v1.GetReper" +
-      "toireResponse\"\030\322\363\030\024R\022chess:opening:play\022" +
-      "v\n\021SetRepertoireLine\022\".chess.v1.SetReper" +
-      "toireLineRequest\032#.chess.v1.SetRepertoir" +
-      "eLineResponse\"\030\322\363\030\024R\022chess:opening:play\022" +
-      "d\n\013SetMoveNote\022\034.chess.v1.SetMoveNoteReq" +
-      "uest\032\035.chess.v1.SetMoveNoteResponse\"\030\322\363\030" +
-      "\024R\022chess:opening:playB-Z+github.com/hupo" +
-      "nx/protogen/chess/v1;chessv1b\006proto3"
+      "(\014R\004data\"\306\001\n\033ImportPuzzlesFromURLRequest" +
+      "\022\020\n\003url\030\001 \001(\tR\003url\022\032\n\010filename\030\002 \001(\tR\010fi" +
+      "lename\022%\n\016min_popularity\030\003 \001(\005R\rminPopul" +
+      "arity\022\035\n\nmin_rating\030\004 \001(\005R\tminRating\022\035\n\n" +
+      "max_rating\030\005 \001(\005R\tmaxRating\022\024\n\005limit\030\006 \001" +
+      "(\005R\005limit\"H\n\034ImportPuzzlesFromURLRespons" +
+      "e\022(\n\003job\030\001 \001(\0132\026.chess.v1.PuzzleImportR\003" +
+      "job\"(\n\026GetPuzzleImportRequest\022\016\n\002id\030\001 \001(" +
+      "\tR\002id\"C\n\027GetPuzzleImportResponse\022(\n\003job\030" +
+      "\001 \001(\0132\026.chess.v1.PuzzleImportR\003job\"F\n\032Up" +
+      "loadPuzzleImportResponse\022(\n\003job\030\001 \001(\0132\026." +
+      "chess.v1.PuzzleImportR\003job\"F\n\032CancelPuzz" +
+      "leImportResponse\022(\n\003job\030\001 \001(\0132\026.chess.v1" +
+      ".PuzzleImportR\003job\"\032\n\030ListPuzzleImportsR" +
+      "equest\"M\n\031ListPuzzleImportsResponse\0220\n\007i" +
+      "mports\030\001 \003(\0132\026.chess.v1.PuzzleImportR\007im" +
+      "ports\"+\n\031CancelPuzzleImportRequest\022\016\n\002id" +
+      "\030\001 \001(\tR\002id\"8\n\016RejectedPuzzle\022\016\n\002id\030\001 \001(\t" +
+      "R\002id\022\026\n\006reason\030\002 \001(\tR\006reason\"\201\005\n\014PuzzleI" +
+      "mport\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006status\030\002 \001(\tR\006s" +
+      "tatus\022\032\n\010filename\030\003 \001(\tR\010filename\022%\n\016min" +
+      "_popularity\030\004 \001(\005R\rminPopularity\022\035\n\nmin_" +
+      "rating\030\005 \001(\005R\tminRating\022\035\n\nmax_rating\030\006 " +
+      "\001(\005R\tmaxRating\022\024\n\005limit\030\007 \001(\005R\005limit\022\022\n\004" +
+      "size\030\010 \001(\003R\004size\022!\n\014shards_total\030\t \001(\003R\013" +
+      "shardsTotal\022\037\n\013shards_done\030\n \001(\003R\nshards" +
+      "Done\022\022\n\004read\030\013 \001(\003R\004read\022\030\n\007skipped\030\014 \001(" +
+      "\003R\007skipped\022\032\n\010imported\030\r \001(\003R\010imported\022\032" +
+      "\n\010rejected\030\016 \001(\003R\010rejected\0222\n\007reasons\030\017 " +
+      "\003(\0132\030.chess.v1.RejectedPuzzleR\007reasons\022\024" +
+      "\n\005error\030\020 \001(\tR\005error\022\035\n\ncreated_by\030\021 \001(\t" +
+      "R\tcreatedBy\022\"\n\rcreated_at_ms\030\022 \001(\003R\013crea" +
+      "tedAtMs\022\"\n\rstarted_at_ms\030\023 \001(\003R\013startedA" +
+      "tMs\022$\n\016finished_at_ms\030\024 \001(\003R\014finishedAtM" +
+      "s\022\035\n\nsource_url\030\025 \001(\tR\tsourceUrl\"\024\n\022GetS" +
+      "ettingsRequest\")\n\023GetSettingsResponse\022\022\n" +
+      "\004data\030\001 \001(\tR\004data\"+\n\025UpdateSettingsReque" +
+      "st\022\022\n\004data\030\001 \001(\tR\004data\",\n\026UpdateSettings" +
+      "Response\022\022\n\004data\030\001 \001(\tR\004data2\200\016\n\016Profile" +
+      "Service\022f\n\013GetProfiles\022\034.chess.v1.GetPro" +
+      "filesRequest\032\035.chess.v1.GetProfilesRespo" +
+      "nse\"\032\322\363\030\026R\024chess:profile:manage\022i\n\014SetPa" +
+      "rentPin\022\035.chess.v1.SetParentPinRequest\032\036" +
+      ".chess.v1.SetParentPinResponse\"\032\322\363\030\026R\024ch" +
+      "ess:profile:manage\022l\n\rCreateProfile\022\036.ch" +
+      "ess.v1.CreateProfileRequest\032\037.chess.v1.C" +
+      "reateProfileResponse\"\032\322\363\030\026R\024chess:profil" +
+      "e:manage\022l\n\rDeleteProfile\022\036.chess.v1.Del" +
+      "eteProfileRequest\032\037.chess.v1.DeleteProfi" +
+      "leResponse\"\032\322\363\030\026R\024chess:profile:manage\022l" +
+      "\n\rSwitchProfile\022\036.chess.v1.SwitchProfile" +
+      "Request\032\037.chess.v1.SwitchProfileResponse" +
+      "\"\032\322\363\030\026R\024chess:profile:manage\022o\n\016InviteGu" +
+      "ardian\022\037.chess.v1.InviteGuardianRequest\032" +
+      " .chess.v1.InviteGuardianResponse\"\032\322\363\030\026R" +
+      "\024chess:profile:manage\022{\n\022ListProfileInvi" +
+      "tes\022#.chess.v1.ListProfileInvitesRequest" +
+      "\032$.chess.v1.ListProfileInvitesResponse\"\032" +
+      "\322\363\030\026R\024chess:profile:manage\022\201\001\n\024RespondPr" +
+      "ofileInvite\022%.chess.v1.RespondProfileInv" +
+      "iteRequest\032&.chess.v1.RespondProfileInvi" +
+      "teResponse\"\032\322\363\030\026R\024chess:profile:manage\022~" +
+      "\n\023CancelProfileInvite\022$.chess.v1.CancelP" +
+      "rofileInviteRequest\032%.chess.v1.CancelPro" +
+      "fileInviteResponse\"\032\322\363\030\026R\024chess:profile:" +
+      "manage\022o\n\016RemoveGuardian\022\037.chess.v1.Remo" +
+      "veGuardianRequest\032 .chess.v1.RemoveGuard" +
+      "ianResponse\"\032\322\363\030\026R\024chess:profile:manage\022" +
+      "l\n\rRenameProfile\022\036.chess.v1.RenameProfil" +
+      "eRequest\032\037.chess.v1.RenameProfileRespons" +
+      "e\"\032\322\363\030\026R\024chess:profile:manage\022\201\001\n\024Create" +
+      "GraduationCode\022%.chess.v1.CreateGraduati" +
+      "onCodeRequest\032&.chess.v1.CreateGraduatio" +
+      "nCodeResponse\"\032\322\363\030\026R\024chess:profile:manag" +
+      "e\022\201\001\n\024RedeemGraduationCode\022%.chess.v1.Re" +
+      "deemGraduationCodeRequest\032&.chess.v1.Red" +
+      "eemGraduationCodeResponse\"\032\322\363\030\026R\024chess:p" +
+      "rofile:manage\022{\n\022CreateTransferCode\022#.ch" +
+      "ess.v1.CreateTransferCodeRequest\032$.chess" +
+      ".v1.CreateTransferCodeResponse\"\032\322\363\030\026R\024ch" +
+      "ess:profile:manage\022{\n\022RedeemTransferCode" +
+      "\022#.chess.v1.RedeemTransferCodeRequest\032$." +
+      "chess.v1.RedeemTransferCodeResponse\"\032\322\363\030" +
+      "\026R\024chess:profile:manage2\212\017\n\rSocialServic" +
+      "e\022m\n\017ListPublicGames\022 .chess.v1.ListPubl" +
+      "icGamesRequest\032!.chess.v1.ListPublicGame" +
+      "sResponse\"\025\322\363\030\021R\017chess:game:read\022v\n\022List" +
+      "WorkspaceGames\022#.chess.v1.ListWorkspaceG" +
+      "amesRequest\032$.chess.v1.ListWorkspaceGame" +
+      "sResponse\"\025\322\363\030\021R\017chess:game:read\022\205\001\n\027Get" +
+      "WorkspaceLeaderboard\022(.chess.v1.GetWorks" +
+      "paceLeaderboardRequest\032).chess.v1.GetWor" +
+      "kspaceLeaderboardResponse\"\025\322\363\030\021R\017chess:g" +
+      "ame:read\022a\n\013GetSettings\022\034.chess.v1.GetSe" +
+      "ttingsRequest\032\035.chess.v1.GetSettingsResp" +
+      "onse\"\025\322\363\030\021R\017chess:game:play\022j\n\016UpdateSet" +
+      "tings\022\037.chess.v1.UpdateSettingsRequest\032 " +
+      ".chess.v1.UpdateSettingsResponse\"\025\322\363\030\021R\017" +
+      "chess:game:play\022p\n\020GetQueueCooldown\022!.ch" +
+      "ess.v1.GetQueueCooldownRequest\032\".chess.v" +
+      "1.GetQueueCooldownResponse\"\025\322\363\030\021R\017chess:" +
+      "game:play\022c\n\013SendMessage\022\034.chess.v1.Send" +
+      "MessageRequest\032\035.chess.v1.SendMessageRes" +
+      "ponse\"\027\322\363\030\023R\021chess:social:play\022d\n\014ListMe" +
+      "ssages\022\035.chess.v1.ListMessagesRequest\032\036." +
+      "chess.v1.ListMessagesResponse\"\025\322\363\030\021R\017che" +
+      "ss:game:read\022W\n\007SetMute\022\030.chess.v1.SetMu" +
+      "teRequest\032\031.chess.v1.SetMuteResponse\"\027\322\363" +
+      "\030\023R\021chess:social:play\022]\n\tHeartbeat\022\032.che" +
+      "ss.v1.HeartbeatRequest\032\033.chess.v1.Heartb" +
+      "eatResponse\"\027\322\363\030\023R\021chess:social:play\022\201\001\n" +
+      "\025ListWorkspacePresence\022&.chess.v1.ListWo" +
+      "rkspacePresenceRequest\032\'.chess.v1.ListWo" +
+      "rkspacePresenceResponse\"\027\322\363\030\023R\021chess:soc" +
+      "ial:play\022c\n\013ListFriends\022\034.chess.v1.ListF" +
+      "riendsRequest\032\035.chess.v1.ListFriendsResp" +
+      "onse\"\027\322\363\030\023R\021chess:social:play\022i\n\rRequest" +
+      "Friend\022\036.chess.v1.RequestFriendRequest\032\037" +
+      ".chess.v1.RequestFriendResponse\"\027\322\363\030\023R\021c" +
+      "hess:social:play\022i\n\rRespondFriend\022\036.ches" +
+      "s.v1.RespondFriendRequest\032\037.chess.v1.Res" +
+      "pondFriendResponse\"\027\322\363\030\023R\021chess:social:p" +
+      "lay\022f\n\014RemoveFriend\022\035.chess.v1.RemoveFri" +
+      "endRequest\032\036.chess.v1.RemoveFriendRespon" +
+      "se\"\027\322\363\030\023R\021chess:social:play\022Z\n\010SetBlock\022" +
+      "\031.chess.v1.SetBlockRequest\032\032.chess.v1.Se" +
+      "tBlockResponse\"\027\322\363\030\023R\021chess:social:play\022" +
+      "l\n\016ListChallenges\022\037.chess.v1.ListChallen" +
+      "gesRequest\032 .chess.v1.ListChallengesResp" +
+      "onse\"\027\322\363\030\023R\021chess:social:play\022U\n\007Rematch" +
+      "\022\030.chess.v1.RematchRequest\032\031.chess.v1.Re" +
+      "matchResponse\"\025\322\363\030\021R\017chess:game:play2\363\017\n" +
+      "\021TournamentService\022x\n\020CreateTournament\022!" +
+      ".chess.v1.CreateTournamentRequest\032\".ches" +
+      "s.v1.CreateTournamentResponse\"\035\322\363\030\031R\027che" +
+      "ss:tournament:create\022s\n\017ListTournaments\022" +
+      " .chess.v1.ListTournamentsRequest\032!.ches" +
+      "s.v1.ListTournamentsResponse\"\033\322\363\030\027R\025ches" +
+      "s:tournament:play\022m\n\rGetTournament\022\036.che" +
+      "ss.v1.GetTournamentRequest\032\037.chess.v1.Ge" +
+      "tTournamentResponse\"\033\322\363\030\027R\025chess:tournam" +
+      "ent:play\022p\n\016JoinTournament\022\037.chess.v1.Jo" +
+      "inTournamentRequest\032 .chess.v1.JoinTourn" +
+      "amentResponse\"\033\322\363\030\027R\025chess:tournament:pl" +
+      "ay\022|\n\022WithdrawTournament\022#.chess.v1.With" +
+      "drawTournamentRequest\032$.chess.v1.Withdra" +
+      "wTournamentResponse\"\033\322\363\030\027R\025chess:tournam" +
+      "ent:play\022x\n\020CancelTournament\022!.chess.v1." +
+      "CancelTournamentRequest\032\".chess.v1.Cance" +
+      "lTournamentResponse\"\035\322\363\030\031R\027chess:tournam" +
+      "ent:create\022x\n\020UpdateTournament\022!.chess.v" +
+      "1.UpdateTournamentRequest\032\".chess.v1.Upd" +
+      "ateTournamentResponse\"\035\322\363\030\031R\027chess:tourn" +
+      "ament:create\022\204\001\n\024TransitionTournament\022%." +
+      "chess.v1.TransitionTournamentRequest\032&.c" +
+      "hess.v1.TransitionTournamentResponse\"\035\322\363" +
+      "\030\031R\027chess:tournament:create\022v\n\020ListParti" +
+      "cipants\022!.chess.v1.ListParticipantsReque" +
+      "st\032\".chess.v1.ListParticipantsResponse\"\033" +
+      "\322\363\030\027R\025chess:tournament:play\022~\n\022ReviewReg" +
+      "istration\022#.chess.v1.ReviewRegistrationR" +
+      "equest\032$.chess.v1.ReviewRegistrationResp" +
+      "onse\"\035\322\363\030\031R\027chess:tournament:create\022~\n\022I" +
+      "nviteToTournament\022#.chess.v1.InviteToTou" +
+      "rnamentRequest\032$.chess.v1.InviteToTourna" +
+      "mentResponse\"\035\322\363\030\031R\027chess:tournament:cre" +
+      "ate\022x\n\020DisqualifyPlayer\022!.chess.v1.Disqu" +
+      "alifyPlayerRequest\032\".chess.v1.Disqualify" +
+      "PlayerResponse\"\035\322\363\030\031R\027chess:tournament:c" +
+      "reate\022`\n\010SetSeeds\022\031.chess.v1.SetSeedsReq" +
+      "uest\032\032.chess.v1.SetSeedsResponse\"\035\322\363\030\031R\027" +
+      "chess:tournament:create\022l\n\014SetOrganizer\022" +
+      "\035.chess.v1.SetOrganizerRequest\032\036.chess.v" +
+      "1.SetOrganizerResponse\"\035\322\363\030\031R\027chess:tour" +
+      "nament:create\022u\n\017RemoveOrganizer\022 .chess" +
+      ".v1.RemoveOrganizerRequest\032!.chess.v1.Re" +
+      "moveOrganizerResponse\"\035\322\363\030\031R\027chess:tourn" +
+      "ament:create\022p\n\016SetMatchResult\022\037.chess.v" +
+      "1.SetMatchResultRequest\032 .chess.v1.SetMa" +
+      "tchResultResponse\"\033\322\363\030\027R\025chess:tournamen" +
+      "t:play\022j\n\014DisputeMatch\022\035.chess.v1.Disput" +
+      "eMatchRequest\032\036.chess.v1.DisputeMatchRes" +
+      "ponse\"\033\322\363\030\027R\025chess:tournament:play2\236\004\n\016C" +
+      "ontentService\022f\n\013ListContent\022\034.chess.v1." +
+      "ListContentRequest\032\035.chess.v1.ListConten" +
+      "tResponse\"\032\322\363\030\026R\024chess:progress:write\022u\n" +
+      "\020ListContentAdmin\022!.chess.v1.ListContent" +
+      "AdminRequest\032\".chess.v1.ListContentAdmin" +
+      "Response\"\032\322\363\030\026R\024chess:content:manage\022c\n\n" +
+      "ListBadges\022\033.chess.v1.ListBadgesRequest\032" +
+      "\034.chess.v1.ListBadgesResponse\"\032\322\363\030\026R\024che" +
+      "ss:content:manage\022`\n\tSaveBadge\022\032.chess.v" +
+      "1.SaveBadgeRequest\032\033.chess.v1.SaveBadgeR" +
+      "esponse\"\032\322\363\030\026R\024chess:content:manage\022f\n\013S" +
+      "aveContent\022\034.chess.v1.SaveContentRequest" +
+      "\032\035.chess.v1.SaveContentResponse\"\032\322\363\030\026R\024c" +
+      "hess:content:manage2\363\005\n\022PuzzleAdminServi" +
+      "ce\022o\n\016GetPuzzleStats\022\037.chess.v1.GetPuzzl" +
+      "eStatsRequest\032 .chess.v1.GetPuzzleStatsR" +
+      "esponse\"\032\322\363\030\026R\024chess:content:manage\022}\n\022U" +
+      "ploadPuzzleImport\022#.chess.v1.UploadPuzzl" +
+      "eImportRequest\032$.chess.v1.UploadPuzzleIm" +
+      "portResponse\"\032\322\363\030\026R\024chess:content:manage" +
+      "(\001\022\201\001\n\024ImportPuzzlesFromURL\022%.chess.v1.I" +
+      "mportPuzzlesFromURLRequest\032&.chess.v1.Im" +
+      "portPuzzlesFromURLResponse\"\032\322\363\030\026R\024chess:" +
+      "content:manage\022r\n\017GetPuzzleImport\022 .ches" +
+      "s.v1.GetPuzzleImportRequest\032!.chess.v1.G" +
+      "etPuzzleImportResponse\"\032\322\363\030\026R\024chess:cont" +
+      "ent:manage\022x\n\021ListPuzzleImports\022\".chess." +
+      "v1.ListPuzzleImportsRequest\032#.chess.v1.L" +
+      "istPuzzleImportsResponse\"\032\322\363\030\026R\024chess:co" +
+      "ntent:manage\022{\n\022CancelPuzzleImport\022#.che" +
+      "ss.v1.CancelPuzzleImportRequest\032$.chess." +
+      "v1.CancelPuzzleImportResponse\"\032\322\363\030\026R\024che" +
+      "ss:content:manage2\257\004\n\016OpeningService\022g\n\014" +
+      "ListOpenings\022\035.chess.v1.ListOpeningsRequ" +
+      "est\032\036.chess.v1.ListOpeningsResponse\"\030\322\363\030" +
+      "\024R\022chess:opening:play\022j\n\rReviewOpening\022\036" +
+      ".chess.v1.ReviewOpeningRequest\032\037.chess.v" +
+      "1.ReviewOpeningResponse\"\030\322\363\030\024R\022chess:ope" +
+      "ning:play\022j\n\rGetRepertoire\022\036.chess.v1.Ge" +
+      "tRepertoireRequest\032\037.chess.v1.GetReperto" +
+      "ireResponse\"\030\322\363\030\024R\022chess:opening:play\022v\n" +
+      "\021SetRepertoireLine\022\".chess.v1.SetReperto" +
+      "ireLineRequest\032#.chess.v1.SetRepertoireL" +
+      "ineResponse\"\030\322\363\030\024R\022chess:opening:play\022d\n" +
+      "\013SetMoveNote\022\034.chess.v1.SetMoveNoteReque" +
+      "st\032\035.chess.v1.SetMoveNoteResponse\"\030\322\363\030\024R" +
+      "\022chess:opening:playB-Z+github.com/huponx" +
+      "/protogen/chess/v1;chessv1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -126666,80 +128487,92 @@ java.lang.String defaultValue) {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_UploadPuzzleImportRequest_descriptor,
         new java.lang.String[] { "Filename", "MinPopularity", "MinRating", "MaxRating", "Limit", "Data", });
-    internal_static_chess_v1_GetPuzzleImportRequest_descriptor =
+    internal_static_chess_v1_ImportPuzzlesFromURLRequest_descriptor =
       getDescriptor().getMessageTypes().get(145);
+    internal_static_chess_v1_ImportPuzzlesFromURLRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_ImportPuzzlesFromURLRequest_descriptor,
+        new java.lang.String[] { "Url", "Filename", "MinPopularity", "MinRating", "MaxRating", "Limit", });
+    internal_static_chess_v1_ImportPuzzlesFromURLResponse_descriptor =
+      getDescriptor().getMessageTypes().get(146);
+    internal_static_chess_v1_ImportPuzzlesFromURLResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_ImportPuzzlesFromURLResponse_descriptor,
+        new java.lang.String[] { "Job", });
+    internal_static_chess_v1_GetPuzzleImportRequest_descriptor =
+      getDescriptor().getMessageTypes().get(147);
     internal_static_chess_v1_GetPuzzleImportRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetPuzzleImportRequest_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_chess_v1_GetPuzzleImportResponse_descriptor =
-      getDescriptor().getMessageTypes().get(146);
+      getDescriptor().getMessageTypes().get(148);
     internal_static_chess_v1_GetPuzzleImportResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetPuzzleImportResponse_descriptor,
         new java.lang.String[] { "Job", });
     internal_static_chess_v1_UploadPuzzleImportResponse_descriptor =
-      getDescriptor().getMessageTypes().get(147);
+      getDescriptor().getMessageTypes().get(149);
     internal_static_chess_v1_UploadPuzzleImportResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_UploadPuzzleImportResponse_descriptor,
         new java.lang.String[] { "Job", });
     internal_static_chess_v1_CancelPuzzleImportResponse_descriptor =
-      getDescriptor().getMessageTypes().get(148);
+      getDescriptor().getMessageTypes().get(150);
     internal_static_chess_v1_CancelPuzzleImportResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_CancelPuzzleImportResponse_descriptor,
         new java.lang.String[] { "Job", });
     internal_static_chess_v1_ListPuzzleImportsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(149);
+      getDescriptor().getMessageTypes().get(151);
     internal_static_chess_v1_ListPuzzleImportsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ListPuzzleImportsRequest_descriptor,
         new java.lang.String[] { });
     internal_static_chess_v1_ListPuzzleImportsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(150);
+      getDescriptor().getMessageTypes().get(152);
     internal_static_chess_v1_ListPuzzleImportsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ListPuzzleImportsResponse_descriptor,
         new java.lang.String[] { "Imports", });
     internal_static_chess_v1_CancelPuzzleImportRequest_descriptor =
-      getDescriptor().getMessageTypes().get(151);
+      getDescriptor().getMessageTypes().get(153);
     internal_static_chess_v1_CancelPuzzleImportRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_CancelPuzzleImportRequest_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_chess_v1_RejectedPuzzle_descriptor =
-      getDescriptor().getMessageTypes().get(152);
+      getDescriptor().getMessageTypes().get(154);
     internal_static_chess_v1_RejectedPuzzle_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_RejectedPuzzle_descriptor,
         new java.lang.String[] { "Id", "Reason", });
     internal_static_chess_v1_PuzzleImport_descriptor =
-      getDescriptor().getMessageTypes().get(153);
+      getDescriptor().getMessageTypes().get(155);
     internal_static_chess_v1_PuzzleImport_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_PuzzleImport_descriptor,
-        new java.lang.String[] { "Id", "Status", "Filename", "MinPopularity", "MinRating", "MaxRating", "Limit", "Size", "ShardsTotal", "ShardsDone", "Read", "Skipped", "Imported", "Rejected", "Reasons", "Error", "CreatedBy", "CreatedAtMs", "StartedAtMs", "FinishedAtMs", });
+        new java.lang.String[] { "Id", "Status", "Filename", "MinPopularity", "MinRating", "MaxRating", "Limit", "Size", "ShardsTotal", "ShardsDone", "Read", "Skipped", "Imported", "Rejected", "Reasons", "Error", "CreatedBy", "CreatedAtMs", "StartedAtMs", "FinishedAtMs", "SourceUrl", });
     internal_static_chess_v1_GetSettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(154);
+      getDescriptor().getMessageTypes().get(156);
     internal_static_chess_v1_GetSettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetSettingsRequest_descriptor,
         new java.lang.String[] { });
     internal_static_chess_v1_GetSettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(155);
+      getDescriptor().getMessageTypes().get(157);
     internal_static_chess_v1_GetSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetSettingsResponse_descriptor,
         new java.lang.String[] { "Data", });
     internal_static_chess_v1_UpdateSettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(156);
+      getDescriptor().getMessageTypes().get(158);
     internal_static_chess_v1_UpdateSettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_UpdateSettingsRequest_descriptor,
         new java.lang.String[] { "Data", });
     internal_static_chess_v1_UpdateSettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(157);
+      getDescriptor().getMessageTypes().get(159);
     internal_static_chess_v1_UpdateSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_UpdateSettingsResponse_descriptor,

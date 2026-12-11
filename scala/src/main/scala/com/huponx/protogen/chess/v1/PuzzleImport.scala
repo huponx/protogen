@@ -16,6 +16,8 @@ package com.huponx.protogen.chess.v1
   *   The first puzzles that were refused (at most 20), with the reason.
   * @param error
   *   Why a failed import failed.
+  * @param sourceUrl
+  *   The address the worker downloads the file from; empty for an upload.
   */
 @SerialVersionUID(0L)
 final case class PuzzleImport(
@@ -39,6 +41,7 @@ final case class PuzzleImport(
     createdAtMs: _root_.scala.Long = 0L,
     startedAtMs: _root_.scala.Long = 0L,
     finishedAtMs: _root_.scala.Long = 0L,
+    sourceUrl: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[PuzzleImport] {
     @transient
@@ -182,6 +185,13 @@ final case class PuzzleImport(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(20, __value)
         }
       };
+      
+      {
+        val __value = sourceUrl
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(21, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -315,6 +325,12 @@ final case class PuzzleImport(
           _output__.writeInt64(20, __v)
         }
       };
+      {
+        val __v = sourceUrl
+        if (!__v.isEmpty) {
+          _output__.writeString(21, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): PuzzleImport = copy(id = __v)
@@ -340,6 +356,7 @@ final case class PuzzleImport(
     def withCreatedAtMs(__v: _root_.scala.Long): PuzzleImport = copy(createdAtMs = __v)
     def withStartedAtMs(__v: _root_.scala.Long): PuzzleImport = copy(startedAtMs = __v)
     def withFinishedAtMs(__v: _root_.scala.Long): PuzzleImport = copy(finishedAtMs = __v)
+    def withSourceUrl(__v: _root_.scala.Predef.String): PuzzleImport = copy(sourceUrl = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -421,6 +438,10 @@ final case class PuzzleImport(
           val __t = finishedAtMs
           if (__t != 0L) __t else null
         }
+        case 21 => {
+          val __t = sourceUrl
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -446,6 +467,7 @@ final case class PuzzleImport(
         case 18 => _root_.scalapb.descriptors.PLong(createdAtMs)
         case 19 => _root_.scalapb.descriptors.PLong(startedAtMs)
         case 20 => _root_.scalapb.descriptors.PLong(finishedAtMs)
+        case 21 => _root_.scalapb.descriptors.PString(sourceUrl)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -476,6 +498,7 @@ object PuzzleImport extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     var __createdAtMs: _root_.scala.Long = 0L
     var __startedAtMs: _root_.scala.Long = 0L
     var __finishedAtMs: _root_.scala.Long = 0L
+    var __sourceUrl: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -522,6 +545,8 @@ object PuzzleImport extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
           __startedAtMs = _input__.readInt64()
         case 160 =>
           __finishedAtMs = _input__.readInt64()
+        case 170 =>
+          __sourceUrl = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -550,6 +575,7 @@ object PuzzleImport extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
         createdAtMs = __createdAtMs,
         startedAtMs = __startedAtMs,
         finishedAtMs = __finishedAtMs,
+        sourceUrl = __sourceUrl,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -576,12 +602,13 @@ object PuzzleImport extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
         createdBy = __fieldsMap.get(scalaDescriptor.findFieldByNumber(17).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         createdAtMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(18).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         startedAtMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(19).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
-        finishedAtMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        finishedAtMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        sourceUrl = __fieldsMap.get(scalaDescriptor.findFieldByNumber(21).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = CommunityProto.javaDescriptor.getMessageTypes().get(153)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = CommunityProto.scalaDescriptor.messages(153)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = CommunityProto.javaDescriptor.getMessageTypes().get(155)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = CommunityProto.scalaDescriptor.messages(155)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {
@@ -611,7 +638,8 @@ object PuzzleImport extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     createdBy = "",
     createdAtMs = 0L,
     startedAtMs = 0L,
-    finishedAtMs = 0L
+    finishedAtMs = 0L,
+    sourceUrl = ""
   )
   implicit class PuzzleImportLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.chess.v1.PuzzleImport]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.chess.v1.PuzzleImport](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -634,6 +662,7 @@ object PuzzleImport extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     def createdAtMs: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.createdAtMs)((c_, f_) => c_.copy(createdAtMs = f_))
     def startedAtMs: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.startedAtMs)((c_, f_) => c_.copy(startedAtMs = f_))
     def finishedAtMs: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.finishedAtMs)((c_, f_) => c_.copy(finishedAtMs = f_))
+    def sourceUrl: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.sourceUrl)((c_, f_) => c_.copy(sourceUrl = f_))
   }
   final val ID_FIELD_NUMBER = 1
   final val STATUS_FIELD_NUMBER = 2
@@ -655,6 +684,7 @@ object PuzzleImport extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
   final val CREATED_AT_MS_FIELD_NUMBER = 18
   final val STARTED_AT_MS_FIELD_NUMBER = 19
   final val FINISHED_AT_MS_FIELD_NUMBER = 20
+  final val SOURCE_URL_FIELD_NUMBER = 21
   def of(
     id: _root_.scala.Predef.String,
     status: _root_.scala.Predef.String,
@@ -675,7 +705,8 @@ object PuzzleImport extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     createdBy: _root_.scala.Predef.String,
     createdAtMs: _root_.scala.Long,
     startedAtMs: _root_.scala.Long,
-    finishedAtMs: _root_.scala.Long
+    finishedAtMs: _root_.scala.Long,
+    sourceUrl: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.chess.v1.PuzzleImport = _root_.com.huponx.protogen.chess.v1.PuzzleImport(
     id,
     status,
@@ -696,7 +727,8 @@ object PuzzleImport extends scalapb.GeneratedMessageCompanion[com.huponx.protoge
     createdBy,
     createdAtMs,
     startedAtMs,
-    finishedAtMs
+    finishedAtMs,
+    sourceUrl
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[chess.v1.PuzzleImport])
 }

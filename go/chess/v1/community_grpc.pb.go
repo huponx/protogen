@@ -2493,11 +2493,12 @@ var ContentService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	PuzzleAdminService_GetPuzzleStats_FullMethodName     = "/chess.v1.PuzzleAdminService/GetPuzzleStats"
-	PuzzleAdminService_UploadPuzzleImport_FullMethodName = "/chess.v1.PuzzleAdminService/UploadPuzzleImport"
-	PuzzleAdminService_GetPuzzleImport_FullMethodName    = "/chess.v1.PuzzleAdminService/GetPuzzleImport"
-	PuzzleAdminService_ListPuzzleImports_FullMethodName  = "/chess.v1.PuzzleAdminService/ListPuzzleImports"
-	PuzzleAdminService_CancelPuzzleImport_FullMethodName = "/chess.v1.PuzzleAdminService/CancelPuzzleImport"
+	PuzzleAdminService_GetPuzzleStats_FullMethodName       = "/chess.v1.PuzzleAdminService/GetPuzzleStats"
+	PuzzleAdminService_UploadPuzzleImport_FullMethodName   = "/chess.v1.PuzzleAdminService/UploadPuzzleImport"
+	PuzzleAdminService_ImportPuzzlesFromURL_FullMethodName = "/chess.v1.PuzzleAdminService/ImportPuzzlesFromURL"
+	PuzzleAdminService_GetPuzzleImport_FullMethodName      = "/chess.v1.PuzzleAdminService/GetPuzzleImport"
+	PuzzleAdminService_ListPuzzleImports_FullMethodName    = "/chess.v1.PuzzleAdminService/ListPuzzleImports"
+	PuzzleAdminService_CancelPuzzleImport_FullMethodName   = "/chess.v1.PuzzleAdminService/CancelPuzzleImport"
 )
 
 // PuzzleAdminServiceClient is the client API for PuzzleAdminService service.
@@ -2513,6 +2514,10 @@ type PuzzleAdminServiceClient interface {
 	// UploadPuzzleImport receives the file of an import (the first message has the file name and the options, every message
 	// may carry a part of the file in `data`), stores it and queues the import. The answer is the new job.
 	UploadPuzzleImport(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[UploadPuzzleImportRequest, UploadPuzzleImportResponse], error)
+	// ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+	// loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+	// The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+	ImportPuzzlesFromURL(ctx context.Context, in *ImportPuzzlesFromURLRequest, opts ...grpc.CallOption) (*ImportPuzzlesFromURLResponse, error)
 	// GetPuzzleImport says how an import is going.
 	GetPuzzleImport(ctx context.Context, in *GetPuzzleImportRequest, opts ...grpc.CallOption) (*GetPuzzleImportResponse, error)
 	// ListPuzzleImports lists the latest imports, the newest first.
@@ -2551,6 +2556,16 @@ func (c *puzzleAdminServiceClient) UploadPuzzleImport(ctx context.Context, opts 
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type PuzzleAdminService_UploadPuzzleImportClient = grpc.ClientStreamingClient[UploadPuzzleImportRequest, UploadPuzzleImportResponse]
+
+func (c *puzzleAdminServiceClient) ImportPuzzlesFromURL(ctx context.Context, in *ImportPuzzlesFromURLRequest, opts ...grpc.CallOption) (*ImportPuzzlesFromURLResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ImportPuzzlesFromURLResponse)
+	err := c.cc.Invoke(ctx, PuzzleAdminService_ImportPuzzlesFromURL_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
 
 func (c *puzzleAdminServiceClient) GetPuzzleImport(ctx context.Context, in *GetPuzzleImportRequest, opts ...grpc.CallOption) (*GetPuzzleImportResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
@@ -2595,6 +2610,10 @@ type PuzzleAdminServiceServer interface {
 	// UploadPuzzleImport receives the file of an import (the first message has the file name and the options, every message
 	// may carry a part of the file in `data`), stores it and queues the import. The answer is the new job.
 	UploadPuzzleImport(grpc.ClientStreamingServer[UploadPuzzleImportRequest, UploadPuzzleImportResponse]) error
+	// ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+	// loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+	// The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+	ImportPuzzlesFromURL(context.Context, *ImportPuzzlesFromURLRequest) (*ImportPuzzlesFromURLResponse, error)
 	// GetPuzzleImport says how an import is going.
 	GetPuzzleImport(context.Context, *GetPuzzleImportRequest) (*GetPuzzleImportResponse, error)
 	// ListPuzzleImports lists the latest imports, the newest first.
@@ -2616,6 +2635,9 @@ func (UnimplementedPuzzleAdminServiceServer) GetPuzzleStats(context.Context, *Ge
 }
 func (UnimplementedPuzzleAdminServiceServer) UploadPuzzleImport(grpc.ClientStreamingServer[UploadPuzzleImportRequest, UploadPuzzleImportResponse]) error {
 	return status.Errorf(codes.Unimplemented, "method UploadPuzzleImport not implemented")
+}
+func (UnimplementedPuzzleAdminServiceServer) ImportPuzzlesFromURL(context.Context, *ImportPuzzlesFromURLRequest) (*ImportPuzzlesFromURLResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ImportPuzzlesFromURL not implemented")
 }
 func (UnimplementedPuzzleAdminServiceServer) GetPuzzleImport(context.Context, *GetPuzzleImportRequest) (*GetPuzzleImportResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetPuzzleImport not implemented")
@@ -2671,6 +2693,24 @@ func _PuzzleAdminService_UploadPuzzleImport_Handler(srv interface{}, stream grpc
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type PuzzleAdminService_UploadPuzzleImportServer = grpc.ClientStreamingServer[UploadPuzzleImportRequest, UploadPuzzleImportResponse]
+
+func _PuzzleAdminService_ImportPuzzlesFromURL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ImportPuzzlesFromURLRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PuzzleAdminServiceServer).ImportPuzzlesFromURL(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PuzzleAdminService_ImportPuzzlesFromURL_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PuzzleAdminServiceServer).ImportPuzzlesFromURL(ctx, req.(*ImportPuzzlesFromURLRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
 
 func _PuzzleAdminService_GetPuzzleImport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetPuzzleImportRequest)
@@ -2736,6 +2776,10 @@ var PuzzleAdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPuzzleStats",
 			Handler:    _PuzzleAdminService_GetPuzzleStats_Handler,
+		},
+		{
+			MethodName: "ImportPuzzlesFromURL",
+			Handler:    _PuzzleAdminService_ImportPuzzlesFromURL_Handler,
 		},
 		{
 			MethodName: "GetPuzzleImport",
