@@ -82,6 +82,37 @@ public final class PuzzleAdminServiceGrpc {
     return getUploadPuzzleImportMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<chess.v1.Community.ImportPuzzlesFromURLRequest,
+      chess.v1.Community.ImportPuzzlesFromURLResponse> getImportPuzzlesFromURLMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ImportPuzzlesFromURL",
+      requestType = chess.v1.Community.ImportPuzzlesFromURLRequest.class,
+      responseType = chess.v1.Community.ImportPuzzlesFromURLResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<chess.v1.Community.ImportPuzzlesFromURLRequest,
+      chess.v1.Community.ImportPuzzlesFromURLResponse> getImportPuzzlesFromURLMethod() {
+    io.grpc.MethodDescriptor<chess.v1.Community.ImportPuzzlesFromURLRequest, chess.v1.Community.ImportPuzzlesFromURLResponse> getImportPuzzlesFromURLMethod;
+    if ((getImportPuzzlesFromURLMethod = PuzzleAdminServiceGrpc.getImportPuzzlesFromURLMethod) == null) {
+      synchronized (PuzzleAdminServiceGrpc.class) {
+        if ((getImportPuzzlesFromURLMethod = PuzzleAdminServiceGrpc.getImportPuzzlesFromURLMethod) == null) {
+          PuzzleAdminServiceGrpc.getImportPuzzlesFromURLMethod = getImportPuzzlesFromURLMethod =
+              io.grpc.MethodDescriptor.<chess.v1.Community.ImportPuzzlesFromURLRequest, chess.v1.Community.ImportPuzzlesFromURLResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ImportPuzzlesFromURL"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Community.ImportPuzzlesFromURLRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Community.ImportPuzzlesFromURLResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new PuzzleAdminServiceMethodDescriptorSupplier("ImportPuzzlesFromURL"))
+              .build();
+        }
+      }
+    }
+    return getImportPuzzlesFromURLMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<chess.v1.Community.GetPuzzleImportRequest,
       chess.v1.Community.GetPuzzleImportResponse> getGetPuzzleImportMethod;
 
@@ -251,6 +282,18 @@ public final class PuzzleAdminServiceGrpc {
 
     /**
      * <pre>
+     * ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+     * loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+     * The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+     * </pre>
+     */
+    default void importPuzzlesFromURL(chess.v1.Community.ImportPuzzlesFromURLRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Community.ImportPuzzlesFromURLResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getImportPuzzlesFromURLMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetPuzzleImport says how an import is going.
      * </pre>
      */
@@ -342,6 +385,19 @@ public final class PuzzleAdminServiceGrpc {
 
     /**
      * <pre>
+     * ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+     * loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+     * The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+     * </pre>
+     */
+    public void importPuzzlesFromURL(chess.v1.Community.ImportPuzzlesFromURLRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Community.ImportPuzzlesFromURLResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getImportPuzzlesFromURLMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetPuzzleImport says how an import is going.
      * </pre>
      */
@@ -403,6 +459,18 @@ public final class PuzzleAdminServiceGrpc {
     public chess.v1.Community.GetPuzzleStatsResponse getPuzzleStats(chess.v1.Community.GetPuzzleStatsRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getGetPuzzleStatsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+     * loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+     * The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+     * </pre>
+     */
+    public chess.v1.Community.ImportPuzzlesFromURLResponse importPuzzlesFromURL(chess.v1.Community.ImportPuzzlesFromURLRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getImportPuzzlesFromURLMethod(), getCallOptions(), request);
     }
 
     /**
@@ -470,6 +538,19 @@ public final class PuzzleAdminServiceGrpc {
 
     /**
      * <pre>
+     * ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+     * loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+     * The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<chess.v1.Community.ImportPuzzlesFromURLResponse> importPuzzlesFromURL(
+        chess.v1.Community.ImportPuzzlesFromURLRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getImportPuzzlesFromURLMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * GetPuzzleImport says how an import is going.
      * </pre>
      */
@@ -503,10 +584,11 @@ public final class PuzzleAdminServiceGrpc {
   }
 
   private static final int METHODID_GET_PUZZLE_STATS = 0;
-  private static final int METHODID_GET_PUZZLE_IMPORT = 1;
-  private static final int METHODID_LIST_PUZZLE_IMPORTS = 2;
-  private static final int METHODID_CANCEL_PUZZLE_IMPORT = 3;
-  private static final int METHODID_UPLOAD_PUZZLE_IMPORT = 4;
+  private static final int METHODID_IMPORT_PUZZLES_FROM_URL = 1;
+  private static final int METHODID_GET_PUZZLE_IMPORT = 2;
+  private static final int METHODID_LIST_PUZZLE_IMPORTS = 3;
+  private static final int METHODID_CANCEL_PUZZLE_IMPORT = 4;
+  private static final int METHODID_UPLOAD_PUZZLE_IMPORT = 5;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -528,6 +610,10 @@ public final class PuzzleAdminServiceGrpc {
         case METHODID_GET_PUZZLE_STATS:
           serviceImpl.getPuzzleStats((chess.v1.Community.GetPuzzleStatsRequest) request,
               (io.grpc.stub.StreamObserver<chess.v1.Community.GetPuzzleStatsResponse>) responseObserver);
+          break;
+        case METHODID_IMPORT_PUZZLES_FROM_URL:
+          serviceImpl.importPuzzlesFromURL((chess.v1.Community.ImportPuzzlesFromURLRequest) request,
+              (io.grpc.stub.StreamObserver<chess.v1.Community.ImportPuzzlesFromURLResponse>) responseObserver);
           break;
         case METHODID_GET_PUZZLE_IMPORT:
           serviceImpl.getPuzzleImport((chess.v1.Community.GetPuzzleImportRequest) request,
@@ -576,6 +662,13 @@ public final class PuzzleAdminServiceGrpc {
               chess.v1.Community.UploadPuzzleImportRequest,
               chess.v1.Community.UploadPuzzleImportResponse>(
                 service, METHODID_UPLOAD_PUZZLE_IMPORT)))
+        .addMethod(
+          getImportPuzzlesFromURLMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              chess.v1.Community.ImportPuzzlesFromURLRequest,
+              chess.v1.Community.ImportPuzzlesFromURLResponse>(
+                service, METHODID_IMPORT_PUZZLES_FROM_URL)))
         .addMethod(
           getGetPuzzleImportMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -647,6 +740,7 @@ public final class PuzzleAdminServiceGrpc {
               .setSchemaDescriptor(new PuzzleAdminServiceFileDescriptorSupplier())
               .addMethod(getGetPuzzleStatsMethod())
               .addMethod(getUploadPuzzleImportMethod())
+              .addMethod(getImportPuzzlesFromURLMethod())
               .addMethod(getGetPuzzleImportMethod())
               .addMethod(getListPuzzleImportsMethod())
               .addMethod(getCancelPuzzleImportMethod())

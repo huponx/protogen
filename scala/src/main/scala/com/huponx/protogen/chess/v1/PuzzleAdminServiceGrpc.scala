@@ -27,6 +27,16 @@ object PuzzleAdminServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(1)))
       .build()
   
+  val METHOD_IMPORT_PUZZLES_FROM_URL: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.ImportPuzzlesFromURLRequest, com.huponx.protogen.chess.v1.ImportPuzzlesFromURLResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleAdminService", "ImportPuzzlesFromURL"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ImportPuzzlesFromURLRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ImportPuzzlesFromURLResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(2)))
+      .build()
+  
   val METHOD_GET_PUZZLE_IMPORT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.GetPuzzleImportRequest, com.huponx.protogen.chess.v1.GetPuzzleImportResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
@@ -34,7 +44,7 @@ object PuzzleAdminServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetPuzzleImportRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetPuzzleImportResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(2)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(3)))
       .build()
   
   val METHOD_LIST_PUZZLE_IMPORTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.ListPuzzleImportsRequest, com.huponx.protogen.chess.v1.ListPuzzleImportsResponse] =
@@ -44,7 +54,7 @@ object PuzzleAdminServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ListPuzzleImportsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ListPuzzleImportsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(3)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(4)))
       .build()
   
   val METHOD_CANCEL_PUZZLE_IMPORT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.CancelPuzzleImportRequest, com.huponx.protogen.chess.v1.CancelPuzzleImportResponse] =
@@ -54,7 +64,7 @@ object PuzzleAdminServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.CancelPuzzleImportRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.CancelPuzzleImportResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(4)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(5)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
@@ -62,6 +72,7 @@ object PuzzleAdminServiceGrpc {
       .setSchemaDescriptor(new _root_.scalapb.grpc.ConcreteProtoFileDescriptorSupplier(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor))
       .addMethod(METHOD_GET_PUZZLE_STATS)
       .addMethod(METHOD_UPLOAD_PUZZLE_IMPORT)
+      .addMethod(METHOD_IMPORT_PUZZLES_FROM_URL)
       .addMethod(METHOD_GET_PUZZLE_IMPORT)
       .addMethod(METHOD_LIST_PUZZLE_IMPORTS)
       .addMethod(METHOD_CANCEL_PUZZLE_IMPORT)
@@ -80,6 +91,11 @@ object PuzzleAdminServiceGrpc {
       * may carry a part of the file in `data`), stores it and queues the import. The answer is the new job.
       */
     def uploadPuzzleImport(responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportResponse]): _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportRequest]
+    /** ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+      * loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+      * The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+      */
+    def importPuzzlesFromURL(request: com.huponx.protogen.chess.v1.ImportPuzzlesFromURLRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ImportPuzzlesFromURLResponse]
     /** GetPuzzleImport says how an import is going.
       */
     def getPuzzleImport(request: com.huponx.protogen.chess.v1.GetPuzzleImportRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.GetPuzzleImportResponse]
@@ -107,6 +123,12 @@ object PuzzleAdminServiceGrpc {
         METHOD_UPLOAD_PUZZLE_IMPORT,
         _root_.io.grpc.stub.ServerCalls.asyncClientStreamingCall((observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportResponse]) => {
           serviceImpl.uploadPuzzleImport(observer)
+        }))
+      .addMethod(
+        METHOD_IMPORT_PUZZLES_FROM_URL,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.ImportPuzzlesFromURLRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.ImportPuzzlesFromURLResponse]) => {
+          serviceImpl.importPuzzlesFromURL(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
         }))
       .addMethod(
         METHOD_GET_PUZZLE_IMPORT,
@@ -138,6 +160,11 @@ object PuzzleAdminServiceGrpc {
     /** GetPuzzleStats says how big the puzzle set is and what it holds.
       */
     def getPuzzleStats(request: com.huponx.protogen.chess.v1.GetPuzzleStatsRequest): com.huponx.protogen.chess.v1.GetPuzzleStatsResponse
+    /** ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+      * loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+      * The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+      */
+    def importPuzzlesFromURL(request: com.huponx.protogen.chess.v1.ImportPuzzlesFromURLRequest): com.huponx.protogen.chess.v1.ImportPuzzlesFromURLResponse
     /** GetPuzzleImport says how an import is going.
       */
     def getPuzzleImport(request: com.huponx.protogen.chess.v1.GetPuzzleImportRequest): com.huponx.protogen.chess.v1.GetPuzzleImportResponse
@@ -154,6 +181,14 @@ object PuzzleAdminServiceGrpc {
       */
     override def getPuzzleStats(request: com.huponx.protogen.chess.v1.GetPuzzleStatsRequest): com.huponx.protogen.chess.v1.GetPuzzleStatsResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_PUZZLE_STATS, options, request)
+    }
+    
+    /** ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+      * loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+      * The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+      */
+    override def importPuzzlesFromURL(request: com.huponx.protogen.chess.v1.ImportPuzzlesFromURLRequest): com.huponx.protogen.chess.v1.ImportPuzzlesFromURLResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_IMPORT_PUZZLES_FROM_URL, options, request)
     }
     
     /** GetPuzzleImport says how an import is going.
@@ -189,6 +224,14 @@ object PuzzleAdminServiceGrpc {
       */
     override def uploadPuzzleImport(responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportResponse]): _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportRequest] = {
       _root_.scalapb.grpc.ClientCalls.asyncClientStreamingCall(channel, METHOD_UPLOAD_PUZZLE_IMPORT, options, responseObserver)
+    }
+    
+    /** ImportPuzzlesFromURL queues an import whose file the worker downloads from an http(s) URL (a public address: private and
+      * loopback addresses are refused), so a file larger than the web upload can take (a CDN limit) never passes through a browser.
+      * The answer is the new job; it stays `pending`/`splitting` while the file is downloaded and cut.
+      */
+    override def importPuzzlesFromURL(request: com.huponx.protogen.chess.v1.ImportPuzzlesFromURLRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ImportPuzzlesFromURLResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_IMPORT_PUZZLES_FROM_URL, options, request)
     }
     
     /** GetPuzzleImport says how an import is going.

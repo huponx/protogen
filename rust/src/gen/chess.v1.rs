@@ -2666,6 +2666,32 @@ pub struct UploadPuzzleImportRequest {
     #[prost(bytes="vec", tag="6")]
     pub data: ::prost::alloc::vec::Vec<u8>,
 }
+/// The import of a file that the worker downloads.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ImportPuzzlesFromUrlRequest {
+    /// An http or https address of the file (plain CSV, .csv.gz or .csv.zst). No credentials in it; a public host only.
+    #[prost(string, tag="1")]
+    pub url: ::prost::alloc::string::String,
+    /// The name that tells how the file is compressed; empty: the last segment of the path of the URL.
+    #[prost(string, tag="2")]
+    pub filename: ::prost::alloc::string::String,
+    /// The filters, as in UploadPuzzleImportRequest.
+    #[prost(int32, tag="3")]
+    pub min_popularity: i32,
+    #[prost(int32, tag="4")]
+    pub min_rating: i32,
+    #[prost(int32, tag="5")]
+    pub max_rating: i32,
+    #[prost(int32, tag="6")]
+    pub limit: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ImportPuzzlesFromUrlResponse {
+    #[prost(message, optional, tag="1")]
+    pub job: ::core::option::Option<PuzzleImport>,
+}
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct GetPuzzleImportRequest {
@@ -2764,6 +2790,9 @@ pub struct PuzzleImport {
     pub started_at_ms: i64,
     #[prost(int64, tag="20")]
     pub finished_at_ms: i64,
+    /// The address the worker downloads the file from; empty for an upload.
+    #[prost(string, tag="21")]
+    pub source_url: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
