@@ -2644,28 +2644,69 @@ pub struct GetPuzzleStatsResponse {
     #[prost(message, repeated, tag="4")]
     pub themes: ::prost::alloc::vec::Vec<PuzzleTheme>,
 }
-/// A puzzle in the Lichess format: moves\[0\] is the opponent's move that opens it, the last one is the learner's.
+/// A part of the upload of an import. The first message has the file name and the options (and may have no data); the next
+/// ones only `data`, the bytes of the file in order.
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
-pub struct ImportPuzzle {
+pub struct UploadPuzzleImportRequest {
+    /// The name of the file; its end (.csv, .csv.gz, .csv.zst) says how it is compressed.
+    #[prost(string, tag="1")]
+    pub filename: ::prost::alloc::string::String,
+    /// Rows with a popularity below this are skipped (Lichess: -100 to 100).
+    #[prost(int32, tag="2")]
+    pub min_popularity: i32,
+    /// Rows outside the range of ratings are skipped.
+    #[prost(int32, tag="3")]
+    pub min_rating: i32,
+    #[prost(int32, tag="4")]
+    pub max_rating: i32,
+    /// Stop after this many puzzles were taken; 0 = no limit.
+    #[prost(int32, tag="5")]
+    pub limit: i32,
+    #[prost(bytes="vec", tag="6")]
+    pub data: ::prost::alloc::vec::Vec<u8>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetPuzzleImportRequest {
     #[prost(string, tag="1")]
     pub id: ::prost::alloc::string::String,
-    #[prost(string, tag="2")]
-    pub fen: ::prost::alloc::string::String,
-    #[prost(string, repeated, tag="3")]
-    pub moves: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
-    #[prost(int32, tag="4")]
-    pub rating: i32,
-    #[prost(string, repeated, tag="5")]
-    pub themes: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
-pub struct ImportPuzzlesRequest {
-    /// At most 1000 puzzles.
-    #[prost(message, repeated, tag="1")]
-    pub puzzles: ::prost::alloc::vec::Vec<ImportPuzzle>,
+pub struct GetPuzzleImportResponse {
+    #[prost(message, optional, tag="1")]
+    pub job: ::core::option::Option<PuzzleImport>,
 }
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UploadPuzzleImportResponse {
+    #[prost(message, optional, tag="1")]
+    pub job: ::core::option::Option<PuzzleImport>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CancelPuzzleImportResponse {
+    #[prost(message, optional, tag="1")]
+    pub job: ::core::option::Option<PuzzleImport>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct ListPuzzleImportsRequest {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListPuzzleImportsResponse {
+    #[prost(message, repeated, tag="1")]
+    pub imports: ::prost::alloc::vec::Vec<PuzzleImport>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CancelPuzzleImportRequest {
+    #[prost(string, tag="1")]
+    pub id: ::prost::alloc::string::String,
+}
+/// A puzzle that an import left out, and why.
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RejectedPuzzle {
@@ -2674,16 +2715,55 @@ pub struct RejectedPuzzle {
     #[prost(string, tag="2")]
     pub reason: ::prost::alloc::string::String,
 }
+/// An import of a puzzle file.
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
-pub struct ImportPuzzlesResponse {
-    #[prost(int32, tag="1")]
-    pub imported: i32,
-    /// The puzzles that were left out (at most 20 are listed), with the reason.
-    #[prost(message, repeated, tag="2")]
-    pub rejected: ::prost::alloc::vec::Vec<RejectedPuzzle>,
-    #[prost(int32, tag="3")]
-    pub rejected_count: i32,
+pub struct PuzzleImport {
+    #[prost(string, tag="1")]
+    pub id: ::prost::alloc::string::String,
+    /// pending (waits for a worker), splitting (the file is being cut in parts), running (the parts are imported), done,
+    /// failed or cancelled.
+    #[prost(string, tag="2")]
+    pub status: ::prost::alloc::string::String,
+    #[prost(string, tag="3")]
+    pub filename: ::prost::alloc::string::String,
+    #[prost(int32, tag="4")]
+    pub min_popularity: i32,
+    #[prost(int32, tag="5")]
+    pub min_rating: i32,
+    #[prost(int32, tag="6")]
+    pub max_rating: i32,
+    #[prost(int32, tag="7")]
+    pub limit: i32,
+    #[prost(int64, tag="8")]
+    pub size: i64,
+    #[prost(int64, tag="9")]
+    pub shards_total: i64,
+    #[prost(int64, tag="10")]
+    pub shards_done: i64,
+    /// Rows read from the file, left out by the filters, stored, and refused by the checks.
+    #[prost(int64, tag="11")]
+    pub read: i64,
+    #[prost(int64, tag="12")]
+    pub skipped: i64,
+    #[prost(int64, tag="13")]
+    pub imported: i64,
+    #[prost(int64, tag="14")]
+    pub rejected: i64,
+    /// The first puzzles that were refused (at most 20), with the reason.
+    #[prost(message, repeated, tag="15")]
+    pub reasons: ::prost::alloc::vec::Vec<RejectedPuzzle>,
+    /// Why a failed import failed.
+    #[prost(string, tag="16")]
+    pub error: ::prost::alloc::string::String,
+    #[prost(string, tag="17")]
+    pub created_by: ::prost::alloc::string::String,
+    #[prost(int64, tag="18")]
+    pub created_at_ms: i64,
+    #[prost(int64, tag="19")]
+    pub started_at_ms: i64,
+    #[prost(int64, tag="20")]
+    pub finished_at_ms: i64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]

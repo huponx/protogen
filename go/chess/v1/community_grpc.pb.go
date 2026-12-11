@@ -2493,8 +2493,11 @@ var ContentService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	PuzzleAdminService_GetPuzzleStats_FullMethodName = "/chess.v1.PuzzleAdminService/GetPuzzleStats"
-	PuzzleAdminService_ImportPuzzles_FullMethodName  = "/chess.v1.PuzzleAdminService/ImportPuzzles"
+	PuzzleAdminService_GetPuzzleStats_FullMethodName     = "/chess.v1.PuzzleAdminService/GetPuzzleStats"
+	PuzzleAdminService_UploadPuzzleImport_FullMethodName = "/chess.v1.PuzzleAdminService/UploadPuzzleImport"
+	PuzzleAdminService_GetPuzzleImport_FullMethodName    = "/chess.v1.PuzzleAdminService/GetPuzzleImport"
+	PuzzleAdminService_ListPuzzleImports_FullMethodName  = "/chess.v1.PuzzleAdminService/ListPuzzleImports"
+	PuzzleAdminService_CancelPuzzleImport_FullMethodName = "/chess.v1.PuzzleAdminService/CancelPuzzleImport"
 )
 
 // PuzzleAdminServiceClient is the client API for PuzzleAdminService service.
@@ -2502,12 +2505,20 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
 // PuzzleAdminService: the administrator fills and checks the puzzle set that the Puzzles page draws from. The set is the Lichess
-// puzzle database (CC0): the admin app reads the CSV file and sends it in batches.
+// puzzle database (CC0): the admin app uploads the CSV file (plain, .gz or .zst) whole; chess keeps it on disk and chess-worker
+// splits it and imports it in the background, on as many replicas as there is work for.
 type PuzzleAdminServiceClient interface {
 	// GetPuzzleStats says how big the puzzle set is and what it holds.
 	GetPuzzleStats(ctx context.Context, in *GetPuzzleStatsRequest, opts ...grpc.CallOption) (*GetPuzzleStatsResponse, error)
-	// ImportPuzzles adds or updates (by id) the valid puzzles of a batch and reports the ones it left out and why.
-	ImportPuzzles(ctx context.Context, in *ImportPuzzlesRequest, opts ...grpc.CallOption) (*ImportPuzzlesResponse, error)
+	// UploadPuzzleImport receives the file of an import (the first message has the file name and the options, every message
+	// may carry a part of the file in `data`), stores it and queues the import. The answer is the new job.
+	UploadPuzzleImport(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[UploadPuzzleImportRequest, UploadPuzzleImportResponse], error)
+	// GetPuzzleImport says how an import is going.
+	GetPuzzleImport(ctx context.Context, in *GetPuzzleImportRequest, opts ...grpc.CallOption) (*GetPuzzleImportResponse, error)
+	// ListPuzzleImports lists the latest imports, the newest first.
+	ListPuzzleImports(ctx context.Context, in *ListPuzzleImportsRequest, opts ...grpc.CallOption) (*ListPuzzleImportsResponse, error)
+	// CancelPuzzleImport stops an import that has not ended; what was stored stays (an import can be run again).
+	CancelPuzzleImport(ctx context.Context, in *CancelPuzzleImportRequest, opts ...grpc.CallOption) (*CancelPuzzleImportResponse, error)
 }
 
 type puzzleAdminServiceClient struct {
@@ -2528,10 +2539,43 @@ func (c *puzzleAdminServiceClient) GetPuzzleStats(ctx context.Context, in *GetPu
 	return out, nil
 }
 
-func (c *puzzleAdminServiceClient) ImportPuzzles(ctx context.Context, in *ImportPuzzlesRequest, opts ...grpc.CallOption) (*ImportPuzzlesResponse, error) {
+func (c *puzzleAdminServiceClient) UploadPuzzleImport(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[UploadPuzzleImportRequest, UploadPuzzleImportResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ImportPuzzlesResponse)
-	err := c.cc.Invoke(ctx, PuzzleAdminService_ImportPuzzles_FullMethodName, in, out, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &PuzzleAdminService_ServiceDesc.Streams[0], PuzzleAdminService_UploadPuzzleImport_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[UploadPuzzleImportRequest, UploadPuzzleImportResponse]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type PuzzleAdminService_UploadPuzzleImportClient = grpc.ClientStreamingClient[UploadPuzzleImportRequest, UploadPuzzleImportResponse]
+
+func (c *puzzleAdminServiceClient) GetPuzzleImport(ctx context.Context, in *GetPuzzleImportRequest, opts ...grpc.CallOption) (*GetPuzzleImportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPuzzleImportResponse)
+	err := c.cc.Invoke(ctx, PuzzleAdminService_GetPuzzleImport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *puzzleAdminServiceClient) ListPuzzleImports(ctx context.Context, in *ListPuzzleImportsRequest, opts ...grpc.CallOption) (*ListPuzzleImportsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPuzzleImportsResponse)
+	err := c.cc.Invoke(ctx, PuzzleAdminService_ListPuzzleImports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *puzzleAdminServiceClient) CancelPuzzleImport(ctx context.Context, in *CancelPuzzleImportRequest, opts ...grpc.CallOption) (*CancelPuzzleImportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelPuzzleImportResponse)
+	err := c.cc.Invoke(ctx, PuzzleAdminService_CancelPuzzleImport_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2543,12 +2587,20 @@ func (c *puzzleAdminServiceClient) ImportPuzzles(ctx context.Context, in *Import
 // for forward compatibility.
 //
 // PuzzleAdminService: the administrator fills and checks the puzzle set that the Puzzles page draws from. The set is the Lichess
-// puzzle database (CC0): the admin app reads the CSV file and sends it in batches.
+// puzzle database (CC0): the admin app uploads the CSV file (plain, .gz or .zst) whole; chess keeps it on disk and chess-worker
+// splits it and imports it in the background, on as many replicas as there is work for.
 type PuzzleAdminServiceServer interface {
 	// GetPuzzleStats says how big the puzzle set is and what it holds.
 	GetPuzzleStats(context.Context, *GetPuzzleStatsRequest) (*GetPuzzleStatsResponse, error)
-	// ImportPuzzles adds or updates (by id) the valid puzzles of a batch and reports the ones it left out and why.
-	ImportPuzzles(context.Context, *ImportPuzzlesRequest) (*ImportPuzzlesResponse, error)
+	// UploadPuzzleImport receives the file of an import (the first message has the file name and the options, every message
+	// may carry a part of the file in `data`), stores it and queues the import. The answer is the new job.
+	UploadPuzzleImport(grpc.ClientStreamingServer[UploadPuzzleImportRequest, UploadPuzzleImportResponse]) error
+	// GetPuzzleImport says how an import is going.
+	GetPuzzleImport(context.Context, *GetPuzzleImportRequest) (*GetPuzzleImportResponse, error)
+	// ListPuzzleImports lists the latest imports, the newest first.
+	ListPuzzleImports(context.Context, *ListPuzzleImportsRequest) (*ListPuzzleImportsResponse, error)
+	// CancelPuzzleImport stops an import that has not ended; what was stored stays (an import can be run again).
+	CancelPuzzleImport(context.Context, *CancelPuzzleImportRequest) (*CancelPuzzleImportResponse, error)
 	mustEmbedUnimplementedPuzzleAdminServiceServer()
 }
 
@@ -2562,8 +2614,17 @@ type UnimplementedPuzzleAdminServiceServer struct{}
 func (UnimplementedPuzzleAdminServiceServer) GetPuzzleStats(context.Context, *GetPuzzleStatsRequest) (*GetPuzzleStatsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetPuzzleStats not implemented")
 }
-func (UnimplementedPuzzleAdminServiceServer) ImportPuzzles(context.Context, *ImportPuzzlesRequest) (*ImportPuzzlesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ImportPuzzles not implemented")
+func (UnimplementedPuzzleAdminServiceServer) UploadPuzzleImport(grpc.ClientStreamingServer[UploadPuzzleImportRequest, UploadPuzzleImportResponse]) error {
+	return status.Errorf(codes.Unimplemented, "method UploadPuzzleImport not implemented")
+}
+func (UnimplementedPuzzleAdminServiceServer) GetPuzzleImport(context.Context, *GetPuzzleImportRequest) (*GetPuzzleImportResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPuzzleImport not implemented")
+}
+func (UnimplementedPuzzleAdminServiceServer) ListPuzzleImports(context.Context, *ListPuzzleImportsRequest) (*ListPuzzleImportsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListPuzzleImports not implemented")
+}
+func (UnimplementedPuzzleAdminServiceServer) CancelPuzzleImport(context.Context, *CancelPuzzleImportRequest) (*CancelPuzzleImportResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CancelPuzzleImport not implemented")
 }
 func (UnimplementedPuzzleAdminServiceServer) mustEmbedUnimplementedPuzzleAdminServiceServer() {}
 func (UnimplementedPuzzleAdminServiceServer) testEmbeddedByValue()                            {}
@@ -2604,20 +2665,63 @@ func _PuzzleAdminService_GetPuzzleStats_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _PuzzleAdminService_ImportPuzzles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ImportPuzzlesRequest)
+func _PuzzleAdminService_UploadPuzzleImport_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(PuzzleAdminServiceServer).UploadPuzzleImport(&grpc.GenericServerStream[UploadPuzzleImportRequest, UploadPuzzleImportResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type PuzzleAdminService_UploadPuzzleImportServer = grpc.ClientStreamingServer[UploadPuzzleImportRequest, UploadPuzzleImportResponse]
+
+func _PuzzleAdminService_GetPuzzleImport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPuzzleImportRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(PuzzleAdminServiceServer).ImportPuzzles(ctx, in)
+		return srv.(PuzzleAdminServiceServer).GetPuzzleImport(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: PuzzleAdminService_ImportPuzzles_FullMethodName,
+		FullMethod: PuzzleAdminService_GetPuzzleImport_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PuzzleAdminServiceServer).ImportPuzzles(ctx, req.(*ImportPuzzlesRequest))
+		return srv.(PuzzleAdminServiceServer).GetPuzzleImport(ctx, req.(*GetPuzzleImportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PuzzleAdminService_ListPuzzleImports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPuzzleImportsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PuzzleAdminServiceServer).ListPuzzleImports(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PuzzleAdminService_ListPuzzleImports_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PuzzleAdminServiceServer).ListPuzzleImports(ctx, req.(*ListPuzzleImportsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PuzzleAdminService_CancelPuzzleImport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelPuzzleImportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PuzzleAdminServiceServer).CancelPuzzleImport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PuzzleAdminService_CancelPuzzleImport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PuzzleAdminServiceServer).CancelPuzzleImport(ctx, req.(*CancelPuzzleImportRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2634,11 +2738,25 @@ var PuzzleAdminService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _PuzzleAdminService_GetPuzzleStats_Handler,
 		},
 		{
-			MethodName: "ImportPuzzles",
-			Handler:    _PuzzleAdminService_ImportPuzzles_Handler,
+			MethodName: "GetPuzzleImport",
+			Handler:    _PuzzleAdminService_GetPuzzleImport_Handler,
+		},
+		{
+			MethodName: "ListPuzzleImports",
+			Handler:    _PuzzleAdminService_ListPuzzleImports_Handler,
+		},
+		{
+			MethodName: "CancelPuzzleImport",
+			Handler:    _PuzzleAdminService_CancelPuzzleImport_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "UploadPuzzleImport",
+			Handler:       _PuzzleAdminService_UploadPuzzleImport_Handler,
+			ClientStreams: true,
+		},
+	},
 	Metadata: "chess/v1/community.proto",
 }
 

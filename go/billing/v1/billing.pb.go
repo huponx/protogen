@@ -5936,7 +5936,7 @@ func (x *MemberTotal) GetPaidMinor() int64 {
 
 type KindTotal struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// recurring | one_time
+	// recurring | one_time | integration
 	Kind          string `protobuf:"bytes,10,opt,name=kind,proto3" json:"kind,omitempty"`
 	Direction     string `protobuf:"bytes,20,opt,name=direction,proto3" json:"direction,omitempty"`
 	Currency      string `protobuf:"bytes,30,opt,name=currency,proto3" json:"currency,omitempty"`

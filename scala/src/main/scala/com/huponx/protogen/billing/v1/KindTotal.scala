@@ -6,7 +6,7 @@
 package com.huponx.protogen.billing.v1
 
 /** @param kind
-  *   recurring | one_time
+  *   recurring | one_time | integration
   */
 @SerialVersionUID(0L)
 final case class KindTotal(
