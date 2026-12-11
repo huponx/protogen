@@ -17,34 +17,78 @@ object PuzzleAdminServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(0)))
       .build()
   
-  val METHOD_IMPORT_PUZZLES: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.ImportPuzzlesRequest, com.huponx.protogen.chess.v1.ImportPuzzlesResponse] =
+  val METHOD_UPLOAD_PUZZLE_IMPORT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.UploadPuzzleImportRequest, com.huponx.protogen.chess.v1.UploadPuzzleImportResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.CLIENT_STREAMING)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleAdminService", "UploadPuzzleImport"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.UploadPuzzleImportRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.UploadPuzzleImportResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(1)))
+      .build()
+  
+  val METHOD_GET_PUZZLE_IMPORT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.GetPuzzleImportRequest, com.huponx.protogen.chess.v1.GetPuzzleImportResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
-      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleAdminService", "ImportPuzzles"))
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleAdminService", "GetPuzzleImport"))
       .setSampledToLocalTracing(true)
-      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ImportPuzzlesRequest])
-      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ImportPuzzlesResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(1)))
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetPuzzleImportRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetPuzzleImportResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(2)))
+      .build()
+  
+  val METHOD_LIST_PUZZLE_IMPORTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.ListPuzzleImportsRequest, com.huponx.protogen.chess.v1.ListPuzzleImportsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleAdminService", "ListPuzzleImports"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ListPuzzleImportsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ListPuzzleImportsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(3)))
+      .build()
+  
+  val METHOD_CANCEL_PUZZLE_IMPORT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.CancelPuzzleImportRequest, com.huponx.protogen.chess.v1.CancelPuzzleImportResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleAdminService", "CancelPuzzleImport"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.CancelPuzzleImportRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.CancelPuzzleImportResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor.getServices().get(4).getMethods().get(4)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
     _root_.io.grpc.ServiceDescriptor.newBuilder("chess.v1.PuzzleAdminService")
       .setSchemaDescriptor(new _root_.scalapb.grpc.ConcreteProtoFileDescriptorSupplier(com.huponx.protogen.chess.v1.CommunityProto.javaDescriptor))
       .addMethod(METHOD_GET_PUZZLE_STATS)
-      .addMethod(METHOD_IMPORT_PUZZLES)
+      .addMethod(METHOD_UPLOAD_PUZZLE_IMPORT)
+      .addMethod(METHOD_GET_PUZZLE_IMPORT)
+      .addMethod(METHOD_LIST_PUZZLE_IMPORTS)
+      .addMethod(METHOD_CANCEL_PUZZLE_IMPORT)
       .build()
   
   /** PuzzleAdminService: the administrator fills and checks the puzzle set that the Puzzles page draws from. The set is the Lichess
-    * puzzle database (CC0): the admin app reads the CSV file and sends it in batches.
+    * puzzle database (CC0): the admin app uploads the CSV file (plain, .gz or .zst) whole; chess keeps it on disk and chess-worker
+    * splits it and imports it in the background, on as many replicas as there is work for.
     */
   trait PuzzleAdminService extends _root_.scalapb.grpc.AbstractService {
     override def serviceCompanion: _root_.scalapb.grpc.ServiceCompanion[PuzzleAdminService] = PuzzleAdminService
     /** GetPuzzleStats says how big the puzzle set is and what it holds.
       */
     def getPuzzleStats(request: com.huponx.protogen.chess.v1.GetPuzzleStatsRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.GetPuzzleStatsResponse]
-    /** ImportPuzzles adds or updates (by id) the valid puzzles of a batch and reports the ones it left out and why.
+    /** UploadPuzzleImport receives the file of an import (the first message has the file name and the options, every message
+      * may carry a part of the file in `data`), stores it and queues the import. The answer is the new job.
       */
-    def importPuzzles(request: com.huponx.protogen.chess.v1.ImportPuzzlesRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ImportPuzzlesResponse]
+    def uploadPuzzleImport(responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportResponse]): _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportRequest]
+    /** GetPuzzleImport says how an import is going.
+      */
+    def getPuzzleImport(request: com.huponx.protogen.chess.v1.GetPuzzleImportRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.GetPuzzleImportResponse]
+    /** ListPuzzleImports lists the latest imports, the newest first.
+      */
+    def listPuzzleImports(request: com.huponx.protogen.chess.v1.ListPuzzleImportsRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ListPuzzleImportsResponse]
+    /** CancelPuzzleImport stops an import that has not ended; what was stored stays (an import can be run again).
+      */
+    def cancelPuzzleImport(request: com.huponx.protogen.chess.v1.CancelPuzzleImportRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.CancelPuzzleImportResponse]
   }
   
   object PuzzleAdminService extends _root_.scalapb.grpc.ServiceCompanion[PuzzleAdminService] {
@@ -60,25 +104,49 @@ object PuzzleAdminServiceGrpc {
             executionContext)
         }))
       .addMethod(
-        METHOD_IMPORT_PUZZLES,
-        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.ImportPuzzlesRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.ImportPuzzlesResponse]) => {
-          serviceImpl.importPuzzles(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+        METHOD_UPLOAD_PUZZLE_IMPORT,
+        _root_.io.grpc.stub.ServerCalls.asyncClientStreamingCall((observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportResponse]) => {
+          serviceImpl.uploadPuzzleImport(observer)
+        }))
+      .addMethod(
+        METHOD_GET_PUZZLE_IMPORT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.GetPuzzleImportRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.GetPuzzleImportResponse]) => {
+          serviceImpl.getPuzzleImport(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_PUZZLE_IMPORTS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.ListPuzzleImportsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.ListPuzzleImportsResponse]) => {
+          serviceImpl.listPuzzleImports(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_CANCEL_PUZZLE_IMPORT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.CancelPuzzleImportRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.CancelPuzzleImportResponse]) => {
+          serviceImpl.cancelPuzzleImport(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
       .build()
   }
   
   /** PuzzleAdminService: the administrator fills and checks the puzzle set that the Puzzles page draws from. The set is the Lichess
-    * puzzle database (CC0): the admin app reads the CSV file and sends it in batches.
+    * puzzle database (CC0): the admin app uploads the CSV file (plain, .gz or .zst) whole; chess keeps it on disk and chess-worker
+    * splits it and imports it in the background, on as many replicas as there is work for.
     */
   trait PuzzleAdminServiceBlockingClient {
     def serviceCompanion: _root_.scalapb.grpc.ServiceCompanion[PuzzleAdminService] = PuzzleAdminService
     /** GetPuzzleStats says how big the puzzle set is and what it holds.
       */
     def getPuzzleStats(request: com.huponx.protogen.chess.v1.GetPuzzleStatsRequest): com.huponx.protogen.chess.v1.GetPuzzleStatsResponse
-    /** ImportPuzzles adds or updates (by id) the valid puzzles of a batch and reports the ones it left out and why.
+    /** GetPuzzleImport says how an import is going.
       */
-    def importPuzzles(request: com.huponx.protogen.chess.v1.ImportPuzzlesRequest): com.huponx.protogen.chess.v1.ImportPuzzlesResponse
+    def getPuzzleImport(request: com.huponx.protogen.chess.v1.GetPuzzleImportRequest): com.huponx.protogen.chess.v1.GetPuzzleImportResponse
+    /** ListPuzzleImports lists the latest imports, the newest first.
+      */
+    def listPuzzleImports(request: com.huponx.protogen.chess.v1.ListPuzzleImportsRequest): com.huponx.protogen.chess.v1.ListPuzzleImportsResponse
+    /** CancelPuzzleImport stops an import that has not ended; what was stored stays (an import can be run again).
+      */
+    def cancelPuzzleImport(request: com.huponx.protogen.chess.v1.CancelPuzzleImportRequest): com.huponx.protogen.chess.v1.CancelPuzzleImportResponse
   }
   
   class PuzzleAdminServiceBlockingStub(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions = _root_.io.grpc.CallOptions.DEFAULT) extends _root_.io.grpc.stub.AbstractStub[PuzzleAdminServiceBlockingStub](channel, options) with PuzzleAdminServiceBlockingClient {
@@ -88,10 +156,22 @@ object PuzzleAdminServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_PUZZLE_STATS, options, request)
     }
     
-    /** ImportPuzzles adds or updates (by id) the valid puzzles of a batch and reports the ones it left out and why.
+    /** GetPuzzleImport says how an import is going.
       */
-    override def importPuzzles(request: com.huponx.protogen.chess.v1.ImportPuzzlesRequest): com.huponx.protogen.chess.v1.ImportPuzzlesResponse = {
-      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_IMPORT_PUZZLES, options, request)
+    override def getPuzzleImport(request: com.huponx.protogen.chess.v1.GetPuzzleImportRequest): com.huponx.protogen.chess.v1.GetPuzzleImportResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_PUZZLE_IMPORT, options, request)
+    }
+    
+    /** ListPuzzleImports lists the latest imports, the newest first.
+      */
+    override def listPuzzleImports(request: com.huponx.protogen.chess.v1.ListPuzzleImportsRequest): com.huponx.protogen.chess.v1.ListPuzzleImportsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_PUZZLE_IMPORTS, options, request)
+    }
+    
+    /** CancelPuzzleImport stops an import that has not ended; what was stored stays (an import can be run again).
+      */
+    override def cancelPuzzleImport(request: com.huponx.protogen.chess.v1.CancelPuzzleImportRequest): com.huponx.protogen.chess.v1.CancelPuzzleImportResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_CANCEL_PUZZLE_IMPORT, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): PuzzleAdminServiceBlockingStub = new PuzzleAdminServiceBlockingStub(channel, options)
@@ -104,10 +184,29 @@ object PuzzleAdminServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_PUZZLE_STATS, options, request)
     }
     
-    /** ImportPuzzles adds or updates (by id) the valid puzzles of a batch and reports the ones it left out and why.
+    /** UploadPuzzleImport receives the file of an import (the first message has the file name and the options, every message
+      * may carry a part of the file in `data`), stores it and queues the import. The answer is the new job.
       */
-    override def importPuzzles(request: com.huponx.protogen.chess.v1.ImportPuzzlesRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ImportPuzzlesResponse] = {
-      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_IMPORT_PUZZLES, options, request)
+    override def uploadPuzzleImport(responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportResponse]): _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.UploadPuzzleImportRequest] = {
+      _root_.scalapb.grpc.ClientCalls.asyncClientStreamingCall(channel, METHOD_UPLOAD_PUZZLE_IMPORT, options, responseObserver)
+    }
+    
+    /** GetPuzzleImport says how an import is going.
+      */
+    override def getPuzzleImport(request: com.huponx.protogen.chess.v1.GetPuzzleImportRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.GetPuzzleImportResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_PUZZLE_IMPORT, options, request)
+    }
+    
+    /** ListPuzzleImports lists the latest imports, the newest first.
+      */
+    override def listPuzzleImports(request: com.huponx.protogen.chess.v1.ListPuzzleImportsRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ListPuzzleImportsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_PUZZLE_IMPORTS, options, request)
+    }
+    
+    /** CancelPuzzleImport stops an import that has not ended; what was stored stays (an import can be run again).
+      */
+    override def cancelPuzzleImport(request: com.huponx.protogen.chess.v1.CancelPuzzleImportRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.CancelPuzzleImportResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_CANCEL_PUZZLE_IMPORT, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): PuzzleAdminServiceStub = new PuzzleAdminServiceStub(channel, options)

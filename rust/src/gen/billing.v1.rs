@@ -1133,7 +1133,7 @@ pub struct MemberTotal {
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct KindTotal {
-    /// recurring | one_time
+    /// recurring | one_time | integration
     #[prost(string, tag="10")]
     pub kind: ::prost::alloc::string::String,
     #[prost(string, tag="20")]

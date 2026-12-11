@@ -9230,11 +9230,13 @@ pub mod puzzle_admin_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        pub async fn import_puzzles(
+        pub async fn upload_puzzle_import(
             &mut self,
-            request: impl tonic::IntoRequest<super::ImportPuzzlesRequest>,
+            request: impl tonic::IntoStreamingRequest<
+                Message = super::UploadPuzzleImportRequest,
+            >,
         ) -> std::result::Result<
-            tonic::Response<super::ImportPuzzlesResponse>,
+            tonic::Response<super::UploadPuzzleImportResponse>,
             tonic::Status,
         > {
             self.inner
@@ -9248,11 +9250,94 @@ pub mod puzzle_admin_service_client {
                 })?;
             let codec = tonic::codec::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/chess.v1.PuzzleAdminService/ImportPuzzles",
+                "/chess.v1.PuzzleAdminService/UploadPuzzleImport",
+            );
+            let mut req = request.into_streaming_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("chess.v1.PuzzleAdminService", "UploadPuzzleImport"),
+                );
+            self.inner.client_streaming(req, path, codec).await
+        }
+        pub async fn get_puzzle_import(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetPuzzleImportRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetPuzzleImportResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/chess.v1.PuzzleAdminService/GetPuzzleImport",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("chess.v1.PuzzleAdminService", "ImportPuzzles"));
+                .insert(
+                    GrpcMethod::new("chess.v1.PuzzleAdminService", "GetPuzzleImport"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn list_puzzle_imports(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListPuzzleImportsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListPuzzleImportsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/chess.v1.PuzzleAdminService/ListPuzzleImports",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("chess.v1.PuzzleAdminService", "ListPuzzleImports"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn cancel_puzzle_import(
+            &mut self,
+            request: impl tonic::IntoRequest<super::CancelPuzzleImportRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::CancelPuzzleImportResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/chess.v1.PuzzleAdminService/CancelPuzzleImport",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("chess.v1.PuzzleAdminService", "CancelPuzzleImport"),
+                );
             self.inner.unary(req, path, codec).await
         }
     }
@@ -9271,11 +9356,32 @@ pub mod puzzle_admin_service_server {
             tonic::Response<super::GetPuzzleStatsResponse>,
             tonic::Status,
         >;
-        async fn import_puzzles(
+        async fn upload_puzzle_import(
             &self,
-            request: tonic::Request<super::ImportPuzzlesRequest>,
+            request: tonic::Request<tonic::Streaming<super::UploadPuzzleImportRequest>>,
         ) -> std::result::Result<
-            tonic::Response<super::ImportPuzzlesResponse>,
+            tonic::Response<super::UploadPuzzleImportResponse>,
+            tonic::Status,
+        >;
+        async fn get_puzzle_import(
+            &self,
+            request: tonic::Request<super::GetPuzzleImportRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetPuzzleImportResponse>,
+            tonic::Status,
+        >;
+        async fn list_puzzle_imports(
+            &self,
+            request: tonic::Request<super::ListPuzzleImportsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListPuzzleImportsResponse>,
+            tonic::Status,
+        >;
+        async fn cancel_puzzle_import(
+            &self,
+            request: tonic::Request<super::CancelPuzzleImportRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::CancelPuzzleImportResponse>,
             tonic::Status,
         >;
     }
@@ -9401,25 +9507,31 @@ pub mod puzzle_admin_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/chess.v1.PuzzleAdminService/ImportPuzzles" => {
+                "/chess.v1.PuzzleAdminService/UploadPuzzleImport" => {
                     #[allow(non_camel_case_types)]
-                    struct ImportPuzzlesSvc<T: PuzzleAdminService>(pub Arc<T>);
+                    struct UploadPuzzleImportSvc<T: PuzzleAdminService>(pub Arc<T>);
                     impl<
                         T: PuzzleAdminService,
-                    > tonic::server::UnaryService<super::ImportPuzzlesRequest>
-                    for ImportPuzzlesSvc<T> {
-                        type Response = super::ImportPuzzlesResponse;
+                    > tonic::server::ClientStreamingService<
+                        super::UploadPuzzleImportRequest,
+                    > for UploadPuzzleImportSvc<T> {
+                        type Response = super::UploadPuzzleImportResponse;
                         type Future = BoxFuture<
                             tonic::Response<Self::Response>,
                             tonic::Status,
                         >;
                         fn call(
                             &mut self,
-                            request: tonic::Request<super::ImportPuzzlesRequest>,
+                            request: tonic::Request<
+                                tonic::Streaming<super::UploadPuzzleImportRequest>,
+                            >,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
                             let fut = async move {
-                                <T as PuzzleAdminService>::import_puzzles(&inner, request)
+                                <T as PuzzleAdminService>::upload_puzzle_import(
+                                        &inner,
+                                        request,
+                                    )
                                     .await
                             };
                             Box::pin(fut)
@@ -9431,7 +9543,154 @@ pub mod puzzle_admin_service_server {
                     let max_encoding_message_size = self.max_encoding_message_size;
                     let inner = self.inner.clone();
                     let fut = async move {
-                        let method = ImportPuzzlesSvc(inner);
+                        let method = UploadPuzzleImportSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.client_streaming(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/chess.v1.PuzzleAdminService/GetPuzzleImport" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetPuzzleImportSvc<T: PuzzleAdminService>(pub Arc<T>);
+                    impl<
+                        T: PuzzleAdminService,
+                    > tonic::server::UnaryService<super::GetPuzzleImportRequest>
+                    for GetPuzzleImportSvc<T> {
+                        type Response = super::GetPuzzleImportResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetPuzzleImportRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PuzzleAdminService>::get_puzzle_import(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetPuzzleImportSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/chess.v1.PuzzleAdminService/ListPuzzleImports" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListPuzzleImportsSvc<T: PuzzleAdminService>(pub Arc<T>);
+                    impl<
+                        T: PuzzleAdminService,
+                    > tonic::server::UnaryService<super::ListPuzzleImportsRequest>
+                    for ListPuzzleImportsSvc<T> {
+                        type Response = super::ListPuzzleImportsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListPuzzleImportsRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PuzzleAdminService>::list_puzzle_imports(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListPuzzleImportsSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/chess.v1.PuzzleAdminService/CancelPuzzleImport" => {
+                    #[allow(non_camel_case_types)]
+                    struct CancelPuzzleImportSvc<T: PuzzleAdminService>(pub Arc<T>);
+                    impl<
+                        T: PuzzleAdminService,
+                    > tonic::server::UnaryService<super::CancelPuzzleImportRequest>
+                    for CancelPuzzleImportSvc<T> {
+                        type Response = super::CancelPuzzleImportResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::CancelPuzzleImportRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PuzzleAdminService>::cancel_puzzle_import(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = CancelPuzzleImportSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

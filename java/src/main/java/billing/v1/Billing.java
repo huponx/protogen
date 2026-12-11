@@ -86774,7 +86774,7 @@ public final class Billing {
 
     /**
      * <pre>
-     * recurring | one_time
+     * recurring | one_time | integration
      * </pre>
      *
      * <code>string kind = 10 [json_name = "kind"];</code>
@@ -86783,7 +86783,7 @@ public final class Billing {
     java.lang.String getKind();
     /**
      * <pre>
-     * recurring | one_time
+     * recurring | one_time | integration
      * </pre>
      *
      * <code>string kind = 10 [json_name = "kind"];</code>
@@ -86867,7 +86867,7 @@ public final class Billing {
     private volatile java.lang.Object kind_ = "";
     /**
      * <pre>
-     * recurring | one_time
+     * recurring | one_time | integration
      * </pre>
      *
      * <code>string kind = 10 [json_name = "kind"];</code>
@@ -86888,7 +86888,7 @@ public final class Billing {
     }
     /**
      * <pre>
-     * recurring | one_time
+     * recurring | one_time | integration
      * </pre>
      *
      * <code>string kind = 10 [json_name = "kind"];</code>
@@ -87367,7 +87367,7 @@ public final class Billing {
       private java.lang.Object kind_ = "";
       /**
        * <pre>
-       * recurring | one_time
+       * recurring | one_time | integration
        * </pre>
        *
        * <code>string kind = 10 [json_name = "kind"];</code>
@@ -87387,7 +87387,7 @@ public final class Billing {
       }
       /**
        * <pre>
-       * recurring | one_time
+       * recurring | one_time | integration
        * </pre>
        *
        * <code>string kind = 10 [json_name = "kind"];</code>
@@ -87408,7 +87408,7 @@ public final class Billing {
       }
       /**
        * <pre>
-       * recurring | one_time
+       * recurring | one_time | integration
        * </pre>
        *
        * <code>string kind = 10 [json_name = "kind"];</code>
@@ -87425,7 +87425,7 @@ public final class Billing {
       }
       /**
        * <pre>
-       * recurring | one_time
+       * recurring | one_time | integration
        * </pre>
        *
        * <code>string kind = 10 [json_name = "kind"];</code>
@@ -87439,7 +87439,7 @@ public final class Billing {
       }
       /**
        * <pre>
-       * recurring | one_time
+       * recurring | one_time | integration
        * </pre>
        *
        * <code>string kind = 10 [json_name = "kind"];</code>

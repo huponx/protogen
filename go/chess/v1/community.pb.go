@@ -8543,32 +8543,38 @@ func (x *GetPuzzleStatsResponse) GetThemes() []*PuzzleTheme {
 	return nil
 }
 
-// A puzzle in the Lichess format: moves[0] is the opponent's move that opens it, the last one is the learner's.
-type ImportPuzzle struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Fen           string                 `protobuf:"bytes,2,opt,name=fen,proto3" json:"fen,omitempty"`
-	Moves         []string               `protobuf:"bytes,3,rep,name=moves,proto3" json:"moves,omitempty"`
-	Rating        int32                  `protobuf:"varint,4,opt,name=rating,proto3" json:"rating,omitempty"`
-	Themes        []string               `protobuf:"bytes,5,rep,name=themes,proto3" json:"themes,omitempty"`
+// A part of the upload of an import. The first message has the file name and the options (and may have no data); the next
+// ones only `data`, the bytes of the file in order.
+type UploadPuzzleImportRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The name of the file; its end (.csv, .csv.gz, .csv.zst) says how it is compressed.
+	Filename string `protobuf:"bytes,1,opt,name=filename,proto3" json:"filename,omitempty"`
+	// Rows with a popularity below this are skipped (Lichess: -100 to 100).
+	MinPopularity int32 `protobuf:"varint,2,opt,name=min_popularity,json=minPopularity,proto3" json:"min_popularity,omitempty"`
+	// Rows outside the range of ratings are skipped.
+	MinRating int32 `protobuf:"varint,3,opt,name=min_rating,json=minRating,proto3" json:"min_rating,omitempty"`
+	MaxRating int32 `protobuf:"varint,4,opt,name=max_rating,json=maxRating,proto3" json:"max_rating,omitempty"`
+	// Stop after this many puzzles were taken; 0 = no limit.
+	Limit         int32  `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
+	Data          []byte `protobuf:"bytes,6,opt,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ImportPuzzle) Reset() {
-	*x = ImportPuzzle{}
+func (x *UploadPuzzleImportRequest) Reset() {
+	*x = UploadPuzzleImportRequest{}
 	mi := &file_chess_v1_community_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ImportPuzzle) String() string {
+func (x *UploadPuzzleImportRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ImportPuzzle) ProtoMessage() {}
+func (*UploadPuzzleImportRequest) ProtoMessage() {}
 
-func (x *ImportPuzzle) ProtoReflect() protoreflect.Message {
+func (x *UploadPuzzleImportRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_chess_v1_community_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -8580,69 +8586,119 @@ func (x *ImportPuzzle) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ImportPuzzle.ProtoReflect.Descriptor instead.
-func (*ImportPuzzle) Descriptor() ([]byte, []int) {
+// Deprecated: Use UploadPuzzleImportRequest.ProtoReflect.Descriptor instead.
+func (*UploadPuzzleImportRequest) Descriptor() ([]byte, []int) {
 	return file_chess_v1_community_proto_rawDescGZIP(), []int{144}
 }
 
-func (x *ImportPuzzle) GetId() string {
+func (x *UploadPuzzleImportRequest) GetFilename() string {
+	if x != nil {
+		return x.Filename
+	}
+	return ""
+}
+
+func (x *UploadPuzzleImportRequest) GetMinPopularity() int32 {
+	if x != nil {
+		return x.MinPopularity
+	}
+	return 0
+}
+
+func (x *UploadPuzzleImportRequest) GetMinRating() int32 {
+	if x != nil {
+		return x.MinRating
+	}
+	return 0
+}
+
+func (x *UploadPuzzleImportRequest) GetMaxRating() int32 {
+	if x != nil {
+		return x.MaxRating
+	}
+	return 0
+}
+
+func (x *UploadPuzzleImportRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *UploadPuzzleImportRequest) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type GetPuzzleImportRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPuzzleImportRequest) Reset() {
+	*x = GetPuzzleImportRequest{}
+	mi := &file_chess_v1_community_proto_msgTypes[145]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPuzzleImportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPuzzleImportRequest) ProtoMessage() {}
+
+func (x *GetPuzzleImportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_community_proto_msgTypes[145]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPuzzleImportRequest.ProtoReflect.Descriptor instead.
+func (*GetPuzzleImportRequest) Descriptor() ([]byte, []int) {
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{145}
+}
+
+func (x *GetPuzzleImportRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *ImportPuzzle) GetFen() string {
-	if x != nil {
-		return x.Fen
-	}
-	return ""
-}
-
-func (x *ImportPuzzle) GetMoves() []string {
-	if x != nil {
-		return x.Moves
-	}
-	return nil
-}
-
-func (x *ImportPuzzle) GetRating() int32 {
-	if x != nil {
-		return x.Rating
-	}
-	return 0
-}
-
-func (x *ImportPuzzle) GetThemes() []string {
-	if x != nil {
-		return x.Themes
-	}
-	return nil
-}
-
-type ImportPuzzlesRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// At most 1000 puzzles.
-	Puzzles       []*ImportPuzzle `protobuf:"bytes,1,rep,name=puzzles,proto3" json:"puzzles,omitempty"`
+type GetPuzzleImportResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Job           *PuzzleImport          `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ImportPuzzlesRequest) Reset() {
-	*x = ImportPuzzlesRequest{}
-	mi := &file_chess_v1_community_proto_msgTypes[145]
+func (x *GetPuzzleImportResponse) Reset() {
+	*x = GetPuzzleImportResponse{}
+	mi := &file_chess_v1_community_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ImportPuzzlesRequest) String() string {
+func (x *GetPuzzleImportResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ImportPuzzlesRequest) ProtoMessage() {}
+func (*GetPuzzleImportResponse) ProtoMessage() {}
 
-func (x *ImportPuzzlesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_community_proto_msgTypes[145]
+func (x *GetPuzzleImportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_community_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8653,18 +8709,231 @@ func (x *ImportPuzzlesRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ImportPuzzlesRequest.ProtoReflect.Descriptor instead.
-func (*ImportPuzzlesRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_community_proto_rawDescGZIP(), []int{145}
+// Deprecated: Use GetPuzzleImportResponse.ProtoReflect.Descriptor instead.
+func (*GetPuzzleImportResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{146}
 }
 
-func (x *ImportPuzzlesRequest) GetPuzzles() []*ImportPuzzle {
+func (x *GetPuzzleImportResponse) GetJob() *PuzzleImport {
 	if x != nil {
-		return x.Puzzles
+		return x.Job
 	}
 	return nil
 }
 
+type UploadPuzzleImportResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Job           *PuzzleImport          `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadPuzzleImportResponse) Reset() {
+	*x = UploadPuzzleImportResponse{}
+	mi := &file_chess_v1_community_proto_msgTypes[147]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadPuzzleImportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadPuzzleImportResponse) ProtoMessage() {}
+
+func (x *UploadPuzzleImportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_community_proto_msgTypes[147]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadPuzzleImportResponse.ProtoReflect.Descriptor instead.
+func (*UploadPuzzleImportResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{147}
+}
+
+func (x *UploadPuzzleImportResponse) GetJob() *PuzzleImport {
+	if x != nil {
+		return x.Job
+	}
+	return nil
+}
+
+type CancelPuzzleImportResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Job           *PuzzleImport          `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelPuzzleImportResponse) Reset() {
+	*x = CancelPuzzleImportResponse{}
+	mi := &file_chess_v1_community_proto_msgTypes[148]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelPuzzleImportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelPuzzleImportResponse) ProtoMessage() {}
+
+func (x *CancelPuzzleImportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_community_proto_msgTypes[148]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelPuzzleImportResponse.ProtoReflect.Descriptor instead.
+func (*CancelPuzzleImportResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{148}
+}
+
+func (x *CancelPuzzleImportResponse) GetJob() *PuzzleImport {
+	if x != nil {
+		return x.Job
+	}
+	return nil
+}
+
+type ListPuzzleImportsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPuzzleImportsRequest) Reset() {
+	*x = ListPuzzleImportsRequest{}
+	mi := &file_chess_v1_community_proto_msgTypes[149]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPuzzleImportsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPuzzleImportsRequest) ProtoMessage() {}
+
+func (x *ListPuzzleImportsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_community_proto_msgTypes[149]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPuzzleImportsRequest.ProtoReflect.Descriptor instead.
+func (*ListPuzzleImportsRequest) Descriptor() ([]byte, []int) {
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{149}
+}
+
+type ListPuzzleImportsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Imports       []*PuzzleImport        `protobuf:"bytes,1,rep,name=imports,proto3" json:"imports,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPuzzleImportsResponse) Reset() {
+	*x = ListPuzzleImportsResponse{}
+	mi := &file_chess_v1_community_proto_msgTypes[150]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPuzzleImportsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPuzzleImportsResponse) ProtoMessage() {}
+
+func (x *ListPuzzleImportsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_community_proto_msgTypes[150]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPuzzleImportsResponse.ProtoReflect.Descriptor instead.
+func (*ListPuzzleImportsResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{150}
+}
+
+func (x *ListPuzzleImportsResponse) GetImports() []*PuzzleImport {
+	if x != nil {
+		return x.Imports
+	}
+	return nil
+}
+
+type CancelPuzzleImportRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelPuzzleImportRequest) Reset() {
+	*x = CancelPuzzleImportRequest{}
+	mi := &file_chess_v1_community_proto_msgTypes[151]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelPuzzleImportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelPuzzleImportRequest) ProtoMessage() {}
+
+func (x *CancelPuzzleImportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_community_proto_msgTypes[151]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelPuzzleImportRequest.ProtoReflect.Descriptor instead.
+func (*CancelPuzzleImportRequest) Descriptor() ([]byte, []int) {
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{151}
+}
+
+func (x *CancelPuzzleImportRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+// A puzzle that an import left out, and why.
 type RejectedPuzzle struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -8675,7 +8944,7 @@ type RejectedPuzzle struct {
 
 func (x *RejectedPuzzle) Reset() {
 	*x = RejectedPuzzle{}
-	mi := &file_chess_v1_community_proto_msgTypes[146]
+	mi := &file_chess_v1_community_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8687,7 +8956,7 @@ func (x *RejectedPuzzle) String() string {
 func (*RejectedPuzzle) ProtoMessage() {}
 
 func (x *RejectedPuzzle) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_community_proto_msgTypes[146]
+	mi := &file_chess_v1_community_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8700,7 +8969,7 @@ func (x *RejectedPuzzle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectedPuzzle.ProtoReflect.Descriptor instead.
 func (*RejectedPuzzle) Descriptor() ([]byte, []int) {
-	return file_chess_v1_community_proto_rawDescGZIP(), []int{146}
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *RejectedPuzzle) GetId() string {
@@ -8717,31 +8986,53 @@ func (x *RejectedPuzzle) GetReason() string {
 	return ""
 }
 
-type ImportPuzzlesResponse struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Imported int32                  `protobuf:"varint,1,opt,name=imported,proto3" json:"imported,omitempty"`
-	// The puzzles that were left out (at most 20 are listed), with the reason.
-	Rejected      []*RejectedPuzzle `protobuf:"bytes,2,rep,name=rejected,proto3" json:"rejected,omitempty"`
-	RejectedCount int32             `protobuf:"varint,3,opt,name=rejected_count,json=rejectedCount,proto3" json:"rejected_count,omitempty"`
+// An import of a puzzle file.
+type PuzzleImport struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// pending (waits for a worker), splitting (the file is being cut in parts), running (the parts are imported), done,
+	// failed or cancelled.
+	Status        string `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	Filename      string `protobuf:"bytes,3,opt,name=filename,proto3" json:"filename,omitempty"`
+	MinPopularity int32  `protobuf:"varint,4,opt,name=min_popularity,json=minPopularity,proto3" json:"min_popularity,omitempty"`
+	MinRating     int32  `protobuf:"varint,5,opt,name=min_rating,json=minRating,proto3" json:"min_rating,omitempty"`
+	MaxRating     int32  `protobuf:"varint,6,opt,name=max_rating,json=maxRating,proto3" json:"max_rating,omitempty"`
+	Limit         int32  `protobuf:"varint,7,opt,name=limit,proto3" json:"limit,omitempty"`
+	Size          int64  `protobuf:"varint,8,opt,name=size,proto3" json:"size,omitempty"`
+	ShardsTotal   int64  `protobuf:"varint,9,opt,name=shards_total,json=shardsTotal,proto3" json:"shards_total,omitempty"`
+	ShardsDone    int64  `protobuf:"varint,10,opt,name=shards_done,json=shardsDone,proto3" json:"shards_done,omitempty"`
+	// Rows read from the file, left out by the filters, stored, and refused by the checks.
+	Read     int64 `protobuf:"varint,11,opt,name=read,proto3" json:"read,omitempty"`
+	Skipped  int64 `protobuf:"varint,12,opt,name=skipped,proto3" json:"skipped,omitempty"`
+	Imported int64 `protobuf:"varint,13,opt,name=imported,proto3" json:"imported,omitempty"`
+	Rejected int64 `protobuf:"varint,14,opt,name=rejected,proto3" json:"rejected,omitempty"`
+	// The first puzzles that were refused (at most 20), with the reason.
+	Reasons []*RejectedPuzzle `protobuf:"bytes,15,rep,name=reasons,proto3" json:"reasons,omitempty"`
+	// Why a failed import failed.
+	Error         string `protobuf:"bytes,16,opt,name=error,proto3" json:"error,omitempty"`
+	CreatedBy     string `protobuf:"bytes,17,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
+	CreatedAtMs   int64  `protobuf:"varint,18,opt,name=created_at_ms,json=createdAtMs,proto3" json:"created_at_ms,omitempty"`
+	StartedAtMs   int64  `protobuf:"varint,19,opt,name=started_at_ms,json=startedAtMs,proto3" json:"started_at_ms,omitempty"`
+	FinishedAtMs  int64  `protobuf:"varint,20,opt,name=finished_at_ms,json=finishedAtMs,proto3" json:"finished_at_ms,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ImportPuzzlesResponse) Reset() {
-	*x = ImportPuzzlesResponse{}
-	mi := &file_chess_v1_community_proto_msgTypes[147]
+func (x *PuzzleImport) Reset() {
+	*x = PuzzleImport{}
+	mi := &file_chess_v1_community_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ImportPuzzlesResponse) String() string {
+func (x *PuzzleImport) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ImportPuzzlesResponse) ProtoMessage() {}
+func (*PuzzleImport) ProtoMessage() {}
 
-func (x *ImportPuzzlesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_community_proto_msgTypes[147]
+func (x *PuzzleImport) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_community_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8752,28 +9043,147 @@ func (x *ImportPuzzlesResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ImportPuzzlesResponse.ProtoReflect.Descriptor instead.
-func (*ImportPuzzlesResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_community_proto_rawDescGZIP(), []int{147}
+// Deprecated: Use PuzzleImport.ProtoReflect.Descriptor instead.
+func (*PuzzleImport) Descriptor() ([]byte, []int) {
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{153}
 }
 
-func (x *ImportPuzzlesResponse) GetImported() int32 {
+func (x *PuzzleImport) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PuzzleImport) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *PuzzleImport) GetFilename() string {
+	if x != nil {
+		return x.Filename
+	}
+	return ""
+}
+
+func (x *PuzzleImport) GetMinPopularity() int32 {
+	if x != nil {
+		return x.MinPopularity
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetMinRating() int32 {
+	if x != nil {
+		return x.MinRating
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetMaxRating() int32 {
+	if x != nil {
+		return x.MaxRating
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetShardsTotal() int64 {
+	if x != nil {
+		return x.ShardsTotal
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetShardsDone() int64 {
+	if x != nil {
+		return x.ShardsDone
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetRead() int64 {
+	if x != nil {
+		return x.Read
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetSkipped() int64 {
+	if x != nil {
+		return x.Skipped
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetImported() int64 {
 	if x != nil {
 		return x.Imported
 	}
 	return 0
 }
 
-func (x *ImportPuzzlesResponse) GetRejected() []*RejectedPuzzle {
+func (x *PuzzleImport) GetRejected() int64 {
 	if x != nil {
 		return x.Rejected
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetReasons() []*RejectedPuzzle {
+	if x != nil {
+		return x.Reasons
 	}
 	return nil
 }
 
-func (x *ImportPuzzlesResponse) GetRejectedCount() int32 {
+func (x *PuzzleImport) GetError() string {
 	if x != nil {
-		return x.RejectedCount
+		return x.Error
+	}
+	return ""
+}
+
+func (x *PuzzleImport) GetCreatedBy() string {
+	if x != nil {
+		return x.CreatedBy
+	}
+	return ""
+}
+
+func (x *PuzzleImport) GetCreatedAtMs() int64 {
+	if x != nil {
+		return x.CreatedAtMs
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetStartedAtMs() int64 {
+	if x != nil {
+		return x.StartedAtMs
+	}
+	return 0
+}
+
+func (x *PuzzleImport) GetFinishedAtMs() int64 {
+	if x != nil {
+		return x.FinishedAtMs
 	}
 	return 0
 }
@@ -8786,7 +9196,7 @@ type GetSettingsRequest struct {
 
 func (x *GetSettingsRequest) Reset() {
 	*x = GetSettingsRequest{}
-	mi := &file_chess_v1_community_proto_msgTypes[148]
+	mi := &file_chess_v1_community_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8798,7 +9208,7 @@ func (x *GetSettingsRequest) String() string {
 func (*GetSettingsRequest) ProtoMessage() {}
 
 func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_community_proto_msgTypes[148]
+	mi := &file_chess_v1_community_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8811,7 +9221,7 @@ func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_community_proto_rawDescGZIP(), []int{148}
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{154}
 }
 
 type GetSettingsResponse struct {
@@ -8824,7 +9234,7 @@ type GetSettingsResponse struct {
 
 func (x *GetSettingsResponse) Reset() {
 	*x = GetSettingsResponse{}
-	mi := &file_chess_v1_community_proto_msgTypes[149]
+	mi := &file_chess_v1_community_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8836,7 +9246,7 @@ func (x *GetSettingsResponse) String() string {
 func (*GetSettingsResponse) ProtoMessage() {}
 
 func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_community_proto_msgTypes[149]
+	mi := &file_chess_v1_community_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8849,7 +9259,7 @@ func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_community_proto_rawDescGZIP(), []int{149}
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *GetSettingsResponse) GetData() string {
@@ -8869,7 +9279,7 @@ type UpdateSettingsRequest struct {
 
 func (x *UpdateSettingsRequest) Reset() {
 	*x = UpdateSettingsRequest{}
-	mi := &file_chess_v1_community_proto_msgTypes[150]
+	mi := &file_chess_v1_community_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8881,7 +9291,7 @@ func (x *UpdateSettingsRequest) String() string {
 func (*UpdateSettingsRequest) ProtoMessage() {}
 
 func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_community_proto_msgTypes[150]
+	mi := &file_chess_v1_community_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8894,7 +9304,7 @@ func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_community_proto_rawDescGZIP(), []int{150}
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *UpdateSettingsRequest) GetData() string {
@@ -8913,7 +9323,7 @@ type UpdateSettingsResponse struct {
 
 func (x *UpdateSettingsResponse) Reset() {
 	*x = UpdateSettingsResponse{}
-	mi := &file_chess_v1_community_proto_msgTypes[151]
+	mi := &file_chess_v1_community_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8925,7 +9335,7 @@ func (x *UpdateSettingsResponse) String() string {
 func (*UpdateSettingsResponse) ProtoMessage() {}
 
 func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_community_proto_msgTypes[151]
+	mi := &file_chess_v1_community_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8938,7 +9348,7 @@ func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_community_proto_rawDescGZIP(), []int{151}
+	return file_chess_v1_community_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *UpdateSettingsResponse) GetData() string {
@@ -9585,22 +9995,58 @@ const file_chess_v1_community_proto_rawDesc = "" +
 	"min_rating\x18\x02 \x01(\x05R\tminRating\x12\x1d\n" +
 	"\n" +
 	"max_rating\x18\x03 \x01(\x05R\tmaxRating\x12-\n" +
-	"\x06themes\x18\x04 \x03(\v2\x15.chess.v1.PuzzleThemeR\x06themes\"v\n" +
-	"\fImportPuzzle\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x10\n" +
-	"\x03fen\x18\x02 \x01(\tR\x03fen\x12\x14\n" +
-	"\x05moves\x18\x03 \x03(\tR\x05moves\x12\x16\n" +
-	"\x06rating\x18\x04 \x01(\x05R\x06rating\x12\x16\n" +
-	"\x06themes\x18\x05 \x03(\tR\x06themes\"H\n" +
-	"\x14ImportPuzzlesRequest\x120\n" +
-	"\apuzzles\x18\x01 \x03(\v2\x16.chess.v1.ImportPuzzleR\apuzzles\"8\n" +
+	"\x06themes\x18\x04 \x03(\v2\x15.chess.v1.PuzzleThemeR\x06themes\"\xc6\x01\n" +
+	"\x19UploadPuzzleImportRequest\x12\x1a\n" +
+	"\bfilename\x18\x01 \x01(\tR\bfilename\x12%\n" +
+	"\x0emin_popularity\x18\x02 \x01(\x05R\rminPopularity\x12\x1d\n" +
+	"\n" +
+	"min_rating\x18\x03 \x01(\x05R\tminRating\x12\x1d\n" +
+	"\n" +
+	"max_rating\x18\x04 \x01(\x05R\tmaxRating\x12\x14\n" +
+	"\x05limit\x18\x05 \x01(\x05R\x05limit\x12\x12\n" +
+	"\x04data\x18\x06 \x01(\fR\x04data\"(\n" +
+	"\x16GetPuzzleImportRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"C\n" +
+	"\x17GetPuzzleImportResponse\x12(\n" +
+	"\x03job\x18\x01 \x01(\v2\x16.chess.v1.PuzzleImportR\x03job\"F\n" +
+	"\x1aUploadPuzzleImportResponse\x12(\n" +
+	"\x03job\x18\x01 \x01(\v2\x16.chess.v1.PuzzleImportR\x03job\"F\n" +
+	"\x1aCancelPuzzleImportResponse\x12(\n" +
+	"\x03job\x18\x01 \x01(\v2\x16.chess.v1.PuzzleImportR\x03job\"\x1a\n" +
+	"\x18ListPuzzleImportsRequest\"M\n" +
+	"\x19ListPuzzleImportsResponse\x120\n" +
+	"\aimports\x18\x01 \x03(\v2\x16.chess.v1.PuzzleImportR\aimports\"+\n" +
+	"\x19CancelPuzzleImportRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"8\n" +
 	"\x0eRejectedPuzzle\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reason\"\x90\x01\n" +
-	"\x15ImportPuzzlesResponse\x12\x1a\n" +
-	"\bimported\x18\x01 \x01(\x05R\bimported\x124\n" +
-	"\brejected\x18\x02 \x03(\v2\x18.chess.v1.RejectedPuzzleR\brejected\x12%\n" +
-	"\x0erejected_count\x18\x03 \x01(\x05R\rrejectedCount\"\x14\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\"\xe2\x04\n" +
+	"\fPuzzleImport\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1a\n" +
+	"\bfilename\x18\x03 \x01(\tR\bfilename\x12%\n" +
+	"\x0emin_popularity\x18\x04 \x01(\x05R\rminPopularity\x12\x1d\n" +
+	"\n" +
+	"min_rating\x18\x05 \x01(\x05R\tminRating\x12\x1d\n" +
+	"\n" +
+	"max_rating\x18\x06 \x01(\x05R\tmaxRating\x12\x14\n" +
+	"\x05limit\x18\a \x01(\x05R\x05limit\x12\x12\n" +
+	"\x04size\x18\b \x01(\x03R\x04size\x12!\n" +
+	"\fshards_total\x18\t \x01(\x03R\vshardsTotal\x12\x1f\n" +
+	"\vshards_done\x18\n" +
+	" \x01(\x03R\n" +
+	"shardsDone\x12\x12\n" +
+	"\x04read\x18\v \x01(\x03R\x04read\x12\x18\n" +
+	"\askipped\x18\f \x01(\x03R\askipped\x12\x1a\n" +
+	"\bimported\x18\r \x01(\x03R\bimported\x12\x1a\n" +
+	"\brejected\x18\x0e \x01(\x03R\brejected\x122\n" +
+	"\areasons\x18\x0f \x03(\v2\x18.chess.v1.RejectedPuzzleR\areasons\x12\x14\n" +
+	"\x05error\x18\x10 \x01(\tR\x05error\x12\x1d\n" +
+	"\n" +
+	"created_by\x18\x11 \x01(\tR\tcreatedBy\x12\"\n" +
+	"\rcreated_at_ms\x18\x12 \x01(\x03R\vcreatedAtMs\x12\"\n" +
+	"\rstarted_at_ms\x18\x13 \x01(\x03R\vstartedAtMs\x12$\n" +
+	"\x0efinished_at_ms\x18\x14 \x01(\x03R\ffinishedAtMs\"\x14\n" +
 	"\x12GetSettingsRequest\")\n" +
 	"\x13GetSettingsResponse\x12\x12\n" +
 	"\x04data\x18\x01 \x01(\tR\x04data\"+\n" +
@@ -9667,10 +10113,13 @@ const file_chess_v1_community_proto_rawDesc = "" +
 	"\n" +
 	"ListBadges\x12\x1b.chess.v1.ListBadgesRequest\x1a\x1c.chess.v1.ListBadgesResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage\x12`\n" +
 	"\tSaveBadge\x12\x1a.chess.v1.SaveBadgeRequest\x1a\x1b.chess.v1.SaveBadgeResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage\x12f\n" +
-	"\vSaveContent\x12\x1c.chess.v1.SaveContentRequest\x1a\x1d.chess.v1.SaveContentResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage2\xf3\x01\n" +
+	"\vSaveContent\x12\x1c.chess.v1.SaveContentRequest\x1a\x1d.chess.v1.SaveContentResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage2\xef\x04\n" +
 	"\x12PuzzleAdminService\x12o\n" +
-	"\x0eGetPuzzleStats\x12\x1f.chess.v1.GetPuzzleStatsRequest\x1a .chess.v1.GetPuzzleStatsResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage\x12l\n" +
-	"\rImportPuzzles\x12\x1e.chess.v1.ImportPuzzlesRequest\x1a\x1f.chess.v1.ImportPuzzlesResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage2\xaf\x04\n" +
+	"\x0eGetPuzzleStats\x12\x1f.chess.v1.GetPuzzleStatsRequest\x1a .chess.v1.GetPuzzleStatsResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage\x12}\n" +
+	"\x12UploadPuzzleImport\x12#.chess.v1.UploadPuzzleImportRequest\x1a$.chess.v1.UploadPuzzleImportResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage(\x01\x12r\n" +
+	"\x0fGetPuzzleImport\x12 .chess.v1.GetPuzzleImportRequest\x1a!.chess.v1.GetPuzzleImportResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage\x12x\n" +
+	"\x11ListPuzzleImports\x12\".chess.v1.ListPuzzleImportsRequest\x1a#.chess.v1.ListPuzzleImportsResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage\x12{\n" +
+	"\x12CancelPuzzleImport\x12#.chess.v1.CancelPuzzleImportRequest\x1a$.chess.v1.CancelPuzzleImportResponse\"\x1a\xd2\xf3\x18\x16R\x14chess:content:manage2\xaf\x04\n" +
 	"\x0eOpeningService\x12g\n" +
 	"\fListOpenings\x12\x1d.chess.v1.ListOpeningsRequest\x1a\x1e.chess.v1.ListOpeningsResponse\"\x18\xd2\xf3\x18\x14R\x12chess:opening:play\x12j\n" +
 	"\rReviewOpening\x12\x1e.chess.v1.ReviewOpeningRequest\x1a\x1f.chess.v1.ReviewOpeningResponse\"\x18\xd2\xf3\x18\x14R\x12chess:opening:play\x12j\n" +
@@ -9691,7 +10140,7 @@ func file_chess_v1_community_proto_rawDescGZIP() []byte {
 	return file_chess_v1_community_proto_rawDescData
 }
 
-var file_chess_v1_community_proto_msgTypes = make([]protoimpl.MessageInfo, 156)
+var file_chess_v1_community_proto_msgTypes = make([]protoimpl.MessageInfo, 162)
 var file_chess_v1_community_proto_goTypes = []any{
 	(*KidProfile)(nil),                      // 0: chess.v1.KidProfile
 	(*Guardian)(nil),                        // 1: chess.v1.Guardian
@@ -9837,21 +10286,27 @@ var file_chess_v1_community_proto_goTypes = []any{
 	(*SaveBadgeResponse)(nil),               // 141: chess.v1.SaveBadgeResponse
 	(*GetPuzzleStatsRequest)(nil),           // 142: chess.v1.GetPuzzleStatsRequest
 	(*GetPuzzleStatsResponse)(nil),          // 143: chess.v1.GetPuzzleStatsResponse
-	(*ImportPuzzle)(nil),                    // 144: chess.v1.ImportPuzzle
-	(*ImportPuzzlesRequest)(nil),            // 145: chess.v1.ImportPuzzlesRequest
-	(*RejectedPuzzle)(nil),                  // 146: chess.v1.RejectedPuzzle
-	(*ImportPuzzlesResponse)(nil),           // 147: chess.v1.ImportPuzzlesResponse
-	(*GetSettingsRequest)(nil),              // 148: chess.v1.GetSettingsRequest
-	(*GetSettingsResponse)(nil),             // 149: chess.v1.GetSettingsResponse
-	(*UpdateSettingsRequest)(nil),           // 150: chess.v1.UpdateSettingsRequest
-	(*UpdateSettingsResponse)(nil),          // 151: chess.v1.UpdateSettingsResponse
-	nil,                                     // 152: chess.v1.TournamentScoring.ByeEntry
-	nil,                                     // 153: chess.v1.SetSeedsRequest.SeedsEntry
-	nil,                                     // 154: chess.v1.BadgeDef.NamesEntry
-	nil,                                     // 155: chess.v1.SaveBadgeRequest.NamesEntry
-	(*Game)(nil),                            // 156: chess.v1.Game
-	(*TimeControl)(nil),                     // 157: chess.v1.TimeControl
-	(*PuzzleTheme)(nil),                     // 158: chess.v1.PuzzleTheme
+	(*UploadPuzzleImportRequest)(nil),       // 144: chess.v1.UploadPuzzleImportRequest
+	(*GetPuzzleImportRequest)(nil),          // 145: chess.v1.GetPuzzleImportRequest
+	(*GetPuzzleImportResponse)(nil),         // 146: chess.v1.GetPuzzleImportResponse
+	(*UploadPuzzleImportResponse)(nil),      // 147: chess.v1.UploadPuzzleImportResponse
+	(*CancelPuzzleImportResponse)(nil),      // 148: chess.v1.CancelPuzzleImportResponse
+	(*ListPuzzleImportsRequest)(nil),        // 149: chess.v1.ListPuzzleImportsRequest
+	(*ListPuzzleImportsResponse)(nil),       // 150: chess.v1.ListPuzzleImportsResponse
+	(*CancelPuzzleImportRequest)(nil),       // 151: chess.v1.CancelPuzzleImportRequest
+	(*RejectedPuzzle)(nil),                  // 152: chess.v1.RejectedPuzzle
+	(*PuzzleImport)(nil),                    // 153: chess.v1.PuzzleImport
+	(*GetSettingsRequest)(nil),              // 154: chess.v1.GetSettingsRequest
+	(*GetSettingsResponse)(nil),             // 155: chess.v1.GetSettingsResponse
+	(*UpdateSettingsRequest)(nil),           // 156: chess.v1.UpdateSettingsRequest
+	(*UpdateSettingsResponse)(nil),          // 157: chess.v1.UpdateSettingsResponse
+	nil,                                     // 158: chess.v1.TournamentScoring.ByeEntry
+	nil,                                     // 159: chess.v1.SetSeedsRequest.SeedsEntry
+	nil,                                     // 160: chess.v1.BadgeDef.NamesEntry
+	nil,                                     // 161: chess.v1.SaveBadgeRequest.NamesEntry
+	(*Game)(nil),                            // 162: chess.v1.Game
+	(*TimeControl)(nil),                     // 163: chess.v1.TimeControl
+	(*PuzzleTheme)(nil),                     // 164: chess.v1.PuzzleTheme
 }
 var file_chess_v1_community_proto_depIdxs = []int32{
 	1,   // 0: chess.v1.KidProfile.owner:type_name -> chess.v1.Guardian
@@ -9873,26 +10328,26 @@ var file_chess_v1_community_proto_depIdxs = []int32{
 	3,   // 16: chess.v1.RemoveGuardianResponse.state:type_name -> chess.v1.ProfilesState
 	0,   // 17: chess.v1.RenameProfileResponse.profile:type_name -> chess.v1.KidProfile
 	0,   // 18: chess.v1.RedeemTransferCodeResponse.profile:type_name -> chess.v1.KidProfile
-	156, // 19: chess.v1.ListPublicGamesResponse.games:type_name -> chess.v1.Game
-	156, // 20: chess.v1.ListWorkspaceGamesResponse.games:type_name -> chess.v1.Game
+	162, // 19: chess.v1.ListPublicGamesResponse.games:type_name -> chess.v1.Game
+	162, // 20: chess.v1.ListWorkspaceGamesResponse.games:type_name -> chess.v1.Game
 	39,  // 21: chess.v1.GetWorkspaceLeaderboardResponse.entries:type_name -> chess.v1.LeaderboardEntry
 	43,  // 22: chess.v1.SendMessageResponse.message:type_name -> chess.v1.ChatMessage
 	43,  // 23: chess.v1.ListMessagesResponse.messages:type_name -> chess.v1.ChatMessage
 	53,  // 24: chess.v1.ListWorkspacePresenceResponse.members:type_name -> chess.v1.MemberPresence
 	55,  // 25: chess.v1.ListFriendsResponse.friends:type_name -> chess.v1.Friend
 	55,  // 26: chess.v1.ListFriendsResponse.blocked:type_name -> chess.v1.Friend
-	156, // 27: chess.v1.Challenge.game:type_name -> chess.v1.Game
+	162, // 27: chess.v1.Challenge.game:type_name -> chess.v1.Game
 	67,  // 28: chess.v1.ListChallengesResponse.incoming:type_name -> chess.v1.Challenge
 	67,  // 29: chess.v1.ListChallengesResponse.outgoing:type_name -> chess.v1.Challenge
-	156, // 30: chess.v1.RematchResponse.game:type_name -> chess.v1.Game
-	152, // 31: chess.v1.TournamentScoring.bye:type_name -> chess.v1.TournamentScoring.ByeEntry
+	162, // 30: chess.v1.RematchResponse.game:type_name -> chess.v1.Game
+	158, // 31: chess.v1.TournamentScoring.bye:type_name -> chess.v1.TournamentScoring.ByeEntry
 	72,  // 32: chess.v1.ResolutionPolicy.stages:type_name -> chess.v1.ResolutionStage
 	71,  // 33: chess.v1.TournamentConfig.scoring:type_name -> chess.v1.TournamentScoring
 	73,  // 34: chess.v1.TournamentConfig.policy:type_name -> chess.v1.ResolutionPolicy
-	157, // 35: chess.v1.Tournament.time_control:type_name -> chess.v1.TimeControl
+	163, // 35: chess.v1.Tournament.time_control:type_name -> chess.v1.TimeControl
 	74,  // 36: chess.v1.Tournament.config:type_name -> chess.v1.TournamentConfig
 	77,  // 37: chess.v1.Pairing.more_games:type_name -> chess.v1.MatchGame
-	157, // 38: chess.v1.CreateTournamentRequest.time_control:type_name -> chess.v1.TimeControl
+	163, // 38: chess.v1.CreateTournamentRequest.time_control:type_name -> chess.v1.TimeControl
 	74,  // 39: chess.v1.CreateTournamentRequest.config:type_name -> chess.v1.TournamentConfig
 	75,  // 40: chess.v1.CreateTournamentResponse.tournament:type_name -> chess.v1.Tournament
 	75,  // 41: chess.v1.ListTournamentsResponse.tournaments:type_name -> chess.v1.Tournament
@@ -9903,12 +10358,12 @@ var file_chess_v1_community_proto_depIdxs = []int32{
 	75,  // 46: chess.v1.JoinTournamentResponse.tournament:type_name -> chess.v1.Tournament
 	75,  // 47: chess.v1.WithdrawTournamentResponse.tournament:type_name -> chess.v1.Tournament
 	75,  // 48: chess.v1.CancelTournamentResponse.tournament:type_name -> chess.v1.Tournament
-	157, // 49: chess.v1.UpdateTournamentRequest.time_control:type_name -> chess.v1.TimeControl
+	163, // 49: chess.v1.UpdateTournamentRequest.time_control:type_name -> chess.v1.TimeControl
 	74,  // 50: chess.v1.UpdateTournamentRequest.config:type_name -> chess.v1.TournamentConfig
 	75,  // 51: chess.v1.UpdateTournamentResponse.tournament:type_name -> chess.v1.Tournament
 	75,  // 52: chess.v1.TransitionTournamentResponse.tournament:type_name -> chess.v1.Tournament
 	91,  // 53: chess.v1.ListParticipantsResponse.participants:type_name -> chess.v1.Participant
-	153, // 54: chess.v1.SetSeedsRequest.seeds:type_name -> chess.v1.SetSeedsRequest.SeedsEntry
+	159, // 54: chess.v1.SetSeedsRequest.seeds:type_name -> chess.v1.SetSeedsRequest.SeedsEntry
 	78,  // 55: chess.v1.SetMatchResultResponse.pairing:type_name -> chess.v1.Pairing
 	115, // 56: chess.v1.Opening.progress:type_name -> chess.v1.OpeningProgress
 	116, // 57: chess.v1.RepertoireLine.opening:type_name -> chess.v1.Opening
@@ -9923,142 +10378,151 @@ var file_chess_v1_community_proto_depIdxs = []int32{
 	130, // 66: chess.v1.ListContentResponse.docs:type_name -> chess.v1.ContentDoc
 	130, // 67: chess.v1.ListContentAdminResponse.docs:type_name -> chess.v1.ContentDoc
 	130, // 68: chess.v1.SaveContentResponse.doc:type_name -> chess.v1.ContentDoc
-	154, // 69: chess.v1.BadgeDef.names:type_name -> chess.v1.BadgeDef.NamesEntry
+	160, // 69: chess.v1.BadgeDef.names:type_name -> chess.v1.BadgeDef.NamesEntry
 	137, // 70: chess.v1.ListBadgesResponse.badges:type_name -> chess.v1.BadgeDef
-	155, // 71: chess.v1.SaveBadgeRequest.names:type_name -> chess.v1.SaveBadgeRequest.NamesEntry
+	161, // 71: chess.v1.SaveBadgeRequest.names:type_name -> chess.v1.SaveBadgeRequest.NamesEntry
 	137, // 72: chess.v1.SaveBadgeResponse.badge:type_name -> chess.v1.BadgeDef
-	158, // 73: chess.v1.GetPuzzleStatsResponse.themes:type_name -> chess.v1.PuzzleTheme
-	144, // 74: chess.v1.ImportPuzzlesRequest.puzzles:type_name -> chess.v1.ImportPuzzle
-	146, // 75: chess.v1.ImportPuzzlesResponse.rejected:type_name -> chess.v1.RejectedPuzzle
-	4,   // 76: chess.v1.ProfileService.GetProfiles:input_type -> chess.v1.GetProfilesRequest
-	6,   // 77: chess.v1.ProfileService.SetParentPin:input_type -> chess.v1.SetParentPinRequest
-	8,   // 78: chess.v1.ProfileService.CreateProfile:input_type -> chess.v1.CreateProfileRequest
-	10,  // 79: chess.v1.ProfileService.DeleteProfile:input_type -> chess.v1.DeleteProfileRequest
-	12,  // 80: chess.v1.ProfileService.SwitchProfile:input_type -> chess.v1.SwitchProfileRequest
-	20,  // 81: chess.v1.ProfileService.InviteGuardian:input_type -> chess.v1.InviteGuardianRequest
-	22,  // 82: chess.v1.ProfileService.ListProfileInvites:input_type -> chess.v1.ListProfileInvitesRequest
-	24,  // 83: chess.v1.ProfileService.RespondProfileInvite:input_type -> chess.v1.RespondProfileInviteRequest
-	26,  // 84: chess.v1.ProfileService.CancelProfileInvite:input_type -> chess.v1.CancelProfileInviteRequest
-	28,  // 85: chess.v1.ProfileService.RemoveGuardian:input_type -> chess.v1.RemoveGuardianRequest
-	30,  // 86: chess.v1.ProfileService.RenameProfile:input_type -> chess.v1.RenameProfileRequest
-	14,  // 87: chess.v1.ProfileService.CreateGraduationCode:input_type -> chess.v1.CreateGraduationCodeRequest
-	16,  // 88: chess.v1.ProfileService.RedeemGraduationCode:input_type -> chess.v1.RedeemGraduationCodeRequest
-	18,  // 89: chess.v1.ProfileService.CreateTransferCode:input_type -> chess.v1.CreateTransferCodeRequest
-	32,  // 90: chess.v1.ProfileService.RedeemTransferCode:input_type -> chess.v1.RedeemTransferCodeRequest
-	34,  // 91: chess.v1.SocialService.ListPublicGames:input_type -> chess.v1.ListPublicGamesRequest
-	36,  // 92: chess.v1.SocialService.ListWorkspaceGames:input_type -> chess.v1.ListWorkspaceGamesRequest
-	38,  // 93: chess.v1.SocialService.GetWorkspaceLeaderboard:input_type -> chess.v1.GetWorkspaceLeaderboardRequest
-	148, // 94: chess.v1.SocialService.GetSettings:input_type -> chess.v1.GetSettingsRequest
-	150, // 95: chess.v1.SocialService.UpdateSettings:input_type -> chess.v1.UpdateSettingsRequest
-	41,  // 96: chess.v1.SocialService.GetQueueCooldown:input_type -> chess.v1.GetQueueCooldownRequest
-	44,  // 97: chess.v1.SocialService.SendMessage:input_type -> chess.v1.SendMessageRequest
-	46,  // 98: chess.v1.SocialService.ListMessages:input_type -> chess.v1.ListMessagesRequest
-	48,  // 99: chess.v1.SocialService.SetMute:input_type -> chess.v1.SetMuteRequest
-	50,  // 100: chess.v1.SocialService.Heartbeat:input_type -> chess.v1.HeartbeatRequest
-	52,  // 101: chess.v1.SocialService.ListWorkspacePresence:input_type -> chess.v1.ListWorkspacePresenceRequest
-	56,  // 102: chess.v1.SocialService.ListFriends:input_type -> chess.v1.ListFriendsRequest
-	58,  // 103: chess.v1.SocialService.RequestFriend:input_type -> chess.v1.RequestFriendRequest
-	60,  // 104: chess.v1.SocialService.RespondFriend:input_type -> chess.v1.RespondFriendRequest
-	62,  // 105: chess.v1.SocialService.RemoveFriend:input_type -> chess.v1.RemoveFriendRequest
-	64,  // 106: chess.v1.SocialService.SetBlock:input_type -> chess.v1.SetBlockRequest
-	66,  // 107: chess.v1.SocialService.ListChallenges:input_type -> chess.v1.ListChallengesRequest
-	69,  // 108: chess.v1.SocialService.Rematch:input_type -> chess.v1.RematchRequest
-	79,  // 109: chess.v1.TournamentService.CreateTournament:input_type -> chess.v1.CreateTournamentRequest
-	81,  // 110: chess.v1.TournamentService.ListTournaments:input_type -> chess.v1.ListTournamentsRequest
-	83,  // 111: chess.v1.TournamentService.GetTournament:input_type -> chess.v1.GetTournamentRequest
-	85,  // 112: chess.v1.TournamentService.JoinTournament:input_type -> chess.v1.JoinTournamentRequest
-	87,  // 113: chess.v1.TournamentService.WithdrawTournament:input_type -> chess.v1.WithdrawTournamentRequest
-	89,  // 114: chess.v1.TournamentService.CancelTournament:input_type -> chess.v1.CancelTournamentRequest
-	93,  // 115: chess.v1.TournamentService.UpdateTournament:input_type -> chess.v1.UpdateTournamentRequest
-	95,  // 116: chess.v1.TournamentService.TransitionTournament:input_type -> chess.v1.TransitionTournamentRequest
-	97,  // 117: chess.v1.TournamentService.ListParticipants:input_type -> chess.v1.ListParticipantsRequest
-	99,  // 118: chess.v1.TournamentService.ReviewRegistration:input_type -> chess.v1.ReviewRegistrationRequest
-	101, // 119: chess.v1.TournamentService.InviteToTournament:input_type -> chess.v1.InviteToTournamentRequest
-	103, // 120: chess.v1.TournamentService.DisqualifyPlayer:input_type -> chess.v1.DisqualifyPlayerRequest
-	105, // 121: chess.v1.TournamentService.SetSeeds:input_type -> chess.v1.SetSeedsRequest
-	107, // 122: chess.v1.TournamentService.SetOrganizer:input_type -> chess.v1.SetOrganizerRequest
-	109, // 123: chess.v1.TournamentService.RemoveOrganizer:input_type -> chess.v1.RemoveOrganizerRequest
-	111, // 124: chess.v1.TournamentService.SetMatchResult:input_type -> chess.v1.SetMatchResultRequest
-	113, // 125: chess.v1.TournamentService.DisputeMatch:input_type -> chess.v1.DisputeMatchRequest
-	131, // 126: chess.v1.ContentService.ListContent:input_type -> chess.v1.ListContentRequest
-	133, // 127: chess.v1.ContentService.ListContentAdmin:input_type -> chess.v1.ListContentAdminRequest
-	138, // 128: chess.v1.ContentService.ListBadges:input_type -> chess.v1.ListBadgesRequest
-	140, // 129: chess.v1.ContentService.SaveBadge:input_type -> chess.v1.SaveBadgeRequest
-	135, // 130: chess.v1.ContentService.SaveContent:input_type -> chess.v1.SaveContentRequest
-	142, // 131: chess.v1.PuzzleAdminService.GetPuzzleStats:input_type -> chess.v1.GetPuzzleStatsRequest
-	145, // 132: chess.v1.PuzzleAdminService.ImportPuzzles:input_type -> chess.v1.ImportPuzzlesRequest
-	126, // 133: chess.v1.OpeningService.ListOpenings:input_type -> chess.v1.ListOpeningsRequest
-	128, // 134: chess.v1.OpeningService.ReviewOpening:input_type -> chess.v1.ReviewOpeningRequest
-	120, // 135: chess.v1.OpeningService.GetRepertoire:input_type -> chess.v1.GetRepertoireRequest
-	123, // 136: chess.v1.OpeningService.SetRepertoireLine:input_type -> chess.v1.SetRepertoireLineRequest
-	124, // 137: chess.v1.OpeningService.SetMoveNote:input_type -> chess.v1.SetMoveNoteRequest
-	5,   // 138: chess.v1.ProfileService.GetProfiles:output_type -> chess.v1.GetProfilesResponse
-	7,   // 139: chess.v1.ProfileService.SetParentPin:output_type -> chess.v1.SetParentPinResponse
-	9,   // 140: chess.v1.ProfileService.CreateProfile:output_type -> chess.v1.CreateProfileResponse
-	11,  // 141: chess.v1.ProfileService.DeleteProfile:output_type -> chess.v1.DeleteProfileResponse
-	13,  // 142: chess.v1.ProfileService.SwitchProfile:output_type -> chess.v1.SwitchProfileResponse
-	21,  // 143: chess.v1.ProfileService.InviteGuardian:output_type -> chess.v1.InviteGuardianResponse
-	23,  // 144: chess.v1.ProfileService.ListProfileInvites:output_type -> chess.v1.ListProfileInvitesResponse
-	25,  // 145: chess.v1.ProfileService.RespondProfileInvite:output_type -> chess.v1.RespondProfileInviteResponse
-	27,  // 146: chess.v1.ProfileService.CancelProfileInvite:output_type -> chess.v1.CancelProfileInviteResponse
-	29,  // 147: chess.v1.ProfileService.RemoveGuardian:output_type -> chess.v1.RemoveGuardianResponse
-	31,  // 148: chess.v1.ProfileService.RenameProfile:output_type -> chess.v1.RenameProfileResponse
-	15,  // 149: chess.v1.ProfileService.CreateGraduationCode:output_type -> chess.v1.CreateGraduationCodeResponse
-	17,  // 150: chess.v1.ProfileService.RedeemGraduationCode:output_type -> chess.v1.RedeemGraduationCodeResponse
-	19,  // 151: chess.v1.ProfileService.CreateTransferCode:output_type -> chess.v1.CreateTransferCodeResponse
-	33,  // 152: chess.v1.ProfileService.RedeemTransferCode:output_type -> chess.v1.RedeemTransferCodeResponse
-	35,  // 153: chess.v1.SocialService.ListPublicGames:output_type -> chess.v1.ListPublicGamesResponse
-	37,  // 154: chess.v1.SocialService.ListWorkspaceGames:output_type -> chess.v1.ListWorkspaceGamesResponse
-	40,  // 155: chess.v1.SocialService.GetWorkspaceLeaderboard:output_type -> chess.v1.GetWorkspaceLeaderboardResponse
-	149, // 156: chess.v1.SocialService.GetSettings:output_type -> chess.v1.GetSettingsResponse
-	151, // 157: chess.v1.SocialService.UpdateSettings:output_type -> chess.v1.UpdateSettingsResponse
-	42,  // 158: chess.v1.SocialService.GetQueueCooldown:output_type -> chess.v1.GetQueueCooldownResponse
-	45,  // 159: chess.v1.SocialService.SendMessage:output_type -> chess.v1.SendMessageResponse
-	47,  // 160: chess.v1.SocialService.ListMessages:output_type -> chess.v1.ListMessagesResponse
-	49,  // 161: chess.v1.SocialService.SetMute:output_type -> chess.v1.SetMuteResponse
-	51,  // 162: chess.v1.SocialService.Heartbeat:output_type -> chess.v1.HeartbeatResponse
-	54,  // 163: chess.v1.SocialService.ListWorkspacePresence:output_type -> chess.v1.ListWorkspacePresenceResponse
-	57,  // 164: chess.v1.SocialService.ListFriends:output_type -> chess.v1.ListFriendsResponse
-	59,  // 165: chess.v1.SocialService.RequestFriend:output_type -> chess.v1.RequestFriendResponse
-	61,  // 166: chess.v1.SocialService.RespondFriend:output_type -> chess.v1.RespondFriendResponse
-	63,  // 167: chess.v1.SocialService.RemoveFriend:output_type -> chess.v1.RemoveFriendResponse
-	65,  // 168: chess.v1.SocialService.SetBlock:output_type -> chess.v1.SetBlockResponse
-	68,  // 169: chess.v1.SocialService.ListChallenges:output_type -> chess.v1.ListChallengesResponse
-	70,  // 170: chess.v1.SocialService.Rematch:output_type -> chess.v1.RematchResponse
-	80,  // 171: chess.v1.TournamentService.CreateTournament:output_type -> chess.v1.CreateTournamentResponse
-	82,  // 172: chess.v1.TournamentService.ListTournaments:output_type -> chess.v1.ListTournamentsResponse
-	84,  // 173: chess.v1.TournamentService.GetTournament:output_type -> chess.v1.GetTournamentResponse
-	86,  // 174: chess.v1.TournamentService.JoinTournament:output_type -> chess.v1.JoinTournamentResponse
-	88,  // 175: chess.v1.TournamentService.WithdrawTournament:output_type -> chess.v1.WithdrawTournamentResponse
-	90,  // 176: chess.v1.TournamentService.CancelTournament:output_type -> chess.v1.CancelTournamentResponse
-	94,  // 177: chess.v1.TournamentService.UpdateTournament:output_type -> chess.v1.UpdateTournamentResponse
-	96,  // 178: chess.v1.TournamentService.TransitionTournament:output_type -> chess.v1.TransitionTournamentResponse
-	98,  // 179: chess.v1.TournamentService.ListParticipants:output_type -> chess.v1.ListParticipantsResponse
-	100, // 180: chess.v1.TournamentService.ReviewRegistration:output_type -> chess.v1.ReviewRegistrationResponse
-	102, // 181: chess.v1.TournamentService.InviteToTournament:output_type -> chess.v1.InviteToTournamentResponse
-	104, // 182: chess.v1.TournamentService.DisqualifyPlayer:output_type -> chess.v1.DisqualifyPlayerResponse
-	106, // 183: chess.v1.TournamentService.SetSeeds:output_type -> chess.v1.SetSeedsResponse
-	108, // 184: chess.v1.TournamentService.SetOrganizer:output_type -> chess.v1.SetOrganizerResponse
-	110, // 185: chess.v1.TournamentService.RemoveOrganizer:output_type -> chess.v1.RemoveOrganizerResponse
-	112, // 186: chess.v1.TournamentService.SetMatchResult:output_type -> chess.v1.SetMatchResultResponse
-	114, // 187: chess.v1.TournamentService.DisputeMatch:output_type -> chess.v1.DisputeMatchResponse
-	132, // 188: chess.v1.ContentService.ListContent:output_type -> chess.v1.ListContentResponse
-	134, // 189: chess.v1.ContentService.ListContentAdmin:output_type -> chess.v1.ListContentAdminResponse
-	139, // 190: chess.v1.ContentService.ListBadges:output_type -> chess.v1.ListBadgesResponse
-	141, // 191: chess.v1.ContentService.SaveBadge:output_type -> chess.v1.SaveBadgeResponse
-	136, // 192: chess.v1.ContentService.SaveContent:output_type -> chess.v1.SaveContentResponse
-	143, // 193: chess.v1.PuzzleAdminService.GetPuzzleStats:output_type -> chess.v1.GetPuzzleStatsResponse
-	147, // 194: chess.v1.PuzzleAdminService.ImportPuzzles:output_type -> chess.v1.ImportPuzzlesResponse
-	127, // 195: chess.v1.OpeningService.ListOpenings:output_type -> chess.v1.ListOpeningsResponse
-	129, // 196: chess.v1.OpeningService.ReviewOpening:output_type -> chess.v1.ReviewOpeningResponse
-	121, // 197: chess.v1.OpeningService.GetRepertoire:output_type -> chess.v1.GetRepertoireResponse
-	122, // 198: chess.v1.OpeningService.SetRepertoireLine:output_type -> chess.v1.SetRepertoireLineResponse
-	125, // 199: chess.v1.OpeningService.SetMoveNote:output_type -> chess.v1.SetMoveNoteResponse
-	138, // [138:200] is the sub-list for method output_type
-	76,  // [76:138] is the sub-list for method input_type
-	76,  // [76:76] is the sub-list for extension type_name
-	76,  // [76:76] is the sub-list for extension extendee
-	0,   // [0:76] is the sub-list for field type_name
+	164, // 73: chess.v1.GetPuzzleStatsResponse.themes:type_name -> chess.v1.PuzzleTheme
+	153, // 74: chess.v1.GetPuzzleImportResponse.job:type_name -> chess.v1.PuzzleImport
+	153, // 75: chess.v1.UploadPuzzleImportResponse.job:type_name -> chess.v1.PuzzleImport
+	153, // 76: chess.v1.CancelPuzzleImportResponse.job:type_name -> chess.v1.PuzzleImport
+	153, // 77: chess.v1.ListPuzzleImportsResponse.imports:type_name -> chess.v1.PuzzleImport
+	152, // 78: chess.v1.PuzzleImport.reasons:type_name -> chess.v1.RejectedPuzzle
+	4,   // 79: chess.v1.ProfileService.GetProfiles:input_type -> chess.v1.GetProfilesRequest
+	6,   // 80: chess.v1.ProfileService.SetParentPin:input_type -> chess.v1.SetParentPinRequest
+	8,   // 81: chess.v1.ProfileService.CreateProfile:input_type -> chess.v1.CreateProfileRequest
+	10,  // 82: chess.v1.ProfileService.DeleteProfile:input_type -> chess.v1.DeleteProfileRequest
+	12,  // 83: chess.v1.ProfileService.SwitchProfile:input_type -> chess.v1.SwitchProfileRequest
+	20,  // 84: chess.v1.ProfileService.InviteGuardian:input_type -> chess.v1.InviteGuardianRequest
+	22,  // 85: chess.v1.ProfileService.ListProfileInvites:input_type -> chess.v1.ListProfileInvitesRequest
+	24,  // 86: chess.v1.ProfileService.RespondProfileInvite:input_type -> chess.v1.RespondProfileInviteRequest
+	26,  // 87: chess.v1.ProfileService.CancelProfileInvite:input_type -> chess.v1.CancelProfileInviteRequest
+	28,  // 88: chess.v1.ProfileService.RemoveGuardian:input_type -> chess.v1.RemoveGuardianRequest
+	30,  // 89: chess.v1.ProfileService.RenameProfile:input_type -> chess.v1.RenameProfileRequest
+	14,  // 90: chess.v1.ProfileService.CreateGraduationCode:input_type -> chess.v1.CreateGraduationCodeRequest
+	16,  // 91: chess.v1.ProfileService.RedeemGraduationCode:input_type -> chess.v1.RedeemGraduationCodeRequest
+	18,  // 92: chess.v1.ProfileService.CreateTransferCode:input_type -> chess.v1.CreateTransferCodeRequest
+	32,  // 93: chess.v1.ProfileService.RedeemTransferCode:input_type -> chess.v1.RedeemTransferCodeRequest
+	34,  // 94: chess.v1.SocialService.ListPublicGames:input_type -> chess.v1.ListPublicGamesRequest
+	36,  // 95: chess.v1.SocialService.ListWorkspaceGames:input_type -> chess.v1.ListWorkspaceGamesRequest
+	38,  // 96: chess.v1.SocialService.GetWorkspaceLeaderboard:input_type -> chess.v1.GetWorkspaceLeaderboardRequest
+	154, // 97: chess.v1.SocialService.GetSettings:input_type -> chess.v1.GetSettingsRequest
+	156, // 98: chess.v1.SocialService.UpdateSettings:input_type -> chess.v1.UpdateSettingsRequest
+	41,  // 99: chess.v1.SocialService.GetQueueCooldown:input_type -> chess.v1.GetQueueCooldownRequest
+	44,  // 100: chess.v1.SocialService.SendMessage:input_type -> chess.v1.SendMessageRequest
+	46,  // 101: chess.v1.SocialService.ListMessages:input_type -> chess.v1.ListMessagesRequest
+	48,  // 102: chess.v1.SocialService.SetMute:input_type -> chess.v1.SetMuteRequest
+	50,  // 103: chess.v1.SocialService.Heartbeat:input_type -> chess.v1.HeartbeatRequest
+	52,  // 104: chess.v1.SocialService.ListWorkspacePresence:input_type -> chess.v1.ListWorkspacePresenceRequest
+	56,  // 105: chess.v1.SocialService.ListFriends:input_type -> chess.v1.ListFriendsRequest
+	58,  // 106: chess.v1.SocialService.RequestFriend:input_type -> chess.v1.RequestFriendRequest
+	60,  // 107: chess.v1.SocialService.RespondFriend:input_type -> chess.v1.RespondFriendRequest
+	62,  // 108: chess.v1.SocialService.RemoveFriend:input_type -> chess.v1.RemoveFriendRequest
+	64,  // 109: chess.v1.SocialService.SetBlock:input_type -> chess.v1.SetBlockRequest
+	66,  // 110: chess.v1.SocialService.ListChallenges:input_type -> chess.v1.ListChallengesRequest
+	69,  // 111: chess.v1.SocialService.Rematch:input_type -> chess.v1.RematchRequest
+	79,  // 112: chess.v1.TournamentService.CreateTournament:input_type -> chess.v1.CreateTournamentRequest
+	81,  // 113: chess.v1.TournamentService.ListTournaments:input_type -> chess.v1.ListTournamentsRequest
+	83,  // 114: chess.v1.TournamentService.GetTournament:input_type -> chess.v1.GetTournamentRequest
+	85,  // 115: chess.v1.TournamentService.JoinTournament:input_type -> chess.v1.JoinTournamentRequest
+	87,  // 116: chess.v1.TournamentService.WithdrawTournament:input_type -> chess.v1.WithdrawTournamentRequest
+	89,  // 117: chess.v1.TournamentService.CancelTournament:input_type -> chess.v1.CancelTournamentRequest
+	93,  // 118: chess.v1.TournamentService.UpdateTournament:input_type -> chess.v1.UpdateTournamentRequest
+	95,  // 119: chess.v1.TournamentService.TransitionTournament:input_type -> chess.v1.TransitionTournamentRequest
+	97,  // 120: chess.v1.TournamentService.ListParticipants:input_type -> chess.v1.ListParticipantsRequest
+	99,  // 121: chess.v1.TournamentService.ReviewRegistration:input_type -> chess.v1.ReviewRegistrationRequest
+	101, // 122: chess.v1.TournamentService.InviteToTournament:input_type -> chess.v1.InviteToTournamentRequest
+	103, // 123: chess.v1.TournamentService.DisqualifyPlayer:input_type -> chess.v1.DisqualifyPlayerRequest
+	105, // 124: chess.v1.TournamentService.SetSeeds:input_type -> chess.v1.SetSeedsRequest
+	107, // 125: chess.v1.TournamentService.SetOrganizer:input_type -> chess.v1.SetOrganizerRequest
+	109, // 126: chess.v1.TournamentService.RemoveOrganizer:input_type -> chess.v1.RemoveOrganizerRequest
+	111, // 127: chess.v1.TournamentService.SetMatchResult:input_type -> chess.v1.SetMatchResultRequest
+	113, // 128: chess.v1.TournamentService.DisputeMatch:input_type -> chess.v1.DisputeMatchRequest
+	131, // 129: chess.v1.ContentService.ListContent:input_type -> chess.v1.ListContentRequest
+	133, // 130: chess.v1.ContentService.ListContentAdmin:input_type -> chess.v1.ListContentAdminRequest
+	138, // 131: chess.v1.ContentService.ListBadges:input_type -> chess.v1.ListBadgesRequest
+	140, // 132: chess.v1.ContentService.SaveBadge:input_type -> chess.v1.SaveBadgeRequest
+	135, // 133: chess.v1.ContentService.SaveContent:input_type -> chess.v1.SaveContentRequest
+	142, // 134: chess.v1.PuzzleAdminService.GetPuzzleStats:input_type -> chess.v1.GetPuzzleStatsRequest
+	144, // 135: chess.v1.PuzzleAdminService.UploadPuzzleImport:input_type -> chess.v1.UploadPuzzleImportRequest
+	145, // 136: chess.v1.PuzzleAdminService.GetPuzzleImport:input_type -> chess.v1.GetPuzzleImportRequest
+	149, // 137: chess.v1.PuzzleAdminService.ListPuzzleImports:input_type -> chess.v1.ListPuzzleImportsRequest
+	151, // 138: chess.v1.PuzzleAdminService.CancelPuzzleImport:input_type -> chess.v1.CancelPuzzleImportRequest
+	126, // 139: chess.v1.OpeningService.ListOpenings:input_type -> chess.v1.ListOpeningsRequest
+	128, // 140: chess.v1.OpeningService.ReviewOpening:input_type -> chess.v1.ReviewOpeningRequest
+	120, // 141: chess.v1.OpeningService.GetRepertoire:input_type -> chess.v1.GetRepertoireRequest
+	123, // 142: chess.v1.OpeningService.SetRepertoireLine:input_type -> chess.v1.SetRepertoireLineRequest
+	124, // 143: chess.v1.OpeningService.SetMoveNote:input_type -> chess.v1.SetMoveNoteRequest
+	5,   // 144: chess.v1.ProfileService.GetProfiles:output_type -> chess.v1.GetProfilesResponse
+	7,   // 145: chess.v1.ProfileService.SetParentPin:output_type -> chess.v1.SetParentPinResponse
+	9,   // 146: chess.v1.ProfileService.CreateProfile:output_type -> chess.v1.CreateProfileResponse
+	11,  // 147: chess.v1.ProfileService.DeleteProfile:output_type -> chess.v1.DeleteProfileResponse
+	13,  // 148: chess.v1.ProfileService.SwitchProfile:output_type -> chess.v1.SwitchProfileResponse
+	21,  // 149: chess.v1.ProfileService.InviteGuardian:output_type -> chess.v1.InviteGuardianResponse
+	23,  // 150: chess.v1.ProfileService.ListProfileInvites:output_type -> chess.v1.ListProfileInvitesResponse
+	25,  // 151: chess.v1.ProfileService.RespondProfileInvite:output_type -> chess.v1.RespondProfileInviteResponse
+	27,  // 152: chess.v1.ProfileService.CancelProfileInvite:output_type -> chess.v1.CancelProfileInviteResponse
+	29,  // 153: chess.v1.ProfileService.RemoveGuardian:output_type -> chess.v1.RemoveGuardianResponse
+	31,  // 154: chess.v1.ProfileService.RenameProfile:output_type -> chess.v1.RenameProfileResponse
+	15,  // 155: chess.v1.ProfileService.CreateGraduationCode:output_type -> chess.v1.CreateGraduationCodeResponse
+	17,  // 156: chess.v1.ProfileService.RedeemGraduationCode:output_type -> chess.v1.RedeemGraduationCodeResponse
+	19,  // 157: chess.v1.ProfileService.CreateTransferCode:output_type -> chess.v1.CreateTransferCodeResponse
+	33,  // 158: chess.v1.ProfileService.RedeemTransferCode:output_type -> chess.v1.RedeemTransferCodeResponse
+	35,  // 159: chess.v1.SocialService.ListPublicGames:output_type -> chess.v1.ListPublicGamesResponse
+	37,  // 160: chess.v1.SocialService.ListWorkspaceGames:output_type -> chess.v1.ListWorkspaceGamesResponse
+	40,  // 161: chess.v1.SocialService.GetWorkspaceLeaderboard:output_type -> chess.v1.GetWorkspaceLeaderboardResponse
+	155, // 162: chess.v1.SocialService.GetSettings:output_type -> chess.v1.GetSettingsResponse
+	157, // 163: chess.v1.SocialService.UpdateSettings:output_type -> chess.v1.UpdateSettingsResponse
+	42,  // 164: chess.v1.SocialService.GetQueueCooldown:output_type -> chess.v1.GetQueueCooldownResponse
+	45,  // 165: chess.v1.SocialService.SendMessage:output_type -> chess.v1.SendMessageResponse
+	47,  // 166: chess.v1.SocialService.ListMessages:output_type -> chess.v1.ListMessagesResponse
+	49,  // 167: chess.v1.SocialService.SetMute:output_type -> chess.v1.SetMuteResponse
+	51,  // 168: chess.v1.SocialService.Heartbeat:output_type -> chess.v1.HeartbeatResponse
+	54,  // 169: chess.v1.SocialService.ListWorkspacePresence:output_type -> chess.v1.ListWorkspacePresenceResponse
+	57,  // 170: chess.v1.SocialService.ListFriends:output_type -> chess.v1.ListFriendsResponse
+	59,  // 171: chess.v1.SocialService.RequestFriend:output_type -> chess.v1.RequestFriendResponse
+	61,  // 172: chess.v1.SocialService.RespondFriend:output_type -> chess.v1.RespondFriendResponse
+	63,  // 173: chess.v1.SocialService.RemoveFriend:output_type -> chess.v1.RemoveFriendResponse
+	65,  // 174: chess.v1.SocialService.SetBlock:output_type -> chess.v1.SetBlockResponse
+	68,  // 175: chess.v1.SocialService.ListChallenges:output_type -> chess.v1.ListChallengesResponse
+	70,  // 176: chess.v1.SocialService.Rematch:output_type -> chess.v1.RematchResponse
+	80,  // 177: chess.v1.TournamentService.CreateTournament:output_type -> chess.v1.CreateTournamentResponse
+	82,  // 178: chess.v1.TournamentService.ListTournaments:output_type -> chess.v1.ListTournamentsResponse
+	84,  // 179: chess.v1.TournamentService.GetTournament:output_type -> chess.v1.GetTournamentResponse
+	86,  // 180: chess.v1.TournamentService.JoinTournament:output_type -> chess.v1.JoinTournamentResponse
+	88,  // 181: chess.v1.TournamentService.WithdrawTournament:output_type -> chess.v1.WithdrawTournamentResponse
+	90,  // 182: chess.v1.TournamentService.CancelTournament:output_type -> chess.v1.CancelTournamentResponse
+	94,  // 183: chess.v1.TournamentService.UpdateTournament:output_type -> chess.v1.UpdateTournamentResponse
+	96,  // 184: chess.v1.TournamentService.TransitionTournament:output_type -> chess.v1.TransitionTournamentResponse
+	98,  // 185: chess.v1.TournamentService.ListParticipants:output_type -> chess.v1.ListParticipantsResponse
+	100, // 186: chess.v1.TournamentService.ReviewRegistration:output_type -> chess.v1.ReviewRegistrationResponse
+	102, // 187: chess.v1.TournamentService.InviteToTournament:output_type -> chess.v1.InviteToTournamentResponse
+	104, // 188: chess.v1.TournamentService.DisqualifyPlayer:output_type -> chess.v1.DisqualifyPlayerResponse
+	106, // 189: chess.v1.TournamentService.SetSeeds:output_type -> chess.v1.SetSeedsResponse
+	108, // 190: chess.v1.TournamentService.SetOrganizer:output_type -> chess.v1.SetOrganizerResponse
+	110, // 191: chess.v1.TournamentService.RemoveOrganizer:output_type -> chess.v1.RemoveOrganizerResponse
+	112, // 192: chess.v1.TournamentService.SetMatchResult:output_type -> chess.v1.SetMatchResultResponse
+	114, // 193: chess.v1.TournamentService.DisputeMatch:output_type -> chess.v1.DisputeMatchResponse
+	132, // 194: chess.v1.ContentService.ListContent:output_type -> chess.v1.ListContentResponse
+	134, // 195: chess.v1.ContentService.ListContentAdmin:output_type -> chess.v1.ListContentAdminResponse
+	139, // 196: chess.v1.ContentService.ListBadges:output_type -> chess.v1.ListBadgesResponse
+	141, // 197: chess.v1.ContentService.SaveBadge:output_type -> chess.v1.SaveBadgeResponse
+	136, // 198: chess.v1.ContentService.SaveContent:output_type -> chess.v1.SaveContentResponse
+	143, // 199: chess.v1.PuzzleAdminService.GetPuzzleStats:output_type -> chess.v1.GetPuzzleStatsResponse
+	147, // 200: chess.v1.PuzzleAdminService.UploadPuzzleImport:output_type -> chess.v1.UploadPuzzleImportResponse
+	146, // 201: chess.v1.PuzzleAdminService.GetPuzzleImport:output_type -> chess.v1.GetPuzzleImportResponse
+	150, // 202: chess.v1.PuzzleAdminService.ListPuzzleImports:output_type -> chess.v1.ListPuzzleImportsResponse
+	148, // 203: chess.v1.PuzzleAdminService.CancelPuzzleImport:output_type -> chess.v1.CancelPuzzleImportResponse
+	127, // 204: chess.v1.OpeningService.ListOpenings:output_type -> chess.v1.ListOpeningsResponse
+	129, // 205: chess.v1.OpeningService.ReviewOpening:output_type -> chess.v1.ReviewOpeningResponse
+	121, // 206: chess.v1.OpeningService.GetRepertoire:output_type -> chess.v1.GetRepertoireResponse
+	122, // 207: chess.v1.OpeningService.SetRepertoireLine:output_type -> chess.v1.SetRepertoireLineResponse
+	125, // 208: chess.v1.OpeningService.SetMoveNote:output_type -> chess.v1.SetMoveNoteResponse
+	144, // [144:209] is the sub-list for method output_type
+	79,  // [79:144] is the sub-list for method input_type
+	79,  // [79:79] is the sub-list for extension type_name
+	79,  // [79:79] is the sub-list for extension extendee
+	0,   // [0:79] is the sub-list for field type_name
 }
 
 func init() { file_chess_v1_community_proto_init() }
@@ -10074,7 +10538,7 @@ func file_chess_v1_community_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_chess_v1_community_proto_rawDesc), len(file_chess_v1_community_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   156,
+			NumMessages:   162,
 			NumExtensions: 0,
 			NumServices:   6,
 		},
