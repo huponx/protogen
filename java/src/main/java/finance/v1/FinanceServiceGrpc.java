@@ -3032,6 +3032,502 @@ public final class FinanceServiceGrpc {
     return getUpdateSettingsMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.SetInterestTermsRequest,
+      finance.v1.Finance.SetInterestTermsResponse> getSetInterestTermsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetInterestTerms",
+      requestType = finance.v1.Finance.SetInterestTermsRequest.class,
+      responseType = finance.v1.Finance.SetInterestTermsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.SetInterestTermsRequest,
+      finance.v1.Finance.SetInterestTermsResponse> getSetInterestTermsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.SetInterestTermsRequest, finance.v1.Finance.SetInterestTermsResponse> getSetInterestTermsMethod;
+    if ((getSetInterestTermsMethod = FinanceServiceGrpc.getSetInterestTermsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getSetInterestTermsMethod = FinanceServiceGrpc.getSetInterestTermsMethod) == null) {
+          FinanceServiceGrpc.getSetInterestTermsMethod = getSetInterestTermsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.SetInterestTermsRequest, finance.v1.Finance.SetInterestTermsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetInterestTerms"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetInterestTermsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetInterestTermsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("SetInterestTerms"))
+              .build();
+        }
+      }
+    }
+    return getSetInterestTermsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListInterestTermsRequest,
+      finance.v1.Finance.ListInterestTermsResponse> getListInterestTermsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListInterestTerms",
+      requestType = finance.v1.Finance.ListInterestTermsRequest.class,
+      responseType = finance.v1.Finance.ListInterestTermsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListInterestTermsRequest,
+      finance.v1.Finance.ListInterestTermsResponse> getListInterestTermsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListInterestTermsRequest, finance.v1.Finance.ListInterestTermsResponse> getListInterestTermsMethod;
+    if ((getListInterestTermsMethod = FinanceServiceGrpc.getListInterestTermsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListInterestTermsMethod = FinanceServiceGrpc.getListInterestTermsMethod) == null) {
+          FinanceServiceGrpc.getListInterestTermsMethod = getListInterestTermsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListInterestTermsRequest, finance.v1.Finance.ListInterestTermsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListInterestTerms"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListInterestTermsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListInterestTermsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListInterestTerms"))
+              .build();
+        }
+      }
+    }
+    return getListInterestTermsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CancelScheduledInterestTermsRequest,
+      finance.v1.Finance.CancelScheduledInterestTermsResponse> getCancelScheduledInterestTermsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CancelScheduledInterestTerms",
+      requestType = finance.v1.Finance.CancelScheduledInterestTermsRequest.class,
+      responseType = finance.v1.Finance.CancelScheduledInterestTermsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CancelScheduledInterestTermsRequest,
+      finance.v1.Finance.CancelScheduledInterestTermsResponse> getCancelScheduledInterestTermsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CancelScheduledInterestTermsRequest, finance.v1.Finance.CancelScheduledInterestTermsResponse> getCancelScheduledInterestTermsMethod;
+    if ((getCancelScheduledInterestTermsMethod = FinanceServiceGrpc.getCancelScheduledInterestTermsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCancelScheduledInterestTermsMethod = FinanceServiceGrpc.getCancelScheduledInterestTermsMethod) == null) {
+          FinanceServiceGrpc.getCancelScheduledInterestTermsMethod = getCancelScheduledInterestTermsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CancelScheduledInterestTermsRequest, finance.v1.Finance.CancelScheduledInterestTermsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CancelScheduledInterestTerms"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CancelScheduledInterestTermsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CancelScheduledInterestTermsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CancelScheduledInterestTerms"))
+              .build();
+        }
+      }
+    }
+    return getCancelScheduledInterestTermsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.RecordInterestPaymentRequest,
+      finance.v1.Finance.RecordInterestPaymentResponse> getRecordInterestPaymentMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RecordInterestPayment",
+      requestType = finance.v1.Finance.RecordInterestPaymentRequest.class,
+      responseType = finance.v1.Finance.RecordInterestPaymentResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.RecordInterestPaymentRequest,
+      finance.v1.Finance.RecordInterestPaymentResponse> getRecordInterestPaymentMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.RecordInterestPaymentRequest, finance.v1.Finance.RecordInterestPaymentResponse> getRecordInterestPaymentMethod;
+    if ((getRecordInterestPaymentMethod = FinanceServiceGrpc.getRecordInterestPaymentMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getRecordInterestPaymentMethod = FinanceServiceGrpc.getRecordInterestPaymentMethod) == null) {
+          FinanceServiceGrpc.getRecordInterestPaymentMethod = getRecordInterestPaymentMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.RecordInterestPaymentRequest, finance.v1.Finance.RecordInterestPaymentResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RecordInterestPayment"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RecordInterestPaymentRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.RecordInterestPaymentResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("RecordInterestPayment"))
+              .build();
+        }
+      }
+    }
+    return getRecordInterestPaymentMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetInterestProjectionRequest,
+      finance.v1.Finance.GetInterestProjectionResponse> getGetInterestProjectionMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetInterestProjection",
+      requestType = finance.v1.Finance.GetInterestProjectionRequest.class,
+      responseType = finance.v1.Finance.GetInterestProjectionResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetInterestProjectionRequest,
+      finance.v1.Finance.GetInterestProjectionResponse> getGetInterestProjectionMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetInterestProjectionRequest, finance.v1.Finance.GetInterestProjectionResponse> getGetInterestProjectionMethod;
+    if ((getGetInterestProjectionMethod = FinanceServiceGrpc.getGetInterestProjectionMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetInterestProjectionMethod = FinanceServiceGrpc.getGetInterestProjectionMethod) == null) {
+          FinanceServiceGrpc.getGetInterestProjectionMethod = getGetInterestProjectionMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetInterestProjectionRequest, finance.v1.Finance.GetInterestProjectionResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetInterestProjection"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetInterestProjectionRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetInterestProjectionResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetInterestProjection"))
+              .build();
+        }
+      }
+    }
+    return getGetInterestProjectionMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetInterestProjectionsRequest,
+      finance.v1.Finance.GetInterestProjectionsResponse> getGetInterestProjectionsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetInterestProjections",
+      requestType = finance.v1.Finance.GetInterestProjectionsRequest.class,
+      responseType = finance.v1.Finance.GetInterestProjectionsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetInterestProjectionsRequest,
+      finance.v1.Finance.GetInterestProjectionsResponse> getGetInterestProjectionsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetInterestProjectionsRequest, finance.v1.Finance.GetInterestProjectionsResponse> getGetInterestProjectionsMethod;
+    if ((getGetInterestProjectionsMethod = FinanceServiceGrpc.getGetInterestProjectionsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetInterestProjectionsMethod = FinanceServiceGrpc.getGetInterestProjectionsMethod) == null) {
+          FinanceServiceGrpc.getGetInterestProjectionsMethod = getGetInterestProjectionsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetInterestProjectionsRequest, finance.v1.Finance.GetInterestProjectionsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetInterestProjections"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetInterestProjectionsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetInterestProjectionsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetInterestProjections"))
+              .build();
+        }
+      }
+    }
+    return getGetInterestProjectionsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.OpenTermDepositRequest,
+      finance.v1.Finance.OpenTermDepositResponse> getOpenTermDepositMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "OpenTermDeposit",
+      requestType = finance.v1.Finance.OpenTermDepositRequest.class,
+      responseType = finance.v1.Finance.OpenTermDepositResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.OpenTermDepositRequest,
+      finance.v1.Finance.OpenTermDepositResponse> getOpenTermDepositMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.OpenTermDepositRequest, finance.v1.Finance.OpenTermDepositResponse> getOpenTermDepositMethod;
+    if ((getOpenTermDepositMethod = FinanceServiceGrpc.getOpenTermDepositMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getOpenTermDepositMethod = FinanceServiceGrpc.getOpenTermDepositMethod) == null) {
+          FinanceServiceGrpc.getOpenTermDepositMethod = getOpenTermDepositMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.OpenTermDepositRequest, finance.v1.Finance.OpenTermDepositResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "OpenTermDeposit"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.OpenTermDepositRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.OpenTermDepositResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("OpenTermDeposit"))
+              .build();
+        }
+      }
+    }
+    return getOpenTermDepositMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.GetDepositContractRequest,
+      finance.v1.Finance.GetDepositContractResponse> getGetDepositContractMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetDepositContract",
+      requestType = finance.v1.Finance.GetDepositContractRequest.class,
+      responseType = finance.v1.Finance.GetDepositContractResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.GetDepositContractRequest,
+      finance.v1.Finance.GetDepositContractResponse> getGetDepositContractMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.GetDepositContractRequest, finance.v1.Finance.GetDepositContractResponse> getGetDepositContractMethod;
+    if ((getGetDepositContractMethod = FinanceServiceGrpc.getGetDepositContractMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getGetDepositContractMethod = FinanceServiceGrpc.getGetDepositContractMethod) == null) {
+          FinanceServiceGrpc.getGetDepositContractMethod = getGetDepositContractMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.GetDepositContractRequest, finance.v1.Finance.GetDepositContractResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetDepositContract"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetDepositContractRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.GetDepositContractResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("GetDepositContract"))
+              .build();
+        }
+      }
+    }
+    return getGetDepositContractMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListDepositContractsRequest,
+      finance.v1.Finance.ListDepositContractsResponse> getListDepositContractsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListDepositContracts",
+      requestType = finance.v1.Finance.ListDepositContractsRequest.class,
+      responseType = finance.v1.Finance.ListDepositContractsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListDepositContractsRequest,
+      finance.v1.Finance.ListDepositContractsResponse> getListDepositContractsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListDepositContractsRequest, finance.v1.Finance.ListDepositContractsResponse> getListDepositContractsMethod;
+    if ((getListDepositContractsMethod = FinanceServiceGrpc.getListDepositContractsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListDepositContractsMethod = FinanceServiceGrpc.getListDepositContractsMethod) == null) {
+          FinanceServiceGrpc.getListDepositContractsMethod = getListDepositContractsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListDepositContractsRequest, finance.v1.Finance.ListDepositContractsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListDepositContracts"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListDepositContractsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListDepositContractsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListDepositContracts"))
+              .build();
+        }
+      }
+    }
+    return getListDepositContractsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CorrectDepositTermsRequest,
+      finance.v1.Finance.CorrectDepositTermsResponse> getCorrectDepositTermsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CorrectDepositTerms",
+      requestType = finance.v1.Finance.CorrectDepositTermsRequest.class,
+      responseType = finance.v1.Finance.CorrectDepositTermsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CorrectDepositTermsRequest,
+      finance.v1.Finance.CorrectDepositTermsResponse> getCorrectDepositTermsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CorrectDepositTermsRequest, finance.v1.Finance.CorrectDepositTermsResponse> getCorrectDepositTermsMethod;
+    if ((getCorrectDepositTermsMethod = FinanceServiceGrpc.getCorrectDepositTermsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCorrectDepositTermsMethod = FinanceServiceGrpc.getCorrectDepositTermsMethod) == null) {
+          FinanceServiceGrpc.getCorrectDepositTermsMethod = getCorrectDepositTermsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CorrectDepositTermsRequest, finance.v1.Finance.CorrectDepositTermsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CorrectDepositTerms"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CorrectDepositTermsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CorrectDepositTermsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CorrectDepositTerms"))
+              .build();
+        }
+      }
+    }
+    return getCorrectDepositTermsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.SetDepositAutoRenewRequest,
+      finance.v1.Finance.SetDepositAutoRenewResponse> getSetDepositAutoRenewMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetDepositAutoRenew",
+      requestType = finance.v1.Finance.SetDepositAutoRenewRequest.class,
+      responseType = finance.v1.Finance.SetDepositAutoRenewResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.SetDepositAutoRenewRequest,
+      finance.v1.Finance.SetDepositAutoRenewResponse> getSetDepositAutoRenewMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.SetDepositAutoRenewRequest, finance.v1.Finance.SetDepositAutoRenewResponse> getSetDepositAutoRenewMethod;
+    if ((getSetDepositAutoRenewMethod = FinanceServiceGrpc.getSetDepositAutoRenewMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getSetDepositAutoRenewMethod = FinanceServiceGrpc.getSetDepositAutoRenewMethod) == null) {
+          FinanceServiceGrpc.getSetDepositAutoRenewMethod = getSetDepositAutoRenewMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.SetDepositAutoRenewRequest, finance.v1.Finance.SetDepositAutoRenewResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetDepositAutoRenew"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetDepositAutoRenewRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SetDepositAutoRenewResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("SetDepositAutoRenew"))
+              .build();
+        }
+      }
+    }
+    return getSetDepositAutoRenewMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.SettleDepositMaturityRequest,
+      finance.v1.Finance.SettleDepositMaturityResponse> getSettleDepositMaturityMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SettleDepositMaturity",
+      requestType = finance.v1.Finance.SettleDepositMaturityRequest.class,
+      responseType = finance.v1.Finance.SettleDepositMaturityResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.SettleDepositMaturityRequest,
+      finance.v1.Finance.SettleDepositMaturityResponse> getSettleDepositMaturityMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.SettleDepositMaturityRequest, finance.v1.Finance.SettleDepositMaturityResponse> getSettleDepositMaturityMethod;
+    if ((getSettleDepositMaturityMethod = FinanceServiceGrpc.getSettleDepositMaturityMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getSettleDepositMaturityMethod = FinanceServiceGrpc.getSettleDepositMaturityMethod) == null) {
+          FinanceServiceGrpc.getSettleDepositMaturityMethod = getSettleDepositMaturityMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.SettleDepositMaturityRequest, finance.v1.Finance.SettleDepositMaturityResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SettleDepositMaturity"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SettleDepositMaturityRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.SettleDepositMaturityResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("SettleDepositMaturity"))
+              .build();
+        }
+      }
+    }
+    return getSettleDepositMaturityMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.EarlyWithdrawTermDepositRequest,
+      finance.v1.Finance.EarlyWithdrawTermDepositResponse> getEarlyWithdrawTermDepositMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "EarlyWithdrawTermDeposit",
+      requestType = finance.v1.Finance.EarlyWithdrawTermDepositRequest.class,
+      responseType = finance.v1.Finance.EarlyWithdrawTermDepositResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.EarlyWithdrawTermDepositRequest,
+      finance.v1.Finance.EarlyWithdrawTermDepositResponse> getEarlyWithdrawTermDepositMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.EarlyWithdrawTermDepositRequest, finance.v1.Finance.EarlyWithdrawTermDepositResponse> getEarlyWithdrawTermDepositMethod;
+    if ((getEarlyWithdrawTermDepositMethod = FinanceServiceGrpc.getEarlyWithdrawTermDepositMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getEarlyWithdrawTermDepositMethod = FinanceServiceGrpc.getEarlyWithdrawTermDepositMethod) == null) {
+          FinanceServiceGrpc.getEarlyWithdrawTermDepositMethod = getEarlyWithdrawTermDepositMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.EarlyWithdrawTermDepositRequest, finance.v1.Finance.EarlyWithdrawTermDepositResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "EarlyWithdrawTermDeposit"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.EarlyWithdrawTermDepositRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.EarlyWithdrawTermDepositResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("EarlyWithdrawTermDeposit"))
+              .build();
+        }
+      }
+    }
+    return getEarlyWithdrawTermDepositMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.CancelDepositContractRequest,
+      finance.v1.Finance.CancelDepositContractResponse> getCancelDepositContractMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CancelDepositContract",
+      requestType = finance.v1.Finance.CancelDepositContractRequest.class,
+      responseType = finance.v1.Finance.CancelDepositContractResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.CancelDepositContractRequest,
+      finance.v1.Finance.CancelDepositContractResponse> getCancelDepositContractMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.CancelDepositContractRequest, finance.v1.Finance.CancelDepositContractResponse> getCancelDepositContractMethod;
+    if ((getCancelDepositContractMethod = FinanceServiceGrpc.getCancelDepositContractMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getCancelDepositContractMethod = FinanceServiceGrpc.getCancelDepositContractMethod) == null) {
+          FinanceServiceGrpc.getCancelDepositContractMethod = getCancelDepositContractMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.CancelDepositContractRequest, finance.v1.Finance.CancelDepositContractResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CancelDepositContract"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CancelDepositContractRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.CancelDepositContractResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("CancelDepositContract"))
+              .build();
+        }
+      }
+    }
+    return getCancelDepositContractMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.ListRenewalProposalsRequest,
+      finance.v1.Finance.ListRenewalProposalsResponse> getListRenewalProposalsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListRenewalProposals",
+      requestType = finance.v1.Finance.ListRenewalProposalsRequest.class,
+      responseType = finance.v1.Finance.ListRenewalProposalsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.ListRenewalProposalsRequest,
+      finance.v1.Finance.ListRenewalProposalsResponse> getListRenewalProposalsMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.ListRenewalProposalsRequest, finance.v1.Finance.ListRenewalProposalsResponse> getListRenewalProposalsMethod;
+    if ((getListRenewalProposalsMethod = FinanceServiceGrpc.getListRenewalProposalsMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getListRenewalProposalsMethod = FinanceServiceGrpc.getListRenewalProposalsMethod) == null) {
+          FinanceServiceGrpc.getListRenewalProposalsMethod = getListRenewalProposalsMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.ListRenewalProposalsRequest, finance.v1.Finance.ListRenewalProposalsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListRenewalProposals"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListRenewalProposalsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.ListRenewalProposalsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("ListRenewalProposals"))
+              .build();
+        }
+      }
+    }
+    return getListRenewalProposalsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<finance.v1.Finance.DismissRenewalProposalRequest,
+      finance.v1.Finance.DismissRenewalProposalResponse> getDismissRenewalProposalMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DismissRenewalProposal",
+      requestType = finance.v1.Finance.DismissRenewalProposalRequest.class,
+      responseType = finance.v1.Finance.DismissRenewalProposalResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<finance.v1.Finance.DismissRenewalProposalRequest,
+      finance.v1.Finance.DismissRenewalProposalResponse> getDismissRenewalProposalMethod() {
+    io.grpc.MethodDescriptor<finance.v1.Finance.DismissRenewalProposalRequest, finance.v1.Finance.DismissRenewalProposalResponse> getDismissRenewalProposalMethod;
+    if ((getDismissRenewalProposalMethod = FinanceServiceGrpc.getDismissRenewalProposalMethod) == null) {
+      synchronized (FinanceServiceGrpc.class) {
+        if ((getDismissRenewalProposalMethod = FinanceServiceGrpc.getDismissRenewalProposalMethod) == null) {
+          FinanceServiceGrpc.getDismissRenewalProposalMethod = getDismissRenewalProposalMethod =
+              io.grpc.MethodDescriptor.<finance.v1.Finance.DismissRenewalProposalRequest, finance.v1.Finance.DismissRenewalProposalResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DismissRenewalProposal"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DismissRenewalProposalRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  finance.v1.Finance.DismissRenewalProposalResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new FinanceServiceMethodDescriptorSupplier("DismissRenewalProposal"))
+              .build();
+        }
+      }
+    }
+    return getDismissRenewalProposalMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -4070,6 +4566,171 @@ public final class FinanceServiceGrpc {
     default void updateSettings(finance.v1.Finance.UpdateSettingsRequest request,
         io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateSettingsResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateSettingsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+     * change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+     * rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void setInterestTerms(finance.v1.Finance.SetInterestTermsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetInterestTermsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetInterestTermsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listInterestTerms(finance.v1.Finance.ListInterestTermsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListInterestTermsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListInterestTermsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void cancelScheduledInterestTerms(finance.v1.Finance.CancelScheduledInterestTermsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CancelScheduledInterestTermsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCancelScheduledInterestTermsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+     * plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void recordInterestPayment(finance.v1.Finance.RecordInterestPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RecordInterestPaymentResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRecordInterestPaymentMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getInterestProjection(finance.v1.Finance.GetInterestProjectionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetInterestProjectionResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetInterestProjectionMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getInterestProjections(finance.v1.Finance.GetInterestProjectionsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetInterestProjectionsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetInterestProjectionsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+     * atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void openTermDeposit(finance.v1.Finance.OpenTermDepositRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.OpenTermDepositResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getOpenTermDepositMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void getDepositContract(finance.v1.Finance.GetDepositContractRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetDepositContractResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetDepositContractMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listDepositContracts(finance.v1.Finance.ListDepositContractsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListDepositContractsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListDepositContractsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void correctDepositTerms(finance.v1.Finance.CorrectDepositTermsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CorrectDepositTermsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCorrectDepositTermsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void setDepositAutoRenew(finance.v1.Finance.SetDepositAutoRenewRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetDepositAutoRenewResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSetDepositAutoRenewMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+     * atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void settleDepositMaturity(finance.v1.Finance.SettleDepositMaturityRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SettleDepositMaturityResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSettleDepositMaturityMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void earlyWithdrawTermDeposit(finance.v1.Finance.EarlyWithdrawTermDepositRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.EarlyWithdrawTermDepositResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getEarlyWithdrawTermDepositMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void cancelDepositContract(finance.v1.Finance.CancelDepositContractRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CancelDepositContractResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCancelDepositContractMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+     * </pre>
+     */
+    default void listRenewalProposals(finance.v1.Finance.ListRenewalProposalsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListRenewalProposalsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListRenewalProposalsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+     * </pre>
+     */
+    default void dismissRenewalProposal(finance.v1.Finance.DismissRenewalProposalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DismissRenewalProposalResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDismissRenewalProposalMethod(), responseObserver);
     }
   }
 
@@ -5198,6 +5859,187 @@ public final class FinanceServiceGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getUpdateSettingsMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     * <pre>
+     * SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+     * change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+     * rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void setInterestTerms(finance.v1.Finance.SetInterestTermsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetInterestTermsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSetInterestTermsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listInterestTerms(finance.v1.Finance.ListInterestTermsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListInterestTermsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListInterestTermsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void cancelScheduledInterestTerms(finance.v1.Finance.CancelScheduledInterestTermsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CancelScheduledInterestTermsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCancelScheduledInterestTermsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+     * plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void recordInterestPayment(finance.v1.Finance.RecordInterestPaymentRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.RecordInterestPaymentResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRecordInterestPaymentMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getInterestProjection(finance.v1.Finance.GetInterestProjectionRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetInterestProjectionResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetInterestProjectionMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getInterestProjections(finance.v1.Finance.GetInterestProjectionsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetInterestProjectionsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetInterestProjectionsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+     * atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void openTermDeposit(finance.v1.Finance.OpenTermDepositRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.OpenTermDepositResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getOpenTermDepositMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void getDepositContract(finance.v1.Finance.GetDepositContractRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.GetDepositContractResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetDepositContractMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listDepositContracts(finance.v1.Finance.ListDepositContractsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListDepositContractsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListDepositContractsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void correctDepositTerms(finance.v1.Finance.CorrectDepositTermsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CorrectDepositTermsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCorrectDepositTermsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void setDepositAutoRenew(finance.v1.Finance.SetDepositAutoRenewRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SetDepositAutoRenewResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSetDepositAutoRenewMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+     * atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void settleDepositMaturity(finance.v1.Finance.SettleDepositMaturityRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.SettleDepositMaturityResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSettleDepositMaturityMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void earlyWithdrawTermDeposit(finance.v1.Finance.EarlyWithdrawTermDepositRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.EarlyWithdrawTermDepositResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getEarlyWithdrawTermDepositMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void cancelDepositContract(finance.v1.Finance.CancelDepositContractRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.CancelDepositContractResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCancelDepositContractMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public void listRenewalProposals(finance.v1.Finance.ListRenewalProposalsRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.ListRenewalProposalsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListRenewalProposalsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public void dismissRenewalProposal(finance.v1.Finance.DismissRenewalProposalRequest request,
+        io.grpc.stub.StreamObserver<finance.v1.Finance.DismissRenewalProposalResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDismissRenewalProposalMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -6207,6 +7049,171 @@ public final class FinanceServiceGrpc {
     public finance.v1.Finance.UpdateSettingsResponse updateSettings(finance.v1.Finance.UpdateSettingsRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getUpdateSettingsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+     * change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+     * rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.SetInterestTermsResponse setInterestTerms(finance.v1.Finance.SetInterestTermsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSetInterestTermsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListInterestTermsResponse listInterestTerms(finance.v1.Finance.ListInterestTermsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListInterestTermsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CancelScheduledInterestTermsResponse cancelScheduledInterestTerms(finance.v1.Finance.CancelScheduledInterestTermsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCancelScheduledInterestTermsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+     * plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.RecordInterestPaymentResponse recordInterestPayment(finance.v1.Finance.RecordInterestPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRecordInterestPaymentMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetInterestProjectionResponse getInterestProjection(finance.v1.Finance.GetInterestProjectionRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetInterestProjectionMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetInterestProjectionsResponse getInterestProjections(finance.v1.Finance.GetInterestProjectionsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetInterestProjectionsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+     * atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.OpenTermDepositResponse openTermDeposit(finance.v1.Finance.OpenTermDepositRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getOpenTermDepositMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.GetDepositContractResponse getDepositContract(finance.v1.Finance.GetDepositContractRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetDepositContractMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListDepositContractsResponse listDepositContracts(finance.v1.Finance.ListDepositContractsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListDepositContractsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CorrectDepositTermsResponse correctDepositTerms(finance.v1.Finance.CorrectDepositTermsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCorrectDepositTermsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.SetDepositAutoRenewResponse setDepositAutoRenew(finance.v1.Finance.SetDepositAutoRenewRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSetDepositAutoRenewMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+     * atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.SettleDepositMaturityResponse settleDepositMaturity(finance.v1.Finance.SettleDepositMaturityRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSettleDepositMaturityMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.EarlyWithdrawTermDepositResponse earlyWithdrawTermDeposit(finance.v1.Finance.EarlyWithdrawTermDepositRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getEarlyWithdrawTermDepositMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.CancelDepositContractResponse cancelDepositContract(finance.v1.Finance.CancelDepositContractRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCancelDepositContractMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public finance.v1.Finance.ListRenewalProposalsResponse listRenewalProposals(finance.v1.Finance.ListRenewalProposalsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListRenewalProposalsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public finance.v1.Finance.DismissRenewalProposalResponse dismissRenewalProposal(finance.v1.Finance.DismissRenewalProposalRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDismissRenewalProposalMethod(), getCallOptions(), request);
     }
   }
 
@@ -7300,6 +8307,187 @@ public final class FinanceServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getUpdateSettingsMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+     * change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+     * rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.SetInterestTermsResponse> setInterestTerms(
+        finance.v1.Finance.SetInterestTermsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSetInterestTermsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListInterestTermsResponse> listInterestTerms(
+        finance.v1.Finance.ListInterestTermsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListInterestTermsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CancelScheduledInterestTermsResponse> cancelScheduledInterestTerms(
+        finance.v1.Finance.CancelScheduledInterestTermsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCancelScheduledInterestTermsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+     * plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.RecordInterestPaymentResponse> recordInterestPayment(
+        finance.v1.Finance.RecordInterestPaymentRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRecordInterestPaymentMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetInterestProjectionResponse> getInterestProjection(
+        finance.v1.Finance.GetInterestProjectionRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetInterestProjectionMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetInterestProjectionsResponse> getInterestProjections(
+        finance.v1.Finance.GetInterestProjectionsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetInterestProjectionsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+     * atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.OpenTermDepositResponse> openTermDeposit(
+        finance.v1.Finance.OpenTermDepositRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getOpenTermDepositMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.GetDepositContractResponse> getDepositContract(
+        finance.v1.Finance.GetDepositContractRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetDepositContractMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListDepositContractsResponse> listDepositContracts(
+        finance.v1.Finance.ListDepositContractsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListDepositContractsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CorrectDepositTermsResponse> correctDepositTerms(
+        finance.v1.Finance.CorrectDepositTermsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCorrectDepositTermsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.SetDepositAutoRenewResponse> setDepositAutoRenew(
+        finance.v1.Finance.SetDepositAutoRenewRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSetDepositAutoRenewMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+     * atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.SettleDepositMaturityResponse> settleDepositMaturity(
+        finance.v1.Finance.SettleDepositMaturityRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSettleDepositMaturityMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.EarlyWithdrawTermDepositResponse> earlyWithdrawTermDeposit(
+        finance.v1.Finance.EarlyWithdrawTermDepositRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getEarlyWithdrawTermDepositMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.CancelDepositContractResponse> cancelDepositContract(
+        finance.v1.Finance.CancelDepositContractRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCancelDepositContractMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.ListRenewalProposalsResponse> listRenewalProposals(
+        finance.v1.Finance.ListRenewalProposalsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListRenewalProposalsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<finance.v1.Finance.DismissRenewalProposalResponse> dismissRenewalProposal(
+        finance.v1.Finance.DismissRenewalProposalRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDismissRenewalProposalMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_LIST_ACCOUNTS = 0;
@@ -7399,6 +8587,22 @@ public final class FinanceServiceGrpc {
   private static final int METHODID_SETTLE_INSTALLMENT_PLAN = 94;
   private static final int METHODID_UNDO_INSTALLMENT_SETTLEMENT = 95;
   private static final int METHODID_UPDATE_SETTINGS = 96;
+  private static final int METHODID_SET_INTEREST_TERMS = 97;
+  private static final int METHODID_LIST_INTEREST_TERMS = 98;
+  private static final int METHODID_CANCEL_SCHEDULED_INTEREST_TERMS = 99;
+  private static final int METHODID_RECORD_INTEREST_PAYMENT = 100;
+  private static final int METHODID_GET_INTEREST_PROJECTION = 101;
+  private static final int METHODID_GET_INTEREST_PROJECTIONS = 102;
+  private static final int METHODID_OPEN_TERM_DEPOSIT = 103;
+  private static final int METHODID_GET_DEPOSIT_CONTRACT = 104;
+  private static final int METHODID_LIST_DEPOSIT_CONTRACTS = 105;
+  private static final int METHODID_CORRECT_DEPOSIT_TERMS = 106;
+  private static final int METHODID_SET_DEPOSIT_AUTO_RENEW = 107;
+  private static final int METHODID_SETTLE_DEPOSIT_MATURITY = 108;
+  private static final int METHODID_EARLY_WITHDRAW_TERM_DEPOSIT = 109;
+  private static final int METHODID_CANCEL_DEPOSIT_CONTRACT = 110;
+  private static final int METHODID_LIST_RENEWAL_PROPOSALS = 111;
+  private static final int METHODID_DISMISS_RENEWAL_PROPOSAL = 112;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -7804,6 +9008,70 @@ public final class FinanceServiceGrpc {
         case METHODID_UPDATE_SETTINGS:
           serviceImpl.updateSettings((finance.v1.Finance.UpdateSettingsRequest) request,
               (io.grpc.stub.StreamObserver<finance.v1.Finance.UpdateSettingsResponse>) responseObserver);
+          break;
+        case METHODID_SET_INTEREST_TERMS:
+          serviceImpl.setInterestTerms((finance.v1.Finance.SetInterestTermsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.SetInterestTermsResponse>) responseObserver);
+          break;
+        case METHODID_LIST_INTEREST_TERMS:
+          serviceImpl.listInterestTerms((finance.v1.Finance.ListInterestTermsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListInterestTermsResponse>) responseObserver);
+          break;
+        case METHODID_CANCEL_SCHEDULED_INTEREST_TERMS:
+          serviceImpl.cancelScheduledInterestTerms((finance.v1.Finance.CancelScheduledInterestTermsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CancelScheduledInterestTermsResponse>) responseObserver);
+          break;
+        case METHODID_RECORD_INTEREST_PAYMENT:
+          serviceImpl.recordInterestPayment((finance.v1.Finance.RecordInterestPaymentRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.RecordInterestPaymentResponse>) responseObserver);
+          break;
+        case METHODID_GET_INTEREST_PROJECTION:
+          serviceImpl.getInterestProjection((finance.v1.Finance.GetInterestProjectionRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetInterestProjectionResponse>) responseObserver);
+          break;
+        case METHODID_GET_INTEREST_PROJECTIONS:
+          serviceImpl.getInterestProjections((finance.v1.Finance.GetInterestProjectionsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetInterestProjectionsResponse>) responseObserver);
+          break;
+        case METHODID_OPEN_TERM_DEPOSIT:
+          serviceImpl.openTermDeposit((finance.v1.Finance.OpenTermDepositRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.OpenTermDepositResponse>) responseObserver);
+          break;
+        case METHODID_GET_DEPOSIT_CONTRACT:
+          serviceImpl.getDepositContract((finance.v1.Finance.GetDepositContractRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.GetDepositContractResponse>) responseObserver);
+          break;
+        case METHODID_LIST_DEPOSIT_CONTRACTS:
+          serviceImpl.listDepositContracts((finance.v1.Finance.ListDepositContractsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListDepositContractsResponse>) responseObserver);
+          break;
+        case METHODID_CORRECT_DEPOSIT_TERMS:
+          serviceImpl.correctDepositTerms((finance.v1.Finance.CorrectDepositTermsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CorrectDepositTermsResponse>) responseObserver);
+          break;
+        case METHODID_SET_DEPOSIT_AUTO_RENEW:
+          serviceImpl.setDepositAutoRenew((finance.v1.Finance.SetDepositAutoRenewRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.SetDepositAutoRenewResponse>) responseObserver);
+          break;
+        case METHODID_SETTLE_DEPOSIT_MATURITY:
+          serviceImpl.settleDepositMaturity((finance.v1.Finance.SettleDepositMaturityRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.SettleDepositMaturityResponse>) responseObserver);
+          break;
+        case METHODID_EARLY_WITHDRAW_TERM_DEPOSIT:
+          serviceImpl.earlyWithdrawTermDeposit((finance.v1.Finance.EarlyWithdrawTermDepositRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.EarlyWithdrawTermDepositResponse>) responseObserver);
+          break;
+        case METHODID_CANCEL_DEPOSIT_CONTRACT:
+          serviceImpl.cancelDepositContract((finance.v1.Finance.CancelDepositContractRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.CancelDepositContractResponse>) responseObserver);
+          break;
+        case METHODID_LIST_RENEWAL_PROPOSALS:
+          serviceImpl.listRenewalProposals((finance.v1.Finance.ListRenewalProposalsRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.ListRenewalProposalsResponse>) responseObserver);
+          break;
+        case METHODID_DISMISS_RENEWAL_PROPOSAL:
+          serviceImpl.dismissRenewalProposal((finance.v1.Finance.DismissRenewalProposalRequest) request,
+              (io.grpc.stub.StreamObserver<finance.v1.Finance.DismissRenewalProposalResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -8502,6 +9770,118 @@ public final class FinanceServiceGrpc {
               finance.v1.Finance.UpdateSettingsRequest,
               finance.v1.Finance.UpdateSettingsResponse>(
                 service, METHODID_UPDATE_SETTINGS)))
+        .addMethod(
+          getSetInterestTermsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.SetInterestTermsRequest,
+              finance.v1.Finance.SetInterestTermsResponse>(
+                service, METHODID_SET_INTEREST_TERMS)))
+        .addMethod(
+          getListInterestTermsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListInterestTermsRequest,
+              finance.v1.Finance.ListInterestTermsResponse>(
+                service, METHODID_LIST_INTEREST_TERMS)))
+        .addMethod(
+          getCancelScheduledInterestTermsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CancelScheduledInterestTermsRequest,
+              finance.v1.Finance.CancelScheduledInterestTermsResponse>(
+                service, METHODID_CANCEL_SCHEDULED_INTEREST_TERMS)))
+        .addMethod(
+          getRecordInterestPaymentMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.RecordInterestPaymentRequest,
+              finance.v1.Finance.RecordInterestPaymentResponse>(
+                service, METHODID_RECORD_INTEREST_PAYMENT)))
+        .addMethod(
+          getGetInterestProjectionMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetInterestProjectionRequest,
+              finance.v1.Finance.GetInterestProjectionResponse>(
+                service, METHODID_GET_INTEREST_PROJECTION)))
+        .addMethod(
+          getGetInterestProjectionsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetInterestProjectionsRequest,
+              finance.v1.Finance.GetInterestProjectionsResponse>(
+                service, METHODID_GET_INTEREST_PROJECTIONS)))
+        .addMethod(
+          getOpenTermDepositMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.OpenTermDepositRequest,
+              finance.v1.Finance.OpenTermDepositResponse>(
+                service, METHODID_OPEN_TERM_DEPOSIT)))
+        .addMethod(
+          getGetDepositContractMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.GetDepositContractRequest,
+              finance.v1.Finance.GetDepositContractResponse>(
+                service, METHODID_GET_DEPOSIT_CONTRACT)))
+        .addMethod(
+          getListDepositContractsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListDepositContractsRequest,
+              finance.v1.Finance.ListDepositContractsResponse>(
+                service, METHODID_LIST_DEPOSIT_CONTRACTS)))
+        .addMethod(
+          getCorrectDepositTermsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CorrectDepositTermsRequest,
+              finance.v1.Finance.CorrectDepositTermsResponse>(
+                service, METHODID_CORRECT_DEPOSIT_TERMS)))
+        .addMethod(
+          getSetDepositAutoRenewMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.SetDepositAutoRenewRequest,
+              finance.v1.Finance.SetDepositAutoRenewResponse>(
+                service, METHODID_SET_DEPOSIT_AUTO_RENEW)))
+        .addMethod(
+          getSettleDepositMaturityMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.SettleDepositMaturityRequest,
+              finance.v1.Finance.SettleDepositMaturityResponse>(
+                service, METHODID_SETTLE_DEPOSIT_MATURITY)))
+        .addMethod(
+          getEarlyWithdrawTermDepositMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.EarlyWithdrawTermDepositRequest,
+              finance.v1.Finance.EarlyWithdrawTermDepositResponse>(
+                service, METHODID_EARLY_WITHDRAW_TERM_DEPOSIT)))
+        .addMethod(
+          getCancelDepositContractMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.CancelDepositContractRequest,
+              finance.v1.Finance.CancelDepositContractResponse>(
+                service, METHODID_CANCEL_DEPOSIT_CONTRACT)))
+        .addMethod(
+          getListRenewalProposalsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.ListRenewalProposalsRequest,
+              finance.v1.Finance.ListRenewalProposalsResponse>(
+                service, METHODID_LIST_RENEWAL_PROPOSALS)))
+        .addMethod(
+          getDismissRenewalProposalMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              finance.v1.Finance.DismissRenewalProposalRequest,
+              finance.v1.Finance.DismissRenewalProposalResponse>(
+                service, METHODID_DISMISS_RENEWAL_PROPOSAL)))
         .build();
   }
 
@@ -8647,6 +10027,22 @@ public final class FinanceServiceGrpc {
               .addMethod(getSettleInstallmentPlanMethod())
               .addMethod(getUndoInstallmentSettlementMethod())
               .addMethod(getUpdateSettingsMethod())
+              .addMethod(getSetInterestTermsMethod())
+              .addMethod(getListInterestTermsMethod())
+              .addMethod(getCancelScheduledInterestTermsMethod())
+              .addMethod(getRecordInterestPaymentMethod())
+              .addMethod(getGetInterestProjectionMethod())
+              .addMethod(getGetInterestProjectionsMethod())
+              .addMethod(getOpenTermDepositMethod())
+              .addMethod(getGetDepositContractMethod())
+              .addMethod(getListDepositContractsMethod())
+              .addMethod(getCorrectDepositTermsMethod())
+              .addMethod(getSetDepositAutoRenewMethod())
+              .addMethod(getSettleDepositMaturityMethod())
+              .addMethod(getEarlyWithdrawTermDepositMethod())
+              .addMethod(getCancelDepositContractMethod())
+              .addMethod(getListRenewalProposalsMethod())
+              .addMethod(getDismissRenewalProposalMethod())
               .build();
         }
       }

@@ -116,6 +116,22 @@ const (
 	FinanceService_SettleInstallmentPlan_FullMethodName        = "/finance.v1.FinanceService/SettleInstallmentPlan"
 	FinanceService_UndoInstallmentSettlement_FullMethodName    = "/finance.v1.FinanceService/UndoInstallmentSettlement"
 	FinanceService_UpdateSettings_FullMethodName               = "/finance.v1.FinanceService/UpdateSettings"
+	FinanceService_SetInterestTerms_FullMethodName             = "/finance.v1.FinanceService/SetInterestTerms"
+	FinanceService_ListInterestTerms_FullMethodName            = "/finance.v1.FinanceService/ListInterestTerms"
+	FinanceService_CancelScheduledInterestTerms_FullMethodName = "/finance.v1.FinanceService/CancelScheduledInterestTerms"
+	FinanceService_RecordInterestPayment_FullMethodName        = "/finance.v1.FinanceService/RecordInterestPayment"
+	FinanceService_GetInterestProjection_FullMethodName        = "/finance.v1.FinanceService/GetInterestProjection"
+	FinanceService_GetInterestProjections_FullMethodName       = "/finance.v1.FinanceService/GetInterestProjections"
+	FinanceService_OpenTermDeposit_FullMethodName              = "/finance.v1.FinanceService/OpenTermDeposit"
+	FinanceService_GetDepositContract_FullMethodName           = "/finance.v1.FinanceService/GetDepositContract"
+	FinanceService_ListDepositContracts_FullMethodName         = "/finance.v1.FinanceService/ListDepositContracts"
+	FinanceService_CorrectDepositTerms_FullMethodName          = "/finance.v1.FinanceService/CorrectDepositTerms"
+	FinanceService_SetDepositAutoRenew_FullMethodName          = "/finance.v1.FinanceService/SetDepositAutoRenew"
+	FinanceService_SettleDepositMaturity_FullMethodName        = "/finance.v1.FinanceService/SettleDepositMaturity"
+	FinanceService_EarlyWithdrawTermDeposit_FullMethodName     = "/finance.v1.FinanceService/EarlyWithdrawTermDeposit"
+	FinanceService_CancelDepositContract_FullMethodName        = "/finance.v1.FinanceService/CancelDepositContract"
+	FinanceService_ListRenewalProposals_FullMethodName         = "/finance.v1.FinanceService/ListRenewalProposals"
+	FinanceService_DismissRenewalProposal_FullMethodName       = "/finance.v1.FinanceService/DismissRenewalProposal"
 )
 
 // FinanceServiceClient is the client API for FinanceService service.
@@ -338,6 +354,43 @@ type FinanceServiceClient interface {
 	UndoInstallmentSettlement(ctx context.Context, in *UndoInstallmentSettlementRequest, opts ...grpc.CallOption) (*UndoInstallmentSettlementResponse, error)
 	// UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
 	UpdateSettings(ctx context.Context, in *UpdateSettingsRequest, opts ...grpc.CallOption) (*UpdateSettingsResponse, error)
+	// SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+	// change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+	// rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+	SetInterestTerms(ctx context.Context, in *SetInterestTermsRequest, opts ...grpc.CallOption) (*SetInterestTermsResponse, error)
+	// ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+	ListInterestTerms(ctx context.Context, in *ListInterestTermsRequest, opts ...grpc.CallOption) (*ListInterestTermsResponse, error)
+	// CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+	CancelScheduledInterestTerms(ctx context.Context, in *CancelScheduledInterestTermsRequest, opts ...grpc.CallOption) (*CancelScheduledInterestTermsResponse, error)
+	// RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+	// plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+	RecordInterestPayment(ctx context.Context, in *RecordInterestPaymentRequest, opts ...grpc.CallOption) (*RecordInterestPaymentResponse, error)
+	// GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+	GetInterestProjection(ctx context.Context, in *GetInterestProjectionRequest, opts ...grpc.CallOption) (*GetInterestProjectionResponse, error)
+	// GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+	GetInterestProjections(ctx context.Context, in *GetInterestProjectionsRequest, opts ...grpc.CallOption) (*GetInterestProjectionsResponse, error)
+	// OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+	// atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+	OpenTermDeposit(ctx context.Context, in *OpenTermDepositRequest, opts ...grpc.CallOption) (*OpenTermDepositResponse, error)
+	// GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+	GetDepositContract(ctx context.Context, in *GetDepositContractRequest, opts ...grpc.CallOption) (*GetDepositContractResponse, error)
+	// ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+	ListDepositContracts(ctx context.Context, in *ListDepositContractsRequest, opts ...grpc.CallOption) (*ListDepositContractsResponse, error)
+	// CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+	CorrectDepositTerms(ctx context.Context, in *CorrectDepositTermsRequest, opts ...grpc.CallOption) (*CorrectDepositTermsResponse, error)
+	// SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+	SetDepositAutoRenew(ctx context.Context, in *SetDepositAutoRenewRequest, opts ...grpc.CallOption) (*SetDepositAutoRenewResponse, error)
+	// SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+	// atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+	SettleDepositMaturity(ctx context.Context, in *SettleDepositMaturityRequest, opts ...grpc.CallOption) (*SettleDepositMaturityResponse, error)
+	// EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+	EarlyWithdrawTermDeposit(ctx context.Context, in *EarlyWithdrawTermDepositRequest, opts ...grpc.CallOption) (*EarlyWithdrawTermDepositResponse, error)
+	// CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+	CancelDepositContract(ctx context.Context, in *CancelDepositContractRequest, opts ...grpc.CallOption) (*CancelDepositContractResponse, error)
+	// ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+	ListRenewalProposals(ctx context.Context, in *ListRenewalProposalsRequest, opts ...grpc.CallOption) (*ListRenewalProposalsResponse, error)
+	// DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+	DismissRenewalProposal(ctx context.Context, in *DismissRenewalProposalRequest, opts ...grpc.CallOption) (*DismissRenewalProposalResponse, error)
 }
 
 type financeServiceClient struct {
@@ -1327,6 +1380,166 @@ func (c *financeServiceClient) UpdateSettings(ctx context.Context, in *UpdateSet
 	return out, nil
 }
 
+func (c *financeServiceClient) SetInterestTerms(ctx context.Context, in *SetInterestTermsRequest, opts ...grpc.CallOption) (*SetInterestTermsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetInterestTermsResponse)
+	err := c.cc.Invoke(ctx, FinanceService_SetInterestTerms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) ListInterestTerms(ctx context.Context, in *ListInterestTermsRequest, opts ...grpc.CallOption) (*ListInterestTermsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListInterestTermsResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ListInterestTerms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) CancelScheduledInterestTerms(ctx context.Context, in *CancelScheduledInterestTermsRequest, opts ...grpc.CallOption) (*CancelScheduledInterestTermsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelScheduledInterestTermsResponse)
+	err := c.cc.Invoke(ctx, FinanceService_CancelScheduledInterestTerms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) RecordInterestPayment(ctx context.Context, in *RecordInterestPaymentRequest, opts ...grpc.CallOption) (*RecordInterestPaymentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordInterestPaymentResponse)
+	err := c.cc.Invoke(ctx, FinanceService_RecordInterestPayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) GetInterestProjection(ctx context.Context, in *GetInterestProjectionRequest, opts ...grpc.CallOption) (*GetInterestProjectionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInterestProjectionResponse)
+	err := c.cc.Invoke(ctx, FinanceService_GetInterestProjection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) GetInterestProjections(ctx context.Context, in *GetInterestProjectionsRequest, opts ...grpc.CallOption) (*GetInterestProjectionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInterestProjectionsResponse)
+	err := c.cc.Invoke(ctx, FinanceService_GetInterestProjections_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) OpenTermDeposit(ctx context.Context, in *OpenTermDepositRequest, opts ...grpc.CallOption) (*OpenTermDepositResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpenTermDepositResponse)
+	err := c.cc.Invoke(ctx, FinanceService_OpenTermDeposit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) GetDepositContract(ctx context.Context, in *GetDepositContractRequest, opts ...grpc.CallOption) (*GetDepositContractResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDepositContractResponse)
+	err := c.cc.Invoke(ctx, FinanceService_GetDepositContract_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) ListDepositContracts(ctx context.Context, in *ListDepositContractsRequest, opts ...grpc.CallOption) (*ListDepositContractsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDepositContractsResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ListDepositContracts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) CorrectDepositTerms(ctx context.Context, in *CorrectDepositTermsRequest, opts ...grpc.CallOption) (*CorrectDepositTermsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CorrectDepositTermsResponse)
+	err := c.cc.Invoke(ctx, FinanceService_CorrectDepositTerms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) SetDepositAutoRenew(ctx context.Context, in *SetDepositAutoRenewRequest, opts ...grpc.CallOption) (*SetDepositAutoRenewResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetDepositAutoRenewResponse)
+	err := c.cc.Invoke(ctx, FinanceService_SetDepositAutoRenew_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) SettleDepositMaturity(ctx context.Context, in *SettleDepositMaturityRequest, opts ...grpc.CallOption) (*SettleDepositMaturityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SettleDepositMaturityResponse)
+	err := c.cc.Invoke(ctx, FinanceService_SettleDepositMaturity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) EarlyWithdrawTermDeposit(ctx context.Context, in *EarlyWithdrawTermDepositRequest, opts ...grpc.CallOption) (*EarlyWithdrawTermDepositResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EarlyWithdrawTermDepositResponse)
+	err := c.cc.Invoke(ctx, FinanceService_EarlyWithdrawTermDeposit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) CancelDepositContract(ctx context.Context, in *CancelDepositContractRequest, opts ...grpc.CallOption) (*CancelDepositContractResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelDepositContractResponse)
+	err := c.cc.Invoke(ctx, FinanceService_CancelDepositContract_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) ListRenewalProposals(ctx context.Context, in *ListRenewalProposalsRequest, opts ...grpc.CallOption) (*ListRenewalProposalsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRenewalProposalsResponse)
+	err := c.cc.Invoke(ctx, FinanceService_ListRenewalProposals_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *financeServiceClient) DismissRenewalProposal(ctx context.Context, in *DismissRenewalProposalRequest, opts ...grpc.CallOption) (*DismissRenewalProposalResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DismissRenewalProposalResponse)
+	err := c.cc.Invoke(ctx, FinanceService_DismissRenewalProposal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FinanceServiceServer is the server API for FinanceService service.
 // All implementations must embed UnimplementedFinanceServiceServer
 // for forward compatibility.
@@ -1547,6 +1760,43 @@ type FinanceServiceServer interface {
 	UndoInstallmentSettlement(context.Context, *UndoInstallmentSettlementRequest) (*UndoInstallmentSettlementResponse, error)
 	// UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
 	UpdateSettings(context.Context, *UpdateSettingsRequest) (*UpdateSettingsResponse, error)
+	// SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+	// change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+	// rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+	SetInterestTerms(context.Context, *SetInterestTermsRequest) (*SetInterestTermsResponse, error)
+	// ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+	ListInterestTerms(context.Context, *ListInterestTermsRequest) (*ListInterestTermsResponse, error)
+	// CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+	CancelScheduledInterestTerms(context.Context, *CancelScheduledInterestTermsRequest) (*CancelScheduledInterestTermsResponse, error)
+	// RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+	// plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+	RecordInterestPayment(context.Context, *RecordInterestPaymentRequest) (*RecordInterestPaymentResponse, error)
+	// GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+	GetInterestProjection(context.Context, *GetInterestProjectionRequest) (*GetInterestProjectionResponse, error)
+	// GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+	GetInterestProjections(context.Context, *GetInterestProjectionsRequest) (*GetInterestProjectionsResponse, error)
+	// OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+	// atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+	OpenTermDeposit(context.Context, *OpenTermDepositRequest) (*OpenTermDepositResponse, error)
+	// GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+	GetDepositContract(context.Context, *GetDepositContractRequest) (*GetDepositContractResponse, error)
+	// ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+	ListDepositContracts(context.Context, *ListDepositContractsRequest) (*ListDepositContractsResponse, error)
+	// CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+	CorrectDepositTerms(context.Context, *CorrectDepositTermsRequest) (*CorrectDepositTermsResponse, error)
+	// SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+	SetDepositAutoRenew(context.Context, *SetDepositAutoRenewRequest) (*SetDepositAutoRenewResponse, error)
+	// SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+	// atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+	SettleDepositMaturity(context.Context, *SettleDepositMaturityRequest) (*SettleDepositMaturityResponse, error)
+	// EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+	EarlyWithdrawTermDeposit(context.Context, *EarlyWithdrawTermDepositRequest) (*EarlyWithdrawTermDepositResponse, error)
+	// CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+	CancelDepositContract(context.Context, *CancelDepositContractRequest) (*CancelDepositContractResponse, error)
+	// ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+	ListRenewalProposals(context.Context, *ListRenewalProposalsRequest) (*ListRenewalProposalsResponse, error)
+	// DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+	DismissRenewalProposal(context.Context, *DismissRenewalProposalRequest) (*DismissRenewalProposalResponse, error)
 	mustEmbedUnimplementedFinanceServiceServer()
 }
 
@@ -1847,6 +2097,54 @@ func (UnimplementedFinanceServiceServer) UndoInstallmentSettlement(context.Conte
 }
 func (UnimplementedFinanceServiceServer) UpdateSettings(context.Context, *UpdateSettingsRequest) (*UpdateSettingsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateSettings not implemented")
+}
+func (UnimplementedFinanceServiceServer) SetInterestTerms(context.Context, *SetInterestTermsRequest) (*SetInterestTermsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetInterestTerms not implemented")
+}
+func (UnimplementedFinanceServiceServer) ListInterestTerms(context.Context, *ListInterestTermsRequest) (*ListInterestTermsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListInterestTerms not implemented")
+}
+func (UnimplementedFinanceServiceServer) CancelScheduledInterestTerms(context.Context, *CancelScheduledInterestTermsRequest) (*CancelScheduledInterestTermsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CancelScheduledInterestTerms not implemented")
+}
+func (UnimplementedFinanceServiceServer) RecordInterestPayment(context.Context, *RecordInterestPaymentRequest) (*RecordInterestPaymentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RecordInterestPayment not implemented")
+}
+func (UnimplementedFinanceServiceServer) GetInterestProjection(context.Context, *GetInterestProjectionRequest) (*GetInterestProjectionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetInterestProjection not implemented")
+}
+func (UnimplementedFinanceServiceServer) GetInterestProjections(context.Context, *GetInterestProjectionsRequest) (*GetInterestProjectionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetInterestProjections not implemented")
+}
+func (UnimplementedFinanceServiceServer) OpenTermDeposit(context.Context, *OpenTermDepositRequest) (*OpenTermDepositResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method OpenTermDeposit not implemented")
+}
+func (UnimplementedFinanceServiceServer) GetDepositContract(context.Context, *GetDepositContractRequest) (*GetDepositContractResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetDepositContract not implemented")
+}
+func (UnimplementedFinanceServiceServer) ListDepositContracts(context.Context, *ListDepositContractsRequest) (*ListDepositContractsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListDepositContracts not implemented")
+}
+func (UnimplementedFinanceServiceServer) CorrectDepositTerms(context.Context, *CorrectDepositTermsRequest) (*CorrectDepositTermsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CorrectDepositTerms not implemented")
+}
+func (UnimplementedFinanceServiceServer) SetDepositAutoRenew(context.Context, *SetDepositAutoRenewRequest) (*SetDepositAutoRenewResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetDepositAutoRenew not implemented")
+}
+func (UnimplementedFinanceServiceServer) SettleDepositMaturity(context.Context, *SettleDepositMaturityRequest) (*SettleDepositMaturityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SettleDepositMaturity not implemented")
+}
+func (UnimplementedFinanceServiceServer) EarlyWithdrawTermDeposit(context.Context, *EarlyWithdrawTermDepositRequest) (*EarlyWithdrawTermDepositResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method EarlyWithdrawTermDeposit not implemented")
+}
+func (UnimplementedFinanceServiceServer) CancelDepositContract(context.Context, *CancelDepositContractRequest) (*CancelDepositContractResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CancelDepositContract not implemented")
+}
+func (UnimplementedFinanceServiceServer) ListRenewalProposals(context.Context, *ListRenewalProposalsRequest) (*ListRenewalProposalsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListRenewalProposals not implemented")
+}
+func (UnimplementedFinanceServiceServer) DismissRenewalProposal(context.Context, *DismissRenewalProposalRequest) (*DismissRenewalProposalResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DismissRenewalProposal not implemented")
 }
 func (UnimplementedFinanceServiceServer) mustEmbedUnimplementedFinanceServiceServer() {}
 func (UnimplementedFinanceServiceServer) testEmbeddedByValue()                        {}
@@ -3608,6 +3906,294 @@ func _FinanceService_UpdateSettings_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FinanceService_SetInterestTerms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetInterestTermsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).SetInterestTerms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_SetInterestTerms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).SetInterestTerms(ctx, req.(*SetInterestTermsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_ListInterestTerms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListInterestTermsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ListInterestTerms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ListInterestTerms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ListInterestTerms(ctx, req.(*ListInterestTermsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_CancelScheduledInterestTerms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelScheduledInterestTermsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).CancelScheduledInterestTerms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_CancelScheduledInterestTerms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).CancelScheduledInterestTerms(ctx, req.(*CancelScheduledInterestTermsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_RecordInterestPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordInterestPaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).RecordInterestPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_RecordInterestPayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).RecordInterestPayment(ctx, req.(*RecordInterestPaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_GetInterestProjection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInterestProjectionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).GetInterestProjection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_GetInterestProjection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).GetInterestProjection(ctx, req.(*GetInterestProjectionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_GetInterestProjections_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInterestProjectionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).GetInterestProjections(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_GetInterestProjections_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).GetInterestProjections(ctx, req.(*GetInterestProjectionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_OpenTermDeposit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpenTermDepositRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).OpenTermDeposit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_OpenTermDeposit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).OpenTermDeposit(ctx, req.(*OpenTermDepositRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_GetDepositContract_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDepositContractRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).GetDepositContract(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_GetDepositContract_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).GetDepositContract(ctx, req.(*GetDepositContractRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_ListDepositContracts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDepositContractsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ListDepositContracts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ListDepositContracts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ListDepositContracts(ctx, req.(*ListDepositContractsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_CorrectDepositTerms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CorrectDepositTermsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).CorrectDepositTerms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_CorrectDepositTerms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).CorrectDepositTerms(ctx, req.(*CorrectDepositTermsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_SetDepositAutoRenew_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetDepositAutoRenewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).SetDepositAutoRenew(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_SetDepositAutoRenew_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).SetDepositAutoRenew(ctx, req.(*SetDepositAutoRenewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_SettleDepositMaturity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SettleDepositMaturityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).SettleDepositMaturity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_SettleDepositMaturity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).SettleDepositMaturity(ctx, req.(*SettleDepositMaturityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_EarlyWithdrawTermDeposit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EarlyWithdrawTermDepositRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).EarlyWithdrawTermDeposit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_EarlyWithdrawTermDeposit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).EarlyWithdrawTermDeposit(ctx, req.(*EarlyWithdrawTermDepositRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_CancelDepositContract_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelDepositContractRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).CancelDepositContract(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_CancelDepositContract_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).CancelDepositContract(ctx, req.(*CancelDepositContractRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_ListRenewalProposals_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRenewalProposalsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).ListRenewalProposals(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_ListRenewalProposals_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).ListRenewalProposals(ctx, req.(*ListRenewalProposalsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FinanceService_DismissRenewalProposal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DismissRenewalProposalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FinanceServiceServer).DismissRenewalProposal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FinanceService_DismissRenewalProposal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FinanceServiceServer).DismissRenewalProposal(ctx, req.(*DismissRenewalProposalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FinanceService_ServiceDesc is the grpc.ServiceDesc for FinanceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3998,6 +4584,70 @@ var FinanceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateSettings",
 			Handler:    _FinanceService_UpdateSettings_Handler,
+		},
+		{
+			MethodName: "SetInterestTerms",
+			Handler:    _FinanceService_SetInterestTerms_Handler,
+		},
+		{
+			MethodName: "ListInterestTerms",
+			Handler:    _FinanceService_ListInterestTerms_Handler,
+		},
+		{
+			MethodName: "CancelScheduledInterestTerms",
+			Handler:    _FinanceService_CancelScheduledInterestTerms_Handler,
+		},
+		{
+			MethodName: "RecordInterestPayment",
+			Handler:    _FinanceService_RecordInterestPayment_Handler,
+		},
+		{
+			MethodName: "GetInterestProjection",
+			Handler:    _FinanceService_GetInterestProjection_Handler,
+		},
+		{
+			MethodName: "GetInterestProjections",
+			Handler:    _FinanceService_GetInterestProjections_Handler,
+		},
+		{
+			MethodName: "OpenTermDeposit",
+			Handler:    _FinanceService_OpenTermDeposit_Handler,
+		},
+		{
+			MethodName: "GetDepositContract",
+			Handler:    _FinanceService_GetDepositContract_Handler,
+		},
+		{
+			MethodName: "ListDepositContracts",
+			Handler:    _FinanceService_ListDepositContracts_Handler,
+		},
+		{
+			MethodName: "CorrectDepositTerms",
+			Handler:    _FinanceService_CorrectDepositTerms_Handler,
+		},
+		{
+			MethodName: "SetDepositAutoRenew",
+			Handler:    _FinanceService_SetDepositAutoRenew_Handler,
+		},
+		{
+			MethodName: "SettleDepositMaturity",
+			Handler:    _FinanceService_SettleDepositMaturity_Handler,
+		},
+		{
+			MethodName: "EarlyWithdrawTermDeposit",
+			Handler:    _FinanceService_EarlyWithdrawTermDeposit_Handler,
+		},
+		{
+			MethodName: "CancelDepositContract",
+			Handler:    _FinanceService_CancelDepositContract_Handler,
+		},
+		{
+			MethodName: "ListRenewalProposals",
+			Handler:    _FinanceService_ListRenewalProposals_Handler,
+		},
+		{
+			MethodName: "DismissRenewalProposal",
+			Handler:    _FinanceService_DismissRenewalProposal_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

@@ -977,6 +977,166 @@ object FinanceServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(96)))
       .build()
   
+  val METHOD_SET_INTEREST_TERMS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.SetInterestTermsRequest, com.huponx.protogen.finance.v1.SetInterestTermsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "SetInterestTerms"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetInterestTermsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetInterestTermsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(97)))
+      .build()
+  
+  val METHOD_LIST_INTEREST_TERMS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListInterestTermsRequest, com.huponx.protogen.finance.v1.ListInterestTermsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ListInterestTerms"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListInterestTermsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListInterestTermsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(98)))
+      .build()
+  
+  val METHOD_CANCEL_SCHEDULED_INTEREST_TERMS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CancelScheduledInterestTermsRequest, com.huponx.protogen.finance.v1.CancelScheduledInterestTermsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "CancelScheduledInterestTerms"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CancelScheduledInterestTermsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CancelScheduledInterestTermsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(99)))
+      .build()
+  
+  val METHOD_RECORD_INTEREST_PAYMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.RecordInterestPaymentRequest, com.huponx.protogen.finance.v1.RecordInterestPaymentResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "RecordInterestPayment"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInterestPaymentRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.RecordInterestPaymentResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(100)))
+      .build()
+  
+  val METHOD_GET_INTEREST_PROJECTION: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetInterestProjectionRequest, com.huponx.protogen.finance.v1.GetInterestProjectionResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "GetInterestProjection"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetInterestProjectionRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetInterestProjectionResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(101)))
+      .build()
+  
+  val METHOD_GET_INTEREST_PROJECTIONS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetInterestProjectionsRequest, com.huponx.protogen.finance.v1.GetInterestProjectionsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "GetInterestProjections"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetInterestProjectionsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetInterestProjectionsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(102)))
+      .build()
+  
+  val METHOD_OPEN_TERM_DEPOSIT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.OpenTermDepositRequest, com.huponx.protogen.finance.v1.OpenTermDepositResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "OpenTermDeposit"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.OpenTermDepositRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.OpenTermDepositResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(103)))
+      .build()
+  
+  val METHOD_GET_DEPOSIT_CONTRACT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.GetDepositContractRequest, com.huponx.protogen.finance.v1.GetDepositContractResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "GetDepositContract"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetDepositContractRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.GetDepositContractResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(104)))
+      .build()
+  
+  val METHOD_LIST_DEPOSIT_CONTRACTS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListDepositContractsRequest, com.huponx.protogen.finance.v1.ListDepositContractsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ListDepositContracts"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListDepositContractsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListDepositContractsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(105)))
+      .build()
+  
+  val METHOD_CORRECT_DEPOSIT_TERMS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CorrectDepositTermsRequest, com.huponx.protogen.finance.v1.CorrectDepositTermsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "CorrectDepositTerms"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CorrectDepositTermsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CorrectDepositTermsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(106)))
+      .build()
+  
+  val METHOD_SET_DEPOSIT_AUTO_RENEW: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.SetDepositAutoRenewRequest, com.huponx.protogen.finance.v1.SetDepositAutoRenewResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "SetDepositAutoRenew"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetDepositAutoRenewRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SetDepositAutoRenewResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(107)))
+      .build()
+  
+  val METHOD_SETTLE_DEPOSIT_MATURITY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.SettleDepositMaturityRequest, com.huponx.protogen.finance.v1.SettleDepositMaturityResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "SettleDepositMaturity"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SettleDepositMaturityRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.SettleDepositMaturityResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(108)))
+      .build()
+  
+  val METHOD_EARLY_WITHDRAW_TERM_DEPOSIT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositRequest, com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "EarlyWithdrawTermDeposit"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(109)))
+      .build()
+  
+  val METHOD_CANCEL_DEPOSIT_CONTRACT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.CancelDepositContractRequest, com.huponx.protogen.finance.v1.CancelDepositContractResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "CancelDepositContract"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CancelDepositContractRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.CancelDepositContractResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(110)))
+      .build()
+  
+  val METHOD_LIST_RENEWAL_PROPOSALS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.ListRenewalProposalsRequest, com.huponx.protogen.finance.v1.ListRenewalProposalsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "ListRenewalProposals"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListRenewalProposalsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.ListRenewalProposalsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(111)))
+      .build()
+  
+  val METHOD_DISMISS_RENEWAL_PROPOSAL: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.finance.v1.DismissRenewalProposalRequest, com.huponx.protogen.finance.v1.DismissRenewalProposalResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("finance.v1.FinanceService", "DismissRenewalProposal"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DismissRenewalProposalRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.finance.v1.DismissRenewalProposalResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor.getServices().get(0).getMethods().get(112)))
+      .build()
+  
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
     _root_.io.grpc.ServiceDescriptor.newBuilder("finance.v1.FinanceService")
       .setSchemaDescriptor(new _root_.scalapb.grpc.ConcreteProtoFileDescriptorSupplier(com.huponx.protogen.finance.v1.FinanceProto.javaDescriptor))
@@ -1077,6 +1237,22 @@ object FinanceServiceGrpc {
       .addMethod(METHOD_SETTLE_INSTALLMENT_PLAN)
       .addMethod(METHOD_UNDO_INSTALLMENT_SETTLEMENT)
       .addMethod(METHOD_UPDATE_SETTINGS)
+      .addMethod(METHOD_SET_INTEREST_TERMS)
+      .addMethod(METHOD_LIST_INTEREST_TERMS)
+      .addMethod(METHOD_CANCEL_SCHEDULED_INTEREST_TERMS)
+      .addMethod(METHOD_RECORD_INTEREST_PAYMENT)
+      .addMethod(METHOD_GET_INTEREST_PROJECTION)
+      .addMethod(METHOD_GET_INTEREST_PROJECTIONS)
+      .addMethod(METHOD_OPEN_TERM_DEPOSIT)
+      .addMethod(METHOD_GET_DEPOSIT_CONTRACT)
+      .addMethod(METHOD_LIST_DEPOSIT_CONTRACTS)
+      .addMethod(METHOD_CORRECT_DEPOSIT_TERMS)
+      .addMethod(METHOD_SET_DEPOSIT_AUTO_RENEW)
+      .addMethod(METHOD_SETTLE_DEPOSIT_MATURITY)
+      .addMethod(METHOD_EARLY_WITHDRAW_TERM_DEPOSIT)
+      .addMethod(METHOD_CANCEL_DEPOSIT_CONTRACT)
+      .addMethod(METHOD_LIST_RENEWAL_PROPOSALS)
+      .addMethod(METHOD_DISMISS_RENEWAL_PROPOSAL)
       .build()
   
   /** FinanceService keeps the money of a workspace (personal or family): accounts, categories, transactions,
@@ -1394,6 +1570,59 @@ object FinanceServiceGrpc {
     /** UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
       */
     def updateSettings(request: com.huponx.protogen.finance.v1.UpdateSettingsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UpdateSettingsResponse]
+    /** SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+      * change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+      * rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def setInterestTerms(request: com.huponx.protogen.finance.v1.SetInterestTermsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.SetInterestTermsResponse]
+    /** ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+      */
+    def listInterestTerms(request: com.huponx.protogen.finance.v1.ListInterestTermsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListInterestTermsResponse]
+    /** CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+      */
+    def cancelScheduledInterestTerms(request: com.huponx.protogen.finance.v1.CancelScheduledInterestTermsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CancelScheduledInterestTermsResponse]
+    /** RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+      * plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def recordInterestPayment(request: com.huponx.protogen.finance.v1.RecordInterestPaymentRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.RecordInterestPaymentResponse]
+    /** GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+      */
+    def getInterestProjection(request: com.huponx.protogen.finance.v1.GetInterestProjectionRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.GetInterestProjectionResponse]
+    /** GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+      */
+    def getInterestProjections(request: com.huponx.protogen.finance.v1.GetInterestProjectionsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.GetInterestProjectionsResponse]
+    /** OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+      * atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def openTermDeposit(request: com.huponx.protogen.finance.v1.OpenTermDepositRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.OpenTermDepositResponse]
+    /** GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+      */
+    def getDepositContract(request: com.huponx.protogen.finance.v1.GetDepositContractRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.GetDepositContractResponse]
+    /** ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+      */
+    def listDepositContracts(request: com.huponx.protogen.finance.v1.ListDepositContractsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListDepositContractsResponse]
+    /** CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+      */
+    def correctDepositTerms(request: com.huponx.protogen.finance.v1.CorrectDepositTermsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CorrectDepositTermsResponse]
+    /** SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+      */
+    def setDepositAutoRenew(request: com.huponx.protogen.finance.v1.SetDepositAutoRenewRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.SetDepositAutoRenewResponse]
+    /** SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+      * atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    def settleDepositMaturity(request: com.huponx.protogen.finance.v1.SettleDepositMaturityRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.SettleDepositMaturityResponse]
+    /** EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    def earlyWithdrawTermDeposit(request: com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositResponse]
+    /** CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    def cancelDepositContract(request: com.huponx.protogen.finance.v1.CancelDepositContractRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CancelDepositContractResponse]
+    /** ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+      */
+    def listRenewalProposals(request: com.huponx.protogen.finance.v1.ListRenewalProposalsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListRenewalProposalsResponse]
+    /** DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+      */
+    def dismissRenewalProposal(request: com.huponx.protogen.finance.v1.DismissRenewalProposalRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.DismissRenewalProposalResponse]
   }
   
   object FinanceService extends _root_.scalapb.grpc.ServiceCompanion[FinanceService] {
@@ -1983,6 +2212,102 @@ object FinanceServiceGrpc {
           serviceImpl.updateSettings(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
+      .addMethod(
+        METHOD_SET_INTEREST_TERMS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.SetInterestTermsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.SetInterestTermsResponse]) => {
+          serviceImpl.setInterestTerms(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_INTEREST_TERMS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListInterestTermsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListInterestTermsResponse]) => {
+          serviceImpl.listInterestTerms(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_CANCEL_SCHEDULED_INTEREST_TERMS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.CancelScheduledInterestTermsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.CancelScheduledInterestTermsResponse]) => {
+          serviceImpl.cancelScheduledInterestTerms(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_RECORD_INTEREST_PAYMENT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.RecordInterestPaymentRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.RecordInterestPaymentResponse]) => {
+          serviceImpl.recordInterestPayment(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_GET_INTEREST_PROJECTION,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.GetInterestProjectionRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.GetInterestProjectionResponse]) => {
+          serviceImpl.getInterestProjection(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_GET_INTEREST_PROJECTIONS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.GetInterestProjectionsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.GetInterestProjectionsResponse]) => {
+          serviceImpl.getInterestProjections(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_OPEN_TERM_DEPOSIT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.OpenTermDepositRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.OpenTermDepositResponse]) => {
+          serviceImpl.openTermDeposit(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_GET_DEPOSIT_CONTRACT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.GetDepositContractRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.GetDepositContractResponse]) => {
+          serviceImpl.getDepositContract(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_DEPOSIT_CONTRACTS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListDepositContractsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListDepositContractsResponse]) => {
+          serviceImpl.listDepositContracts(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_CORRECT_DEPOSIT_TERMS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.CorrectDepositTermsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.CorrectDepositTermsResponse]) => {
+          serviceImpl.correctDepositTerms(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_SET_DEPOSIT_AUTO_RENEW,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.SetDepositAutoRenewRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.SetDepositAutoRenewResponse]) => {
+          serviceImpl.setDepositAutoRenew(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_SETTLE_DEPOSIT_MATURITY,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.SettleDepositMaturityRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.SettleDepositMaturityResponse]) => {
+          serviceImpl.settleDepositMaturity(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_EARLY_WITHDRAW_TERM_DEPOSIT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositResponse]) => {
+          serviceImpl.earlyWithdrawTermDeposit(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_CANCEL_DEPOSIT_CONTRACT,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.CancelDepositContractRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.CancelDepositContractResponse]) => {
+          serviceImpl.cancelDepositContract(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_RENEWAL_PROPOSALS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.ListRenewalProposalsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.ListRenewalProposalsResponse]) => {
+          serviceImpl.listRenewalProposals(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_DISMISS_RENEWAL_PROPOSAL,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.finance.v1.DismissRenewalProposalRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.finance.v1.DismissRenewalProposalResponse]) => {
+          serviceImpl.dismissRenewalProposal(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
       .build()
   }
   
@@ -2301,6 +2626,59 @@ object FinanceServiceGrpc {
     /** UpdateSettings changes the settings of the workspace. Permission: finance:settings:write.
       */
     def updateSettings(request: com.huponx.protogen.finance.v1.UpdateSettingsRequest): com.huponx.protogen.finance.v1.UpdateSettingsResponse
+    /** SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+      * change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+      * rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def setInterestTerms(request: com.huponx.protogen.finance.v1.SetInterestTermsRequest): com.huponx.protogen.finance.v1.SetInterestTermsResponse
+    /** ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+      */
+    def listInterestTerms(request: com.huponx.protogen.finance.v1.ListInterestTermsRequest): com.huponx.protogen.finance.v1.ListInterestTermsResponse
+    /** CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+      */
+    def cancelScheduledInterestTerms(request: com.huponx.protogen.finance.v1.CancelScheduledInterestTermsRequest): com.huponx.protogen.finance.v1.CancelScheduledInterestTermsResponse
+    /** RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+      * plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def recordInterestPayment(request: com.huponx.protogen.finance.v1.RecordInterestPaymentRequest): com.huponx.protogen.finance.v1.RecordInterestPaymentResponse
+    /** GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+      */
+    def getInterestProjection(request: com.huponx.protogen.finance.v1.GetInterestProjectionRequest): com.huponx.protogen.finance.v1.GetInterestProjectionResponse
+    /** GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+      */
+    def getInterestProjections(request: com.huponx.protogen.finance.v1.GetInterestProjectionsRequest): com.huponx.protogen.finance.v1.GetInterestProjectionsResponse
+    /** OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+      * atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    def openTermDeposit(request: com.huponx.protogen.finance.v1.OpenTermDepositRequest): com.huponx.protogen.finance.v1.OpenTermDepositResponse
+    /** GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+      */
+    def getDepositContract(request: com.huponx.protogen.finance.v1.GetDepositContractRequest): com.huponx.protogen.finance.v1.GetDepositContractResponse
+    /** ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+      */
+    def listDepositContracts(request: com.huponx.protogen.finance.v1.ListDepositContractsRequest): com.huponx.protogen.finance.v1.ListDepositContractsResponse
+    /** CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+      */
+    def correctDepositTerms(request: com.huponx.protogen.finance.v1.CorrectDepositTermsRequest): com.huponx.protogen.finance.v1.CorrectDepositTermsResponse
+    /** SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+      */
+    def setDepositAutoRenew(request: com.huponx.protogen.finance.v1.SetDepositAutoRenewRequest): com.huponx.protogen.finance.v1.SetDepositAutoRenewResponse
+    /** SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+      * atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    def settleDepositMaturity(request: com.huponx.protogen.finance.v1.SettleDepositMaturityRequest): com.huponx.protogen.finance.v1.SettleDepositMaturityResponse
+    /** EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    def earlyWithdrawTermDeposit(request: com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositRequest): com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositResponse
+    /** CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    def cancelDepositContract(request: com.huponx.protogen.finance.v1.CancelDepositContractRequest): com.huponx.protogen.finance.v1.CancelDepositContractResponse
+    /** ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+      */
+    def listRenewalProposals(request: com.huponx.protogen.finance.v1.ListRenewalProposalsRequest): com.huponx.protogen.finance.v1.ListRenewalProposalsResponse
+    /** DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+      */
+    def dismissRenewalProposal(request: com.huponx.protogen.finance.v1.DismissRenewalProposalRequest): com.huponx.protogen.finance.v1.DismissRenewalProposalResponse
   }
   
   class FinanceServiceBlockingStub(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions = _root_.io.grpc.CallOptions.DEFAULT) extends _root_.io.grpc.stub.AbstractStub[FinanceServiceBlockingStub](channel, options) with FinanceServiceBlockingClient {
@@ -2896,6 +3274,107 @@ object FinanceServiceGrpc {
       */
     override def updateSettings(request: com.huponx.protogen.finance.v1.UpdateSettingsRequest): com.huponx.protogen.finance.v1.UpdateSettingsResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_UPDATE_SETTINGS, options, request)
+    }
+    
+    /** SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+      * change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+      * rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def setInterestTerms(request: com.huponx.protogen.finance.v1.SetInterestTermsRequest): com.huponx.protogen.finance.v1.SetInterestTermsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_SET_INTEREST_TERMS, options, request)
+    }
+    
+    /** ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+      */
+    override def listInterestTerms(request: com.huponx.protogen.finance.v1.ListInterestTermsRequest): com.huponx.protogen.finance.v1.ListInterestTermsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_INTEREST_TERMS, options, request)
+    }
+    
+    /** CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+      */
+    override def cancelScheduledInterestTerms(request: com.huponx.protogen.finance.v1.CancelScheduledInterestTermsRequest): com.huponx.protogen.finance.v1.CancelScheduledInterestTermsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_CANCEL_SCHEDULED_INTEREST_TERMS, options, request)
+    }
+    
+    /** RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+      * plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def recordInterestPayment(request: com.huponx.protogen.finance.v1.RecordInterestPaymentRequest): com.huponx.protogen.finance.v1.RecordInterestPaymentResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RECORD_INTEREST_PAYMENT, options, request)
+    }
+    
+    /** GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+      */
+    override def getInterestProjection(request: com.huponx.protogen.finance.v1.GetInterestProjectionRequest): com.huponx.protogen.finance.v1.GetInterestProjectionResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_INTEREST_PROJECTION, options, request)
+    }
+    
+    /** GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+      */
+    override def getInterestProjections(request: com.huponx.protogen.finance.v1.GetInterestProjectionsRequest): com.huponx.protogen.finance.v1.GetInterestProjectionsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_INTEREST_PROJECTIONS, options, request)
+    }
+    
+    /** OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+      * atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def openTermDeposit(request: com.huponx.protogen.finance.v1.OpenTermDepositRequest): com.huponx.protogen.finance.v1.OpenTermDepositResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_OPEN_TERM_DEPOSIT, options, request)
+    }
+    
+    /** GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+      */
+    override def getDepositContract(request: com.huponx.protogen.finance.v1.GetDepositContractRequest): com.huponx.protogen.finance.v1.GetDepositContractResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_DEPOSIT_CONTRACT, options, request)
+    }
+    
+    /** ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+      */
+    override def listDepositContracts(request: com.huponx.protogen.finance.v1.ListDepositContractsRequest): com.huponx.protogen.finance.v1.ListDepositContractsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_DEPOSIT_CONTRACTS, options, request)
+    }
+    
+    /** CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+      */
+    override def correctDepositTerms(request: com.huponx.protogen.finance.v1.CorrectDepositTermsRequest): com.huponx.protogen.finance.v1.CorrectDepositTermsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_CORRECT_DEPOSIT_TERMS, options, request)
+    }
+    
+    /** SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+      */
+    override def setDepositAutoRenew(request: com.huponx.protogen.finance.v1.SetDepositAutoRenewRequest): com.huponx.protogen.finance.v1.SetDepositAutoRenewResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_SET_DEPOSIT_AUTO_RENEW, options, request)
+    }
+    
+    /** SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+      * atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    override def settleDepositMaturity(request: com.huponx.protogen.finance.v1.SettleDepositMaturityRequest): com.huponx.protogen.finance.v1.SettleDepositMaturityResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_SETTLE_DEPOSIT_MATURITY, options, request)
+    }
+    
+    /** EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    override def earlyWithdrawTermDeposit(request: com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositRequest): com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_EARLY_WITHDRAW_TERM_DEPOSIT, options, request)
+    }
+    
+    /** CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    override def cancelDepositContract(request: com.huponx.protogen.finance.v1.CancelDepositContractRequest): com.huponx.protogen.finance.v1.CancelDepositContractResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_CANCEL_DEPOSIT_CONTRACT, options, request)
+    }
+    
+    /** ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+      */
+    override def listRenewalProposals(request: com.huponx.protogen.finance.v1.ListRenewalProposalsRequest): com.huponx.protogen.finance.v1.ListRenewalProposalsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_RENEWAL_PROPOSALS, options, request)
+    }
+    
+    /** DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+      */
+    override def dismissRenewalProposal(request: com.huponx.protogen.finance.v1.DismissRenewalProposalRequest): com.huponx.protogen.finance.v1.DismissRenewalProposalResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_DISMISS_RENEWAL_PROPOSAL, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): FinanceServiceBlockingStub = new FinanceServiceBlockingStub(channel, options)
@@ -3494,6 +3973,107 @@ object FinanceServiceGrpc {
       */
     override def updateSettings(request: com.huponx.protogen.finance.v1.UpdateSettingsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.UpdateSettingsResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_UPDATE_SETTINGS, options, request)
+    }
+    
+    /** SetInterestTerms sets the interest terms of a savings account from effective_from (half-open [effective_from, next
+      * change)): it closes the row in force at that date and inserts the new one; past rows never change. A term deposit's
+      * rate is fixed for its term and refused here unless its contract is floating. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def setInterestTerms(request: com.huponx.protogen.finance.v1.SetInterestTermsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.SetInterestTermsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_SET_INTEREST_TERMS, options, request)
+    }
+    
+    /** ListInterestTerms lists the rate history of an account, oldest first, including rows scheduled for the future. Permission: finance:ledger:read.
+      */
+    override def listInterestTerms(request: com.huponx.protogen.finance.v1.ListInterestTermsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListInterestTermsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_INTEREST_TERMS, options, request)
+    }
+    
+    /** CancelScheduledInterestTerms removes a row that has not taken effect yet and reopens the row before it. Permission: finance:ledger:write.
+      */
+    override def cancelScheduledInterestTerms(request: com.huponx.protogen.finance.v1.CancelScheduledInterestTermsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CancelScheduledInterestTermsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_CANCEL_SCHEDULED_INTEREST_TERMS, options, request)
+    }
+    
+    /** RecordInterestPayment records interest a bank really paid for a period: an income on the interest_received category
+      * plus the link to the savings account or contract it belongs to. One receipt per period. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def recordInterestPayment(request: com.huponx.protogen.finance.v1.RecordInterestPaymentRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.RecordInterestPaymentResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RECORD_INTEREST_PAYMENT, options, request)
+    }
+    
+    /** GetInterestProjection estimates the interest of one account with the monthly rows. An estimate, never posted. Permission: finance:ledger:read.
+      */
+    override def getInterestProjection(request: com.huponx.protogen.finance.v1.GetInterestProjectionRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.GetInterestProjectionResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_INTEREST_PROJECTION, options, request)
+    }
+    
+    /** GetInterestProjections is the batch form for lists: the summary of many accounts in a constant number of queries. Permission: finance:ledger:read.
+      */
+    override def getInterestProjections(request: com.huponx.protogen.finance.v1.GetInterestProjectionsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.GetInterestProjectionsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_INTEREST_PROJECTIONS, options, request)
+    }
+    
+    /** OpenTermDeposit creates the term-deposit account, its contract and the funding transfer from another account in one
+      * atomic write. The start date is today. Needs idempotency_key. Permission: finance:ledger:write.
+      */
+    override def openTermDeposit(request: com.huponx.protogen.finance.v1.OpenTermDepositRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.OpenTermDepositResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_OPEN_TERM_DEPOSIT, options, request)
+    }
+    
+    /** GetDepositContract returns the contract of a term-deposit account (or by contract id) with its renewal chain, events and open proposal. Permission: finance:ledger:read.
+      */
+    override def getDepositContract(request: com.huponx.protogen.finance.v1.GetDepositContractRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.GetDepositContractResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_DEPOSIT_CONTRACT, options, request)
+    }
+    
+    /** ListDepositContracts lists the contracts of the accounts the caller can view. Permission: finance:ledger:read.
+      */
+    override def listDepositContracts(request: com.huponx.protogen.finance.v1.ListDepositContractsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListDepositContractsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_DEPOSIT_CONTRACTS, options, request)
+    }
+    
+    /** CorrectDepositTerms fixes a data-entry mistake of a contract while nothing depends on it yet. Needs expected_version. Permission: finance:ledger:write.
+      */
+    override def correctDepositTerms(request: com.huponx.protogen.finance.v1.CorrectDepositTermsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CorrectDepositTermsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_CORRECT_DEPOSIT_TERMS, options, request)
+    }
+    
+    /** SetDepositAutoRenew turns the renewal at maturity on or off. Needs expected_version. Permission: finance:ledger:write.
+      */
+    override def setDepositAutoRenew(request: com.huponx.protogen.finance.v1.SetDepositAutoRenewRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.SetDepositAutoRenewResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_SET_DEPOSIT_AUTO_RENEW, options, request)
+    }
+    
+    /** SettleDepositMaturity settles a matured contract: pays it out or renews it into a new account and contract, in one
+      * atomic write. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    override def settleDepositMaturity(request: com.huponx.protogen.finance.v1.SettleDepositMaturityRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.SettleDepositMaturityResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_SETTLE_DEPOSIT_MATURITY, options, request)
+    }
+    
+    /** EarlyWithdrawTermDeposit withdraws a whole deposit before its maturity date from bank-confirmed amounts. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    override def earlyWithdrawTermDeposit(request: com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.EarlyWithdrawTermDepositResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_EARLY_WITHDRAW_TERM_DEPOSIT, options, request)
+    }
+    
+    /** CancelDepositContract cancels a contract that was entered by mistake and reverses its entries. Needs idempotency_key and expected_version. Permission: finance:ledger:write.
+      */
+    override def cancelDepositContract(request: com.huponx.protogen.finance.v1.CancelDepositContractRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.CancelDepositContractResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_CANCEL_DEPOSIT_CONTRACT, options, request)
+    }
+    
+    /** ListRenewalProposals lists the maturities that wait for an action. Permission: finance:ledger:read.
+      */
+    override def listRenewalProposals(request: com.huponx.protogen.finance.v1.ListRenewalProposalsRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.ListRenewalProposalsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_RENEWAL_PROPOSALS, options, request)
+    }
+    
+    /** DismissRenewalProposal closes a proposal without settling: the contract stays matured. Idempotent by state. Permission: finance:ledger:write.
+      */
+    override def dismissRenewalProposal(request: com.huponx.protogen.finance.v1.DismissRenewalProposalRequest): scala.concurrent.Future[com.huponx.protogen.finance.v1.DismissRenewalProposalResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_DISMISS_RENEWAL_PROPOSAL, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): FinanceServiceStub = new FinanceServiceStub(channel, options)

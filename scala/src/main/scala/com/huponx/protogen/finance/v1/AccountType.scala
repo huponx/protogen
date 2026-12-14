@@ -15,6 +15,7 @@ sealed abstract class AccountType(val value: _root_.scala.Int) extends _root_.sc
   def isAccountTypeSavings: _root_.scala.Boolean = false
   def isAccountTypeOther: _root_.scala.Boolean = false
   def isAccountTypeCreditCard: _root_.scala.Boolean = false
+  def isAccountTypeTermDeposit: _root_.scala.Boolean = false
   def companion: _root_.scalapb.GeneratedEnumCompanion[AccountType] = com.huponx.protogen.finance.v1.AccountType
   final def asRecognized: _root_.scala.Option[com.huponx.protogen.finance.v1.AccountType.Recognized] = if (isUnrecognized) _root_.scala.None else _root_.scala.Some(this.asInstanceOf[com.huponx.protogen.finance.v1.AccountType.Recognized])
 }
@@ -74,9 +75,19 @@ object AccountType extends _root_.scalapb.GeneratedEnumCompanion[AccountType] {
     override def isAccountTypeCreditCard: _root_.scala.Boolean = true
   }
   
+  /** A fixed-term deposit: an asset with exactly one deposit contract, created only by OpenTermDeposit and moved only by the
+    * deposit workflows (no income, expense or transfer of its own).
+    */
+  @SerialVersionUID(0L)
+  case object ACCOUNT_TYPE_TERM_DEPOSIT extends AccountType(7) with AccountType.Recognized {
+    val index = 7
+    val name = "ACCOUNT_TYPE_TERM_DEPOSIT"
+    override def isAccountTypeTermDeposit: _root_.scala.Boolean = true
+  }
+  
   @SerialVersionUID(0L)
   final case class Unrecognized(unrecognizedValue: _root_.scala.Int) extends AccountType(unrecognizedValue) with _root_.scalapb.UnrecognizedEnum
-  lazy val values: scala.collection.immutable.Seq[ValueType] = scala.collection.immutable.Seq(ACCOUNT_TYPE_UNSPECIFIED, ACCOUNT_TYPE_CASH, ACCOUNT_TYPE_BANK, ACCOUNT_TYPE_EWALLET, ACCOUNT_TYPE_SAVINGS, ACCOUNT_TYPE_OTHER, ACCOUNT_TYPE_CREDIT_CARD)
+  lazy val values: scala.collection.immutable.Seq[ValueType] = scala.collection.immutable.Seq(ACCOUNT_TYPE_UNSPECIFIED, ACCOUNT_TYPE_CASH, ACCOUNT_TYPE_BANK, ACCOUNT_TYPE_EWALLET, ACCOUNT_TYPE_SAVINGS, ACCOUNT_TYPE_OTHER, ACCOUNT_TYPE_CREDIT_CARD, ACCOUNT_TYPE_TERM_DEPOSIT)
   def fromValue(__value: _root_.scala.Int): AccountType = __value match {
     case 0 => ACCOUNT_TYPE_UNSPECIFIED
     case 1 => ACCOUNT_TYPE_CASH
@@ -85,6 +96,7 @@ object AccountType extends _root_.scalapb.GeneratedEnumCompanion[AccountType] {
     case 4 => ACCOUNT_TYPE_SAVINGS
     case 5 => ACCOUNT_TYPE_OTHER
     case 6 => ACCOUNT_TYPE_CREDIT_CARD
+    case 7 => ACCOUNT_TYPE_TERM_DEPOSIT
     case __other => Unrecognized(__other)
   }
   def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(0)
