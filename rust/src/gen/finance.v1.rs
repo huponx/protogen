@@ -63,6 +63,15 @@ pub struct Account {
     pub statement_day: i32,
     #[prost(int32, tag="210")]
     pub statement_offset_days: i32,
+    /// What the caller may do on this account, from its type, the caller's access and whether it is archived.
+    #[prost(message, optional, tag="220")]
+    pub capabilities: ::core::option::Option<AccountCapabilities>,
+    /// Savings and term deposit: the interest terms in force today (absent when none is set), and for a term deposit the
+    /// contract in short. Stored values only: projections are never part of an account (GetInterestProjection(s)).
+    #[prost(message, optional, tag="230")]
+    pub interest_terms: ::core::option::Option<InterestTerms>,
+    #[prost(message, optional, tag="240")]
+    pub deposit_contract: ::core::option::Option<DepositContractSummary>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -642,6 +651,16 @@ pub struct GetAccountSummaryResponse {
     pub transfers_out_minor: i64,
     #[prost(int64, tag="70")]
     pub adjustments_minor: i64,
+    /// The balance at the start of the month (the opening balance of the account counts as already there) and at its end.
+    #[prost(int64, tag="80")]
+    pub opening_balance_minor: i64,
+    #[prost(int64, tag="90")]
+    pub closing_balance_minor: i64,
+    /// The interest the bank paid for this account in the month (receipts, wherever the money landed), and the part of it that landed in this account.
+    #[prost(int64, tag="100")]
+    pub interest_received_minor: i64,
+    #[prost(int64, tag="110")]
+    pub interest_credited_minor: i64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -2257,6 +2276,9 @@ pub struct NotificationSettings {
     /// an installment period is due or overdue
     #[prost(bool, tag="70")]
     pub installments: bool,
+    /// a term deposit nears or passes its maturity, a rate changes or resets, interest is expected
+    #[prost(bool, tag="80")]
+    pub deposits: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -3594,6 +3616,779 @@ pub struct ListTransactionsBySourceResponse {
     #[prost(message, repeated, tag="10")]
     pub transactions: ::prost::alloc::vec::Vec<SourceTransaction>,
 }
+/// What the caller may do on an account. Advisory for the UI: the server checks every write again.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct AccountCapabilities {
+    #[prost(bool, tag="10")]
+    pub can_create_income: bool,
+    #[prost(bool, tag="20")]
+    pub can_create_expense: bool,
+    #[prost(bool, tag="30")]
+    pub can_create_refund: bool,
+    #[prost(bool, tag="40")]
+    pub can_transfer_in: bool,
+    #[prost(bool, tag="50")]
+    pub can_transfer_out: bool,
+    #[prost(bool, tag="60")]
+    pub can_adjust_balance: bool,
+}
+/// One row of the rate history of an account.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InterestTerms {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub annual_rate_pct: ::prost::alloc::string::String,
+    #[prost(enumeration="InterestMethod", tag="40")]
+    pub method: i32,
+    #[prost(enumeration="DayCount", tag="50")]
+    pub day_count: i32,
+    #[prost(enumeration="Capitalization", tag="60")]
+    pub capitalization: i32,
+    #[prost(enumeration="PayoutFrequency", tag="70")]
+    pub payout: i32,
+    #[prost(enumeration="InterestDestination", tag="80")]
+    pub destination: i32,
+    /// Inclusive.
+    #[prost(string, tag="90")]
+    pub effective_from: ::prost::alloc::string::String,
+    /// Exclusive; empty = open-ended.
+    #[prost(string, tag="100")]
+    pub effective_to: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DepositContractSummary {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(enumeration="DepositStatus", tag="20")]
+    pub status: i32,
+    #[prost(int64, tag="30")]
+    pub principal_minor: i64,
+    #[prost(string, tag="40")]
+    pub start_date: ::prost::alloc::string::String,
+    #[prost(string, tag="50")]
+    pub maturity_date: ::prost::alloc::string::String,
+    #[prost(enumeration="RateType", tag="60")]
+    pub rate_type: i32,
+}
+/// The terms of the interest of a deposit, as entered.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DepositTermsInput {
+    #[prost(string, tag="10")]
+    pub annual_rate_pct: ::prost::alloc::string::String,
+    #[prost(enumeration="InterestMethod", tag="20")]
+    pub method: i32,
+    #[prost(enumeration="DayCount", tag="30")]
+    pub day_count: i32,
+    #[prost(enumeration="Capitalization", tag="40")]
+    pub capitalization: i32,
+    #[prost(enumeration="PayoutFrequency", tag="50")]
+    pub payout: i32,
+    #[prost(enumeration="InterestDestination", tag="60")]
+    pub destination: i32,
+    #[prost(enumeration="RateType", tag="70")]
+    pub rate_type: i32,
+    #[prost(enumeration="RateAdjustmentPolicy", tag="80")]
+    pub rate_adjustment_policy: i32,
+    #[prost(enumeration="RateResetFrequency", tag="90")]
+    pub rate_reset_frequency: i32,
+}
+/// The terms of the next contract, declared in advance for an automatic renewal of the principal.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct AutoRenewTerms {
+    /// Only proposes the next maturity date (which then waits for confirmation); the bank's date is the data.
+    #[prost(int32, tag="10")]
+    pub term_months: i32,
+    #[prost(message, optional, tag="20")]
+    pub terms: ::core::option::Option<DepositTermsInput>,
+    #[prost(enumeration="MaturityInstruction", tag="30")]
+    pub maturity_instruction: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DepositContract {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub account_name: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub principal_minor: i64,
+    #[prost(string, tag="50")]
+    pub currency: ::prost::alloc::string::String,
+    #[prost(string, tag="60")]
+    pub start_date: ::prost::alloc::string::String,
+    /// The bank's date: authoritative.
+    #[prost(string, tag="70")]
+    pub maturity_date: ::prost::alloc::string::String,
+    /// True when the date was derived from term_months of an automatic renewal and still waits for the user to confirm it.
+    #[prost(bool, tag="80")]
+    pub maturity_computed: bool,
+    /// Descriptive only, derived from the two dates; 0 when they are not a whole number of months apart.
+    #[prost(int32, tag="90")]
+    pub term_months: i32,
+    #[prost(enumeration="DepositStatus", tag="100")]
+    pub status: i32,
+    #[prost(enumeration="MaturityInstruction", tag="110")]
+    pub maturity_instruction: i32,
+    #[prost(enumeration="EarlyWithdrawalPolicy", tag="120")]
+    pub early_withdrawal_policy: i32,
+    #[prost(string, tag="130")]
+    pub early_note: ::prost::alloc::string::String,
+    #[prost(enumeration="RateType", tag="140")]
+    pub rate_type: i32,
+    #[prost(enumeration="RateAdjustmentPolicy", tag="150")]
+    pub rate_adjustment_policy: i32,
+    #[prost(enumeration="RateResetFrequency", tag="160")]
+    pub rate_reset_frequency: i32,
+    #[prost(bool, tag="170")]
+    pub auto_renew: bool,
+    #[prost(message, optional, tag="180")]
+    pub auto_renew_terms: ::core::option::Option<AutoRenewTerms>,
+    #[prost(string, tag="190")]
+    pub interest_account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="200")]
+    pub payout_account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="210")]
+    pub renewed_from: ::prost::alloc::string::String,
+    #[prost(string, tag="220")]
+    pub renewed_into: ::prost::alloc::string::String,
+    #[prost(string, tag="230")]
+    pub closed_on: ::prost::alloc::string::String,
+    #[prost(int64, tag="240")]
+    pub version: i64,
+    /// The interest terms in force today.
+    #[prost(message, optional, tag="250")]
+    pub terms: ::core::option::Option<InterestTerms>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DepositEvent {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub event_type: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub occurred_on: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub note: ::prost::alloc::string::String,
+    #[prost(message, repeated, tag="50")]
+    pub transactions: ::prost::alloc::vec::Vec<DepositEventTransaction>,
+    #[prost(message, optional, tag="60")]
+    pub created_at: ::core::option::Option<::prost_types::Timestamp>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DepositEventTransaction {
+    #[prost(string, tag="10")]
+    pub transaction_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub role: ::prost::alloc::string::String,
+}
+/// A maturity that waits for an action.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RenewalProposal {
+    #[prost(string, tag="10")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub contract_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub account_name: ::prost::alloc::string::String,
+    #[prost(string, tag="50")]
+    pub maturity_date: ::prost::alloc::string::String,
+    #[prost(enumeration="MaturityInstruction", tag="60")]
+    pub instruction: i32,
+    #[prost(enumeration="ProposalMode", tag="70")]
+    pub mode: i32,
+    #[prost(enumeration="ProposalStatus", tag="80")]
+    pub status: i32,
+    #[prost(int64, tag="90")]
+    pub proposed_principal_minor: i64,
+    #[prost(int64, tag="100")]
+    pub ledger_balance_snapshot_minor: i64,
+    #[prost(bool, tag="110")]
+    pub interest_known: bool,
+    #[prost(string, tag="120")]
+    pub result_contract_id: ::prost::alloc::string::String,
+    #[prost(int32, tag="130")]
+    pub attempts: i32,
+    #[prost(string, tag="140")]
+    pub failure_reason: ::prost::alloc::string::String,
+    #[prost(message, optional, tag="150")]
+    pub created_at: ::core::option::Option<::prost_types::Timestamp>,
+}
+/// Interest of an account: an estimate. Money is in minor units of the account.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InterestProjection {
+    #[prost(string, tag="10")]
+    pub account_id: ::prost::alloc::string::String,
+    /// "ok", or "terms_missing" when no interest terms are set (nothing else is filled).
+    #[prost(string, tag="20")]
+    pub state: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub as_of: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub principal_minor: i64,
+    #[prost(string, tag="50")]
+    pub annual_rate_pct: ::prost::alloc::string::String,
+    #[prost(enumeration="InterestMethod", tag="60")]
+    pub method: i32,
+    #[prost(enumeration="DayCount", tag="70")]
+    pub day_count: i32,
+    #[prost(int32, tag="80")]
+    pub days_elapsed: i32,
+    #[prost(int32, tag="90")]
+    pub days_remaining: i32,
+    /// Gross interest earned from the start of the accrual to as_of (estimate, paid or not).
+    #[prost(int64, tag="100")]
+    pub accrued_total_to_date: i64,
+    /// Interest a bank really paid (receipts), wherever it landed.
+    #[prost(int64, tag="110")]
+    pub actual_interest_received: i64,
+    /// Accrued but not yet received: max(0, accrued - received).
+    #[prost(int64, tag="120")]
+    pub projected_interest_to_date: i64,
+    /// Gross estimate from as_of to the end of the window.
+    #[prost(int64, tag="130")]
+    pub projected_future_interest: i64,
+    /// accrued + future, ignoring what was received.
+    #[prost(int64, tag="140")]
+    pub gross_projected_interest: i64,
+    /// Still expected to arrive: projected_interest_to_date + projected_future_interest, never negative.
+    #[prost(int64, tag="150")]
+    pub projected_unreceived_interest: i64,
+    /// received + projected_unreceived_interest.
+    #[prost(int64, tag="160")]
+    pub expected_total_interest: i64,
+    /// received - accrued (signed): why the bank paid more or less than the estimate. Informational, never posted.
+    #[prost(int64, tag="170")]
+    pub actual_vs_estimated_variance: i64,
+    /// received - estimated over the periods that have a receipt only (0 when nothing is recorded): what to tell the user
+    /// about how far the bank was from the estimate. Unrecorded periods are not a shortfall.
+    #[prost(int64, tag="230")]
+    pub matched_period_variance: i64,
+    /// The actual balance plus the remaining interest that will be credited into this account.
+    #[prost(int64, tag="180")]
+    pub projected_balance: i64,
+    #[prost(int64, tag="190")]
+    pub projected_maturity_value: i64,
+    #[prost(string, tag="200")]
+    pub last_calculated_on: ::prost::alloc::string::String,
+    /// Machine keys of the assumptions behind the estimate.
+    #[prost(string, repeated, tag="210")]
+    pub assumptions: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(message, repeated, tag="220")]
+    pub monthly: ::prost::alloc::vec::Vec<ProjectionMonth>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ProjectionMonth {
+    /// First day of the month.
+    #[prost(string, tag="10")]
+    pub month: ::prost::alloc::string::String,
+    #[prost(int64, tag="20")]
+    pub accrued_in_month: i64,
+    #[prost(int64, tag="30")]
+    pub cumulative_accrued: i64,
+    /// What the bank paid with a receipt dated in that month (past months only).
+    #[prost(int64, tag="40")]
+    pub actual_received: i64,
+    /// "actual" for a month that is over, "projected" for one that is not.
+    #[prost(string, tag="50")]
+    pub kind: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetInterestTermsRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="40")]
+    pub annual_rate_pct: ::prost::alloc::string::String,
+    #[prost(enumeration="InterestMethod", tag="50")]
+    pub method: i32,
+    #[prost(enumeration="DayCount", tag="60")]
+    pub day_count: i32,
+    #[prost(enumeration="Capitalization", tag="70")]
+    pub capitalization: i32,
+    #[prost(enumeration="PayoutFrequency", tag="80")]
+    pub payout: i32,
+    #[prost(enumeration="InterestDestination", tag="90")]
+    pub destination: i32,
+    #[prost(string, tag="100")]
+    pub effective_from: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetInterestTermsResponse {
+    #[prost(message, optional, tag="10")]
+    pub terms: ::core::option::Option<InterestTerms>,
+    #[prost(message, repeated, tag="20")]
+    pub history: ::prost::alloc::vec::Vec<InterestTerms>,
+    /// Keys of non-blocking warnings, e.g. "interest_already_recorded".
+    #[prost(string, repeated, tag="30")]
+    pub warnings: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(bool, tag="40")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListInterestTermsRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub account_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListInterestTermsResponse {
+    #[prost(message, repeated, tag="10")]
+    pub terms: ::prost::alloc::vec::Vec<InterestTerms>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CancelScheduledInterestTermsRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub terms_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CancelScheduledInterestTermsResponse {
+    #[prost(message, repeated, tag="10")]
+    pub history: ::prost::alloc::vec::Vec<InterestTerms>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RecordInterestPaymentRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    /// The savings or term-deposit account that earned the interest.
+    #[prost(string, tag="30")]
+    pub account_id: ::prost::alloc::string::String,
+    /// The account the bank paid it into (the same account, or another one).
+    #[prost(string, tag="40")]
+    pub received_into_account_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="50")]
+    pub amount_minor: i64,
+    #[prost(string, tag="60")]
+    pub occurred_on: ::prost::alloc::string::String,
+    /// The interest period [period_from, period_to) this payment settles.
+    #[prost(string, tag="70")]
+    pub period_from: ::prost::alloc::string::String,
+    #[prost(string, tag="80")]
+    pub period_to: ::prost::alloc::string::String,
+    #[prost(string, tag="90")]
+    pub note: ::prost::alloc::string::String,
+    /// The member the interest is booked under; empty = the owner of the account.
+    #[prost(string, tag="100")]
+    pub paid_by: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RecordInterestPaymentResponse {
+    #[prost(message, optional, tag="10")]
+    pub transaction: ::core::option::Option<Transaction>,
+    #[prost(bool, tag="20")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetInterestProjectionRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub account_id: ::prost::alloc::string::String,
+    /// Empty = today of the workspace.
+    #[prost(string, tag="30")]
+    pub as_of: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetInterestProjectionResponse {
+    #[prost(message, optional, tag="10")]
+    pub projection: ::core::option::Option<InterestProjection>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetInterestProjectionsRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    /// At most 100.
+    #[prost(string, repeated, tag="20")]
+    pub account_ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(string, tag="30")]
+    pub as_of: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetInterestProjectionsResponse {
+    /// Without the monthly rows; accounts the caller cannot view are left out.
+    #[prost(message, repeated, tag="10")]
+    pub projections: ::prost::alloc::vec::Vec<InterestProjection>,
+}
+/// The contract of a deposit: what the bank agreed (the data), as entered.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DepositContractInput {
+    #[prost(string, tag="10")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub maturity_date: ::prost::alloc::string::String,
+    #[prost(message, optional, tag="30")]
+    pub terms: ::core::option::Option<DepositTermsInput>,
+    #[prost(enumeration="MaturityInstruction", tag="40")]
+    pub maturity_instruction: i32,
+    #[prost(enumeration="EarlyWithdrawalPolicy", tag="50")]
+    pub early_withdrawal_policy: i32,
+    #[prost(string, tag="60")]
+    pub early_note: ::prost::alloc::string::String,
+    #[prost(bool, tag="70")]
+    pub auto_renew: bool,
+    #[prost(message, optional, tag="80")]
+    pub auto_renew_terms: ::core::option::Option<AutoRenewTerms>,
+    /// Where interest goes when the contract renews the principal only, and where a payout goes.
+    #[prost(string, tag="90")]
+    pub interest_account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="100")]
+    pub payout_account_id: ::prost::alloc::string::String,
+    #[prost(enumeration="AccountVisibility", tag="110")]
+    pub visibility: i32,
+    #[prost(bool, tag="120")]
+    pub include_in_overview: bool,
+    /// With RESTRICTED visibility: the members who may see (or also write) the new account, besides its owner.
+    #[prost(message, repeated, tag="130")]
+    pub grants: ::prost::alloc::vec::Vec<AccessGrant>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct OpenTermDepositRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    /// The account the money comes from (an asset account in the same currency). Not used for an existing deposit.
+    #[prost(string, tag="30")]
+    pub source_account_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub principal_minor: i64,
+    /// A new deposit starts today of the workspace. An existing deposit (existing = true) starts on the day it really did,
+    /// today or earlier.
+    #[prost(string, tag="50")]
+    pub start_date: ::prost::alloc::string::String,
+    #[prost(message, optional, tag="60")]
+    pub contract: ::core::option::Option<DepositContractInput>,
+    #[prost(string, tag="70")]
+    pub note: ::prost::alloc::string::String,
+    /// A deposit that already existed before it was entered: no account funds it, its principal is recorded as the opening
+    /// balance of the new account on the start date (not an income, not a transfer). Interest the bank paid since is entered
+    /// afterwards, period by period, with RecordInterestPayment.
+    #[prost(bool, tag="80")]
+    pub existing: bool,
+    /// Existing deposit only: the currency (empty = the default currency of the workspace).
+    #[prost(string, tag="90")]
+    pub currency: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct OpenTermDepositResponse {
+    #[prost(message, optional, tag="10")]
+    pub account: ::core::option::Option<Account>,
+    #[prost(message, optional, tag="20")]
+    pub contract: ::core::option::Option<DepositContract>,
+    #[prost(message, optional, tag="30")]
+    pub funding: ::core::option::Option<Transaction>,
+    #[prost(bool, tag="40")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetDepositContractRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    /// Either one.
+    #[prost(string, tag="20")]
+    pub account_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub contract_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetDepositContractResponse {
+    #[prost(message, optional, tag="10")]
+    pub contract: ::core::option::Option<DepositContract>,
+    /// The chain of renewals this contract belongs to, oldest first.
+    #[prost(message, repeated, tag="20")]
+    pub chain: ::prost::alloc::vec::Vec<DepositContract>,
+    #[prost(message, optional, tag="30")]
+    pub proposal: ::core::option::Option<RenewalProposal>,
+    #[prost(message, repeated, tag="40")]
+    pub events: ::prost::alloc::vec::Vec<DepositEvent>,
+    #[prost(message, optional, tag="50")]
+    pub terms_history_head: ::core::option::Option<InterestTerms>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListDepositContractsRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(bool, tag="20")]
+    pub include_terminal: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListDepositContractsResponse {
+    #[prost(message, repeated, tag="10")]
+    pub contracts: ::prost::alloc::vec::Vec<DepositContract>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CorrectDepositTermsRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub contract_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub expected_version: i64,
+    #[prost(string, tag="50")]
+    pub reason: ::prost::alloc::string::String,
+    /// Fields to change; absent/unspecified keeps the value.
+    #[prost(message, optional, tag="60")]
+    pub terms: ::core::option::Option<DepositTermsInput>,
+    #[prost(string, tag="70")]
+    pub maturity_date: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CorrectDepositTermsResponse {
+    #[prost(message, optional, tag="10")]
+    pub contract: ::core::option::Option<DepositContract>,
+    #[prost(bool, tag="20")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetDepositAutoRenewRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub contract_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub expected_version: i64,
+    #[prost(bool, tag="50")]
+    pub auto_renew: bool,
+    #[prost(message, optional, tag="60")]
+    pub auto_renew_terms: ::core::option::Option<AutoRenewTerms>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetDepositAutoRenewResponse {
+    #[prost(message, optional, tag="10")]
+    pub contract: ::core::option::Option<DepositContract>,
+    #[prost(bool, tag="20")]
+    pub replayed: bool,
+}
+/// An amount a bank withholds (tax, a fee, a penalty), posted as an expense on the deposit account.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct Deduction {
+    #[prost(int64, tag="10")]
+    pub amount_minor: i64,
+    /// An expense category; empty = the system category of the operation.
+    #[prost(string, tag="20")]
+    pub category_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub note: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SettleDepositMaturityRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub contract_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub expected_version: i64,
+    #[prost(enumeration="SettlementAction", tag="50")]
+    pub action: i32,
+    /// The rollover or payout date: on or after the maturity date, not in the future.
+    #[prost(string, tag="60")]
+    pub settled_on: ::prost::alloc::string::String,
+    /// The principal the bank returns (must equal the contract principal).
+    #[prost(int64, tag="70")]
+    pub principal_minor: i64,
+    /// Interest already credited into this deposit account and still in it.
+    #[prost(int64, tag="80")]
+    pub credited_interest_minor: i64,
+    /// Gross interest the bank pays now, not recorded yet.
+    #[prost(int64, tag="90")]
+    pub unpaid_interest_minor: i64,
+    /// What the bank withholds from the interest (not from the principal).
+    #[prost(message, repeated, tag="100")]
+    pub deductions: ::prost::alloc::vec::Vec<Deduction>,
+    /// PAYOUT: the account that receives everything, and the cash that reached it (must equal the total).
+    #[prost(string, tag="110")]
+    pub payout_account_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="120")]
+    pub net_received_minor: i64,
+    /// RENEW_PRINCIPAL: where the interest goes.
+    #[prost(string, tag="130")]
+    pub interest_account_id: ::prost::alloc::string::String,
+    /// RENEW_*: the new contract (its maturity date is required: it comes from the bank).
+    #[prost(message, optional, tag="140")]
+    pub new_contract: ::core::option::Option<DepositContractInput>,
+    /// The member the interest and the withheld amounts are booked under; empty = the owner of the deposit account.
+    #[prost(string, tag="150")]
+    pub paid_by: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SettleDepositMaturityResponse {
+    #[prost(message, optional, tag="10")]
+    pub contract: ::core::option::Option<DepositContract>,
+    /// The contract the old one was renewed into, with its new account.
+    #[prost(message, optional, tag="20")]
+    pub new_contract: ::core::option::Option<DepositContract>,
+    #[prost(message, optional, tag="30")]
+    pub new_account: ::core::option::Option<Account>,
+    #[prost(message, repeated, tag="40")]
+    pub transactions: ::prost::alloc::vec::Vec<Transaction>,
+    /// What the server used: the ledger balance, principal, credited and unpaid interest, withheld and the total settled.
+    #[prost(int64, tag="50")]
+    pub ledger_balance_minor: i64,
+    #[prost(int64, tag="60")]
+    pub withheld_minor: i64,
+    #[prost(int64, tag="70")]
+    pub total_settled_minor: i64,
+    #[prost(bool, tag="80")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct EarlyWithdrawTermDepositRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub contract_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub expected_version: i64,
+    #[prost(string, tag="50")]
+    pub withdrawn_on: ::prost::alloc::string::String,
+    #[prost(string, tag="60")]
+    pub receiving_account_id: ::prost::alloc::string::String,
+    /// Interest the bank paid (>= 0).
+    #[prost(int64, tag="70")]
+    pub interest_paid_minor: i64,
+    #[prost(message, repeated, tag="80")]
+    pub deductions: ::prost::alloc::vec::Vec<Deduction>,
+    /// The cash that reached the receiving account: must equal balance + interest - deductions.
+    #[prost(int64, tag="90")]
+    pub net_received_minor: i64,
+    /// Required when the contract's policy is NOT_ALLOWED.
+    #[prost(string, tag="100")]
+    pub override_reason: ::prost::alloc::string::String,
+    /// The member the interest and the fees are booked under; empty = the owner of the deposit account.
+    #[prost(string, tag="110")]
+    pub paid_by: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct EarlyWithdrawTermDepositResponse {
+    #[prost(message, optional, tag="10")]
+    pub contract: ::core::option::Option<DepositContract>,
+    #[prost(message, repeated, tag="20")]
+    pub transactions: ::prost::alloc::vec::Vec<Transaction>,
+    #[prost(int64, tag="30")]
+    pub ledger_balance_minor: i64,
+    /// Keys of non-blocking warnings, e.g. "penalty_policy_without_deduction".
+    #[prost(string, repeated, tag="40")]
+    pub warnings: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(bool, tag="50")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CancelDepositContractRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub idempotency_key: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub contract_id: ::prost::alloc::string::String,
+    #[prost(int64, tag="40")]
+    pub expected_version: i64,
+    #[prost(string, tag="50")]
+    pub reason: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CancelDepositContractResponse {
+    #[prost(message, optional, tag="10")]
+    pub contract: ::core::option::Option<DepositContract>,
+    #[prost(bool, tag="20")]
+    pub replayed: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListRenewalProposalsRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    /// Default: pending and failed ones only.
+    #[prost(bool, tag="20")]
+    pub include_resolved: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListRenewalProposalsResponse {
+    #[prost(message, repeated, tag="10")]
+    pub proposals: ::prost::alloc::vec::Vec<RenewalProposal>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DismissRenewalProposalRequest {
+    #[prost(string, tag="10")]
+    pub workspace_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub proposal_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DismissRenewalProposalResponse {
+    #[prost(message, optional, tag="10")]
+    pub proposal: ::core::option::Option<RenewalProposal>,
+    #[prost(bool, tag="20")]
+    pub already_applied: bool,
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum AccountType {
@@ -3605,6 +4400,9 @@ pub enum AccountType {
     Other = 5,
     /// A liability: the balance is the amount owed.
     CreditCard = 6,
+    /// A fixed-term deposit: an asset with exactly one deposit contract, created only by OpenTermDeposit and moved only by the
+    /// deposit workflows (no income, expense or transfer of its own).
+    TermDeposit = 7,
 }
 impl AccountType {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -3620,6 +4418,7 @@ impl AccountType {
             AccountType::Savings => "ACCOUNT_TYPE_SAVINGS",
             AccountType::Other => "ACCOUNT_TYPE_OTHER",
             AccountType::CreditCard => "ACCOUNT_TYPE_CREDIT_CARD",
+            AccountType::TermDeposit => "ACCOUNT_TYPE_TERM_DEPOSIT",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -3632,6 +4431,7 @@ impl AccountType {
             "ACCOUNT_TYPE_SAVINGS" => Some(Self::Savings),
             "ACCOUNT_TYPE_OTHER" => Some(Self::Other),
             "ACCOUNT_TYPE_CREDIT_CARD" => Some(Self::CreditCard),
+            "ACCOUNT_TYPE_TERM_DEPOSIT" => Some(Self::TermDeposit),
             _ => None,
         }
     }
@@ -4452,6 +5252,487 @@ impl TransactionEventKind {
             "TRANSACTION_EVENT_KIND_CREATED" => Some(Self::Created),
             "TRANSACTION_EVENT_KIND_VOIDED" => Some(Self::Voided),
             "TRANSACTION_EVENT_KIND_RESTORED" => Some(Self::Restored),
+            _ => None,
+        }
+    }
+}
+// ---- savings interest and term deposits ----------------------------------------------------------------------------
+//
+// Interest is an estimate until a bank pays it: nothing here posts a projected amount. Dates are YYYY-MM-DD. Rates are
+// decimal strings in percent per year ("5.2"); money is int64 minor units. Date intervals are half-open: a rate row is
+// in force from effective_from (inclusive) to effective_to (exclusive; empty = open-ended).
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum InterestMethod {
+    Unspecified = 0,
+    Simple = 1,
+    Compound = 2,
+}
+impl InterestMethod {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            InterestMethod::Unspecified => "INTEREST_METHOD_UNSPECIFIED",
+            InterestMethod::Simple => "INTEREST_METHOD_SIMPLE",
+            InterestMethod::Compound => "INTEREST_METHOD_COMPOUND",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "INTEREST_METHOD_UNSPECIFIED" => Some(Self::Unspecified),
+            "INTEREST_METHOD_SIMPLE" => Some(Self::Simple),
+            "INTEREST_METHOD_COMPOUND" => Some(Self::Compound),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum DayCount {
+    Unspecified = 0,
+    Actual365 = 1,
+    Actual360 = 2,
+    /// 30/360 US (Bond Basis, with the February end-of-month rules).
+    Thirty360Us = 3,
+    /// European 30E/360.
+    ThirtyE360 = 4,
+}
+impl DayCount {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            DayCount::Unspecified => "DAY_COUNT_UNSPECIFIED",
+            DayCount::Actual365 => "DAY_COUNT_ACTUAL_365",
+            DayCount::Actual360 => "DAY_COUNT_ACTUAL_360",
+            DayCount::Thirty360Us => "DAY_COUNT_THIRTY_360_US",
+            DayCount::ThirtyE360 => "DAY_COUNT_THIRTY_E_360",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "DAY_COUNT_UNSPECIFIED" => Some(Self::Unspecified),
+            "DAY_COUNT_ACTUAL_365" => Some(Self::Actual365),
+            "DAY_COUNT_ACTUAL_360" => Some(Self::Actual360),
+            "DAY_COUNT_THIRTY_360_US" => Some(Self::Thirty360Us),
+            "DAY_COUNT_THIRTY_E_360" => Some(Self::ThirtyE360),
+            _ => None,
+        }
+    }
+}
+/// How estimated interest joins the accrual base (not when the bank pays).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum Capitalization {
+    Unspecified = 0,
+    None = 1,
+    Daily = 2,
+    Monthly = 3,
+    Quarterly = 4,
+    Yearly = 5,
+}
+impl Capitalization {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Capitalization::Unspecified => "CAPITALIZATION_UNSPECIFIED",
+            Capitalization::None => "CAPITALIZATION_NONE",
+            Capitalization::Daily => "CAPITALIZATION_DAILY",
+            Capitalization::Monthly => "CAPITALIZATION_MONTHLY",
+            Capitalization::Quarterly => "CAPITALIZATION_QUARTERLY",
+            Capitalization::Yearly => "CAPITALIZATION_YEARLY",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "CAPITALIZATION_UNSPECIFIED" => Some(Self::Unspecified),
+            "CAPITALIZATION_NONE" => Some(Self::None),
+            "CAPITALIZATION_DAILY" => Some(Self::Daily),
+            "CAPITALIZATION_MONTHLY" => Some(Self::Monthly),
+            "CAPITALIZATION_QUARTERLY" => Some(Self::Quarterly),
+            "CAPITALIZATION_YEARLY" => Some(Self::Yearly),
+            _ => None,
+        }
+    }
+}
+/// When the bank actually pays interest.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum PayoutFrequency {
+    Unspecified = 0,
+    Monthly = 1,
+    Quarterly = 2,
+    Maturity = 3,
+}
+impl PayoutFrequency {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            PayoutFrequency::Unspecified => "PAYOUT_FREQUENCY_UNSPECIFIED",
+            PayoutFrequency::Monthly => "PAYOUT_FREQUENCY_MONTHLY",
+            PayoutFrequency::Quarterly => "PAYOUT_FREQUENCY_QUARTERLY",
+            PayoutFrequency::Maturity => "PAYOUT_FREQUENCY_MATURITY",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "PAYOUT_FREQUENCY_UNSPECIFIED" => Some(Self::Unspecified),
+            "PAYOUT_FREQUENCY_MONTHLY" => Some(Self::Monthly),
+            "PAYOUT_FREQUENCY_QUARTERLY" => Some(Self::Quarterly),
+            "PAYOUT_FREQUENCY_MATURITY" => Some(Self::Maturity),
+            _ => None,
+        }
+    }
+}
+/// Where periodic interest lands: credited into the account itself, or paid to another account.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum InterestDestination {
+    Unspecified = 0,
+    InAccount = 1,
+    External = 2,
+}
+impl InterestDestination {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            InterestDestination::Unspecified => "INTEREST_DESTINATION_UNSPECIFIED",
+            InterestDestination::InAccount => "INTEREST_DESTINATION_IN_ACCOUNT",
+            InterestDestination::External => "INTEREST_DESTINATION_EXTERNAL",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "INTEREST_DESTINATION_UNSPECIFIED" => Some(Self::Unspecified),
+            "INTEREST_DESTINATION_IN_ACCOUNT" => Some(Self::InAccount),
+            "INTEREST_DESTINATION_EXTERNAL" => Some(Self::External),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum RateType {
+    Unspecified = 0,
+    Fixed = 1,
+    Floating = 2,
+}
+impl RateType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            RateType::Unspecified => "RATE_TYPE_UNSPECIFIED",
+            RateType::Fixed => "RATE_TYPE_FIXED",
+            RateType::Floating => "RATE_TYPE_FLOATING",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "RATE_TYPE_UNSPECIFIED" => Some(Self::Unspecified),
+            "RATE_TYPE_FIXED" => Some(Self::Fixed),
+            "RATE_TYPE_FLOATING" => Some(Self::Floating),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum RateAdjustmentPolicy {
+    Unspecified = 0,
+    /// The bank announces a change; the user enters it.
+    ManualNotice = 1,
+    /// The rate may change only on the reset dates.
+    PeriodicReset = 2,
+}
+impl RateAdjustmentPolicy {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            RateAdjustmentPolicy::Unspecified => "RATE_ADJUSTMENT_POLICY_UNSPECIFIED",
+            RateAdjustmentPolicy::ManualNotice => "RATE_ADJUSTMENT_POLICY_MANUAL_NOTICE",
+            RateAdjustmentPolicy::PeriodicReset => "RATE_ADJUSTMENT_POLICY_PERIODIC_RESET",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "RATE_ADJUSTMENT_POLICY_UNSPECIFIED" => Some(Self::Unspecified),
+            "RATE_ADJUSTMENT_POLICY_MANUAL_NOTICE" => Some(Self::ManualNotice),
+            "RATE_ADJUSTMENT_POLICY_PERIODIC_RESET" => Some(Self::PeriodicReset),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum RateResetFrequency {
+    Unspecified = 0,
+    Monthly = 1,
+    Quarterly = 2,
+    Semiannual = 3,
+    Yearly = 4,
+}
+impl RateResetFrequency {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            RateResetFrequency::Unspecified => "RATE_RESET_FREQUENCY_UNSPECIFIED",
+            RateResetFrequency::Monthly => "RATE_RESET_FREQUENCY_MONTHLY",
+            RateResetFrequency::Quarterly => "RATE_RESET_FREQUENCY_QUARTERLY",
+            RateResetFrequency::Semiannual => "RATE_RESET_FREQUENCY_SEMIANNUAL",
+            RateResetFrequency::Yearly => "RATE_RESET_FREQUENCY_YEARLY",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "RATE_RESET_FREQUENCY_UNSPECIFIED" => Some(Self::Unspecified),
+            "RATE_RESET_FREQUENCY_MONTHLY" => Some(Self::Monthly),
+            "RATE_RESET_FREQUENCY_QUARTERLY" => Some(Self::Quarterly),
+            "RATE_RESET_FREQUENCY_SEMIANNUAL" => Some(Self::Semiannual),
+            "RATE_RESET_FREQUENCY_YEARLY" => Some(Self::Yearly),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum MaturityInstruction {
+    Unspecified = 0,
+    Payout = 1,
+    RenewPrincipal = 2,
+    RenewPrincipalAndInterest = 3,
+}
+impl MaturityInstruction {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            MaturityInstruction::Unspecified => "MATURITY_INSTRUCTION_UNSPECIFIED",
+            MaturityInstruction::Payout => "MATURITY_INSTRUCTION_PAYOUT",
+            MaturityInstruction::RenewPrincipal => "MATURITY_INSTRUCTION_RENEW_PRINCIPAL",
+            MaturityInstruction::RenewPrincipalAndInterest => "MATURITY_INSTRUCTION_RENEW_PRINCIPAL_AND_INTEREST",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "MATURITY_INSTRUCTION_UNSPECIFIED" => Some(Self::Unspecified),
+            "MATURITY_INSTRUCTION_PAYOUT" => Some(Self::Payout),
+            "MATURITY_INSTRUCTION_RENEW_PRINCIPAL" => Some(Self::RenewPrincipal),
+            "MATURITY_INSTRUCTION_RENEW_PRINCIPAL_AND_INTEREST" => Some(Self::RenewPrincipalAndInterest),
+            _ => None,
+        }
+    }
+}
+/// What the bank's terms say about withdrawing early. PENALTY only states that a penalty applies; amounts always come from the user.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum EarlyWithdrawalPolicy {
+    Unspecified = 0,
+    NotAllowed = 1,
+    Penalty = 2,
+    ForfeitInterest = 3,
+    Custom = 4,
+}
+impl EarlyWithdrawalPolicy {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            EarlyWithdrawalPolicy::Unspecified => "EARLY_WITHDRAWAL_POLICY_UNSPECIFIED",
+            EarlyWithdrawalPolicy::NotAllowed => "EARLY_WITHDRAWAL_POLICY_NOT_ALLOWED",
+            EarlyWithdrawalPolicy::Penalty => "EARLY_WITHDRAWAL_POLICY_PENALTY",
+            EarlyWithdrawalPolicy::ForfeitInterest => "EARLY_WITHDRAWAL_POLICY_FORFEIT_INTEREST",
+            EarlyWithdrawalPolicy::Custom => "EARLY_WITHDRAWAL_POLICY_CUSTOM",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "EARLY_WITHDRAWAL_POLICY_UNSPECIFIED" => Some(Self::Unspecified),
+            "EARLY_WITHDRAWAL_POLICY_NOT_ALLOWED" => Some(Self::NotAllowed),
+            "EARLY_WITHDRAWAL_POLICY_PENALTY" => Some(Self::Penalty),
+            "EARLY_WITHDRAWAL_POLICY_FORFEIT_INTEREST" => Some(Self::ForfeitInterest),
+            "EARLY_WITHDRAWAL_POLICY_CUSTOM" => Some(Self::Custom),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum DepositStatus {
+    Unspecified = 0,
+    Active = 1,
+    /// Past its maturity date and waiting to be settled.
+    Matured = 2,
+    Renewed = 3,
+    Closed = 4,
+    EarlyWithdrawn = 5,
+    Cancelled = 6,
+}
+impl DepositStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            DepositStatus::Unspecified => "DEPOSIT_STATUS_UNSPECIFIED",
+            DepositStatus::Active => "DEPOSIT_STATUS_ACTIVE",
+            DepositStatus::Matured => "DEPOSIT_STATUS_MATURED",
+            DepositStatus::Renewed => "DEPOSIT_STATUS_RENEWED",
+            DepositStatus::Closed => "DEPOSIT_STATUS_CLOSED",
+            DepositStatus::EarlyWithdrawn => "DEPOSIT_STATUS_EARLY_WITHDRAWN",
+            DepositStatus::Cancelled => "DEPOSIT_STATUS_CANCELLED",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "DEPOSIT_STATUS_UNSPECIFIED" => Some(Self::Unspecified),
+            "DEPOSIT_STATUS_ACTIVE" => Some(Self::Active),
+            "DEPOSIT_STATUS_MATURED" => Some(Self::Matured),
+            "DEPOSIT_STATUS_RENEWED" => Some(Self::Renewed),
+            "DEPOSIT_STATUS_CLOSED" => Some(Self::Closed),
+            "DEPOSIT_STATUS_EARLY_WITHDRAWN" => Some(Self::EarlyWithdrawn),
+            "DEPOSIT_STATUS_CANCELLED" => Some(Self::Cancelled),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum SettlementAction {
+    Unspecified = 0,
+    Payout = 1,
+    RenewPrincipal = 2,
+    RenewPrincipalAndInterest = 3,
+}
+impl SettlementAction {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            SettlementAction::Unspecified => "SETTLEMENT_ACTION_UNSPECIFIED",
+            SettlementAction::Payout => "SETTLEMENT_ACTION_PAYOUT",
+            SettlementAction::RenewPrincipal => "SETTLEMENT_ACTION_RENEW_PRINCIPAL",
+            SettlementAction::RenewPrincipalAndInterest => "SETTLEMENT_ACTION_RENEW_PRINCIPAL_AND_INTEREST",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "SETTLEMENT_ACTION_UNSPECIFIED" => Some(Self::Unspecified),
+            "SETTLEMENT_ACTION_PAYOUT" => Some(Self::Payout),
+            "SETTLEMENT_ACTION_RENEW_PRINCIPAL" => Some(Self::RenewPrincipal),
+            "SETTLEMENT_ACTION_RENEW_PRINCIPAL_AND_INTEREST" => Some(Self::RenewPrincipalAndInterest),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum ProposalMode {
+    Unspecified = 0,
+    Confirm = 1,
+    AutoPrincipal = 2,
+}
+impl ProposalMode {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            ProposalMode::Unspecified => "PROPOSAL_MODE_UNSPECIFIED",
+            ProposalMode::Confirm => "PROPOSAL_MODE_CONFIRM",
+            ProposalMode::AutoPrincipal => "PROPOSAL_MODE_AUTO_PRINCIPAL",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "PROPOSAL_MODE_UNSPECIFIED" => Some(Self::Unspecified),
+            "PROPOSAL_MODE_CONFIRM" => Some(Self::Confirm),
+            "PROPOSAL_MODE_AUTO_PRINCIPAL" => Some(Self::AutoPrincipal),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum ProposalStatus {
+    Unspecified = 0,
+    Pending = 1,
+    Executing = 2,
+    Executed = 3,
+    Dismissed = 4,
+    Failed = 5,
+    Superseded = 6,
+}
+impl ProposalStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            ProposalStatus::Unspecified => "PROPOSAL_STATUS_UNSPECIFIED",
+            ProposalStatus::Pending => "PROPOSAL_STATUS_PENDING",
+            ProposalStatus::Executing => "PROPOSAL_STATUS_EXECUTING",
+            ProposalStatus::Executed => "PROPOSAL_STATUS_EXECUTED",
+            ProposalStatus::Dismissed => "PROPOSAL_STATUS_DISMISSED",
+            ProposalStatus::Failed => "PROPOSAL_STATUS_FAILED",
+            ProposalStatus::Superseded => "PROPOSAL_STATUS_SUPERSEDED",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "PROPOSAL_STATUS_UNSPECIFIED" => Some(Self::Unspecified),
+            "PROPOSAL_STATUS_PENDING" => Some(Self::Pending),
+            "PROPOSAL_STATUS_EXECUTING" => Some(Self::Executing),
+            "PROPOSAL_STATUS_EXECUTED" => Some(Self::Executed),
+            "PROPOSAL_STATUS_DISMISSED" => Some(Self::Dismissed),
+            "PROPOSAL_STATUS_FAILED" => Some(Self::Failed),
+            "PROPOSAL_STATUS_SUPERSEDED" => Some(Self::Superseded),
             _ => None,
         }
     }

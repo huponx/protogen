@@ -20,6 +20,11 @@ package com.huponx.protogen.finance.v1
   * @param statementDay
   *   Credit card with a payment due day only: the day of the month the statement closes (1..31, 0 = not set) and how many days the
   *   bank closes it earlier (negative) or later (positive) than that day, -7..7.
+  * @param capabilities
+  *   What the caller may do on this account, from its type, the caller's access and whether it is archived.
+  * @param interestTerms
+  *   Savings and term deposit: the interest terms in force today (absent when none is set), and for a term deposit the
+  *   contract in short. Stored values only: projections are never part of an account (GetInterestProjection(s)).
   */
 @SerialVersionUID(0L)
 final case class Account(
@@ -44,6 +49,9 @@ final case class Account(
     paymentDueNextBusinessDay: _root_.scala.Boolean = false,
     statementDay: _root_.scala.Int = 0,
     statementOffsetDays: _root_.scala.Int = 0,
+    capabilities: _root_.scala.Option[com.huponx.protogen.finance.v1.AccountCapabilities] = _root_.scala.None,
+    interestTerms: _root_.scala.Option[com.huponx.protogen.finance.v1.InterestTerms] = _root_.scala.None,
+    depositContract: _root_.scala.Option[com.huponx.protogen.finance.v1.DepositContractSummary] = _root_.scala.None,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Account] {
     @transient
@@ -197,6 +205,18 @@ final case class Account(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(210, __value)
         }
       };
+      if (capabilities.isDefined) {
+        val __value = capabilities.get
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
+      if (interestTerms.isDefined) {
+        val __value = interestTerms.get
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
+      if (depositContract.isDefined) {
+        val __value = depositContract.get
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -336,6 +356,24 @@ final case class Account(
           _output__.writeInt32(210, __v)
         }
       };
+      capabilities.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(220, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
+      interestTerms.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(230, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
+      depositContract.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(240, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): Account = copy(id = __v)
@@ -359,6 +397,15 @@ final case class Account(
     def withPaymentDueNextBusinessDay(__v: _root_.scala.Boolean): Account = copy(paymentDueNextBusinessDay = __v)
     def withStatementDay(__v: _root_.scala.Int): Account = copy(statementDay = __v)
     def withStatementOffsetDays(__v: _root_.scala.Int): Account = copy(statementOffsetDays = __v)
+    def getCapabilities: com.huponx.protogen.finance.v1.AccountCapabilities = capabilities.getOrElse(com.huponx.protogen.finance.v1.AccountCapabilities.defaultInstance)
+    def clearCapabilities: Account = copy(capabilities = _root_.scala.None)
+    def withCapabilities(__v: com.huponx.protogen.finance.v1.AccountCapabilities): Account = copy(capabilities = Option(__v))
+    def getInterestTerms: com.huponx.protogen.finance.v1.InterestTerms = interestTerms.getOrElse(com.huponx.protogen.finance.v1.InterestTerms.defaultInstance)
+    def clearInterestTerms: Account = copy(interestTerms = _root_.scala.None)
+    def withInterestTerms(__v: com.huponx.protogen.finance.v1.InterestTerms): Account = copy(interestTerms = Option(__v))
+    def getDepositContract: com.huponx.protogen.finance.v1.DepositContractSummary = depositContract.getOrElse(com.huponx.protogen.finance.v1.DepositContractSummary.defaultInstance)
+    def clearDepositContract: Account = copy(depositContract = _root_.scala.None)
+    def withDepositContract(__v: com.huponx.protogen.finance.v1.DepositContractSummary): Account = copy(depositContract = Option(__v))
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -447,6 +494,9 @@ final case class Account(
           val __t = statementOffsetDays
           if (__t != 0) __t else null
         }
+        case 220 => capabilities.orNull
+        case 230 => interestTerms.orNull
+        case 240 => depositContract.orNull
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -473,6 +523,9 @@ final case class Account(
         case 190 => _root_.scalapb.descriptors.PBoolean(paymentDueNextBusinessDay)
         case 200 => _root_.scalapb.descriptors.PInt(statementDay)
         case 210 => _root_.scalapb.descriptors.PInt(statementOffsetDays)
+        case 220 => capabilities.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 230 => interestTerms.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 240 => depositContract.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -504,6 +557,9 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     var __paymentDueNextBusinessDay: _root_.scala.Boolean = false
     var __statementDay: _root_.scala.Int = 0
     var __statementOffsetDays: _root_.scala.Int = 0
+    var __capabilities: _root_.scala.Option[com.huponx.protogen.finance.v1.AccountCapabilities] = _root_.scala.None
+    var __interestTerms: _root_.scala.Option[com.huponx.protogen.finance.v1.InterestTerms] = _root_.scala.None
+    var __depositContract: _root_.scala.Option[com.huponx.protogen.finance.v1.DepositContractSummary] = _root_.scala.None
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -552,6 +608,12 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
           __statementDay = _input__.readInt32()
         case 1680 =>
           __statementOffsetDays = _input__.readInt32()
+        case 1762 =>
+          __capabilities = _root_.scala.Option(__capabilities.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.AccountCapabilities](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 1842 =>
+          __interestTerms = _root_.scala.Option(__interestTerms.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.InterestTerms](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 1922 =>
+          __depositContract = _root_.scala.Option(__depositContract.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.finance.v1.DepositContractSummary](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -581,6 +643,9 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
         paymentDueNextBusinessDay = __paymentDueNextBusinessDay,
         statementDay = __statementDay,
         statementOffsetDays = __statementOffsetDays,
+        capabilities = __capabilities,
+        interestTerms = __interestTerms,
+        depositContract = __depositContract,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -608,13 +673,24 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
         paymentDueDay = __fieldsMap.get(scalaDescriptor.findFieldByNumber(180).get).map(_.as[_root_.scala.Int]).getOrElse(0),
         paymentDueNextBusinessDay = __fieldsMap.get(scalaDescriptor.findFieldByNumber(190).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         statementDay = __fieldsMap.get(scalaDescriptor.findFieldByNumber(200).get).map(_.as[_root_.scala.Int]).getOrElse(0),
-        statementOffsetDays = __fieldsMap.get(scalaDescriptor.findFieldByNumber(210).get).map(_.as[_root_.scala.Int]).getOrElse(0)
+        statementOffsetDays = __fieldsMap.get(scalaDescriptor.findFieldByNumber(210).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        capabilities = __fieldsMap.get(scalaDescriptor.findFieldByNumber(220).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.AccountCapabilities]]),
+        interestTerms = __fieldsMap.get(scalaDescriptor.findFieldByNumber(230).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.InterestTerms]]),
+        depositContract = __fieldsMap.get(scalaDescriptor.findFieldByNumber(240).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.finance.v1.DepositContractSummary]])
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
   def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = FinanceProto.javaDescriptor.getMessageTypes().get(1)
   def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = FinanceProto.scalaDescriptor.messages(1)
-  def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
+  def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
+    var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
+    (__number: @_root_.scala.unchecked) match {
+      case 220 => __out = com.huponx.protogen.finance.v1.AccountCapabilities
+      case 230 => __out = com.huponx.protogen.finance.v1.InterestTerms
+      case 240 => __out = com.huponx.protogen.finance.v1.DepositContractSummary
+    }
+    __out
+  }
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = {
     (__fieldNumber: @_root_.scala.unchecked) match {
@@ -643,7 +719,10 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     paymentDueDay = 0,
     paymentDueNextBusinessDay = false,
     statementDay = 0,
-    statementOffsetDays = 0
+    statementOffsetDays = 0,
+    capabilities = _root_.scala.None,
+    interestTerms = _root_.scala.None,
+    depositContract = _root_.scala.None
   )
   implicit class AccountLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.Account]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.Account](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -667,6 +746,12 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     def paymentDueNextBusinessDay: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.paymentDueNextBusinessDay)((c_, f_) => c_.copy(paymentDueNextBusinessDay = f_))
     def statementDay: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.statementDay)((c_, f_) => c_.copy(statementDay = f_))
     def statementOffsetDays: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.statementOffsetDays)((c_, f_) => c_.copy(statementOffsetDays = f_))
+    def capabilities: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.AccountCapabilities] = field(_.getCapabilities)((c_, f_) => c_.copy(capabilities = _root_.scala.Option(f_)))
+    def optionalCapabilities: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.AccountCapabilities]] = field(_.capabilities)((c_, f_) => c_.copy(capabilities = f_))
+    def interestTerms: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.InterestTerms] = field(_.getInterestTerms)((c_, f_) => c_.copy(interestTerms = _root_.scala.Option(f_)))
+    def optionalInterestTerms: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.InterestTerms]] = field(_.interestTerms)((c_, f_) => c_.copy(interestTerms = f_))
+    def depositContract: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.DepositContractSummary] = field(_.getDepositContract)((c_, f_) => c_.copy(depositContract = _root_.scala.Option(f_)))
+    def optionalDepositContract: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.finance.v1.DepositContractSummary]] = field(_.depositContract)((c_, f_) => c_.copy(depositContract = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val NAME_FIELD_NUMBER = 20
@@ -689,6 +774,9 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
   final val PAYMENT_DUE_NEXT_BUSINESS_DAY_FIELD_NUMBER = 190
   final val STATEMENT_DAY_FIELD_NUMBER = 200
   final val STATEMENT_OFFSET_DAYS_FIELD_NUMBER = 210
+  final val CAPABILITIES_FIELD_NUMBER = 220
+  final val INTEREST_TERMS_FIELD_NUMBER = 230
+  final val DEPOSIT_CONTRACT_FIELD_NUMBER = 240
   def of(
     id: _root_.scala.Predef.String,
     name: _root_.scala.Predef.String,
@@ -710,7 +798,10 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     paymentDueDay: _root_.scala.Int,
     paymentDueNextBusinessDay: _root_.scala.Boolean,
     statementDay: _root_.scala.Int,
-    statementOffsetDays: _root_.scala.Int
+    statementOffsetDays: _root_.scala.Int,
+    capabilities: _root_.scala.Option[com.huponx.protogen.finance.v1.AccountCapabilities],
+    interestTerms: _root_.scala.Option[com.huponx.protogen.finance.v1.InterestTerms],
+    depositContract: _root_.scala.Option[com.huponx.protogen.finance.v1.DepositContractSummary]
   ): _root_.com.huponx.protogen.finance.v1.Account = _root_.com.huponx.protogen.finance.v1.Account(
     id,
     name,
@@ -732,7 +823,10 @@ object Account extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.fin
     paymentDueDay,
     paymentDueNextBusinessDay,
     statementDay,
-    statementOffsetDays
+    statementOffsetDays,
+    capabilities,
+    interestTerms,
+    depositContract
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.Account])
 }

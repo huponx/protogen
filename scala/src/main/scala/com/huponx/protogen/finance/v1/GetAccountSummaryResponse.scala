@@ -5,6 +5,11 @@
 
 package com.huponx.protogen.finance.v1
 
+/** @param openingBalanceMinor
+  *   The balance at the start of the month (the opening balance of the account counts as already there) and at its end.
+  * @param interestReceivedMinor
+  *   The interest the bank paid for this account in the month (receipts, wherever the money landed), and the part of it that landed in this account.
+  */
 @SerialVersionUID(0L)
 final case class GetAccountSummaryResponse(
     account: _root_.scala.Option[com.huponx.protogen.finance.v1.Account] = _root_.scala.None,
@@ -14,6 +19,10 @@ final case class GetAccountSummaryResponse(
     transfersInMinor: _root_.scala.Long = 0L,
     transfersOutMinor: _root_.scala.Long = 0L,
     adjustmentsMinor: _root_.scala.Long = 0L,
+    openingBalanceMinor: _root_.scala.Long = 0L,
+    closingBalanceMinor: _root_.scala.Long = 0L,
+    interestReceivedMinor: _root_.scala.Long = 0L,
+    interestCreditedMinor: _root_.scala.Long = 0L,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[GetAccountSummaryResponse] {
     @transient
@@ -64,6 +73,34 @@ final case class GetAccountSummaryResponse(
         val __value = adjustmentsMinor
         if (__value != 0L) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(70, __value)
+        }
+      };
+      
+      {
+        val __value = openingBalanceMinor
+        if (__value != 0L) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(80, __value)
+        }
+      };
+      
+      {
+        val __value = closingBalanceMinor
+        if (__value != 0L) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(90, __value)
+        }
+      };
+      
+      {
+        val __value = interestReceivedMinor
+        if (__value != 0L) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(100, __value)
+        }
+      };
+      
+      {
+        val __value = interestCreditedMinor
+        if (__value != 0L) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(110, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -121,6 +158,30 @@ final case class GetAccountSummaryResponse(
           _output__.writeInt64(70, __v)
         }
       };
+      {
+        val __v = openingBalanceMinor
+        if (__v != 0L) {
+          _output__.writeInt64(80, __v)
+        }
+      };
+      {
+        val __v = closingBalanceMinor
+        if (__v != 0L) {
+          _output__.writeInt64(90, __v)
+        }
+      };
+      {
+        val __v = interestReceivedMinor
+        if (__v != 0L) {
+          _output__.writeInt64(100, __v)
+        }
+      };
+      {
+        val __v = interestCreditedMinor
+        if (__v != 0L) {
+          _output__.writeInt64(110, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def getAccount: com.huponx.protogen.finance.v1.Account = account.getOrElse(com.huponx.protogen.finance.v1.Account.defaultInstance)
@@ -132,6 +193,10 @@ final case class GetAccountSummaryResponse(
     def withTransfersInMinor(__v: _root_.scala.Long): GetAccountSummaryResponse = copy(transfersInMinor = __v)
     def withTransfersOutMinor(__v: _root_.scala.Long): GetAccountSummaryResponse = copy(transfersOutMinor = __v)
     def withAdjustmentsMinor(__v: _root_.scala.Long): GetAccountSummaryResponse = copy(adjustmentsMinor = __v)
+    def withOpeningBalanceMinor(__v: _root_.scala.Long): GetAccountSummaryResponse = copy(openingBalanceMinor = __v)
+    def withClosingBalanceMinor(__v: _root_.scala.Long): GetAccountSummaryResponse = copy(closingBalanceMinor = __v)
+    def withInterestReceivedMinor(__v: _root_.scala.Long): GetAccountSummaryResponse = copy(interestReceivedMinor = __v)
+    def withInterestCreditedMinor(__v: _root_.scala.Long): GetAccountSummaryResponse = copy(interestCreditedMinor = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -161,6 +226,22 @@ final case class GetAccountSummaryResponse(
           val __t = adjustmentsMinor
           if (__t != 0L) __t else null
         }
+        case 80 => {
+          val __t = openingBalanceMinor
+          if (__t != 0L) __t else null
+        }
+        case 90 => {
+          val __t = closingBalanceMinor
+          if (__t != 0L) __t else null
+        }
+        case 100 => {
+          val __t = interestReceivedMinor
+          if (__t != 0L) __t else null
+        }
+        case 110 => {
+          val __t = interestCreditedMinor
+          if (__t != 0L) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -173,6 +254,10 @@ final case class GetAccountSummaryResponse(
         case 50 => _root_.scalapb.descriptors.PLong(transfersInMinor)
         case 60 => _root_.scalapb.descriptors.PLong(transfersOutMinor)
         case 70 => _root_.scalapb.descriptors.PLong(adjustmentsMinor)
+        case 80 => _root_.scalapb.descriptors.PLong(openingBalanceMinor)
+        case 90 => _root_.scalapb.descriptors.PLong(closingBalanceMinor)
+        case 100 => _root_.scalapb.descriptors.PLong(interestReceivedMinor)
+        case 110 => _root_.scalapb.descriptors.PLong(interestCreditedMinor)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -190,6 +275,10 @@ object GetAccountSummaryResponse extends scalapb.GeneratedMessageCompanion[com.h
     var __transfersInMinor: _root_.scala.Long = 0L
     var __transfersOutMinor: _root_.scala.Long = 0L
     var __adjustmentsMinor: _root_.scala.Long = 0L
+    var __openingBalanceMinor: _root_.scala.Long = 0L
+    var __closingBalanceMinor: _root_.scala.Long = 0L
+    var __interestReceivedMinor: _root_.scala.Long = 0L
+    var __interestCreditedMinor: _root_.scala.Long = 0L
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -210,6 +299,14 @@ object GetAccountSummaryResponse extends scalapb.GeneratedMessageCompanion[com.h
           __transfersOutMinor = _input__.readInt64()
         case 560 =>
           __adjustmentsMinor = _input__.readInt64()
+        case 640 =>
+          __openingBalanceMinor = _input__.readInt64()
+        case 720 =>
+          __closingBalanceMinor = _input__.readInt64()
+        case 800 =>
+          __interestReceivedMinor = _input__.readInt64()
+        case 880 =>
+          __interestCreditedMinor = _input__.readInt64()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -225,6 +322,10 @@ object GetAccountSummaryResponse extends scalapb.GeneratedMessageCompanion[com.h
         transfersInMinor = __transfersInMinor,
         transfersOutMinor = __transfersOutMinor,
         adjustmentsMinor = __adjustmentsMinor,
+        openingBalanceMinor = __openingBalanceMinor,
+        closingBalanceMinor = __closingBalanceMinor,
+        interestReceivedMinor = __interestReceivedMinor,
+        interestCreditedMinor = __interestCreditedMinor,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -238,7 +339,11 @@ object GetAccountSummaryResponse extends scalapb.GeneratedMessageCompanion[com.h
         netMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         transfersInMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         transfersOutMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
-        adjustmentsMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        adjustmentsMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        openingBalanceMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        closingBalanceMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        interestReceivedMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(100).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        interestCreditedMinor = __fieldsMap.get(scalaDescriptor.findFieldByNumber(110).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -260,7 +365,11 @@ object GetAccountSummaryResponse extends scalapb.GeneratedMessageCompanion[com.h
     netMinor = 0L,
     transfersInMinor = 0L,
     transfersOutMinor = 0L,
-    adjustmentsMinor = 0L
+    adjustmentsMinor = 0L,
+    openingBalanceMinor = 0L,
+    closingBalanceMinor = 0L,
+    interestReceivedMinor = 0L,
+    interestCreditedMinor = 0L
   )
   implicit class GetAccountSummaryResponseLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.GetAccountSummaryResponse]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.finance.v1.GetAccountSummaryResponse](_l) {
     def account: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.finance.v1.Account] = field(_.getAccount)((c_, f_) => c_.copy(account = _root_.scala.Option(f_)))
@@ -271,6 +380,10 @@ object GetAccountSummaryResponse extends scalapb.GeneratedMessageCompanion[com.h
     def transfersInMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.transfersInMinor)((c_, f_) => c_.copy(transfersInMinor = f_))
     def transfersOutMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.transfersOutMinor)((c_, f_) => c_.copy(transfersOutMinor = f_))
     def adjustmentsMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.adjustmentsMinor)((c_, f_) => c_.copy(adjustmentsMinor = f_))
+    def openingBalanceMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.openingBalanceMinor)((c_, f_) => c_.copy(openingBalanceMinor = f_))
+    def closingBalanceMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.closingBalanceMinor)((c_, f_) => c_.copy(closingBalanceMinor = f_))
+    def interestReceivedMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.interestReceivedMinor)((c_, f_) => c_.copy(interestReceivedMinor = f_))
+    def interestCreditedMinor: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.interestCreditedMinor)((c_, f_) => c_.copy(interestCreditedMinor = f_))
   }
   final val ACCOUNT_FIELD_NUMBER = 10
   final val INCOME_MINOR_FIELD_NUMBER = 20
@@ -279,6 +392,10 @@ object GetAccountSummaryResponse extends scalapb.GeneratedMessageCompanion[com.h
   final val TRANSFERS_IN_MINOR_FIELD_NUMBER = 50
   final val TRANSFERS_OUT_MINOR_FIELD_NUMBER = 60
   final val ADJUSTMENTS_MINOR_FIELD_NUMBER = 70
+  final val OPENING_BALANCE_MINOR_FIELD_NUMBER = 80
+  final val CLOSING_BALANCE_MINOR_FIELD_NUMBER = 90
+  final val INTEREST_RECEIVED_MINOR_FIELD_NUMBER = 100
+  final val INTEREST_CREDITED_MINOR_FIELD_NUMBER = 110
   def of(
     account: _root_.scala.Option[com.huponx.protogen.finance.v1.Account],
     incomeMinor: _root_.scala.Long,
@@ -286,7 +403,11 @@ object GetAccountSummaryResponse extends scalapb.GeneratedMessageCompanion[com.h
     netMinor: _root_.scala.Long,
     transfersInMinor: _root_.scala.Long,
     transfersOutMinor: _root_.scala.Long,
-    adjustmentsMinor: _root_.scala.Long
+    adjustmentsMinor: _root_.scala.Long,
+    openingBalanceMinor: _root_.scala.Long,
+    closingBalanceMinor: _root_.scala.Long,
+    interestReceivedMinor: _root_.scala.Long,
+    interestCreditedMinor: _root_.scala.Long
   ): _root_.com.huponx.protogen.finance.v1.GetAccountSummaryResponse = _root_.com.huponx.protogen.finance.v1.GetAccountSummaryResponse(
     account,
     incomeMinor,
@@ -294,7 +415,11 @@ object GetAccountSummaryResponse extends scalapb.GeneratedMessageCompanion[com.h
     netMinor,
     transfersInMinor,
     transfersOutMinor,
-    adjustmentsMinor
+    adjustmentsMinor,
+    openingBalanceMinor,
+    closingBalanceMinor,
+    interestReceivedMinor,
+    interestCreditedMinor
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[finance.v1.GetAccountSummaryResponse])
 }
