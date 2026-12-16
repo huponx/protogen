@@ -85065,6 +85065,28 @@ java.lang.String defaultValue);
      */
     java.lang.String getUiPalettesOrThrow(
         java.lang.String key);
+
+    /**
+     * <pre>
+     * Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+     * wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+     * </pre>
+     *
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The uiThemeEffect.
+     */
+    java.lang.String getUiThemeEffect();
+    /**
+     * <pre>
+     * Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+     * wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+     * </pre>
+     *
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The bytes for uiThemeEffect.
+     */
+    com.google.protobuf.ByteString
+        getUiThemeEffectBytes();
   }
   /**
    * Protobuf type {@code identity.v1.GetUIStyleResponse}
@@ -85089,6 +85111,7 @@ java.lang.String defaultValue);
     }
     private GetUIStyleResponse() {
       uiStyle_ = "";
+      uiThemeEffect_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -85258,6 +85281,55 @@ java.lang.String defaultValue) {
       return map.get(key);
     }
 
+    public static final int UI_THEME_EFFECT_FIELD_NUMBER = 30;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object uiThemeEffect_ = "";
+    /**
+     * <pre>
+     * Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+     * wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+     * </pre>
+     *
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The uiThemeEffect.
+     */
+    @java.lang.Override
+    public java.lang.String getUiThemeEffect() {
+      java.lang.Object ref = uiThemeEffect_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        uiThemeEffect_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+     * wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+     * </pre>
+     *
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The bytes for uiThemeEffect.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUiThemeEffectBytes() {
+      java.lang.Object ref = uiThemeEffect_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        uiThemeEffect_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -85281,6 +85353,9 @@ java.lang.String defaultValue) {
           internalGetUiPalettes(),
           UiPalettesDefaultEntryHolder.defaultEntry,
           20);
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(uiThemeEffect_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 30, uiThemeEffect_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -85303,6 +85378,9 @@ java.lang.String defaultValue) {
         size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(20, uiPalettes__);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(uiThemeEffect_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(30, uiThemeEffect_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -85322,6 +85400,8 @@ java.lang.String defaultValue) {
           .equals(other.getUiStyle())) return false;
       if (!internalGetUiPalettes().equals(
           other.internalGetUiPalettes())) return false;
+      if (!getUiThemeEffect()
+          .equals(other.getUiThemeEffect())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -85339,6 +85419,8 @@ java.lang.String defaultValue) {
         hash = (37 * hash) + UI_PALETTES_FIELD_NUMBER;
         hash = (53 * hash) + internalGetUiPalettes().hashCode();
       }
+      hash = (37 * hash) + UI_THEME_EFFECT_FIELD_NUMBER;
+      hash = (53 * hash) + getUiThemeEffect().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -85494,6 +85576,7 @@ java.lang.String defaultValue) {
         bitField0_ = 0;
         uiStyle_ = "";
         internalGetMutableUiPalettes().clear();
+        uiThemeEffect_ = "";
         return this;
       }
 
@@ -85534,6 +85617,9 @@ java.lang.String defaultValue) {
           result.uiPalettes_ = internalGetUiPalettes();
           result.uiPalettes_.makeImmutable();
         }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.uiThemeEffect_ = uiThemeEffect_;
+        }
       }
 
       @java.lang.Override
@@ -85556,6 +85642,11 @@ java.lang.String defaultValue) {
         internalGetMutableUiPalettes().mergeFrom(
             other.internalGetUiPalettes());
         bitField0_ |= 0x00000002;
+        if (!other.getUiThemeEffect().isEmpty()) {
+          uiThemeEffect_ = other.uiThemeEffect_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -85596,6 +85687,11 @@ java.lang.String defaultValue) {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 162
+              case 242: {
+                uiThemeEffect_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 242
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -85860,6 +85956,103 @@ java.lang.String defaultValue) {
         return this;
       }
 
+      private java.lang.Object uiThemeEffect_ = "";
+      /**
+       * <pre>
+       * Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+       * wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @return The uiThemeEffect.
+       */
+      public java.lang.String getUiThemeEffect() {
+        java.lang.Object ref = uiThemeEffect_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          uiThemeEffect_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+       * wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @return The bytes for uiThemeEffect.
+       */
+      public com.google.protobuf.ByteString
+          getUiThemeEffectBytes() {
+        java.lang.Object ref = uiThemeEffect_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          uiThemeEffect_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+       * wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @param value The uiThemeEffect to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUiThemeEffect(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        uiThemeEffect_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+       * wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUiThemeEffect() {
+        uiThemeEffect_ = getDefaultInstance().getUiThemeEffect();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+       * wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @param value The bytes for uiThemeEffect to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUiThemeEffectBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        uiThemeEffect_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:identity.v1.GetUIStyleResponse)
     }
 
@@ -85980,6 +86173,26 @@ java.lang.String defaultValue);
      */
     java.lang.String getUiPalettesOrThrow(
         java.lang.String key);
+
+    /**
+     * <pre>
+     * The animation of the theme switch; empty keeps the stored one.
+     * </pre>
+     *
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The uiThemeEffect.
+     */
+    java.lang.String getUiThemeEffect();
+    /**
+     * <pre>
+     * The animation of the theme switch; empty keeps the stored one.
+     * </pre>
+     *
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The bytes for uiThemeEffect.
+     */
+    com.google.protobuf.ByteString
+        getUiThemeEffectBytes();
   }
   /**
    * Protobuf type {@code identity.v1.SetUIStyleRequest}
@@ -86004,6 +86217,7 @@ java.lang.String defaultValue);
     }
     private SetUIStyleRequest() {
       uiStyle_ = "";
+      uiThemeEffect_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -86165,6 +86379,53 @@ java.lang.String defaultValue) {
       return map.get(key);
     }
 
+    public static final int UI_THEME_EFFECT_FIELD_NUMBER = 30;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object uiThemeEffect_ = "";
+    /**
+     * <pre>
+     * The animation of the theme switch; empty keeps the stored one.
+     * </pre>
+     *
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The uiThemeEffect.
+     */
+    @java.lang.Override
+    public java.lang.String getUiThemeEffect() {
+      java.lang.Object ref = uiThemeEffect_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        uiThemeEffect_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The animation of the theme switch; empty keeps the stored one.
+     * </pre>
+     *
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The bytes for uiThemeEffect.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUiThemeEffectBytes() {
+      java.lang.Object ref = uiThemeEffect_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        uiThemeEffect_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -86188,6 +86449,9 @@ java.lang.String defaultValue) {
           internalGetUiPalettes(),
           UiPalettesDefaultEntryHolder.defaultEntry,
           20);
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(uiThemeEffect_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 30, uiThemeEffect_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -86210,6 +86474,9 @@ java.lang.String defaultValue) {
         size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(20, uiPalettes__);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(uiThemeEffect_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(30, uiThemeEffect_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -86229,6 +86496,8 @@ java.lang.String defaultValue) {
           .equals(other.getUiStyle())) return false;
       if (!internalGetUiPalettes().equals(
           other.internalGetUiPalettes())) return false;
+      if (!getUiThemeEffect()
+          .equals(other.getUiThemeEffect())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -86246,6 +86515,8 @@ java.lang.String defaultValue) {
         hash = (37 * hash) + UI_PALETTES_FIELD_NUMBER;
         hash = (53 * hash) + internalGetUiPalettes().hashCode();
       }
+      hash = (37 * hash) + UI_THEME_EFFECT_FIELD_NUMBER;
+      hash = (53 * hash) + getUiThemeEffect().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -86401,6 +86672,7 @@ java.lang.String defaultValue) {
         bitField0_ = 0;
         uiStyle_ = "";
         internalGetMutableUiPalettes().clear();
+        uiThemeEffect_ = "";
         return this;
       }
 
@@ -86441,6 +86713,9 @@ java.lang.String defaultValue) {
           result.uiPalettes_ = internalGetUiPalettes();
           result.uiPalettes_.makeImmutable();
         }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.uiThemeEffect_ = uiThemeEffect_;
+        }
       }
 
       @java.lang.Override
@@ -86463,6 +86738,11 @@ java.lang.String defaultValue) {
         internalGetMutableUiPalettes().mergeFrom(
             other.internalGetUiPalettes());
         bitField0_ |= 0x00000002;
+        if (!other.getUiThemeEffect().isEmpty()) {
+          uiThemeEffect_ = other.uiThemeEffect_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -86503,6 +86783,11 @@ java.lang.String defaultValue) {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 162
+              case 242: {
+                uiThemeEffect_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 242
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -86747,6 +87032,98 @@ java.lang.String defaultValue) {
         return this;
       }
 
+      private java.lang.Object uiThemeEffect_ = "";
+      /**
+       * <pre>
+       * The animation of the theme switch; empty keeps the stored one.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @return The uiThemeEffect.
+       */
+      public java.lang.String getUiThemeEffect() {
+        java.lang.Object ref = uiThemeEffect_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          uiThemeEffect_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The animation of the theme switch; empty keeps the stored one.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @return The bytes for uiThemeEffect.
+       */
+      public com.google.protobuf.ByteString
+          getUiThemeEffectBytes() {
+        java.lang.Object ref = uiThemeEffect_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          uiThemeEffect_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The animation of the theme switch; empty keeps the stored one.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @param value The uiThemeEffect to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUiThemeEffect(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        uiThemeEffect_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The animation of the theme switch; empty keeps the stored one.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUiThemeEffect() {
+        uiThemeEffect_ = getDefaultInstance().getUiThemeEffect();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The animation of the theme switch; empty keeps the stored one.
+       * </pre>
+       *
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @param value The bytes for uiThemeEffect to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUiThemeEffectBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        uiThemeEffect_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:identity.v1.SetUIStyleRequest)
     }
 
@@ -86847,6 +87224,18 @@ java.lang.String defaultValue);
      */
     java.lang.String getUiPalettesOrThrow(
         java.lang.String key);
+
+    /**
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The uiThemeEffect.
+     */
+    java.lang.String getUiThemeEffect();
+    /**
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The bytes for uiThemeEffect.
+     */
+    com.google.protobuf.ByteString
+        getUiThemeEffectBytes();
   }
   /**
    * Protobuf type {@code identity.v1.SetUIStyleResponse}
@@ -86871,6 +87260,7 @@ java.lang.String defaultValue);
     }
     private SetUIStyleResponse() {
       uiStyle_ = "";
+      uiThemeEffect_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -87016,6 +87406,45 @@ java.lang.String defaultValue) {
       return map.get(key);
     }
 
+    public static final int UI_THEME_EFFECT_FIELD_NUMBER = 30;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object uiThemeEffect_ = "";
+    /**
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The uiThemeEffect.
+     */
+    @java.lang.Override
+    public java.lang.String getUiThemeEffect() {
+      java.lang.Object ref = uiThemeEffect_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        uiThemeEffect_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+     * @return The bytes for uiThemeEffect.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUiThemeEffectBytes() {
+      java.lang.Object ref = uiThemeEffect_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        uiThemeEffect_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -87039,6 +87468,9 @@ java.lang.String defaultValue) {
           internalGetUiPalettes(),
           UiPalettesDefaultEntryHolder.defaultEntry,
           20);
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(uiThemeEffect_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 30, uiThemeEffect_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -87061,6 +87493,9 @@ java.lang.String defaultValue) {
         size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(20, uiPalettes__);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(uiThemeEffect_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(30, uiThemeEffect_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -87080,6 +87515,8 @@ java.lang.String defaultValue) {
           .equals(other.getUiStyle())) return false;
       if (!internalGetUiPalettes().equals(
           other.internalGetUiPalettes())) return false;
+      if (!getUiThemeEffect()
+          .equals(other.getUiThemeEffect())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -87097,6 +87534,8 @@ java.lang.String defaultValue) {
         hash = (37 * hash) + UI_PALETTES_FIELD_NUMBER;
         hash = (53 * hash) + internalGetUiPalettes().hashCode();
       }
+      hash = (37 * hash) + UI_THEME_EFFECT_FIELD_NUMBER;
+      hash = (53 * hash) + getUiThemeEffect().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -87252,6 +87691,7 @@ java.lang.String defaultValue) {
         bitField0_ = 0;
         uiStyle_ = "";
         internalGetMutableUiPalettes().clear();
+        uiThemeEffect_ = "";
         return this;
       }
 
@@ -87292,6 +87732,9 @@ java.lang.String defaultValue) {
           result.uiPalettes_ = internalGetUiPalettes();
           result.uiPalettes_.makeImmutable();
         }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.uiThemeEffect_ = uiThemeEffect_;
+        }
       }
 
       @java.lang.Override
@@ -87314,6 +87757,11 @@ java.lang.String defaultValue) {
         internalGetMutableUiPalettes().mergeFrom(
             other.internalGetUiPalettes());
         bitField0_ |= 0x00000002;
+        if (!other.getUiThemeEffect().isEmpty()) {
+          uiThemeEffect_ = other.uiThemeEffect_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -87354,6 +87802,11 @@ java.lang.String defaultValue) {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 162
+              case 242: {
+                uiThemeEffect_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 242
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -87567,6 +88020,78 @@ java.lang.String defaultValue) {
         internalGetMutableUiPalettes().getMutableMap()
             .putAll(values);
         bitField0_ |= 0x00000002;
+        return this;
+      }
+
+      private java.lang.Object uiThemeEffect_ = "";
+      /**
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @return The uiThemeEffect.
+       */
+      public java.lang.String getUiThemeEffect() {
+        java.lang.Object ref = uiThemeEffect_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          uiThemeEffect_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @return The bytes for uiThemeEffect.
+       */
+      public com.google.protobuf.ByteString
+          getUiThemeEffectBytes() {
+        java.lang.Object ref = uiThemeEffect_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          uiThemeEffect_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @param value The uiThemeEffect to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUiThemeEffect(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        uiThemeEffect_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUiThemeEffect() {
+        uiThemeEffect_ = getDefaultInstance().getUiThemeEffect();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string ui_theme_effect = 30 [json_name = "uiThemeEffect"];</code>
+       * @param value The bytes for uiThemeEffect to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUiThemeEffectBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        uiThemeEffect_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
         return this;
       }
 
@@ -95981,20 +96506,23 @@ java.lang.String defaultValue) {
       "d\030\024 \001(\010R\010enforced\"\030\n\026EnforceUserMFARespo" +
       "nse\".\n\023ResetUserMFARequest\022\027\n\007user_id\030\n " +
       "\001(\tR\006userId\"\026\n\024ResetUserMFAResponse\"\023\n\021G" +
-      "etUIStyleRequest\"\300\001\n\022GetUIStyleResponse\022" +
+      "etUIStyleRequest\"\350\001\n\022GetUIStyleResponse\022" +
       "\031\n\010ui_style\030\n \001(\tR\007uiStyle\022P\n\013ui_palette" +
       "s\030\024 \003(\0132/.identity.v1.GetUIStyleResponse" +
-      ".UiPalettesEntryR\nuiPalettes\032=\n\017UiPalett" +
+      ".UiPalettesEntryR\nuiPalettes\022&\n\017ui_theme" +
+      "_effect\030\036 \001(\tR\ruiThemeEffect\032=\n\017UiPalett" +
       "esEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\t" +
-      "R\005value:\0028\001\"\276\001\n\021SetUIStyleRequest\022\031\n\010ui_" +
+      "R\005value:\0028\001\"\346\001\n\021SetUIStyleRequest\022\031\n\010ui_" +
       "style\030\n \001(\tR\007uiStyle\022O\n\013ui_palettes\030\024 \003(" +
       "\0132..identity.v1.SetUIStyleRequest.UiPale" +
-      "ttesEntryR\nuiPalettes\032=\n\017UiPalettesEntry" +
+      "ttesEntryR\nuiPalettes\022&\n\017ui_theme_effect" +
+      "\030\036 \001(\tR\ruiThemeEffect\032=\n\017UiPalettesEntry" +
       "\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value" +
-      ":\0028\001\"\300\001\n\022SetUIStyleResponse\022\031\n\010ui_style\030" +
+      ":\0028\001\"\350\001\n\022SetUIStyleResponse\022\031\n\010ui_style\030" +
       "\n \001(\tR\007uiStyle\022P\n\013ui_palettes\030\024 \003(\0132/.id" +
       "entity.v1.SetUIStyleResponse.UiPalettesE" +
-      "ntryR\nuiPalettes\032=\n\017UiPalettesEntry\022\020\n\003k" +
+      "ntryR\nuiPalettes\022&\n\017ui_theme_effect\030\036 \001(" +
+      "\tR\ruiThemeEffect\032=\n\017UiPalettesEntry\022\020\n\003k" +
       "ey\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"" +
       " \n\036GetRegistrationSettingsRequest\"\201\001\n\037Ge" +
       "tRegistrationSettingsResponse\022+\n\021require" +
@@ -96114,10 +96642,10 @@ java.lang.String defaultValue) {
       "erateMyRecoveryCodesRequest\032..identity.v" +
       "1.RegenerateMyRecoveryCodesResponse\"\007\322\363\030" +
       "\003\360\001\001\022b\n\016ListMyPasskeys\022\".identity.v1.Lis" +
-      "tMyPasskeysRequest\032#.identity.v1.ListMyP" +
+      "tMyPasskeysRequest\032#.identity.v1.ListMyP",
       "asskeysResponse\"\007\322\363\030\003\360\001\001\022b\n\016BeginMyPassk" +
       "ey\022\".identity.v1.BeginMyPasskeyRequest\032#" +
-      ".identity.v1.BeginMyPasskeyResponse\"\007\322\363\030",
+      ".identity.v1.BeginMyPasskeyResponse\"\007\322\363\030" +
       "\003\360\001\001\022e\n\017FinishMyPasskey\022#.identity.v1.Fi" +
       "nishMyPasskeyRequest\032$.identity.v1.Finis" +
       "hMyPasskeyResponse\"\007\322\363\030\003\360\001\001\022e\n\017RenameMyP" +
@@ -96988,7 +97516,7 @@ java.lang.String defaultValue) {
     internal_static_identity_v1_GetUIStyleResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_identity_v1_GetUIStyleResponse_descriptor,
-        new java.lang.String[] { "UiStyle", "UiPalettes", });
+        new java.lang.String[] { "UiStyle", "UiPalettes", "UiThemeEffect", });
     internal_static_identity_v1_GetUIStyleResponse_UiPalettesEntry_descriptor =
       internal_static_identity_v1_GetUIStyleResponse_descriptor.getNestedTypes().get(0);
     internal_static_identity_v1_GetUIStyleResponse_UiPalettesEntry_fieldAccessorTable = new
@@ -97000,7 +97528,7 @@ java.lang.String defaultValue) {
     internal_static_identity_v1_SetUIStyleRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_identity_v1_SetUIStyleRequest_descriptor,
-        new java.lang.String[] { "UiStyle", "UiPalettes", });
+        new java.lang.String[] { "UiStyle", "UiPalettes", "UiThemeEffect", });
     internal_static_identity_v1_SetUIStyleRequest_UiPalettesEntry_descriptor =
       internal_static_identity_v1_SetUIStyleRequest_descriptor.getNestedTypes().get(0);
     internal_static_identity_v1_SetUIStyleRequest_UiPalettesEntry_fieldAccessorTable = new
@@ -97012,7 +97540,7 @@ java.lang.String defaultValue) {
     internal_static_identity_v1_SetUIStyleResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_identity_v1_SetUIStyleResponse_descriptor,
-        new java.lang.String[] { "UiStyle", "UiPalettes", });
+        new java.lang.String[] { "UiStyle", "UiPalettes", "UiThemeEffect", });
     internal_static_identity_v1_SetUIStyleResponse_UiPalettesEntry_descriptor =
       internal_static_identity_v1_SetUIStyleResponse_descriptor.getNestedTypes().get(0);
     internal_static_identity_v1_SetUIStyleResponse_UiPalettesEntry_fieldAccessorTable = new

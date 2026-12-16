@@ -1132,6 +1132,10 @@ pub struct GetUiStyleResponse {
     /// Palette of each style: {"saas":"aurora","glass":"ocean","mono":"aurora"}.
     #[prost(map="string, string", tag="20")]
     pub ui_palettes: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    /// Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+    /// wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+    #[prost(string, tag="30")]
+    pub ui_theme_effect: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1141,6 +1145,9 @@ pub struct SetUiStyleRequest {
     /// Palette per style; a style left out keeps its stored palette.
     #[prost(map="string, string", tag="20")]
     pub ui_palettes: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    /// The animation of the theme switch; empty keeps the stored one.
+    #[prost(string, tag="30")]
+    pub ui_theme_effect: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1149,6 +1156,8 @@ pub struct SetUiStyleResponse {
     pub ui_style: ::prost::alloc::string::String,
     #[prost(map="string, string", tag="20")]
     pub ui_palettes: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    #[prost(string, tag="30")]
+    pub ui_theme_effect: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]

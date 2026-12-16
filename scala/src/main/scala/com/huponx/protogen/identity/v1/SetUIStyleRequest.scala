@@ -7,11 +7,14 @@ package com.huponx.protogen.identity.v1
 
 /** @param uiPalettes
   *   Palette per style; a style left out keeps its stored palette.
+  * @param uiThemeEffect
+  *   The animation of the theme switch; empty keeps the stored one.
   */
 @SerialVersionUID(0L)
 final case class SetUIStyleRequest(
     uiStyle: _root_.scala.Predef.String = "",
     uiPalettes: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String] = _root_.scala.collection.immutable.Map.empty,
+    uiThemeEffect: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[SetUIStyleRequest] {
     @transient
@@ -29,6 +32,13 @@ final case class SetUIStyleRequest(
         val __value = com.huponx.protogen.identity.v1.SetUIStyleRequest._typemapper_uiPalettes.toBase(__item)
         __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       }
+      
+      {
+        val __value = uiThemeEffect
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(30, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -54,6 +64,12 @@ final case class SetUIStyleRequest(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      {
+        val __v = uiThemeEffect
+        if (!__v.isEmpty) {
+          _output__.writeString(30, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withUiStyle(__v: _root_.scala.Predef.String): SetUIStyleRequest = copy(uiStyle = __v)
@@ -61,6 +77,7 @@ final case class SetUIStyleRequest(
     def addUiPalettes(__vs: (_root_.scala.Predef.String, _root_.scala.Predef.String) *): SetUIStyleRequest = addAllUiPalettes(__vs)
     def addAllUiPalettes(__vs: Iterable[(_root_.scala.Predef.String, _root_.scala.Predef.String)]): SetUIStyleRequest = copy(uiPalettes = uiPalettes ++ __vs)
     def withUiPalettes(__v: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]): SetUIStyleRequest = copy(uiPalettes = __v)
+    def withUiThemeEffect(__v: _root_.scala.Predef.String): SetUIStyleRequest = copy(uiThemeEffect = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -70,6 +87,10 @@ final case class SetUIStyleRequest(
           if (__t != "") __t else null
         }
         case 20 => uiPalettes.iterator.map(com.huponx.protogen.identity.v1.SetUIStyleRequest._typemapper_uiPalettes.toBase(_)).toSeq
+        case 30 => {
+          val __t = uiThemeEffect
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -77,6 +98,7 @@ final case class SetUIStyleRequest(
       (__field.number: @_root_.scala.unchecked) match {
         case 10 => _root_.scalapb.descriptors.PString(uiStyle)
         case 20 => _root_.scalapb.descriptors.PRepeated(uiPalettes.iterator.map(com.huponx.protogen.identity.v1.SetUIStyleRequest._typemapper_uiPalettes.toBase(_).toPMessage).toVector)
+        case 30 => _root_.scalapb.descriptors.PString(uiThemeEffect)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -89,6 +111,7 @@ object SetUIStyleRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): com.huponx.protogen.identity.v1.SetUIStyleRequest = {
     var __uiStyle: _root_.scala.Predef.String = ""
     val __uiPalettes: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.scala.Predef.String), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]] = _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scala.Predef.String]
+    var __uiThemeEffect: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -99,6 +122,8 @@ object SetUIStyleRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
           __uiStyle = _input__.readStringRequireUtf8()
         case 162 =>
           __uiPalettes += com.huponx.protogen.identity.v1.SetUIStyleRequest._typemapper_uiPalettes.toCustom(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.identity.v1.SetUIStyleRequest.UiPalettesEntry](_input__))
+        case 242 =>
+          __uiThemeEffect = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -109,6 +134,7 @@ object SetUIStyleRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     com.huponx.protogen.identity.v1.SetUIStyleRequest(
         uiStyle = __uiStyle,
         uiPalettes = __uiPalettes.result(),
+        uiThemeEffect = __uiThemeEffect,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -117,7 +143,8 @@ object SetUIStyleRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       com.huponx.protogen.identity.v1.SetUIStyleRequest(
         uiStyle = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        uiPalettes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.identity.v1.SetUIStyleRequest.UiPalettesEntry]]).getOrElse(_root_.scala.Seq.empty).iterator.map(com.huponx.protogen.identity.v1.SetUIStyleRequest._typemapper_uiPalettes.toCustom(_)).toMap
+        uiPalettes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Seq[com.huponx.protogen.identity.v1.SetUIStyleRequest.UiPalettesEntry]]).getOrElse(_root_.scala.Seq.empty).iterator.map(com.huponx.protogen.identity.v1.SetUIStyleRequest._typemapper_uiPalettes.toCustom(_)).toMap,
+        uiThemeEffect = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -137,7 +164,8 @@ object SetUIStyleRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = com.huponx.protogen.identity.v1.SetUIStyleRequest(
     uiStyle = "",
-    uiPalettes = _root_.scala.collection.immutable.Map.empty
+    uiPalettes = _root_.scala.collection.immutable.Map.empty,
+    uiThemeEffect = ""
   )
   @SerialVersionUID(0L)
   final case class UiPalettesEntry(
@@ -286,17 +314,21 @@ object SetUIStyleRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
   implicit class SetUIStyleRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.identity.v1.SetUIStyleRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.identity.v1.SetUIStyleRequest](_l) {
     def uiStyle: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.uiStyle)((c_, f_) => c_.copy(uiStyle = f_))
     def uiPalettes: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]] = field(_.uiPalettes)((c_, f_) => c_.copy(uiPalettes = f_))
+    def uiThemeEffect: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.uiThemeEffect)((c_, f_) => c_.copy(uiThemeEffect = f_))
   }
   final val UI_STYLE_FIELD_NUMBER = 10
   final val UI_PALETTES_FIELD_NUMBER = 20
+  final val UI_THEME_EFFECT_FIELD_NUMBER = 30
   @transient
   private[v1] val _typemapper_uiPalettes: _root_.scalapb.TypeMapper[com.huponx.protogen.identity.v1.SetUIStyleRequest.UiPalettesEntry, (_root_.scala.Predef.String, _root_.scala.Predef.String)] = implicitly[_root_.scalapb.TypeMapper[com.huponx.protogen.identity.v1.SetUIStyleRequest.UiPalettesEntry, (_root_.scala.Predef.String, _root_.scala.Predef.String)]]
   def of(
     uiStyle: _root_.scala.Predef.String,
-    uiPalettes: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String]
+    uiPalettes: _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scala.Predef.String],
+    uiThemeEffect: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.identity.v1.SetUIStyleRequest = _root_.com.huponx.protogen.identity.v1.SetUIStyleRequest(
     uiStyle,
-    uiPalettes
+    uiPalettes,
+    uiThemeEffect
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[identity.v1.SetUIStyleRequest])
 }
