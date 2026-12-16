@@ -6791,7 +6791,10 @@ type GetUIStyleResponse struct {
 	// saas (the default), glass or mono.
 	UiStyle string `protobuf:"bytes,10,opt,name=ui_style,json=uiStyle,proto3" json:"ui_style,omitempty"`
 	// Palette of each style: {"saas":"aurora","glass":"ocean","mono":"aurora"}.
-	UiPalettes    map[string]string `protobuf:"bytes,20,rep,name=ui_palettes,json=uiPalettes,proto3" json:"ui_palettes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	UiPalettes map[string]string `protobuf:"bytes,20,rep,name=ui_palettes,json=uiPalettes,proto3" json:"ui_palettes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// Animation of the light/dark switch for every user: none (the default), circle, wipe-right, wipe-left,
+	// wipe-down, wipe-up, diagonal, slide, slide-up, blur or fade. Empty means none.
+	UiThemeEffect string `protobuf:"bytes,30,opt,name=ui_theme_effect,json=uiThemeEffect,proto3" json:"ui_theme_effect,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6840,11 +6843,20 @@ func (x *GetUIStyleResponse) GetUiPalettes() map[string]string {
 	return nil
 }
 
+func (x *GetUIStyleResponse) GetUiThemeEffect() string {
+	if x != nil {
+		return x.UiThemeEffect
+	}
+	return ""
+}
+
 type SetUIStyleRequest struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	UiStyle string                 `protobuf:"bytes,10,opt,name=ui_style,json=uiStyle,proto3" json:"ui_style,omitempty"`
 	// Palette per style; a style left out keeps its stored palette.
-	UiPalettes    map[string]string `protobuf:"bytes,20,rep,name=ui_palettes,json=uiPalettes,proto3" json:"ui_palettes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	UiPalettes map[string]string `protobuf:"bytes,20,rep,name=ui_palettes,json=uiPalettes,proto3" json:"ui_palettes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// The animation of the theme switch; empty keeps the stored one.
+	UiThemeEffect string `protobuf:"bytes,30,opt,name=ui_theme_effect,json=uiThemeEffect,proto3" json:"ui_theme_effect,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6893,10 +6905,18 @@ func (x *SetUIStyleRequest) GetUiPalettes() map[string]string {
 	return nil
 }
 
+func (x *SetUIStyleRequest) GetUiThemeEffect() string {
+	if x != nil {
+		return x.UiThemeEffect
+	}
+	return ""
+}
+
 type SetUIStyleResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UiStyle       string                 `protobuf:"bytes,10,opt,name=ui_style,json=uiStyle,proto3" json:"ui_style,omitempty"`
 	UiPalettes    map[string]string      `protobuf:"bytes,20,rep,name=ui_palettes,json=uiPalettes,proto3" json:"ui_palettes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	UiThemeEffect string                 `protobuf:"bytes,30,opt,name=ui_theme_effect,json=uiThemeEffect,proto3" json:"ui_theme_effect,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6943,6 +6963,13 @@ func (x *SetUIStyleResponse) GetUiPalettes() map[string]string {
 		return x.UiPalettes
 	}
 	return nil
+}
+
+func (x *SetUIStyleResponse) GetUiThemeEffect() string {
+	if x != nil {
+		return x.UiThemeEffect
+	}
+	return ""
 }
 
 type GetRegistrationSettingsRequest struct {
@@ -8057,28 +8084,31 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\auser_id\x18\n" +
 	" \x01(\tR\x06userId\"\x16\n" +
 	"\x14ResetUserMFAResponse\"\x13\n" +
-	"\x11GetUIStyleRequest\"\xc0\x01\n" +
+	"\x11GetUIStyleRequest\"\xe8\x01\n" +
 	"\x12GetUIStyleResponse\x12\x19\n" +
 	"\bui_style\x18\n" +
 	" \x01(\tR\auiStyle\x12P\n" +
 	"\vui_palettes\x18\x14 \x03(\v2/.identity.v1.GetUIStyleResponse.UiPalettesEntryR\n" +
-	"uiPalettes\x1a=\n" +
+	"uiPalettes\x12&\n" +
+	"\x0fui_theme_effect\x18\x1e \x01(\tR\ruiThemeEffect\x1a=\n" +
 	"\x0fUiPalettesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xbe\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe6\x01\n" +
 	"\x11SetUIStyleRequest\x12\x19\n" +
 	"\bui_style\x18\n" +
 	" \x01(\tR\auiStyle\x12O\n" +
 	"\vui_palettes\x18\x14 \x03(\v2..identity.v1.SetUIStyleRequest.UiPalettesEntryR\n" +
-	"uiPalettes\x1a=\n" +
+	"uiPalettes\x12&\n" +
+	"\x0fui_theme_effect\x18\x1e \x01(\tR\ruiThemeEffect\x1a=\n" +
 	"\x0fUiPalettesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc0\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe8\x01\n" +
 	"\x12SetUIStyleResponse\x12\x19\n" +
 	"\bui_style\x18\n" +
 	" \x01(\tR\auiStyle\x12P\n" +
 	"\vui_palettes\x18\x14 \x03(\v2/.identity.v1.SetUIStyleResponse.UiPalettesEntryR\n" +
-	"uiPalettes\x1a=\n" +
+	"uiPalettes\x12&\n" +
+	"\x0fui_theme_effect\x18\x1e \x01(\tR\ruiThemeEffect\x1a=\n" +
 	"\x0fUiPalettesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\" \n" +
