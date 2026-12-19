@@ -27,6 +27,9 @@ package com.huponx.protogen.billing.v1
   *   For an imported bill, the name of the provider it came from (empty when unknown).
   * @param defaultAccountId
   *   The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
+  * @param coversTo
+  *   For a bill of a prepaid template (one with a bonus): the last day it covers (YYYY-MM-DD, inclusive; it covers
+  *   period_on..covers_to), the months it covers (paid + bonus) and how many of them were free. Empty/0 otherwise.
   */
 @SerialVersionUID(0L)
 final case class Bill(
@@ -63,6 +66,9 @@ final case class Bill(
     source: _root_.scala.Predef.String = "",
     sourceLabel: _root_.scala.Predef.String = "",
     defaultAccountId: _root_.scala.Predef.String = "",
+    coversTo: _root_.scala.Predef.String = "",
+    coveredMonths: _root_.scala.Int = 0,
+    bonusMonths: _root_.scala.Int = 0,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Bill] {
     @transient
@@ -294,6 +300,27 @@ final case class Bill(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(330, __value)
         }
       };
+      
+      {
+        val __value = coversTo
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(340, __value)
+        }
+      };
+      
+      {
+        val __value = coveredMonths
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(350, __value)
+        }
+      };
+      
+      {
+        val __value = bonusMonths
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(360, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -505,6 +532,24 @@ final case class Bill(
           _output__.writeString(330, __v)
         }
       };
+      {
+        val __v = coversTo
+        if (!__v.isEmpty) {
+          _output__.writeString(340, __v)
+        }
+      };
+      {
+        val __v = coveredMonths
+        if (__v != 0) {
+          _output__.writeInt32(350, __v)
+        }
+      };
+      {
+        val __v = bonusMonths
+        if (__v != 0) {
+          _output__.writeInt32(360, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): Bill = copy(id = __v)
@@ -545,6 +590,9 @@ final case class Bill(
     def withSource(__v: _root_.scala.Predef.String): Bill = copy(source = __v)
     def withSourceLabel(__v: _root_.scala.Predef.String): Bill = copy(sourceLabel = __v)
     def withDefaultAccountId(__v: _root_.scala.Predef.String): Bill = copy(defaultAccountId = __v)
+    def withCoversTo(__v: _root_.scala.Predef.String): Bill = copy(coversTo = __v)
+    def withCoveredMonths(__v: _root_.scala.Int): Bill = copy(coveredMonths = __v)
+    def withBonusMonths(__v: _root_.scala.Int): Bill = copy(bonusMonths = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -675,6 +723,18 @@ final case class Bill(
           val __t = defaultAccountId
           if (__t != "") __t else null
         }
+        case 340 => {
+          val __t = coversTo
+          if (__t != "") __t else null
+        }
+        case 350 => {
+          val __t = coveredMonths
+          if (__t != 0) __t else null
+        }
+        case 360 => {
+          val __t = bonusMonths
+          if (__t != 0) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -713,6 +773,9 @@ final case class Bill(
         case 310 => _root_.scalapb.descriptors.PString(source)
         case 320 => _root_.scalapb.descriptors.PString(sourceLabel)
         case 330 => _root_.scalapb.descriptors.PString(defaultAccountId)
+        case 340 => _root_.scalapb.descriptors.PString(coversTo)
+        case 350 => _root_.scalapb.descriptors.PInt(coveredMonths)
+        case 360 => _root_.scalapb.descriptors.PInt(bonusMonths)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -756,6 +819,9 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     var __source: _root_.scala.Predef.String = ""
     var __sourceLabel: _root_.scala.Predef.String = ""
     var __defaultAccountId: _root_.scala.Predef.String = ""
+    var __coversTo: _root_.scala.Predef.String = ""
+    var __coveredMonths: _root_.scala.Int = 0
+    var __bonusMonths: _root_.scala.Int = 0
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -828,6 +894,12 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
           __sourceLabel = _input__.readStringRequireUtf8()
         case 2642 =>
           __defaultAccountId = _input__.readStringRequireUtf8()
+        case 2722 =>
+          __coversTo = _input__.readStringRequireUtf8()
+        case 2800 =>
+          __coveredMonths = _input__.readInt32()
+        case 2880 =>
+          __bonusMonths = _input__.readInt32()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -869,6 +941,9 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
         source = __source,
         sourceLabel = __sourceLabel,
         defaultAccountId = __defaultAccountId,
+        coversTo = __coversTo,
+        coveredMonths = __coveredMonths,
+        bonusMonths = __bonusMonths,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -908,7 +983,10 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
         lastPaidOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(300).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         source = __fieldsMap.get(scalaDescriptor.findFieldByNumber(310).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         sourceLabel = __fieldsMap.get(scalaDescriptor.findFieldByNumber(320).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        defaultAccountId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(330).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        defaultAccountId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(330).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        coversTo = __fieldsMap.get(scalaDescriptor.findFieldByNumber(340).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        coveredMonths = __fieldsMap.get(scalaDescriptor.findFieldByNumber(350).get).map(_.as[_root_.scala.Int]).getOrElse(0),
+        bonusMonths = __fieldsMap.get(scalaDescriptor.findFieldByNumber(360).get).map(_.as[_root_.scala.Int]).getOrElse(0)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -957,7 +1035,10 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     lastPaidOn = "",
     source = "",
     sourceLabel = "",
-    defaultAccountId = ""
+    defaultAccountId = "",
+    coversTo = "",
+    coveredMonths = 0,
+    bonusMonths = 0
   )
   implicit class BillLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.billing.v1.Bill]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.billing.v1.Bill](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -994,6 +1075,9 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     def source: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.source)((c_, f_) => c_.copy(source = f_))
     def sourceLabel: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.sourceLabel)((c_, f_) => c_.copy(sourceLabel = f_))
     def defaultAccountId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.defaultAccountId)((c_, f_) => c_.copy(defaultAccountId = f_))
+    def coversTo: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.coversTo)((c_, f_) => c_.copy(coversTo = f_))
+    def coveredMonths: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.coveredMonths)((c_, f_) => c_.copy(coveredMonths = f_))
+    def bonusMonths: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.bonusMonths)((c_, f_) => c_.copy(bonusMonths = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val TEMPLATE_ID_FIELD_NUMBER = 20
@@ -1028,6 +1112,9 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
   final val SOURCE_FIELD_NUMBER = 310
   final val SOURCE_LABEL_FIELD_NUMBER = 320
   final val DEFAULT_ACCOUNT_ID_FIELD_NUMBER = 330
+  final val COVERS_TO_FIELD_NUMBER = 340
+  final val COVERED_MONTHS_FIELD_NUMBER = 350
+  final val BONUS_MONTHS_FIELD_NUMBER = 360
   def of(
     id: _root_.scala.Predef.String,
     templateId: _root_.scala.Predef.String,
@@ -1061,7 +1148,10 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     lastPaidOn: _root_.scala.Predef.String,
     source: _root_.scala.Predef.String,
     sourceLabel: _root_.scala.Predef.String,
-    defaultAccountId: _root_.scala.Predef.String
+    defaultAccountId: _root_.scala.Predef.String,
+    coversTo: _root_.scala.Predef.String,
+    coveredMonths: _root_.scala.Int,
+    bonusMonths: _root_.scala.Int
   ): _root_.com.huponx.protogen.billing.v1.Bill = _root_.com.huponx.protogen.billing.v1.Bill(
     id,
     templateId,
@@ -1095,7 +1185,10 @@ object Bill extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.billin
     lastPaidOn,
     source,
     sourceLabel,
-    defaultAccountId
+    defaultAccountId,
+    coversTo,
+    coveredMonths,
+    bonusMonths
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[billing.v1.Bill])
 }

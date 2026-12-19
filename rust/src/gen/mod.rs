@@ -69,6 +69,13 @@ pub mod integration {
         // @@protoc_insertion_point(integration.v1)
     }
 }
+pub mod library {
+    // @@protoc_insertion_point(attribute:library.v1)
+    pub mod v1 {
+        include!("library.v1.rs");
+        // @@protoc_insertion_point(library.v1)
+    }
+}
 pub mod media {
     // @@protoc_insertion_point(attribute:media.v1)
     pub mod v1 {

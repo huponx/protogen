@@ -116,6 +116,14 @@ pub struct Bill {
     /// The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
     #[prost(string, tag="330")]
     pub default_account_id: ::prost::alloc::string::String,
+    /// For a bill of a prepaid template (one with a bonus): the last day it covers (YYYY-MM-DD, inclusive; it covers
+    /// period_on..covers_to), the months it covers (paid + bonus) and how many of them were free. Empty/0 otherwise.
+    #[prost(string, tag="340")]
+    pub covers_to: ::prost::alloc::string::String,
+    #[prost(int32, tag="350")]
+    pub covered_months: i32,
+    #[prost(int32, tag="360")]
+    pub bonus_months: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -240,6 +248,10 @@ pub struct Recurrence {
     pub month: i32,
     #[prost(string, tag="60")]
     pub anchor_on: ::prost::alloc::string::String,
+    /// Months given free on top of the months paid: unit is month and every = paid + bonus. 0 = none. Absent on an update
+    /// means unchanged, like the rest of the rule.
+    #[prost(int32, tag="70")]
+    pub bonus_months: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
