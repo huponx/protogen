@@ -12,6 +12,7 @@ sealed abstract class InstallmentPlanStatus(val value: _root_.scala.Int) extends
   def isInstallmentPlanStatusActive: _root_.scala.Boolean = false
   def isInstallmentPlanStatusSettled: _root_.scala.Boolean = false
   def isInstallmentPlanStatusCancelled: _root_.scala.Boolean = false
+  def isInstallmentPlanStatusCompleted: _root_.scala.Boolean = false
   def companion: _root_.scalapb.GeneratedEnumCompanion[InstallmentPlanStatus] = com.huponx.protogen.finance.v1.InstallmentPlanStatus
   final def asRecognized: _root_.scala.Option[com.huponx.protogen.finance.v1.InstallmentPlanStatus.Recognized] = if (isUnrecognized) _root_.scala.None else _root_.scala.Some(this.asInstanceOf[com.huponx.protogen.finance.v1.InstallmentPlanStatus.Recognized])
 }
@@ -48,14 +49,24 @@ object InstallmentPlanStatus extends _root_.scalapb.GeneratedEnumCompanion[Insta
     override def isInstallmentPlanStatusCancelled: _root_.scala.Boolean = true
   }
   
+  /** Every period is paid or waived: nothing is left to pay. The plan goes back to ACTIVE when a payment is undone.
+    */
+  @SerialVersionUID(0L)
+  case object INSTALLMENT_PLAN_STATUS_COMPLETED extends InstallmentPlanStatus(4) with InstallmentPlanStatus.Recognized {
+    val index = 4
+    val name = "INSTALLMENT_PLAN_STATUS_COMPLETED"
+    override def isInstallmentPlanStatusCompleted: _root_.scala.Boolean = true
+  }
+  
   @SerialVersionUID(0L)
   final case class Unrecognized(unrecognizedValue: _root_.scala.Int) extends InstallmentPlanStatus(unrecognizedValue) with _root_.scalapb.UnrecognizedEnum
-  lazy val values: scala.collection.immutable.Seq[ValueType] = scala.collection.immutable.Seq(INSTALLMENT_PLAN_STATUS_UNSPECIFIED, INSTALLMENT_PLAN_STATUS_ACTIVE, INSTALLMENT_PLAN_STATUS_SETTLED, INSTALLMENT_PLAN_STATUS_CANCELLED)
+  lazy val values: scala.collection.immutable.Seq[ValueType] = scala.collection.immutable.Seq(INSTALLMENT_PLAN_STATUS_UNSPECIFIED, INSTALLMENT_PLAN_STATUS_ACTIVE, INSTALLMENT_PLAN_STATUS_SETTLED, INSTALLMENT_PLAN_STATUS_CANCELLED, INSTALLMENT_PLAN_STATUS_COMPLETED)
   def fromValue(__value: _root_.scala.Int): InstallmentPlanStatus = __value match {
     case 0 => INSTALLMENT_PLAN_STATUS_UNSPECIFIED
     case 1 => INSTALLMENT_PLAN_STATUS_ACTIVE
     case 2 => INSTALLMENT_PLAN_STATUS_SETTLED
     case 3 => INSTALLMENT_PLAN_STATUS_CANCELLED
+    case 4 => INSTALLMENT_PLAN_STATUS_COMPLETED
     case __other => Unrecognized(__other)
   }
   def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = FinanceProto.javaDescriptor.getEnumTypes().get(22)
