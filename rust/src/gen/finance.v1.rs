@@ -5157,6 +5157,8 @@ pub enum InstallmentPlanStatus {
     Active = 1,
     Settled = 2,
     Cancelled = 3,
+    /// Every period is paid or waived: nothing is left to pay. The plan goes back to ACTIVE when a payment is undone.
+    Completed = 4,
 }
 impl InstallmentPlanStatus {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -5169,6 +5171,7 @@ impl InstallmentPlanStatus {
             InstallmentPlanStatus::Active => "INSTALLMENT_PLAN_STATUS_ACTIVE",
             InstallmentPlanStatus::Settled => "INSTALLMENT_PLAN_STATUS_SETTLED",
             InstallmentPlanStatus::Cancelled => "INSTALLMENT_PLAN_STATUS_CANCELLED",
+            InstallmentPlanStatus::Completed => "INSTALLMENT_PLAN_STATUS_COMPLETED",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -5178,6 +5181,7 @@ impl InstallmentPlanStatus {
             "INSTALLMENT_PLAN_STATUS_ACTIVE" => Some(Self::Active),
             "INSTALLMENT_PLAN_STATUS_SETTLED" => Some(Self::Settled),
             "INSTALLMENT_PLAN_STATUS_CANCELLED" => Some(Self::Cancelled),
+            "INSTALLMENT_PLAN_STATUS_COMPLETED" => Some(Self::Completed),
             _ => None,
         }
     }
