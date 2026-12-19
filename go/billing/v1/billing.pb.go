@@ -261,8 +261,13 @@ type Bill struct {
 	SourceLabel string `protobuf:"bytes,320,opt,name=source_label,json=sourceLabel,proto3" json:"source_label,omitempty"`
 	// The Finance account the payment form offers first (empty: none). An imported bill gets it from the settings of its connection.
 	DefaultAccountId string `protobuf:"bytes,330,opt,name=default_account_id,json=defaultAccountId,proto3" json:"default_account_id,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// For a bill of a prepaid template (one with a bonus): the last day it covers (YYYY-MM-DD, inclusive; it covers
+	// period_on..covers_to), the months it covers (paid + bonus) and how many of them were free. Empty/0 otherwise.
+	CoversTo      string `protobuf:"bytes,340,opt,name=covers_to,json=coversTo,proto3" json:"covers_to,omitempty"`
+	CoveredMonths int32  `protobuf:"varint,350,opt,name=covered_months,json=coveredMonths,proto3" json:"covered_months,omitempty"`
+	BonusMonths   int32  `protobuf:"varint,360,opt,name=bonus_months,json=bonusMonths,proto3" json:"bonus_months,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Bill) Reset() {
@@ -524,6 +529,27 @@ func (x *Bill) GetDefaultAccountId() string {
 		return x.DefaultAccountId
 	}
 	return ""
+}
+
+func (x *Bill) GetCoversTo() string {
+	if x != nil {
+		return x.CoversTo
+	}
+	return ""
+}
+
+func (x *Bill) GetCoveredMonths() int32 {
+	if x != nil {
+		return x.CoveredMonths
+	}
+	return 0
+}
+
+func (x *Bill) GetBonusMonths() int32 {
+	if x != nil {
+		return x.BonusMonths
+	}
+	return 0
 }
 
 type Payment struct {
@@ -998,10 +1024,13 @@ type Recurrence struct {
 	Unit  string `protobuf:"bytes,10,opt,name=unit,proto3" json:"unit,omitempty"`
 	Every int32  `protobuf:"varint,20,opt,name=every,proto3" json:"every,omitempty"`
 	// 0 = Sunday .. 6
-	DayOfWeek     int32  `protobuf:"varint,30,opt,name=day_of_week,json=dayOfWeek,proto3" json:"day_of_week,omitempty"`
-	DayOfMonth    int32  `protobuf:"varint,40,opt,name=day_of_month,json=dayOfMonth,proto3" json:"day_of_month,omitempty"`
-	Month         int32  `protobuf:"varint,50,opt,name=month,proto3" json:"month,omitempty"`
-	AnchorOn      string `protobuf:"bytes,60,opt,name=anchor_on,json=anchorOn,proto3" json:"anchor_on,omitempty"`
+	DayOfWeek  int32  `protobuf:"varint,30,opt,name=day_of_week,json=dayOfWeek,proto3" json:"day_of_week,omitempty"`
+	DayOfMonth int32  `protobuf:"varint,40,opt,name=day_of_month,json=dayOfMonth,proto3" json:"day_of_month,omitempty"`
+	Month      int32  `protobuf:"varint,50,opt,name=month,proto3" json:"month,omitempty"`
+	AnchorOn   string `protobuf:"bytes,60,opt,name=anchor_on,json=anchorOn,proto3" json:"anchor_on,omitempty"`
+	// Months given free on top of the months paid: unit is month and every = paid + bonus. 0 = none. Absent on an update
+	// means unchanged, like the rest of the rule.
+	BonusMonths   int32 `protobuf:"varint,70,opt,name=bonus_months,json=bonusMonths,proto3" json:"bonus_months,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1076,6 +1105,13 @@ func (x *Recurrence) GetAnchorOn() string {
 		return x.AnchorOn
 	}
 	return ""
+}
+
+func (x *Recurrence) GetBonusMonths() int32 {
+	if x != nil {
+		return x.BonusMonths
+	}
+	return 0
 }
 
 type Template struct {
@@ -6596,7 +6632,7 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\x11unit_amount_minor\x18\x1e \x01(\x03R\x0funitAmountMinor\x12\x1a\n" +
 	"\bquantity\x18( \x01(\x05R\bquantity\x12!\n" +
 	"\famount_minor\x182 \x01(\x03R\vamountMinor\x12.\n" +
-	"\x13finance_category_id\x18< \x01(\tR\x11financeCategoryId\"\xd7\b\n" +
+	"\x13finance_category_id\x18< \x01(\tR\x11financeCategoryId\"\xc1\t\n" +
 	"\x04Bill\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x1f\n" +
@@ -6639,7 +6675,10 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"lastPaidOn\x12\x17\n" +
 	"\x06source\x18\xb6\x02 \x01(\tR\x06source\x12\"\n" +
 	"\fsource_label\x18\xc0\x02 \x01(\tR\vsourceLabel\x12-\n" +
-	"\x12default_account_id\x18\xca\x02 \x01(\tR\x10defaultAccountId\"\xfc\x03\n" +
+	"\x12default_account_id\x18\xca\x02 \x01(\tR\x10defaultAccountId\x12\x1c\n" +
+	"\tcovers_to\x18\xd4\x02 \x01(\tR\bcoversTo\x12&\n" +
+	"\x0ecovered_months\x18\xde\x02 \x01(\x05R\rcoveredMonths\x12\"\n" +
+	"\fbonus_months\x18\xe8\x02 \x01(\x05R\vbonusMonths\"\xfc\x03\n" +
 	"\aPayment\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x17\n" +
@@ -6703,7 +6742,7 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18x \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12:\n" +
 	"\n" +
-	"updated_at\x18\x82\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xab\x01\n" +
+	"updated_at\x18\x82\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xce\x01\n" +
 	"\n" +
 	"Recurrence\x12\x12\n" +
 	"\x04unit\x18\n" +
@@ -6713,7 +6752,8 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\fday_of_month\x18( \x01(\x05R\n" +
 	"dayOfMonth\x12\x14\n" +
 	"\x05month\x182 \x01(\x05R\x05month\x12\x1b\n" +
-	"\tanchor_on\x18< \x01(\tR\banchorOn\"\xfb\x05\n" +
+	"\tanchor_on\x18< \x01(\tR\banchorOn\x12!\n" +
+	"\fbonus_months\x18F \x01(\x05R\vbonusMonths\"\xfb\x05\n" +
 	"\bTemplate\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x1c\n" +

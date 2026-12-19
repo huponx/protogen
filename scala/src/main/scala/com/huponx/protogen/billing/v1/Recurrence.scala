@@ -9,6 +9,9 @@ package com.huponx.protogen.billing.v1
   *   day | week | month | year
   * @param dayOfWeek
   *   0 = Sunday .. 6
+  * @param bonusMonths
+  *   Months given free on top of the months paid: unit is month and every = paid + bonus. 0 = none. Absent on an update
+  *   means unchanged, like the rest of the rule.
   */
 @SerialVersionUID(0L)
 final case class Recurrence(
@@ -18,6 +21,7 @@ final case class Recurrence(
     dayOfMonth: _root_.scala.Int = 0,
     month: _root_.scala.Int = 0,
     anchorOn: _root_.scala.Predef.String = "",
+    bonusMonths: _root_.scala.Int = 0,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Recurrence] {
     @transient
@@ -64,6 +68,13 @@ final case class Recurrence(
         val __value = anchorOn
         if (!__value.isEmpty) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(60, __value)
+        }
+      };
+      
+      {
+        val __value = bonusMonths
+        if (__value != 0) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt32Size(70, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -115,6 +126,12 @@ final case class Recurrence(
           _output__.writeString(60, __v)
         }
       };
+      {
+        val __v = bonusMonths
+        if (__v != 0) {
+          _output__.writeInt32(70, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withUnit(__v: _root_.scala.Predef.String): Recurrence = copy(unit = __v)
@@ -123,6 +140,7 @@ final case class Recurrence(
     def withDayOfMonth(__v: _root_.scala.Int): Recurrence = copy(dayOfMonth = __v)
     def withMonth(__v: _root_.scala.Int): Recurrence = copy(month = __v)
     def withAnchorOn(__v: _root_.scala.Predef.String): Recurrence = copy(anchorOn = __v)
+    def withBonusMonths(__v: _root_.scala.Int): Recurrence = copy(bonusMonths = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -151,6 +169,10 @@ final case class Recurrence(
           val __t = anchorOn
           if (__t != "") __t else null
         }
+        case 70 => {
+          val __t = bonusMonths
+          if (__t != 0) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -162,6 +184,7 @@ final case class Recurrence(
         case 40 => _root_.scalapb.descriptors.PInt(dayOfMonth)
         case 50 => _root_.scalapb.descriptors.PInt(month)
         case 60 => _root_.scalapb.descriptors.PString(anchorOn)
+        case 70 => _root_.scalapb.descriptors.PInt(bonusMonths)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -178,6 +201,7 @@ object Recurrence extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     var __dayOfMonth: _root_.scala.Int = 0
     var __month: _root_.scala.Int = 0
     var __anchorOn: _root_.scala.Predef.String = ""
+    var __bonusMonths: _root_.scala.Int = 0
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -196,6 +220,8 @@ object Recurrence extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
           __month = _input__.readInt32()
         case 482 =>
           __anchorOn = _input__.readStringRequireUtf8()
+        case 560 =>
+          __bonusMonths = _input__.readInt32()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -210,6 +236,7 @@ object Recurrence extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         dayOfMonth = __dayOfMonth,
         month = __month,
         anchorOn = __anchorOn,
+        bonusMonths = __bonusMonths,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -222,7 +249,8 @@ object Recurrence extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         dayOfWeek = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Int]).getOrElse(0),
         dayOfMonth = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Int]).getOrElse(0),
         month = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Int]).getOrElse(0),
-        anchorOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        anchorOn = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        bonusMonths = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Int]).getOrElse(0)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -237,7 +265,8 @@ object Recurrence extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     dayOfWeek = 0,
     dayOfMonth = 0,
     month = 0,
-    anchorOn = ""
+    anchorOn = "",
+    bonusMonths = 0
   )
   implicit class RecurrenceLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.billing.v1.Recurrence]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.billing.v1.Recurrence](_l) {
     def unit: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.unit)((c_, f_) => c_.copy(unit = f_))
@@ -246,6 +275,7 @@ object Recurrence extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     def dayOfMonth: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.dayOfMonth)((c_, f_) => c_.copy(dayOfMonth = f_))
     def month: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.month)((c_, f_) => c_.copy(month = f_))
     def anchorOn: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.anchorOn)((c_, f_) => c_.copy(anchorOn = f_))
+    def bonusMonths: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.bonusMonths)((c_, f_) => c_.copy(bonusMonths = f_))
   }
   final val UNIT_FIELD_NUMBER = 10
   final val EVERY_FIELD_NUMBER = 20
@@ -253,20 +283,23 @@ object Recurrence extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
   final val DAY_OF_MONTH_FIELD_NUMBER = 40
   final val MONTH_FIELD_NUMBER = 50
   final val ANCHOR_ON_FIELD_NUMBER = 60
+  final val BONUS_MONTHS_FIELD_NUMBER = 70
   def of(
     unit: _root_.scala.Predef.String,
     every: _root_.scala.Int,
     dayOfWeek: _root_.scala.Int,
     dayOfMonth: _root_.scala.Int,
     month: _root_.scala.Int,
-    anchorOn: _root_.scala.Predef.String
+    anchorOn: _root_.scala.Predef.String,
+    bonusMonths: _root_.scala.Int
   ): _root_.com.huponx.protogen.billing.v1.Recurrence = _root_.com.huponx.protogen.billing.v1.Recurrence(
     unit,
     every,
     dayOfWeek,
     dayOfMonth,
     month,
-    anchorOn
+    anchorOn,
+    bonusMonths
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[billing.v1.Recurrence])
 }
