@@ -13,13 +13,6 @@ pub mod authz {
         // @@protoc_insertion_point(authz.v1)
     }
 }
-pub mod bill {
-    // @@protoc_insertion_point(attribute:bill.v1)
-    pub mod v1 {
-        include!("bill.v1.rs");
-        // @@protoc_insertion_point(bill.v1)
-    }
-}
 pub mod billing {
     // @@protoc_insertion_point(attribute:billing.v1)
     pub mod v1 {
