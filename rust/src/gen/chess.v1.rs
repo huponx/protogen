@@ -728,6 +728,10 @@ pub struct ListWorksheetPuzzlesRequest {
     /// A short code made by ShortenWorksheet: the same as asking for its ids.
     #[prost(string, tag="12")]
     pub code: ::prost::alloc::string::String,
+    /// With several themes: only puzzles that carry exactly one of them (none of the other asked themes), so the groups do not
+    /// overlap. Off (default): a puzzle may carry several of the asked themes.
+    #[prost(bool, tag="13")]
+    pub exclusive_themes: bool,
 }
 /// WorksheetItem is a puzzle ready to print: the position to solve (the opponent's first move already played) and the
 /// solution from there.

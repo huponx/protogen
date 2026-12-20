@@ -2210,9 +2210,12 @@ type ListWorksheetPuzzlesRequest struct {
 	// Every item carries the theme it was picked for (several themes).
 	GroupByTheme bool `protobuf:"varint,11,opt,name=group_by_theme,json=groupByTheme,proto3" json:"group_by_theme,omitempty"`
 	// A short code made by ShortenWorksheet: the same as asking for its ids.
-	Code          string `protobuf:"bytes,12,opt,name=code,proto3" json:"code,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Code string `protobuf:"bytes,12,opt,name=code,proto3" json:"code,omitempty"`
+	// With several themes: only puzzles that carry exactly one of them (none of the other asked themes), so the groups do not
+	// overlap. Off (default): a puzzle may carry several of the asked themes.
+	ExclusiveThemes bool `protobuf:"varint,13,opt,name=exclusive_themes,json=exclusiveThemes,proto3" json:"exclusive_themes,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ListWorksheetPuzzlesRequest) Reset() {
@@ -2327,6 +2330,13 @@ func (x *ListWorksheetPuzzlesRequest) GetCode() string {
 		return x.Code
 	}
 	return ""
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetExclusiveThemes() bool {
+	if x != nil {
+		return x.ExclusiveThemes
+	}
+	return false
 }
 
 // WorksheetItem is a puzzle ready to print: the position to solve (the opponent's first move already played) and the
@@ -6081,7 +6091,7 @@ const file_chess_v1_chess_proto_rawDesc = "" +
 	"\x05theme\x18\x01 \x01(\tR\x05theme\x12\x14\n" +
 	"\x05count\x18\x02 \x01(\x05R\x05count\"I\n" +
 	"\x18ListPuzzleThemesResponse\x12-\n" +
-	"\x06themes\x18\x01 \x03(\v2\x15.chess.v1.PuzzleThemeR\x06themes\"\xda\x02\n" +
+	"\x06themes\x18\x01 \x03(\v2\x15.chess.v1.PuzzleThemeR\x06themes\"\x85\x03\n" +
 	"\x1bListWorksheetPuzzlesRequest\x12\x16\n" +
 	"\x06source\x18\x01 \x01(\tR\x06source\x12\x16\n" +
 	"\x06themes\x18\x02 \x03(\tR\x06themes\x12\x1d\n" +
@@ -6097,7 +6107,8 @@ const file_chess_v1_chess_proto_rawDesc = "" +
 	"\bversions\x18\n" +
 	" \x01(\x05R\bversions\x12$\n" +
 	"\x0egroup_by_theme\x18\v \x01(\bR\fgroupByTheme\x12\x12\n" +
-	"\x04code\x18\f \x01(\tR\x04code\"\xa2\x02\n" +
+	"\x04code\x18\f \x01(\tR\x04code\x12)\n" +
+	"\x10exclusive_themes\x18\r \x01(\bR\x0fexclusiveThemes\"\xa2\x02\n" +
 	"\rWorksheetItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06source\x18\x02 \x01(\tR\x06source\x12\x10\n" +
