@@ -26,6 +26,9 @@ package com.huponx.protogen.chess.v1
   *   Every item carries the theme it was picked for (several themes).
   * @param code
   *   A short code made by ShortenWorksheet: the same as asking for its ids.
+  * @param exclusiveThemes
+  *   With several themes: only puzzles that carry exactly one of them (none of the other asked themes), so the groups do not
+  *   overlap. Off (default): a puzzle may carry several of the asked themes.
   */
 @SerialVersionUID(0L)
 final case class ListWorksheetPuzzlesRequest(
@@ -41,6 +44,7 @@ final case class ListWorksheetPuzzlesRequest(
     versions: _root_.scala.Int = 0,
     groupByTheme: _root_.scala.Boolean = false,
     code: _root_.scala.Predef.String = "",
+    exclusiveThemes: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[ListWorksheetPuzzlesRequest] {
     @transient
@@ -125,6 +129,13 @@ final case class ListWorksheetPuzzlesRequest(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(12, __value)
         }
       };
+      
+      {
+        val __value = exclusiveThemes
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(13, __value)
+        }
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -206,6 +217,12 @@ final case class ListWorksheetPuzzlesRequest(
           _output__.writeString(12, __v)
         }
       };
+      {
+        val __v = exclusiveThemes
+        if (__v != false) {
+          _output__.writeBool(13, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withSource(__v: _root_.scala.Predef.String): ListWorksheetPuzzlesRequest = copy(source = __v)
@@ -226,6 +243,7 @@ final case class ListWorksheetPuzzlesRequest(
     def withVersions(__v: _root_.scala.Int): ListWorksheetPuzzlesRequest = copy(versions = __v)
     def withGroupByTheme(__v: _root_.scala.Boolean): ListWorksheetPuzzlesRequest = copy(groupByTheme = __v)
     def withCode(__v: _root_.scala.Predef.String): ListWorksheetPuzzlesRequest = copy(code = __v)
+    def withExclusiveThemes(__v: _root_.scala.Boolean): ListWorksheetPuzzlesRequest = copy(exclusiveThemes = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -272,6 +290,10 @@ final case class ListWorksheetPuzzlesRequest(
           val __t = code
           if (__t != "") __t else null
         }
+        case 13 => {
+          val __t = exclusiveThemes
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -289,6 +311,7 @@ final case class ListWorksheetPuzzlesRequest(
         case 10 => _root_.scalapb.descriptors.PInt(versions)
         case 11 => _root_.scalapb.descriptors.PBoolean(groupByTheme)
         case 12 => _root_.scalapb.descriptors.PString(code)
+        case 13 => _root_.scalapb.descriptors.PBoolean(exclusiveThemes)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -311,6 +334,7 @@ object ListWorksheetPuzzlesRequest extends scalapb.GeneratedMessageCompanion[com
     var __versions: _root_.scala.Int = 0
     var __groupByTheme: _root_.scala.Boolean = false
     var __code: _root_.scala.Predef.String = ""
+    var __exclusiveThemes: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -341,6 +365,8 @@ object ListWorksheetPuzzlesRequest extends scalapb.GeneratedMessageCompanion[com
           __groupByTheme = _input__.readBool()
         case 98 =>
           __code = _input__.readStringRequireUtf8()
+        case 104 =>
+          __exclusiveThemes = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -361,6 +387,7 @@ object ListWorksheetPuzzlesRequest extends scalapb.GeneratedMessageCompanion[com
         versions = __versions,
         groupByTheme = __groupByTheme,
         code = __code,
+        exclusiveThemes = __exclusiveThemes,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -379,7 +406,8 @@ object ListWorksheetPuzzlesRequest extends scalapb.GeneratedMessageCompanion[com
         ids = __fieldsMap.get(scalaDescriptor.findFieldByNumber(9).get).map(_.as[_root_.scala.Seq[_root_.scala.Predef.String]]).getOrElse(_root_.scala.Seq.empty),
         versions = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Int]).getOrElse(0),
         groupByTheme = __fieldsMap.get(scalaDescriptor.findFieldByNumber(11).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
-        code = __fieldsMap.get(scalaDescriptor.findFieldByNumber(12).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        code = __fieldsMap.get(scalaDescriptor.findFieldByNumber(12).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        exclusiveThemes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(13).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -400,7 +428,8 @@ object ListWorksheetPuzzlesRequest extends scalapb.GeneratedMessageCompanion[com
     ids = _root_.scala.Seq.empty,
     versions = 0,
     groupByTheme = false,
-    code = ""
+    code = "",
+    exclusiveThemes = false
   )
   implicit class ListWorksheetPuzzlesRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest](_l) {
     def source: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.source)((c_, f_) => c_.copy(source = f_))
@@ -415,6 +444,7 @@ object ListWorksheetPuzzlesRequest extends scalapb.GeneratedMessageCompanion[com
     def versions: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Int] = field(_.versions)((c_, f_) => c_.copy(versions = f_))
     def groupByTheme: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.groupByTheme)((c_, f_) => c_.copy(groupByTheme = f_))
     def code: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.code)((c_, f_) => c_.copy(code = f_))
+    def exclusiveThemes: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.exclusiveThemes)((c_, f_) => c_.copy(exclusiveThemes = f_))
   }
   final val SOURCE_FIELD_NUMBER = 1
   final val THEMES_FIELD_NUMBER = 2
@@ -428,6 +458,7 @@ object ListWorksheetPuzzlesRequest extends scalapb.GeneratedMessageCompanion[com
   final val VERSIONS_FIELD_NUMBER = 10
   final val GROUP_BY_THEME_FIELD_NUMBER = 11
   final val CODE_FIELD_NUMBER = 12
+  final val EXCLUSIVE_THEMES_FIELD_NUMBER = 13
   def of(
     source: _root_.scala.Predef.String,
     themes: _root_.scala.Seq[_root_.scala.Predef.String],
@@ -440,7 +471,8 @@ object ListWorksheetPuzzlesRequest extends scalapb.GeneratedMessageCompanion[com
     ids: _root_.scala.Seq[_root_.scala.Predef.String],
     versions: _root_.scala.Int,
     groupByTheme: _root_.scala.Boolean,
-    code: _root_.scala.Predef.String
+    code: _root_.scala.Predef.String,
+    exclusiveThemes: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest = _root_.com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest(
     source,
     themes,
@@ -453,7 +485,8 @@ object ListWorksheetPuzzlesRequest extends scalapb.GeneratedMessageCompanion[com
     ids,
     versions,
     groupByTheme,
-    code
+    code,
+    exclusiveThemes
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[chess.v1.ListWorksheetPuzzlesRequest])
 }

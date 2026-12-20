@@ -29963,6 +29963,17 @@ public final class Chess {
      */
     com.google.protobuf.ByteString
         getCodeBytes();
+
+    /**
+     * <pre>
+     * With several themes: only puzzles that carry exactly one of them (none of the other asked themes), so the groups do not
+     * overlap. Off (default): a puzzle may carry several of the asked themes.
+     * </pre>
+     *
+     * <code>bool exclusive_themes = 13 [json_name = "exclusiveThemes"];</code>
+     * @return The exclusiveThemes.
+     */
+    boolean getExclusiveThemes();
   }
   /**
    * Protobuf type {@code chess.v1.ListWorksheetPuzzlesRequest}
@@ -30387,6 +30398,22 @@ public final class Chess {
       }
     }
 
+    public static final int EXCLUSIVE_THEMES_FIELD_NUMBER = 13;
+    private boolean exclusiveThemes_ = false;
+    /**
+     * <pre>
+     * With several themes: only puzzles that carry exactly one of them (none of the other asked themes), so the groups do not
+     * overlap. Off (default): a puzzle may carry several of the asked themes.
+     * </pre>
+     *
+     * <code>bool exclusive_themes = 13 [json_name = "exclusiveThemes"];</code>
+     * @return The exclusiveThemes.
+     */
+    @java.lang.Override
+    public boolean getExclusiveThemes() {
+      return exclusiveThemes_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -30436,6 +30463,9 @@ public final class Chess {
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(code_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 12, code_);
+      }
+      if (exclusiveThemes_ != false) {
+        output.writeBool(13, exclusiveThemes_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -30498,6 +30528,10 @@ public final class Chess {
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(code_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(12, code_);
       }
+      if (exclusiveThemes_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(13, exclusiveThemes_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -30537,6 +30571,8 @@ public final class Chess {
           != other.getGroupByTheme()) return false;
       if (!getCode()
           .equals(other.getCode())) return false;
+      if (getExclusiveThemes()
+          != other.getExclusiveThemes()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -30578,6 +30614,9 @@ public final class Chess {
           getGroupByTheme());
       hash = (37 * hash) + CODE_FIELD_NUMBER;
       hash = (53 * hash) + getCode().hashCode();
+      hash = (37 * hash) + EXCLUSIVE_THEMES_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getExclusiveThemes());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -30723,6 +30762,7 @@ public final class Chess {
         versions_ = 0;
         groupByTheme_ = false;
         code_ = "";
+        exclusiveThemes_ = false;
         return this;
       }
 
@@ -30793,6 +30833,9 @@ public final class Chess {
         }
         if (((from_bitField0_ & 0x00000800) != 0)) {
           result.code_ = code_;
+        }
+        if (((from_bitField0_ & 0x00001000) != 0)) {
+          result.exclusiveThemes_ = exclusiveThemes_;
         }
       }
 
@@ -30865,6 +30908,9 @@ public final class Chess {
           code_ = other.code_;
           bitField0_ |= 0x00000800;
           onChanged();
+        }
+        if (other.getExclusiveThemes() != false) {
+          setExclusiveThemes(other.getExclusiveThemes());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -30954,6 +31000,11 @@ public final class Chess {
                 bitField0_ |= 0x00000800;
                 break;
               } // case 98
+              case 104: {
+                exclusiveThemes_ = input.readBool();
+                bitField0_ |= 0x00001000;
+                break;
+              } // case 104
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -31874,6 +31925,53 @@ public final class Chess {
         checkByteStringIsUtf8(value);
         code_ = value;
         bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+
+      private boolean exclusiveThemes_ ;
+      /**
+       * <pre>
+       * With several themes: only puzzles that carry exactly one of them (none of the other asked themes), so the groups do not
+       * overlap. Off (default): a puzzle may carry several of the asked themes.
+       * </pre>
+       *
+       * <code>bool exclusive_themes = 13 [json_name = "exclusiveThemes"];</code>
+       * @return The exclusiveThemes.
+       */
+      @java.lang.Override
+      public boolean getExclusiveThemes() {
+        return exclusiveThemes_;
+      }
+      /**
+       * <pre>
+       * With several themes: only puzzles that carry exactly one of them (none of the other asked themes), so the groups do not
+       * overlap. Off (default): a puzzle may carry several of the asked themes.
+       * </pre>
+       *
+       * <code>bool exclusive_themes = 13 [json_name = "exclusiveThemes"];</code>
+       * @param value The exclusiveThemes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExclusiveThemes(boolean value) {
+
+        exclusiveThemes_ = value;
+        bitField0_ |= 0x00001000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * With several themes: only puzzles that carry exactly one of them (none of the other asked themes), so the groups do not
+       * overlap. Off (default): a puzzle may carry several of the asked themes.
+       * </pre>
+       *
+       * <code>bool exclusive_themes = 13 [json_name = "exclusiveThemes"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearExclusiveThemes() {
+        bitField0_ = (bitField0_ & ~0x00001000);
+        exclusiveThemes_ = false;
         onChanged();
         return this;
       }
@@ -80501,7 +80599,7 @@ java.lang.String defaultValue) {
       "istPuzzleThemesRequest\"9\n\013PuzzleTheme\022\024\n" +
       "\005theme\030\001 \001(\tR\005theme\022\024\n\005count\030\002 \001(\005R\005coun" +
       "t\"I\n\030ListPuzzleThemesResponse\022-\n\006themes\030" +
-      "\001 \003(\0132\025.chess.v1.PuzzleThemeR\006themes\"\332\002\n" +
+      "\001 \003(\0132\025.chess.v1.PuzzleThemeR\006themes\"\205\003\n" +
       "\033ListWorksheetPuzzlesRequest\022\026\n\006source\030\001" +
       " \001(\tR\006source\022\026\n\006themes\030\002 \003(\tR\006themes\022\035\n\n" +
       "min_rating\030\003 \001(\005R\tminRating\022\035\n\nmax_ratin" +
@@ -80510,253 +80608,254 @@ java.lang.String defaultValue) {
       "filter\022!\n\014skip_printed\030\010 \001(\010R\013skipPrinte" +
       "d\022\020\n\003ids\030\t \003(\tR\003ids\022\032\n\010versions\030\n \001(\005R\010v" +
       "ersions\022$\n\016group_by_theme\030\013 \001(\010R\014groupBy" +
-      "Theme\022\022\n\004code\030\014 \001(\tR\004code\"\242\002\n\rWorksheetI" +
-      "tem\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006source\030\002 \001(\tR\006sou" +
-      "rce\022\020\n\003fen\030\003 \001(\tR\003fen\022\032\n\010solution\030\004 \003(\tR" +
-      "\010solution\022\026\n\006rating\030\005 \001(\005R\006rating\022\026\n\006the" +
-      "mes\030\006 \003(\tR\006themes\022\033\n\tlast_move\030\007 \001(\tR\010la" +
-      "stMove\022\024\n\005group\030\010 \001(\tR\005group\022\024\n\005title\030\t " +
-      "\001(\tR\005title\022\030\n\007opening\030\n \001(\tR\007opening\022\026\n\006" +
-      "played\030\013 \001(\tR\006played\022\020\n\003cls\030\014 \001(\tR\003cls\"A" +
-      "\n\020WorksheetVersion\022-\n\005items\030\001 \003(\0132\027.ches" +
-      "s.v1.WorksheetItemR\005items\"q\n\034ListWorkshe" +
-      "etPuzzlesResponse\0226\n\010versions\030\001 \003(\0132\032.ch" +
-      "ess.v1.WorksheetVersionR\010versions\022\031\n\010sho" +
-      "rt_by\030\002 \001(\005R\007shortBy\"*\n\026RecordWorksheetR" +
-      "equest\022\020\n\003ids\030\001 \003(\tR\003ids\"5\n\027RecordWorksh" +
-      "eetResponse\022\032\n\010recorded\030\001 \001(\005R\010recorded\"" +
-      "+\n\027ShortenWorksheetRequest\022\020\n\003ids\030\001 \003(\tR" +
-      "\003ids\".\n\030ShortenWorksheetResponse\022\022\n\004code" +
-      "\030\001 \001(\tR\004code\" \n\014WorksheetIds\022\020\n\003ids\030\001 \003(" +
-      "\tR\003ids\"\246\001\n\016SavedWorksheet\022\016\n\002id\030\001 \001(\tR\002i" +
-      "d\022\022\n\004name\030\002 \001(\tR\004name\022\030\n\007options\030\003 \001(\tR\007" +
-      "options\0222\n\010versions\030\004 \003(\0132\026.chess.v1.Wor" +
-      "ksheetIdsR\010versions\022\"\n\rcreated_at_ms\030\005 \001" +
-      "(\003R\013createdAtMs\"\210\001\n\024SaveWorksheetRequest" +
-      "\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004name\030\002 \001(\tR\004name\022\030\n\007" +
-      "options\030\003 \001(\tR\007options\0222\n\010versions\030\004 \003(\013" +
-      "2\026.chess.v1.WorksheetIdsR\010versions\"O\n\025Sa" +
-      "veWorksheetResponse\0226\n\tworksheet\030\001 \001(\0132\030" +
-      ".chess.v1.SavedWorksheetR\tworksheet\"\027\n\025L" +
-      "istWorksheetsRequest\"R\n\026ListWorksheetsRe" +
-      "sponse\0228\n\nworksheets\030\001 \003(\0132\030.chess.v1.Sa" +
-      "vedWorksheetR\nworksheets\"(\n\026DeleteWorksh" +
-      "eetRequest\022\016\n\002id\030\001 \001(\tR\002id\"\031\n\027DeleteWork" +
-      "sheetResponse\"\027\n\025GetDailyStatusRequest\"}" +
-      "\n\026GetDailyStatusResponse\022\022\n\004date\030\001 \001(\tR\004" +
-      "date\022\026\n\006solved\030\002 \001(\010R\006solved\022\026\n\006streak\030\003" +
-      " \001(\005R\006streak\022\037\n\013best_streak\030\004 \001(\005R\nbestS" +
-      "treak\"%\n\017GetDailyRequest\022\022\n\004date\030\001 \001(\tR\004" +
-      "date\"\300\001\n\020GetDailyResponse\022\022\n\004date\030\001 \001(\tR" +
-      "\004date\022(\n\006puzzle\030\002 \001(\0132\020.chess.v1.PuzzleR" +
-      "\006puzzle\022\026\n\006solved\030\003 \001(\010R\006solved\022\026\n\006strea" +
-      "k\030\004 \001(\005R\006streak\022\037\n\013best_streak\030\005 \001(\005R\nbe" +
-      "stStreak\022\035\n\nattempt_id\030\006 \001(\tR\tattemptId\"" +
-      "k\n\014LessonResult\022\035\n\nlesson_key\030\001 \001(\tR\tles" +
-      "sonKey\022\024\n\005stars\030\002 \001(\005R\005stars\022&\n\017complete" +
-      "d_at_ms\030\003 \001(\003R\rcompletedAtMs\"A\n\rLearnPro" +
-      "gress\0220\n\007lessons\030\001 \003(\0132\026.chess.v1.Lesson" +
-      "ResultR\007lessons\"q\n\025CompleteLessonRequest" +
-      "\022\035\n\nprofile_id\030\001 \001(\tR\tprofileId\022\035\n\nlesso" +
-      "n_key\030\002 \001(\tR\tlessonKey\022\032\n\010mistakes\030\003 \001(\005" +
-      "R\010mistakes\"\023\n\021GetRatingsRequest\"p\n\006Ratin" +
-      "g\022\032\n\010category\030\001 \001(\tR\010category\022\026\n\006rating\030" +
-      "\002 \001(\005R\006rating\022\034\n\tdeviation\030\003 \001(\005R\tdeviat" +
-      "ion\022\024\n\005games\030\004 \001(\005R\005games\"@\n\022GetRatingsR" +
-      "esponse\022*\n\007ratings\030\001 \003(\0132\020.chess.v1.Rati" +
-      "ngR\007ratings\"%\n\017GetStatsRequest\022\022\n\004days\030\001" +
-      " \001(\005R\004days\"a\n\013ResultCount\022\020\n\003key\030\001 \001(\tR\003" +
-      "key\022\022\n\004wins\030\002 \001(\005R\004wins\022\024\n\005draws\030\003 \001(\005R\005" +
-      "draws\022\026\n\006losses\030\004 \001(\005R\006losses\"V\n\013RatingP" +
-      "oint\022\032\n\010category\030\001 \001(\tR\010category\022\026\n\006rati" +
-      "ng\030\002 \001(\005R\006rating\022\023\n\005at_ms\030\003 \001(\003R\004atMs\"U\n" +
-      "\tThemeStat\022\024\n\005theme\030\001 \001(\tR\005theme\022\032\n\010atte" +
-      "mpts\030\002 \001(\005R\010attempts\022\026\n\006solved\030\003 \001(\005R\006so" +
-      "lved\"7\n\013ActivityDay\022\022\n\004date\030\001 \001(\tR\004date\022" +
-      "\024\n\005count\030\002 \001(\005R\005count\"\345\001\n\005Badge\022\020\n\003key\030\001" +
-      " \001(\tR\003key\022\026\n\006earned\030\002 \001(\010R\006earned\022\032\n\010pro" +
-      "gress\030\003 \001(\005R\010progress\022\026\n\006target\030\004 \001(\005R\006t" +
-      "arget\022\022\n\004icon\030\005 \001(\tR\004icon\0220\n\005names\030\006 \003(\013" +
-      "2\032.chess.v1.Badge.NamesEntryR\005names\0328\n\nN" +
-      "amesEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001" +
-      "(\tR\005value:\0028\001\"\206\001\n\tPhaseStat\022\024\n\005phase\030\001 \001" +
-      "(\tR\005phase\022\024\n\005moves\030\002 \001(\005R\005moves\022\026\n\006error" +
-      "s\030\003 \001(\005R\006errors\022\032\n\010blunders\030\004 \001(\005R\010blund" +
-      "ers\022\031\n\010avg_loss\030\005 \001(\001R\007avgLoss\"\217\001\n\013Openi" +
-      "ngStat\022\020\n\003eco\030\001 \001(\tR\003eco\022\022\n\004name\030\002 \001(\tR\004" +
-      "name\022\024\n\005games\030\003 \001(\005R\005games\022\022\n\004wins\030\004 \001(\005" +
-      "R\004wins\022\024\n\005draws\030\005 \001(\005R\005draws\022\032\n\010accuracy" +
-      "\030\006 \001(\001R\010accuracy\"\326\005\n\020GetStatsResponse\022/\n" +
-      "\007overall\030\001 \001(\0132\025.chess.v1.ResultCountR\007o" +
-      "verall\0220\n\010by_color\030\002 \003(\0132\025.chess.v1.Resu" +
-      "ltCountR\007byColor\0226\n\013by_category\030\003 \003(\0132\025." +
-      "chess.v1.ResultCountR\nbyCategory\022<\n\016rati" +
-      "ng_history\030\004 \003(\0132\025.chess.v1.RatingPointR" +
-      "\rratingHistory\022+\n\006themes\030\005 \003(\0132\023.chess.v" +
-      "1.ThemeStatR\006themes\0221\n\010activity\030\006 \003(\0132\025." +
-      "chess.v1.ActivityDayR\010activity\022\026\n\006streak" +
-      "\030\007 \001(\005R\006streak\022\037\n\013best_streak\030\010 \001(\005R\nbes" +
-      "tStreak\022\'\n\006badges\030\t \003(\0132\017.chess.v1.Badge" +
-      "R\006badges\022%\n\016analysed_games\030\n \001(\005R\ranalys" +
-      "edGames\022*\n\021blunders_per_game\030\013 \001(\001R\017blun" +
-      "dersPerGame\022+\n\006phases\030\014 \003(\0132\023.chess.v1.P" +
-      "haseStatR\006phases\0221\n\010openings\030\r \003(\0132\025.che" +
-      "ss.v1.OpeningStatR\010openings\022\037\n\013timed_gam" +
-      "es\030\016 \001(\005R\ntimedGames\022,\n\022time_trouble_gam" +
-      "es\030\017 \001(\005R\020timeTroubleGames\022%\n\016timeout_lo" +
-      "sses\030\020 \001(\005R\rtimeoutLosses\"\025\n\023ExportMyDat" +
-      "aRequest\"*\n\024ExportMyDataResponse\022\022\n\004json" +
-      "\030\001 \001(\tR\004json\"\024\n\022EraseMyDataRequest\"e\n\023Er" +
-      "aseMyDataResponse\022)\n\020games_anonymised\030\001 " +
-      "\001(\005R\017gamesAnonymised\022#\n\rgames_deleted\030\002 " +
-      "\001(\005R\014gamesDeleted\"*\n\017JoinGameRequest\022\027\n\007" +
-      "game_id\030\001 \001(\tR\006gameId\"6\n\020JoinGameRespons" +
-      "e\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\")\n" +
-      "\016GetGameRequest\022\027\n\007game_id\030\001 \001(\tR\006gameId" +
-      "\"5\n\017GetGameResponse\022\"\n\004game\030\001 \001(\0132\016.ches" +
-      "s.v1.GameR\004game\"\'\n\014ReadyRequest\022\027\n\007game_" +
-      "id\030\001 \001(\tR\006gameId\"3\n\rReadyResponse\022\"\n\004gam" +
-      "e\030\001 \001(\0132\016.chess.v1.GameR\004game\"6\n\020MakeMov" +
-      "eResponse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR" +
-      "\004game\"R\n\rResignRequest\022\027\n\007game_id\030\001 \001(\tR" +
+      "Theme\022\022\n\004code\030\014 \001(\tR\004code\022)\n\020exclusive_t" +
+      "hemes\030\r \001(\010R\017exclusiveThemes\"\242\002\n\rWorkshe" +
+      "etItem\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006source\030\002 \001(\tR\006" +
+      "source\022\020\n\003fen\030\003 \001(\tR\003fen\022\032\n\010solution\030\004 \003" +
+      "(\tR\010solution\022\026\n\006rating\030\005 \001(\005R\006rating\022\026\n\006" +
+      "themes\030\006 \003(\tR\006themes\022\033\n\tlast_move\030\007 \001(\tR" +
+      "\010lastMove\022\024\n\005group\030\010 \001(\tR\005group\022\024\n\005title" +
+      "\030\t \001(\tR\005title\022\030\n\007opening\030\n \001(\tR\007opening\022" +
+      "\026\n\006played\030\013 \001(\tR\006played\022\020\n\003cls\030\014 \001(\tR\003cl" +
+      "s\"A\n\020WorksheetVersion\022-\n\005items\030\001 \003(\0132\027.c" +
+      "hess.v1.WorksheetItemR\005items\"q\n\034ListWork" +
+      "sheetPuzzlesResponse\0226\n\010versions\030\001 \003(\0132\032" +
+      ".chess.v1.WorksheetVersionR\010versions\022\031\n\010" +
+      "short_by\030\002 \001(\005R\007shortBy\"*\n\026RecordWorkshe" +
+      "etRequest\022\020\n\003ids\030\001 \003(\tR\003ids\"5\n\027RecordWor" +
+      "ksheetResponse\022\032\n\010recorded\030\001 \001(\005R\010record" +
+      "ed\"+\n\027ShortenWorksheetRequest\022\020\n\003ids\030\001 \003" +
+      "(\tR\003ids\".\n\030ShortenWorksheetResponse\022\022\n\004c" +
+      "ode\030\001 \001(\tR\004code\" \n\014WorksheetIds\022\020\n\003ids\030\001" +
+      " \003(\tR\003ids\"\246\001\n\016SavedWorksheet\022\016\n\002id\030\001 \001(\t" +
+      "R\002id\022\022\n\004name\030\002 \001(\tR\004name\022\030\n\007options\030\003 \001(" +
+      "\tR\007options\0222\n\010versions\030\004 \003(\0132\026.chess.v1." +
+      "WorksheetIdsR\010versions\022\"\n\rcreated_at_ms\030" +
+      "\005 \001(\003R\013createdAtMs\"\210\001\n\024SaveWorksheetRequ" +
+      "est\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004name\030\002 \001(\tR\004name\022" +
+      "\030\n\007options\030\003 \001(\tR\007options\0222\n\010versions\030\004 " +
+      "\003(\0132\026.chess.v1.WorksheetIdsR\010versions\"O\n" +
+      "\025SaveWorksheetResponse\0226\n\tworksheet\030\001 \001(" +
+      "\0132\030.chess.v1.SavedWorksheetR\tworksheet\"\027" +
+      "\n\025ListWorksheetsRequest\"R\n\026ListWorksheet" +
+      "sResponse\0228\n\nworksheets\030\001 \003(\0132\030.chess.v1" +
+      ".SavedWorksheetR\nworksheets\"(\n\026DeleteWor" +
+      "ksheetRequest\022\016\n\002id\030\001 \001(\tR\002id\"\031\n\027DeleteW" +
+      "orksheetResponse\"\027\n\025GetDailyStatusReques" +
+      "t\"}\n\026GetDailyStatusResponse\022\022\n\004date\030\001 \001(" +
+      "\tR\004date\022\026\n\006solved\030\002 \001(\010R\006solved\022\026\n\006strea" +
+      "k\030\003 \001(\005R\006streak\022\037\n\013best_streak\030\004 \001(\005R\nbe" +
+      "stStreak\"%\n\017GetDailyRequest\022\022\n\004date\030\001 \001(" +
+      "\tR\004date\"\300\001\n\020GetDailyResponse\022\022\n\004date\030\001 \001" +
+      "(\tR\004date\022(\n\006puzzle\030\002 \001(\0132\020.chess.v1.Puzz" +
+      "leR\006puzzle\022\026\n\006solved\030\003 \001(\010R\006solved\022\026\n\006st" +
+      "reak\030\004 \001(\005R\006streak\022\037\n\013best_streak\030\005 \001(\005R" +
+      "\nbestStreak\022\035\n\nattempt_id\030\006 \001(\tR\tattempt" +
+      "Id\"k\n\014LessonResult\022\035\n\nlesson_key\030\001 \001(\tR\t" +
+      "lessonKey\022\024\n\005stars\030\002 \001(\005R\005stars\022&\n\017compl" +
+      "eted_at_ms\030\003 \001(\003R\rcompletedAtMs\"A\n\rLearn" +
+      "Progress\0220\n\007lessons\030\001 \003(\0132\026.chess.v1.Les" +
+      "sonResultR\007lessons\"q\n\025CompleteLessonRequ" +
+      "est\022\035\n\nprofile_id\030\001 \001(\tR\tprofileId\022\035\n\nle" +
+      "sson_key\030\002 \001(\tR\tlessonKey\022\032\n\010mistakes\030\003 " +
+      "\001(\005R\010mistakes\"\023\n\021GetRatingsRequest\"p\n\006Ra" +
+      "ting\022\032\n\010category\030\001 \001(\tR\010category\022\026\n\006rati" +
+      "ng\030\002 \001(\005R\006rating\022\034\n\tdeviation\030\003 \001(\005R\tdev" +
+      "iation\022\024\n\005games\030\004 \001(\005R\005games\"@\n\022GetRatin" +
+      "gsResponse\022*\n\007ratings\030\001 \003(\0132\020.chess.v1.R" +
+      "atingR\007ratings\"%\n\017GetStatsRequest\022\022\n\004day" +
+      "s\030\001 \001(\005R\004days\"a\n\013ResultCount\022\020\n\003key\030\001 \001(" +
+      "\tR\003key\022\022\n\004wins\030\002 \001(\005R\004wins\022\024\n\005draws\030\003 \001(" +
+      "\005R\005draws\022\026\n\006losses\030\004 \001(\005R\006losses\"V\n\013Rati" +
+      "ngPoint\022\032\n\010category\030\001 \001(\tR\010category\022\026\n\006r" +
+      "ating\030\002 \001(\005R\006rating\022\023\n\005at_ms\030\003 \001(\003R\004atMs" +
+      "\"U\n\tThemeStat\022\024\n\005theme\030\001 \001(\tR\005theme\022\032\n\010a" +
+      "ttempts\030\002 \001(\005R\010attempts\022\026\n\006solved\030\003 \001(\005R" +
+      "\006solved\"7\n\013ActivityDay\022\022\n\004date\030\001 \001(\tR\004da" +
+      "te\022\024\n\005count\030\002 \001(\005R\005count\"\345\001\n\005Badge\022\020\n\003ke" +
+      "y\030\001 \001(\tR\003key\022\026\n\006earned\030\002 \001(\010R\006earned\022\032\n\010" +
+      "progress\030\003 \001(\005R\010progress\022\026\n\006target\030\004 \001(\005" +
+      "R\006target\022\022\n\004icon\030\005 \001(\tR\004icon\0220\n\005names\030\006 " +
+      "\003(\0132\032.chess.v1.Badge.NamesEntryR\005names\0328" +
+      "\n\nNamesEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030" +
+      "\002 \001(\tR\005value:\0028\001\"\206\001\n\tPhaseStat\022\024\n\005phase\030" +
+      "\001 \001(\tR\005phase\022\024\n\005moves\030\002 \001(\005R\005moves\022\026\n\006er" +
+      "rors\030\003 \001(\005R\006errors\022\032\n\010blunders\030\004 \001(\005R\010bl" +
+      "unders\022\031\n\010avg_loss\030\005 \001(\001R\007avgLoss\"\217\001\n\013Op" +
+      "eningStat\022\020\n\003eco\030\001 \001(\tR\003eco\022\022\n\004name\030\002 \001(" +
+      "\tR\004name\022\024\n\005games\030\003 \001(\005R\005games\022\022\n\004wins\030\004 " +
+      "\001(\005R\004wins\022\024\n\005draws\030\005 \001(\005R\005draws\022\032\n\010accur" +
+      "acy\030\006 \001(\001R\010accuracy\"\326\005\n\020GetStatsResponse" +
+      "\022/\n\007overall\030\001 \001(\0132\025.chess.v1.ResultCount" +
+      "R\007overall\0220\n\010by_color\030\002 \003(\0132\025.chess.v1.R" +
+      "esultCountR\007byColor\0226\n\013by_category\030\003 \003(\013" +
+      "2\025.chess.v1.ResultCountR\nbyCategory\022<\n\016r" +
+      "ating_history\030\004 \003(\0132\025.chess.v1.RatingPoi" +
+      "ntR\rratingHistory\022+\n\006themes\030\005 \003(\0132\023.ches" +
+      "s.v1.ThemeStatR\006themes\0221\n\010activity\030\006 \003(\013" +
+      "2\025.chess.v1.ActivityDayR\010activity\022\026\n\006str" +
+      "eak\030\007 \001(\005R\006streak\022\037\n\013best_streak\030\010 \001(\005R\n" +
+      "bestStreak\022\'\n\006badges\030\t \003(\0132\017.chess.v1.Ba" +
+      "dgeR\006badges\022%\n\016analysed_games\030\n \001(\005R\rana" +
+      "lysedGames\022*\n\021blunders_per_game\030\013 \001(\001R\017b" +
+      "lundersPerGame\022+\n\006phases\030\014 \003(\0132\023.chess.v" +
+      "1.PhaseStatR\006phases\0221\n\010openings\030\r \003(\0132\025." +
+      "chess.v1.OpeningStatR\010openings\022\037\n\013timed_" +
+      "games\030\016 \001(\005R\ntimedGames\022,\n\022time_trouble_" +
+      "games\030\017 \001(\005R\020timeTroubleGames\022%\n\016timeout" +
+      "_losses\030\020 \001(\005R\rtimeoutLosses\"\025\n\023ExportMy" +
+      "DataRequest\"*\n\024ExportMyDataResponse\022\022\n\004j" +
+      "son\030\001 \001(\tR\004json\"\024\n\022EraseMyDataRequest\"e\n" +
+      "\023EraseMyDataResponse\022)\n\020games_anonymised" +
+      "\030\001 \001(\005R\017gamesAnonymised\022#\n\rgames_deleted" +
+      "\030\002 \001(\005R\014gamesDeleted\"*\n\017JoinGameRequest\022" +
+      "\027\n\007game_id\030\001 \001(\tR\006gameId\"6\n\020JoinGameResp" +
+      "onse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game" +
+      "\")\n\016GetGameRequest\022\027\n\007game_id\030\001 \001(\tR\006gam" +
+      "eId\"5\n\017GetGameResponse\022\"\n\004game\030\001 \001(\0132\016.c" +
+      "hess.v1.GameR\004game\"\'\n\014ReadyRequest\022\027\n\007ga" +
+      "me_id\030\001 \001(\tR\006gameId\"3\n\rReadyResponse\022\"\n\004" +
+      "game\030\001 \001(\0132\016.chess.v1.GameR\004game\"6\n\020Make" +
+      "MoveResponse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.Ga" +
+      "meR\004game\"R\n\rResignRequest\022\027\n\007game_id\030\001 \001" +
+      "(\tR\006gameId\022(\n\020client_action_id\030\002 \001(\tR\016cl" +
+      "ientActionId\"4\n\016ResignResponse\022\"\n\004game\030\001" +
+      " \001(\0132\016.chess.v1.GameR\004game\"Q\n\014AbortReque" +
+      "st\022\027\n\007game_id\030\001 \001(\tR\006gameId\022(\n\020client_ac" +
+      "tion_id\030\002 \001(\tR\016clientActionId\"3\n\rAbortRe" +
+      "sponse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004ga" +
+      "me\"U\n\020OfferDrawRequest\022\027\n\007game_id\030\001 \001(\tR" +
       "\006gameId\022(\n\020client_action_id\030\002 \001(\tR\016clien" +
-      "tActionId\"4\n\016ResignResponse\022\"\n\004game\030\001 \001(" +
-      "\0132\016.chess.v1.GameR\004game\"Q\n\014AbortRequest\022" +
-      "\027\n\007game_id\030\001 \001(\tR\006gameId\022(\n\020client_actio" +
-      "n_id\030\002 \001(\tR\016clientActionId\"3\n\rAbortRespo" +
-      "nse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\"" +
-      "U\n\020OfferDrawRequest\022\027\n\007game_id\030\001 \001(\tR\006ga" +
-      "meId\022(\n\020client_action_id\030\002 \001(\tR\016clientAc" +
-      "tionId\"Y\n\024OfferTakebackRequest\022\027\n\007game_i" +
-      "d\030\001 \001(\tR\006gameId\022(\n\020client_action_id\030\002 \001(" +
-      "\tR\016clientActionId\";\n\025OfferTakebackRespon" +
-      "se\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\"s" +
-      "\n\026RespondTakebackRequest\022\027\n\007game_id\030\001 \001(" +
-      "\tR\006gameId\022\026\n\006accept\030\002 \001(\010R\006accept\022(\n\020cli" +
-      "ent_action_id\030\003 \001(\tR\016clientActionId\"=\n\027R" +
-      "espondTakebackResponse\022\"\n\004game\030\001 \001(\0132\016.c" +
-      "hess.v1.GameR\004game\"7\n\021OfferDrawResponse\022" +
-      "\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\"9\n\023R" +
-      "espondDrawResponse\022\"\n\004game\030\001 \001(\0132\016.chess" +
-      ".v1.GameR\004game\"X\n\023ClaimTimeoutRequest\022\027\n" +
-      "\007game_id\030\001 \001(\tR\006gameId\022(\n\020client_action_" +
-      "id\030\002 \001(\tR\016clientActionId\":\n\024ClaimTimeout" +
-      "Response\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004" +
-      "game\"B\n\021JoinQueueResponse\022-\n\006status\030\001 \001(" +
-      "\0132\025.chess.v1.QueueStatusR\006status\"B\n\021Poll" +
-      "QueueResponse\022-\n\006status\030\001 \001(\0132\025.chess.v1" +
-      ".QueueStatusR\006status\"0\n\021LeaveQueueReques" +
-      "t\022\033\n\tticket_id\030\001 \001(\tR\010ticketId\"C\n\022LeaveQ" +
-      "ueueResponse\022-\n\006status\030\001 \001(\0132\025.chess.v1." +
-      "QueueStatusR\006status\"O\n\030GetLearnProgressR" +
-      "esponse\0223\n\010progress\030\001 \001(\0132\027.chess.v1.Lea" +
-      "rnProgressR\010progress\"M\n\026CompleteLessonRe" +
-      "sponse\0223\n\010progress\030\001 \001(\0132\027.chess.v1.Lear" +
-      "nProgressR\010progress\"o\n\022RespondDrawReques" +
-      "t\022\027\n\007game_id\030\001 \001(\tR\006gameId\022\026\n\006accept\030\002 \001" +
-      "(\010R\006accept\022(\n\020client_action_id\030\003 \001(\tR\016cl" +
-      "ientActionId\"/\n\020PollQueueRequest\022\033\n\ttick" +
-      "et_id\030\001 \001(\tR\010ticketId\"8\n\027GetLearnProgres" +
-      "sRequest\022\035\n\nprofile_id\030\001 \001(\tR\tprofileId2" +
-      "\245\r\n\013GameService\022^\n\nCreateGame\022\033.chess.v1" +
-      ".CreateGameRequest\032\034.chess.v1.CreateGame" +
-      "Response\"\025\322\363\030\021R\017chess:game:play\022X\n\010JoinG" +
-      "ame\022\031.chess.v1.JoinGameRequest\032\032.chess.v" +
-      "1.JoinGameResponse\"\025\322\363\030\021R\017chess:game:pla" +
-      "y\022U\n\007GetGame\022\030.chess.v1.GetGameRequest\032\031" +
-      ".chess.v1.GetGameResponse\"\025\322\363\030\021R\017chess:g" +
-      "ame:read\022a\n\013ListMyGames\022\034.chess.v1.ListM" +
-      "yGamesRequest\032\035.chess.v1.ListMyGamesResp" +
-      "onse\"\025\322\363\030\021R\017chess:game:read\022O\n\005Ready\022\026.c" +
-      "hess.v1.ReadyRequest\032\027.chess.v1.ReadyRes" +
-      "ponse\"\025\322\363\030\021R\017chess:game:play\022X\n\010MakeMove" +
-      "\022\031.chess.v1.MakeMoveRequest\032\032.chess.v1.M" +
-      "akeMoveResponse\"\025\322\363\030\021R\017chess:game:play\022R" +
-      "\n\006Resign\022\027.chess.v1.ResignRequest\032\030.ches" +
-      "s.v1.ResignResponse\"\025\322\363\030\021R\017chess:game:pl" +
-      "ay\022O\n\005Abort\022\026.chess.v1.AbortRequest\032\027.ch" +
-      "ess.v1.AbortResponse\"\025\322\363\030\021R\017chess:game:p" +
-      "lay\022[\n\tOfferDraw\022\032.chess.v1.OfferDrawReq" +
-      "uest\032\033.chess.v1.OfferDrawResponse\"\025\322\363\030\021R" +
-      "\017chess:game:play\022a\n\013RespondDraw\022\034.chess." +
-      "v1.RespondDrawRequest\032\035.chess.v1.Respond" +
-      "DrawResponse\"\025\322\363\030\021R\017chess:game:play\022g\n\rO" +
-      "fferTakeback\022\036.chess.v1.OfferTakebackReq" +
-      "uest\032\037.chess.v1.OfferTakebackResponse\"\025\322" +
-      "\363\030\021R\017chess:game:play\022m\n\017RespondTakeback\022" +
-      " .chess.v1.RespondTakebackRequest\032!.ches" +
-      "s.v1.RespondTakebackResponse\"\025\322\363\030\021R\017ches" +
-      "s:game:play\022[\n\tClaimDraw\022\032.chess.v1.Clai" +
-      "mDrawRequest\032\033.chess.v1.ClaimDrawRespons" +
-      "e\"\025\322\363\030\021R\017chess:game:play\022d\n\014ClaimTimeout" +
-      "\022\035.chess.v1.ClaimTimeoutRequest\032\036.chess." +
-      "v1.ClaimTimeoutResponse\"\025\322\363\030\021R\017chess:gam" +
-      "e:play\022]\n\tWatchGame\022\032.chess.v1.WatchGame" +
-      "Request\032\033.chess.v1.WatchGameResponse\"\025\322\363" +
-      "\030\021R\017chess:game:read0\001\022[\n\tJoinQueue\022\032.che" +
-      "ss.v1.JoinQueueRequest\032\033.chess.v1.JoinQu" +
-      "eueResponse\"\025\322\363\030\021R\017chess:game:play\022[\n\tPo" +
-      "llQueue\022\032.chess.v1.PollQueueRequest\032\033.ch" +
-      "ess.v1.PollQueueResponse\"\025\322\363\030\021R\017chess:ga" +
-      "me:play\022^\n\nLeaveQueue\022\033.chess.v1.LeaveQu" +
-      "eueRequest\032\034.chess.v1.LeaveQueueResponse" +
-      "\"\025\322\363\030\021R\017chess:game:play2\346\013\n\rPuzzleServic" +
-      "e\022`\n\nNextPuzzle\022\033.chess.v1.NextPuzzleReq" +
-      "uest\032\034.chess.v1.NextPuzzleResponse\"\027\322\363\030\023" +
-      "R\021chess:puzzle:play\022f\n\014SubmitPuzzle\022\035.ch" +
-      "ess.v1.SubmitPuzzleRequest\032\036.chess.v1.Su" +
-      "bmitPuzzleResponse\"\027\322\363\030\023R\021chess:puzzle:p" +
-      "lay\022r\n\020ListPuzzleThemes\022!.chess.v1.ListP" +
-      "uzzleThemesRequest\032\".chess.v1.ListPuzzle" +
-      "ThemesResponse\"\027\322\363\030\023R\021chess:puzzle:play\022" +
-      "~\n\024ListWorksheetPuzzles\022%.chess.v1.ListW" +
-      "orksheetPuzzlesRequest\032&.chess.v1.ListWo" +
-      "rksheetPuzzlesResponse\"\027\322\363\030\023R\021chess:puzz" +
-      "le:play\022o\n\017RecordWorksheet\022 .chess.v1.Re" +
-      "cordWorksheetRequest\032!.chess.v1.RecordWo" +
-      "rksheetResponse\"\027\322\363\030\023R\021chess:puzzle:play" +
-      "\022i\n\rSaveWorksheet\022\036.chess.v1.SaveWorkshe" +
-      "etRequest\032\037.chess.v1.SaveWorksheetRespon" +
-      "se\"\027\322\363\030\023R\021chess:puzzle:play\022r\n\020ShortenWo" +
-      "rksheet\022!.chess.v1.ShortenWorksheetReque" +
-      "st\032\".chess.v1.ShortenWorksheetResponse\"\027" +
-      "\322\363\030\023R\021chess:puzzle:play\022l\n\016ListWorksheet" +
-      "s\022\037.chess.v1.ListWorksheetsRequest\032 .che" +
-      "ss.v1.ListWorksheetsResponse\"\027\322\363\030\023R\021ches" +
-      "s:puzzle:play\022o\n\017DeleteWorksheet\022 .chess" +
-      ".v1.DeleteWorksheetRequest\032!.chess.v1.De" +
-      "leteWorksheetResponse\"\027\322\363\030\023R\021chess:puzzl" +
-      "e:play\022l\n\016GetDailyStatus\022\037.chess.v1.GetD" +
-      "ailyStatusRequest\032 .chess.v1.GetDailySta" +
-      "tusResponse\"\027\322\363\030\023R\021chess:puzzle:play\022Z\n\010" +
-      "GetDaily\022\031.chess.v1.GetDailyRequest\032\032.ch" +
-      "ess.v1.GetDailyResponse\"\027\322\363\030\023R\021chess:puz" +
-      "zle:play\022]\n\tStartRush\022\032.chess.v1.StartRu" +
-      "shRequest\032\033.chess.v1.StartRushResponse\"\027" +
-      "\322\363\030\023R\021chess:puzzle:play\022W\n\007EndRush\022\030.che" +
-      "ss.v1.EndRushRequest\032\031.chess.v1.EndRushR" +
-      "esponse\"\027\322\363\030\023R\021chess:puzzle:play\022f\n\014GetR" +
-      "ushStats\022\035.chess.v1.GetRushStatsRequest\032" +
-      "\036.chess.v1.GetRushStatsResponse\"\027\322\363\030\023R\021c" +
-      "hess:puzzle:play2\220\005\n\017ProgressService\022u\n\020" +
-      "GetLearnProgress\022!.chess.v1.GetLearnProg" +
-      "ressRequest\032\".chess.v1.GetLearnProgressR" +
-      "esponse\"\032\322\363\030\026R\024chess:progress:write\022o\n\016C" +
-      "ompleteLesson\022\037.chess.v1.CompleteLessonR" +
-      "equest\032 .chess.v1.CompleteLessonResponse" +
-      "\"\032\322\363\030\026R\024chess:progress:write\022c\n\nGetRatin" +
-      "gs\022\033.chess.v1.GetRatingsRequest\032\034.chess." +
-      "v1.GetRatingsResponse\"\032\322\363\030\026R\024chess:progr" +
-      "ess:write\022]\n\010GetStats\022\031.chess.v1.GetStat" +
-      "sRequest\032\032.chess.v1.GetStatsResponse\"\032\322\363" +
-      "\030\026R\024chess:progress:write\022i\n\014ExportMyData" +
-      "\022\035.chess.v1.ExportMyDataRequest\032\036.chess." +
-      "v1.ExportMyDataResponse\"\032\322\363\030\026R\024chess:pro" +
-      "gress:write\022f\n\013EraseMyData\022\034.chess.v1.Er" +
-      "aseMyDataRequest\032\035.chess.v1.EraseMyDataR" +
-      "esponse\"\032\322\363\030\026R\024chess:progress:writeB-Z+g" +
-      "ithub.com/huponx/protogen/chess/v1;chess" +
-      "v1b\006proto3"
+      "tActionId\"Y\n\024OfferTakebackRequest\022\027\n\007gam" +
+      "e_id\030\001 \001(\tR\006gameId\022(\n\020client_action_id\030\002" +
+      " \001(\tR\016clientActionId\";\n\025OfferTakebackRes" +
+      "ponse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004gam" +
+      "e\"s\n\026RespondTakebackRequest\022\027\n\007game_id\030\001" +
+      " \001(\tR\006gameId\022\026\n\006accept\030\002 \001(\010R\006accept\022(\n\020" +
+      "client_action_id\030\003 \001(\tR\016clientActionId\"=" +
+      "\n\027RespondTakebackResponse\022\"\n\004game\030\001 \001(\0132" +
+      "\016.chess.v1.GameR\004game\"7\n\021OfferDrawRespon" +
+      "se\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\"9" +
+      "\n\023RespondDrawResponse\022\"\n\004game\030\001 \001(\0132\016.ch" +
+      "ess.v1.GameR\004game\"X\n\023ClaimTimeoutRequest" +
+      "\022\027\n\007game_id\030\001 \001(\tR\006gameId\022(\n\020client_acti" +
+      "on_id\030\002 \001(\tR\016clientActionId\":\n\024ClaimTime" +
+      "outResponse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.Gam" +
+      "eR\004game\"B\n\021JoinQueueResponse\022-\n\006status\030\001" +
+      " \001(\0132\025.chess.v1.QueueStatusR\006status\"B\n\021P" +
+      "ollQueueResponse\022-\n\006status\030\001 \001(\0132\025.chess" +
+      ".v1.QueueStatusR\006status\"0\n\021LeaveQueueReq" +
+      "uest\022\033\n\tticket_id\030\001 \001(\tR\010ticketId\"C\n\022Lea" +
+      "veQueueResponse\022-\n\006status\030\001 \001(\0132\025.chess." +
+      "v1.QueueStatusR\006status\"O\n\030GetLearnProgre" +
+      "ssResponse\0223\n\010progress\030\001 \001(\0132\027.chess.v1." +
+      "LearnProgressR\010progress\"M\n\026CompleteLesso" +
+      "nResponse\0223\n\010progress\030\001 \001(\0132\027.chess.v1.L" +
+      "earnProgressR\010progress\"o\n\022RespondDrawReq" +
+      "uest\022\027\n\007game_id\030\001 \001(\tR\006gameId\022\026\n\006accept\030" +
+      "\002 \001(\010R\006accept\022(\n\020client_action_id\030\003 \001(\tR" +
+      "\016clientActionId\"/\n\020PollQueueRequest\022\033\n\tt" +
+      "icket_id\030\001 \001(\tR\010ticketId\"8\n\027GetLearnProg" +
+      "ressRequest\022\035\n\nprofile_id\030\001 \001(\tR\tprofile" +
+      "Id2\245\r\n\013GameService\022^\n\nCreateGame\022\033.chess" +
+      ".v1.CreateGameRequest\032\034.chess.v1.CreateG" +
+      "ameResponse\"\025\322\363\030\021R\017chess:game:play\022X\n\010Jo" +
+      "inGame\022\031.chess.v1.JoinGameRequest\032\032.ches" +
+      "s.v1.JoinGameResponse\"\025\322\363\030\021R\017chess:game:" +
+      "play\022U\n\007GetGame\022\030.chess.v1.GetGameReques" +
+      "t\032\031.chess.v1.GetGameResponse\"\025\322\363\030\021R\017ches" +
+      "s:game:read\022a\n\013ListMyGames\022\034.chess.v1.Li" +
+      "stMyGamesRequest\032\035.chess.v1.ListMyGamesR" +
+      "esponse\"\025\322\363\030\021R\017chess:game:read\022O\n\005Ready\022" +
+      "\026.chess.v1.ReadyRequest\032\027.chess.v1.Ready" +
+      "Response\"\025\322\363\030\021R\017chess:game:play\022X\n\010MakeM" +
+      "ove\022\031.chess.v1.MakeMoveRequest\032\032.chess.v" +
+      "1.MakeMoveResponse\"\025\322\363\030\021R\017chess:game:pla" +
+      "y\022R\n\006Resign\022\027.chess.v1.ResignRequest\032\030.c" +
+      "hess.v1.ResignResponse\"\025\322\363\030\021R\017chess:game" +
+      ":play\022O\n\005Abort\022\026.chess.v1.AbortRequest\032\027" +
+      ".chess.v1.AbortResponse\"\025\322\363\030\021R\017chess:gam" +
+      "e:play\022[\n\tOfferDraw\022\032.chess.v1.OfferDraw" +
+      "Request\032\033.chess.v1.OfferDrawResponse\"\025\322\363" +
+      "\030\021R\017chess:game:play\022a\n\013RespondDraw\022\034.che" +
+      "ss.v1.RespondDrawRequest\032\035.chess.v1.Resp" +
+      "ondDrawResponse\"\025\322\363\030\021R\017chess:game:play\022g" +
+      "\n\rOfferTakeback\022\036.chess.v1.OfferTakeback" +
+      "Request\032\037.chess.v1.OfferTakebackResponse" +
+      "\"\025\322\363\030\021R\017chess:game:play\022m\n\017RespondTakeba" +
+      "ck\022 .chess.v1.RespondTakebackRequest\032!.c" +
+      "hess.v1.RespondTakebackResponse\"\025\322\363\030\021R\017c" +
+      "hess:game:play\022[\n\tClaimDraw\022\032.chess.v1.C" +
+      "laimDrawRequest\032\033.chess.v1.ClaimDrawResp" +
+      "onse\"\025\322\363\030\021R\017chess:game:play\022d\n\014ClaimTime" +
+      "out\022\035.chess.v1.ClaimTimeoutRequest\032\036.che" +
+      "ss.v1.ClaimTimeoutResponse\"\025\322\363\030\021R\017chess:" +
+      "game:play\022]\n\tWatchGame\022\032.chess.v1.WatchG" +
+      "ameRequest\032\033.chess.v1.WatchGameResponse\"" +
+      "\025\322\363\030\021R\017chess:game:read0\001\022[\n\tJoinQueue\022\032." +
+      "chess.v1.JoinQueueRequest\032\033.chess.v1.Joi" +
+      "nQueueResponse\"\025\322\363\030\021R\017chess:game:play\022[\n" +
+      "\tPollQueue\022\032.chess.v1.PollQueueRequest\032\033" +
+      ".chess.v1.PollQueueResponse\"\025\322\363\030\021R\017chess" +
+      ":game:play\022^\n\nLeaveQueue\022\033.chess.v1.Leav" +
+      "eQueueRequest\032\034.chess.v1.LeaveQueueRespo" +
+      "nse\"\025\322\363\030\021R\017chess:game:play2\346\013\n\rPuzzleSer" +
+      "vice\022`\n\nNextPuzzle\022\033.chess.v1.NextPuzzle" +
+      "Request\032\034.chess.v1.NextPuzzleResponse\"\027\322" +
+      "\363\030\023R\021chess:puzzle:play\022f\n\014SubmitPuzzle\022\035" +
+      ".chess.v1.SubmitPuzzleRequest\032\036.chess.v1" +
+      ".SubmitPuzzleResponse\"\027\322\363\030\023R\021chess:puzzl" +
+      "e:play\022r\n\020ListPuzzleThemes\022!.chess.v1.Li" +
+      "stPuzzleThemesRequest\032\".chess.v1.ListPuz" +
+      "zleThemesResponse\"\027\322\363\030\023R\021chess:puzzle:pl" +
+      "ay\022~\n\024ListWorksheetPuzzles\022%.chess.v1.Li" +
+      "stWorksheetPuzzlesRequest\032&.chess.v1.Lis" +
+      "tWorksheetPuzzlesResponse\"\027\322\363\030\023R\021chess:p" +
+      "uzzle:play\022o\n\017RecordWorksheet\022 .chess.v1" +
+      ".RecordWorksheetRequest\032!.chess.v1.Recor" +
+      "dWorksheetResponse\"\027\322\363\030\023R\021chess:puzzle:p" +
+      "lay\022i\n\rSaveWorksheet\022\036.chess.v1.SaveWork" +
+      "sheetRequest\032\037.chess.v1.SaveWorksheetRes" +
+      "ponse\"\027\322\363\030\023R\021chess:puzzle:play\022r\n\020Shorte" +
+      "nWorksheet\022!.chess.v1.ShortenWorksheetRe" +
+      "quest\032\".chess.v1.ShortenWorksheetRespons" +
+      "e\"\027\322\363\030\023R\021chess:puzzle:play\022l\n\016ListWorksh" +
+      "eets\022\037.chess.v1.ListWorksheetsRequest\032 ." +
+      "chess.v1.ListWorksheetsResponse\"\027\322\363\030\023R\021c" +
+      "hess:puzzle:play\022o\n\017DeleteWorksheet\022 .ch" +
+      "ess.v1.DeleteWorksheetRequest\032!.chess.v1" +
+      ".DeleteWorksheetResponse\"\027\322\363\030\023R\021chess:pu" +
+      "zzle:play\022l\n\016GetDailyStatus\022\037.chess.v1.G" +
+      "etDailyStatusRequest\032 .chess.v1.GetDaily" +
+      "StatusResponse\"\027\322\363\030\023R\021chess:puzzle:play\022" +
+      "Z\n\010GetDaily\022\031.chess.v1.GetDailyRequest\032\032" +
+      ".chess.v1.GetDailyResponse\"\027\322\363\030\023R\021chess:" +
+      "puzzle:play\022]\n\tStartRush\022\032.chess.v1.Star" +
+      "tRushRequest\032\033.chess.v1.StartRushRespons" +
+      "e\"\027\322\363\030\023R\021chess:puzzle:play\022W\n\007EndRush\022\030." +
+      "chess.v1.EndRushRequest\032\031.chess.v1.EndRu" +
+      "shResponse\"\027\322\363\030\023R\021chess:puzzle:play\022f\n\014G" +
+      "etRushStats\022\035.chess.v1.GetRushStatsReque" +
+      "st\032\036.chess.v1.GetRushStatsResponse\"\027\322\363\030\023" +
+      "R\021chess:puzzle:play2\220\005\n\017ProgressService\022" +
+      "u\n\020GetLearnProgress\022!.chess.v1.GetLearnP" +
+      "rogressRequest\032\".chess.v1.GetLearnProgre" +
+      "ssResponse\"\032\322\363\030\026R\024chess:progress:write\022o" +
+      "\n\016CompleteLesson\022\037.chess.v1.CompleteLess" +
+      "onRequest\032 .chess.v1.CompleteLessonRespo" +
+      "nse\"\032\322\363\030\026R\024chess:progress:write\022c\n\nGetRa" +
+      "tings\022\033.chess.v1.GetRatingsRequest\032\034.che" +
+      "ss.v1.GetRatingsResponse\"\032\322\363\030\026R\024chess:pr" +
+      "ogress:write\022]\n\010GetStats\022\031.chess.v1.GetS" +
+      "tatsRequest\032\032.chess.v1.GetStatsResponse\"" +
+      "\032\322\363\030\026R\024chess:progress:write\022i\n\014ExportMyD" +
+      "ata\022\035.chess.v1.ExportMyDataRequest\032\036.che" +
+      "ss.v1.ExportMyDataResponse\"\032\322\363\030\026R\024chess:" +
+      "progress:write\022f\n\013EraseMyData\022\034.chess.v1" +
+      ".EraseMyDataRequest\032\035.chess.v1.EraseMyDa" +
+      "taResponse\"\032\322\363\030\026R\024chess:progress:writeB-" +
+      "Z+github.com/huponx/protogen/chess/v1;ch" +
+      "essv1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -80960,7 +81059,7 @@ java.lang.String defaultValue) {
     internal_static_chess_v1_ListWorksheetPuzzlesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ListWorksheetPuzzlesRequest_descriptor,
-        new java.lang.String[] { "Source", "Themes", "MinRating", "MaxRating", "Count", "Order", "Filter", "SkipPrinted", "Ids", "Versions", "GroupByTheme", "Code", });
+        new java.lang.String[] { "Source", "Themes", "MinRating", "MaxRating", "Count", "Order", "Filter", "SkipPrinted", "Ids", "Versions", "GroupByTheme", "Code", "ExclusiveThemes", });
     internal_static_chess_v1_WorksheetItem_descriptor =
       getDescriptor().getMessageTypes().get(33);
     internal_static_chess_v1_WorksheetItem_fieldAccessorTable = new
