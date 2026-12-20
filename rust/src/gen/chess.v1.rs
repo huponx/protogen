@@ -691,6 +691,182 @@ pub struct ListPuzzleThemesResponse {
     pub themes: ::prost::alloc::vec::Vec<PuzzleTheme>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListWorksheetPuzzlesRequest {
+    /// library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+    /// for a review).
+    #[prost(string, tag="1")]
+    pub source: ::prost::alloc::string::String,
+    /// Library themes; none = all, several = the count is split among them.
+    #[prost(string, repeated, tag="2")]
+    pub themes: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(int32, tag="3")]
+    pub min_rating: i32,
+    #[prost(int32, tag="4")]
+    pub max_rating: i32,
+    /// Puzzles per version, 1 to 120 (count x versions is at most 120).
+    #[prost(int32, tag="5")]
+    pub count: i32,
+    /// random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+    #[prost(string, tag="6")]
+    pub order: ::prost::alloc::string::String,
+    /// any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+    #[prost(string, tag="7")]
+    pub filter: ::prost::alloc::string::String,
+    /// Leave out the puzzles RecordWorksheet marked as printed.
+    #[prost(bool, tag="8")]
+    pub skip_printed: bool,
+    /// Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+    #[prost(string, repeated, tag="9")]
+    pub ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// Versions A, B, C, D: 1 to 4, each with `count` puzzles that follow the same rating curve and share none.
+    #[prost(int32, tag="10")]
+    pub versions: i32,
+    /// Every item carries the theme it was picked for (several themes).
+    #[prost(bool, tag="11")]
+    pub group_by_theme: bool,
+    /// A short code made by ShortenWorksheet: the same as asking for its ids.
+    #[prost(string, tag="12")]
+    pub code: ::prost::alloc::string::String,
+}
+/// WorksheetItem is a puzzle ready to print: the position to solve (the opponent's first move already played) and the
+/// solution from there.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct WorksheetItem {
+    #[prost(string, tag="1")]
+    pub id: ::prost::alloc::string::String,
+    /// library | my_games
+    #[prost(string, tag="2")]
+    pub source: ::prost::alloc::string::String,
+    #[prost(string, tag="3")]
+    pub fen: ::prost::alloc::string::String,
+    /// UCI moves from fen: the solver's move, the reply, and so on.
+    #[prost(string, repeated, tag="4")]
+    pub solution: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// 0 when the puzzle has none (my_games).
+    #[prost(int32, tag="5")]
+    pub rating: i32,
+    #[prost(string, repeated, tag="6")]
+    pub themes: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// The opponent's move that led to fen (UCI), for a library puzzle.
+    #[prost(string, tag="7")]
+    pub last_move: ::prost::alloc::string::String,
+    /// The theme the item was picked for, with group_by_theme.
+    #[prost(string, tag="8")]
+    pub group: ::prost::alloc::string::String,
+    /// my_games: where the position comes from.
+    #[prost(string, tag="9")]
+    pub title: ::prost::alloc::string::String,
+    #[prost(string, tag="10")]
+    pub opening: ::prost::alloc::string::String,
+    /// The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+    #[prost(string, tag="11")]
+    pub played: ::prost::alloc::string::String,
+    #[prost(string, tag="12")]
+    pub cls: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct WorksheetVersion {
+    #[prost(message, repeated, tag="1")]
+    pub items: ::prost::alloc::vec::Vec<WorksheetItem>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListWorksheetPuzzlesResponse {
+    #[prost(message, repeated, tag="1")]
+    pub versions: ::prost::alloc::vec::Vec<WorksheetVersion>,
+    /// How many puzzles fewer than asked were found (count x versions, or the ids asked).
+    #[prost(int32, tag="2")]
+    pub short_by: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RecordWorksheetRequest {
+    #[prost(string, repeated, tag="1")]
+    pub ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct RecordWorksheetResponse {
+    #[prost(int32, tag="1")]
+    pub recorded: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ShortenWorksheetRequest {
+    #[prost(string, repeated, tag="1")]
+    pub ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ShortenWorksheetResponse {
+    #[prost(string, tag="1")]
+    pub code: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct WorksheetIds {
+    #[prost(string, repeated, tag="1")]
+    pub ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SavedWorksheet {
+    #[prost(string, tag="1")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="2")]
+    pub name: ::prost::alloc::string::String,
+    /// The layout options, JSON, as the web app wrote them.
+    #[prost(string, tag="3")]
+    pub options: ::prost::alloc::string::String,
+    /// The puzzle ids of every version.
+    #[prost(message, repeated, tag="4")]
+    pub versions: ::prost::alloc::vec::Vec<WorksheetIds>,
+    #[prost(int64, tag="5")]
+    pub created_at_ms: i64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SaveWorksheetRequest {
+    /// Empty = a new worksheet.
+    #[prost(string, tag="1")]
+    pub id: ::prost::alloc::string::String,
+    #[prost(string, tag="2")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(string, tag="3")]
+    pub options: ::prost::alloc::string::String,
+    #[prost(message, repeated, tag="4")]
+    pub versions: ::prost::alloc::vec::Vec<WorksheetIds>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SaveWorksheetResponse {
+    #[prost(message, optional, tag="1")]
+    pub worksheet: ::core::option::Option<SavedWorksheet>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct ListWorksheetsRequest {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListWorksheetsResponse {
+    #[prost(message, repeated, tag="1")]
+    pub worksheets: ::prost::alloc::vec::Vec<SavedWorksheet>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DeleteWorksheetRequest {
+    #[prost(string, tag="1")]
+    pub id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct DeleteWorksheetResponse {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct GetDailyStatusRequest {
 }
