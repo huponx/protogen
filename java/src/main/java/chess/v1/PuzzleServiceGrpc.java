@@ -111,6 +111,192 @@ public final class PuzzleServiceGrpc {
     return getListPuzzleThemesMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<chess.v1.Chess.ListWorksheetPuzzlesRequest,
+      chess.v1.Chess.ListWorksheetPuzzlesResponse> getListWorksheetPuzzlesMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListWorksheetPuzzles",
+      requestType = chess.v1.Chess.ListWorksheetPuzzlesRequest.class,
+      responseType = chess.v1.Chess.ListWorksheetPuzzlesResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<chess.v1.Chess.ListWorksheetPuzzlesRequest,
+      chess.v1.Chess.ListWorksheetPuzzlesResponse> getListWorksheetPuzzlesMethod() {
+    io.grpc.MethodDescriptor<chess.v1.Chess.ListWorksheetPuzzlesRequest, chess.v1.Chess.ListWorksheetPuzzlesResponse> getListWorksheetPuzzlesMethod;
+    if ((getListWorksheetPuzzlesMethod = PuzzleServiceGrpc.getListWorksheetPuzzlesMethod) == null) {
+      synchronized (PuzzleServiceGrpc.class) {
+        if ((getListWorksheetPuzzlesMethod = PuzzleServiceGrpc.getListWorksheetPuzzlesMethod) == null) {
+          PuzzleServiceGrpc.getListWorksheetPuzzlesMethod = getListWorksheetPuzzlesMethod =
+              io.grpc.MethodDescriptor.<chess.v1.Chess.ListWorksheetPuzzlesRequest, chess.v1.Chess.ListWorksheetPuzzlesResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListWorksheetPuzzles"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.ListWorksheetPuzzlesRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.ListWorksheetPuzzlesResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new PuzzleServiceMethodDescriptorSupplier("ListWorksheetPuzzles"))
+              .build();
+        }
+      }
+    }
+    return getListWorksheetPuzzlesMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<chess.v1.Chess.RecordWorksheetRequest,
+      chess.v1.Chess.RecordWorksheetResponse> getRecordWorksheetMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RecordWorksheet",
+      requestType = chess.v1.Chess.RecordWorksheetRequest.class,
+      responseType = chess.v1.Chess.RecordWorksheetResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<chess.v1.Chess.RecordWorksheetRequest,
+      chess.v1.Chess.RecordWorksheetResponse> getRecordWorksheetMethod() {
+    io.grpc.MethodDescriptor<chess.v1.Chess.RecordWorksheetRequest, chess.v1.Chess.RecordWorksheetResponse> getRecordWorksheetMethod;
+    if ((getRecordWorksheetMethod = PuzzleServiceGrpc.getRecordWorksheetMethod) == null) {
+      synchronized (PuzzleServiceGrpc.class) {
+        if ((getRecordWorksheetMethod = PuzzleServiceGrpc.getRecordWorksheetMethod) == null) {
+          PuzzleServiceGrpc.getRecordWorksheetMethod = getRecordWorksheetMethod =
+              io.grpc.MethodDescriptor.<chess.v1.Chess.RecordWorksheetRequest, chess.v1.Chess.RecordWorksheetResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RecordWorksheet"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.RecordWorksheetRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.RecordWorksheetResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new PuzzleServiceMethodDescriptorSupplier("RecordWorksheet"))
+              .build();
+        }
+      }
+    }
+    return getRecordWorksheetMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<chess.v1.Chess.SaveWorksheetRequest,
+      chess.v1.Chess.SaveWorksheetResponse> getSaveWorksheetMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SaveWorksheet",
+      requestType = chess.v1.Chess.SaveWorksheetRequest.class,
+      responseType = chess.v1.Chess.SaveWorksheetResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<chess.v1.Chess.SaveWorksheetRequest,
+      chess.v1.Chess.SaveWorksheetResponse> getSaveWorksheetMethod() {
+    io.grpc.MethodDescriptor<chess.v1.Chess.SaveWorksheetRequest, chess.v1.Chess.SaveWorksheetResponse> getSaveWorksheetMethod;
+    if ((getSaveWorksheetMethod = PuzzleServiceGrpc.getSaveWorksheetMethod) == null) {
+      synchronized (PuzzleServiceGrpc.class) {
+        if ((getSaveWorksheetMethod = PuzzleServiceGrpc.getSaveWorksheetMethod) == null) {
+          PuzzleServiceGrpc.getSaveWorksheetMethod = getSaveWorksheetMethod =
+              io.grpc.MethodDescriptor.<chess.v1.Chess.SaveWorksheetRequest, chess.v1.Chess.SaveWorksheetResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SaveWorksheet"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.SaveWorksheetRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.SaveWorksheetResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new PuzzleServiceMethodDescriptorSupplier("SaveWorksheet"))
+              .build();
+        }
+      }
+    }
+    return getSaveWorksheetMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<chess.v1.Chess.ShortenWorksheetRequest,
+      chess.v1.Chess.ShortenWorksheetResponse> getShortenWorksheetMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ShortenWorksheet",
+      requestType = chess.v1.Chess.ShortenWorksheetRequest.class,
+      responseType = chess.v1.Chess.ShortenWorksheetResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<chess.v1.Chess.ShortenWorksheetRequest,
+      chess.v1.Chess.ShortenWorksheetResponse> getShortenWorksheetMethod() {
+    io.grpc.MethodDescriptor<chess.v1.Chess.ShortenWorksheetRequest, chess.v1.Chess.ShortenWorksheetResponse> getShortenWorksheetMethod;
+    if ((getShortenWorksheetMethod = PuzzleServiceGrpc.getShortenWorksheetMethod) == null) {
+      synchronized (PuzzleServiceGrpc.class) {
+        if ((getShortenWorksheetMethod = PuzzleServiceGrpc.getShortenWorksheetMethod) == null) {
+          PuzzleServiceGrpc.getShortenWorksheetMethod = getShortenWorksheetMethod =
+              io.grpc.MethodDescriptor.<chess.v1.Chess.ShortenWorksheetRequest, chess.v1.Chess.ShortenWorksheetResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ShortenWorksheet"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.ShortenWorksheetRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.ShortenWorksheetResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new PuzzleServiceMethodDescriptorSupplier("ShortenWorksheet"))
+              .build();
+        }
+      }
+    }
+    return getShortenWorksheetMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<chess.v1.Chess.ListWorksheetsRequest,
+      chess.v1.Chess.ListWorksheetsResponse> getListWorksheetsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListWorksheets",
+      requestType = chess.v1.Chess.ListWorksheetsRequest.class,
+      responseType = chess.v1.Chess.ListWorksheetsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<chess.v1.Chess.ListWorksheetsRequest,
+      chess.v1.Chess.ListWorksheetsResponse> getListWorksheetsMethod() {
+    io.grpc.MethodDescriptor<chess.v1.Chess.ListWorksheetsRequest, chess.v1.Chess.ListWorksheetsResponse> getListWorksheetsMethod;
+    if ((getListWorksheetsMethod = PuzzleServiceGrpc.getListWorksheetsMethod) == null) {
+      synchronized (PuzzleServiceGrpc.class) {
+        if ((getListWorksheetsMethod = PuzzleServiceGrpc.getListWorksheetsMethod) == null) {
+          PuzzleServiceGrpc.getListWorksheetsMethod = getListWorksheetsMethod =
+              io.grpc.MethodDescriptor.<chess.v1.Chess.ListWorksheetsRequest, chess.v1.Chess.ListWorksheetsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListWorksheets"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.ListWorksheetsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.ListWorksheetsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new PuzzleServiceMethodDescriptorSupplier("ListWorksheets"))
+              .build();
+        }
+      }
+    }
+    return getListWorksheetsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<chess.v1.Chess.DeleteWorksheetRequest,
+      chess.v1.Chess.DeleteWorksheetResponse> getDeleteWorksheetMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteWorksheet",
+      requestType = chess.v1.Chess.DeleteWorksheetRequest.class,
+      responseType = chess.v1.Chess.DeleteWorksheetResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<chess.v1.Chess.DeleteWorksheetRequest,
+      chess.v1.Chess.DeleteWorksheetResponse> getDeleteWorksheetMethod() {
+    io.grpc.MethodDescriptor<chess.v1.Chess.DeleteWorksheetRequest, chess.v1.Chess.DeleteWorksheetResponse> getDeleteWorksheetMethod;
+    if ((getDeleteWorksheetMethod = PuzzleServiceGrpc.getDeleteWorksheetMethod) == null) {
+      synchronized (PuzzleServiceGrpc.class) {
+        if ((getDeleteWorksheetMethod = PuzzleServiceGrpc.getDeleteWorksheetMethod) == null) {
+          PuzzleServiceGrpc.getDeleteWorksheetMethod = getDeleteWorksheetMethod =
+              io.grpc.MethodDescriptor.<chess.v1.Chess.DeleteWorksheetRequest, chess.v1.Chess.DeleteWorksheetResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteWorksheet"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.DeleteWorksheetRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  chess.v1.Chess.DeleteWorksheetResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new PuzzleServiceMethodDescriptorSupplier("DeleteWorksheet"))
+              .build();
+        }
+      }
+    }
+    return getDeleteWorksheetMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<chess.v1.Chess.GetDailyStatusRequest,
       chess.v1.Chess.GetDailyStatusResponse> getGetDailyStatusMethod;
 
@@ -349,6 +535,62 @@ public final class PuzzleServiceGrpc {
 
     /**
      * <pre>
+     * ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+     * opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+     * </pre>
+     */
+    default void listWorksheetPuzzles(chess.v1.Chess.ListWorksheetPuzzlesRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.ListWorksheetPuzzlesResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListWorksheetPuzzlesMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+     * </pre>
+     */
+    default void recordWorksheet(chess.v1.Chess.RecordWorksheetRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.RecordWorksheetResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRecordWorksheetMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+     * </pre>
+     */
+    default void saveWorksheet(chess.v1.Chess.SaveWorksheetRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.SaveWorksheetResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSaveWorksheetMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+     * small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+     * </pre>
+     */
+    default void shortenWorksheet(chess.v1.Chess.ShortenWorksheetRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.ShortenWorksheetResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getShortenWorksheetMethod(), responseObserver);
+    }
+
+    /**
+     */
+    default void listWorksheets(chess.v1.Chess.ListWorksheetsRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.ListWorksheetsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListWorksheetsMethod(), responseObserver);
+    }
+
+    /**
+     */
+    default void deleteWorksheet(chess.v1.Chess.DeleteWorksheetRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.DeleteWorksheetResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDeleteWorksheetMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetDailyStatus is the portal widget: today's solved flag and the streak, without the puzzle and without opening an attempt.
      * </pre>
      */
@@ -466,6 +708,68 @@ public final class PuzzleServiceGrpc {
 
     /**
      * <pre>
+     * ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+     * opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+     * </pre>
+     */
+    public void listWorksheetPuzzles(chess.v1.Chess.ListWorksheetPuzzlesRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.ListWorksheetPuzzlesResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListWorksheetPuzzlesMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+     * </pre>
+     */
+    public void recordWorksheet(chess.v1.Chess.RecordWorksheetRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.RecordWorksheetResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRecordWorksheetMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+     * </pre>
+     */
+    public void saveWorksheet(chess.v1.Chess.SaveWorksheetRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.SaveWorksheetResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSaveWorksheetMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+     * small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+     * </pre>
+     */
+    public void shortenWorksheet(chess.v1.Chess.ShortenWorksheetRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.ShortenWorksheetResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getShortenWorksheetMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     */
+    public void listWorksheets(chess.v1.Chess.ListWorksheetsRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.ListWorksheetsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListWorksheetsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     */
+    public void deleteWorksheet(chess.v1.Chess.DeleteWorksheetRequest request,
+        io.grpc.stub.StreamObserver<chess.v1.Chess.DeleteWorksheetResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteWorksheetMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetDailyStatus is the portal widget: today's solved flag and the streak, without the puzzle and without opening an attempt.
      * </pre>
      */
@@ -567,6 +871,62 @@ public final class PuzzleServiceGrpc {
     public chess.v1.Chess.ListPuzzleThemesResponse listPuzzleThemes(chess.v1.Chess.ListPuzzleThemesRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getListPuzzleThemesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+     * opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+     * </pre>
+     */
+    public chess.v1.Chess.ListWorksheetPuzzlesResponse listWorksheetPuzzles(chess.v1.Chess.ListWorksheetPuzzlesRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListWorksheetPuzzlesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+     * </pre>
+     */
+    public chess.v1.Chess.RecordWorksheetResponse recordWorksheet(chess.v1.Chess.RecordWorksheetRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRecordWorksheetMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+     * </pre>
+     */
+    public chess.v1.Chess.SaveWorksheetResponse saveWorksheet(chess.v1.Chess.SaveWorksheetRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSaveWorksheetMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+     * small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+     * </pre>
+     */
+    public chess.v1.Chess.ShortenWorksheetResponse shortenWorksheet(chess.v1.Chess.ShortenWorksheetRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getShortenWorksheetMethod(), getCallOptions(), request);
+    }
+
+    /**
+     */
+    public chess.v1.Chess.ListWorksheetsResponse listWorksheets(chess.v1.Chess.ListWorksheetsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListWorksheetsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     */
+    public chess.v1.Chess.DeleteWorksheetResponse deleteWorksheet(chess.v1.Chess.DeleteWorksheetRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteWorksheetMethod(), getCallOptions(), request);
     }
 
     /**
@@ -674,6 +1034,68 @@ public final class PuzzleServiceGrpc {
 
     /**
      * <pre>
+     * ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+     * opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<chess.v1.Chess.ListWorksheetPuzzlesResponse> listWorksheetPuzzles(
+        chess.v1.Chess.ListWorksheetPuzzlesRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListWorksheetPuzzlesMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<chess.v1.Chess.RecordWorksheetResponse> recordWorksheet(
+        chess.v1.Chess.RecordWorksheetRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRecordWorksheetMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<chess.v1.Chess.SaveWorksheetResponse> saveWorksheet(
+        chess.v1.Chess.SaveWorksheetRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSaveWorksheetMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+     * small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<chess.v1.Chess.ShortenWorksheetResponse> shortenWorksheet(
+        chess.v1.Chess.ShortenWorksheetRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getShortenWorksheetMethod(), getCallOptions()), request);
+    }
+
+    /**
+     */
+    public com.google.common.util.concurrent.ListenableFuture<chess.v1.Chess.ListWorksheetsResponse> listWorksheets(
+        chess.v1.Chess.ListWorksheetsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListWorksheetsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     */
+    public com.google.common.util.concurrent.ListenableFuture<chess.v1.Chess.DeleteWorksheetResponse> deleteWorksheet(
+        chess.v1.Chess.DeleteWorksheetRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteWorksheetMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * GetDailyStatus is the portal widget: today's solved flag and the streak, without the puzzle and without opening an attempt.
      * </pre>
      */
@@ -731,11 +1153,17 @@ public final class PuzzleServiceGrpc {
   private static final int METHODID_NEXT_PUZZLE = 0;
   private static final int METHODID_SUBMIT_PUZZLE = 1;
   private static final int METHODID_LIST_PUZZLE_THEMES = 2;
-  private static final int METHODID_GET_DAILY_STATUS = 3;
-  private static final int METHODID_GET_DAILY = 4;
-  private static final int METHODID_START_RUSH = 5;
-  private static final int METHODID_END_RUSH = 6;
-  private static final int METHODID_GET_RUSH_STATS = 7;
+  private static final int METHODID_LIST_WORKSHEET_PUZZLES = 3;
+  private static final int METHODID_RECORD_WORKSHEET = 4;
+  private static final int METHODID_SAVE_WORKSHEET = 5;
+  private static final int METHODID_SHORTEN_WORKSHEET = 6;
+  private static final int METHODID_LIST_WORKSHEETS = 7;
+  private static final int METHODID_DELETE_WORKSHEET = 8;
+  private static final int METHODID_GET_DAILY_STATUS = 9;
+  private static final int METHODID_GET_DAILY = 10;
+  private static final int METHODID_START_RUSH = 11;
+  private static final int METHODID_END_RUSH = 12;
+  private static final int METHODID_GET_RUSH_STATS = 13;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -765,6 +1193,30 @@ public final class PuzzleServiceGrpc {
         case METHODID_LIST_PUZZLE_THEMES:
           serviceImpl.listPuzzleThemes((chess.v1.Chess.ListPuzzleThemesRequest) request,
               (io.grpc.stub.StreamObserver<chess.v1.Chess.ListPuzzleThemesResponse>) responseObserver);
+          break;
+        case METHODID_LIST_WORKSHEET_PUZZLES:
+          serviceImpl.listWorksheetPuzzles((chess.v1.Chess.ListWorksheetPuzzlesRequest) request,
+              (io.grpc.stub.StreamObserver<chess.v1.Chess.ListWorksheetPuzzlesResponse>) responseObserver);
+          break;
+        case METHODID_RECORD_WORKSHEET:
+          serviceImpl.recordWorksheet((chess.v1.Chess.RecordWorksheetRequest) request,
+              (io.grpc.stub.StreamObserver<chess.v1.Chess.RecordWorksheetResponse>) responseObserver);
+          break;
+        case METHODID_SAVE_WORKSHEET:
+          serviceImpl.saveWorksheet((chess.v1.Chess.SaveWorksheetRequest) request,
+              (io.grpc.stub.StreamObserver<chess.v1.Chess.SaveWorksheetResponse>) responseObserver);
+          break;
+        case METHODID_SHORTEN_WORKSHEET:
+          serviceImpl.shortenWorksheet((chess.v1.Chess.ShortenWorksheetRequest) request,
+              (io.grpc.stub.StreamObserver<chess.v1.Chess.ShortenWorksheetResponse>) responseObserver);
+          break;
+        case METHODID_LIST_WORKSHEETS:
+          serviceImpl.listWorksheets((chess.v1.Chess.ListWorksheetsRequest) request,
+              (io.grpc.stub.StreamObserver<chess.v1.Chess.ListWorksheetsResponse>) responseObserver);
+          break;
+        case METHODID_DELETE_WORKSHEET:
+          serviceImpl.deleteWorksheet((chess.v1.Chess.DeleteWorksheetRequest) request,
+              (io.grpc.stub.StreamObserver<chess.v1.Chess.DeleteWorksheetResponse>) responseObserver);
           break;
         case METHODID_GET_DAILY_STATUS:
           serviceImpl.getDailyStatus((chess.v1.Chess.GetDailyStatusRequest) request,
@@ -825,6 +1277,48 @@ public final class PuzzleServiceGrpc {
               chess.v1.Chess.ListPuzzleThemesRequest,
               chess.v1.Chess.ListPuzzleThemesResponse>(
                 service, METHODID_LIST_PUZZLE_THEMES)))
+        .addMethod(
+          getListWorksheetPuzzlesMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              chess.v1.Chess.ListWorksheetPuzzlesRequest,
+              chess.v1.Chess.ListWorksheetPuzzlesResponse>(
+                service, METHODID_LIST_WORKSHEET_PUZZLES)))
+        .addMethod(
+          getRecordWorksheetMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              chess.v1.Chess.RecordWorksheetRequest,
+              chess.v1.Chess.RecordWorksheetResponse>(
+                service, METHODID_RECORD_WORKSHEET)))
+        .addMethod(
+          getSaveWorksheetMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              chess.v1.Chess.SaveWorksheetRequest,
+              chess.v1.Chess.SaveWorksheetResponse>(
+                service, METHODID_SAVE_WORKSHEET)))
+        .addMethod(
+          getShortenWorksheetMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              chess.v1.Chess.ShortenWorksheetRequest,
+              chess.v1.Chess.ShortenWorksheetResponse>(
+                service, METHODID_SHORTEN_WORKSHEET)))
+        .addMethod(
+          getListWorksheetsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              chess.v1.Chess.ListWorksheetsRequest,
+              chess.v1.Chess.ListWorksheetsResponse>(
+                service, METHODID_LIST_WORKSHEETS)))
+        .addMethod(
+          getDeleteWorksheetMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              chess.v1.Chess.DeleteWorksheetRequest,
+              chess.v1.Chess.DeleteWorksheetResponse>(
+                service, METHODID_DELETE_WORKSHEET)))
         .addMethod(
           getGetDailyStatusMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -911,6 +1405,12 @@ public final class PuzzleServiceGrpc {
               .addMethod(getNextPuzzleMethod())
               .addMethod(getSubmitPuzzleMethod())
               .addMethod(getListPuzzleThemesMethod())
+              .addMethod(getListWorksheetPuzzlesMethod())
+              .addMethod(getRecordWorksheetMethod())
+              .addMethod(getSaveWorksheetMethod())
+              .addMethod(getShortenWorksheetMethod())
+              .addMethod(getListWorksheetsMethod())
+              .addMethod(getDeleteWorksheetMethod())
               .addMethod(getGetDailyStatusMethod())
               .addMethod(getGetDailyMethod())
               .addMethod(getStartRushMethod())

@@ -2635,6 +2635,158 @@ pub mod puzzle_service_client {
                 .insert(GrpcMethod::new("chess.v1.PuzzleService", "ListPuzzleThemes"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn list_worksheet_puzzles(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListWorksheetPuzzlesRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListWorksheetPuzzlesResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/chess.v1.PuzzleService/ListWorksheetPuzzles",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("chess.v1.PuzzleService", "ListWorksheetPuzzles"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn record_worksheet(
+            &mut self,
+            request: impl tonic::IntoRequest<super::RecordWorksheetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::RecordWorksheetResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/chess.v1.PuzzleService/RecordWorksheet",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("chess.v1.PuzzleService", "RecordWorksheet"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn save_worksheet(
+            &mut self,
+            request: impl tonic::IntoRequest<super::SaveWorksheetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::SaveWorksheetResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/chess.v1.PuzzleService/SaveWorksheet",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("chess.v1.PuzzleService", "SaveWorksheet"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn shorten_worksheet(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ShortenWorksheetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ShortenWorksheetResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/chess.v1.PuzzleService/ShortenWorksheet",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("chess.v1.PuzzleService", "ShortenWorksheet"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn list_worksheets(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListWorksheetsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListWorksheetsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/chess.v1.PuzzleService/ListWorksheets",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("chess.v1.PuzzleService", "ListWorksheets"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn delete_worksheet(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DeleteWorksheetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteWorksheetResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/chess.v1.PuzzleService/DeleteWorksheet",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("chess.v1.PuzzleService", "DeleteWorksheet"));
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn get_daily_status(
             &mut self,
             request: impl tonic::IntoRequest<super::GetDailyStatusRequest>,
@@ -2788,6 +2940,48 @@ pub mod puzzle_service_server {
             request: tonic::Request<super::ListPuzzleThemesRequest>,
         ) -> std::result::Result<
             tonic::Response<super::ListPuzzleThemesResponse>,
+            tonic::Status,
+        >;
+        async fn list_worksheet_puzzles(
+            &self,
+            request: tonic::Request<super::ListWorksheetPuzzlesRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListWorksheetPuzzlesResponse>,
+            tonic::Status,
+        >;
+        async fn record_worksheet(
+            &self,
+            request: tonic::Request<super::RecordWorksheetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::RecordWorksheetResponse>,
+            tonic::Status,
+        >;
+        async fn save_worksheet(
+            &self,
+            request: tonic::Request<super::SaveWorksheetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::SaveWorksheetResponse>,
+            tonic::Status,
+        >;
+        async fn shorten_worksheet(
+            &self,
+            request: tonic::Request<super::ShortenWorksheetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ShortenWorksheetResponse>,
+            tonic::Status,
+        >;
+        async fn list_worksheets(
+            &self,
+            request: tonic::Request<super::ListWorksheetsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListWorksheetsResponse>,
+            tonic::Status,
+        >;
+        async fn delete_worksheet(
+            &self,
+            request: tonic::Request<super::DeleteWorksheetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteWorksheetResponse>,
             tonic::Status,
         >;
         async fn get_daily_status(
@@ -3020,6 +3214,283 @@ pub mod puzzle_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = ListPuzzleThemesSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/chess.v1.PuzzleService/ListWorksheetPuzzles" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListWorksheetPuzzlesSvc<T: PuzzleService>(pub Arc<T>);
+                    impl<
+                        T: PuzzleService,
+                    > tonic::server::UnaryService<super::ListWorksheetPuzzlesRequest>
+                    for ListWorksheetPuzzlesSvc<T> {
+                        type Response = super::ListWorksheetPuzzlesResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListWorksheetPuzzlesRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PuzzleService>::list_worksheet_puzzles(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListWorksheetPuzzlesSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/chess.v1.PuzzleService/RecordWorksheet" => {
+                    #[allow(non_camel_case_types)]
+                    struct RecordWorksheetSvc<T: PuzzleService>(pub Arc<T>);
+                    impl<
+                        T: PuzzleService,
+                    > tonic::server::UnaryService<super::RecordWorksheetRequest>
+                    for RecordWorksheetSvc<T> {
+                        type Response = super::RecordWorksheetResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::RecordWorksheetRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PuzzleService>::record_worksheet(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = RecordWorksheetSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/chess.v1.PuzzleService/SaveWorksheet" => {
+                    #[allow(non_camel_case_types)]
+                    struct SaveWorksheetSvc<T: PuzzleService>(pub Arc<T>);
+                    impl<
+                        T: PuzzleService,
+                    > tonic::server::UnaryService<super::SaveWorksheetRequest>
+                    for SaveWorksheetSvc<T> {
+                        type Response = super::SaveWorksheetResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::SaveWorksheetRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PuzzleService>::save_worksheet(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SaveWorksheetSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/chess.v1.PuzzleService/ShortenWorksheet" => {
+                    #[allow(non_camel_case_types)]
+                    struct ShortenWorksheetSvc<T: PuzzleService>(pub Arc<T>);
+                    impl<
+                        T: PuzzleService,
+                    > tonic::server::UnaryService<super::ShortenWorksheetRequest>
+                    for ShortenWorksheetSvc<T> {
+                        type Response = super::ShortenWorksheetResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ShortenWorksheetRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PuzzleService>::shorten_worksheet(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ShortenWorksheetSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/chess.v1.PuzzleService/ListWorksheets" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListWorksheetsSvc<T: PuzzleService>(pub Arc<T>);
+                    impl<
+                        T: PuzzleService,
+                    > tonic::server::UnaryService<super::ListWorksheetsRequest>
+                    for ListWorksheetsSvc<T> {
+                        type Response = super::ListWorksheetsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListWorksheetsRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PuzzleService>::list_worksheets(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListWorksheetsSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/chess.v1.PuzzleService/DeleteWorksheet" => {
+                    #[allow(non_camel_case_types)]
+                    struct DeleteWorksheetSvc<T: PuzzleService>(pub Arc<T>);
+                    impl<
+                        T: PuzzleService,
+                    > tonic::server::UnaryService<super::DeleteWorksheetRequest>
+                    for DeleteWorksheetSvc<T> {
+                        type Response = super::DeleteWorksheetResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::DeleteWorksheetRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PuzzleService>::delete_worksheet(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = DeleteWorksheetSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

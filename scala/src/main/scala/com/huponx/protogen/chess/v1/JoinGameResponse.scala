@@ -92,8 +92,8 @@ object JoinGameResponse extends scalapb.GeneratedMessageCompanion[com.huponx.pro
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = ChessProto.javaDescriptor.getMessageTypes().get(56)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = ChessProto.scalaDescriptor.messages(56)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = ChessProto.javaDescriptor.getMessageTypes().get(72)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = ChessProto.scalaDescriptor.messages(72)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {

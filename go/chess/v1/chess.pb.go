@@ -2186,6 +2186,958 @@ func (x *ListPuzzleThemesResponse) GetThemes() []*PuzzleTheme {
 	return nil
 }
 
+type ListWorksheetPuzzlesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+	// for a review).
+	Source string `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	// Library themes; none = all, several = the count is split among them.
+	Themes    []string `protobuf:"bytes,2,rep,name=themes,proto3" json:"themes,omitempty"`
+	MinRating int32    `protobuf:"varint,3,opt,name=min_rating,json=minRating,proto3" json:"min_rating,omitempty"`
+	MaxRating int32    `protobuf:"varint,4,opt,name=max_rating,json=maxRating,proto3" json:"max_rating,omitempty"`
+	// Puzzles per version, 1 to 120 (count x versions is at most 120).
+	Count int32 `protobuf:"varint,5,opt,name=count,proto3" json:"count,omitempty"`
+	// random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+	Order string `protobuf:"bytes,6,opt,name=order,proto3" json:"order,omitempty"`
+	// any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+	Filter string `protobuf:"bytes,7,opt,name=filter,proto3" json:"filter,omitempty"`
+	// Leave out the puzzles RecordWorksheet marked as printed.
+	SkipPrinted bool `protobuf:"varint,8,opt,name=skip_printed,json=skipPrinted,proto3" json:"skip_printed,omitempty"`
+	// Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+	Ids []string `protobuf:"bytes,9,rep,name=ids,proto3" json:"ids,omitempty"`
+	// Versions A, B, C, D: 1 to 4, each with `count` puzzles that follow the same rating curve and share none.
+	Versions int32 `protobuf:"varint,10,opt,name=versions,proto3" json:"versions,omitempty"`
+	// Every item carries the theme it was picked for (several themes).
+	GroupByTheme bool `protobuf:"varint,11,opt,name=group_by_theme,json=groupByTheme,proto3" json:"group_by_theme,omitempty"`
+	// A short code made by ShortenWorksheet: the same as asking for its ids.
+	Code          string `protobuf:"bytes,12,opt,name=code,proto3" json:"code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorksheetPuzzlesRequest) Reset() {
+	*x = ListWorksheetPuzzlesRequest{}
+	mi := &file_chess_v1_chess_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorksheetPuzzlesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorksheetPuzzlesRequest) ProtoMessage() {}
+
+func (x *ListWorksheetPuzzlesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorksheetPuzzlesRequest.ProtoReflect.Descriptor instead.
+func (*ListWorksheetPuzzlesRequest) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetThemes() []string {
+	if x != nil {
+		return x.Themes
+	}
+	return nil
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetMinRating() int32 {
+	if x != nil {
+		return x.MinRating
+	}
+	return 0
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetMaxRating() int32 {
+	if x != nil {
+		return x.MaxRating
+	}
+	return 0
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetCount() int32 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetOrder() string {
+	if x != nil {
+		return x.Order
+	}
+	return ""
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetFilter() string {
+	if x != nil {
+		return x.Filter
+	}
+	return ""
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetSkipPrinted() bool {
+	if x != nil {
+		return x.SkipPrinted
+	}
+	return false
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetVersions() int32 {
+	if x != nil {
+		return x.Versions
+	}
+	return 0
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetGroupByTheme() bool {
+	if x != nil {
+		return x.GroupByTheme
+	}
+	return false
+}
+
+func (x *ListWorksheetPuzzlesRequest) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+// WorksheetItem is a puzzle ready to print: the position to solve (the opponent's first move already played) and the
+// solution from there.
+type WorksheetItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// library | my_games
+	Source string `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
+	Fen    string `protobuf:"bytes,3,opt,name=fen,proto3" json:"fen,omitempty"`
+	// UCI moves from fen: the solver's move, the reply, and so on.
+	Solution []string `protobuf:"bytes,4,rep,name=solution,proto3" json:"solution,omitempty"`
+	// 0 when the puzzle has none (my_games).
+	Rating int32    `protobuf:"varint,5,opt,name=rating,proto3" json:"rating,omitempty"`
+	Themes []string `protobuf:"bytes,6,rep,name=themes,proto3" json:"themes,omitempty"`
+	// The opponent's move that led to fen (UCI), for a library puzzle.
+	LastMove string `protobuf:"bytes,7,opt,name=last_move,json=lastMove,proto3" json:"last_move,omitempty"`
+	// The theme the item was picked for, with group_by_theme.
+	Group string `protobuf:"bytes,8,opt,name=group,proto3" json:"group,omitempty"`
+	// my_games: where the position comes from.
+	Title   string `protobuf:"bytes,9,opt,name=title,proto3" json:"title,omitempty"`
+	Opening string `protobuf:"bytes,10,opt,name=opening,proto3" json:"opening,omitempty"`
+	// The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+	Played        string `protobuf:"bytes,11,opt,name=played,proto3" json:"played,omitempty"`
+	Cls           string `protobuf:"bytes,12,opt,name=cls,proto3" json:"cls,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorksheetItem) Reset() {
+	*x = WorksheetItem{}
+	mi := &file_chess_v1_chess_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorksheetItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorksheetItem) ProtoMessage() {}
+
+func (x *WorksheetItem) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorksheetItem.ProtoReflect.Descriptor instead.
+func (*WorksheetItem) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *WorksheetItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorksheetItem) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *WorksheetItem) GetFen() string {
+	if x != nil {
+		return x.Fen
+	}
+	return ""
+}
+
+func (x *WorksheetItem) GetSolution() []string {
+	if x != nil {
+		return x.Solution
+	}
+	return nil
+}
+
+func (x *WorksheetItem) GetRating() int32 {
+	if x != nil {
+		return x.Rating
+	}
+	return 0
+}
+
+func (x *WorksheetItem) GetThemes() []string {
+	if x != nil {
+		return x.Themes
+	}
+	return nil
+}
+
+func (x *WorksheetItem) GetLastMove() string {
+	if x != nil {
+		return x.LastMove
+	}
+	return ""
+}
+
+func (x *WorksheetItem) GetGroup() string {
+	if x != nil {
+		return x.Group
+	}
+	return ""
+}
+
+func (x *WorksheetItem) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *WorksheetItem) GetOpening() string {
+	if x != nil {
+		return x.Opening
+	}
+	return ""
+}
+
+func (x *WorksheetItem) GetPlayed() string {
+	if x != nil {
+		return x.Played
+	}
+	return ""
+}
+
+func (x *WorksheetItem) GetCls() string {
+	if x != nil {
+		return x.Cls
+	}
+	return ""
+}
+
+type WorksheetVersion struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*WorksheetItem       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorksheetVersion) Reset() {
+	*x = WorksheetVersion{}
+	mi := &file_chess_v1_chess_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorksheetVersion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorksheetVersion) ProtoMessage() {}
+
+func (x *WorksheetVersion) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorksheetVersion.ProtoReflect.Descriptor instead.
+func (*WorksheetVersion) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *WorksheetVersion) GetItems() []*WorksheetItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type ListWorksheetPuzzlesResponse struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Versions []*WorksheetVersion    `protobuf:"bytes,1,rep,name=versions,proto3" json:"versions,omitempty"`
+	// How many puzzles fewer than asked were found (count x versions, or the ids asked).
+	ShortBy       int32 `protobuf:"varint,2,opt,name=short_by,json=shortBy,proto3" json:"short_by,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorksheetPuzzlesResponse) Reset() {
+	*x = ListWorksheetPuzzlesResponse{}
+	mi := &file_chess_v1_chess_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorksheetPuzzlesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorksheetPuzzlesResponse) ProtoMessage() {}
+
+func (x *ListWorksheetPuzzlesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorksheetPuzzlesResponse.ProtoReflect.Descriptor instead.
+func (*ListWorksheetPuzzlesResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *ListWorksheetPuzzlesResponse) GetVersions() []*WorksheetVersion {
+	if x != nil {
+		return x.Versions
+	}
+	return nil
+}
+
+func (x *ListWorksheetPuzzlesResponse) GetShortBy() int32 {
+	if x != nil {
+		return x.ShortBy
+	}
+	return 0
+}
+
+type RecordWorksheetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordWorksheetRequest) Reset() {
+	*x = RecordWorksheetRequest{}
+	mi := &file_chess_v1_chess_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordWorksheetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordWorksheetRequest) ProtoMessage() {}
+
+func (x *RecordWorksheetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordWorksheetRequest.ProtoReflect.Descriptor instead.
+func (*RecordWorksheetRequest) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *RecordWorksheetRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type RecordWorksheetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Recorded      int32                  `protobuf:"varint,1,opt,name=recorded,proto3" json:"recorded,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordWorksheetResponse) Reset() {
+	*x = RecordWorksheetResponse{}
+	mi := &file_chess_v1_chess_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordWorksheetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordWorksheetResponse) ProtoMessage() {}
+
+func (x *RecordWorksheetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordWorksheetResponse.ProtoReflect.Descriptor instead.
+func (*RecordWorksheetResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *RecordWorksheetResponse) GetRecorded() int32 {
+	if x != nil {
+		return x.Recorded
+	}
+	return 0
+}
+
+type ShortenWorksheetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShortenWorksheetRequest) Reset() {
+	*x = ShortenWorksheetRequest{}
+	mi := &file_chess_v1_chess_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShortenWorksheetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShortenWorksheetRequest) ProtoMessage() {}
+
+func (x *ShortenWorksheetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShortenWorksheetRequest.ProtoReflect.Descriptor instead.
+func (*ShortenWorksheetRequest) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *ShortenWorksheetRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ShortenWorksheetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShortenWorksheetResponse) Reset() {
+	*x = ShortenWorksheetResponse{}
+	mi := &file_chess_v1_chess_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShortenWorksheetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShortenWorksheetResponse) ProtoMessage() {}
+
+func (x *ShortenWorksheetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShortenWorksheetResponse.ProtoReflect.Descriptor instead.
+func (*ShortenWorksheetResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ShortenWorksheetResponse) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+type WorksheetIds struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorksheetIds) Reset() {
+	*x = WorksheetIds{}
+	mi := &file_chess_v1_chess_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorksheetIds) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorksheetIds) ProtoMessage() {}
+
+func (x *WorksheetIds) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorksheetIds.ProtoReflect.Descriptor instead.
+func (*WorksheetIds) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *WorksheetIds) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type SavedWorksheet struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// The layout options, JSON, as the web app wrote them.
+	Options string `protobuf:"bytes,3,opt,name=options,proto3" json:"options,omitempty"`
+	// The puzzle ids of every version.
+	Versions      []*WorksheetIds `protobuf:"bytes,4,rep,name=versions,proto3" json:"versions,omitempty"`
+	CreatedAtMs   int64           `protobuf:"varint,5,opt,name=created_at_ms,json=createdAtMs,proto3" json:"created_at_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SavedWorksheet) Reset() {
+	*x = SavedWorksheet{}
+	mi := &file_chess_v1_chess_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SavedWorksheet) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SavedWorksheet) ProtoMessage() {}
+
+func (x *SavedWorksheet) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SavedWorksheet.ProtoReflect.Descriptor instead.
+func (*SavedWorksheet) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *SavedWorksheet) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *SavedWorksheet) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SavedWorksheet) GetOptions() string {
+	if x != nil {
+		return x.Options
+	}
+	return ""
+}
+
+func (x *SavedWorksheet) GetVersions() []*WorksheetIds {
+	if x != nil {
+		return x.Versions
+	}
+	return nil
+}
+
+func (x *SavedWorksheet) GetCreatedAtMs() int64 {
+	if x != nil {
+		return x.CreatedAtMs
+	}
+	return 0
+}
+
+type SaveWorksheetRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Empty = a new worksheet.
+	Id            string          `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string          `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Options       string          `protobuf:"bytes,3,opt,name=options,proto3" json:"options,omitempty"`
+	Versions      []*WorksheetIds `protobuf:"bytes,4,rep,name=versions,proto3" json:"versions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveWorksheetRequest) Reset() {
+	*x = SaveWorksheetRequest{}
+	mi := &file_chess_v1_chess_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveWorksheetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveWorksheetRequest) ProtoMessage() {}
+
+func (x *SaveWorksheetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveWorksheetRequest.ProtoReflect.Descriptor instead.
+func (*SaveWorksheetRequest) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *SaveWorksheetRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *SaveWorksheetRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SaveWorksheetRequest) GetOptions() string {
+	if x != nil {
+		return x.Options
+	}
+	return ""
+}
+
+func (x *SaveWorksheetRequest) GetVersions() []*WorksheetIds {
+	if x != nil {
+		return x.Versions
+	}
+	return nil
+}
+
+type SaveWorksheetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Worksheet     *SavedWorksheet        `protobuf:"bytes,1,opt,name=worksheet,proto3" json:"worksheet,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveWorksheetResponse) Reset() {
+	*x = SaveWorksheetResponse{}
+	mi := &file_chess_v1_chess_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveWorksheetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveWorksheetResponse) ProtoMessage() {}
+
+func (x *SaveWorksheetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveWorksheetResponse.ProtoReflect.Descriptor instead.
+func (*SaveWorksheetResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *SaveWorksheetResponse) GetWorksheet() *SavedWorksheet {
+	if x != nil {
+		return x.Worksheet
+	}
+	return nil
+}
+
+type ListWorksheetsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorksheetsRequest) Reset() {
+	*x = ListWorksheetsRequest{}
+	mi := &file_chess_v1_chess_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorksheetsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorksheetsRequest) ProtoMessage() {}
+
+func (x *ListWorksheetsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorksheetsRequest.ProtoReflect.Descriptor instead.
+func (*ListWorksheetsRequest) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{44}
+}
+
+type ListWorksheetsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Worksheets    []*SavedWorksheet      `protobuf:"bytes,1,rep,name=worksheets,proto3" json:"worksheets,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorksheetsResponse) Reset() {
+	*x = ListWorksheetsResponse{}
+	mi := &file_chess_v1_chess_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorksheetsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorksheetsResponse) ProtoMessage() {}
+
+func (x *ListWorksheetsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorksheetsResponse.ProtoReflect.Descriptor instead.
+func (*ListWorksheetsResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *ListWorksheetsResponse) GetWorksheets() []*SavedWorksheet {
+	if x != nil {
+		return x.Worksheets
+	}
+	return nil
+}
+
+type DeleteWorksheetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteWorksheetRequest) Reset() {
+	*x = DeleteWorksheetRequest{}
+	mi := &file_chess_v1_chess_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteWorksheetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteWorksheetRequest) ProtoMessage() {}
+
+func (x *DeleteWorksheetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteWorksheetRequest.ProtoReflect.Descriptor instead.
+func (*DeleteWorksheetRequest) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *DeleteWorksheetRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type DeleteWorksheetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteWorksheetResponse) Reset() {
+	*x = DeleteWorksheetResponse{}
+	mi := &file_chess_v1_chess_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteWorksheetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteWorksheetResponse) ProtoMessage() {}
+
+func (x *DeleteWorksheetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chess_v1_chess_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteWorksheetResponse.ProtoReflect.Descriptor instead.
+func (*DeleteWorksheetResponse) Descriptor() ([]byte, []int) {
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{47}
+}
+
 type GetDailyStatusRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -2194,7 +3146,7 @@ type GetDailyStatusRequest struct {
 
 func (x *GetDailyStatusRequest) Reset() {
 	*x = GetDailyStatusRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[32]
+	mi := &file_chess_v1_chess_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2206,7 +3158,7 @@ func (x *GetDailyStatusRequest) String() string {
 func (*GetDailyStatusRequest) ProtoMessage() {}
 
 func (x *GetDailyStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[32]
+	mi := &file_chess_v1_chess_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2219,7 +3171,7 @@ func (x *GetDailyStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDailyStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetDailyStatusRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{32}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{48}
 }
 
 type GetDailyStatusResponse struct {
@@ -2235,7 +3187,7 @@ type GetDailyStatusResponse struct {
 
 func (x *GetDailyStatusResponse) Reset() {
 	*x = GetDailyStatusResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[33]
+	mi := &file_chess_v1_chess_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2247,7 +3199,7 @@ func (x *GetDailyStatusResponse) String() string {
 func (*GetDailyStatusResponse) ProtoMessage() {}
 
 func (x *GetDailyStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[33]
+	mi := &file_chess_v1_chess_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2260,7 +3212,7 @@ func (x *GetDailyStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDailyStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetDailyStatusResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{33}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *GetDailyStatusResponse) GetDate() string {
@@ -2301,7 +3253,7 @@ type GetDailyRequest struct {
 
 func (x *GetDailyRequest) Reset() {
 	*x = GetDailyRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[34]
+	mi := &file_chess_v1_chess_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2313,7 +3265,7 @@ func (x *GetDailyRequest) String() string {
 func (*GetDailyRequest) ProtoMessage() {}
 
 func (x *GetDailyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[34]
+	mi := &file_chess_v1_chess_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2326,7 +3278,7 @@ func (x *GetDailyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDailyRequest.ProtoReflect.Descriptor instead.
 func (*GetDailyRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{34}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetDailyRequest) GetDate() string {
@@ -2351,7 +3303,7 @@ type GetDailyResponse struct {
 
 func (x *GetDailyResponse) Reset() {
 	*x = GetDailyResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[35]
+	mi := &file_chess_v1_chess_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2363,7 +3315,7 @@ func (x *GetDailyResponse) String() string {
 func (*GetDailyResponse) ProtoMessage() {}
 
 func (x *GetDailyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[35]
+	mi := &file_chess_v1_chess_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2376,7 +3328,7 @@ func (x *GetDailyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDailyResponse.ProtoReflect.Descriptor instead.
 func (*GetDailyResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{35}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetDailyResponse) GetDate() string {
@@ -2432,7 +3384,7 @@ type LessonResult struct {
 
 func (x *LessonResult) Reset() {
 	*x = LessonResult{}
-	mi := &file_chess_v1_chess_proto_msgTypes[36]
+	mi := &file_chess_v1_chess_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2444,7 +3396,7 @@ func (x *LessonResult) String() string {
 func (*LessonResult) ProtoMessage() {}
 
 func (x *LessonResult) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[36]
+	mi := &file_chess_v1_chess_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2457,7 +3409,7 @@ func (x *LessonResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LessonResult.ProtoReflect.Descriptor instead.
 func (*LessonResult) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{36}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *LessonResult) GetLessonKey() string {
@@ -2490,7 +3442,7 @@ type LearnProgress struct {
 
 func (x *LearnProgress) Reset() {
 	*x = LearnProgress{}
-	mi := &file_chess_v1_chess_proto_msgTypes[37]
+	mi := &file_chess_v1_chess_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2502,7 +3454,7 @@ func (x *LearnProgress) String() string {
 func (*LearnProgress) ProtoMessage() {}
 
 func (x *LearnProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[37]
+	mi := &file_chess_v1_chess_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2515,7 +3467,7 @@ func (x *LearnProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LearnProgress.ProtoReflect.Descriptor instead.
 func (*LearnProgress) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{37}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *LearnProgress) GetLessons() []*LessonResult {
@@ -2536,7 +3488,7 @@ type CompleteLessonRequest struct {
 
 func (x *CompleteLessonRequest) Reset() {
 	*x = CompleteLessonRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[38]
+	mi := &file_chess_v1_chess_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2548,7 +3500,7 @@ func (x *CompleteLessonRequest) String() string {
 func (*CompleteLessonRequest) ProtoMessage() {}
 
 func (x *CompleteLessonRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[38]
+	mi := &file_chess_v1_chess_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2561,7 +3513,7 @@ func (x *CompleteLessonRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteLessonRequest.ProtoReflect.Descriptor instead.
 func (*CompleteLessonRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{38}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *CompleteLessonRequest) GetProfileId() string {
@@ -2593,7 +3545,7 @@ type GetRatingsRequest struct {
 
 func (x *GetRatingsRequest) Reset() {
 	*x = GetRatingsRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[39]
+	mi := &file_chess_v1_chess_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2605,7 +3557,7 @@ func (x *GetRatingsRequest) String() string {
 func (*GetRatingsRequest) ProtoMessage() {}
 
 func (x *GetRatingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[39]
+	mi := &file_chess_v1_chess_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2618,7 +3570,7 @@ func (x *GetRatingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRatingsRequest.ProtoReflect.Descriptor instead.
 func (*GetRatingsRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{39}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{55}
 }
 
 type Rating struct {
@@ -2634,7 +3586,7 @@ type Rating struct {
 
 func (x *Rating) Reset() {
 	*x = Rating{}
-	mi := &file_chess_v1_chess_proto_msgTypes[40]
+	mi := &file_chess_v1_chess_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2646,7 +3598,7 @@ func (x *Rating) String() string {
 func (*Rating) ProtoMessage() {}
 
 func (x *Rating) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[40]
+	mi := &file_chess_v1_chess_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2659,7 +3611,7 @@ func (x *Rating) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Rating.ProtoReflect.Descriptor instead.
 func (*Rating) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{40}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *Rating) GetCategory() string {
@@ -2699,7 +3651,7 @@ type GetRatingsResponse struct {
 
 func (x *GetRatingsResponse) Reset() {
 	*x = GetRatingsResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[41]
+	mi := &file_chess_v1_chess_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2711,7 +3663,7 @@ func (x *GetRatingsResponse) String() string {
 func (*GetRatingsResponse) ProtoMessage() {}
 
 func (x *GetRatingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[41]
+	mi := &file_chess_v1_chess_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2724,7 +3676,7 @@ func (x *GetRatingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRatingsResponse.ProtoReflect.Descriptor instead.
 func (*GetRatingsResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{41}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *GetRatingsResponse) GetRatings() []*Rating {
@@ -2744,7 +3696,7 @@ type GetStatsRequest struct {
 
 func (x *GetStatsRequest) Reset() {
 	*x = GetStatsRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[42]
+	mi := &file_chess_v1_chess_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2756,7 +3708,7 @@ func (x *GetStatsRequest) String() string {
 func (*GetStatsRequest) ProtoMessage() {}
 
 func (x *GetStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[42]
+	mi := &file_chess_v1_chess_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2769,7 +3721,7 @@ func (x *GetStatsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStatsRequest.ProtoReflect.Descriptor instead.
 func (*GetStatsRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{42}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GetStatsRequest) GetDays() int32 {
@@ -2792,7 +3744,7 @@ type ResultCount struct {
 
 func (x *ResultCount) Reset() {
 	*x = ResultCount{}
-	mi := &file_chess_v1_chess_proto_msgTypes[43]
+	mi := &file_chess_v1_chess_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2804,7 +3756,7 @@ func (x *ResultCount) String() string {
 func (*ResultCount) ProtoMessage() {}
 
 func (x *ResultCount) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[43]
+	mi := &file_chess_v1_chess_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2817,7 +3769,7 @@ func (x *ResultCount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultCount.ProtoReflect.Descriptor instead.
 func (*ResultCount) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{43}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ResultCount) GetKey() string {
@@ -2859,7 +3811,7 @@ type RatingPoint struct {
 
 func (x *RatingPoint) Reset() {
 	*x = RatingPoint{}
-	mi := &file_chess_v1_chess_proto_msgTypes[44]
+	mi := &file_chess_v1_chess_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2871,7 +3823,7 @@ func (x *RatingPoint) String() string {
 func (*RatingPoint) ProtoMessage() {}
 
 func (x *RatingPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[44]
+	mi := &file_chess_v1_chess_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2884,7 +3836,7 @@ func (x *RatingPoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RatingPoint.ProtoReflect.Descriptor instead.
 func (*RatingPoint) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{44}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *RatingPoint) GetCategory() string {
@@ -2919,7 +3871,7 @@ type ThemeStat struct {
 
 func (x *ThemeStat) Reset() {
 	*x = ThemeStat{}
-	mi := &file_chess_v1_chess_proto_msgTypes[45]
+	mi := &file_chess_v1_chess_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2931,7 +3883,7 @@ func (x *ThemeStat) String() string {
 func (*ThemeStat) ProtoMessage() {}
 
 func (x *ThemeStat) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[45]
+	mi := &file_chess_v1_chess_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2944,7 +3896,7 @@ func (x *ThemeStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThemeStat.ProtoReflect.Descriptor instead.
 func (*ThemeStat) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{45}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ThemeStat) GetTheme() string {
@@ -2980,7 +3932,7 @@ type ActivityDay struct {
 
 func (x *ActivityDay) Reset() {
 	*x = ActivityDay{}
-	mi := &file_chess_v1_chess_proto_msgTypes[46]
+	mi := &file_chess_v1_chess_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2992,7 +3944,7 @@ func (x *ActivityDay) String() string {
 func (*ActivityDay) ProtoMessage() {}
 
 func (x *ActivityDay) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[46]
+	mi := &file_chess_v1_chess_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3005,7 +3957,7 @@ func (x *ActivityDay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityDay.ProtoReflect.Descriptor instead.
 func (*ActivityDay) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{46}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ActivityDay) GetDate() string {
@@ -3038,7 +3990,7 @@ type Badge struct {
 
 func (x *Badge) Reset() {
 	*x = Badge{}
-	mi := &file_chess_v1_chess_proto_msgTypes[47]
+	mi := &file_chess_v1_chess_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3050,7 +4002,7 @@ func (x *Badge) String() string {
 func (*Badge) ProtoMessage() {}
 
 func (x *Badge) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[47]
+	mi := &file_chess_v1_chess_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3063,7 +4015,7 @@ func (x *Badge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Badge.ProtoReflect.Descriptor instead.
 func (*Badge) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{47}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *Badge) GetKey() string {
@@ -3125,7 +4077,7 @@ type PhaseStat struct {
 
 func (x *PhaseStat) Reset() {
 	*x = PhaseStat{}
-	mi := &file_chess_v1_chess_proto_msgTypes[48]
+	mi := &file_chess_v1_chess_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3137,7 +4089,7 @@ func (x *PhaseStat) String() string {
 func (*PhaseStat) ProtoMessage() {}
 
 func (x *PhaseStat) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[48]
+	mi := &file_chess_v1_chess_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3150,7 +4102,7 @@ func (x *PhaseStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PhaseStat.ProtoReflect.Descriptor instead.
 func (*PhaseStat) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{48}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *PhaseStat) GetPhase() string {
@@ -3203,7 +4155,7 @@ type OpeningStat struct {
 
 func (x *OpeningStat) Reset() {
 	*x = OpeningStat{}
-	mi := &file_chess_v1_chess_proto_msgTypes[49]
+	mi := &file_chess_v1_chess_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3215,7 +4167,7 @@ func (x *OpeningStat) String() string {
 func (*OpeningStat) ProtoMessage() {}
 
 func (x *OpeningStat) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[49]
+	mi := &file_chess_v1_chess_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3228,7 +4180,7 @@ func (x *OpeningStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpeningStat.ProtoReflect.Descriptor instead.
 func (*OpeningStat) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{49}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *OpeningStat) GetEco() string {
@@ -3302,7 +4254,7 @@ type GetStatsResponse struct {
 
 func (x *GetStatsResponse) Reset() {
 	*x = GetStatsResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[50]
+	mi := &file_chess_v1_chess_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3314,7 +4266,7 @@ func (x *GetStatsResponse) String() string {
 func (*GetStatsResponse) ProtoMessage() {}
 
 func (x *GetStatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[50]
+	mi := &file_chess_v1_chess_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3327,7 +4279,7 @@ func (x *GetStatsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStatsResponse.ProtoReflect.Descriptor instead.
 func (*GetStatsResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{50}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *GetStatsResponse) GetOverall() *ResultCount {
@@ -3450,7 +4402,7 @@ type ExportMyDataRequest struct {
 
 func (x *ExportMyDataRequest) Reset() {
 	*x = ExportMyDataRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[51]
+	mi := &file_chess_v1_chess_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3462,7 +4414,7 @@ func (x *ExportMyDataRequest) String() string {
 func (*ExportMyDataRequest) ProtoMessage() {}
 
 func (x *ExportMyDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[51]
+	mi := &file_chess_v1_chess_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3475,7 +4427,7 @@ func (x *ExportMyDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportMyDataRequest.ProtoReflect.Descriptor instead.
 func (*ExportMyDataRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{51}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{67}
 }
 
 type ExportMyDataResponse struct {
@@ -3487,7 +4439,7 @@ type ExportMyDataResponse struct {
 
 func (x *ExportMyDataResponse) Reset() {
 	*x = ExportMyDataResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[52]
+	mi := &file_chess_v1_chess_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3499,7 +4451,7 @@ func (x *ExportMyDataResponse) String() string {
 func (*ExportMyDataResponse) ProtoMessage() {}
 
 func (x *ExportMyDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[52]
+	mi := &file_chess_v1_chess_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3512,7 +4464,7 @@ func (x *ExportMyDataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportMyDataResponse.ProtoReflect.Descriptor instead.
 func (*ExportMyDataResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{52}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ExportMyDataResponse) GetJson() string {
@@ -3530,7 +4482,7 @@ type EraseMyDataRequest struct {
 
 func (x *EraseMyDataRequest) Reset() {
 	*x = EraseMyDataRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[53]
+	mi := &file_chess_v1_chess_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3542,7 +4494,7 @@ func (x *EraseMyDataRequest) String() string {
 func (*EraseMyDataRequest) ProtoMessage() {}
 
 func (x *EraseMyDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[53]
+	mi := &file_chess_v1_chess_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3555,7 +4507,7 @@ func (x *EraseMyDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EraseMyDataRequest.ProtoReflect.Descriptor instead.
 func (*EraseMyDataRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{53}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{69}
 }
 
 type EraseMyDataResponse struct {
@@ -3568,7 +4520,7 @@ type EraseMyDataResponse struct {
 
 func (x *EraseMyDataResponse) Reset() {
 	*x = EraseMyDataResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[54]
+	mi := &file_chess_v1_chess_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3580,7 +4532,7 @@ func (x *EraseMyDataResponse) String() string {
 func (*EraseMyDataResponse) ProtoMessage() {}
 
 func (x *EraseMyDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[54]
+	mi := &file_chess_v1_chess_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3593,7 +4545,7 @@ func (x *EraseMyDataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EraseMyDataResponse.ProtoReflect.Descriptor instead.
 func (*EraseMyDataResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{54}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *EraseMyDataResponse) GetGamesAnonymised() int32 {
@@ -3619,7 +4571,7 @@ type JoinGameRequest struct {
 
 func (x *JoinGameRequest) Reset() {
 	*x = JoinGameRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[55]
+	mi := &file_chess_v1_chess_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3631,7 +4583,7 @@ func (x *JoinGameRequest) String() string {
 func (*JoinGameRequest) ProtoMessage() {}
 
 func (x *JoinGameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[55]
+	mi := &file_chess_v1_chess_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3644,7 +4596,7 @@ func (x *JoinGameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinGameRequest.ProtoReflect.Descriptor instead.
 func (*JoinGameRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{55}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *JoinGameRequest) GetGameId() string {
@@ -3663,7 +4615,7 @@ type JoinGameResponse struct {
 
 func (x *JoinGameResponse) Reset() {
 	*x = JoinGameResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[56]
+	mi := &file_chess_v1_chess_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3675,7 +4627,7 @@ func (x *JoinGameResponse) String() string {
 func (*JoinGameResponse) ProtoMessage() {}
 
 func (x *JoinGameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[56]
+	mi := &file_chess_v1_chess_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3688,7 +4640,7 @@ func (x *JoinGameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinGameResponse.ProtoReflect.Descriptor instead.
 func (*JoinGameResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{56}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *JoinGameResponse) GetGame() *Game {
@@ -3707,7 +4659,7 @@ type GetGameRequest struct {
 
 func (x *GetGameRequest) Reset() {
 	*x = GetGameRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[57]
+	mi := &file_chess_v1_chess_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3719,7 +4671,7 @@ func (x *GetGameRequest) String() string {
 func (*GetGameRequest) ProtoMessage() {}
 
 func (x *GetGameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[57]
+	mi := &file_chess_v1_chess_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3732,7 +4684,7 @@ func (x *GetGameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGameRequest.ProtoReflect.Descriptor instead.
 func (*GetGameRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{57}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *GetGameRequest) GetGameId() string {
@@ -3751,7 +4703,7 @@ type GetGameResponse struct {
 
 func (x *GetGameResponse) Reset() {
 	*x = GetGameResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[58]
+	mi := &file_chess_v1_chess_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3763,7 +4715,7 @@ func (x *GetGameResponse) String() string {
 func (*GetGameResponse) ProtoMessage() {}
 
 func (x *GetGameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[58]
+	mi := &file_chess_v1_chess_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3776,7 +4728,7 @@ func (x *GetGameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGameResponse.ProtoReflect.Descriptor instead.
 func (*GetGameResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{58}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *GetGameResponse) GetGame() *Game {
@@ -3795,7 +4747,7 @@ type ReadyRequest struct {
 
 func (x *ReadyRequest) Reset() {
 	*x = ReadyRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[59]
+	mi := &file_chess_v1_chess_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3807,7 +4759,7 @@ func (x *ReadyRequest) String() string {
 func (*ReadyRequest) ProtoMessage() {}
 
 func (x *ReadyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[59]
+	mi := &file_chess_v1_chess_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3820,7 +4772,7 @@ func (x *ReadyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadyRequest.ProtoReflect.Descriptor instead.
 func (*ReadyRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{59}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ReadyRequest) GetGameId() string {
@@ -3839,7 +4791,7 @@ type ReadyResponse struct {
 
 func (x *ReadyResponse) Reset() {
 	*x = ReadyResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[60]
+	mi := &file_chess_v1_chess_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3851,7 +4803,7 @@ func (x *ReadyResponse) String() string {
 func (*ReadyResponse) ProtoMessage() {}
 
 func (x *ReadyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[60]
+	mi := &file_chess_v1_chess_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3864,7 +4816,7 @@ func (x *ReadyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadyResponse.ProtoReflect.Descriptor instead.
 func (*ReadyResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{60}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ReadyResponse) GetGame() *Game {
@@ -3883,7 +4835,7 @@ type MakeMoveResponse struct {
 
 func (x *MakeMoveResponse) Reset() {
 	*x = MakeMoveResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[61]
+	mi := &file_chess_v1_chess_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3895,7 +4847,7 @@ func (x *MakeMoveResponse) String() string {
 func (*MakeMoveResponse) ProtoMessage() {}
 
 func (x *MakeMoveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[61]
+	mi := &file_chess_v1_chess_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3908,7 +4860,7 @@ func (x *MakeMoveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MakeMoveResponse.ProtoReflect.Descriptor instead.
 func (*MakeMoveResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{61}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *MakeMoveResponse) GetGame() *Game {
@@ -3928,7 +4880,7 @@ type ResignRequest struct {
 
 func (x *ResignRequest) Reset() {
 	*x = ResignRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[62]
+	mi := &file_chess_v1_chess_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3940,7 +4892,7 @@ func (x *ResignRequest) String() string {
 func (*ResignRequest) ProtoMessage() {}
 
 func (x *ResignRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[62]
+	mi := &file_chess_v1_chess_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3953,7 +4905,7 @@ func (x *ResignRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResignRequest.ProtoReflect.Descriptor instead.
 func (*ResignRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{62}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ResignRequest) GetGameId() string {
@@ -3979,7 +4931,7 @@ type ResignResponse struct {
 
 func (x *ResignResponse) Reset() {
 	*x = ResignResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[63]
+	mi := &file_chess_v1_chess_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3991,7 +4943,7 @@ func (x *ResignResponse) String() string {
 func (*ResignResponse) ProtoMessage() {}
 
 func (x *ResignResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[63]
+	mi := &file_chess_v1_chess_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4004,7 +4956,7 @@ func (x *ResignResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResignResponse.ProtoReflect.Descriptor instead.
 func (*ResignResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{63}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ResignResponse) GetGame() *Game {
@@ -4024,7 +4976,7 @@ type AbortRequest struct {
 
 func (x *AbortRequest) Reset() {
 	*x = AbortRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[64]
+	mi := &file_chess_v1_chess_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4036,7 +4988,7 @@ func (x *AbortRequest) String() string {
 func (*AbortRequest) ProtoMessage() {}
 
 func (x *AbortRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[64]
+	mi := &file_chess_v1_chess_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4049,7 +5001,7 @@ func (x *AbortRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AbortRequest.ProtoReflect.Descriptor instead.
 func (*AbortRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{64}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *AbortRequest) GetGameId() string {
@@ -4075,7 +5027,7 @@ type AbortResponse struct {
 
 func (x *AbortResponse) Reset() {
 	*x = AbortResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[65]
+	mi := &file_chess_v1_chess_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4087,7 +5039,7 @@ func (x *AbortResponse) String() string {
 func (*AbortResponse) ProtoMessage() {}
 
 func (x *AbortResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[65]
+	mi := &file_chess_v1_chess_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4100,7 +5052,7 @@ func (x *AbortResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AbortResponse.ProtoReflect.Descriptor instead.
 func (*AbortResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{65}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *AbortResponse) GetGame() *Game {
@@ -4120,7 +5072,7 @@ type OfferDrawRequest struct {
 
 func (x *OfferDrawRequest) Reset() {
 	*x = OfferDrawRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[66]
+	mi := &file_chess_v1_chess_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4132,7 +5084,7 @@ func (x *OfferDrawRequest) String() string {
 func (*OfferDrawRequest) ProtoMessage() {}
 
 func (x *OfferDrawRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[66]
+	mi := &file_chess_v1_chess_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4145,7 +5097,7 @@ func (x *OfferDrawRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfferDrawRequest.ProtoReflect.Descriptor instead.
 func (*OfferDrawRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{66}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *OfferDrawRequest) GetGameId() string {
@@ -4172,7 +5124,7 @@ type OfferTakebackRequest struct {
 
 func (x *OfferTakebackRequest) Reset() {
 	*x = OfferTakebackRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[67]
+	mi := &file_chess_v1_chess_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4184,7 +5136,7 @@ func (x *OfferTakebackRequest) String() string {
 func (*OfferTakebackRequest) ProtoMessage() {}
 
 func (x *OfferTakebackRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[67]
+	mi := &file_chess_v1_chess_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4197,7 +5149,7 @@ func (x *OfferTakebackRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfferTakebackRequest.ProtoReflect.Descriptor instead.
 func (*OfferTakebackRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{67}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *OfferTakebackRequest) GetGameId() string {
@@ -4223,7 +5175,7 @@ type OfferTakebackResponse struct {
 
 func (x *OfferTakebackResponse) Reset() {
 	*x = OfferTakebackResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[68]
+	mi := &file_chess_v1_chess_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4235,7 +5187,7 @@ func (x *OfferTakebackResponse) String() string {
 func (*OfferTakebackResponse) ProtoMessage() {}
 
 func (x *OfferTakebackResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[68]
+	mi := &file_chess_v1_chess_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4248,7 +5200,7 @@ func (x *OfferTakebackResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfferTakebackResponse.ProtoReflect.Descriptor instead.
 func (*OfferTakebackResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{68}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *OfferTakebackResponse) GetGame() *Game {
@@ -4269,7 +5221,7 @@ type RespondTakebackRequest struct {
 
 func (x *RespondTakebackRequest) Reset() {
 	*x = RespondTakebackRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[69]
+	mi := &file_chess_v1_chess_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4281,7 +5233,7 @@ func (x *RespondTakebackRequest) String() string {
 func (*RespondTakebackRequest) ProtoMessage() {}
 
 func (x *RespondTakebackRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[69]
+	mi := &file_chess_v1_chess_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4294,7 +5246,7 @@ func (x *RespondTakebackRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RespondTakebackRequest.ProtoReflect.Descriptor instead.
 func (*RespondTakebackRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{69}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *RespondTakebackRequest) GetGameId() string {
@@ -4327,7 +5279,7 @@ type RespondTakebackResponse struct {
 
 func (x *RespondTakebackResponse) Reset() {
 	*x = RespondTakebackResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[70]
+	mi := &file_chess_v1_chess_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4339,7 +5291,7 @@ func (x *RespondTakebackResponse) String() string {
 func (*RespondTakebackResponse) ProtoMessage() {}
 
 func (x *RespondTakebackResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[70]
+	mi := &file_chess_v1_chess_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4352,7 +5304,7 @@ func (x *RespondTakebackResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RespondTakebackResponse.ProtoReflect.Descriptor instead.
 func (*RespondTakebackResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{70}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *RespondTakebackResponse) GetGame() *Game {
@@ -4371,7 +5323,7 @@ type OfferDrawResponse struct {
 
 func (x *OfferDrawResponse) Reset() {
 	*x = OfferDrawResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[71]
+	mi := &file_chess_v1_chess_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4383,7 +5335,7 @@ func (x *OfferDrawResponse) String() string {
 func (*OfferDrawResponse) ProtoMessage() {}
 
 func (x *OfferDrawResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[71]
+	mi := &file_chess_v1_chess_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4396,7 +5348,7 @@ func (x *OfferDrawResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfferDrawResponse.ProtoReflect.Descriptor instead.
 func (*OfferDrawResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{71}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *OfferDrawResponse) GetGame() *Game {
@@ -4415,7 +5367,7 @@ type RespondDrawResponse struct {
 
 func (x *RespondDrawResponse) Reset() {
 	*x = RespondDrawResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[72]
+	mi := &file_chess_v1_chess_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4427,7 +5379,7 @@ func (x *RespondDrawResponse) String() string {
 func (*RespondDrawResponse) ProtoMessage() {}
 
 func (x *RespondDrawResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[72]
+	mi := &file_chess_v1_chess_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4440,7 +5392,7 @@ func (x *RespondDrawResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RespondDrawResponse.ProtoReflect.Descriptor instead.
 func (*RespondDrawResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{72}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *RespondDrawResponse) GetGame() *Game {
@@ -4460,7 +5412,7 @@ type ClaimTimeoutRequest struct {
 
 func (x *ClaimTimeoutRequest) Reset() {
 	*x = ClaimTimeoutRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[73]
+	mi := &file_chess_v1_chess_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4472,7 +5424,7 @@ func (x *ClaimTimeoutRequest) String() string {
 func (*ClaimTimeoutRequest) ProtoMessage() {}
 
 func (x *ClaimTimeoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[73]
+	mi := &file_chess_v1_chess_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4485,7 +5437,7 @@ func (x *ClaimTimeoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimTimeoutRequest.ProtoReflect.Descriptor instead.
 func (*ClaimTimeoutRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{73}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ClaimTimeoutRequest) GetGameId() string {
@@ -4511,7 +5463,7 @@ type ClaimTimeoutResponse struct {
 
 func (x *ClaimTimeoutResponse) Reset() {
 	*x = ClaimTimeoutResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[74]
+	mi := &file_chess_v1_chess_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4523,7 +5475,7 @@ func (x *ClaimTimeoutResponse) String() string {
 func (*ClaimTimeoutResponse) ProtoMessage() {}
 
 func (x *ClaimTimeoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[74]
+	mi := &file_chess_v1_chess_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4536,7 +5488,7 @@ func (x *ClaimTimeoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimTimeoutResponse.ProtoReflect.Descriptor instead.
 func (*ClaimTimeoutResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{74}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *ClaimTimeoutResponse) GetGame() *Game {
@@ -4555,7 +5507,7 @@ type JoinQueueResponse struct {
 
 func (x *JoinQueueResponse) Reset() {
 	*x = JoinQueueResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[75]
+	mi := &file_chess_v1_chess_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4567,7 +5519,7 @@ func (x *JoinQueueResponse) String() string {
 func (*JoinQueueResponse) ProtoMessage() {}
 
 func (x *JoinQueueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[75]
+	mi := &file_chess_v1_chess_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4580,7 +5532,7 @@ func (x *JoinQueueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinQueueResponse.ProtoReflect.Descriptor instead.
 func (*JoinQueueResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{75}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *JoinQueueResponse) GetStatus() *QueueStatus {
@@ -4599,7 +5551,7 @@ type PollQueueResponse struct {
 
 func (x *PollQueueResponse) Reset() {
 	*x = PollQueueResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[76]
+	mi := &file_chess_v1_chess_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4611,7 +5563,7 @@ func (x *PollQueueResponse) String() string {
 func (*PollQueueResponse) ProtoMessage() {}
 
 func (x *PollQueueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[76]
+	mi := &file_chess_v1_chess_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4624,7 +5576,7 @@ func (x *PollQueueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PollQueueResponse.ProtoReflect.Descriptor instead.
 func (*PollQueueResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{76}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *PollQueueResponse) GetStatus() *QueueStatus {
@@ -4643,7 +5595,7 @@ type LeaveQueueRequest struct {
 
 func (x *LeaveQueueRequest) Reset() {
 	*x = LeaveQueueRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[77]
+	mi := &file_chess_v1_chess_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4655,7 +5607,7 @@ func (x *LeaveQueueRequest) String() string {
 func (*LeaveQueueRequest) ProtoMessage() {}
 
 func (x *LeaveQueueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[77]
+	mi := &file_chess_v1_chess_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4668,7 +5620,7 @@ func (x *LeaveQueueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveQueueRequest.ProtoReflect.Descriptor instead.
 func (*LeaveQueueRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{77}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *LeaveQueueRequest) GetTicketId() string {
@@ -4687,7 +5639,7 @@ type LeaveQueueResponse struct {
 
 func (x *LeaveQueueResponse) Reset() {
 	*x = LeaveQueueResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[78]
+	mi := &file_chess_v1_chess_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4699,7 +5651,7 @@ func (x *LeaveQueueResponse) String() string {
 func (*LeaveQueueResponse) ProtoMessage() {}
 
 func (x *LeaveQueueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[78]
+	mi := &file_chess_v1_chess_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4712,7 +5664,7 @@ func (x *LeaveQueueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveQueueResponse.ProtoReflect.Descriptor instead.
 func (*LeaveQueueResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{78}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *LeaveQueueResponse) GetStatus() *QueueStatus {
@@ -4731,7 +5683,7 @@ type GetLearnProgressResponse struct {
 
 func (x *GetLearnProgressResponse) Reset() {
 	*x = GetLearnProgressResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[79]
+	mi := &file_chess_v1_chess_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4743,7 +5695,7 @@ func (x *GetLearnProgressResponse) String() string {
 func (*GetLearnProgressResponse) ProtoMessage() {}
 
 func (x *GetLearnProgressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[79]
+	mi := &file_chess_v1_chess_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4756,7 +5708,7 @@ func (x *GetLearnProgressResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLearnProgressResponse.ProtoReflect.Descriptor instead.
 func (*GetLearnProgressResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{79}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *GetLearnProgressResponse) GetProgress() *LearnProgress {
@@ -4775,7 +5727,7 @@ type CompleteLessonResponse struct {
 
 func (x *CompleteLessonResponse) Reset() {
 	*x = CompleteLessonResponse{}
-	mi := &file_chess_v1_chess_proto_msgTypes[80]
+	mi := &file_chess_v1_chess_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4787,7 +5739,7 @@ func (x *CompleteLessonResponse) String() string {
 func (*CompleteLessonResponse) ProtoMessage() {}
 
 func (x *CompleteLessonResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[80]
+	mi := &file_chess_v1_chess_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4800,7 +5752,7 @@ func (x *CompleteLessonResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteLessonResponse.ProtoReflect.Descriptor instead.
 func (*CompleteLessonResponse) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{80}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *CompleteLessonResponse) GetProgress() *LearnProgress {
@@ -4821,7 +5773,7 @@ type RespondDrawRequest struct {
 
 func (x *RespondDrawRequest) Reset() {
 	*x = RespondDrawRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[81]
+	mi := &file_chess_v1_chess_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4833,7 +5785,7 @@ func (x *RespondDrawRequest) String() string {
 func (*RespondDrawRequest) ProtoMessage() {}
 
 func (x *RespondDrawRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[81]
+	mi := &file_chess_v1_chess_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4846,7 +5798,7 @@ func (x *RespondDrawRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RespondDrawRequest.ProtoReflect.Descriptor instead.
 func (*RespondDrawRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{81}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *RespondDrawRequest) GetGameId() string {
@@ -4879,7 +5831,7 @@ type PollQueueRequest struct {
 
 func (x *PollQueueRequest) Reset() {
 	*x = PollQueueRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[82]
+	mi := &file_chess_v1_chess_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4891,7 +5843,7 @@ func (x *PollQueueRequest) String() string {
 func (*PollQueueRequest) ProtoMessage() {}
 
 func (x *PollQueueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[82]
+	mi := &file_chess_v1_chess_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4904,7 +5856,7 @@ func (x *PollQueueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PollQueueRequest.ProtoReflect.Descriptor instead.
 func (*PollQueueRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{82}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *PollQueueRequest) GetTicketId() string {
@@ -4924,7 +5876,7 @@ type GetLearnProgressRequest struct {
 
 func (x *GetLearnProgressRequest) Reset() {
 	*x = GetLearnProgressRequest{}
-	mi := &file_chess_v1_chess_proto_msgTypes[83]
+	mi := &file_chess_v1_chess_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4936,7 +5888,7 @@ func (x *GetLearnProgressRequest) String() string {
 func (*GetLearnProgressRequest) ProtoMessage() {}
 
 func (x *GetLearnProgressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chess_v1_chess_proto_msgTypes[83]
+	mi := &file_chess_v1_chess_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4949,7 +5901,7 @@ func (x *GetLearnProgressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLearnProgressRequest.ProtoReflect.Descriptor instead.
 func (*GetLearnProgressRequest) Descriptor() ([]byte, []int) {
-	return file_chess_v1_chess_proto_rawDescGZIP(), []int{83}
+	return file_chess_v1_chess_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *GetLearnProgressRequest) GetProfileId() string {
@@ -5129,7 +6081,73 @@ const file_chess_v1_chess_proto_rawDesc = "" +
 	"\x05theme\x18\x01 \x01(\tR\x05theme\x12\x14\n" +
 	"\x05count\x18\x02 \x01(\x05R\x05count\"I\n" +
 	"\x18ListPuzzleThemesResponse\x12-\n" +
-	"\x06themes\x18\x01 \x03(\v2\x15.chess.v1.PuzzleThemeR\x06themes\"\x17\n" +
+	"\x06themes\x18\x01 \x03(\v2\x15.chess.v1.PuzzleThemeR\x06themes\"\xda\x02\n" +
+	"\x1bListWorksheetPuzzlesRequest\x12\x16\n" +
+	"\x06source\x18\x01 \x01(\tR\x06source\x12\x16\n" +
+	"\x06themes\x18\x02 \x03(\tR\x06themes\x12\x1d\n" +
+	"\n" +
+	"min_rating\x18\x03 \x01(\x05R\tminRating\x12\x1d\n" +
+	"\n" +
+	"max_rating\x18\x04 \x01(\x05R\tmaxRating\x12\x14\n" +
+	"\x05count\x18\x05 \x01(\x05R\x05count\x12\x14\n" +
+	"\x05order\x18\x06 \x01(\tR\x05order\x12\x16\n" +
+	"\x06filter\x18\a \x01(\tR\x06filter\x12!\n" +
+	"\fskip_printed\x18\b \x01(\bR\vskipPrinted\x12\x10\n" +
+	"\x03ids\x18\t \x03(\tR\x03ids\x12\x1a\n" +
+	"\bversions\x18\n" +
+	" \x01(\x05R\bversions\x12$\n" +
+	"\x0egroup_by_theme\x18\v \x01(\bR\fgroupByTheme\x12\x12\n" +
+	"\x04code\x18\f \x01(\tR\x04code\"\xa2\x02\n" +
+	"\rWorksheetItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06source\x18\x02 \x01(\tR\x06source\x12\x10\n" +
+	"\x03fen\x18\x03 \x01(\tR\x03fen\x12\x1a\n" +
+	"\bsolution\x18\x04 \x03(\tR\bsolution\x12\x16\n" +
+	"\x06rating\x18\x05 \x01(\x05R\x06rating\x12\x16\n" +
+	"\x06themes\x18\x06 \x03(\tR\x06themes\x12\x1b\n" +
+	"\tlast_move\x18\a \x01(\tR\blastMove\x12\x14\n" +
+	"\x05group\x18\b \x01(\tR\x05group\x12\x14\n" +
+	"\x05title\x18\t \x01(\tR\x05title\x12\x18\n" +
+	"\aopening\x18\n" +
+	" \x01(\tR\aopening\x12\x16\n" +
+	"\x06played\x18\v \x01(\tR\x06played\x12\x10\n" +
+	"\x03cls\x18\f \x01(\tR\x03cls\"A\n" +
+	"\x10WorksheetVersion\x12-\n" +
+	"\x05items\x18\x01 \x03(\v2\x17.chess.v1.WorksheetItemR\x05items\"q\n" +
+	"\x1cListWorksheetPuzzlesResponse\x126\n" +
+	"\bversions\x18\x01 \x03(\v2\x1a.chess.v1.WorksheetVersionR\bversions\x12\x19\n" +
+	"\bshort_by\x18\x02 \x01(\x05R\ashortBy\"*\n" +
+	"\x16RecordWorksheetRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\"5\n" +
+	"\x17RecordWorksheetResponse\x12\x1a\n" +
+	"\brecorded\x18\x01 \x01(\x05R\brecorded\"+\n" +
+	"\x17ShortenWorksheetRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\".\n" +
+	"\x18ShortenWorksheetResponse\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\" \n" +
+	"\fWorksheetIds\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\"\xa6\x01\n" +
+	"\x0eSavedWorksheet\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
+	"\aoptions\x18\x03 \x01(\tR\aoptions\x122\n" +
+	"\bversions\x18\x04 \x03(\v2\x16.chess.v1.WorksheetIdsR\bversions\x12\"\n" +
+	"\rcreated_at_ms\x18\x05 \x01(\x03R\vcreatedAtMs\"\x88\x01\n" +
+	"\x14SaveWorksheetRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
+	"\aoptions\x18\x03 \x01(\tR\aoptions\x122\n" +
+	"\bversions\x18\x04 \x03(\v2\x16.chess.v1.WorksheetIdsR\bversions\"O\n" +
+	"\x15SaveWorksheetResponse\x126\n" +
+	"\tworksheet\x18\x01 \x01(\v2\x18.chess.v1.SavedWorksheetR\tworksheet\"\x17\n" +
+	"\x15ListWorksheetsRequest\"R\n" +
+	"\x16ListWorksheetsResponse\x128\n" +
+	"\n" +
+	"worksheets\x18\x01 \x03(\v2\x18.chess.v1.SavedWorksheetR\n" +
+	"worksheets\"(\n" +
+	"\x16DeleteWorksheetRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x19\n" +
+	"\x17DeleteWorksheetResponse\"\x17\n" +
 	"\x15GetDailyStatusRequest\"}\n" +
 	"\x16GetDailyStatusResponse\x12\x12\n" +
 	"\x04date\x18\x01 \x01(\tR\x04date\x12\x16\n" +
@@ -5327,12 +6345,18 @@ const file_chess_v1_chess_proto_rawDesc = "" +
 	"\tJoinQueue\x12\x1a.chess.v1.JoinQueueRequest\x1a\x1b.chess.v1.JoinQueueResponse\"\x15\xd2\xf3\x18\x11R\x0fchess:game:play\x12[\n" +
 	"\tPollQueue\x12\x1a.chess.v1.PollQueueRequest\x1a\x1b.chess.v1.PollQueueResponse\"\x15\xd2\xf3\x18\x11R\x0fchess:game:play\x12^\n" +
 	"\n" +
-	"LeaveQueue\x12\x1b.chess.v1.LeaveQueueRequest\x1a\x1c.chess.v1.LeaveQueueResponse\"\x15\xd2\xf3\x18\x11R\x0fchess:game:play2\xb7\x06\n" +
+	"LeaveQueue\x12\x1b.chess.v1.LeaveQueueRequest\x1a\x1c.chess.v1.LeaveQueueResponse\"\x15\xd2\xf3\x18\x11R\x0fchess:game:play2\xe6\v\n" +
 	"\rPuzzleService\x12`\n" +
 	"\n" +
 	"NextPuzzle\x12\x1b.chess.v1.NextPuzzleRequest\x1a\x1c.chess.v1.NextPuzzleResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12f\n" +
 	"\fSubmitPuzzle\x12\x1d.chess.v1.SubmitPuzzleRequest\x1a\x1e.chess.v1.SubmitPuzzleResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12r\n" +
-	"\x10ListPuzzleThemes\x12!.chess.v1.ListPuzzleThemesRequest\x1a\".chess.v1.ListPuzzleThemesResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12l\n" +
+	"\x10ListPuzzleThemes\x12!.chess.v1.ListPuzzleThemesRequest\x1a\".chess.v1.ListPuzzleThemesResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12~\n" +
+	"\x14ListWorksheetPuzzles\x12%.chess.v1.ListWorksheetPuzzlesRequest\x1a&.chess.v1.ListWorksheetPuzzlesResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12o\n" +
+	"\x0fRecordWorksheet\x12 .chess.v1.RecordWorksheetRequest\x1a!.chess.v1.RecordWorksheetResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12i\n" +
+	"\rSaveWorksheet\x12\x1e.chess.v1.SaveWorksheetRequest\x1a\x1f.chess.v1.SaveWorksheetResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12r\n" +
+	"\x10ShortenWorksheet\x12!.chess.v1.ShortenWorksheetRequest\x1a\".chess.v1.ShortenWorksheetResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12l\n" +
+	"\x0eListWorksheets\x12\x1f.chess.v1.ListWorksheetsRequest\x1a .chess.v1.ListWorksheetsResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12o\n" +
+	"\x0fDeleteWorksheet\x12 .chess.v1.DeleteWorksheetRequest\x1a!.chess.v1.DeleteWorksheetResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12l\n" +
 	"\x0eGetDailyStatus\x12\x1f.chess.v1.GetDailyStatusRequest\x1a .chess.v1.GetDailyStatusResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12Z\n" +
 	"\bGetDaily\x12\x19.chess.v1.GetDailyRequest\x1a\x1a.chess.v1.GetDailyResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12]\n" +
 	"\tStartRush\x12\x1a.chess.v1.StartRushRequest\x1a\x1b.chess.v1.StartRushResponse\"\x17\xd2\xf3\x18\x13R\x11chess:puzzle:play\x12W\n" +
@@ -5361,212 +6385,246 @@ func file_chess_v1_chess_proto_rawDescGZIP() []byte {
 	return file_chess_v1_chess_proto_rawDescData
 }
 
-var file_chess_v1_chess_proto_msgTypes = make([]protoimpl.MessageInfo, 85)
+var file_chess_v1_chess_proto_msgTypes = make([]protoimpl.MessageInfo, 101)
 var file_chess_v1_chess_proto_goTypes = []any{
-	(*TimeControl)(nil),              // 0: chess.v1.TimeControl
-	(*Clock)(nil),                    // 1: chess.v1.Clock
-	(*Outcome)(nil),                  // 2: chess.v1.Outcome
-	(*Seat)(nil),                     // 3: chess.v1.Seat
-	(*Game)(nil),                     // 4: chess.v1.Game
-	(*CreateGameRequest)(nil),        // 5: chess.v1.CreateGameRequest
-	(*CreateGameResponse)(nil),       // 6: chess.v1.CreateGameResponse
-	(*ListMyGamesRequest)(nil),       // 7: chess.v1.ListMyGamesRequest
-	(*GamesSummary)(nil),             // 8: chess.v1.GamesSummary
-	(*ListMyGamesResponse)(nil),      // 9: chess.v1.ListMyGamesResponse
-	(*MakeMoveRequest)(nil),          // 10: chess.v1.MakeMoveRequest
-	(*ClaimDrawRequest)(nil),         // 11: chess.v1.ClaimDrawRequest
-	(*ClaimDrawResponse)(nil),        // 12: chess.v1.ClaimDrawResponse
-	(*WatchGameRequest)(nil),         // 13: chess.v1.WatchGameRequest
-	(*WatchGameResponse)(nil),        // 14: chess.v1.WatchGameResponse
-	(*JoinQueueRequest)(nil),         // 15: chess.v1.JoinQueueRequest
-	(*QueueStatus)(nil),              // 16: chess.v1.QueueStatus
-	(*Puzzle)(nil),                   // 17: chess.v1.Puzzle
-	(*NextPuzzleRequest)(nil),        // 18: chess.v1.NextPuzzleRequest
-	(*NextPuzzleResponse)(nil),       // 19: chess.v1.NextPuzzleResponse
-	(*RushRun)(nil),                  // 20: chess.v1.RushRun
-	(*StartRushRequest)(nil),         // 21: chess.v1.StartRushRequest
-	(*StartRushResponse)(nil),        // 22: chess.v1.StartRushResponse
-	(*EndRushRequest)(nil),           // 23: chess.v1.EndRushRequest
-	(*EndRushResponse)(nil),          // 24: chess.v1.EndRushResponse
-	(*GetRushStatsRequest)(nil),      // 25: chess.v1.GetRushStatsRequest
-	(*GetRushStatsResponse)(nil),     // 26: chess.v1.GetRushStatsResponse
-	(*SubmitPuzzleRequest)(nil),      // 27: chess.v1.SubmitPuzzleRequest
-	(*SubmitPuzzleResponse)(nil),     // 28: chess.v1.SubmitPuzzleResponse
-	(*ListPuzzleThemesRequest)(nil),  // 29: chess.v1.ListPuzzleThemesRequest
-	(*PuzzleTheme)(nil),              // 30: chess.v1.PuzzleTheme
-	(*ListPuzzleThemesResponse)(nil), // 31: chess.v1.ListPuzzleThemesResponse
-	(*GetDailyStatusRequest)(nil),    // 32: chess.v1.GetDailyStatusRequest
-	(*GetDailyStatusResponse)(nil),   // 33: chess.v1.GetDailyStatusResponse
-	(*GetDailyRequest)(nil),          // 34: chess.v1.GetDailyRequest
-	(*GetDailyResponse)(nil),         // 35: chess.v1.GetDailyResponse
-	(*LessonResult)(nil),             // 36: chess.v1.LessonResult
-	(*LearnProgress)(nil),            // 37: chess.v1.LearnProgress
-	(*CompleteLessonRequest)(nil),    // 38: chess.v1.CompleteLessonRequest
-	(*GetRatingsRequest)(nil),        // 39: chess.v1.GetRatingsRequest
-	(*Rating)(nil),                   // 40: chess.v1.Rating
-	(*GetRatingsResponse)(nil),       // 41: chess.v1.GetRatingsResponse
-	(*GetStatsRequest)(nil),          // 42: chess.v1.GetStatsRequest
-	(*ResultCount)(nil),              // 43: chess.v1.ResultCount
-	(*RatingPoint)(nil),              // 44: chess.v1.RatingPoint
-	(*ThemeStat)(nil),                // 45: chess.v1.ThemeStat
-	(*ActivityDay)(nil),              // 46: chess.v1.ActivityDay
-	(*Badge)(nil),                    // 47: chess.v1.Badge
-	(*PhaseStat)(nil),                // 48: chess.v1.PhaseStat
-	(*OpeningStat)(nil),              // 49: chess.v1.OpeningStat
-	(*GetStatsResponse)(nil),         // 50: chess.v1.GetStatsResponse
-	(*ExportMyDataRequest)(nil),      // 51: chess.v1.ExportMyDataRequest
-	(*ExportMyDataResponse)(nil),     // 52: chess.v1.ExportMyDataResponse
-	(*EraseMyDataRequest)(nil),       // 53: chess.v1.EraseMyDataRequest
-	(*EraseMyDataResponse)(nil),      // 54: chess.v1.EraseMyDataResponse
-	(*JoinGameRequest)(nil),          // 55: chess.v1.JoinGameRequest
-	(*JoinGameResponse)(nil),         // 56: chess.v1.JoinGameResponse
-	(*GetGameRequest)(nil),           // 57: chess.v1.GetGameRequest
-	(*GetGameResponse)(nil),          // 58: chess.v1.GetGameResponse
-	(*ReadyRequest)(nil),             // 59: chess.v1.ReadyRequest
-	(*ReadyResponse)(nil),            // 60: chess.v1.ReadyResponse
-	(*MakeMoveResponse)(nil),         // 61: chess.v1.MakeMoveResponse
-	(*ResignRequest)(nil),            // 62: chess.v1.ResignRequest
-	(*ResignResponse)(nil),           // 63: chess.v1.ResignResponse
-	(*AbortRequest)(nil),             // 64: chess.v1.AbortRequest
-	(*AbortResponse)(nil),            // 65: chess.v1.AbortResponse
-	(*OfferDrawRequest)(nil),         // 66: chess.v1.OfferDrawRequest
-	(*OfferTakebackRequest)(nil),     // 67: chess.v1.OfferTakebackRequest
-	(*OfferTakebackResponse)(nil),    // 68: chess.v1.OfferTakebackResponse
-	(*RespondTakebackRequest)(nil),   // 69: chess.v1.RespondTakebackRequest
-	(*RespondTakebackResponse)(nil),  // 70: chess.v1.RespondTakebackResponse
-	(*OfferDrawResponse)(nil),        // 71: chess.v1.OfferDrawResponse
-	(*RespondDrawResponse)(nil),      // 72: chess.v1.RespondDrawResponse
-	(*ClaimTimeoutRequest)(nil),      // 73: chess.v1.ClaimTimeoutRequest
-	(*ClaimTimeoutResponse)(nil),     // 74: chess.v1.ClaimTimeoutResponse
-	(*JoinQueueResponse)(nil),        // 75: chess.v1.JoinQueueResponse
-	(*PollQueueResponse)(nil),        // 76: chess.v1.PollQueueResponse
-	(*LeaveQueueRequest)(nil),        // 77: chess.v1.LeaveQueueRequest
-	(*LeaveQueueResponse)(nil),       // 78: chess.v1.LeaveQueueResponse
-	(*GetLearnProgressResponse)(nil), // 79: chess.v1.GetLearnProgressResponse
-	(*CompleteLessonResponse)(nil),   // 80: chess.v1.CompleteLessonResponse
-	(*RespondDrawRequest)(nil),       // 81: chess.v1.RespondDrawRequest
-	(*PollQueueRequest)(nil),         // 82: chess.v1.PollQueueRequest
-	(*GetLearnProgressRequest)(nil),  // 83: chess.v1.GetLearnProgressRequest
-	nil,                              // 84: chess.v1.Badge.NamesEntry
+	(*TimeControl)(nil),                  // 0: chess.v1.TimeControl
+	(*Clock)(nil),                        // 1: chess.v1.Clock
+	(*Outcome)(nil),                      // 2: chess.v1.Outcome
+	(*Seat)(nil),                         // 3: chess.v1.Seat
+	(*Game)(nil),                         // 4: chess.v1.Game
+	(*CreateGameRequest)(nil),            // 5: chess.v1.CreateGameRequest
+	(*CreateGameResponse)(nil),           // 6: chess.v1.CreateGameResponse
+	(*ListMyGamesRequest)(nil),           // 7: chess.v1.ListMyGamesRequest
+	(*GamesSummary)(nil),                 // 8: chess.v1.GamesSummary
+	(*ListMyGamesResponse)(nil),          // 9: chess.v1.ListMyGamesResponse
+	(*MakeMoveRequest)(nil),              // 10: chess.v1.MakeMoveRequest
+	(*ClaimDrawRequest)(nil),             // 11: chess.v1.ClaimDrawRequest
+	(*ClaimDrawResponse)(nil),            // 12: chess.v1.ClaimDrawResponse
+	(*WatchGameRequest)(nil),             // 13: chess.v1.WatchGameRequest
+	(*WatchGameResponse)(nil),            // 14: chess.v1.WatchGameResponse
+	(*JoinQueueRequest)(nil),             // 15: chess.v1.JoinQueueRequest
+	(*QueueStatus)(nil),                  // 16: chess.v1.QueueStatus
+	(*Puzzle)(nil),                       // 17: chess.v1.Puzzle
+	(*NextPuzzleRequest)(nil),            // 18: chess.v1.NextPuzzleRequest
+	(*NextPuzzleResponse)(nil),           // 19: chess.v1.NextPuzzleResponse
+	(*RushRun)(nil),                      // 20: chess.v1.RushRun
+	(*StartRushRequest)(nil),             // 21: chess.v1.StartRushRequest
+	(*StartRushResponse)(nil),            // 22: chess.v1.StartRushResponse
+	(*EndRushRequest)(nil),               // 23: chess.v1.EndRushRequest
+	(*EndRushResponse)(nil),              // 24: chess.v1.EndRushResponse
+	(*GetRushStatsRequest)(nil),          // 25: chess.v1.GetRushStatsRequest
+	(*GetRushStatsResponse)(nil),         // 26: chess.v1.GetRushStatsResponse
+	(*SubmitPuzzleRequest)(nil),          // 27: chess.v1.SubmitPuzzleRequest
+	(*SubmitPuzzleResponse)(nil),         // 28: chess.v1.SubmitPuzzleResponse
+	(*ListPuzzleThemesRequest)(nil),      // 29: chess.v1.ListPuzzleThemesRequest
+	(*PuzzleTheme)(nil),                  // 30: chess.v1.PuzzleTheme
+	(*ListPuzzleThemesResponse)(nil),     // 31: chess.v1.ListPuzzleThemesResponse
+	(*ListWorksheetPuzzlesRequest)(nil),  // 32: chess.v1.ListWorksheetPuzzlesRequest
+	(*WorksheetItem)(nil),                // 33: chess.v1.WorksheetItem
+	(*WorksheetVersion)(nil),             // 34: chess.v1.WorksheetVersion
+	(*ListWorksheetPuzzlesResponse)(nil), // 35: chess.v1.ListWorksheetPuzzlesResponse
+	(*RecordWorksheetRequest)(nil),       // 36: chess.v1.RecordWorksheetRequest
+	(*RecordWorksheetResponse)(nil),      // 37: chess.v1.RecordWorksheetResponse
+	(*ShortenWorksheetRequest)(nil),      // 38: chess.v1.ShortenWorksheetRequest
+	(*ShortenWorksheetResponse)(nil),     // 39: chess.v1.ShortenWorksheetResponse
+	(*WorksheetIds)(nil),                 // 40: chess.v1.WorksheetIds
+	(*SavedWorksheet)(nil),               // 41: chess.v1.SavedWorksheet
+	(*SaveWorksheetRequest)(nil),         // 42: chess.v1.SaveWorksheetRequest
+	(*SaveWorksheetResponse)(nil),        // 43: chess.v1.SaveWorksheetResponse
+	(*ListWorksheetsRequest)(nil),        // 44: chess.v1.ListWorksheetsRequest
+	(*ListWorksheetsResponse)(nil),       // 45: chess.v1.ListWorksheetsResponse
+	(*DeleteWorksheetRequest)(nil),       // 46: chess.v1.DeleteWorksheetRequest
+	(*DeleteWorksheetResponse)(nil),      // 47: chess.v1.DeleteWorksheetResponse
+	(*GetDailyStatusRequest)(nil),        // 48: chess.v1.GetDailyStatusRequest
+	(*GetDailyStatusResponse)(nil),       // 49: chess.v1.GetDailyStatusResponse
+	(*GetDailyRequest)(nil),              // 50: chess.v1.GetDailyRequest
+	(*GetDailyResponse)(nil),             // 51: chess.v1.GetDailyResponse
+	(*LessonResult)(nil),                 // 52: chess.v1.LessonResult
+	(*LearnProgress)(nil),                // 53: chess.v1.LearnProgress
+	(*CompleteLessonRequest)(nil),        // 54: chess.v1.CompleteLessonRequest
+	(*GetRatingsRequest)(nil),            // 55: chess.v1.GetRatingsRequest
+	(*Rating)(nil),                       // 56: chess.v1.Rating
+	(*GetRatingsResponse)(nil),           // 57: chess.v1.GetRatingsResponse
+	(*GetStatsRequest)(nil),              // 58: chess.v1.GetStatsRequest
+	(*ResultCount)(nil),                  // 59: chess.v1.ResultCount
+	(*RatingPoint)(nil),                  // 60: chess.v1.RatingPoint
+	(*ThemeStat)(nil),                    // 61: chess.v1.ThemeStat
+	(*ActivityDay)(nil),                  // 62: chess.v1.ActivityDay
+	(*Badge)(nil),                        // 63: chess.v1.Badge
+	(*PhaseStat)(nil),                    // 64: chess.v1.PhaseStat
+	(*OpeningStat)(nil),                  // 65: chess.v1.OpeningStat
+	(*GetStatsResponse)(nil),             // 66: chess.v1.GetStatsResponse
+	(*ExportMyDataRequest)(nil),          // 67: chess.v1.ExportMyDataRequest
+	(*ExportMyDataResponse)(nil),         // 68: chess.v1.ExportMyDataResponse
+	(*EraseMyDataRequest)(nil),           // 69: chess.v1.EraseMyDataRequest
+	(*EraseMyDataResponse)(nil),          // 70: chess.v1.EraseMyDataResponse
+	(*JoinGameRequest)(nil),              // 71: chess.v1.JoinGameRequest
+	(*JoinGameResponse)(nil),             // 72: chess.v1.JoinGameResponse
+	(*GetGameRequest)(nil),               // 73: chess.v1.GetGameRequest
+	(*GetGameResponse)(nil),              // 74: chess.v1.GetGameResponse
+	(*ReadyRequest)(nil),                 // 75: chess.v1.ReadyRequest
+	(*ReadyResponse)(nil),                // 76: chess.v1.ReadyResponse
+	(*MakeMoveResponse)(nil),             // 77: chess.v1.MakeMoveResponse
+	(*ResignRequest)(nil),                // 78: chess.v1.ResignRequest
+	(*ResignResponse)(nil),               // 79: chess.v1.ResignResponse
+	(*AbortRequest)(nil),                 // 80: chess.v1.AbortRequest
+	(*AbortResponse)(nil),                // 81: chess.v1.AbortResponse
+	(*OfferDrawRequest)(nil),             // 82: chess.v1.OfferDrawRequest
+	(*OfferTakebackRequest)(nil),         // 83: chess.v1.OfferTakebackRequest
+	(*OfferTakebackResponse)(nil),        // 84: chess.v1.OfferTakebackResponse
+	(*RespondTakebackRequest)(nil),       // 85: chess.v1.RespondTakebackRequest
+	(*RespondTakebackResponse)(nil),      // 86: chess.v1.RespondTakebackResponse
+	(*OfferDrawResponse)(nil),            // 87: chess.v1.OfferDrawResponse
+	(*RespondDrawResponse)(nil),          // 88: chess.v1.RespondDrawResponse
+	(*ClaimTimeoutRequest)(nil),          // 89: chess.v1.ClaimTimeoutRequest
+	(*ClaimTimeoutResponse)(nil),         // 90: chess.v1.ClaimTimeoutResponse
+	(*JoinQueueResponse)(nil),            // 91: chess.v1.JoinQueueResponse
+	(*PollQueueResponse)(nil),            // 92: chess.v1.PollQueueResponse
+	(*LeaveQueueRequest)(nil),            // 93: chess.v1.LeaveQueueRequest
+	(*LeaveQueueResponse)(nil),           // 94: chess.v1.LeaveQueueResponse
+	(*GetLearnProgressResponse)(nil),     // 95: chess.v1.GetLearnProgressResponse
+	(*CompleteLessonResponse)(nil),       // 96: chess.v1.CompleteLessonResponse
+	(*RespondDrawRequest)(nil),           // 97: chess.v1.RespondDrawRequest
+	(*PollQueueRequest)(nil),             // 98: chess.v1.PollQueueRequest
+	(*GetLearnProgressRequest)(nil),      // 99: chess.v1.GetLearnProgressRequest
+	nil,                                  // 100: chess.v1.Badge.NamesEntry
 }
 var file_chess_v1_chess_proto_depIdxs = []int32{
-	3,  // 0: chess.v1.Game.white:type_name -> chess.v1.Seat
-	3,  // 1: chess.v1.Game.black:type_name -> chess.v1.Seat
-	0,  // 2: chess.v1.Game.time_control:type_name -> chess.v1.TimeControl
-	1,  // 3: chess.v1.Game.clock:type_name -> chess.v1.Clock
-	2,  // 4: chess.v1.Game.outcome:type_name -> chess.v1.Outcome
-	0,  // 5: chess.v1.CreateGameRequest.time_control:type_name -> chess.v1.TimeControl
-	4,  // 6: chess.v1.CreateGameResponse.game:type_name -> chess.v1.Game
-	4,  // 7: chess.v1.ListMyGamesResponse.games:type_name -> chess.v1.Game
-	8,  // 8: chess.v1.ListMyGamesResponse.summary:type_name -> chess.v1.GamesSummary
-	4,  // 9: chess.v1.ClaimDrawResponse.game:type_name -> chess.v1.Game
-	4,  // 10: chess.v1.WatchGameResponse.game:type_name -> chess.v1.Game
-	0,  // 11: chess.v1.JoinQueueRequest.time_control:type_name -> chess.v1.TimeControl
-	17, // 12: chess.v1.NextPuzzleResponse.puzzle:type_name -> chess.v1.Puzzle
-	20, // 13: chess.v1.NextPuzzleResponse.rush:type_name -> chess.v1.RushRun
-	20, // 14: chess.v1.StartRushResponse.run:type_name -> chess.v1.RushRun
-	20, // 15: chess.v1.EndRushResponse.run:type_name -> chess.v1.RushRun
-	20, // 16: chess.v1.GetRushStatsResponse.latest:type_name -> chess.v1.RushRun
-	20, // 17: chess.v1.SubmitPuzzleResponse.rush:type_name -> chess.v1.RushRun
-	30, // 18: chess.v1.ListPuzzleThemesResponse.themes:type_name -> chess.v1.PuzzleTheme
-	17, // 19: chess.v1.GetDailyResponse.puzzle:type_name -> chess.v1.Puzzle
-	36, // 20: chess.v1.LearnProgress.lessons:type_name -> chess.v1.LessonResult
-	40, // 21: chess.v1.GetRatingsResponse.ratings:type_name -> chess.v1.Rating
-	84, // 22: chess.v1.Badge.names:type_name -> chess.v1.Badge.NamesEntry
-	43, // 23: chess.v1.GetStatsResponse.overall:type_name -> chess.v1.ResultCount
-	43, // 24: chess.v1.GetStatsResponse.by_color:type_name -> chess.v1.ResultCount
-	43, // 25: chess.v1.GetStatsResponse.by_category:type_name -> chess.v1.ResultCount
-	44, // 26: chess.v1.GetStatsResponse.rating_history:type_name -> chess.v1.RatingPoint
-	45, // 27: chess.v1.GetStatsResponse.themes:type_name -> chess.v1.ThemeStat
-	46, // 28: chess.v1.GetStatsResponse.activity:type_name -> chess.v1.ActivityDay
-	47, // 29: chess.v1.GetStatsResponse.badges:type_name -> chess.v1.Badge
-	48, // 30: chess.v1.GetStatsResponse.phases:type_name -> chess.v1.PhaseStat
-	49, // 31: chess.v1.GetStatsResponse.openings:type_name -> chess.v1.OpeningStat
-	4,  // 32: chess.v1.JoinGameResponse.game:type_name -> chess.v1.Game
-	4,  // 33: chess.v1.GetGameResponse.game:type_name -> chess.v1.Game
-	4,  // 34: chess.v1.ReadyResponse.game:type_name -> chess.v1.Game
-	4,  // 35: chess.v1.MakeMoveResponse.game:type_name -> chess.v1.Game
-	4,  // 36: chess.v1.ResignResponse.game:type_name -> chess.v1.Game
-	4,  // 37: chess.v1.AbortResponse.game:type_name -> chess.v1.Game
-	4,  // 38: chess.v1.OfferTakebackResponse.game:type_name -> chess.v1.Game
-	4,  // 39: chess.v1.RespondTakebackResponse.game:type_name -> chess.v1.Game
-	4,  // 40: chess.v1.OfferDrawResponse.game:type_name -> chess.v1.Game
-	4,  // 41: chess.v1.RespondDrawResponse.game:type_name -> chess.v1.Game
-	4,  // 42: chess.v1.ClaimTimeoutResponse.game:type_name -> chess.v1.Game
-	16, // 43: chess.v1.JoinQueueResponse.status:type_name -> chess.v1.QueueStatus
-	16, // 44: chess.v1.PollQueueResponse.status:type_name -> chess.v1.QueueStatus
-	16, // 45: chess.v1.LeaveQueueResponse.status:type_name -> chess.v1.QueueStatus
-	37, // 46: chess.v1.GetLearnProgressResponse.progress:type_name -> chess.v1.LearnProgress
-	37, // 47: chess.v1.CompleteLessonResponse.progress:type_name -> chess.v1.LearnProgress
-	5,  // 48: chess.v1.GameService.CreateGame:input_type -> chess.v1.CreateGameRequest
-	55, // 49: chess.v1.GameService.JoinGame:input_type -> chess.v1.JoinGameRequest
-	57, // 50: chess.v1.GameService.GetGame:input_type -> chess.v1.GetGameRequest
-	7,  // 51: chess.v1.GameService.ListMyGames:input_type -> chess.v1.ListMyGamesRequest
-	59, // 52: chess.v1.GameService.Ready:input_type -> chess.v1.ReadyRequest
-	10, // 53: chess.v1.GameService.MakeMove:input_type -> chess.v1.MakeMoveRequest
-	62, // 54: chess.v1.GameService.Resign:input_type -> chess.v1.ResignRequest
-	64, // 55: chess.v1.GameService.Abort:input_type -> chess.v1.AbortRequest
-	66, // 56: chess.v1.GameService.OfferDraw:input_type -> chess.v1.OfferDrawRequest
-	81, // 57: chess.v1.GameService.RespondDraw:input_type -> chess.v1.RespondDrawRequest
-	67, // 58: chess.v1.GameService.OfferTakeback:input_type -> chess.v1.OfferTakebackRequest
-	69, // 59: chess.v1.GameService.RespondTakeback:input_type -> chess.v1.RespondTakebackRequest
-	11, // 60: chess.v1.GameService.ClaimDraw:input_type -> chess.v1.ClaimDrawRequest
-	73, // 61: chess.v1.GameService.ClaimTimeout:input_type -> chess.v1.ClaimTimeoutRequest
-	13, // 62: chess.v1.GameService.WatchGame:input_type -> chess.v1.WatchGameRequest
-	15, // 63: chess.v1.GameService.JoinQueue:input_type -> chess.v1.JoinQueueRequest
-	82, // 64: chess.v1.GameService.PollQueue:input_type -> chess.v1.PollQueueRequest
-	77, // 65: chess.v1.GameService.LeaveQueue:input_type -> chess.v1.LeaveQueueRequest
-	18, // 66: chess.v1.PuzzleService.NextPuzzle:input_type -> chess.v1.NextPuzzleRequest
-	27, // 67: chess.v1.PuzzleService.SubmitPuzzle:input_type -> chess.v1.SubmitPuzzleRequest
-	29, // 68: chess.v1.PuzzleService.ListPuzzleThemes:input_type -> chess.v1.ListPuzzleThemesRequest
-	32, // 69: chess.v1.PuzzleService.GetDailyStatus:input_type -> chess.v1.GetDailyStatusRequest
-	34, // 70: chess.v1.PuzzleService.GetDaily:input_type -> chess.v1.GetDailyRequest
-	21, // 71: chess.v1.PuzzleService.StartRush:input_type -> chess.v1.StartRushRequest
-	23, // 72: chess.v1.PuzzleService.EndRush:input_type -> chess.v1.EndRushRequest
-	25, // 73: chess.v1.PuzzleService.GetRushStats:input_type -> chess.v1.GetRushStatsRequest
-	83, // 74: chess.v1.ProgressService.GetLearnProgress:input_type -> chess.v1.GetLearnProgressRequest
-	38, // 75: chess.v1.ProgressService.CompleteLesson:input_type -> chess.v1.CompleteLessonRequest
-	39, // 76: chess.v1.ProgressService.GetRatings:input_type -> chess.v1.GetRatingsRequest
-	42, // 77: chess.v1.ProgressService.GetStats:input_type -> chess.v1.GetStatsRequest
-	51, // 78: chess.v1.ProgressService.ExportMyData:input_type -> chess.v1.ExportMyDataRequest
-	53, // 79: chess.v1.ProgressService.EraseMyData:input_type -> chess.v1.EraseMyDataRequest
-	6,  // 80: chess.v1.GameService.CreateGame:output_type -> chess.v1.CreateGameResponse
-	56, // 81: chess.v1.GameService.JoinGame:output_type -> chess.v1.JoinGameResponse
-	58, // 82: chess.v1.GameService.GetGame:output_type -> chess.v1.GetGameResponse
-	9,  // 83: chess.v1.GameService.ListMyGames:output_type -> chess.v1.ListMyGamesResponse
-	60, // 84: chess.v1.GameService.Ready:output_type -> chess.v1.ReadyResponse
-	61, // 85: chess.v1.GameService.MakeMove:output_type -> chess.v1.MakeMoveResponse
-	63, // 86: chess.v1.GameService.Resign:output_type -> chess.v1.ResignResponse
-	65, // 87: chess.v1.GameService.Abort:output_type -> chess.v1.AbortResponse
-	71, // 88: chess.v1.GameService.OfferDraw:output_type -> chess.v1.OfferDrawResponse
-	72, // 89: chess.v1.GameService.RespondDraw:output_type -> chess.v1.RespondDrawResponse
-	68, // 90: chess.v1.GameService.OfferTakeback:output_type -> chess.v1.OfferTakebackResponse
-	70, // 91: chess.v1.GameService.RespondTakeback:output_type -> chess.v1.RespondTakebackResponse
-	12, // 92: chess.v1.GameService.ClaimDraw:output_type -> chess.v1.ClaimDrawResponse
-	74, // 93: chess.v1.GameService.ClaimTimeout:output_type -> chess.v1.ClaimTimeoutResponse
-	14, // 94: chess.v1.GameService.WatchGame:output_type -> chess.v1.WatchGameResponse
-	75, // 95: chess.v1.GameService.JoinQueue:output_type -> chess.v1.JoinQueueResponse
-	76, // 96: chess.v1.GameService.PollQueue:output_type -> chess.v1.PollQueueResponse
-	78, // 97: chess.v1.GameService.LeaveQueue:output_type -> chess.v1.LeaveQueueResponse
-	19, // 98: chess.v1.PuzzleService.NextPuzzle:output_type -> chess.v1.NextPuzzleResponse
-	28, // 99: chess.v1.PuzzleService.SubmitPuzzle:output_type -> chess.v1.SubmitPuzzleResponse
-	31, // 100: chess.v1.PuzzleService.ListPuzzleThemes:output_type -> chess.v1.ListPuzzleThemesResponse
-	33, // 101: chess.v1.PuzzleService.GetDailyStatus:output_type -> chess.v1.GetDailyStatusResponse
-	35, // 102: chess.v1.PuzzleService.GetDaily:output_type -> chess.v1.GetDailyResponse
-	22, // 103: chess.v1.PuzzleService.StartRush:output_type -> chess.v1.StartRushResponse
-	24, // 104: chess.v1.PuzzleService.EndRush:output_type -> chess.v1.EndRushResponse
-	26, // 105: chess.v1.PuzzleService.GetRushStats:output_type -> chess.v1.GetRushStatsResponse
-	79, // 106: chess.v1.ProgressService.GetLearnProgress:output_type -> chess.v1.GetLearnProgressResponse
-	80, // 107: chess.v1.ProgressService.CompleteLesson:output_type -> chess.v1.CompleteLessonResponse
-	41, // 108: chess.v1.ProgressService.GetRatings:output_type -> chess.v1.GetRatingsResponse
-	50, // 109: chess.v1.ProgressService.GetStats:output_type -> chess.v1.GetStatsResponse
-	52, // 110: chess.v1.ProgressService.ExportMyData:output_type -> chess.v1.ExportMyDataResponse
-	54, // 111: chess.v1.ProgressService.EraseMyData:output_type -> chess.v1.EraseMyDataResponse
-	80, // [80:112] is the sub-list for method output_type
-	48, // [48:80] is the sub-list for method input_type
-	48, // [48:48] is the sub-list for extension type_name
-	48, // [48:48] is the sub-list for extension extendee
-	0,  // [0:48] is the sub-list for field type_name
+	3,   // 0: chess.v1.Game.white:type_name -> chess.v1.Seat
+	3,   // 1: chess.v1.Game.black:type_name -> chess.v1.Seat
+	0,   // 2: chess.v1.Game.time_control:type_name -> chess.v1.TimeControl
+	1,   // 3: chess.v1.Game.clock:type_name -> chess.v1.Clock
+	2,   // 4: chess.v1.Game.outcome:type_name -> chess.v1.Outcome
+	0,   // 5: chess.v1.CreateGameRequest.time_control:type_name -> chess.v1.TimeControl
+	4,   // 6: chess.v1.CreateGameResponse.game:type_name -> chess.v1.Game
+	4,   // 7: chess.v1.ListMyGamesResponse.games:type_name -> chess.v1.Game
+	8,   // 8: chess.v1.ListMyGamesResponse.summary:type_name -> chess.v1.GamesSummary
+	4,   // 9: chess.v1.ClaimDrawResponse.game:type_name -> chess.v1.Game
+	4,   // 10: chess.v1.WatchGameResponse.game:type_name -> chess.v1.Game
+	0,   // 11: chess.v1.JoinQueueRequest.time_control:type_name -> chess.v1.TimeControl
+	17,  // 12: chess.v1.NextPuzzleResponse.puzzle:type_name -> chess.v1.Puzzle
+	20,  // 13: chess.v1.NextPuzzleResponse.rush:type_name -> chess.v1.RushRun
+	20,  // 14: chess.v1.StartRushResponse.run:type_name -> chess.v1.RushRun
+	20,  // 15: chess.v1.EndRushResponse.run:type_name -> chess.v1.RushRun
+	20,  // 16: chess.v1.GetRushStatsResponse.latest:type_name -> chess.v1.RushRun
+	20,  // 17: chess.v1.SubmitPuzzleResponse.rush:type_name -> chess.v1.RushRun
+	30,  // 18: chess.v1.ListPuzzleThemesResponse.themes:type_name -> chess.v1.PuzzleTheme
+	33,  // 19: chess.v1.WorksheetVersion.items:type_name -> chess.v1.WorksheetItem
+	34,  // 20: chess.v1.ListWorksheetPuzzlesResponse.versions:type_name -> chess.v1.WorksheetVersion
+	40,  // 21: chess.v1.SavedWorksheet.versions:type_name -> chess.v1.WorksheetIds
+	40,  // 22: chess.v1.SaveWorksheetRequest.versions:type_name -> chess.v1.WorksheetIds
+	41,  // 23: chess.v1.SaveWorksheetResponse.worksheet:type_name -> chess.v1.SavedWorksheet
+	41,  // 24: chess.v1.ListWorksheetsResponse.worksheets:type_name -> chess.v1.SavedWorksheet
+	17,  // 25: chess.v1.GetDailyResponse.puzzle:type_name -> chess.v1.Puzzle
+	52,  // 26: chess.v1.LearnProgress.lessons:type_name -> chess.v1.LessonResult
+	56,  // 27: chess.v1.GetRatingsResponse.ratings:type_name -> chess.v1.Rating
+	100, // 28: chess.v1.Badge.names:type_name -> chess.v1.Badge.NamesEntry
+	59,  // 29: chess.v1.GetStatsResponse.overall:type_name -> chess.v1.ResultCount
+	59,  // 30: chess.v1.GetStatsResponse.by_color:type_name -> chess.v1.ResultCount
+	59,  // 31: chess.v1.GetStatsResponse.by_category:type_name -> chess.v1.ResultCount
+	60,  // 32: chess.v1.GetStatsResponse.rating_history:type_name -> chess.v1.RatingPoint
+	61,  // 33: chess.v1.GetStatsResponse.themes:type_name -> chess.v1.ThemeStat
+	62,  // 34: chess.v1.GetStatsResponse.activity:type_name -> chess.v1.ActivityDay
+	63,  // 35: chess.v1.GetStatsResponse.badges:type_name -> chess.v1.Badge
+	64,  // 36: chess.v1.GetStatsResponse.phases:type_name -> chess.v1.PhaseStat
+	65,  // 37: chess.v1.GetStatsResponse.openings:type_name -> chess.v1.OpeningStat
+	4,   // 38: chess.v1.JoinGameResponse.game:type_name -> chess.v1.Game
+	4,   // 39: chess.v1.GetGameResponse.game:type_name -> chess.v1.Game
+	4,   // 40: chess.v1.ReadyResponse.game:type_name -> chess.v1.Game
+	4,   // 41: chess.v1.MakeMoveResponse.game:type_name -> chess.v1.Game
+	4,   // 42: chess.v1.ResignResponse.game:type_name -> chess.v1.Game
+	4,   // 43: chess.v1.AbortResponse.game:type_name -> chess.v1.Game
+	4,   // 44: chess.v1.OfferTakebackResponse.game:type_name -> chess.v1.Game
+	4,   // 45: chess.v1.RespondTakebackResponse.game:type_name -> chess.v1.Game
+	4,   // 46: chess.v1.OfferDrawResponse.game:type_name -> chess.v1.Game
+	4,   // 47: chess.v1.RespondDrawResponse.game:type_name -> chess.v1.Game
+	4,   // 48: chess.v1.ClaimTimeoutResponse.game:type_name -> chess.v1.Game
+	16,  // 49: chess.v1.JoinQueueResponse.status:type_name -> chess.v1.QueueStatus
+	16,  // 50: chess.v1.PollQueueResponse.status:type_name -> chess.v1.QueueStatus
+	16,  // 51: chess.v1.LeaveQueueResponse.status:type_name -> chess.v1.QueueStatus
+	53,  // 52: chess.v1.GetLearnProgressResponse.progress:type_name -> chess.v1.LearnProgress
+	53,  // 53: chess.v1.CompleteLessonResponse.progress:type_name -> chess.v1.LearnProgress
+	5,   // 54: chess.v1.GameService.CreateGame:input_type -> chess.v1.CreateGameRequest
+	71,  // 55: chess.v1.GameService.JoinGame:input_type -> chess.v1.JoinGameRequest
+	73,  // 56: chess.v1.GameService.GetGame:input_type -> chess.v1.GetGameRequest
+	7,   // 57: chess.v1.GameService.ListMyGames:input_type -> chess.v1.ListMyGamesRequest
+	75,  // 58: chess.v1.GameService.Ready:input_type -> chess.v1.ReadyRequest
+	10,  // 59: chess.v1.GameService.MakeMove:input_type -> chess.v1.MakeMoveRequest
+	78,  // 60: chess.v1.GameService.Resign:input_type -> chess.v1.ResignRequest
+	80,  // 61: chess.v1.GameService.Abort:input_type -> chess.v1.AbortRequest
+	82,  // 62: chess.v1.GameService.OfferDraw:input_type -> chess.v1.OfferDrawRequest
+	97,  // 63: chess.v1.GameService.RespondDraw:input_type -> chess.v1.RespondDrawRequest
+	83,  // 64: chess.v1.GameService.OfferTakeback:input_type -> chess.v1.OfferTakebackRequest
+	85,  // 65: chess.v1.GameService.RespondTakeback:input_type -> chess.v1.RespondTakebackRequest
+	11,  // 66: chess.v1.GameService.ClaimDraw:input_type -> chess.v1.ClaimDrawRequest
+	89,  // 67: chess.v1.GameService.ClaimTimeout:input_type -> chess.v1.ClaimTimeoutRequest
+	13,  // 68: chess.v1.GameService.WatchGame:input_type -> chess.v1.WatchGameRequest
+	15,  // 69: chess.v1.GameService.JoinQueue:input_type -> chess.v1.JoinQueueRequest
+	98,  // 70: chess.v1.GameService.PollQueue:input_type -> chess.v1.PollQueueRequest
+	93,  // 71: chess.v1.GameService.LeaveQueue:input_type -> chess.v1.LeaveQueueRequest
+	18,  // 72: chess.v1.PuzzleService.NextPuzzle:input_type -> chess.v1.NextPuzzleRequest
+	27,  // 73: chess.v1.PuzzleService.SubmitPuzzle:input_type -> chess.v1.SubmitPuzzleRequest
+	29,  // 74: chess.v1.PuzzleService.ListPuzzleThemes:input_type -> chess.v1.ListPuzzleThemesRequest
+	32,  // 75: chess.v1.PuzzleService.ListWorksheetPuzzles:input_type -> chess.v1.ListWorksheetPuzzlesRequest
+	36,  // 76: chess.v1.PuzzleService.RecordWorksheet:input_type -> chess.v1.RecordWorksheetRequest
+	42,  // 77: chess.v1.PuzzleService.SaveWorksheet:input_type -> chess.v1.SaveWorksheetRequest
+	38,  // 78: chess.v1.PuzzleService.ShortenWorksheet:input_type -> chess.v1.ShortenWorksheetRequest
+	44,  // 79: chess.v1.PuzzleService.ListWorksheets:input_type -> chess.v1.ListWorksheetsRequest
+	46,  // 80: chess.v1.PuzzleService.DeleteWorksheet:input_type -> chess.v1.DeleteWorksheetRequest
+	48,  // 81: chess.v1.PuzzleService.GetDailyStatus:input_type -> chess.v1.GetDailyStatusRequest
+	50,  // 82: chess.v1.PuzzleService.GetDaily:input_type -> chess.v1.GetDailyRequest
+	21,  // 83: chess.v1.PuzzleService.StartRush:input_type -> chess.v1.StartRushRequest
+	23,  // 84: chess.v1.PuzzleService.EndRush:input_type -> chess.v1.EndRushRequest
+	25,  // 85: chess.v1.PuzzleService.GetRushStats:input_type -> chess.v1.GetRushStatsRequest
+	99,  // 86: chess.v1.ProgressService.GetLearnProgress:input_type -> chess.v1.GetLearnProgressRequest
+	54,  // 87: chess.v1.ProgressService.CompleteLesson:input_type -> chess.v1.CompleteLessonRequest
+	55,  // 88: chess.v1.ProgressService.GetRatings:input_type -> chess.v1.GetRatingsRequest
+	58,  // 89: chess.v1.ProgressService.GetStats:input_type -> chess.v1.GetStatsRequest
+	67,  // 90: chess.v1.ProgressService.ExportMyData:input_type -> chess.v1.ExportMyDataRequest
+	69,  // 91: chess.v1.ProgressService.EraseMyData:input_type -> chess.v1.EraseMyDataRequest
+	6,   // 92: chess.v1.GameService.CreateGame:output_type -> chess.v1.CreateGameResponse
+	72,  // 93: chess.v1.GameService.JoinGame:output_type -> chess.v1.JoinGameResponse
+	74,  // 94: chess.v1.GameService.GetGame:output_type -> chess.v1.GetGameResponse
+	9,   // 95: chess.v1.GameService.ListMyGames:output_type -> chess.v1.ListMyGamesResponse
+	76,  // 96: chess.v1.GameService.Ready:output_type -> chess.v1.ReadyResponse
+	77,  // 97: chess.v1.GameService.MakeMove:output_type -> chess.v1.MakeMoveResponse
+	79,  // 98: chess.v1.GameService.Resign:output_type -> chess.v1.ResignResponse
+	81,  // 99: chess.v1.GameService.Abort:output_type -> chess.v1.AbortResponse
+	87,  // 100: chess.v1.GameService.OfferDraw:output_type -> chess.v1.OfferDrawResponse
+	88,  // 101: chess.v1.GameService.RespondDraw:output_type -> chess.v1.RespondDrawResponse
+	84,  // 102: chess.v1.GameService.OfferTakeback:output_type -> chess.v1.OfferTakebackResponse
+	86,  // 103: chess.v1.GameService.RespondTakeback:output_type -> chess.v1.RespondTakebackResponse
+	12,  // 104: chess.v1.GameService.ClaimDraw:output_type -> chess.v1.ClaimDrawResponse
+	90,  // 105: chess.v1.GameService.ClaimTimeout:output_type -> chess.v1.ClaimTimeoutResponse
+	14,  // 106: chess.v1.GameService.WatchGame:output_type -> chess.v1.WatchGameResponse
+	91,  // 107: chess.v1.GameService.JoinQueue:output_type -> chess.v1.JoinQueueResponse
+	92,  // 108: chess.v1.GameService.PollQueue:output_type -> chess.v1.PollQueueResponse
+	94,  // 109: chess.v1.GameService.LeaveQueue:output_type -> chess.v1.LeaveQueueResponse
+	19,  // 110: chess.v1.PuzzleService.NextPuzzle:output_type -> chess.v1.NextPuzzleResponse
+	28,  // 111: chess.v1.PuzzleService.SubmitPuzzle:output_type -> chess.v1.SubmitPuzzleResponse
+	31,  // 112: chess.v1.PuzzleService.ListPuzzleThemes:output_type -> chess.v1.ListPuzzleThemesResponse
+	35,  // 113: chess.v1.PuzzleService.ListWorksheetPuzzles:output_type -> chess.v1.ListWorksheetPuzzlesResponse
+	37,  // 114: chess.v1.PuzzleService.RecordWorksheet:output_type -> chess.v1.RecordWorksheetResponse
+	43,  // 115: chess.v1.PuzzleService.SaveWorksheet:output_type -> chess.v1.SaveWorksheetResponse
+	39,  // 116: chess.v1.PuzzleService.ShortenWorksheet:output_type -> chess.v1.ShortenWorksheetResponse
+	45,  // 117: chess.v1.PuzzleService.ListWorksheets:output_type -> chess.v1.ListWorksheetsResponse
+	47,  // 118: chess.v1.PuzzleService.DeleteWorksheet:output_type -> chess.v1.DeleteWorksheetResponse
+	49,  // 119: chess.v1.PuzzleService.GetDailyStatus:output_type -> chess.v1.GetDailyStatusResponse
+	51,  // 120: chess.v1.PuzzleService.GetDaily:output_type -> chess.v1.GetDailyResponse
+	22,  // 121: chess.v1.PuzzleService.StartRush:output_type -> chess.v1.StartRushResponse
+	24,  // 122: chess.v1.PuzzleService.EndRush:output_type -> chess.v1.EndRushResponse
+	26,  // 123: chess.v1.PuzzleService.GetRushStats:output_type -> chess.v1.GetRushStatsResponse
+	95,  // 124: chess.v1.ProgressService.GetLearnProgress:output_type -> chess.v1.GetLearnProgressResponse
+	96,  // 125: chess.v1.ProgressService.CompleteLesson:output_type -> chess.v1.CompleteLessonResponse
+	57,  // 126: chess.v1.ProgressService.GetRatings:output_type -> chess.v1.GetRatingsResponse
+	66,  // 127: chess.v1.ProgressService.GetStats:output_type -> chess.v1.GetStatsResponse
+	68,  // 128: chess.v1.ProgressService.ExportMyData:output_type -> chess.v1.ExportMyDataResponse
+	70,  // 129: chess.v1.ProgressService.EraseMyData:output_type -> chess.v1.EraseMyDataResponse
+	92,  // [92:130] is the sub-list for method output_type
+	54,  // [54:92] is the sub-list for method input_type
+	54,  // [54:54] is the sub-list for extension type_name
+	54,  // [54:54] is the sub-list for extension extendee
+	0,   // [0:54] is the sub-list for field type_name
 }
 
 func init() { file_chess_v1_chess_proto_init() }
@@ -5580,7 +6638,7 @@ func file_chess_v1_chess_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_chess_v1_chess_proto_rawDesc), len(file_chess_v1_chess_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   85,
+			NumMessages:   101,
 			NumExtensions: 0,
 			NumServices:   3,
 		},

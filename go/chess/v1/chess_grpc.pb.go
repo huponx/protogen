@@ -809,14 +809,20 @@ var GameService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	PuzzleService_NextPuzzle_FullMethodName       = "/chess.v1.PuzzleService/NextPuzzle"
-	PuzzleService_SubmitPuzzle_FullMethodName     = "/chess.v1.PuzzleService/SubmitPuzzle"
-	PuzzleService_ListPuzzleThemes_FullMethodName = "/chess.v1.PuzzleService/ListPuzzleThemes"
-	PuzzleService_GetDailyStatus_FullMethodName   = "/chess.v1.PuzzleService/GetDailyStatus"
-	PuzzleService_GetDaily_FullMethodName         = "/chess.v1.PuzzleService/GetDaily"
-	PuzzleService_StartRush_FullMethodName        = "/chess.v1.PuzzleService/StartRush"
-	PuzzleService_EndRush_FullMethodName          = "/chess.v1.PuzzleService/EndRush"
-	PuzzleService_GetRushStats_FullMethodName     = "/chess.v1.PuzzleService/GetRushStats"
+	PuzzleService_NextPuzzle_FullMethodName           = "/chess.v1.PuzzleService/NextPuzzle"
+	PuzzleService_SubmitPuzzle_FullMethodName         = "/chess.v1.PuzzleService/SubmitPuzzle"
+	PuzzleService_ListPuzzleThemes_FullMethodName     = "/chess.v1.PuzzleService/ListPuzzleThemes"
+	PuzzleService_ListWorksheetPuzzles_FullMethodName = "/chess.v1.PuzzleService/ListWorksheetPuzzles"
+	PuzzleService_RecordWorksheet_FullMethodName      = "/chess.v1.PuzzleService/RecordWorksheet"
+	PuzzleService_SaveWorksheet_FullMethodName        = "/chess.v1.PuzzleService/SaveWorksheet"
+	PuzzleService_ShortenWorksheet_FullMethodName     = "/chess.v1.PuzzleService/ShortenWorksheet"
+	PuzzleService_ListWorksheets_FullMethodName       = "/chess.v1.PuzzleService/ListWorksheets"
+	PuzzleService_DeleteWorksheet_FullMethodName      = "/chess.v1.PuzzleService/DeleteWorksheet"
+	PuzzleService_GetDailyStatus_FullMethodName       = "/chess.v1.PuzzleService/GetDailyStatus"
+	PuzzleService_GetDaily_FullMethodName             = "/chess.v1.PuzzleService/GetDaily"
+	PuzzleService_StartRush_FullMethodName            = "/chess.v1.PuzzleService/StartRush"
+	PuzzleService_EndRush_FullMethodName              = "/chess.v1.PuzzleService/EndRush"
+	PuzzleService_GetRushStats_FullMethodName         = "/chess.v1.PuzzleService/GetRushStats"
 )
 
 // PuzzleServiceClient is the client API for PuzzleService service.
@@ -831,6 +837,18 @@ type PuzzleServiceClient interface {
 	SubmitPuzzle(ctx context.Context, in *SubmitPuzzleRequest, opts ...grpc.CallOption) (*SubmitPuzzleResponse, error)
 	// ListPuzzleThemes lists the themes of the puzzle set with their sizes (themed training, mate in N).
 	ListPuzzleThemes(ctx context.Context, in *ListPuzzleThemesRequest, opts ...grpc.CallOption) (*ListPuzzleThemesResponse, error)
+	// ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+	// opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+	ListWorksheetPuzzles(ctx context.Context, in *ListWorksheetPuzzlesRequest, opts ...grpc.CallOption) (*ListWorksheetPuzzlesResponse, error)
+	// RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+	RecordWorksheet(ctx context.Context, in *RecordWorksheetRequest, opts ...grpc.CallOption) (*RecordWorksheetResponse, error)
+	// SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+	SaveWorksheet(ctx context.Context, in *SaveWorksheetRequest, opts ...grpc.CallOption) (*SaveWorksheetResponse, error)
+	// ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+	// small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+	ShortenWorksheet(ctx context.Context, in *ShortenWorksheetRequest, opts ...grpc.CallOption) (*ShortenWorksheetResponse, error)
+	ListWorksheets(ctx context.Context, in *ListWorksheetsRequest, opts ...grpc.CallOption) (*ListWorksheetsResponse, error)
+	DeleteWorksheet(ctx context.Context, in *DeleteWorksheetRequest, opts ...grpc.CallOption) (*DeleteWorksheetResponse, error)
 	// GetDailyStatus is the portal widget: today's solved flag and the streak, without the puzzle and without opening an attempt.
 	GetDailyStatus(ctx context.Context, in *GetDailyStatusRequest, opts ...grpc.CallOption) (*GetDailyStatusResponse, error)
 	// GetDaily returns the puzzle of a UTC date (today by default) and the streak of the user.
@@ -875,6 +893,66 @@ func (c *puzzleServiceClient) ListPuzzleThemes(ctx context.Context, in *ListPuzz
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListPuzzleThemesResponse)
 	err := c.cc.Invoke(ctx, PuzzleService_ListPuzzleThemes_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *puzzleServiceClient) ListWorksheetPuzzles(ctx context.Context, in *ListWorksheetPuzzlesRequest, opts ...grpc.CallOption) (*ListWorksheetPuzzlesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListWorksheetPuzzlesResponse)
+	err := c.cc.Invoke(ctx, PuzzleService_ListWorksheetPuzzles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *puzzleServiceClient) RecordWorksheet(ctx context.Context, in *RecordWorksheetRequest, opts ...grpc.CallOption) (*RecordWorksheetResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordWorksheetResponse)
+	err := c.cc.Invoke(ctx, PuzzleService_RecordWorksheet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *puzzleServiceClient) SaveWorksheet(ctx context.Context, in *SaveWorksheetRequest, opts ...grpc.CallOption) (*SaveWorksheetResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SaveWorksheetResponse)
+	err := c.cc.Invoke(ctx, PuzzleService_SaveWorksheet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *puzzleServiceClient) ShortenWorksheet(ctx context.Context, in *ShortenWorksheetRequest, opts ...grpc.CallOption) (*ShortenWorksheetResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShortenWorksheetResponse)
+	err := c.cc.Invoke(ctx, PuzzleService_ShortenWorksheet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *puzzleServiceClient) ListWorksheets(ctx context.Context, in *ListWorksheetsRequest, opts ...grpc.CallOption) (*ListWorksheetsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListWorksheetsResponse)
+	err := c.cc.Invoke(ctx, PuzzleService_ListWorksheets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *puzzleServiceClient) DeleteWorksheet(ctx context.Context, in *DeleteWorksheetRequest, opts ...grpc.CallOption) (*DeleteWorksheetResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteWorksheetResponse)
+	err := c.cc.Invoke(ctx, PuzzleService_DeleteWorksheet_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -943,6 +1021,18 @@ type PuzzleServiceServer interface {
 	SubmitPuzzle(context.Context, *SubmitPuzzleRequest) (*SubmitPuzzleResponse, error)
 	// ListPuzzleThemes lists the themes of the puzzle set with their sizes (themed training, mate in N).
 	ListPuzzleThemes(context.Context, *ListPuzzleThemesRequest) (*ListPuzzleThemesResponse, error)
+	// ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+	// opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+	ListWorksheetPuzzles(context.Context, *ListWorksheetPuzzlesRequest) (*ListWorksheetPuzzlesResponse, error)
+	// RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+	RecordWorksheet(context.Context, *RecordWorksheetRequest) (*RecordWorksheetResponse, error)
+	// SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+	SaveWorksheet(context.Context, *SaveWorksheetRequest) (*SaveWorksheetResponse, error)
+	// ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+	// small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+	ShortenWorksheet(context.Context, *ShortenWorksheetRequest) (*ShortenWorksheetResponse, error)
+	ListWorksheets(context.Context, *ListWorksheetsRequest) (*ListWorksheetsResponse, error)
+	DeleteWorksheet(context.Context, *DeleteWorksheetRequest) (*DeleteWorksheetResponse, error)
 	// GetDailyStatus is the portal widget: today's solved flag and the streak, without the puzzle and without opening an attempt.
 	GetDailyStatus(context.Context, *GetDailyStatusRequest) (*GetDailyStatusResponse, error)
 	// GetDaily returns the puzzle of a UTC date (today by default) and the streak of the user.
@@ -971,6 +1061,24 @@ func (UnimplementedPuzzleServiceServer) SubmitPuzzle(context.Context, *SubmitPuz
 }
 func (UnimplementedPuzzleServiceServer) ListPuzzleThemes(context.Context, *ListPuzzleThemesRequest) (*ListPuzzleThemesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListPuzzleThemes not implemented")
+}
+func (UnimplementedPuzzleServiceServer) ListWorksheetPuzzles(context.Context, *ListWorksheetPuzzlesRequest) (*ListWorksheetPuzzlesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListWorksheetPuzzles not implemented")
+}
+func (UnimplementedPuzzleServiceServer) RecordWorksheet(context.Context, *RecordWorksheetRequest) (*RecordWorksheetResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RecordWorksheet not implemented")
+}
+func (UnimplementedPuzzleServiceServer) SaveWorksheet(context.Context, *SaveWorksheetRequest) (*SaveWorksheetResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SaveWorksheet not implemented")
+}
+func (UnimplementedPuzzleServiceServer) ShortenWorksheet(context.Context, *ShortenWorksheetRequest) (*ShortenWorksheetResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ShortenWorksheet not implemented")
+}
+func (UnimplementedPuzzleServiceServer) ListWorksheets(context.Context, *ListWorksheetsRequest) (*ListWorksheetsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListWorksheets not implemented")
+}
+func (UnimplementedPuzzleServiceServer) DeleteWorksheet(context.Context, *DeleteWorksheetRequest) (*DeleteWorksheetResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteWorksheet not implemented")
 }
 func (UnimplementedPuzzleServiceServer) GetDailyStatus(context.Context, *GetDailyStatusRequest) (*GetDailyStatusResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetDailyStatus not implemented")
@@ -1058,6 +1166,114 @@ func _PuzzleService_ListPuzzleThemes_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(PuzzleServiceServer).ListPuzzleThemes(ctx, req.(*ListPuzzleThemesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PuzzleService_ListWorksheetPuzzles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWorksheetPuzzlesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PuzzleServiceServer).ListWorksheetPuzzles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PuzzleService_ListWorksheetPuzzles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PuzzleServiceServer).ListWorksheetPuzzles(ctx, req.(*ListWorksheetPuzzlesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PuzzleService_RecordWorksheet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordWorksheetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PuzzleServiceServer).RecordWorksheet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PuzzleService_RecordWorksheet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PuzzleServiceServer).RecordWorksheet(ctx, req.(*RecordWorksheetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PuzzleService_SaveWorksheet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveWorksheetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PuzzleServiceServer).SaveWorksheet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PuzzleService_SaveWorksheet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PuzzleServiceServer).SaveWorksheet(ctx, req.(*SaveWorksheetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PuzzleService_ShortenWorksheet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ShortenWorksheetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PuzzleServiceServer).ShortenWorksheet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PuzzleService_ShortenWorksheet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PuzzleServiceServer).ShortenWorksheet(ctx, req.(*ShortenWorksheetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PuzzleService_ListWorksheets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWorksheetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PuzzleServiceServer).ListWorksheets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PuzzleService_ListWorksheets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PuzzleServiceServer).ListWorksheets(ctx, req.(*ListWorksheetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PuzzleService_DeleteWorksheet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteWorksheetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PuzzleServiceServer).DeleteWorksheet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PuzzleService_DeleteWorksheet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PuzzleServiceServer).DeleteWorksheet(ctx, req.(*DeleteWorksheetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1170,6 +1386,30 @@ var PuzzleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListPuzzleThemes",
 			Handler:    _PuzzleService_ListPuzzleThemes_Handler,
+		},
+		{
+			MethodName: "ListWorksheetPuzzles",
+			Handler:    _PuzzleService_ListWorksheetPuzzles_Handler,
+		},
+		{
+			MethodName: "RecordWorksheet",
+			Handler:    _PuzzleService_RecordWorksheet_Handler,
+		},
+		{
+			MethodName: "SaveWorksheet",
+			Handler:    _PuzzleService_SaveWorksheet_Handler,
+		},
+		{
+			MethodName: "ShortenWorksheet",
+			Handler:    _PuzzleService_ShortenWorksheet_Handler,
+		},
+		{
+			MethodName: "ListWorksheets",
+			Handler:    _PuzzleService_ListWorksheets_Handler,
+		},
+		{
+			MethodName: "DeleteWorksheet",
+			Handler:    _PuzzleService_DeleteWorksheet_Handler,
 		},
 		{
 			MethodName: "GetDailyStatus",

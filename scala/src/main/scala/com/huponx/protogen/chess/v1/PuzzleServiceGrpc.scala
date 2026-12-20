@@ -37,6 +37,66 @@ object PuzzleServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(2)))
       .build()
   
+  val METHOD_LIST_WORKSHEET_PUZZLES: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest, com.huponx.protogen.chess.v1.ListWorksheetPuzzlesResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleService", "ListWorksheetPuzzles"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ListWorksheetPuzzlesResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(3)))
+      .build()
+  
+  val METHOD_RECORD_WORKSHEET: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.RecordWorksheetRequest, com.huponx.protogen.chess.v1.RecordWorksheetResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleService", "RecordWorksheet"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.RecordWorksheetRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.RecordWorksheetResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(4)))
+      .build()
+  
+  val METHOD_SAVE_WORKSHEET: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.SaveWorksheetRequest, com.huponx.protogen.chess.v1.SaveWorksheetResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleService", "SaveWorksheet"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.SaveWorksheetRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.SaveWorksheetResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(5)))
+      .build()
+  
+  val METHOD_SHORTEN_WORKSHEET: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.ShortenWorksheetRequest, com.huponx.protogen.chess.v1.ShortenWorksheetResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleService", "ShortenWorksheet"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ShortenWorksheetRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ShortenWorksheetResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(6)))
+      .build()
+  
+  val METHOD_LIST_WORKSHEETS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.ListWorksheetsRequest, com.huponx.protogen.chess.v1.ListWorksheetsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleService", "ListWorksheets"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ListWorksheetsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.ListWorksheetsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(7)))
+      .build()
+  
+  val METHOD_DELETE_WORKSHEET: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.DeleteWorksheetRequest, com.huponx.protogen.chess.v1.DeleteWorksheetResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("chess.v1.PuzzleService", "DeleteWorksheet"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.DeleteWorksheetRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.DeleteWorksheetResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(8)))
+      .build()
+  
   val METHOD_GET_DAILY_STATUS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.GetDailyStatusRequest, com.huponx.protogen.chess.v1.GetDailyStatusResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
@@ -44,7 +104,7 @@ object PuzzleServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetDailyStatusRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetDailyStatusResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(3)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(9)))
       .build()
   
   val METHOD_GET_DAILY: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.GetDailyRequest, com.huponx.protogen.chess.v1.GetDailyResponse] =
@@ -54,7 +114,7 @@ object PuzzleServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetDailyRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetDailyResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(4)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(10)))
       .build()
   
   val METHOD_START_RUSH: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.StartRushRequest, com.huponx.protogen.chess.v1.StartRushResponse] =
@@ -64,7 +124,7 @@ object PuzzleServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.StartRushRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.StartRushResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(5)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(11)))
       .build()
   
   val METHOD_END_RUSH: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.EndRushRequest, com.huponx.protogen.chess.v1.EndRushResponse] =
@@ -74,7 +134,7 @@ object PuzzleServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.EndRushRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.EndRushResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(6)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(12)))
       .build()
   
   val METHOD_GET_RUSH_STATS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.chess.v1.GetRushStatsRequest, com.huponx.protogen.chess.v1.GetRushStatsResponse] =
@@ -84,7 +144,7 @@ object PuzzleServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetRushStatsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.chess.v1.GetRushStatsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(7)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.chess.v1.ChessProto.javaDescriptor.getServices().get(1).getMethods().get(13)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
@@ -93,6 +153,12 @@ object PuzzleServiceGrpc {
       .addMethod(METHOD_NEXT_PUZZLE)
       .addMethod(METHOD_SUBMIT_PUZZLE)
       .addMethod(METHOD_LIST_PUZZLE_THEMES)
+      .addMethod(METHOD_LIST_WORKSHEET_PUZZLES)
+      .addMethod(METHOD_RECORD_WORKSHEET)
+      .addMethod(METHOD_SAVE_WORKSHEET)
+      .addMethod(METHOD_SHORTEN_WORKSHEET)
+      .addMethod(METHOD_LIST_WORKSHEETS)
+      .addMethod(METHOD_DELETE_WORKSHEET)
       .addMethod(METHOD_GET_DAILY_STATUS)
       .addMethod(METHOD_GET_DAILY)
       .addMethod(METHOD_START_RUSH)
@@ -113,6 +179,22 @@ object PuzzleServiceGrpc {
     /** ListPuzzleThemes lists the themes of the puzzle set with their sizes (themed training, mate in N).
       */
     def listPuzzleThemes(request: com.huponx.protogen.chess.v1.ListPuzzleThemesRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ListPuzzleThemesResponse]
+    /** ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+      * opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+      */
+    def listWorksheetPuzzles(request: com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ListWorksheetPuzzlesResponse]
+    /** RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+      */
+    def recordWorksheet(request: com.huponx.protogen.chess.v1.RecordWorksheetRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.RecordWorksheetResponse]
+    /** SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+      */
+    def saveWorksheet(request: com.huponx.protogen.chess.v1.SaveWorksheetRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.SaveWorksheetResponse]
+    /** ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+      * small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+      */
+    def shortenWorksheet(request: com.huponx.protogen.chess.v1.ShortenWorksheetRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ShortenWorksheetResponse]
+    def listWorksheets(request: com.huponx.protogen.chess.v1.ListWorksheetsRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ListWorksheetsResponse]
+    def deleteWorksheet(request: com.huponx.protogen.chess.v1.DeleteWorksheetRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.DeleteWorksheetResponse]
     /** GetDailyStatus is the portal widget: today's solved flag and the streak, without the puzzle and without opening an attempt.
       */
     def getDailyStatus(request: com.huponx.protogen.chess.v1.GetDailyStatusRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.GetDailyStatusResponse]
@@ -152,6 +234,42 @@ object PuzzleServiceGrpc {
         METHOD_LIST_PUZZLE_THEMES,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.ListPuzzleThemesRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.ListPuzzleThemesResponse]) => {
           serviceImpl.listPuzzleThemes(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_WORKSHEET_PUZZLES,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.ListWorksheetPuzzlesResponse]) => {
+          serviceImpl.listWorksheetPuzzles(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_RECORD_WORKSHEET,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.RecordWorksheetRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.RecordWorksheetResponse]) => {
+          serviceImpl.recordWorksheet(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_SAVE_WORKSHEET,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.SaveWorksheetRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.SaveWorksheetResponse]) => {
+          serviceImpl.saveWorksheet(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_SHORTEN_WORKSHEET,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.ShortenWorksheetRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.ShortenWorksheetResponse]) => {
+          serviceImpl.shortenWorksheet(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_LIST_WORKSHEETS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.ListWorksheetsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.ListWorksheetsResponse]) => {
+          serviceImpl.listWorksheets(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_DELETE_WORKSHEET,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.chess.v1.DeleteWorksheetRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.chess.v1.DeleteWorksheetResponse]) => {
+          serviceImpl.deleteWorksheet(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
       .addMethod(
@@ -200,6 +318,22 @@ object PuzzleServiceGrpc {
     /** ListPuzzleThemes lists the themes of the puzzle set with their sizes (themed training, mate in N).
       */
     def listPuzzleThemes(request: com.huponx.protogen.chess.v1.ListPuzzleThemesRequest): com.huponx.protogen.chess.v1.ListPuzzleThemesResponse
+    /** ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+      * opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+      */
+    def listWorksheetPuzzles(request: com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest): com.huponx.protogen.chess.v1.ListWorksheetPuzzlesResponse
+    /** RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+      */
+    def recordWorksheet(request: com.huponx.protogen.chess.v1.RecordWorksheetRequest): com.huponx.protogen.chess.v1.RecordWorksheetResponse
+    /** SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+      */
+    def saveWorksheet(request: com.huponx.protogen.chess.v1.SaveWorksheetRequest): com.huponx.protogen.chess.v1.SaveWorksheetResponse
+    /** ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+      * small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+      */
+    def shortenWorksheet(request: com.huponx.protogen.chess.v1.ShortenWorksheetRequest): com.huponx.protogen.chess.v1.ShortenWorksheetResponse
+    def listWorksheets(request: com.huponx.protogen.chess.v1.ListWorksheetsRequest): com.huponx.protogen.chess.v1.ListWorksheetsResponse
+    def deleteWorksheet(request: com.huponx.protogen.chess.v1.DeleteWorksheetRequest): com.huponx.protogen.chess.v1.DeleteWorksheetResponse
     /** GetDailyStatus is the portal widget: today's solved flag and the streak, without the puzzle and without opening an attempt.
       */
     def getDailyStatus(request: com.huponx.protogen.chess.v1.GetDailyStatusRequest): com.huponx.protogen.chess.v1.GetDailyStatusResponse
@@ -234,6 +368,40 @@ object PuzzleServiceGrpc {
       */
     override def listPuzzleThemes(request: com.huponx.protogen.chess.v1.ListPuzzleThemesRequest): com.huponx.protogen.chess.v1.ListPuzzleThemesResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_PUZZLE_THEMES, options, request)
+    }
+    
+    /** ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+      * opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+      */
+    override def listWorksheetPuzzles(request: com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest): com.huponx.protogen.chess.v1.ListWorksheetPuzzlesResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_WORKSHEET_PUZZLES, options, request)
+    }
+    
+    /** RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+      */
+    override def recordWorksheet(request: com.huponx.protogen.chess.v1.RecordWorksheetRequest): com.huponx.protogen.chess.v1.RecordWorksheetResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RECORD_WORKSHEET, options, request)
+    }
+    
+    /** SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+      */
+    override def saveWorksheet(request: com.huponx.protogen.chess.v1.SaveWorksheetRequest): com.huponx.protogen.chess.v1.SaveWorksheetResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_SAVE_WORKSHEET, options, request)
+    }
+    
+    /** ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+      * small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+      */
+    override def shortenWorksheet(request: com.huponx.protogen.chess.v1.ShortenWorksheetRequest): com.huponx.protogen.chess.v1.ShortenWorksheetResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_SHORTEN_WORKSHEET, options, request)
+    }
+    
+    override def listWorksheets(request: com.huponx.protogen.chess.v1.ListWorksheetsRequest): com.huponx.protogen.chess.v1.ListWorksheetsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_WORKSHEETS, options, request)
+    }
+    
+    override def deleteWorksheet(request: com.huponx.protogen.chess.v1.DeleteWorksheetRequest): com.huponx.protogen.chess.v1.DeleteWorksheetResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_DELETE_WORKSHEET, options, request)
     }
     
     /** GetDailyStatus is the portal widget: today's solved flag and the streak, without the puzzle and without opening an attempt.
@@ -286,6 +454,40 @@ object PuzzleServiceGrpc {
       */
     override def listPuzzleThemes(request: com.huponx.protogen.chess.v1.ListPuzzleThemesRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ListPuzzleThemesResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_PUZZLE_THEMES, options, request)
+    }
+    
+    /** ListWorksheetPuzzles picks the puzzles of a printable worksheet (up to 120 in all, in one or more versions) without
+      * opening an attempt. It is read-only: RecordWorksheet marks what was printed.
+      */
+    override def listWorksheetPuzzles(request: com.huponx.protogen.chess.v1.ListWorksheetPuzzlesRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ListWorksheetPuzzlesResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_WORKSHEET_PUZZLES, options, request)
+    }
+    
+    /** RecordWorksheet remembers that the puzzles were printed, so a later worksheet with skip_printed leaves them out.
+      */
+    override def recordWorksheet(request: com.huponx.protogen.chess.v1.RecordWorksheetRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.RecordWorksheetResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RECORD_WORKSHEET, options, request)
+    }
+    
+    /** SaveWorksheet keeps a worksheet under a name (a new one, or the one of `id`: a rename or new content).
+      */
+    override def saveWorksheet(request: com.huponx.protogen.chess.v1.SaveWorksheetRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.SaveWorksheetResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_SAVE_WORKSHEET, options, request)
+    }
+    
+    /** ShortenWorksheet stores a list of puzzle ids under a short code (the same ids give the same code), so a QR code stays
+      * small however many puzzles the worksheet has. ListWorksheetPuzzles opens it again with `code`.
+      */
+    override def shortenWorksheet(request: com.huponx.protogen.chess.v1.ShortenWorksheetRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ShortenWorksheetResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_SHORTEN_WORKSHEET, options, request)
+    }
+    
+    override def listWorksheets(request: com.huponx.protogen.chess.v1.ListWorksheetsRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.ListWorksheetsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_WORKSHEETS, options, request)
+    }
+    
+    override def deleteWorksheet(request: com.huponx.protogen.chess.v1.DeleteWorksheetRequest): scala.concurrent.Future[com.huponx.protogen.chess.v1.DeleteWorksheetResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_DELETE_WORKSHEET, options, request)
     }
     
     /** GetDailyStatus is the portal widget: today's solved flag and the streak, without the puzzle and without opening an attempt.

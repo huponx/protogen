@@ -29744,6 +29744,14062 @@ public final class Chess {
 
   }
 
+  public interface ListWorksheetPuzzlesRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.ListWorksheetPuzzlesRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+     * for a review).
+     * </pre>
+     *
+     * <code>string source = 1 [json_name = "source"];</code>
+     * @return The source.
+     */
+    java.lang.String getSource();
+    /**
+     * <pre>
+     * library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+     * for a review).
+     * </pre>
+     *
+     * <code>string source = 1 [json_name = "source"];</code>
+     * @return The bytes for source.
+     */
+    com.google.protobuf.ByteString
+        getSourceBytes();
+
+    /**
+     * <pre>
+     * Library themes; none = all, several = the count is split among them.
+     * </pre>
+     *
+     * <code>repeated string themes = 2 [json_name = "themes"];</code>
+     * @return A list containing the themes.
+     */
+    java.util.List<java.lang.String>
+        getThemesList();
+    /**
+     * <pre>
+     * Library themes; none = all, several = the count is split among them.
+     * </pre>
+     *
+     * <code>repeated string themes = 2 [json_name = "themes"];</code>
+     * @return The count of themes.
+     */
+    int getThemesCount();
+    /**
+     * <pre>
+     * Library themes; none = all, several = the count is split among them.
+     * </pre>
+     *
+     * <code>repeated string themes = 2 [json_name = "themes"];</code>
+     * @param index The index of the element to return.
+     * @return The themes at the given index.
+     */
+    java.lang.String getThemes(int index);
+    /**
+     * <pre>
+     * Library themes; none = all, several = the count is split among them.
+     * </pre>
+     *
+     * <code>repeated string themes = 2 [json_name = "themes"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the themes at the given index.
+     */
+    com.google.protobuf.ByteString
+        getThemesBytes(int index);
+
+    /**
+     * <code>int32 min_rating = 3 [json_name = "minRating"];</code>
+     * @return The minRating.
+     */
+    int getMinRating();
+
+    /**
+     * <code>int32 max_rating = 4 [json_name = "maxRating"];</code>
+     * @return The maxRating.
+     */
+    int getMaxRating();
+
+    /**
+     * <pre>
+     * Puzzles per version, 1 to 120 (count x versions is at most 120).
+     * </pre>
+     *
+     * <code>int32 count = 5 [json_name = "count"];</code>
+     * @return The count.
+     */
+    int getCount();
+
+    /**
+     * <pre>
+     * random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+     * </pre>
+     *
+     * <code>string order = 6 [json_name = "order"];</code>
+     * @return The order.
+     */
+    java.lang.String getOrder();
+    /**
+     * <pre>
+     * random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+     * </pre>
+     *
+     * <code>string order = 6 [json_name = "order"];</code>
+     * @return The bytes for order.
+     */
+    com.google.protobuf.ByteString
+        getOrderBytes();
+
+    /**
+     * <pre>
+     * any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+     * </pre>
+     *
+     * <code>string filter = 7 [json_name = "filter"];</code>
+     * @return The filter.
+     */
+    java.lang.String getFilter();
+    /**
+     * <pre>
+     * any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+     * </pre>
+     *
+     * <code>string filter = 7 [json_name = "filter"];</code>
+     * @return The bytes for filter.
+     */
+    com.google.protobuf.ByteString
+        getFilterBytes();
+
+    /**
+     * <pre>
+     * Leave out the puzzles RecordWorksheet marked as printed.
+     * </pre>
+     *
+     * <code>bool skip_printed = 8 [json_name = "skipPrinted"];</code>
+     * @return The skipPrinted.
+     */
+    boolean getSkipPrinted();
+
+    /**
+     * <pre>
+     * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+     * </pre>
+     *
+     * <code>repeated string ids = 9 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    java.util.List<java.lang.String>
+        getIdsList();
+    /**
+     * <pre>
+     * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+     * </pre>
+     *
+     * <code>repeated string ids = 9 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    int getIdsCount();
+    /**
+     * <pre>
+     * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+     * </pre>
+     *
+     * <code>repeated string ids = 9 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    java.lang.String getIds(int index);
+    /**
+     * <pre>
+     * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+     * </pre>
+     *
+     * <code>repeated string ids = 9 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    com.google.protobuf.ByteString
+        getIdsBytes(int index);
+
+    /**
+     * <pre>
+     * Versions A, B, C, D: 1 to 4, each with `count` puzzles that follow the same rating curve and share none.
+     * </pre>
+     *
+     * <code>int32 versions = 10 [json_name = "versions"];</code>
+     * @return The versions.
+     */
+    int getVersions();
+
+    /**
+     * <pre>
+     * Every item carries the theme it was picked for (several themes).
+     * </pre>
+     *
+     * <code>bool group_by_theme = 11 [json_name = "groupByTheme"];</code>
+     * @return The groupByTheme.
+     */
+    boolean getGroupByTheme();
+
+    /**
+     * <pre>
+     * A short code made by ShortenWorksheet: the same as asking for its ids.
+     * </pre>
+     *
+     * <code>string code = 12 [json_name = "code"];</code>
+     * @return The code.
+     */
+    java.lang.String getCode();
+    /**
+     * <pre>
+     * A short code made by ShortenWorksheet: the same as asking for its ids.
+     * </pre>
+     *
+     * <code>string code = 12 [json_name = "code"];</code>
+     * @return The bytes for code.
+     */
+    com.google.protobuf.ByteString
+        getCodeBytes();
+  }
+  /**
+   * Protobuf type {@code chess.v1.ListWorksheetPuzzlesRequest}
+   */
+  public static final class ListWorksheetPuzzlesRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.ListWorksheetPuzzlesRequest)
+      ListWorksheetPuzzlesRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ListWorksheetPuzzlesRequest.class.getName());
+    }
+    // Use ListWorksheetPuzzlesRequest.newBuilder() to construct.
+    private ListWorksheetPuzzlesRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ListWorksheetPuzzlesRequest() {
+      source_ = "";
+      themes_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      order_ = "";
+      filter_ = "";
+      ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      code_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.ListWorksheetPuzzlesRequest.class, chess.v1.Chess.ListWorksheetPuzzlesRequest.Builder.class);
+    }
+
+    public static final int SOURCE_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object source_ = "";
+    /**
+     * <pre>
+     * library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+     * for a review).
+     * </pre>
+     *
+     * <code>string source = 1 [json_name = "source"];</code>
+     * @return The source.
+     */
+    @java.lang.Override
+    public java.lang.String getSource() {
+      java.lang.Object ref = source_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        source_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+     * for a review).
+     * </pre>
+     *
+     * <code>string source = 1 [json_name = "source"];</code>
+     * @return The bytes for source.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSourceBytes() {
+      java.lang.Object ref = source_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        source_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int THEMES_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList themes_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    /**
+     * <pre>
+     * Library themes; none = all, several = the count is split among them.
+     * </pre>
+     *
+     * <code>repeated string themes = 2 [json_name = "themes"];</code>
+     * @return A list containing the themes.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getThemesList() {
+      return themes_;
+    }
+    /**
+     * <pre>
+     * Library themes; none = all, several = the count is split among them.
+     * </pre>
+     *
+     * <code>repeated string themes = 2 [json_name = "themes"];</code>
+     * @return The count of themes.
+     */
+    public int getThemesCount() {
+      return themes_.size();
+    }
+    /**
+     * <pre>
+     * Library themes; none = all, several = the count is split among them.
+     * </pre>
+     *
+     * <code>repeated string themes = 2 [json_name = "themes"];</code>
+     * @param index The index of the element to return.
+     * @return The themes at the given index.
+     */
+    public java.lang.String getThemes(int index) {
+      return themes_.get(index);
+    }
+    /**
+     * <pre>
+     * Library themes; none = all, several = the count is split among them.
+     * </pre>
+     *
+     * <code>repeated string themes = 2 [json_name = "themes"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the themes at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getThemesBytes(int index) {
+      return themes_.getByteString(index);
+    }
+
+    public static final int MIN_RATING_FIELD_NUMBER = 3;
+    private int minRating_ = 0;
+    /**
+     * <code>int32 min_rating = 3 [json_name = "minRating"];</code>
+     * @return The minRating.
+     */
+    @java.lang.Override
+    public int getMinRating() {
+      return minRating_;
+    }
+
+    public static final int MAX_RATING_FIELD_NUMBER = 4;
+    private int maxRating_ = 0;
+    /**
+     * <code>int32 max_rating = 4 [json_name = "maxRating"];</code>
+     * @return The maxRating.
+     */
+    @java.lang.Override
+    public int getMaxRating() {
+      return maxRating_;
+    }
+
+    public static final int COUNT_FIELD_NUMBER = 5;
+    private int count_ = 0;
+    /**
+     * <pre>
+     * Puzzles per version, 1 to 120 (count x versions is at most 120).
+     * </pre>
+     *
+     * <code>int32 count = 5 [json_name = "count"];</code>
+     * @return The count.
+     */
+    @java.lang.Override
+    public int getCount() {
+      return count_;
+    }
+
+    public static final int ORDER_FIELD_NUMBER = 6;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object order_ = "";
+    /**
+     * <pre>
+     * random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+     * </pre>
+     *
+     * <code>string order = 6 [json_name = "order"];</code>
+     * @return The order.
+     */
+    @java.lang.Override
+    public java.lang.String getOrder() {
+      java.lang.Object ref = order_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        order_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+     * </pre>
+     *
+     * <code>string order = 6 [json_name = "order"];</code>
+     * @return The bytes for order.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getOrderBytes() {
+      java.lang.Object ref = order_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        order_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int FILTER_FIELD_NUMBER = 7;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object filter_ = "";
+    /**
+     * <pre>
+     * any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+     * </pre>
+     *
+     * <code>string filter = 7 [json_name = "filter"];</code>
+     * @return The filter.
+     */
+    @java.lang.Override
+    public java.lang.String getFilter() {
+      java.lang.Object ref = filter_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        filter_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+     * </pre>
+     *
+     * <code>string filter = 7 [json_name = "filter"];</code>
+     * @return The bytes for filter.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getFilterBytes() {
+      java.lang.Object ref = filter_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        filter_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SKIP_PRINTED_FIELD_NUMBER = 8;
+    private boolean skipPrinted_ = false;
+    /**
+     * <pre>
+     * Leave out the puzzles RecordWorksheet marked as printed.
+     * </pre>
+     *
+     * <code>bool skip_printed = 8 [json_name = "skipPrinted"];</code>
+     * @return The skipPrinted.
+     */
+    @java.lang.Override
+    public boolean getSkipPrinted() {
+      return skipPrinted_;
+    }
+
+    public static final int IDS_FIELD_NUMBER = 9;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList ids_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    /**
+     * <pre>
+     * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+     * </pre>
+     *
+     * <code>repeated string ids = 9 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getIdsList() {
+      return ids_;
+    }
+    /**
+     * <pre>
+     * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+     * </pre>
+     *
+     * <code>repeated string ids = 9 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    public int getIdsCount() {
+      return ids_.size();
+    }
+    /**
+     * <pre>
+     * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+     * </pre>
+     *
+     * <code>repeated string ids = 9 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    public java.lang.String getIds(int index) {
+      return ids_.get(index);
+    }
+    /**
+     * <pre>
+     * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+     * </pre>
+     *
+     * <code>repeated string ids = 9 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getIdsBytes(int index) {
+      return ids_.getByteString(index);
+    }
+
+    public static final int VERSIONS_FIELD_NUMBER = 10;
+    private int versions_ = 0;
+    /**
+     * <pre>
+     * Versions A, B, C, D: 1 to 4, each with `count` puzzles that follow the same rating curve and share none.
+     * </pre>
+     *
+     * <code>int32 versions = 10 [json_name = "versions"];</code>
+     * @return The versions.
+     */
+    @java.lang.Override
+    public int getVersions() {
+      return versions_;
+    }
+
+    public static final int GROUP_BY_THEME_FIELD_NUMBER = 11;
+    private boolean groupByTheme_ = false;
+    /**
+     * <pre>
+     * Every item carries the theme it was picked for (several themes).
+     * </pre>
+     *
+     * <code>bool group_by_theme = 11 [json_name = "groupByTheme"];</code>
+     * @return The groupByTheme.
+     */
+    @java.lang.Override
+    public boolean getGroupByTheme() {
+      return groupByTheme_;
+    }
+
+    public static final int CODE_FIELD_NUMBER = 12;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object code_ = "";
+    /**
+     * <pre>
+     * A short code made by ShortenWorksheet: the same as asking for its ids.
+     * </pre>
+     *
+     * <code>string code = 12 [json_name = "code"];</code>
+     * @return The code.
+     */
+    @java.lang.Override
+    public java.lang.String getCode() {
+      java.lang.Object ref = code_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        code_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * A short code made by ShortenWorksheet: the same as asking for its ids.
+     * </pre>
+     *
+     * <code>string code = 12 [json_name = "code"];</code>
+     * @return The bytes for code.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCodeBytes() {
+      java.lang.Object ref = code_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        code_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(source_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, source_);
+      }
+      for (int i = 0; i < themes_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, themes_.getRaw(i));
+      }
+      if (minRating_ != 0) {
+        output.writeInt32(3, minRating_);
+      }
+      if (maxRating_ != 0) {
+        output.writeInt32(4, maxRating_);
+      }
+      if (count_ != 0) {
+        output.writeInt32(5, count_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(order_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 6, order_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(filter_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 7, filter_);
+      }
+      if (skipPrinted_ != false) {
+        output.writeBool(8, skipPrinted_);
+      }
+      for (int i = 0; i < ids_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 9, ids_.getRaw(i));
+      }
+      if (versions_ != 0) {
+        output.writeInt32(10, versions_);
+      }
+      if (groupByTheme_ != false) {
+        output.writeBool(11, groupByTheme_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(code_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 12, code_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(source_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, source_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < themes_.size(); i++) {
+          dataSize += computeStringSizeNoTag(themes_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getThemesList().size();
+      }
+      if (minRating_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, minRating_);
+      }
+      if (maxRating_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, maxRating_);
+      }
+      if (count_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, count_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(order_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(6, order_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(filter_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(7, filter_);
+      }
+      if (skipPrinted_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(8, skipPrinted_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < ids_.size(); i++) {
+          dataSize += computeStringSizeNoTag(ids_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getIdsList().size();
+      }
+      if (versions_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(10, versions_);
+      }
+      if (groupByTheme_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(11, groupByTheme_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(code_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(12, code_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.ListWorksheetPuzzlesRequest)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.ListWorksheetPuzzlesRequest other = (chess.v1.Chess.ListWorksheetPuzzlesRequest) obj;
+
+      if (!getSource()
+          .equals(other.getSource())) return false;
+      if (!getThemesList()
+          .equals(other.getThemesList())) return false;
+      if (getMinRating()
+          != other.getMinRating()) return false;
+      if (getMaxRating()
+          != other.getMaxRating()) return false;
+      if (getCount()
+          != other.getCount()) return false;
+      if (!getOrder()
+          .equals(other.getOrder())) return false;
+      if (!getFilter()
+          .equals(other.getFilter())) return false;
+      if (getSkipPrinted()
+          != other.getSkipPrinted()) return false;
+      if (!getIdsList()
+          .equals(other.getIdsList())) return false;
+      if (getVersions()
+          != other.getVersions()) return false;
+      if (getGroupByTheme()
+          != other.getGroupByTheme()) return false;
+      if (!getCode()
+          .equals(other.getCode())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + SOURCE_FIELD_NUMBER;
+      hash = (53 * hash) + getSource().hashCode();
+      if (getThemesCount() > 0) {
+        hash = (37 * hash) + THEMES_FIELD_NUMBER;
+        hash = (53 * hash) + getThemesList().hashCode();
+      }
+      hash = (37 * hash) + MIN_RATING_FIELD_NUMBER;
+      hash = (53 * hash) + getMinRating();
+      hash = (37 * hash) + MAX_RATING_FIELD_NUMBER;
+      hash = (53 * hash) + getMaxRating();
+      hash = (37 * hash) + COUNT_FIELD_NUMBER;
+      hash = (53 * hash) + getCount();
+      hash = (37 * hash) + ORDER_FIELD_NUMBER;
+      hash = (53 * hash) + getOrder().hashCode();
+      hash = (37 * hash) + FILTER_FIELD_NUMBER;
+      hash = (53 * hash) + getFilter().hashCode();
+      hash = (37 * hash) + SKIP_PRINTED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getSkipPrinted());
+      if (getIdsCount() > 0) {
+        hash = (37 * hash) + IDS_FIELD_NUMBER;
+        hash = (53 * hash) + getIdsList().hashCode();
+      }
+      hash = (37 * hash) + VERSIONS_FIELD_NUMBER;
+      hash = (53 * hash) + getVersions();
+      hash = (37 * hash) + GROUP_BY_THEME_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getGroupByTheme());
+      hash = (37 * hash) + CODE_FIELD_NUMBER;
+      hash = (53 * hash) + getCode().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.ListWorksheetPuzzlesRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.ListWorksheetPuzzlesRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.ListWorksheetPuzzlesRequest)
+        chess.v1.Chess.ListWorksheetPuzzlesRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.ListWorksheetPuzzlesRequest.class, chess.v1.Chess.ListWorksheetPuzzlesRequest.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.ListWorksheetPuzzlesRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        source_ = "";
+        themes_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+        minRating_ = 0;
+        maxRating_ = 0;
+        count_ = 0;
+        order_ = "";
+        filter_ = "";
+        skipPrinted_ = false;
+        ids_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+        versions_ = 0;
+        groupByTheme_ = false;
+        code_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetPuzzlesRequest getDefaultInstanceForType() {
+        return chess.v1.Chess.ListWorksheetPuzzlesRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetPuzzlesRequest build() {
+        chess.v1.Chess.ListWorksheetPuzzlesRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetPuzzlesRequest buildPartial() {
+        chess.v1.Chess.ListWorksheetPuzzlesRequest result = new chess.v1.Chess.ListWorksheetPuzzlesRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Chess.ListWorksheetPuzzlesRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.source_ = source_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          themes_.makeImmutable();
+          result.themes_ = themes_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.minRating_ = minRating_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.maxRating_ = maxRating_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.count_ = count_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.order_ = order_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.filter_ = filter_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.skipPrinted_ = skipPrinted_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          ids_.makeImmutable();
+          result.ids_ = ids_;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.versions_ = versions_;
+        }
+        if (((from_bitField0_ & 0x00000400) != 0)) {
+          result.groupByTheme_ = groupByTheme_;
+        }
+        if (((from_bitField0_ & 0x00000800) != 0)) {
+          result.code_ = code_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.ListWorksheetPuzzlesRequest) {
+          return mergeFrom((chess.v1.Chess.ListWorksheetPuzzlesRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.ListWorksheetPuzzlesRequest other) {
+        if (other == chess.v1.Chess.ListWorksheetPuzzlesRequest.getDefaultInstance()) return this;
+        if (!other.getSource().isEmpty()) {
+          source_ = other.source_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.themes_.isEmpty()) {
+          if (themes_.isEmpty()) {
+            themes_ = other.themes_;
+            bitField0_ |= 0x00000002;
+          } else {
+            ensureThemesIsMutable();
+            themes_.addAll(other.themes_);
+          }
+          onChanged();
+        }
+        if (other.getMinRating() != 0) {
+          setMinRating(other.getMinRating());
+        }
+        if (other.getMaxRating() != 0) {
+          setMaxRating(other.getMaxRating());
+        }
+        if (other.getCount() != 0) {
+          setCount(other.getCount());
+        }
+        if (!other.getOrder().isEmpty()) {
+          order_ = other.order_;
+          bitField0_ |= 0x00000020;
+          onChanged();
+        }
+        if (!other.getFilter().isEmpty()) {
+          filter_ = other.filter_;
+          bitField0_ |= 0x00000040;
+          onChanged();
+        }
+        if (other.getSkipPrinted() != false) {
+          setSkipPrinted(other.getSkipPrinted());
+        }
+        if (!other.ids_.isEmpty()) {
+          if (ids_.isEmpty()) {
+            ids_ = other.ids_;
+            bitField0_ |= 0x00000100;
+          } else {
+            ensureIdsIsMutable();
+            ids_.addAll(other.ids_);
+          }
+          onChanged();
+        }
+        if (other.getVersions() != 0) {
+          setVersions(other.getVersions());
+        }
+        if (other.getGroupByTheme() != false) {
+          setGroupByTheme(other.getGroupByTheme());
+        }
+        if (!other.getCode().isEmpty()) {
+          code_ = other.code_;
+          bitField0_ |= 0x00000800;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                source_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureThemesIsMutable();
+                themes_.add(s);
+                break;
+              } // case 18
+              case 24: {
+                minRating_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 32: {
+                maxRating_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                count_ = input.readInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              case 50: {
+                order_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 50
+              case 58: {
+                filter_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 58
+              case 64: {
+                skipPrinted_ = input.readBool();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 64
+              case 74: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureIdsIsMutable();
+                ids_.add(s);
+                break;
+              } // case 74
+              case 80: {
+                versions_ = input.readInt32();
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 80
+              case 88: {
+                groupByTheme_ = input.readBool();
+                bitField0_ |= 0x00000400;
+                break;
+              } // case 88
+              case 98: {
+                code_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000800;
+                break;
+              } // case 98
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object source_ = "";
+      /**
+       * <pre>
+       * library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+       * for a review).
+       * </pre>
+       *
+       * <code>string source = 1 [json_name = "source"];</code>
+       * @return The source.
+       */
+      public java.lang.String getSource() {
+        java.lang.Object ref = source_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          source_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+       * for a review).
+       * </pre>
+       *
+       * <code>string source = 1 [json_name = "source"];</code>
+       * @return The bytes for source.
+       */
+      public com.google.protobuf.ByteString
+          getSourceBytes() {
+        java.lang.Object ref = source_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          source_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+       * for a review).
+       * </pre>
+       *
+       * <code>string source = 1 [json_name = "source"];</code>
+       * @param value The source to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSource(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        source_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+       * for a review).
+       * </pre>
+       *
+       * <code>string source = 1 [json_name = "source"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSource() {
+        source_ = getDefaultInstance().getSource();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * library (default) | my_games (the puzzles made of the user's own mistakes; adults only) | review_due (the puzzles due
+       * for a review).
+       * </pre>
+       *
+       * <code>string source = 1 [json_name = "source"];</code>
+       * @param value The bytes for source to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSourceBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        source_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.LazyStringArrayList themes_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      private void ensureThemesIsMutable() {
+        if (!themes_.isModifiable()) {
+          themes_ = new com.google.protobuf.LazyStringArrayList(themes_);
+        }
+        bitField0_ |= 0x00000002;
+      }
+      /**
+       * <pre>
+       * Library themes; none = all, several = the count is split among them.
+       * </pre>
+       *
+       * <code>repeated string themes = 2 [json_name = "themes"];</code>
+       * @return A list containing the themes.
+       */
+      public com.google.protobuf.ProtocolStringList
+          getThemesList() {
+        themes_.makeImmutable();
+        return themes_;
+      }
+      /**
+       * <pre>
+       * Library themes; none = all, several = the count is split among them.
+       * </pre>
+       *
+       * <code>repeated string themes = 2 [json_name = "themes"];</code>
+       * @return The count of themes.
+       */
+      public int getThemesCount() {
+        return themes_.size();
+      }
+      /**
+       * <pre>
+       * Library themes; none = all, several = the count is split among them.
+       * </pre>
+       *
+       * <code>repeated string themes = 2 [json_name = "themes"];</code>
+       * @param index The index of the element to return.
+       * @return The themes at the given index.
+       */
+      public java.lang.String getThemes(int index) {
+        return themes_.get(index);
+      }
+      /**
+       * <pre>
+       * Library themes; none = all, several = the count is split among them.
+       * </pre>
+       *
+       * <code>repeated string themes = 2 [json_name = "themes"];</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the themes at the given index.
+       */
+      public com.google.protobuf.ByteString
+          getThemesBytes(int index) {
+        return themes_.getByteString(index);
+      }
+      /**
+       * <pre>
+       * Library themes; none = all, several = the count is split among them.
+       * </pre>
+       *
+       * <code>repeated string themes = 2 [json_name = "themes"];</code>
+       * @param index The index to set the value at.
+       * @param value The themes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setThemes(
+          int index, java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureThemesIsMutable();
+        themes_.set(index, value);
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Library themes; none = all, several = the count is split among them.
+       * </pre>
+       *
+       * <code>repeated string themes = 2 [json_name = "themes"];</code>
+       * @param value The themes to add.
+       * @return This builder for chaining.
+       */
+      public Builder addThemes(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureThemesIsMutable();
+        themes_.add(value);
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Library themes; none = all, several = the count is split among them.
+       * </pre>
+       *
+       * <code>repeated string themes = 2 [json_name = "themes"];</code>
+       * @param values The themes to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllThemes(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureThemesIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, themes_);
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Library themes; none = all, several = the count is split among them.
+       * </pre>
+       *
+       * <code>repeated string themes = 2 [json_name = "themes"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearThemes() {
+        themes_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Library themes; none = all, several = the count is split among them.
+       * </pre>
+       *
+       * <code>repeated string themes = 2 [json_name = "themes"];</code>
+       * @param value The bytes of the themes to add.
+       * @return This builder for chaining.
+       */
+      public Builder addThemesBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        ensureThemesIsMutable();
+        themes_.add(value);
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private int minRating_ ;
+      /**
+       * <code>int32 min_rating = 3 [json_name = "minRating"];</code>
+       * @return The minRating.
+       */
+      @java.lang.Override
+      public int getMinRating() {
+        return minRating_;
+      }
+      /**
+       * <code>int32 min_rating = 3 [json_name = "minRating"];</code>
+       * @param value The minRating to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMinRating(int value) {
+
+        minRating_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 min_rating = 3 [json_name = "minRating"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMinRating() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        minRating_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int maxRating_ ;
+      /**
+       * <code>int32 max_rating = 4 [json_name = "maxRating"];</code>
+       * @return The maxRating.
+       */
+      @java.lang.Override
+      public int getMaxRating() {
+        return maxRating_;
+      }
+      /**
+       * <code>int32 max_rating = 4 [json_name = "maxRating"];</code>
+       * @param value The maxRating to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxRating(int value) {
+
+        maxRating_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 max_rating = 4 [json_name = "maxRating"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxRating() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        maxRating_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int count_ ;
+      /**
+       * <pre>
+       * Puzzles per version, 1 to 120 (count x versions is at most 120).
+       * </pre>
+       *
+       * <code>int32 count = 5 [json_name = "count"];</code>
+       * @return The count.
+       */
+      @java.lang.Override
+      public int getCount() {
+        return count_;
+      }
+      /**
+       * <pre>
+       * Puzzles per version, 1 to 120 (count x versions is at most 120).
+       * </pre>
+       *
+       * <code>int32 count = 5 [json_name = "count"];</code>
+       * @param value The count to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCount(int value) {
+
+        count_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Puzzles per version, 1 to 120 (count x versions is at most 120).
+       * </pre>
+       *
+       * <code>int32 count = 5 [json_name = "count"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCount() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        count_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object order_ = "";
+      /**
+       * <pre>
+       * random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+       * </pre>
+       *
+       * <code>string order = 6 [json_name = "order"];</code>
+       * @return The order.
+       */
+      public java.lang.String getOrder() {
+        java.lang.Object ref = order_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          order_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+       * </pre>
+       *
+       * <code>string order = 6 [json_name = "order"];</code>
+       * @return The bytes for order.
+       */
+      public com.google.protobuf.ByteString
+          getOrderBytes() {
+        java.lang.Object ref = order_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          order_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+       * </pre>
+       *
+       * <code>string order = 6 [json_name = "order"];</code>
+       * @param value The order to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOrder(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        order_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+       * </pre>
+       *
+       * <code>string order = 6 [json_name = "order"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOrder() {
+        order_ = getDefaultInstance().getOrder();
+        bitField0_ = (bitField0_ & ~0x00000020);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * random (default) | rating_asc | rating_desc | rating_spread (the rating range cut in `count` slices, one puzzle each).
+       * </pre>
+       *
+       * <code>string order = 6 [json_name = "order"];</code>
+       * @param value The bytes for order to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOrderBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        order_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object filter_ = "";
+      /**
+       * <pre>
+       * any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+       * </pre>
+       *
+       * <code>string filter = 7 [json_name = "filter"];</code>
+       * @return The filter.
+       */
+      public java.lang.String getFilter() {
+        java.lang.Object ref = filter_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          filter_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+       * </pre>
+       *
+       * <code>string filter = 7 [json_name = "filter"];</code>
+       * @return The bytes for filter.
+       */
+      public com.google.protobuf.ByteString
+          getFilterBytes() {
+        java.lang.Object ref = filter_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          filter_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+       * </pre>
+       *
+       * <code>string filter = 7 [json_name = "filter"];</code>
+       * @param value The filter to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFilter(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        filter_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+       * </pre>
+       *
+       * <code>string filter = 7 [json_name = "filter"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFilter() {
+        filter_ = getDefaultInstance().getFilter();
+        bitField0_ = (bitField0_ & ~0x00000040);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * any (default) | unseen (never tried) | mistakes (tried and never solved). For my_games: any | mistakes (not solved yet).
+       * </pre>
+       *
+       * <code>string filter = 7 [json_name = "filter"];</code>
+       * @param value The bytes for filter to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFilterBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        filter_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+
+      private boolean skipPrinted_ ;
+      /**
+       * <pre>
+       * Leave out the puzzles RecordWorksheet marked as printed.
+       * </pre>
+       *
+       * <code>bool skip_printed = 8 [json_name = "skipPrinted"];</code>
+       * @return The skipPrinted.
+       */
+      @java.lang.Override
+      public boolean getSkipPrinted() {
+        return skipPrinted_;
+      }
+      /**
+       * <pre>
+       * Leave out the puzzles RecordWorksheet marked as printed.
+       * </pre>
+       *
+       * <code>bool skip_printed = 8 [json_name = "skipPrinted"];</code>
+       * @param value The skipPrinted to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSkipPrinted(boolean value) {
+
+        skipPrinted_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Leave out the puzzles RecordWorksheet marked as printed.
+       * </pre>
+       *
+       * <code>bool skip_printed = 8 [json_name = "skipPrinted"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSkipPrinted() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        skipPrinted_ = false;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.LazyStringArrayList ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      private void ensureIdsIsMutable() {
+        if (!ids_.isModifiable()) {
+          ids_ = new com.google.protobuf.LazyStringArrayList(ids_);
+        }
+        bitField0_ |= 0x00000100;
+      }
+      /**
+       * <pre>
+       * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+       * </pre>
+       *
+       * <code>repeated string ids = 9 [json_name = "ids"];</code>
+       * @return A list containing the ids.
+       */
+      public com.google.protobuf.ProtocolStringList
+          getIdsList() {
+        ids_.makeImmutable();
+        return ids_;
+      }
+      /**
+       * <pre>
+       * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+       * </pre>
+       *
+       * <code>repeated string ids = 9 [json_name = "ids"];</code>
+       * @return The count of ids.
+       */
+      public int getIdsCount() {
+        return ids_.size();
+      }
+      /**
+       * <pre>
+       * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+       * </pre>
+       *
+       * <code>repeated string ids = 9 [json_name = "ids"];</code>
+       * @param index The index of the element to return.
+       * @return The ids at the given index.
+       */
+      public java.lang.String getIds(int index) {
+        return ids_.get(index);
+      }
+      /**
+       * <pre>
+       * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+       * </pre>
+       *
+       * <code>repeated string ids = 9 [json_name = "ids"];</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the ids at the given index.
+       */
+      public com.google.protobuf.ByteString
+          getIdsBytes(int index) {
+        return ids_.getByteString(index);
+      }
+      /**
+       * <pre>
+       * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+       * </pre>
+       *
+       * <code>repeated string ids = 9 [json_name = "ids"];</code>
+       * @param index The index to set the value at.
+       * @param value The ids to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIds(
+          int index, java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.set(index, value);
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+       * </pre>
+       *
+       * <code>repeated string ids = 9 [json_name = "ids"];</code>
+       * @param value The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIds(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+       * </pre>
+       *
+       * <code>repeated string ids = 9 [json_name = "ids"];</code>
+       * @param values The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllIds(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, ids_);
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+       * </pre>
+       *
+       * <code>repeated string ids = 9 [json_name = "ids"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIds() {
+        ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000100);;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Exactly these puzzles, in this order (a worksheet code): every other field but `source` is ignored.
+       * </pre>
+       *
+       * <code>repeated string ids = 9 [json_name = "ids"];</code>
+       * @param value The bytes of the ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIdsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+
+      private int versions_ ;
+      /**
+       * <pre>
+       * Versions A, B, C, D: 1 to 4, each with `count` puzzles that follow the same rating curve and share none.
+       * </pre>
+       *
+       * <code>int32 versions = 10 [json_name = "versions"];</code>
+       * @return The versions.
+       */
+      @java.lang.Override
+      public int getVersions() {
+        return versions_;
+      }
+      /**
+       * <pre>
+       * Versions A, B, C, D: 1 to 4, each with `count` puzzles that follow the same rating curve and share none.
+       * </pre>
+       *
+       * <code>int32 versions = 10 [json_name = "versions"];</code>
+       * @param value The versions to set.
+       * @return This builder for chaining.
+       */
+      public Builder setVersions(int value) {
+
+        versions_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Versions A, B, C, D: 1 to 4, each with `count` puzzles that follow the same rating curve and share none.
+       * </pre>
+       *
+       * <code>int32 versions = 10 [json_name = "versions"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearVersions() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        versions_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private boolean groupByTheme_ ;
+      /**
+       * <pre>
+       * Every item carries the theme it was picked for (several themes).
+       * </pre>
+       *
+       * <code>bool group_by_theme = 11 [json_name = "groupByTheme"];</code>
+       * @return The groupByTheme.
+       */
+      @java.lang.Override
+      public boolean getGroupByTheme() {
+        return groupByTheme_;
+      }
+      /**
+       * <pre>
+       * Every item carries the theme it was picked for (several themes).
+       * </pre>
+       *
+       * <code>bool group_by_theme = 11 [json_name = "groupByTheme"];</code>
+       * @param value The groupByTheme to set.
+       * @return This builder for chaining.
+       */
+      public Builder setGroupByTheme(boolean value) {
+
+        groupByTheme_ = value;
+        bitField0_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Every item carries the theme it was picked for (several themes).
+       * </pre>
+       *
+       * <code>bool group_by_theme = 11 [json_name = "groupByTheme"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearGroupByTheme() {
+        bitField0_ = (bitField0_ & ~0x00000400);
+        groupByTheme_ = false;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object code_ = "";
+      /**
+       * <pre>
+       * A short code made by ShortenWorksheet: the same as asking for its ids.
+       * </pre>
+       *
+       * <code>string code = 12 [json_name = "code"];</code>
+       * @return The code.
+       */
+      public java.lang.String getCode() {
+        java.lang.Object ref = code_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          code_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * A short code made by ShortenWorksheet: the same as asking for its ids.
+       * </pre>
+       *
+       * <code>string code = 12 [json_name = "code"];</code>
+       * @return The bytes for code.
+       */
+      public com.google.protobuf.ByteString
+          getCodeBytes() {
+        java.lang.Object ref = code_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          code_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * A short code made by ShortenWorksheet: the same as asking for its ids.
+       * </pre>
+       *
+       * <code>string code = 12 [json_name = "code"];</code>
+       * @param value The code to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCode(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        code_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * A short code made by ShortenWorksheet: the same as asking for its ids.
+       * </pre>
+       *
+       * <code>string code = 12 [json_name = "code"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCode() {
+        code_ = getDefaultInstance().getCode();
+        bitField0_ = (bitField0_ & ~0x00000800);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * A short code made by ShortenWorksheet: the same as asking for its ids.
+       * </pre>
+       *
+       * <code>string code = 12 [json_name = "code"];</code>
+       * @param value The bytes for code to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCodeBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        code_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.ListWorksheetPuzzlesRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.ListWorksheetPuzzlesRequest)
+    private static final chess.v1.Chess.ListWorksheetPuzzlesRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.ListWorksheetPuzzlesRequest();
+    }
+
+    public static chess.v1.Chess.ListWorksheetPuzzlesRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ListWorksheetPuzzlesRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ListWorksheetPuzzlesRequest>() {
+      @java.lang.Override
+      public ListWorksheetPuzzlesRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ListWorksheetPuzzlesRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ListWorksheetPuzzlesRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.ListWorksheetPuzzlesRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface WorksheetItemOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.WorksheetItem)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+
+    /**
+     * <pre>
+     * library | my_games
+     * </pre>
+     *
+     * <code>string source = 2 [json_name = "source"];</code>
+     * @return The source.
+     */
+    java.lang.String getSource();
+    /**
+     * <pre>
+     * library | my_games
+     * </pre>
+     *
+     * <code>string source = 2 [json_name = "source"];</code>
+     * @return The bytes for source.
+     */
+    com.google.protobuf.ByteString
+        getSourceBytes();
+
+    /**
+     * <code>string fen = 3 [json_name = "fen"];</code>
+     * @return The fen.
+     */
+    java.lang.String getFen();
+    /**
+     * <code>string fen = 3 [json_name = "fen"];</code>
+     * @return The bytes for fen.
+     */
+    com.google.protobuf.ByteString
+        getFenBytes();
+
+    /**
+     * <pre>
+     * UCI moves from fen: the solver's move, the reply, and so on.
+     * </pre>
+     *
+     * <code>repeated string solution = 4 [json_name = "solution"];</code>
+     * @return A list containing the solution.
+     */
+    java.util.List<java.lang.String>
+        getSolutionList();
+    /**
+     * <pre>
+     * UCI moves from fen: the solver's move, the reply, and so on.
+     * </pre>
+     *
+     * <code>repeated string solution = 4 [json_name = "solution"];</code>
+     * @return The count of solution.
+     */
+    int getSolutionCount();
+    /**
+     * <pre>
+     * UCI moves from fen: the solver's move, the reply, and so on.
+     * </pre>
+     *
+     * <code>repeated string solution = 4 [json_name = "solution"];</code>
+     * @param index The index of the element to return.
+     * @return The solution at the given index.
+     */
+    java.lang.String getSolution(int index);
+    /**
+     * <pre>
+     * UCI moves from fen: the solver's move, the reply, and so on.
+     * </pre>
+     *
+     * <code>repeated string solution = 4 [json_name = "solution"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the solution at the given index.
+     */
+    com.google.protobuf.ByteString
+        getSolutionBytes(int index);
+
+    /**
+     * <pre>
+     * 0 when the puzzle has none (my_games).
+     * </pre>
+     *
+     * <code>int32 rating = 5 [json_name = "rating"];</code>
+     * @return The rating.
+     */
+    int getRating();
+
+    /**
+     * <code>repeated string themes = 6 [json_name = "themes"];</code>
+     * @return A list containing the themes.
+     */
+    java.util.List<java.lang.String>
+        getThemesList();
+    /**
+     * <code>repeated string themes = 6 [json_name = "themes"];</code>
+     * @return The count of themes.
+     */
+    int getThemesCount();
+    /**
+     * <code>repeated string themes = 6 [json_name = "themes"];</code>
+     * @param index The index of the element to return.
+     * @return The themes at the given index.
+     */
+    java.lang.String getThemes(int index);
+    /**
+     * <code>repeated string themes = 6 [json_name = "themes"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the themes at the given index.
+     */
+    com.google.protobuf.ByteString
+        getThemesBytes(int index);
+
+    /**
+     * <pre>
+     * The opponent's move that led to fen (UCI), for a library puzzle.
+     * </pre>
+     *
+     * <code>string last_move = 7 [json_name = "lastMove"];</code>
+     * @return The lastMove.
+     */
+    java.lang.String getLastMove();
+    /**
+     * <pre>
+     * The opponent's move that led to fen (UCI), for a library puzzle.
+     * </pre>
+     *
+     * <code>string last_move = 7 [json_name = "lastMove"];</code>
+     * @return The bytes for lastMove.
+     */
+    com.google.protobuf.ByteString
+        getLastMoveBytes();
+
+    /**
+     * <pre>
+     * The theme the item was picked for, with group_by_theme.
+     * </pre>
+     *
+     * <code>string group = 8 [json_name = "group"];</code>
+     * @return The group.
+     */
+    java.lang.String getGroup();
+    /**
+     * <pre>
+     * The theme the item was picked for, with group_by_theme.
+     * </pre>
+     *
+     * <code>string group = 8 [json_name = "group"];</code>
+     * @return The bytes for group.
+     */
+    com.google.protobuf.ByteString
+        getGroupBytes();
+
+    /**
+     * <pre>
+     * my_games: where the position comes from.
+     * </pre>
+     *
+     * <code>string title = 9 [json_name = "title"];</code>
+     * @return The title.
+     */
+    java.lang.String getTitle();
+    /**
+     * <pre>
+     * my_games: where the position comes from.
+     * </pre>
+     *
+     * <code>string title = 9 [json_name = "title"];</code>
+     * @return The bytes for title.
+     */
+    com.google.protobuf.ByteString
+        getTitleBytes();
+
+    /**
+     * <code>string opening = 10 [json_name = "opening"];</code>
+     * @return The opening.
+     */
+    java.lang.String getOpening();
+    /**
+     * <code>string opening = 10 [json_name = "opening"];</code>
+     * @return The bytes for opening.
+     */
+    com.google.protobuf.ByteString
+        getOpeningBytes();
+
+    /**
+     * <pre>
+     * The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+     * </pre>
+     *
+     * <code>string played = 11 [json_name = "played"];</code>
+     * @return The played.
+     */
+    java.lang.String getPlayed();
+    /**
+     * <pre>
+     * The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+     * </pre>
+     *
+     * <code>string played = 11 [json_name = "played"];</code>
+     * @return The bytes for played.
+     */
+    com.google.protobuf.ByteString
+        getPlayedBytes();
+
+    /**
+     * <code>string cls = 12 [json_name = "cls"];</code>
+     * @return The cls.
+     */
+    java.lang.String getCls();
+    /**
+     * <code>string cls = 12 [json_name = "cls"];</code>
+     * @return The bytes for cls.
+     */
+    com.google.protobuf.ByteString
+        getClsBytes();
+  }
+  /**
+   * <pre>
+   * WorksheetItem is a puzzle ready to print: the position to solve (the opponent's first move already played) and the
+   * solution from there.
+   * </pre>
+   *
+   * Protobuf type {@code chess.v1.WorksheetItem}
+   */
+  public static final class WorksheetItem extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.WorksheetItem)
+      WorksheetItemOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        WorksheetItem.class.getName());
+    }
+    // Use WorksheetItem.newBuilder() to construct.
+    private WorksheetItem(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private WorksheetItem() {
+      id_ = "";
+      source_ = "";
+      fen_ = "";
+      solution_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      themes_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      lastMove_ = "";
+      group_ = "";
+      title_ = "";
+      opening_ = "";
+      played_ = "";
+      cls_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_WorksheetItem_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_WorksheetItem_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.WorksheetItem.class, chess.v1.Chess.WorksheetItem.Builder.class);
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object id_ = "";
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        id_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        id_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SOURCE_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object source_ = "";
+    /**
+     * <pre>
+     * library | my_games
+     * </pre>
+     *
+     * <code>string source = 2 [json_name = "source"];</code>
+     * @return The source.
+     */
+    @java.lang.Override
+    public java.lang.String getSource() {
+      java.lang.Object ref = source_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        source_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * library | my_games
+     * </pre>
+     *
+     * <code>string source = 2 [json_name = "source"];</code>
+     * @return The bytes for source.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSourceBytes() {
+      java.lang.Object ref = source_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        source_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int FEN_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object fen_ = "";
+    /**
+     * <code>string fen = 3 [json_name = "fen"];</code>
+     * @return The fen.
+     */
+    @java.lang.Override
+    public java.lang.String getFen() {
+      java.lang.Object ref = fen_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        fen_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string fen = 3 [json_name = "fen"];</code>
+     * @return The bytes for fen.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getFenBytes() {
+      java.lang.Object ref = fen_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        fen_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SOLUTION_FIELD_NUMBER = 4;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList solution_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    /**
+     * <pre>
+     * UCI moves from fen: the solver's move, the reply, and so on.
+     * </pre>
+     *
+     * <code>repeated string solution = 4 [json_name = "solution"];</code>
+     * @return A list containing the solution.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getSolutionList() {
+      return solution_;
+    }
+    /**
+     * <pre>
+     * UCI moves from fen: the solver's move, the reply, and so on.
+     * </pre>
+     *
+     * <code>repeated string solution = 4 [json_name = "solution"];</code>
+     * @return The count of solution.
+     */
+    public int getSolutionCount() {
+      return solution_.size();
+    }
+    /**
+     * <pre>
+     * UCI moves from fen: the solver's move, the reply, and so on.
+     * </pre>
+     *
+     * <code>repeated string solution = 4 [json_name = "solution"];</code>
+     * @param index The index of the element to return.
+     * @return The solution at the given index.
+     */
+    public java.lang.String getSolution(int index) {
+      return solution_.get(index);
+    }
+    /**
+     * <pre>
+     * UCI moves from fen: the solver's move, the reply, and so on.
+     * </pre>
+     *
+     * <code>repeated string solution = 4 [json_name = "solution"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the solution at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getSolutionBytes(int index) {
+      return solution_.getByteString(index);
+    }
+
+    public static final int RATING_FIELD_NUMBER = 5;
+    private int rating_ = 0;
+    /**
+     * <pre>
+     * 0 when the puzzle has none (my_games).
+     * </pre>
+     *
+     * <code>int32 rating = 5 [json_name = "rating"];</code>
+     * @return The rating.
+     */
+    @java.lang.Override
+    public int getRating() {
+      return rating_;
+    }
+
+    public static final int THEMES_FIELD_NUMBER = 6;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList themes_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    /**
+     * <code>repeated string themes = 6 [json_name = "themes"];</code>
+     * @return A list containing the themes.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getThemesList() {
+      return themes_;
+    }
+    /**
+     * <code>repeated string themes = 6 [json_name = "themes"];</code>
+     * @return The count of themes.
+     */
+    public int getThemesCount() {
+      return themes_.size();
+    }
+    /**
+     * <code>repeated string themes = 6 [json_name = "themes"];</code>
+     * @param index The index of the element to return.
+     * @return The themes at the given index.
+     */
+    public java.lang.String getThemes(int index) {
+      return themes_.get(index);
+    }
+    /**
+     * <code>repeated string themes = 6 [json_name = "themes"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the themes at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getThemesBytes(int index) {
+      return themes_.getByteString(index);
+    }
+
+    public static final int LAST_MOVE_FIELD_NUMBER = 7;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object lastMove_ = "";
+    /**
+     * <pre>
+     * The opponent's move that led to fen (UCI), for a library puzzle.
+     * </pre>
+     *
+     * <code>string last_move = 7 [json_name = "lastMove"];</code>
+     * @return The lastMove.
+     */
+    @java.lang.Override
+    public java.lang.String getLastMove() {
+      java.lang.Object ref = lastMove_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        lastMove_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The opponent's move that led to fen (UCI), for a library puzzle.
+     * </pre>
+     *
+     * <code>string last_move = 7 [json_name = "lastMove"];</code>
+     * @return The bytes for lastMove.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getLastMoveBytes() {
+      java.lang.Object ref = lastMove_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        lastMove_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int GROUP_FIELD_NUMBER = 8;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object group_ = "";
+    /**
+     * <pre>
+     * The theme the item was picked for, with group_by_theme.
+     * </pre>
+     *
+     * <code>string group = 8 [json_name = "group"];</code>
+     * @return The group.
+     */
+    @java.lang.Override
+    public java.lang.String getGroup() {
+      java.lang.Object ref = group_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        group_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The theme the item was picked for, with group_by_theme.
+     * </pre>
+     *
+     * <code>string group = 8 [json_name = "group"];</code>
+     * @return The bytes for group.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getGroupBytes() {
+      java.lang.Object ref = group_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        group_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TITLE_FIELD_NUMBER = 9;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object title_ = "";
+    /**
+     * <pre>
+     * my_games: where the position comes from.
+     * </pre>
+     *
+     * <code>string title = 9 [json_name = "title"];</code>
+     * @return The title.
+     */
+    @java.lang.Override
+    public java.lang.String getTitle() {
+      java.lang.Object ref = title_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        title_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * my_games: where the position comes from.
+     * </pre>
+     *
+     * <code>string title = 9 [json_name = "title"];</code>
+     * @return The bytes for title.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getTitleBytes() {
+      java.lang.Object ref = title_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        title_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int OPENING_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object opening_ = "";
+    /**
+     * <code>string opening = 10 [json_name = "opening"];</code>
+     * @return The opening.
+     */
+    @java.lang.Override
+    public java.lang.String getOpening() {
+      java.lang.Object ref = opening_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        opening_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string opening = 10 [json_name = "opening"];</code>
+     * @return The bytes for opening.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getOpeningBytes() {
+      java.lang.Object ref = opening_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        opening_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PLAYED_FIELD_NUMBER = 11;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object played_ = "";
+    /**
+     * <pre>
+     * The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+     * </pre>
+     *
+     * <code>string played = 11 [json_name = "played"];</code>
+     * @return The played.
+     */
+    @java.lang.Override
+    public java.lang.String getPlayed() {
+      java.lang.Object ref = played_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        played_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+     * </pre>
+     *
+     * <code>string played = 11 [json_name = "played"];</code>
+     * @return The bytes for played.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getPlayedBytes() {
+      java.lang.Object ref = played_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        played_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int CLS_FIELD_NUMBER = 12;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object cls_ = "";
+    /**
+     * <code>string cls = 12 [json_name = "cls"];</code>
+     * @return The cls.
+     */
+    @java.lang.Override
+    public java.lang.String getCls() {
+      java.lang.Object ref = cls_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        cls_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string cls = 12 [json_name = "cls"];</code>
+     * @return The bytes for cls.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getClsBytes() {
+      java.lang.Object ref = cls_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        cls_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(id_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(source_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, source_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(fen_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 3, fen_);
+      }
+      for (int i = 0; i < solution_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 4, solution_.getRaw(i));
+      }
+      if (rating_ != 0) {
+        output.writeInt32(5, rating_);
+      }
+      for (int i = 0; i < themes_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 6, themes_.getRaw(i));
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(lastMove_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 7, lastMove_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(group_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 8, group_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(title_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 9, title_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(opening_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 10, opening_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(played_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 11, played_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(cls_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 12, cls_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(id_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(source_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, source_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(fen_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(3, fen_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < solution_.size(); i++) {
+          dataSize += computeStringSizeNoTag(solution_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getSolutionList().size();
+      }
+      if (rating_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, rating_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < themes_.size(); i++) {
+          dataSize += computeStringSizeNoTag(themes_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getThemesList().size();
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(lastMove_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(7, lastMove_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(group_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(8, group_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(title_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(9, title_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(opening_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(10, opening_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(played_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(11, played_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(cls_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(12, cls_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.WorksheetItem)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.WorksheetItem other = (chess.v1.Chess.WorksheetItem) obj;
+
+      if (!getId()
+          .equals(other.getId())) return false;
+      if (!getSource()
+          .equals(other.getSource())) return false;
+      if (!getFen()
+          .equals(other.getFen())) return false;
+      if (!getSolutionList()
+          .equals(other.getSolutionList())) return false;
+      if (getRating()
+          != other.getRating()) return false;
+      if (!getThemesList()
+          .equals(other.getThemesList())) return false;
+      if (!getLastMove()
+          .equals(other.getLastMove())) return false;
+      if (!getGroup()
+          .equals(other.getGroup())) return false;
+      if (!getTitle()
+          .equals(other.getTitle())) return false;
+      if (!getOpening()
+          .equals(other.getOpening())) return false;
+      if (!getPlayed()
+          .equals(other.getPlayed())) return false;
+      if (!getCls()
+          .equals(other.getCls())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + SOURCE_FIELD_NUMBER;
+      hash = (53 * hash) + getSource().hashCode();
+      hash = (37 * hash) + FEN_FIELD_NUMBER;
+      hash = (53 * hash) + getFen().hashCode();
+      if (getSolutionCount() > 0) {
+        hash = (37 * hash) + SOLUTION_FIELD_NUMBER;
+        hash = (53 * hash) + getSolutionList().hashCode();
+      }
+      hash = (37 * hash) + RATING_FIELD_NUMBER;
+      hash = (53 * hash) + getRating();
+      if (getThemesCount() > 0) {
+        hash = (37 * hash) + THEMES_FIELD_NUMBER;
+        hash = (53 * hash) + getThemesList().hashCode();
+      }
+      hash = (37 * hash) + LAST_MOVE_FIELD_NUMBER;
+      hash = (53 * hash) + getLastMove().hashCode();
+      hash = (37 * hash) + GROUP_FIELD_NUMBER;
+      hash = (53 * hash) + getGroup().hashCode();
+      hash = (37 * hash) + TITLE_FIELD_NUMBER;
+      hash = (53 * hash) + getTitle().hashCode();
+      hash = (37 * hash) + OPENING_FIELD_NUMBER;
+      hash = (53 * hash) + getOpening().hashCode();
+      hash = (37 * hash) + PLAYED_FIELD_NUMBER;
+      hash = (53 * hash) + getPlayed().hashCode();
+      hash = (37 * hash) + CLS_FIELD_NUMBER;
+      hash = (53 * hash) + getCls().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.WorksheetItem parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.WorksheetItem parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetItem parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.WorksheetItem parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetItem parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.WorksheetItem parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetItem parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.WorksheetItem parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.WorksheetItem parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.WorksheetItem parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetItem parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.WorksheetItem parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.WorksheetItem prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * WorksheetItem is a puzzle ready to print: the position to solve (the opponent's first move already played) and the
+     * solution from there.
+     * </pre>
+     *
+     * Protobuf type {@code chess.v1.WorksheetItem}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.WorksheetItem)
+        chess.v1.Chess.WorksheetItemOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_WorksheetItem_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_WorksheetItem_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.WorksheetItem.class, chess.v1.Chess.WorksheetItem.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.WorksheetItem.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        id_ = "";
+        source_ = "";
+        fen_ = "";
+        solution_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+        rating_ = 0;
+        themes_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+        lastMove_ = "";
+        group_ = "";
+        title_ = "";
+        opening_ = "";
+        played_ = "";
+        cls_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_WorksheetItem_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.WorksheetItem getDefaultInstanceForType() {
+        return chess.v1.Chess.WorksheetItem.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.WorksheetItem build() {
+        chess.v1.Chess.WorksheetItem result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.WorksheetItem buildPartial() {
+        chess.v1.Chess.WorksheetItem result = new chess.v1.Chess.WorksheetItem(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Chess.WorksheetItem result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.id_ = id_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.source_ = source_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.fen_ = fen_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          solution_.makeImmutable();
+          result.solution_ = solution_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.rating_ = rating_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          themes_.makeImmutable();
+          result.themes_ = themes_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.lastMove_ = lastMove_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.group_ = group_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.title_ = title_;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.opening_ = opening_;
+        }
+        if (((from_bitField0_ & 0x00000400) != 0)) {
+          result.played_ = played_;
+        }
+        if (((from_bitField0_ & 0x00000800) != 0)) {
+          result.cls_ = cls_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.WorksheetItem) {
+          return mergeFrom((chess.v1.Chess.WorksheetItem)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.WorksheetItem other) {
+        if (other == chess.v1.Chess.WorksheetItem.getDefaultInstance()) return this;
+        if (!other.getId().isEmpty()) {
+          id_ = other.id_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getSource().isEmpty()) {
+          source_ = other.source_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (!other.getFen().isEmpty()) {
+          fen_ = other.fen_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        if (!other.solution_.isEmpty()) {
+          if (solution_.isEmpty()) {
+            solution_ = other.solution_;
+            bitField0_ |= 0x00000008;
+          } else {
+            ensureSolutionIsMutable();
+            solution_.addAll(other.solution_);
+          }
+          onChanged();
+        }
+        if (other.getRating() != 0) {
+          setRating(other.getRating());
+        }
+        if (!other.themes_.isEmpty()) {
+          if (themes_.isEmpty()) {
+            themes_ = other.themes_;
+            bitField0_ |= 0x00000020;
+          } else {
+            ensureThemesIsMutable();
+            themes_.addAll(other.themes_);
+          }
+          onChanged();
+        }
+        if (!other.getLastMove().isEmpty()) {
+          lastMove_ = other.lastMove_;
+          bitField0_ |= 0x00000040;
+          onChanged();
+        }
+        if (!other.getGroup().isEmpty()) {
+          group_ = other.group_;
+          bitField0_ |= 0x00000080;
+          onChanged();
+        }
+        if (!other.getTitle().isEmpty()) {
+          title_ = other.title_;
+          bitField0_ |= 0x00000100;
+          onChanged();
+        }
+        if (!other.getOpening().isEmpty()) {
+          opening_ = other.opening_;
+          bitField0_ |= 0x00000200;
+          onChanged();
+        }
+        if (!other.getPlayed().isEmpty()) {
+          played_ = other.played_;
+          bitField0_ |= 0x00000400;
+          onChanged();
+        }
+        if (!other.getCls().isEmpty()) {
+          cls_ = other.cls_;
+          bitField0_ |= 0x00000800;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                id_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                source_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                fen_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              case 34: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureSolutionIsMutable();
+                solution_.add(s);
+                break;
+              } // case 34
+              case 40: {
+                rating_ = input.readInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              case 50: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureThemesIsMutable();
+                themes_.add(s);
+                break;
+              } // case 50
+              case 58: {
+                lastMove_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 58
+              case 66: {
+                group_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 66
+              case 74: {
+                title_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 74
+              case 82: {
+                opening_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 82
+              case 90: {
+                played_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000400;
+                break;
+              } // case 90
+              case 98: {
+                cls_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000800;
+                break;
+              } // case 98
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object id_ = "";
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return The id.
+       */
+      public java.lang.String getId() {
+        java.lang.Object ref = id_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          id_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return The bytes for id.
+       */
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        java.lang.Object ref = id_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          id_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        id_ = getDefaultInstance().getId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object source_ = "";
+      /**
+       * <pre>
+       * library | my_games
+       * </pre>
+       *
+       * <code>string source = 2 [json_name = "source"];</code>
+       * @return The source.
+       */
+      public java.lang.String getSource() {
+        java.lang.Object ref = source_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          source_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * library | my_games
+       * </pre>
+       *
+       * <code>string source = 2 [json_name = "source"];</code>
+       * @return The bytes for source.
+       */
+      public com.google.protobuf.ByteString
+          getSourceBytes() {
+        java.lang.Object ref = source_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          source_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * library | my_games
+       * </pre>
+       *
+       * <code>string source = 2 [json_name = "source"];</code>
+       * @param value The source to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSource(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        source_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * library | my_games
+       * </pre>
+       *
+       * <code>string source = 2 [json_name = "source"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSource() {
+        source_ = getDefaultInstance().getSource();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * library | my_games
+       * </pre>
+       *
+       * <code>string source = 2 [json_name = "source"];</code>
+       * @param value The bytes for source to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSourceBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        source_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object fen_ = "";
+      /**
+       * <code>string fen = 3 [json_name = "fen"];</code>
+       * @return The fen.
+       */
+      public java.lang.String getFen() {
+        java.lang.Object ref = fen_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          fen_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string fen = 3 [json_name = "fen"];</code>
+       * @return The bytes for fen.
+       */
+      public com.google.protobuf.ByteString
+          getFenBytes() {
+        java.lang.Object ref = fen_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          fen_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string fen = 3 [json_name = "fen"];</code>
+       * @param value The fen to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFen(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        fen_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string fen = 3 [json_name = "fen"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFen() {
+        fen_ = getDefaultInstance().getFen();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string fen = 3 [json_name = "fen"];</code>
+       * @param value The bytes for fen to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFenBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        fen_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.LazyStringArrayList solution_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      private void ensureSolutionIsMutable() {
+        if (!solution_.isModifiable()) {
+          solution_ = new com.google.protobuf.LazyStringArrayList(solution_);
+        }
+        bitField0_ |= 0x00000008;
+      }
+      /**
+       * <pre>
+       * UCI moves from fen: the solver's move, the reply, and so on.
+       * </pre>
+       *
+       * <code>repeated string solution = 4 [json_name = "solution"];</code>
+       * @return A list containing the solution.
+       */
+      public com.google.protobuf.ProtocolStringList
+          getSolutionList() {
+        solution_.makeImmutable();
+        return solution_;
+      }
+      /**
+       * <pre>
+       * UCI moves from fen: the solver's move, the reply, and so on.
+       * </pre>
+       *
+       * <code>repeated string solution = 4 [json_name = "solution"];</code>
+       * @return The count of solution.
+       */
+      public int getSolutionCount() {
+        return solution_.size();
+      }
+      /**
+       * <pre>
+       * UCI moves from fen: the solver's move, the reply, and so on.
+       * </pre>
+       *
+       * <code>repeated string solution = 4 [json_name = "solution"];</code>
+       * @param index The index of the element to return.
+       * @return The solution at the given index.
+       */
+      public java.lang.String getSolution(int index) {
+        return solution_.get(index);
+      }
+      /**
+       * <pre>
+       * UCI moves from fen: the solver's move, the reply, and so on.
+       * </pre>
+       *
+       * <code>repeated string solution = 4 [json_name = "solution"];</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the solution at the given index.
+       */
+      public com.google.protobuf.ByteString
+          getSolutionBytes(int index) {
+        return solution_.getByteString(index);
+      }
+      /**
+       * <pre>
+       * UCI moves from fen: the solver's move, the reply, and so on.
+       * </pre>
+       *
+       * <code>repeated string solution = 4 [json_name = "solution"];</code>
+       * @param index The index to set the value at.
+       * @param value The solution to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSolution(
+          int index, java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureSolutionIsMutable();
+        solution_.set(index, value);
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * UCI moves from fen: the solver's move, the reply, and so on.
+       * </pre>
+       *
+       * <code>repeated string solution = 4 [json_name = "solution"];</code>
+       * @param value The solution to add.
+       * @return This builder for chaining.
+       */
+      public Builder addSolution(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureSolutionIsMutable();
+        solution_.add(value);
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * UCI moves from fen: the solver's move, the reply, and so on.
+       * </pre>
+       *
+       * <code>repeated string solution = 4 [json_name = "solution"];</code>
+       * @param values The solution to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllSolution(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureSolutionIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, solution_);
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * UCI moves from fen: the solver's move, the reply, and so on.
+       * </pre>
+       *
+       * <code>repeated string solution = 4 [json_name = "solution"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSolution() {
+        solution_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000008);;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * UCI moves from fen: the solver's move, the reply, and so on.
+       * </pre>
+       *
+       * <code>repeated string solution = 4 [json_name = "solution"];</code>
+       * @param value The bytes of the solution to add.
+       * @return This builder for chaining.
+       */
+      public Builder addSolutionBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        ensureSolutionIsMutable();
+        solution_.add(value);
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+
+      private int rating_ ;
+      /**
+       * <pre>
+       * 0 when the puzzle has none (my_games).
+       * </pre>
+       *
+       * <code>int32 rating = 5 [json_name = "rating"];</code>
+       * @return The rating.
+       */
+      @java.lang.Override
+      public int getRating() {
+        return rating_;
+      }
+      /**
+       * <pre>
+       * 0 when the puzzle has none (my_games).
+       * </pre>
+       *
+       * <code>int32 rating = 5 [json_name = "rating"];</code>
+       * @param value The rating to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRating(int value) {
+
+        rating_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 0 when the puzzle has none (my_games).
+       * </pre>
+       *
+       * <code>int32 rating = 5 [json_name = "rating"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRating() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        rating_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.LazyStringArrayList themes_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      private void ensureThemesIsMutable() {
+        if (!themes_.isModifiable()) {
+          themes_ = new com.google.protobuf.LazyStringArrayList(themes_);
+        }
+        bitField0_ |= 0x00000020;
+      }
+      /**
+       * <code>repeated string themes = 6 [json_name = "themes"];</code>
+       * @return A list containing the themes.
+       */
+      public com.google.protobuf.ProtocolStringList
+          getThemesList() {
+        themes_.makeImmutable();
+        return themes_;
+      }
+      /**
+       * <code>repeated string themes = 6 [json_name = "themes"];</code>
+       * @return The count of themes.
+       */
+      public int getThemesCount() {
+        return themes_.size();
+      }
+      /**
+       * <code>repeated string themes = 6 [json_name = "themes"];</code>
+       * @param index The index of the element to return.
+       * @return The themes at the given index.
+       */
+      public java.lang.String getThemes(int index) {
+        return themes_.get(index);
+      }
+      /**
+       * <code>repeated string themes = 6 [json_name = "themes"];</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the themes at the given index.
+       */
+      public com.google.protobuf.ByteString
+          getThemesBytes(int index) {
+        return themes_.getByteString(index);
+      }
+      /**
+       * <code>repeated string themes = 6 [json_name = "themes"];</code>
+       * @param index The index to set the value at.
+       * @param value The themes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setThemes(
+          int index, java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureThemesIsMutable();
+        themes_.set(index, value);
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string themes = 6 [json_name = "themes"];</code>
+       * @param value The themes to add.
+       * @return This builder for chaining.
+       */
+      public Builder addThemes(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureThemesIsMutable();
+        themes_.add(value);
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string themes = 6 [json_name = "themes"];</code>
+       * @param values The themes to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllThemes(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureThemesIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, themes_);
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string themes = 6 [json_name = "themes"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearThemes() {
+        themes_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000020);;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string themes = 6 [json_name = "themes"];</code>
+       * @param value The bytes of the themes to add.
+       * @return This builder for chaining.
+       */
+      public Builder addThemesBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        ensureThemesIsMutable();
+        themes_.add(value);
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object lastMove_ = "";
+      /**
+       * <pre>
+       * The opponent's move that led to fen (UCI), for a library puzzle.
+       * </pre>
+       *
+       * <code>string last_move = 7 [json_name = "lastMove"];</code>
+       * @return The lastMove.
+       */
+      public java.lang.String getLastMove() {
+        java.lang.Object ref = lastMove_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          lastMove_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The opponent's move that led to fen (UCI), for a library puzzle.
+       * </pre>
+       *
+       * <code>string last_move = 7 [json_name = "lastMove"];</code>
+       * @return The bytes for lastMove.
+       */
+      public com.google.protobuf.ByteString
+          getLastMoveBytes() {
+        java.lang.Object ref = lastMove_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          lastMove_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The opponent's move that led to fen (UCI), for a library puzzle.
+       * </pre>
+       *
+       * <code>string last_move = 7 [json_name = "lastMove"];</code>
+       * @param value The lastMove to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLastMove(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        lastMove_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The opponent's move that led to fen (UCI), for a library puzzle.
+       * </pre>
+       *
+       * <code>string last_move = 7 [json_name = "lastMove"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLastMove() {
+        lastMove_ = getDefaultInstance().getLastMove();
+        bitField0_ = (bitField0_ & ~0x00000040);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The opponent's move that led to fen (UCI), for a library puzzle.
+       * </pre>
+       *
+       * <code>string last_move = 7 [json_name = "lastMove"];</code>
+       * @param value The bytes for lastMove to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLastMoveBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        lastMove_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object group_ = "";
+      /**
+       * <pre>
+       * The theme the item was picked for, with group_by_theme.
+       * </pre>
+       *
+       * <code>string group = 8 [json_name = "group"];</code>
+       * @return The group.
+       */
+      public java.lang.String getGroup() {
+        java.lang.Object ref = group_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          group_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The theme the item was picked for, with group_by_theme.
+       * </pre>
+       *
+       * <code>string group = 8 [json_name = "group"];</code>
+       * @return The bytes for group.
+       */
+      public com.google.protobuf.ByteString
+          getGroupBytes() {
+        java.lang.Object ref = group_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          group_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The theme the item was picked for, with group_by_theme.
+       * </pre>
+       *
+       * <code>string group = 8 [json_name = "group"];</code>
+       * @param value The group to set.
+       * @return This builder for chaining.
+       */
+      public Builder setGroup(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        group_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The theme the item was picked for, with group_by_theme.
+       * </pre>
+       *
+       * <code>string group = 8 [json_name = "group"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearGroup() {
+        group_ = getDefaultInstance().getGroup();
+        bitField0_ = (bitField0_ & ~0x00000080);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The theme the item was picked for, with group_by_theme.
+       * </pre>
+       *
+       * <code>string group = 8 [json_name = "group"];</code>
+       * @param value The bytes for group to set.
+       * @return This builder for chaining.
+       */
+      public Builder setGroupBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        group_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object title_ = "";
+      /**
+       * <pre>
+       * my_games: where the position comes from.
+       * </pre>
+       *
+       * <code>string title = 9 [json_name = "title"];</code>
+       * @return The title.
+       */
+      public java.lang.String getTitle() {
+        java.lang.Object ref = title_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          title_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * my_games: where the position comes from.
+       * </pre>
+       *
+       * <code>string title = 9 [json_name = "title"];</code>
+       * @return The bytes for title.
+       */
+      public com.google.protobuf.ByteString
+          getTitleBytes() {
+        java.lang.Object ref = title_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          title_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * my_games: where the position comes from.
+       * </pre>
+       *
+       * <code>string title = 9 [json_name = "title"];</code>
+       * @param value The title to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTitle(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        title_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * my_games: where the position comes from.
+       * </pre>
+       *
+       * <code>string title = 9 [json_name = "title"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTitle() {
+        title_ = getDefaultInstance().getTitle();
+        bitField0_ = (bitField0_ & ~0x00000100);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * my_games: where the position comes from.
+       * </pre>
+       *
+       * <code>string title = 9 [json_name = "title"];</code>
+       * @param value The bytes for title to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTitleBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        title_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object opening_ = "";
+      /**
+       * <code>string opening = 10 [json_name = "opening"];</code>
+       * @return The opening.
+       */
+      public java.lang.String getOpening() {
+        java.lang.Object ref = opening_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          opening_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string opening = 10 [json_name = "opening"];</code>
+       * @return The bytes for opening.
+       */
+      public com.google.protobuf.ByteString
+          getOpeningBytes() {
+        java.lang.Object ref = opening_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          opening_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string opening = 10 [json_name = "opening"];</code>
+       * @param value The opening to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOpening(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        opening_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string opening = 10 [json_name = "opening"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOpening() {
+        opening_ = getDefaultInstance().getOpening();
+        bitField0_ = (bitField0_ & ~0x00000200);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string opening = 10 [json_name = "opening"];</code>
+       * @param value The bytes for opening to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOpeningBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        opening_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object played_ = "";
+      /**
+       * <pre>
+       * The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+       * </pre>
+       *
+       * <code>string played = 11 [json_name = "played"];</code>
+       * @return The played.
+       */
+      public java.lang.String getPlayed() {
+        java.lang.Object ref = played_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          played_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+       * </pre>
+       *
+       * <code>string played = 11 [json_name = "played"];</code>
+       * @return The bytes for played.
+       */
+      public com.google.protobuf.ByteString
+          getPlayedBytes() {
+        java.lang.Object ref = played_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          played_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+       * </pre>
+       *
+       * <code>string played = 11 [json_name = "played"];</code>
+       * @param value The played to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPlayed(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        played_ = value;
+        bitField0_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+       * </pre>
+       *
+       * <code>string played = 11 [json_name = "played"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPlayed() {
+        played_ = getDefaultInstance().getPlayed();
+        bitField0_ = (bitField0_ & ~0x00000400);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The move that was played in the game (UCI) and the verdict of the analysis (mistake | blunder).
+       * </pre>
+       *
+       * <code>string played = 11 [json_name = "played"];</code>
+       * @param value The bytes for played to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPlayedBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        played_ = value;
+        bitField0_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object cls_ = "";
+      /**
+       * <code>string cls = 12 [json_name = "cls"];</code>
+       * @return The cls.
+       */
+      public java.lang.String getCls() {
+        java.lang.Object ref = cls_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          cls_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string cls = 12 [json_name = "cls"];</code>
+       * @return The bytes for cls.
+       */
+      public com.google.protobuf.ByteString
+          getClsBytes() {
+        java.lang.Object ref = cls_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          cls_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string cls = 12 [json_name = "cls"];</code>
+       * @param value The cls to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCls(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        cls_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string cls = 12 [json_name = "cls"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCls() {
+        cls_ = getDefaultInstance().getCls();
+        bitField0_ = (bitField0_ & ~0x00000800);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string cls = 12 [json_name = "cls"];</code>
+       * @param value The bytes for cls to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        cls_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.WorksheetItem)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.WorksheetItem)
+    private static final chess.v1.Chess.WorksheetItem DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.WorksheetItem();
+    }
+
+    public static chess.v1.Chess.WorksheetItem getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<WorksheetItem>
+        PARSER = new com.google.protobuf.AbstractParser<WorksheetItem>() {
+      @java.lang.Override
+      public WorksheetItem parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<WorksheetItem> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<WorksheetItem> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetItem getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface WorksheetVersionOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.WorksheetVersion)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    java.util.List<chess.v1.Chess.WorksheetItem> 
+        getItemsList();
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    chess.v1.Chess.WorksheetItem getItems(int index);
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    int getItemsCount();
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    java.util.List<? extends chess.v1.Chess.WorksheetItemOrBuilder> 
+        getItemsOrBuilderList();
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    chess.v1.Chess.WorksheetItemOrBuilder getItemsOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code chess.v1.WorksheetVersion}
+   */
+  public static final class WorksheetVersion extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.WorksheetVersion)
+      WorksheetVersionOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        WorksheetVersion.class.getName());
+    }
+    // Use WorksheetVersion.newBuilder() to construct.
+    private WorksheetVersion(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private WorksheetVersion() {
+      items_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_WorksheetVersion_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_WorksheetVersion_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.WorksheetVersion.class, chess.v1.Chess.WorksheetVersion.Builder.class);
+    }
+
+    public static final int ITEMS_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private java.util.List<chess.v1.Chess.WorksheetItem> items_;
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<chess.v1.Chess.WorksheetItem> getItemsList() {
+      return items_;
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends chess.v1.Chess.WorksheetItemOrBuilder> 
+        getItemsOrBuilderList() {
+      return items_;
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    @java.lang.Override
+    public int getItemsCount() {
+      return items_.size();
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetItem getItems(int index) {
+      return items_.get(index);
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetItemOrBuilder getItemsOrBuilder(
+        int index) {
+      return items_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < items_.size(); i++) {
+        output.writeMessage(1, items_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < items_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, items_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.WorksheetVersion)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.WorksheetVersion other = (chess.v1.Chess.WorksheetVersion) obj;
+
+      if (!getItemsList()
+          .equals(other.getItemsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getItemsCount() > 0) {
+        hash = (37 * hash) + ITEMS_FIELD_NUMBER;
+        hash = (53 * hash) + getItemsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.WorksheetVersion parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.WorksheetVersion parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetVersion parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.WorksheetVersion parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetVersion parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.WorksheetVersion parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetVersion parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.WorksheetVersion parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.WorksheetVersion parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.WorksheetVersion parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetVersion parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.WorksheetVersion parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.WorksheetVersion prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.WorksheetVersion}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.WorksheetVersion)
+        chess.v1.Chess.WorksheetVersionOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_WorksheetVersion_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_WorksheetVersion_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.WorksheetVersion.class, chess.v1.Chess.WorksheetVersion.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.WorksheetVersion.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (itemsBuilder_ == null) {
+          items_ = java.util.Collections.emptyList();
+        } else {
+          items_ = null;
+          itemsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_WorksheetVersion_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.WorksheetVersion getDefaultInstanceForType() {
+        return chess.v1.Chess.WorksheetVersion.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.WorksheetVersion build() {
+        chess.v1.Chess.WorksheetVersion result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.WorksheetVersion buildPartial() {
+        chess.v1.Chess.WorksheetVersion result = new chess.v1.Chess.WorksheetVersion(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(chess.v1.Chess.WorksheetVersion result) {
+        if (itemsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            items_ = java.util.Collections.unmodifiableList(items_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.items_ = items_;
+        } else {
+          result.items_ = itemsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(chess.v1.Chess.WorksheetVersion result) {
+        int from_bitField0_ = bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.WorksheetVersion) {
+          return mergeFrom((chess.v1.Chess.WorksheetVersion)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.WorksheetVersion other) {
+        if (other == chess.v1.Chess.WorksheetVersion.getDefaultInstance()) return this;
+        if (itemsBuilder_ == null) {
+          if (!other.items_.isEmpty()) {
+            if (items_.isEmpty()) {
+              items_ = other.items_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureItemsIsMutable();
+              items_.addAll(other.items_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.items_.isEmpty()) {
+            if (itemsBuilder_.isEmpty()) {
+              itemsBuilder_.dispose();
+              itemsBuilder_ = null;
+              items_ = other.items_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              itemsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getItemsFieldBuilder() : null;
+            } else {
+              itemsBuilder_.addAllMessages(other.items_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                chess.v1.Chess.WorksheetItem m =
+                    input.readMessage(
+                        chess.v1.Chess.WorksheetItem.parser(),
+                        extensionRegistry);
+                if (itemsBuilder_ == null) {
+                  ensureItemsIsMutable();
+                  items_.add(m);
+                } else {
+                  itemsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<chess.v1.Chess.WorksheetItem> items_ =
+        java.util.Collections.emptyList();
+      private void ensureItemsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          items_ = new java.util.ArrayList<chess.v1.Chess.WorksheetItem>(items_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.WorksheetItem, chess.v1.Chess.WorksheetItem.Builder, chess.v1.Chess.WorksheetItemOrBuilder> itemsBuilder_;
+
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public java.util.List<chess.v1.Chess.WorksheetItem> getItemsList() {
+        if (itemsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(items_);
+        } else {
+          return itemsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public int getItemsCount() {
+        if (itemsBuilder_ == null) {
+          return items_.size();
+        } else {
+          return itemsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public chess.v1.Chess.WorksheetItem getItems(int index) {
+        if (itemsBuilder_ == null) {
+          return items_.get(index);
+        } else {
+          return itemsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public Builder setItems(
+          int index, chess.v1.Chess.WorksheetItem value) {
+        if (itemsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureItemsIsMutable();
+          items_.set(index, value);
+          onChanged();
+        } else {
+          itemsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public Builder setItems(
+          int index, chess.v1.Chess.WorksheetItem.Builder builderForValue) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          items_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          itemsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public Builder addItems(chess.v1.Chess.WorksheetItem value) {
+        if (itemsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureItemsIsMutable();
+          items_.add(value);
+          onChanged();
+        } else {
+          itemsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public Builder addItems(
+          int index, chess.v1.Chess.WorksheetItem value) {
+        if (itemsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureItemsIsMutable();
+          items_.add(index, value);
+          onChanged();
+        } else {
+          itemsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public Builder addItems(
+          chess.v1.Chess.WorksheetItem.Builder builderForValue) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          items_.add(builderForValue.build());
+          onChanged();
+        } else {
+          itemsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public Builder addItems(
+          int index, chess.v1.Chess.WorksheetItem.Builder builderForValue) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          items_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          itemsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public Builder addAllItems(
+          java.lang.Iterable<? extends chess.v1.Chess.WorksheetItem> values) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, items_);
+          onChanged();
+        } else {
+          itemsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public Builder clearItems() {
+        if (itemsBuilder_ == null) {
+          items_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          itemsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public Builder removeItems(int index) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          items_.remove(index);
+          onChanged();
+        } else {
+          itemsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public chess.v1.Chess.WorksheetItem.Builder getItemsBuilder(
+          int index) {
+        return getItemsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public chess.v1.Chess.WorksheetItemOrBuilder getItemsOrBuilder(
+          int index) {
+        if (itemsBuilder_ == null) {
+          return items_.get(index);  } else {
+          return itemsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public java.util.List<? extends chess.v1.Chess.WorksheetItemOrBuilder> 
+           getItemsOrBuilderList() {
+        if (itemsBuilder_ != null) {
+          return itemsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(items_);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public chess.v1.Chess.WorksheetItem.Builder addItemsBuilder() {
+        return getItemsFieldBuilder().addBuilder(
+            chess.v1.Chess.WorksheetItem.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public chess.v1.Chess.WorksheetItem.Builder addItemsBuilder(
+          int index) {
+        return getItemsFieldBuilder().addBuilder(
+            index, chess.v1.Chess.WorksheetItem.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetItem items = 1 [json_name = "items"];</code>
+       */
+      public java.util.List<chess.v1.Chess.WorksheetItem.Builder> 
+           getItemsBuilderList() {
+        return getItemsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.WorksheetItem, chess.v1.Chess.WorksheetItem.Builder, chess.v1.Chess.WorksheetItemOrBuilder> 
+          getItemsFieldBuilder() {
+        if (itemsBuilder_ == null) {
+          itemsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              chess.v1.Chess.WorksheetItem, chess.v1.Chess.WorksheetItem.Builder, chess.v1.Chess.WorksheetItemOrBuilder>(
+                  items_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          items_ = null;
+        }
+        return itemsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.WorksheetVersion)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.WorksheetVersion)
+    private static final chess.v1.Chess.WorksheetVersion DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.WorksheetVersion();
+    }
+
+    public static chess.v1.Chess.WorksheetVersion getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<WorksheetVersion>
+        PARSER = new com.google.protobuf.AbstractParser<WorksheetVersion>() {
+      @java.lang.Override
+      public WorksheetVersion parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<WorksheetVersion> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<WorksheetVersion> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetVersion getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ListWorksheetPuzzlesResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.ListWorksheetPuzzlesResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    java.util.List<chess.v1.Chess.WorksheetVersion> 
+        getVersionsList();
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    chess.v1.Chess.WorksheetVersion getVersions(int index);
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    int getVersionsCount();
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    java.util.List<? extends chess.v1.Chess.WorksheetVersionOrBuilder> 
+        getVersionsOrBuilderList();
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    chess.v1.Chess.WorksheetVersionOrBuilder getVersionsOrBuilder(
+        int index);
+
+    /**
+     * <pre>
+     * How many puzzles fewer than asked were found (count x versions, or the ids asked).
+     * </pre>
+     *
+     * <code>int32 short_by = 2 [json_name = "shortBy"];</code>
+     * @return The shortBy.
+     */
+    int getShortBy();
+  }
+  /**
+   * Protobuf type {@code chess.v1.ListWorksheetPuzzlesResponse}
+   */
+  public static final class ListWorksheetPuzzlesResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.ListWorksheetPuzzlesResponse)
+      ListWorksheetPuzzlesResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ListWorksheetPuzzlesResponse.class.getName());
+    }
+    // Use ListWorksheetPuzzlesResponse.newBuilder() to construct.
+    private ListWorksheetPuzzlesResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ListWorksheetPuzzlesResponse() {
+      versions_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.ListWorksheetPuzzlesResponse.class, chess.v1.Chess.ListWorksheetPuzzlesResponse.Builder.class);
+    }
+
+    public static final int VERSIONS_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private java.util.List<chess.v1.Chess.WorksheetVersion> versions_;
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<chess.v1.Chess.WorksheetVersion> getVersionsList() {
+      return versions_;
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends chess.v1.Chess.WorksheetVersionOrBuilder> 
+        getVersionsOrBuilderList() {
+      return versions_;
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public int getVersionsCount() {
+      return versions_.size();
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetVersion getVersions(int index) {
+      return versions_.get(index);
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetVersionOrBuilder getVersionsOrBuilder(
+        int index) {
+      return versions_.get(index);
+    }
+
+    public static final int SHORT_BY_FIELD_NUMBER = 2;
+    private int shortBy_ = 0;
+    /**
+     * <pre>
+     * How many puzzles fewer than asked were found (count x versions, or the ids asked).
+     * </pre>
+     *
+     * <code>int32 short_by = 2 [json_name = "shortBy"];</code>
+     * @return The shortBy.
+     */
+    @java.lang.Override
+    public int getShortBy() {
+      return shortBy_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < versions_.size(); i++) {
+        output.writeMessage(1, versions_.get(i));
+      }
+      if (shortBy_ != 0) {
+        output.writeInt32(2, shortBy_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < versions_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, versions_.get(i));
+      }
+      if (shortBy_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, shortBy_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.ListWorksheetPuzzlesResponse)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.ListWorksheetPuzzlesResponse other = (chess.v1.Chess.ListWorksheetPuzzlesResponse) obj;
+
+      if (!getVersionsList()
+          .equals(other.getVersionsList())) return false;
+      if (getShortBy()
+          != other.getShortBy()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getVersionsCount() > 0) {
+        hash = (37 * hash) + VERSIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getVersionsList().hashCode();
+      }
+      hash = (37 * hash) + SHORT_BY_FIELD_NUMBER;
+      hash = (53 * hash) + getShortBy();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.ListWorksheetPuzzlesResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.ListWorksheetPuzzlesResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.ListWorksheetPuzzlesResponse)
+        chess.v1.Chess.ListWorksheetPuzzlesResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.ListWorksheetPuzzlesResponse.class, chess.v1.Chess.ListWorksheetPuzzlesResponse.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.ListWorksheetPuzzlesResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (versionsBuilder_ == null) {
+          versions_ = java.util.Collections.emptyList();
+        } else {
+          versions_ = null;
+          versionsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        shortBy_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetPuzzlesResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetPuzzlesResponse getDefaultInstanceForType() {
+        return chess.v1.Chess.ListWorksheetPuzzlesResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetPuzzlesResponse build() {
+        chess.v1.Chess.ListWorksheetPuzzlesResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetPuzzlesResponse buildPartial() {
+        chess.v1.Chess.ListWorksheetPuzzlesResponse result = new chess.v1.Chess.ListWorksheetPuzzlesResponse(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(chess.v1.Chess.ListWorksheetPuzzlesResponse result) {
+        if (versionsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            versions_ = java.util.Collections.unmodifiableList(versions_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.versions_ = versions_;
+        } else {
+          result.versions_ = versionsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(chess.v1.Chess.ListWorksheetPuzzlesResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.shortBy_ = shortBy_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.ListWorksheetPuzzlesResponse) {
+          return mergeFrom((chess.v1.Chess.ListWorksheetPuzzlesResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.ListWorksheetPuzzlesResponse other) {
+        if (other == chess.v1.Chess.ListWorksheetPuzzlesResponse.getDefaultInstance()) return this;
+        if (versionsBuilder_ == null) {
+          if (!other.versions_.isEmpty()) {
+            if (versions_.isEmpty()) {
+              versions_ = other.versions_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureVersionsIsMutable();
+              versions_.addAll(other.versions_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.versions_.isEmpty()) {
+            if (versionsBuilder_.isEmpty()) {
+              versionsBuilder_.dispose();
+              versionsBuilder_ = null;
+              versions_ = other.versions_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              versionsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVersionsFieldBuilder() : null;
+            } else {
+              versionsBuilder_.addAllMessages(other.versions_);
+            }
+          }
+        }
+        if (other.getShortBy() != 0) {
+          setShortBy(other.getShortBy());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                chess.v1.Chess.WorksheetVersion m =
+                    input.readMessage(
+                        chess.v1.Chess.WorksheetVersion.parser(),
+                        extensionRegistry);
+                if (versionsBuilder_ == null) {
+                  ensureVersionsIsMutable();
+                  versions_.add(m);
+                } else {
+                  versionsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 10
+              case 16: {
+                shortBy_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<chess.v1.Chess.WorksheetVersion> versions_ =
+        java.util.Collections.emptyList();
+      private void ensureVersionsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          versions_ = new java.util.ArrayList<chess.v1.Chess.WorksheetVersion>(versions_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.WorksheetVersion, chess.v1.Chess.WorksheetVersion.Builder, chess.v1.Chess.WorksheetVersionOrBuilder> versionsBuilder_;
+
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public java.util.List<chess.v1.Chess.WorksheetVersion> getVersionsList() {
+        if (versionsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(versions_);
+        } else {
+          return versionsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public int getVersionsCount() {
+        if (versionsBuilder_ == null) {
+          return versions_.size();
+        } else {
+          return versionsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetVersion getVersions(int index) {
+        if (versionsBuilder_ == null) {
+          return versions_.get(index);
+        } else {
+          return versionsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder setVersions(
+          int index, chess.v1.Chess.WorksheetVersion value) {
+        if (versionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVersionsIsMutable();
+          versions_.set(index, value);
+          onChanged();
+        } else {
+          versionsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder setVersions(
+          int index, chess.v1.Chess.WorksheetVersion.Builder builderForValue) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          versionsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(chess.v1.Chess.WorksheetVersion value) {
+        if (versionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVersionsIsMutable();
+          versions_.add(value);
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          int index, chess.v1.Chess.WorksheetVersion value) {
+        if (versionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVersionsIsMutable();
+          versions_.add(index, value);
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          chess.v1.Chess.WorksheetVersion.Builder builderForValue) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.add(builderForValue.build());
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          int index, chess.v1.Chess.WorksheetVersion.Builder builderForValue) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addAllVersions(
+          java.lang.Iterable<? extends chess.v1.Chess.WorksheetVersion> values) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, versions_);
+          onChanged();
+        } else {
+          versionsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder clearVersions() {
+        if (versionsBuilder_ == null) {
+          versions_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          versionsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder removeVersions(int index) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.remove(index);
+          onChanged();
+        } else {
+          versionsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetVersion.Builder getVersionsBuilder(
+          int index) {
+        return getVersionsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetVersionOrBuilder getVersionsOrBuilder(
+          int index) {
+        if (versionsBuilder_ == null) {
+          return versions_.get(index);  } else {
+          return versionsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public java.util.List<? extends chess.v1.Chess.WorksheetVersionOrBuilder> 
+           getVersionsOrBuilderList() {
+        if (versionsBuilder_ != null) {
+          return versionsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(versions_);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetVersion.Builder addVersionsBuilder() {
+        return getVersionsFieldBuilder().addBuilder(
+            chess.v1.Chess.WorksheetVersion.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetVersion.Builder addVersionsBuilder(
+          int index) {
+        return getVersionsFieldBuilder().addBuilder(
+            index, chess.v1.Chess.WorksheetVersion.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public java.util.List<chess.v1.Chess.WorksheetVersion.Builder> 
+           getVersionsBuilderList() {
+        return getVersionsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.WorksheetVersion, chess.v1.Chess.WorksheetVersion.Builder, chess.v1.Chess.WorksheetVersionOrBuilder> 
+          getVersionsFieldBuilder() {
+        if (versionsBuilder_ == null) {
+          versionsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              chess.v1.Chess.WorksheetVersion, chess.v1.Chess.WorksheetVersion.Builder, chess.v1.Chess.WorksheetVersionOrBuilder>(
+                  versions_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          versions_ = null;
+        }
+        return versionsBuilder_;
+      }
+
+      private int shortBy_ ;
+      /**
+       * <pre>
+       * How many puzzles fewer than asked were found (count x versions, or the ids asked).
+       * </pre>
+       *
+       * <code>int32 short_by = 2 [json_name = "shortBy"];</code>
+       * @return The shortBy.
+       */
+      @java.lang.Override
+      public int getShortBy() {
+        return shortBy_;
+      }
+      /**
+       * <pre>
+       * How many puzzles fewer than asked were found (count x versions, or the ids asked).
+       * </pre>
+       *
+       * <code>int32 short_by = 2 [json_name = "shortBy"];</code>
+       * @param value The shortBy to set.
+       * @return This builder for chaining.
+       */
+      public Builder setShortBy(int value) {
+
+        shortBy_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * How many puzzles fewer than asked were found (count x versions, or the ids asked).
+       * </pre>
+       *
+       * <code>int32 short_by = 2 [json_name = "shortBy"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearShortBy() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        shortBy_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.ListWorksheetPuzzlesResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.ListWorksheetPuzzlesResponse)
+    private static final chess.v1.Chess.ListWorksheetPuzzlesResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.ListWorksheetPuzzlesResponse();
+    }
+
+    public static chess.v1.Chess.ListWorksheetPuzzlesResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ListWorksheetPuzzlesResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ListWorksheetPuzzlesResponse>() {
+      @java.lang.Override
+      public ListWorksheetPuzzlesResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ListWorksheetPuzzlesResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ListWorksheetPuzzlesResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.ListWorksheetPuzzlesResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface RecordWorksheetRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.RecordWorksheetRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    java.util.List<java.lang.String>
+        getIdsList();
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    int getIdsCount();
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    java.lang.String getIds(int index);
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    com.google.protobuf.ByteString
+        getIdsBytes(int index);
+  }
+  /**
+   * Protobuf type {@code chess.v1.RecordWorksheetRequest}
+   */
+  public static final class RecordWorksheetRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.RecordWorksheetRequest)
+      RecordWorksheetRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        RecordWorksheetRequest.class.getName());
+    }
+    // Use RecordWorksheetRequest.newBuilder() to construct.
+    private RecordWorksheetRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private RecordWorksheetRequest() {
+      ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.RecordWorksheetRequest.class, chess.v1.Chess.RecordWorksheetRequest.Builder.class);
+    }
+
+    public static final int IDS_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList ids_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getIdsList() {
+      return ids_;
+    }
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    public int getIdsCount() {
+      return ids_.size();
+    }
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    public java.lang.String getIds(int index) {
+      return ids_.get(index);
+    }
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getIdsBytes(int index) {
+      return ids_.getByteString(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < ids_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, ids_.getRaw(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < ids_.size(); i++) {
+          dataSize += computeStringSizeNoTag(ids_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getIdsList().size();
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.RecordWorksheetRequest)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.RecordWorksheetRequest other = (chess.v1.Chess.RecordWorksheetRequest) obj;
+
+      if (!getIdsList()
+          .equals(other.getIdsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getIdsCount() > 0) {
+        hash = (37 * hash) + IDS_FIELD_NUMBER;
+        hash = (53 * hash) + getIdsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.RecordWorksheetRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.RecordWorksheetRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.RecordWorksheetRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.RecordWorksheetRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.RecordWorksheetRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.RecordWorksheetRequest)
+        chess.v1.Chess.RecordWorksheetRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.RecordWorksheetRequest.class, chess.v1.Chess.RecordWorksheetRequest.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.RecordWorksheetRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        ids_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.RecordWorksheetRequest getDefaultInstanceForType() {
+        return chess.v1.Chess.RecordWorksheetRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.RecordWorksheetRequest build() {
+        chess.v1.Chess.RecordWorksheetRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.RecordWorksheetRequest buildPartial() {
+        chess.v1.Chess.RecordWorksheetRequest result = new chess.v1.Chess.RecordWorksheetRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Chess.RecordWorksheetRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          ids_.makeImmutable();
+          result.ids_ = ids_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.RecordWorksheetRequest) {
+          return mergeFrom((chess.v1.Chess.RecordWorksheetRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.RecordWorksheetRequest other) {
+        if (other == chess.v1.Chess.RecordWorksheetRequest.getDefaultInstance()) return this;
+        if (!other.ids_.isEmpty()) {
+          if (ids_.isEmpty()) {
+            ids_ = other.ids_;
+            bitField0_ |= 0x00000001;
+          } else {
+            ensureIdsIsMutable();
+            ids_.addAll(other.ids_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureIdsIsMutable();
+                ids_.add(s);
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.LazyStringArrayList ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      private void ensureIdsIsMutable() {
+        if (!ids_.isModifiable()) {
+          ids_ = new com.google.protobuf.LazyStringArrayList(ids_);
+        }
+        bitField0_ |= 0x00000001;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @return A list containing the ids.
+       */
+      public com.google.protobuf.ProtocolStringList
+          getIdsList() {
+        ids_.makeImmutable();
+        return ids_;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @return The count of ids.
+       */
+      public int getIdsCount() {
+        return ids_.size();
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param index The index of the element to return.
+       * @return The ids at the given index.
+       */
+      public java.lang.String getIds(int index) {
+        return ids_.get(index);
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the ids at the given index.
+       */
+      public com.google.protobuf.ByteString
+          getIdsBytes(int index) {
+        return ids_.getByteString(index);
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param index The index to set the value at.
+       * @param value The ids to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIds(
+          int index, java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.set(index, value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param value The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIds(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param values The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllIds(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, ids_);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIds() {
+        ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param value The bytes of the ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIdsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.RecordWorksheetRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.RecordWorksheetRequest)
+    private static final chess.v1.Chess.RecordWorksheetRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.RecordWorksheetRequest();
+    }
+
+    public static chess.v1.Chess.RecordWorksheetRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<RecordWorksheetRequest>
+        PARSER = new com.google.protobuf.AbstractParser<RecordWorksheetRequest>() {
+      @java.lang.Override
+      public RecordWorksheetRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<RecordWorksheetRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RecordWorksheetRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.RecordWorksheetRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface RecordWorksheetResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.RecordWorksheetResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>int32 recorded = 1 [json_name = "recorded"];</code>
+     * @return The recorded.
+     */
+    int getRecorded();
+  }
+  /**
+   * Protobuf type {@code chess.v1.RecordWorksheetResponse}
+   */
+  public static final class RecordWorksheetResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.RecordWorksheetResponse)
+      RecordWorksheetResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        RecordWorksheetResponse.class.getName());
+    }
+    // Use RecordWorksheetResponse.newBuilder() to construct.
+    private RecordWorksheetResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private RecordWorksheetResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.RecordWorksheetResponse.class, chess.v1.Chess.RecordWorksheetResponse.Builder.class);
+    }
+
+    public static final int RECORDED_FIELD_NUMBER = 1;
+    private int recorded_ = 0;
+    /**
+     * <code>int32 recorded = 1 [json_name = "recorded"];</code>
+     * @return The recorded.
+     */
+    @java.lang.Override
+    public int getRecorded() {
+      return recorded_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (recorded_ != 0) {
+        output.writeInt32(1, recorded_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (recorded_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, recorded_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.RecordWorksheetResponse)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.RecordWorksheetResponse other = (chess.v1.Chess.RecordWorksheetResponse) obj;
+
+      if (getRecorded()
+          != other.getRecorded()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + RECORDED_FIELD_NUMBER;
+      hash = (53 * hash) + getRecorded();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.RecordWorksheetResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.RecordWorksheetResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.RecordWorksheetResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.RecordWorksheetResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.RecordWorksheetResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.RecordWorksheetResponse)
+        chess.v1.Chess.RecordWorksheetResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.RecordWorksheetResponse.class, chess.v1.Chess.RecordWorksheetResponse.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.RecordWorksheetResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        recorded_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_RecordWorksheetResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.RecordWorksheetResponse getDefaultInstanceForType() {
+        return chess.v1.Chess.RecordWorksheetResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.RecordWorksheetResponse build() {
+        chess.v1.Chess.RecordWorksheetResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.RecordWorksheetResponse buildPartial() {
+        chess.v1.Chess.RecordWorksheetResponse result = new chess.v1.Chess.RecordWorksheetResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Chess.RecordWorksheetResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.recorded_ = recorded_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.RecordWorksheetResponse) {
+          return mergeFrom((chess.v1.Chess.RecordWorksheetResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.RecordWorksheetResponse other) {
+        if (other == chess.v1.Chess.RecordWorksheetResponse.getDefaultInstance()) return this;
+        if (other.getRecorded() != 0) {
+          setRecorded(other.getRecorded());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                recorded_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int recorded_ ;
+      /**
+       * <code>int32 recorded = 1 [json_name = "recorded"];</code>
+       * @return The recorded.
+       */
+      @java.lang.Override
+      public int getRecorded() {
+        return recorded_;
+      }
+      /**
+       * <code>int32 recorded = 1 [json_name = "recorded"];</code>
+       * @param value The recorded to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRecorded(int value) {
+
+        recorded_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 recorded = 1 [json_name = "recorded"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRecorded() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        recorded_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.RecordWorksheetResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.RecordWorksheetResponse)
+    private static final chess.v1.Chess.RecordWorksheetResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.RecordWorksheetResponse();
+    }
+
+    public static chess.v1.Chess.RecordWorksheetResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<RecordWorksheetResponse>
+        PARSER = new com.google.protobuf.AbstractParser<RecordWorksheetResponse>() {
+      @java.lang.Override
+      public RecordWorksheetResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<RecordWorksheetResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RecordWorksheetResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.RecordWorksheetResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ShortenWorksheetRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.ShortenWorksheetRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    java.util.List<java.lang.String>
+        getIdsList();
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    int getIdsCount();
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    java.lang.String getIds(int index);
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    com.google.protobuf.ByteString
+        getIdsBytes(int index);
+  }
+  /**
+   * Protobuf type {@code chess.v1.ShortenWorksheetRequest}
+   */
+  public static final class ShortenWorksheetRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.ShortenWorksheetRequest)
+      ShortenWorksheetRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ShortenWorksheetRequest.class.getName());
+    }
+    // Use ShortenWorksheetRequest.newBuilder() to construct.
+    private ShortenWorksheetRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ShortenWorksheetRequest() {
+      ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.ShortenWorksheetRequest.class, chess.v1.Chess.ShortenWorksheetRequest.Builder.class);
+    }
+
+    public static final int IDS_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList ids_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getIdsList() {
+      return ids_;
+    }
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    public int getIdsCount() {
+      return ids_.size();
+    }
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    public java.lang.String getIds(int index) {
+      return ids_.get(index);
+    }
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getIdsBytes(int index) {
+      return ids_.getByteString(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < ids_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, ids_.getRaw(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < ids_.size(); i++) {
+          dataSize += computeStringSizeNoTag(ids_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getIdsList().size();
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.ShortenWorksheetRequest)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.ShortenWorksheetRequest other = (chess.v1.Chess.ShortenWorksheetRequest) obj;
+
+      if (!getIdsList()
+          .equals(other.getIdsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getIdsCount() > 0) {
+        hash = (37 * hash) + IDS_FIELD_NUMBER;
+        hash = (53 * hash) + getIdsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.ShortenWorksheetRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.ShortenWorksheetRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ShortenWorksheetRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.ShortenWorksheetRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.ShortenWorksheetRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.ShortenWorksheetRequest)
+        chess.v1.Chess.ShortenWorksheetRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.ShortenWorksheetRequest.class, chess.v1.Chess.ShortenWorksheetRequest.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.ShortenWorksheetRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        ids_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ShortenWorksheetRequest getDefaultInstanceForType() {
+        return chess.v1.Chess.ShortenWorksheetRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ShortenWorksheetRequest build() {
+        chess.v1.Chess.ShortenWorksheetRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ShortenWorksheetRequest buildPartial() {
+        chess.v1.Chess.ShortenWorksheetRequest result = new chess.v1.Chess.ShortenWorksheetRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Chess.ShortenWorksheetRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          ids_.makeImmutable();
+          result.ids_ = ids_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.ShortenWorksheetRequest) {
+          return mergeFrom((chess.v1.Chess.ShortenWorksheetRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.ShortenWorksheetRequest other) {
+        if (other == chess.v1.Chess.ShortenWorksheetRequest.getDefaultInstance()) return this;
+        if (!other.ids_.isEmpty()) {
+          if (ids_.isEmpty()) {
+            ids_ = other.ids_;
+            bitField0_ |= 0x00000001;
+          } else {
+            ensureIdsIsMutable();
+            ids_.addAll(other.ids_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureIdsIsMutable();
+                ids_.add(s);
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.LazyStringArrayList ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      private void ensureIdsIsMutable() {
+        if (!ids_.isModifiable()) {
+          ids_ = new com.google.protobuf.LazyStringArrayList(ids_);
+        }
+        bitField0_ |= 0x00000001;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @return A list containing the ids.
+       */
+      public com.google.protobuf.ProtocolStringList
+          getIdsList() {
+        ids_.makeImmutable();
+        return ids_;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @return The count of ids.
+       */
+      public int getIdsCount() {
+        return ids_.size();
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param index The index of the element to return.
+       * @return The ids at the given index.
+       */
+      public java.lang.String getIds(int index) {
+        return ids_.get(index);
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the ids at the given index.
+       */
+      public com.google.protobuf.ByteString
+          getIdsBytes(int index) {
+        return ids_.getByteString(index);
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param index The index to set the value at.
+       * @param value The ids to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIds(
+          int index, java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.set(index, value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param value The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIds(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param values The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllIds(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, ids_);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIds() {
+        ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param value The bytes of the ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIdsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.ShortenWorksheetRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.ShortenWorksheetRequest)
+    private static final chess.v1.Chess.ShortenWorksheetRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.ShortenWorksheetRequest();
+    }
+
+    public static chess.v1.Chess.ShortenWorksheetRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ShortenWorksheetRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ShortenWorksheetRequest>() {
+      @java.lang.Override
+      public ShortenWorksheetRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ShortenWorksheetRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ShortenWorksheetRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.ShortenWorksheetRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ShortenWorksheetResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.ShortenWorksheetResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string code = 1 [json_name = "code"];</code>
+     * @return The code.
+     */
+    java.lang.String getCode();
+    /**
+     * <code>string code = 1 [json_name = "code"];</code>
+     * @return The bytes for code.
+     */
+    com.google.protobuf.ByteString
+        getCodeBytes();
+  }
+  /**
+   * Protobuf type {@code chess.v1.ShortenWorksheetResponse}
+   */
+  public static final class ShortenWorksheetResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.ShortenWorksheetResponse)
+      ShortenWorksheetResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ShortenWorksheetResponse.class.getName());
+    }
+    // Use ShortenWorksheetResponse.newBuilder() to construct.
+    private ShortenWorksheetResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ShortenWorksheetResponse() {
+      code_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.ShortenWorksheetResponse.class, chess.v1.Chess.ShortenWorksheetResponse.Builder.class);
+    }
+
+    public static final int CODE_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object code_ = "";
+    /**
+     * <code>string code = 1 [json_name = "code"];</code>
+     * @return The code.
+     */
+    @java.lang.Override
+    public java.lang.String getCode() {
+      java.lang.Object ref = code_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        code_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string code = 1 [json_name = "code"];</code>
+     * @return The bytes for code.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCodeBytes() {
+      java.lang.Object ref = code_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        code_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(code_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, code_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(code_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, code_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.ShortenWorksheetResponse)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.ShortenWorksheetResponse other = (chess.v1.Chess.ShortenWorksheetResponse) obj;
+
+      if (!getCode()
+          .equals(other.getCode())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + CODE_FIELD_NUMBER;
+      hash = (53 * hash) + getCode().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.ShortenWorksheetResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.ShortenWorksheetResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ShortenWorksheetResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.ShortenWorksheetResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.ShortenWorksheetResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.ShortenWorksheetResponse)
+        chess.v1.Chess.ShortenWorksheetResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.ShortenWorksheetResponse.class, chess.v1.Chess.ShortenWorksheetResponse.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.ShortenWorksheetResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        code_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_ShortenWorksheetResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ShortenWorksheetResponse getDefaultInstanceForType() {
+        return chess.v1.Chess.ShortenWorksheetResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ShortenWorksheetResponse build() {
+        chess.v1.Chess.ShortenWorksheetResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ShortenWorksheetResponse buildPartial() {
+        chess.v1.Chess.ShortenWorksheetResponse result = new chess.v1.Chess.ShortenWorksheetResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Chess.ShortenWorksheetResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.code_ = code_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.ShortenWorksheetResponse) {
+          return mergeFrom((chess.v1.Chess.ShortenWorksheetResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.ShortenWorksheetResponse other) {
+        if (other == chess.v1.Chess.ShortenWorksheetResponse.getDefaultInstance()) return this;
+        if (!other.getCode().isEmpty()) {
+          code_ = other.code_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                code_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object code_ = "";
+      /**
+       * <code>string code = 1 [json_name = "code"];</code>
+       * @return The code.
+       */
+      public java.lang.String getCode() {
+        java.lang.Object ref = code_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          code_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string code = 1 [json_name = "code"];</code>
+       * @return The bytes for code.
+       */
+      public com.google.protobuf.ByteString
+          getCodeBytes() {
+        java.lang.Object ref = code_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          code_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string code = 1 [json_name = "code"];</code>
+       * @param value The code to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCode(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        code_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string code = 1 [json_name = "code"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCode() {
+        code_ = getDefaultInstance().getCode();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string code = 1 [json_name = "code"];</code>
+       * @param value The bytes for code to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCodeBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        code_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.ShortenWorksheetResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.ShortenWorksheetResponse)
+    private static final chess.v1.Chess.ShortenWorksheetResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.ShortenWorksheetResponse();
+    }
+
+    public static chess.v1.Chess.ShortenWorksheetResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ShortenWorksheetResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ShortenWorksheetResponse>() {
+      @java.lang.Override
+      public ShortenWorksheetResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ShortenWorksheetResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ShortenWorksheetResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.ShortenWorksheetResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface WorksheetIdsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.WorksheetIds)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    java.util.List<java.lang.String>
+        getIdsList();
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    int getIdsCount();
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    java.lang.String getIds(int index);
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    com.google.protobuf.ByteString
+        getIdsBytes(int index);
+  }
+  /**
+   * Protobuf type {@code chess.v1.WorksheetIds}
+   */
+  public static final class WorksheetIds extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.WorksheetIds)
+      WorksheetIdsOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        WorksheetIds.class.getName());
+    }
+    // Use WorksheetIds.newBuilder() to construct.
+    private WorksheetIds(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private WorksheetIds() {
+      ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_WorksheetIds_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_WorksheetIds_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.WorksheetIds.class, chess.v1.Chess.WorksheetIds.Builder.class);
+    }
+
+    public static final int IDS_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList ids_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return A list containing the ids.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getIdsList() {
+      return ids_;
+    }
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @return The count of ids.
+     */
+    public int getIdsCount() {
+      return ids_.size();
+    }
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the element to return.
+     * @return The ids at the given index.
+     */
+    public java.lang.String getIds(int index) {
+      return ids_.get(index);
+    }
+    /**
+     * <code>repeated string ids = 1 [json_name = "ids"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the ids at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getIdsBytes(int index) {
+      return ids_.getByteString(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < ids_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, ids_.getRaw(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < ids_.size(); i++) {
+          dataSize += computeStringSizeNoTag(ids_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getIdsList().size();
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.WorksheetIds)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.WorksheetIds other = (chess.v1.Chess.WorksheetIds) obj;
+
+      if (!getIdsList()
+          .equals(other.getIdsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getIdsCount() > 0) {
+        hash = (37 * hash) + IDS_FIELD_NUMBER;
+        hash = (53 * hash) + getIdsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.WorksheetIds parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.WorksheetIds parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetIds parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.WorksheetIds parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetIds parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.WorksheetIds parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetIds parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.WorksheetIds parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.WorksheetIds parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.WorksheetIds parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.WorksheetIds parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.WorksheetIds parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.WorksheetIds prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.WorksheetIds}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.WorksheetIds)
+        chess.v1.Chess.WorksheetIdsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_WorksheetIds_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_WorksheetIds_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.WorksheetIds.class, chess.v1.Chess.WorksheetIds.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.WorksheetIds.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        ids_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_WorksheetIds_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.WorksheetIds getDefaultInstanceForType() {
+        return chess.v1.Chess.WorksheetIds.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.WorksheetIds build() {
+        chess.v1.Chess.WorksheetIds result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.WorksheetIds buildPartial() {
+        chess.v1.Chess.WorksheetIds result = new chess.v1.Chess.WorksheetIds(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Chess.WorksheetIds result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          ids_.makeImmutable();
+          result.ids_ = ids_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.WorksheetIds) {
+          return mergeFrom((chess.v1.Chess.WorksheetIds)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.WorksheetIds other) {
+        if (other == chess.v1.Chess.WorksheetIds.getDefaultInstance()) return this;
+        if (!other.ids_.isEmpty()) {
+          if (ids_.isEmpty()) {
+            ids_ = other.ids_;
+            bitField0_ |= 0x00000001;
+          } else {
+            ensureIdsIsMutable();
+            ids_.addAll(other.ids_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureIdsIsMutable();
+                ids_.add(s);
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.LazyStringArrayList ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      private void ensureIdsIsMutable() {
+        if (!ids_.isModifiable()) {
+          ids_ = new com.google.protobuf.LazyStringArrayList(ids_);
+        }
+        bitField0_ |= 0x00000001;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @return A list containing the ids.
+       */
+      public com.google.protobuf.ProtocolStringList
+          getIdsList() {
+        ids_.makeImmutable();
+        return ids_;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @return The count of ids.
+       */
+      public int getIdsCount() {
+        return ids_.size();
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param index The index of the element to return.
+       * @return The ids at the given index.
+       */
+      public java.lang.String getIds(int index) {
+        return ids_.get(index);
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the ids at the given index.
+       */
+      public com.google.protobuf.ByteString
+          getIdsBytes(int index) {
+        return ids_.getByteString(index);
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param index The index to set the value at.
+       * @param value The ids to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIds(
+          int index, java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.set(index, value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param value The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIds(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param values The ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllIds(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, ids_);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIds() {
+        ids_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string ids = 1 [json_name = "ids"];</code>
+       * @param value The bytes of the ids to add.
+       * @return This builder for chaining.
+       */
+      public Builder addIdsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        ensureIdsIsMutable();
+        ids_.add(value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.WorksheetIds)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.WorksheetIds)
+    private static final chess.v1.Chess.WorksheetIds DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.WorksheetIds();
+    }
+
+    public static chess.v1.Chess.WorksheetIds getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<WorksheetIds>
+        PARSER = new com.google.protobuf.AbstractParser<WorksheetIds>() {
+      @java.lang.Override
+      public WorksheetIds parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<WorksheetIds> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<WorksheetIds> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetIds getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SavedWorksheetOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.SavedWorksheet)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+
+    /**
+     * <code>string name = 2 [json_name = "name"];</code>
+     * @return The name.
+     */
+    java.lang.String getName();
+    /**
+     * <code>string name = 2 [json_name = "name"];</code>
+     * @return The bytes for name.
+     */
+    com.google.protobuf.ByteString
+        getNameBytes();
+
+    /**
+     * <pre>
+     * The layout options, JSON, as the web app wrote them.
+     * </pre>
+     *
+     * <code>string options = 3 [json_name = "options"];</code>
+     * @return The options.
+     */
+    java.lang.String getOptions();
+    /**
+     * <pre>
+     * The layout options, JSON, as the web app wrote them.
+     * </pre>
+     *
+     * <code>string options = 3 [json_name = "options"];</code>
+     * @return The bytes for options.
+     */
+    com.google.protobuf.ByteString
+        getOptionsBytes();
+
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    java.util.List<chess.v1.Chess.WorksheetIds> 
+        getVersionsList();
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    chess.v1.Chess.WorksheetIds getVersions(int index);
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    int getVersionsCount();
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    java.util.List<? extends chess.v1.Chess.WorksheetIdsOrBuilder> 
+        getVersionsOrBuilderList();
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    chess.v1.Chess.WorksheetIdsOrBuilder getVersionsOrBuilder(
+        int index);
+
+    /**
+     * <code>int64 created_at_ms = 5 [json_name = "createdAtMs"];</code>
+     * @return The createdAtMs.
+     */
+    long getCreatedAtMs();
+  }
+  /**
+   * Protobuf type {@code chess.v1.SavedWorksheet}
+   */
+  public static final class SavedWorksheet extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.SavedWorksheet)
+      SavedWorksheetOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        SavedWorksheet.class.getName());
+    }
+    // Use SavedWorksheet.newBuilder() to construct.
+    private SavedWorksheet(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private SavedWorksheet() {
+      id_ = "";
+      name_ = "";
+      options_ = "";
+      versions_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_SavedWorksheet_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_SavedWorksheet_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.SavedWorksheet.class, chess.v1.Chess.SavedWorksheet.Builder.class);
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object id_ = "";
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        id_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        id_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int NAME_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object name_ = "";
+    /**
+     * <code>string name = 2 [json_name = "name"];</code>
+     * @return The name.
+     */
+    @java.lang.Override
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        name_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string name = 2 [json_name = "name"];</code>
+     * @return The bytes for name.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int OPTIONS_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object options_ = "";
+    /**
+     * <pre>
+     * The layout options, JSON, as the web app wrote them.
+     * </pre>
+     *
+     * <code>string options = 3 [json_name = "options"];</code>
+     * @return The options.
+     */
+    @java.lang.Override
+    public java.lang.String getOptions() {
+      java.lang.Object ref = options_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        options_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The layout options, JSON, as the web app wrote them.
+     * </pre>
+     *
+     * <code>string options = 3 [json_name = "options"];</code>
+     * @return The bytes for options.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getOptionsBytes() {
+      java.lang.Object ref = options_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        options_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int VERSIONS_FIELD_NUMBER = 4;
+    @SuppressWarnings("serial")
+    private java.util.List<chess.v1.Chess.WorksheetIds> versions_;
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<chess.v1.Chess.WorksheetIds> getVersionsList() {
+      return versions_;
+    }
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends chess.v1.Chess.WorksheetIdsOrBuilder> 
+        getVersionsOrBuilderList() {
+      return versions_;
+    }
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public int getVersionsCount() {
+      return versions_.size();
+    }
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetIds getVersions(int index) {
+      return versions_.get(index);
+    }
+    /**
+     * <pre>
+     * The puzzle ids of every version.
+     * </pre>
+     *
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetIdsOrBuilder getVersionsOrBuilder(
+        int index) {
+      return versions_.get(index);
+    }
+
+    public static final int CREATED_AT_MS_FIELD_NUMBER = 5;
+    private long createdAtMs_ = 0L;
+    /**
+     * <code>int64 created_at_ms = 5 [json_name = "createdAtMs"];</code>
+     * @return The createdAtMs.
+     */
+    @java.lang.Override
+    public long getCreatedAtMs() {
+      return createdAtMs_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(id_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, name_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(options_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 3, options_);
+      }
+      for (int i = 0; i < versions_.size(); i++) {
+        output.writeMessage(4, versions_.get(i));
+      }
+      if (createdAtMs_ != 0L) {
+        output.writeInt64(5, createdAtMs_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(id_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, name_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(options_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(3, options_);
+      }
+      for (int i = 0; i < versions_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, versions_.get(i));
+      }
+      if (createdAtMs_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, createdAtMs_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.SavedWorksheet)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.SavedWorksheet other = (chess.v1.Chess.SavedWorksheet) obj;
+
+      if (!getId()
+          .equals(other.getId())) return false;
+      if (!getName()
+          .equals(other.getName())) return false;
+      if (!getOptions()
+          .equals(other.getOptions())) return false;
+      if (!getVersionsList()
+          .equals(other.getVersionsList())) return false;
+      if (getCreatedAtMs()
+          != other.getCreatedAtMs()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getName().hashCode();
+      hash = (37 * hash) + OPTIONS_FIELD_NUMBER;
+      hash = (53 * hash) + getOptions().hashCode();
+      if (getVersionsCount() > 0) {
+        hash = (37 * hash) + VERSIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getVersionsList().hashCode();
+      }
+      hash = (37 * hash) + CREATED_AT_MS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getCreatedAtMs());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.SavedWorksheet parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.SavedWorksheet parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.SavedWorksheet parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.SavedWorksheet parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.SavedWorksheet parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.SavedWorksheet parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.SavedWorksheet parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.SavedWorksheet parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.SavedWorksheet parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.SavedWorksheet parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.SavedWorksheet parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.SavedWorksheet parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.SavedWorksheet prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.SavedWorksheet}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.SavedWorksheet)
+        chess.v1.Chess.SavedWorksheetOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_SavedWorksheet_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_SavedWorksheet_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.SavedWorksheet.class, chess.v1.Chess.SavedWorksheet.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.SavedWorksheet.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        id_ = "";
+        name_ = "";
+        options_ = "";
+        if (versionsBuilder_ == null) {
+          versions_ = java.util.Collections.emptyList();
+        } else {
+          versions_ = null;
+          versionsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000008);
+        createdAtMs_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_SavedWorksheet_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.SavedWorksheet getDefaultInstanceForType() {
+        return chess.v1.Chess.SavedWorksheet.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.SavedWorksheet build() {
+        chess.v1.Chess.SavedWorksheet result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.SavedWorksheet buildPartial() {
+        chess.v1.Chess.SavedWorksheet result = new chess.v1.Chess.SavedWorksheet(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(chess.v1.Chess.SavedWorksheet result) {
+        if (versionsBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) != 0)) {
+            versions_ = java.util.Collections.unmodifiableList(versions_);
+            bitField0_ = (bitField0_ & ~0x00000008);
+          }
+          result.versions_ = versions_;
+        } else {
+          result.versions_ = versionsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(chess.v1.Chess.SavedWorksheet result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.id_ = id_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.name_ = name_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.options_ = options_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.createdAtMs_ = createdAtMs_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.SavedWorksheet) {
+          return mergeFrom((chess.v1.Chess.SavedWorksheet)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.SavedWorksheet other) {
+        if (other == chess.v1.Chess.SavedWorksheet.getDefaultInstance()) return this;
+        if (!other.getId().isEmpty()) {
+          id_ = other.id_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getName().isEmpty()) {
+          name_ = other.name_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (!other.getOptions().isEmpty()) {
+          options_ = other.options_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        if (versionsBuilder_ == null) {
+          if (!other.versions_.isEmpty()) {
+            if (versions_.isEmpty()) {
+              versions_ = other.versions_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+            } else {
+              ensureVersionsIsMutable();
+              versions_.addAll(other.versions_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.versions_.isEmpty()) {
+            if (versionsBuilder_.isEmpty()) {
+              versionsBuilder_.dispose();
+              versionsBuilder_ = null;
+              versions_ = other.versions_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+              versionsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVersionsFieldBuilder() : null;
+            } else {
+              versionsBuilder_.addAllMessages(other.versions_);
+            }
+          }
+        }
+        if (other.getCreatedAtMs() != 0L) {
+          setCreatedAtMs(other.getCreatedAtMs());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                id_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                name_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                options_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              case 34: {
+                chess.v1.Chess.WorksheetIds m =
+                    input.readMessage(
+                        chess.v1.Chess.WorksheetIds.parser(),
+                        extensionRegistry);
+                if (versionsBuilder_ == null) {
+                  ensureVersionsIsMutable();
+                  versions_.add(m);
+                } else {
+                  versionsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 34
+              case 40: {
+                createdAtMs_ = input.readInt64();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object id_ = "";
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return The id.
+       */
+      public java.lang.String getId() {
+        java.lang.Object ref = id_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          id_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return The bytes for id.
+       */
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        java.lang.Object ref = id_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          id_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        id_ = getDefaultInstance().getId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object name_ = "";
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @return The name.
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          name_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @return The bytes for name.
+       */
+      public com.google.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        name_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearName() {
+        name_ = getDefaultInstance().getName();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        name_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object options_ = "";
+      /**
+       * <pre>
+       * The layout options, JSON, as the web app wrote them.
+       * </pre>
+       *
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @return The options.
+       */
+      public java.lang.String getOptions() {
+        java.lang.Object ref = options_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          options_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The layout options, JSON, as the web app wrote them.
+       * </pre>
+       *
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @return The bytes for options.
+       */
+      public com.google.protobuf.ByteString
+          getOptionsBytes() {
+        java.lang.Object ref = options_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          options_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The layout options, JSON, as the web app wrote them.
+       * </pre>
+       *
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @param value The options to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOptions(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        options_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The layout options, JSON, as the web app wrote them.
+       * </pre>
+       *
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOptions() {
+        options_ = getDefaultInstance().getOptions();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The layout options, JSON, as the web app wrote them.
+       * </pre>
+       *
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @param value The bytes for options to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOptionsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        options_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<chess.v1.Chess.WorksheetIds> versions_ =
+        java.util.Collections.emptyList();
+      private void ensureVersionsIsMutable() {
+        if (!((bitField0_ & 0x00000008) != 0)) {
+          versions_ = new java.util.ArrayList<chess.v1.Chess.WorksheetIds>(versions_);
+          bitField0_ |= 0x00000008;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.WorksheetIds, chess.v1.Chess.WorksheetIds.Builder, chess.v1.Chess.WorksheetIdsOrBuilder> versionsBuilder_;
+
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public java.util.List<chess.v1.Chess.WorksheetIds> getVersionsList() {
+        if (versionsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(versions_);
+        } else {
+          return versionsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public int getVersionsCount() {
+        if (versionsBuilder_ == null) {
+          return versions_.size();
+        } else {
+          return versionsBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIds getVersions(int index) {
+        if (versionsBuilder_ == null) {
+          return versions_.get(index);
+        } else {
+          return versionsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder setVersions(
+          int index, chess.v1.Chess.WorksheetIds value) {
+        if (versionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVersionsIsMutable();
+          versions_.set(index, value);
+          onChanged();
+        } else {
+          versionsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder setVersions(
+          int index, chess.v1.Chess.WorksheetIds.Builder builderForValue) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          versionsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(chess.v1.Chess.WorksheetIds value) {
+        if (versionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVersionsIsMutable();
+          versions_.add(value);
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          int index, chess.v1.Chess.WorksheetIds value) {
+        if (versionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVersionsIsMutable();
+          versions_.add(index, value);
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          chess.v1.Chess.WorksheetIds.Builder builderForValue) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.add(builderForValue.build());
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          int index, chess.v1.Chess.WorksheetIds.Builder builderForValue) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addAllVersions(
+          java.lang.Iterable<? extends chess.v1.Chess.WorksheetIds> values) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, versions_);
+          onChanged();
+        } else {
+          versionsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder clearVersions() {
+        if (versionsBuilder_ == null) {
+          versions_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+          onChanged();
+        } else {
+          versionsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder removeVersions(int index) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.remove(index);
+          onChanged();
+        } else {
+          versionsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIds.Builder getVersionsBuilder(
+          int index) {
+        return getVersionsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIdsOrBuilder getVersionsOrBuilder(
+          int index) {
+        if (versionsBuilder_ == null) {
+          return versions_.get(index);  } else {
+          return versionsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public java.util.List<? extends chess.v1.Chess.WorksheetIdsOrBuilder> 
+           getVersionsOrBuilderList() {
+        if (versionsBuilder_ != null) {
+          return versionsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(versions_);
+        }
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIds.Builder addVersionsBuilder() {
+        return getVersionsFieldBuilder().addBuilder(
+            chess.v1.Chess.WorksheetIds.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIds.Builder addVersionsBuilder(
+          int index) {
+        return getVersionsFieldBuilder().addBuilder(
+            index, chess.v1.Chess.WorksheetIds.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * The puzzle ids of every version.
+       * </pre>
+       *
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public java.util.List<chess.v1.Chess.WorksheetIds.Builder> 
+           getVersionsBuilderList() {
+        return getVersionsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.WorksheetIds, chess.v1.Chess.WorksheetIds.Builder, chess.v1.Chess.WorksheetIdsOrBuilder> 
+          getVersionsFieldBuilder() {
+        if (versionsBuilder_ == null) {
+          versionsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              chess.v1.Chess.WorksheetIds, chess.v1.Chess.WorksheetIds.Builder, chess.v1.Chess.WorksheetIdsOrBuilder>(
+                  versions_,
+                  ((bitField0_ & 0x00000008) != 0),
+                  getParentForChildren(),
+                  isClean());
+          versions_ = null;
+        }
+        return versionsBuilder_;
+      }
+
+      private long createdAtMs_ ;
+      /**
+       * <code>int64 created_at_ms = 5 [json_name = "createdAtMs"];</code>
+       * @return The createdAtMs.
+       */
+      @java.lang.Override
+      public long getCreatedAtMs() {
+        return createdAtMs_;
+      }
+      /**
+       * <code>int64 created_at_ms = 5 [json_name = "createdAtMs"];</code>
+       * @param value The createdAtMs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCreatedAtMs(long value) {
+
+        createdAtMs_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 created_at_ms = 5 [json_name = "createdAtMs"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCreatedAtMs() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        createdAtMs_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.SavedWorksheet)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.SavedWorksheet)
+    private static final chess.v1.Chess.SavedWorksheet DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.SavedWorksheet();
+    }
+
+    public static chess.v1.Chess.SavedWorksheet getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SavedWorksheet>
+        PARSER = new com.google.protobuf.AbstractParser<SavedWorksheet>() {
+      @java.lang.Override
+      public SavedWorksheet parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<SavedWorksheet> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SavedWorksheet> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.SavedWorksheet getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SaveWorksheetRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.SaveWorksheetRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Empty = a new worksheet.
+     * </pre>
+     *
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <pre>
+     * Empty = a new worksheet.
+     * </pre>
+     *
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+
+    /**
+     * <code>string name = 2 [json_name = "name"];</code>
+     * @return The name.
+     */
+    java.lang.String getName();
+    /**
+     * <code>string name = 2 [json_name = "name"];</code>
+     * @return The bytes for name.
+     */
+    com.google.protobuf.ByteString
+        getNameBytes();
+
+    /**
+     * <code>string options = 3 [json_name = "options"];</code>
+     * @return The options.
+     */
+    java.lang.String getOptions();
+    /**
+     * <code>string options = 3 [json_name = "options"];</code>
+     * @return The bytes for options.
+     */
+    com.google.protobuf.ByteString
+        getOptionsBytes();
+
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    java.util.List<chess.v1.Chess.WorksheetIds> 
+        getVersionsList();
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    chess.v1.Chess.WorksheetIds getVersions(int index);
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    int getVersionsCount();
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    java.util.List<? extends chess.v1.Chess.WorksheetIdsOrBuilder> 
+        getVersionsOrBuilderList();
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    chess.v1.Chess.WorksheetIdsOrBuilder getVersionsOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code chess.v1.SaveWorksheetRequest}
+   */
+  public static final class SaveWorksheetRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.SaveWorksheetRequest)
+      SaveWorksheetRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        SaveWorksheetRequest.class.getName());
+    }
+    // Use SaveWorksheetRequest.newBuilder() to construct.
+    private SaveWorksheetRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private SaveWorksheetRequest() {
+      id_ = "";
+      name_ = "";
+      options_ = "";
+      versions_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.SaveWorksheetRequest.class, chess.v1.Chess.SaveWorksheetRequest.Builder.class);
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object id_ = "";
+    /**
+     * <pre>
+     * Empty = a new worksheet.
+     * </pre>
+     *
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        id_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Empty = a new worksheet.
+     * </pre>
+     *
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        id_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int NAME_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object name_ = "";
+    /**
+     * <code>string name = 2 [json_name = "name"];</code>
+     * @return The name.
+     */
+    @java.lang.Override
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        name_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string name = 2 [json_name = "name"];</code>
+     * @return The bytes for name.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int OPTIONS_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object options_ = "";
+    /**
+     * <code>string options = 3 [json_name = "options"];</code>
+     * @return The options.
+     */
+    @java.lang.Override
+    public java.lang.String getOptions() {
+      java.lang.Object ref = options_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        options_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string options = 3 [json_name = "options"];</code>
+     * @return The bytes for options.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getOptionsBytes() {
+      java.lang.Object ref = options_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        options_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int VERSIONS_FIELD_NUMBER = 4;
+    @SuppressWarnings("serial")
+    private java.util.List<chess.v1.Chess.WorksheetIds> versions_;
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<chess.v1.Chess.WorksheetIds> getVersionsList() {
+      return versions_;
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends chess.v1.Chess.WorksheetIdsOrBuilder> 
+        getVersionsOrBuilderList() {
+      return versions_;
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public int getVersionsCount() {
+      return versions_.size();
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetIds getVersions(int index) {
+      return versions_.get(index);
+    }
+    /**
+     * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.WorksheetIdsOrBuilder getVersionsOrBuilder(
+        int index) {
+      return versions_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(id_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, name_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(options_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 3, options_);
+      }
+      for (int i = 0; i < versions_.size(); i++) {
+        output.writeMessage(4, versions_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(id_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, name_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(options_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(3, options_);
+      }
+      for (int i = 0; i < versions_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, versions_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.SaveWorksheetRequest)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.SaveWorksheetRequest other = (chess.v1.Chess.SaveWorksheetRequest) obj;
+
+      if (!getId()
+          .equals(other.getId())) return false;
+      if (!getName()
+          .equals(other.getName())) return false;
+      if (!getOptions()
+          .equals(other.getOptions())) return false;
+      if (!getVersionsList()
+          .equals(other.getVersionsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getName().hashCode();
+      hash = (37 * hash) + OPTIONS_FIELD_NUMBER;
+      hash = (53 * hash) + getOptions().hashCode();
+      if (getVersionsCount() > 0) {
+        hash = (37 * hash) + VERSIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getVersionsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.SaveWorksheetRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.SaveWorksheetRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.SaveWorksheetRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.SaveWorksheetRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.SaveWorksheetRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.SaveWorksheetRequest)
+        chess.v1.Chess.SaveWorksheetRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.SaveWorksheetRequest.class, chess.v1.Chess.SaveWorksheetRequest.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.SaveWorksheetRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        id_ = "";
+        name_ = "";
+        options_ = "";
+        if (versionsBuilder_ == null) {
+          versions_ = java.util.Collections.emptyList();
+        } else {
+          versions_ = null;
+          versionsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.SaveWorksheetRequest getDefaultInstanceForType() {
+        return chess.v1.Chess.SaveWorksheetRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.SaveWorksheetRequest build() {
+        chess.v1.Chess.SaveWorksheetRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.SaveWorksheetRequest buildPartial() {
+        chess.v1.Chess.SaveWorksheetRequest result = new chess.v1.Chess.SaveWorksheetRequest(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(chess.v1.Chess.SaveWorksheetRequest result) {
+        if (versionsBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) != 0)) {
+            versions_ = java.util.Collections.unmodifiableList(versions_);
+            bitField0_ = (bitField0_ & ~0x00000008);
+          }
+          result.versions_ = versions_;
+        } else {
+          result.versions_ = versionsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(chess.v1.Chess.SaveWorksheetRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.id_ = id_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.name_ = name_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.options_ = options_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.SaveWorksheetRequest) {
+          return mergeFrom((chess.v1.Chess.SaveWorksheetRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.SaveWorksheetRequest other) {
+        if (other == chess.v1.Chess.SaveWorksheetRequest.getDefaultInstance()) return this;
+        if (!other.getId().isEmpty()) {
+          id_ = other.id_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getName().isEmpty()) {
+          name_ = other.name_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (!other.getOptions().isEmpty()) {
+          options_ = other.options_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        if (versionsBuilder_ == null) {
+          if (!other.versions_.isEmpty()) {
+            if (versions_.isEmpty()) {
+              versions_ = other.versions_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+            } else {
+              ensureVersionsIsMutable();
+              versions_.addAll(other.versions_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.versions_.isEmpty()) {
+            if (versionsBuilder_.isEmpty()) {
+              versionsBuilder_.dispose();
+              versionsBuilder_ = null;
+              versions_ = other.versions_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+              versionsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVersionsFieldBuilder() : null;
+            } else {
+              versionsBuilder_.addAllMessages(other.versions_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                id_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                name_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                options_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              case 34: {
+                chess.v1.Chess.WorksheetIds m =
+                    input.readMessage(
+                        chess.v1.Chess.WorksheetIds.parser(),
+                        extensionRegistry);
+                if (versionsBuilder_ == null) {
+                  ensureVersionsIsMutable();
+                  versions_.add(m);
+                } else {
+                  versionsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 34
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object id_ = "";
+      /**
+       * <pre>
+       * Empty = a new worksheet.
+       * </pre>
+       *
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return The id.
+       */
+      public java.lang.String getId() {
+        java.lang.Object ref = id_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          id_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Empty = a new worksheet.
+       * </pre>
+       *
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return The bytes for id.
+       */
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        java.lang.Object ref = id_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          id_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Empty = a new worksheet.
+       * </pre>
+       *
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Empty = a new worksheet.
+       * </pre>
+       *
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        id_ = getDefaultInstance().getId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Empty = a new worksheet.
+       * </pre>
+       *
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object name_ = "";
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @return The name.
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          name_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @return The bytes for name.
+       */
+      public com.google.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        name_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearName() {
+        name_ = getDefaultInstance().getName();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 2 [json_name = "name"];</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        name_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object options_ = "";
+      /**
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @return The options.
+       */
+      public java.lang.String getOptions() {
+        java.lang.Object ref = options_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          options_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @return The bytes for options.
+       */
+      public com.google.protobuf.ByteString
+          getOptionsBytes() {
+        java.lang.Object ref = options_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          options_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @param value The options to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOptions(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        options_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOptions() {
+        options_ = getDefaultInstance().getOptions();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string options = 3 [json_name = "options"];</code>
+       * @param value The bytes for options to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOptionsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        options_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<chess.v1.Chess.WorksheetIds> versions_ =
+        java.util.Collections.emptyList();
+      private void ensureVersionsIsMutable() {
+        if (!((bitField0_ & 0x00000008) != 0)) {
+          versions_ = new java.util.ArrayList<chess.v1.Chess.WorksheetIds>(versions_);
+          bitField0_ |= 0x00000008;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.WorksheetIds, chess.v1.Chess.WorksheetIds.Builder, chess.v1.Chess.WorksheetIdsOrBuilder> versionsBuilder_;
+
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public java.util.List<chess.v1.Chess.WorksheetIds> getVersionsList() {
+        if (versionsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(versions_);
+        } else {
+          return versionsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public int getVersionsCount() {
+        if (versionsBuilder_ == null) {
+          return versions_.size();
+        } else {
+          return versionsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIds getVersions(int index) {
+        if (versionsBuilder_ == null) {
+          return versions_.get(index);
+        } else {
+          return versionsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder setVersions(
+          int index, chess.v1.Chess.WorksheetIds value) {
+        if (versionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVersionsIsMutable();
+          versions_.set(index, value);
+          onChanged();
+        } else {
+          versionsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder setVersions(
+          int index, chess.v1.Chess.WorksheetIds.Builder builderForValue) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          versionsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(chess.v1.Chess.WorksheetIds value) {
+        if (versionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVersionsIsMutable();
+          versions_.add(value);
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          int index, chess.v1.Chess.WorksheetIds value) {
+        if (versionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVersionsIsMutable();
+          versions_.add(index, value);
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          chess.v1.Chess.WorksheetIds.Builder builderForValue) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.add(builderForValue.build());
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          int index, chess.v1.Chess.WorksheetIds.Builder builderForValue) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          versionsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder addAllVersions(
+          java.lang.Iterable<? extends chess.v1.Chess.WorksheetIds> values) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, versions_);
+          onChanged();
+        } else {
+          versionsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder clearVersions() {
+        if (versionsBuilder_ == null) {
+          versions_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+          onChanged();
+        } else {
+          versionsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public Builder removeVersions(int index) {
+        if (versionsBuilder_ == null) {
+          ensureVersionsIsMutable();
+          versions_.remove(index);
+          onChanged();
+        } else {
+          versionsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIds.Builder getVersionsBuilder(
+          int index) {
+        return getVersionsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIdsOrBuilder getVersionsOrBuilder(
+          int index) {
+        if (versionsBuilder_ == null) {
+          return versions_.get(index);  } else {
+          return versionsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public java.util.List<? extends chess.v1.Chess.WorksheetIdsOrBuilder> 
+           getVersionsOrBuilderList() {
+        if (versionsBuilder_ != null) {
+          return versionsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(versions_);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIds.Builder addVersionsBuilder() {
+        return getVersionsFieldBuilder().addBuilder(
+            chess.v1.Chess.WorksheetIds.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public chess.v1.Chess.WorksheetIds.Builder addVersionsBuilder(
+          int index) {
+        return getVersionsFieldBuilder().addBuilder(
+            index, chess.v1.Chess.WorksheetIds.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .chess.v1.WorksheetIds versions = 4 [json_name = "versions"];</code>
+       */
+      public java.util.List<chess.v1.Chess.WorksheetIds.Builder> 
+           getVersionsBuilderList() {
+        return getVersionsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.WorksheetIds, chess.v1.Chess.WorksheetIds.Builder, chess.v1.Chess.WorksheetIdsOrBuilder> 
+          getVersionsFieldBuilder() {
+        if (versionsBuilder_ == null) {
+          versionsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              chess.v1.Chess.WorksheetIds, chess.v1.Chess.WorksheetIds.Builder, chess.v1.Chess.WorksheetIdsOrBuilder>(
+                  versions_,
+                  ((bitField0_ & 0x00000008) != 0),
+                  getParentForChildren(),
+                  isClean());
+          versions_ = null;
+        }
+        return versionsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.SaveWorksheetRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.SaveWorksheetRequest)
+    private static final chess.v1.Chess.SaveWorksheetRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.SaveWorksheetRequest();
+    }
+
+    public static chess.v1.Chess.SaveWorksheetRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SaveWorksheetRequest>
+        PARSER = new com.google.protobuf.AbstractParser<SaveWorksheetRequest>() {
+      @java.lang.Override
+      public SaveWorksheetRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<SaveWorksheetRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SaveWorksheetRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.SaveWorksheetRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SaveWorksheetResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.SaveWorksheetResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+     * @return Whether the worksheet field is set.
+     */
+    boolean hasWorksheet();
+    /**
+     * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+     * @return The worksheet.
+     */
+    chess.v1.Chess.SavedWorksheet getWorksheet();
+    /**
+     * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+     */
+    chess.v1.Chess.SavedWorksheetOrBuilder getWorksheetOrBuilder();
+  }
+  /**
+   * Protobuf type {@code chess.v1.SaveWorksheetResponse}
+   */
+  public static final class SaveWorksheetResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.SaveWorksheetResponse)
+      SaveWorksheetResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        SaveWorksheetResponse.class.getName());
+    }
+    // Use SaveWorksheetResponse.newBuilder() to construct.
+    private SaveWorksheetResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private SaveWorksheetResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.SaveWorksheetResponse.class, chess.v1.Chess.SaveWorksheetResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int WORKSHEET_FIELD_NUMBER = 1;
+    private chess.v1.Chess.SavedWorksheet worksheet_;
+    /**
+     * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+     * @return Whether the worksheet field is set.
+     */
+    @java.lang.Override
+    public boolean hasWorksheet() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+     * @return The worksheet.
+     */
+    @java.lang.Override
+    public chess.v1.Chess.SavedWorksheet getWorksheet() {
+      return worksheet_ == null ? chess.v1.Chess.SavedWorksheet.getDefaultInstance() : worksheet_;
+    }
+    /**
+     * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.SavedWorksheetOrBuilder getWorksheetOrBuilder() {
+      return worksheet_ == null ? chess.v1.Chess.SavedWorksheet.getDefaultInstance() : worksheet_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(1, getWorksheet());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, getWorksheet());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.SaveWorksheetResponse)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.SaveWorksheetResponse other = (chess.v1.Chess.SaveWorksheetResponse) obj;
+
+      if (hasWorksheet() != other.hasWorksheet()) return false;
+      if (hasWorksheet()) {
+        if (!getWorksheet()
+            .equals(other.getWorksheet())) return false;
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasWorksheet()) {
+        hash = (37 * hash) + WORKSHEET_FIELD_NUMBER;
+        hash = (53 * hash) + getWorksheet().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.SaveWorksheetResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.SaveWorksheetResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.SaveWorksheetResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.SaveWorksheetResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.SaveWorksheetResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.SaveWorksheetResponse)
+        chess.v1.Chess.SaveWorksheetResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.SaveWorksheetResponse.class, chess.v1.Chess.SaveWorksheetResponse.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.SaveWorksheetResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage
+                .alwaysUseFieldBuilders) {
+          getWorksheetFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        worksheet_ = null;
+        if (worksheetBuilder_ != null) {
+          worksheetBuilder_.dispose();
+          worksheetBuilder_ = null;
+        }
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_SaveWorksheetResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.SaveWorksheetResponse getDefaultInstanceForType() {
+        return chess.v1.Chess.SaveWorksheetResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.SaveWorksheetResponse build() {
+        chess.v1.Chess.SaveWorksheetResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.SaveWorksheetResponse buildPartial() {
+        chess.v1.Chess.SaveWorksheetResponse result = new chess.v1.Chess.SaveWorksheetResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Chess.SaveWorksheetResponse result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.worksheet_ = worksheetBuilder_ == null
+              ? worksheet_
+              : worksheetBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.SaveWorksheetResponse) {
+          return mergeFrom((chess.v1.Chess.SaveWorksheetResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.SaveWorksheetResponse other) {
+        if (other == chess.v1.Chess.SaveWorksheetResponse.getDefaultInstance()) return this;
+        if (other.hasWorksheet()) {
+          mergeWorksheet(other.getWorksheet());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                input.readMessage(
+                    getWorksheetFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private chess.v1.Chess.SavedWorksheet worksheet_;
+      private com.google.protobuf.SingleFieldBuilder<
+          chess.v1.Chess.SavedWorksheet, chess.v1.Chess.SavedWorksheet.Builder, chess.v1.Chess.SavedWorksheetOrBuilder> worksheetBuilder_;
+      /**
+       * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+       * @return Whether the worksheet field is set.
+       */
+      public boolean hasWorksheet() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+       * @return The worksheet.
+       */
+      public chess.v1.Chess.SavedWorksheet getWorksheet() {
+        if (worksheetBuilder_ == null) {
+          return worksheet_ == null ? chess.v1.Chess.SavedWorksheet.getDefaultInstance() : worksheet_;
+        } else {
+          return worksheetBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+       */
+      public Builder setWorksheet(chess.v1.Chess.SavedWorksheet value) {
+        if (worksheetBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          worksheet_ = value;
+        } else {
+          worksheetBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+       */
+      public Builder setWorksheet(
+          chess.v1.Chess.SavedWorksheet.Builder builderForValue) {
+        if (worksheetBuilder_ == null) {
+          worksheet_ = builderForValue.build();
+        } else {
+          worksheetBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+       */
+      public Builder mergeWorksheet(chess.v1.Chess.SavedWorksheet value) {
+        if (worksheetBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0) &&
+            worksheet_ != null &&
+            worksheet_ != chess.v1.Chess.SavedWorksheet.getDefaultInstance()) {
+            getWorksheetBuilder().mergeFrom(value);
+          } else {
+            worksheet_ = value;
+          }
+        } else {
+          worksheetBuilder_.mergeFrom(value);
+        }
+        if (worksheet_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+       */
+      public Builder clearWorksheet() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        worksheet_ = null;
+        if (worksheetBuilder_ != null) {
+          worksheetBuilder_.dispose();
+          worksheetBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+       */
+      public chess.v1.Chess.SavedWorksheet.Builder getWorksheetBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getWorksheetFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+       */
+      public chess.v1.Chess.SavedWorksheetOrBuilder getWorksheetOrBuilder() {
+        if (worksheetBuilder_ != null) {
+          return worksheetBuilder_.getMessageOrBuilder();
+        } else {
+          return worksheet_ == null ?
+              chess.v1.Chess.SavedWorksheet.getDefaultInstance() : worksheet_;
+        }
+      }
+      /**
+       * <code>.chess.v1.SavedWorksheet worksheet = 1 [json_name = "worksheet"];</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          chess.v1.Chess.SavedWorksheet, chess.v1.Chess.SavedWorksheet.Builder, chess.v1.Chess.SavedWorksheetOrBuilder> 
+          getWorksheetFieldBuilder() {
+        if (worksheetBuilder_ == null) {
+          worksheetBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              chess.v1.Chess.SavedWorksheet, chess.v1.Chess.SavedWorksheet.Builder, chess.v1.Chess.SavedWorksheetOrBuilder>(
+                  getWorksheet(),
+                  getParentForChildren(),
+                  isClean());
+          worksheet_ = null;
+        }
+        return worksheetBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.SaveWorksheetResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.SaveWorksheetResponse)
+    private static final chess.v1.Chess.SaveWorksheetResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.SaveWorksheetResponse();
+    }
+
+    public static chess.v1.Chess.SaveWorksheetResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SaveWorksheetResponse>
+        PARSER = new com.google.protobuf.AbstractParser<SaveWorksheetResponse>() {
+      @java.lang.Override
+      public SaveWorksheetResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<SaveWorksheetResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SaveWorksheetResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.SaveWorksheetResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ListWorksheetsRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.ListWorksheetsRequest)
+      com.google.protobuf.MessageOrBuilder {
+  }
+  /**
+   * Protobuf type {@code chess.v1.ListWorksheetsRequest}
+   */
+  public static final class ListWorksheetsRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.ListWorksheetsRequest)
+      ListWorksheetsRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ListWorksheetsRequest.class.getName());
+    }
+    // Use ListWorksheetsRequest.newBuilder() to construct.
+    private ListWorksheetsRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ListWorksheetsRequest() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.ListWorksheetsRequest.class, chess.v1.Chess.ListWorksheetsRequest.Builder.class);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.ListWorksheetsRequest)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.ListWorksheetsRequest other = (chess.v1.Chess.ListWorksheetsRequest) obj;
+
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.ListWorksheetsRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.ListWorksheetsRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ListWorksheetsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.ListWorksheetsRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.ListWorksheetsRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.ListWorksheetsRequest)
+        chess.v1.Chess.ListWorksheetsRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.ListWorksheetsRequest.class, chess.v1.Chess.ListWorksheetsRequest.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.ListWorksheetsRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetsRequest getDefaultInstanceForType() {
+        return chess.v1.Chess.ListWorksheetsRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetsRequest build() {
+        chess.v1.Chess.ListWorksheetsRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetsRequest buildPartial() {
+        chess.v1.Chess.ListWorksheetsRequest result = new chess.v1.Chess.ListWorksheetsRequest(this);
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.ListWorksheetsRequest) {
+          return mergeFrom((chess.v1.Chess.ListWorksheetsRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.ListWorksheetsRequest other) {
+        if (other == chess.v1.Chess.ListWorksheetsRequest.getDefaultInstance()) return this;
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.ListWorksheetsRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.ListWorksheetsRequest)
+    private static final chess.v1.Chess.ListWorksheetsRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.ListWorksheetsRequest();
+    }
+
+    public static chess.v1.Chess.ListWorksheetsRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ListWorksheetsRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ListWorksheetsRequest>() {
+      @java.lang.Override
+      public ListWorksheetsRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ListWorksheetsRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ListWorksheetsRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.ListWorksheetsRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ListWorksheetsResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.ListWorksheetsResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    java.util.List<chess.v1.Chess.SavedWorksheet> 
+        getWorksheetsList();
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    chess.v1.Chess.SavedWorksheet getWorksheets(int index);
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    int getWorksheetsCount();
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    java.util.List<? extends chess.v1.Chess.SavedWorksheetOrBuilder> 
+        getWorksheetsOrBuilderList();
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    chess.v1.Chess.SavedWorksheetOrBuilder getWorksheetsOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code chess.v1.ListWorksheetsResponse}
+   */
+  public static final class ListWorksheetsResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.ListWorksheetsResponse)
+      ListWorksheetsResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ListWorksheetsResponse.class.getName());
+    }
+    // Use ListWorksheetsResponse.newBuilder() to construct.
+    private ListWorksheetsResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ListWorksheetsResponse() {
+      worksheets_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.ListWorksheetsResponse.class, chess.v1.Chess.ListWorksheetsResponse.Builder.class);
+    }
+
+    public static final int WORKSHEETS_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private java.util.List<chess.v1.Chess.SavedWorksheet> worksheets_;
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<chess.v1.Chess.SavedWorksheet> getWorksheetsList() {
+      return worksheets_;
+    }
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends chess.v1.Chess.SavedWorksheetOrBuilder> 
+        getWorksheetsOrBuilderList() {
+      return worksheets_;
+    }
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    @java.lang.Override
+    public int getWorksheetsCount() {
+      return worksheets_.size();
+    }
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.SavedWorksheet getWorksheets(int index) {
+      return worksheets_.get(index);
+    }
+    /**
+     * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+     */
+    @java.lang.Override
+    public chess.v1.Chess.SavedWorksheetOrBuilder getWorksheetsOrBuilder(
+        int index) {
+      return worksheets_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < worksheets_.size(); i++) {
+        output.writeMessage(1, worksheets_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < worksheets_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, worksheets_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.ListWorksheetsResponse)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.ListWorksheetsResponse other = (chess.v1.Chess.ListWorksheetsResponse) obj;
+
+      if (!getWorksheetsList()
+          .equals(other.getWorksheetsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getWorksheetsCount() > 0) {
+        hash = (37 * hash) + WORKSHEETS_FIELD_NUMBER;
+        hash = (53 * hash) + getWorksheetsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.ListWorksheetsResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.ListWorksheetsResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.ListWorksheetsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.ListWorksheetsResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.ListWorksheetsResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.ListWorksheetsResponse)
+        chess.v1.Chess.ListWorksheetsResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.ListWorksheetsResponse.class, chess.v1.Chess.ListWorksheetsResponse.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.ListWorksheetsResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (worksheetsBuilder_ == null) {
+          worksheets_ = java.util.Collections.emptyList();
+        } else {
+          worksheets_ = null;
+          worksheetsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_ListWorksheetsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetsResponse getDefaultInstanceForType() {
+        return chess.v1.Chess.ListWorksheetsResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetsResponse build() {
+        chess.v1.Chess.ListWorksheetsResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.ListWorksheetsResponse buildPartial() {
+        chess.v1.Chess.ListWorksheetsResponse result = new chess.v1.Chess.ListWorksheetsResponse(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(chess.v1.Chess.ListWorksheetsResponse result) {
+        if (worksheetsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            worksheets_ = java.util.Collections.unmodifiableList(worksheets_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.worksheets_ = worksheets_;
+        } else {
+          result.worksheets_ = worksheetsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(chess.v1.Chess.ListWorksheetsResponse result) {
+        int from_bitField0_ = bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.ListWorksheetsResponse) {
+          return mergeFrom((chess.v1.Chess.ListWorksheetsResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.ListWorksheetsResponse other) {
+        if (other == chess.v1.Chess.ListWorksheetsResponse.getDefaultInstance()) return this;
+        if (worksheetsBuilder_ == null) {
+          if (!other.worksheets_.isEmpty()) {
+            if (worksheets_.isEmpty()) {
+              worksheets_ = other.worksheets_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureWorksheetsIsMutable();
+              worksheets_.addAll(other.worksheets_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.worksheets_.isEmpty()) {
+            if (worksheetsBuilder_.isEmpty()) {
+              worksheetsBuilder_.dispose();
+              worksheetsBuilder_ = null;
+              worksheets_ = other.worksheets_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              worksheetsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getWorksheetsFieldBuilder() : null;
+            } else {
+              worksheetsBuilder_.addAllMessages(other.worksheets_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                chess.v1.Chess.SavedWorksheet m =
+                    input.readMessage(
+                        chess.v1.Chess.SavedWorksheet.parser(),
+                        extensionRegistry);
+                if (worksheetsBuilder_ == null) {
+                  ensureWorksheetsIsMutable();
+                  worksheets_.add(m);
+                } else {
+                  worksheetsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<chess.v1.Chess.SavedWorksheet> worksheets_ =
+        java.util.Collections.emptyList();
+      private void ensureWorksheetsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          worksheets_ = new java.util.ArrayList<chess.v1.Chess.SavedWorksheet>(worksheets_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.SavedWorksheet, chess.v1.Chess.SavedWorksheet.Builder, chess.v1.Chess.SavedWorksheetOrBuilder> worksheetsBuilder_;
+
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public java.util.List<chess.v1.Chess.SavedWorksheet> getWorksheetsList() {
+        if (worksheetsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(worksheets_);
+        } else {
+          return worksheetsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public int getWorksheetsCount() {
+        if (worksheetsBuilder_ == null) {
+          return worksheets_.size();
+        } else {
+          return worksheetsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public chess.v1.Chess.SavedWorksheet getWorksheets(int index) {
+        if (worksheetsBuilder_ == null) {
+          return worksheets_.get(index);
+        } else {
+          return worksheetsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public Builder setWorksheets(
+          int index, chess.v1.Chess.SavedWorksheet value) {
+        if (worksheetsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureWorksheetsIsMutable();
+          worksheets_.set(index, value);
+          onChanged();
+        } else {
+          worksheetsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public Builder setWorksheets(
+          int index, chess.v1.Chess.SavedWorksheet.Builder builderForValue) {
+        if (worksheetsBuilder_ == null) {
+          ensureWorksheetsIsMutable();
+          worksheets_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          worksheetsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public Builder addWorksheets(chess.v1.Chess.SavedWorksheet value) {
+        if (worksheetsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureWorksheetsIsMutable();
+          worksheets_.add(value);
+          onChanged();
+        } else {
+          worksheetsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public Builder addWorksheets(
+          int index, chess.v1.Chess.SavedWorksheet value) {
+        if (worksheetsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureWorksheetsIsMutable();
+          worksheets_.add(index, value);
+          onChanged();
+        } else {
+          worksheetsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public Builder addWorksheets(
+          chess.v1.Chess.SavedWorksheet.Builder builderForValue) {
+        if (worksheetsBuilder_ == null) {
+          ensureWorksheetsIsMutable();
+          worksheets_.add(builderForValue.build());
+          onChanged();
+        } else {
+          worksheetsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public Builder addWorksheets(
+          int index, chess.v1.Chess.SavedWorksheet.Builder builderForValue) {
+        if (worksheetsBuilder_ == null) {
+          ensureWorksheetsIsMutable();
+          worksheets_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          worksheetsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public Builder addAllWorksheets(
+          java.lang.Iterable<? extends chess.v1.Chess.SavedWorksheet> values) {
+        if (worksheetsBuilder_ == null) {
+          ensureWorksheetsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, worksheets_);
+          onChanged();
+        } else {
+          worksheetsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public Builder clearWorksheets() {
+        if (worksheetsBuilder_ == null) {
+          worksheets_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          worksheetsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public Builder removeWorksheets(int index) {
+        if (worksheetsBuilder_ == null) {
+          ensureWorksheetsIsMutable();
+          worksheets_.remove(index);
+          onChanged();
+        } else {
+          worksheetsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public chess.v1.Chess.SavedWorksheet.Builder getWorksheetsBuilder(
+          int index) {
+        return getWorksheetsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public chess.v1.Chess.SavedWorksheetOrBuilder getWorksheetsOrBuilder(
+          int index) {
+        if (worksheetsBuilder_ == null) {
+          return worksheets_.get(index);  } else {
+          return worksheetsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public java.util.List<? extends chess.v1.Chess.SavedWorksheetOrBuilder> 
+           getWorksheetsOrBuilderList() {
+        if (worksheetsBuilder_ != null) {
+          return worksheetsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(worksheets_);
+        }
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public chess.v1.Chess.SavedWorksheet.Builder addWorksheetsBuilder() {
+        return getWorksheetsFieldBuilder().addBuilder(
+            chess.v1.Chess.SavedWorksheet.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public chess.v1.Chess.SavedWorksheet.Builder addWorksheetsBuilder(
+          int index) {
+        return getWorksheetsFieldBuilder().addBuilder(
+            index, chess.v1.Chess.SavedWorksheet.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .chess.v1.SavedWorksheet worksheets = 1 [json_name = "worksheets"];</code>
+       */
+      public java.util.List<chess.v1.Chess.SavedWorksheet.Builder> 
+           getWorksheetsBuilderList() {
+        return getWorksheetsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          chess.v1.Chess.SavedWorksheet, chess.v1.Chess.SavedWorksheet.Builder, chess.v1.Chess.SavedWorksheetOrBuilder> 
+          getWorksheetsFieldBuilder() {
+        if (worksheetsBuilder_ == null) {
+          worksheetsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              chess.v1.Chess.SavedWorksheet, chess.v1.Chess.SavedWorksheet.Builder, chess.v1.Chess.SavedWorksheetOrBuilder>(
+                  worksheets_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          worksheets_ = null;
+        }
+        return worksheetsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.ListWorksheetsResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.ListWorksheetsResponse)
+    private static final chess.v1.Chess.ListWorksheetsResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.ListWorksheetsResponse();
+    }
+
+    public static chess.v1.Chess.ListWorksheetsResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ListWorksheetsResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ListWorksheetsResponse>() {
+      @java.lang.Override
+      public ListWorksheetsResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ListWorksheetsResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ListWorksheetsResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.ListWorksheetsResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface DeleteWorksheetRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.DeleteWorksheetRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+  }
+  /**
+   * Protobuf type {@code chess.v1.DeleteWorksheetRequest}
+   */
+  public static final class DeleteWorksheetRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.DeleteWorksheetRequest)
+      DeleteWorksheetRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        DeleteWorksheetRequest.class.getName());
+    }
+    // Use DeleteWorksheetRequest.newBuilder() to construct.
+    private DeleteWorksheetRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private DeleteWorksheetRequest() {
+      id_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.DeleteWorksheetRequest.class, chess.v1.Chess.DeleteWorksheetRequest.Builder.class);
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object id_ = "";
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        id_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string id = 1 [json_name = "id"];</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        id_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(id_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, id_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(id_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, id_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.DeleteWorksheetRequest)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.DeleteWorksheetRequest other = (chess.v1.Chess.DeleteWorksheetRequest) obj;
+
+      if (!getId()
+          .equals(other.getId())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.DeleteWorksheetRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.DeleteWorksheetRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.DeleteWorksheetRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.DeleteWorksheetRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.DeleteWorksheetRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.DeleteWorksheetRequest)
+        chess.v1.Chess.DeleteWorksheetRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.DeleteWorksheetRequest.class, chess.v1.Chess.DeleteWorksheetRequest.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.DeleteWorksheetRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        id_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.DeleteWorksheetRequest getDefaultInstanceForType() {
+        return chess.v1.Chess.DeleteWorksheetRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.DeleteWorksheetRequest build() {
+        chess.v1.Chess.DeleteWorksheetRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.DeleteWorksheetRequest buildPartial() {
+        chess.v1.Chess.DeleteWorksheetRequest result = new chess.v1.Chess.DeleteWorksheetRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(chess.v1.Chess.DeleteWorksheetRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.id_ = id_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.DeleteWorksheetRequest) {
+          return mergeFrom((chess.v1.Chess.DeleteWorksheetRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.DeleteWorksheetRequest other) {
+        if (other == chess.v1.Chess.DeleteWorksheetRequest.getDefaultInstance()) return this;
+        if (!other.getId().isEmpty()) {
+          id_ = other.id_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                id_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object id_ = "";
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return The id.
+       */
+      public java.lang.String getId() {
+        java.lang.Object ref = id_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          id_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return The bytes for id.
+       */
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        java.lang.Object ref = id_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          id_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        id_ = getDefaultInstance().getId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string id = 1 [json_name = "id"];</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.DeleteWorksheetRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.DeleteWorksheetRequest)
+    private static final chess.v1.Chess.DeleteWorksheetRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.DeleteWorksheetRequest();
+    }
+
+    public static chess.v1.Chess.DeleteWorksheetRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<DeleteWorksheetRequest>
+        PARSER = new com.google.protobuf.AbstractParser<DeleteWorksheetRequest>() {
+      @java.lang.Override
+      public DeleteWorksheetRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<DeleteWorksheetRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<DeleteWorksheetRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.DeleteWorksheetRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface DeleteWorksheetResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:chess.v1.DeleteWorksheetResponse)
+      com.google.protobuf.MessageOrBuilder {
+  }
+  /**
+   * Protobuf type {@code chess.v1.DeleteWorksheetResponse}
+   */
+  public static final class DeleteWorksheetResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:chess.v1.DeleteWorksheetResponse)
+      DeleteWorksheetResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        DeleteWorksheetResponse.class.getName());
+    }
+    // Use DeleteWorksheetResponse.newBuilder() to construct.
+    private DeleteWorksheetResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private DeleteWorksheetResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              chess.v1.Chess.DeleteWorksheetResponse.class, chess.v1.Chess.DeleteWorksheetResponse.Builder.class);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof chess.v1.Chess.DeleteWorksheetResponse)) {
+        return super.equals(obj);
+      }
+      chess.v1.Chess.DeleteWorksheetResponse other = (chess.v1.Chess.DeleteWorksheetResponse) obj;
+
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static chess.v1.Chess.DeleteWorksheetResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static chess.v1.Chess.DeleteWorksheetResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static chess.v1.Chess.DeleteWorksheetResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(chess.v1.Chess.DeleteWorksheetResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code chess.v1.DeleteWorksheetResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:chess.v1.DeleteWorksheetResponse)
+        chess.v1.Chess.DeleteWorksheetResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                chess.v1.Chess.DeleteWorksheetResponse.class, chess.v1.Chess.DeleteWorksheetResponse.Builder.class);
+      }
+
+      // Construct using chess.v1.Chess.DeleteWorksheetResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return chess.v1.Chess.internal_static_chess_v1_DeleteWorksheetResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.DeleteWorksheetResponse getDefaultInstanceForType() {
+        return chess.v1.Chess.DeleteWorksheetResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.DeleteWorksheetResponse build() {
+        chess.v1.Chess.DeleteWorksheetResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public chess.v1.Chess.DeleteWorksheetResponse buildPartial() {
+        chess.v1.Chess.DeleteWorksheetResponse result = new chess.v1.Chess.DeleteWorksheetResponse(this);
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof chess.v1.Chess.DeleteWorksheetResponse) {
+          return mergeFrom((chess.v1.Chess.DeleteWorksheetResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(chess.v1.Chess.DeleteWorksheetResponse other) {
+        if (other == chess.v1.Chess.DeleteWorksheetResponse.getDefaultInstance()) return this;
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:chess.v1.DeleteWorksheetResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:chess.v1.DeleteWorksheetResponse)
+    private static final chess.v1.Chess.DeleteWorksheetResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new chess.v1.Chess.DeleteWorksheetResponse();
+    }
+
+    public static chess.v1.Chess.DeleteWorksheetResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<DeleteWorksheetResponse>
+        PARSER = new com.google.protobuf.AbstractParser<DeleteWorksheetResponse>() {
+      @java.lang.Override
+      public DeleteWorksheetResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<DeleteWorksheetResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<DeleteWorksheetResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public chess.v1.Chess.DeleteWorksheetResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface GetDailyStatusRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:chess.v1.GetDailyStatusRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -65988,6 +80044,86 @@ java.lang.String defaultValue) {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_chess_v1_ListPuzzleThemesResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_ListWorksheetPuzzlesRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_ListWorksheetPuzzlesRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_WorksheetItem_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_WorksheetItem_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_WorksheetVersion_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_WorksheetVersion_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_ListWorksheetPuzzlesResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_ListWorksheetPuzzlesResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_RecordWorksheetRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_RecordWorksheetRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_RecordWorksheetResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_RecordWorksheetResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_ShortenWorksheetRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_ShortenWorksheetRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_ShortenWorksheetResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_ShortenWorksheetResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_WorksheetIds_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_WorksheetIds_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_SavedWorksheet_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_SavedWorksheet_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_SaveWorksheetRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_SaveWorksheetRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_SaveWorksheetResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_SaveWorksheetResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_ListWorksheetsRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_ListWorksheetsRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_ListWorksheetsResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_ListWorksheetsResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_DeleteWorksheetRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_DeleteWorksheetRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_chess_v1_DeleteWorksheetResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_chess_v1_DeleteWorksheetResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_chess_v1_GetDailyStatusRequest_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -66365,204 +80501,262 @@ java.lang.String defaultValue) {
       "istPuzzleThemesRequest\"9\n\013PuzzleTheme\022\024\n" +
       "\005theme\030\001 \001(\tR\005theme\022\024\n\005count\030\002 \001(\005R\005coun" +
       "t\"I\n\030ListPuzzleThemesResponse\022-\n\006themes\030" +
-      "\001 \003(\0132\025.chess.v1.PuzzleThemeR\006themes\"\027\n\025" +
-      "GetDailyStatusRequest\"}\n\026GetDailyStatusR" +
-      "esponse\022\022\n\004date\030\001 \001(\tR\004date\022\026\n\006solved\030\002 " +
-      "\001(\010R\006solved\022\026\n\006streak\030\003 \001(\005R\006streak\022\037\n\013b" +
-      "est_streak\030\004 \001(\005R\nbestStreak\"%\n\017GetDaily" +
-      "Request\022\022\n\004date\030\001 \001(\tR\004date\"\300\001\n\020GetDaily" +
-      "Response\022\022\n\004date\030\001 \001(\tR\004date\022(\n\006puzzle\030\002" +
-      " \001(\0132\020.chess.v1.PuzzleR\006puzzle\022\026\n\006solved" +
-      "\030\003 \001(\010R\006solved\022\026\n\006streak\030\004 \001(\005R\006streak\022\037" +
-      "\n\013best_streak\030\005 \001(\005R\nbestStreak\022\035\n\nattem" +
-      "pt_id\030\006 \001(\tR\tattemptId\"k\n\014LessonResult\022\035" +
-      "\n\nlesson_key\030\001 \001(\tR\tlessonKey\022\024\n\005stars\030\002" +
-      " \001(\005R\005stars\022&\n\017completed_at_ms\030\003 \001(\003R\rco" +
-      "mpletedAtMs\"A\n\rLearnProgress\0220\n\007lessons\030" +
-      "\001 \003(\0132\026.chess.v1.LessonResultR\007lessons\"q" +
-      "\n\025CompleteLessonRequest\022\035\n\nprofile_id\030\001 " +
-      "\001(\tR\tprofileId\022\035\n\nlesson_key\030\002 \001(\tR\tless" +
-      "onKey\022\032\n\010mistakes\030\003 \001(\005R\010mistakes\"\023\n\021Get" +
-      "RatingsRequest\"p\n\006Rating\022\032\n\010category\030\001 \001" +
-      "(\tR\010category\022\026\n\006rating\030\002 \001(\005R\006rating\022\034\n\t" +
-      "deviation\030\003 \001(\005R\tdeviation\022\024\n\005games\030\004 \001(" +
-      "\005R\005games\"@\n\022GetRatingsResponse\022*\n\007rating" +
-      "s\030\001 \003(\0132\020.chess.v1.RatingR\007ratings\"%\n\017Ge" +
-      "tStatsRequest\022\022\n\004days\030\001 \001(\005R\004days\"a\n\013Res" +
-      "ultCount\022\020\n\003key\030\001 \001(\tR\003key\022\022\n\004wins\030\002 \001(\005" +
-      "R\004wins\022\024\n\005draws\030\003 \001(\005R\005draws\022\026\n\006losses\030\004" +
-      " \001(\005R\006losses\"V\n\013RatingPoint\022\032\n\010category\030" +
-      "\001 \001(\tR\010category\022\026\n\006rating\030\002 \001(\005R\006rating\022" +
-      "\023\n\005at_ms\030\003 \001(\003R\004atMs\"U\n\tThemeStat\022\024\n\005the" +
-      "me\030\001 \001(\tR\005theme\022\032\n\010attempts\030\002 \001(\005R\010attem" +
-      "pts\022\026\n\006solved\030\003 \001(\005R\006solved\"7\n\013ActivityD" +
-      "ay\022\022\n\004date\030\001 \001(\tR\004date\022\024\n\005count\030\002 \001(\005R\005c" +
-      "ount\"\345\001\n\005Badge\022\020\n\003key\030\001 \001(\tR\003key\022\026\n\006earn" +
-      "ed\030\002 \001(\010R\006earned\022\032\n\010progress\030\003 \001(\005R\010prog" +
-      "ress\022\026\n\006target\030\004 \001(\005R\006target\022\022\n\004icon\030\005 \001" +
-      "(\tR\004icon\0220\n\005names\030\006 \003(\0132\032.chess.v1.Badge" +
-      ".NamesEntryR\005names\0328\n\nNamesEntry\022\020\n\003key\030" +
-      "\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\206\001\n" +
-      "\tPhaseStat\022\024\n\005phase\030\001 \001(\tR\005phase\022\024\n\005move" +
-      "s\030\002 \001(\005R\005moves\022\026\n\006errors\030\003 \001(\005R\006errors\022\032" +
-      "\n\010blunders\030\004 \001(\005R\010blunders\022\031\n\010avg_loss\030\005" +
-      " \001(\001R\007avgLoss\"\217\001\n\013OpeningStat\022\020\n\003eco\030\001 \001" +
-      "(\tR\003eco\022\022\n\004name\030\002 \001(\tR\004name\022\024\n\005games\030\003 \001" +
-      "(\005R\005games\022\022\n\004wins\030\004 \001(\005R\004wins\022\024\n\005draws\030\005" +
-      " \001(\005R\005draws\022\032\n\010accuracy\030\006 \001(\001R\010accuracy\"" +
-      "\326\005\n\020GetStatsResponse\022/\n\007overall\030\001 \001(\0132\025." +
-      "chess.v1.ResultCountR\007overall\0220\n\010by_colo" +
-      "r\030\002 \003(\0132\025.chess.v1.ResultCountR\007byColor\022" +
-      "6\n\013by_category\030\003 \003(\0132\025.chess.v1.ResultCo" +
-      "untR\nbyCategory\022<\n\016rating_history\030\004 \003(\0132" +
-      "\025.chess.v1.RatingPointR\rratingHistory\022+\n" +
-      "\006themes\030\005 \003(\0132\023.chess.v1.ThemeStatR\006them" +
-      "es\0221\n\010activity\030\006 \003(\0132\025.chess.v1.Activity" +
-      "DayR\010activity\022\026\n\006streak\030\007 \001(\005R\006streak\022\037\n" +
-      "\013best_streak\030\010 \001(\005R\nbestStreak\022\'\n\006badges" +
-      "\030\t \003(\0132\017.chess.v1.BadgeR\006badges\022%\n\016analy" +
-      "sed_games\030\n \001(\005R\ranalysedGames\022*\n\021blunde" +
-      "rs_per_game\030\013 \001(\001R\017blundersPerGame\022+\n\006ph" +
-      "ases\030\014 \003(\0132\023.chess.v1.PhaseStatR\006phases\022" +
-      "1\n\010openings\030\r \003(\0132\025.chess.v1.OpeningStat" +
-      "R\010openings\022\037\n\013timed_games\030\016 \001(\005R\ntimedGa" +
-      "mes\022,\n\022time_trouble_games\030\017 \001(\005R\020timeTro" +
-      "ubleGames\022%\n\016timeout_losses\030\020 \001(\005R\rtimeo" +
-      "utLosses\"\025\n\023ExportMyDataRequest\"*\n\024Expor" +
-      "tMyDataResponse\022\022\n\004json\030\001 \001(\tR\004json\"\024\n\022E" +
-      "raseMyDataRequest\"e\n\023EraseMyDataResponse" +
-      "\022)\n\020games_anonymised\030\001 \001(\005R\017gamesAnonymi" +
-      "sed\022#\n\rgames_deleted\030\002 \001(\005R\014gamesDeleted" +
-      "\"*\n\017JoinGameRequest\022\027\n\007game_id\030\001 \001(\tR\006ga" +
-      "meId\"6\n\020JoinGameResponse\022\"\n\004game\030\001 \001(\0132\016" +
-      ".chess.v1.GameR\004game\")\n\016GetGameRequest\022\027" +
-      "\n\007game_id\030\001 \001(\tR\006gameId\"5\n\017GetGameRespon" +
-      "se\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\"\'" +
-      "\n\014ReadyRequest\022\027\n\007game_id\030\001 \001(\tR\006gameId\"" +
-      "3\n\rReadyResponse\022\"\n\004game\030\001 \001(\0132\016.chess.v" +
-      "1.GameR\004game\"6\n\020MakeMoveResponse\022\"\n\004game" +
-      "\030\001 \001(\0132\016.chess.v1.GameR\004game\"R\n\rResignRe" +
-      "quest\022\027\n\007game_id\030\001 \001(\tR\006gameId\022(\n\020client" +
-      "_action_id\030\002 \001(\tR\016clientActionId\"4\n\016Resi" +
-      "gnResponse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.Game" +
-      "R\004game\"Q\n\014AbortRequest\022\027\n\007game_id\030\001 \001(\tR" +
+      "\001 \003(\0132\025.chess.v1.PuzzleThemeR\006themes\"\332\002\n" +
+      "\033ListWorksheetPuzzlesRequest\022\026\n\006source\030\001" +
+      " \001(\tR\006source\022\026\n\006themes\030\002 \003(\tR\006themes\022\035\n\n" +
+      "min_rating\030\003 \001(\005R\tminRating\022\035\n\nmax_ratin" +
+      "g\030\004 \001(\005R\tmaxRating\022\024\n\005count\030\005 \001(\005R\005count" +
+      "\022\024\n\005order\030\006 \001(\tR\005order\022\026\n\006filter\030\007 \001(\tR\006" +
+      "filter\022!\n\014skip_printed\030\010 \001(\010R\013skipPrinte" +
+      "d\022\020\n\003ids\030\t \003(\tR\003ids\022\032\n\010versions\030\n \001(\005R\010v" +
+      "ersions\022$\n\016group_by_theme\030\013 \001(\010R\014groupBy" +
+      "Theme\022\022\n\004code\030\014 \001(\tR\004code\"\242\002\n\rWorksheetI" +
+      "tem\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006source\030\002 \001(\tR\006sou" +
+      "rce\022\020\n\003fen\030\003 \001(\tR\003fen\022\032\n\010solution\030\004 \003(\tR" +
+      "\010solution\022\026\n\006rating\030\005 \001(\005R\006rating\022\026\n\006the" +
+      "mes\030\006 \003(\tR\006themes\022\033\n\tlast_move\030\007 \001(\tR\010la" +
+      "stMove\022\024\n\005group\030\010 \001(\tR\005group\022\024\n\005title\030\t " +
+      "\001(\tR\005title\022\030\n\007opening\030\n \001(\tR\007opening\022\026\n\006" +
+      "played\030\013 \001(\tR\006played\022\020\n\003cls\030\014 \001(\tR\003cls\"A" +
+      "\n\020WorksheetVersion\022-\n\005items\030\001 \003(\0132\027.ches" +
+      "s.v1.WorksheetItemR\005items\"q\n\034ListWorkshe" +
+      "etPuzzlesResponse\0226\n\010versions\030\001 \003(\0132\032.ch" +
+      "ess.v1.WorksheetVersionR\010versions\022\031\n\010sho" +
+      "rt_by\030\002 \001(\005R\007shortBy\"*\n\026RecordWorksheetR" +
+      "equest\022\020\n\003ids\030\001 \003(\tR\003ids\"5\n\027RecordWorksh" +
+      "eetResponse\022\032\n\010recorded\030\001 \001(\005R\010recorded\"" +
+      "+\n\027ShortenWorksheetRequest\022\020\n\003ids\030\001 \003(\tR" +
+      "\003ids\".\n\030ShortenWorksheetResponse\022\022\n\004code" +
+      "\030\001 \001(\tR\004code\" \n\014WorksheetIds\022\020\n\003ids\030\001 \003(" +
+      "\tR\003ids\"\246\001\n\016SavedWorksheet\022\016\n\002id\030\001 \001(\tR\002i" +
+      "d\022\022\n\004name\030\002 \001(\tR\004name\022\030\n\007options\030\003 \001(\tR\007" +
+      "options\0222\n\010versions\030\004 \003(\0132\026.chess.v1.Wor" +
+      "ksheetIdsR\010versions\022\"\n\rcreated_at_ms\030\005 \001" +
+      "(\003R\013createdAtMs\"\210\001\n\024SaveWorksheetRequest" +
+      "\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004name\030\002 \001(\tR\004name\022\030\n\007" +
+      "options\030\003 \001(\tR\007options\0222\n\010versions\030\004 \003(\013" +
+      "2\026.chess.v1.WorksheetIdsR\010versions\"O\n\025Sa" +
+      "veWorksheetResponse\0226\n\tworksheet\030\001 \001(\0132\030" +
+      ".chess.v1.SavedWorksheetR\tworksheet\"\027\n\025L" +
+      "istWorksheetsRequest\"R\n\026ListWorksheetsRe" +
+      "sponse\0228\n\nworksheets\030\001 \003(\0132\030.chess.v1.Sa" +
+      "vedWorksheetR\nworksheets\"(\n\026DeleteWorksh" +
+      "eetRequest\022\016\n\002id\030\001 \001(\tR\002id\"\031\n\027DeleteWork" +
+      "sheetResponse\"\027\n\025GetDailyStatusRequest\"}" +
+      "\n\026GetDailyStatusResponse\022\022\n\004date\030\001 \001(\tR\004" +
+      "date\022\026\n\006solved\030\002 \001(\010R\006solved\022\026\n\006streak\030\003" +
+      " \001(\005R\006streak\022\037\n\013best_streak\030\004 \001(\005R\nbestS" +
+      "treak\"%\n\017GetDailyRequest\022\022\n\004date\030\001 \001(\tR\004" +
+      "date\"\300\001\n\020GetDailyResponse\022\022\n\004date\030\001 \001(\tR" +
+      "\004date\022(\n\006puzzle\030\002 \001(\0132\020.chess.v1.PuzzleR" +
+      "\006puzzle\022\026\n\006solved\030\003 \001(\010R\006solved\022\026\n\006strea" +
+      "k\030\004 \001(\005R\006streak\022\037\n\013best_streak\030\005 \001(\005R\nbe" +
+      "stStreak\022\035\n\nattempt_id\030\006 \001(\tR\tattemptId\"" +
+      "k\n\014LessonResult\022\035\n\nlesson_key\030\001 \001(\tR\tles" +
+      "sonKey\022\024\n\005stars\030\002 \001(\005R\005stars\022&\n\017complete" +
+      "d_at_ms\030\003 \001(\003R\rcompletedAtMs\"A\n\rLearnPro" +
+      "gress\0220\n\007lessons\030\001 \003(\0132\026.chess.v1.Lesson" +
+      "ResultR\007lessons\"q\n\025CompleteLessonRequest" +
+      "\022\035\n\nprofile_id\030\001 \001(\tR\tprofileId\022\035\n\nlesso" +
+      "n_key\030\002 \001(\tR\tlessonKey\022\032\n\010mistakes\030\003 \001(\005" +
+      "R\010mistakes\"\023\n\021GetRatingsRequest\"p\n\006Ratin" +
+      "g\022\032\n\010category\030\001 \001(\tR\010category\022\026\n\006rating\030" +
+      "\002 \001(\005R\006rating\022\034\n\tdeviation\030\003 \001(\005R\tdeviat" +
+      "ion\022\024\n\005games\030\004 \001(\005R\005games\"@\n\022GetRatingsR" +
+      "esponse\022*\n\007ratings\030\001 \003(\0132\020.chess.v1.Rati" +
+      "ngR\007ratings\"%\n\017GetStatsRequest\022\022\n\004days\030\001" +
+      " \001(\005R\004days\"a\n\013ResultCount\022\020\n\003key\030\001 \001(\tR\003" +
+      "key\022\022\n\004wins\030\002 \001(\005R\004wins\022\024\n\005draws\030\003 \001(\005R\005" +
+      "draws\022\026\n\006losses\030\004 \001(\005R\006losses\"V\n\013RatingP" +
+      "oint\022\032\n\010category\030\001 \001(\tR\010category\022\026\n\006rati" +
+      "ng\030\002 \001(\005R\006rating\022\023\n\005at_ms\030\003 \001(\003R\004atMs\"U\n" +
+      "\tThemeStat\022\024\n\005theme\030\001 \001(\tR\005theme\022\032\n\010atte" +
+      "mpts\030\002 \001(\005R\010attempts\022\026\n\006solved\030\003 \001(\005R\006so" +
+      "lved\"7\n\013ActivityDay\022\022\n\004date\030\001 \001(\tR\004date\022" +
+      "\024\n\005count\030\002 \001(\005R\005count\"\345\001\n\005Badge\022\020\n\003key\030\001" +
+      " \001(\tR\003key\022\026\n\006earned\030\002 \001(\010R\006earned\022\032\n\010pro" +
+      "gress\030\003 \001(\005R\010progress\022\026\n\006target\030\004 \001(\005R\006t" +
+      "arget\022\022\n\004icon\030\005 \001(\tR\004icon\0220\n\005names\030\006 \003(\013" +
+      "2\032.chess.v1.Badge.NamesEntryR\005names\0328\n\nN" +
+      "amesEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001" +
+      "(\tR\005value:\0028\001\"\206\001\n\tPhaseStat\022\024\n\005phase\030\001 \001" +
+      "(\tR\005phase\022\024\n\005moves\030\002 \001(\005R\005moves\022\026\n\006error" +
+      "s\030\003 \001(\005R\006errors\022\032\n\010blunders\030\004 \001(\005R\010blund" +
+      "ers\022\031\n\010avg_loss\030\005 \001(\001R\007avgLoss\"\217\001\n\013Openi" +
+      "ngStat\022\020\n\003eco\030\001 \001(\tR\003eco\022\022\n\004name\030\002 \001(\tR\004" +
+      "name\022\024\n\005games\030\003 \001(\005R\005games\022\022\n\004wins\030\004 \001(\005" +
+      "R\004wins\022\024\n\005draws\030\005 \001(\005R\005draws\022\032\n\010accuracy" +
+      "\030\006 \001(\001R\010accuracy\"\326\005\n\020GetStatsResponse\022/\n" +
+      "\007overall\030\001 \001(\0132\025.chess.v1.ResultCountR\007o" +
+      "verall\0220\n\010by_color\030\002 \003(\0132\025.chess.v1.Resu" +
+      "ltCountR\007byColor\0226\n\013by_category\030\003 \003(\0132\025." +
+      "chess.v1.ResultCountR\nbyCategory\022<\n\016rati" +
+      "ng_history\030\004 \003(\0132\025.chess.v1.RatingPointR" +
+      "\rratingHistory\022+\n\006themes\030\005 \003(\0132\023.chess.v" +
+      "1.ThemeStatR\006themes\0221\n\010activity\030\006 \003(\0132\025." +
+      "chess.v1.ActivityDayR\010activity\022\026\n\006streak" +
+      "\030\007 \001(\005R\006streak\022\037\n\013best_streak\030\010 \001(\005R\nbes" +
+      "tStreak\022\'\n\006badges\030\t \003(\0132\017.chess.v1.Badge" +
+      "R\006badges\022%\n\016analysed_games\030\n \001(\005R\ranalys" +
+      "edGames\022*\n\021blunders_per_game\030\013 \001(\001R\017blun" +
+      "dersPerGame\022+\n\006phases\030\014 \003(\0132\023.chess.v1.P" +
+      "haseStatR\006phases\0221\n\010openings\030\r \003(\0132\025.che" +
+      "ss.v1.OpeningStatR\010openings\022\037\n\013timed_gam" +
+      "es\030\016 \001(\005R\ntimedGames\022,\n\022time_trouble_gam" +
+      "es\030\017 \001(\005R\020timeTroubleGames\022%\n\016timeout_lo" +
+      "sses\030\020 \001(\005R\rtimeoutLosses\"\025\n\023ExportMyDat" +
+      "aRequest\"*\n\024ExportMyDataResponse\022\022\n\004json" +
+      "\030\001 \001(\tR\004json\"\024\n\022EraseMyDataRequest\"e\n\023Er" +
+      "aseMyDataResponse\022)\n\020games_anonymised\030\001 " +
+      "\001(\005R\017gamesAnonymised\022#\n\rgames_deleted\030\002 " +
+      "\001(\005R\014gamesDeleted\"*\n\017JoinGameRequest\022\027\n\007" +
+      "game_id\030\001 \001(\tR\006gameId\"6\n\020JoinGameRespons" +
+      "e\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\")\n" +
+      "\016GetGameRequest\022\027\n\007game_id\030\001 \001(\tR\006gameId" +
+      "\"5\n\017GetGameResponse\022\"\n\004game\030\001 \001(\0132\016.ches" +
+      "s.v1.GameR\004game\"\'\n\014ReadyRequest\022\027\n\007game_" +
+      "id\030\001 \001(\tR\006gameId\"3\n\rReadyResponse\022\"\n\004gam" +
+      "e\030\001 \001(\0132\016.chess.v1.GameR\004game\"6\n\020MakeMov" +
+      "eResponse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR" +
+      "\004game\"R\n\rResignRequest\022\027\n\007game_id\030\001 \001(\tR" +
       "\006gameId\022(\n\020client_action_id\030\002 \001(\tR\016clien" +
-      "tActionId\"3\n\rAbortResponse\022\"\n\004game\030\001 \001(\013" +
-      "2\016.chess.v1.GameR\004game\"U\n\020OfferDrawReque" +
-      "st\022\027\n\007game_id\030\001 \001(\tR\006gameId\022(\n\020client_ac" +
-      "tion_id\030\002 \001(\tR\016clientActionId\"Y\n\024OfferTa" +
-      "kebackRequest\022\027\n\007game_id\030\001 \001(\tR\006gameId\022(" +
-      "\n\020client_action_id\030\002 \001(\tR\016clientActionId" +
-      "\";\n\025OfferTakebackResponse\022\"\n\004game\030\001 \001(\0132" +
-      "\016.chess.v1.GameR\004game\"s\n\026RespondTakeback" +
-      "Request\022\027\n\007game_id\030\001 \001(\tR\006gameId\022\026\n\006acce" +
-      "pt\030\002 \001(\010R\006accept\022(\n\020client_action_id\030\003 \001" +
-      "(\tR\016clientActionId\"=\n\027RespondTakebackRes" +
-      "ponse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004gam" +
-      "e\"7\n\021OfferDrawResponse\022\"\n\004game\030\001 \001(\0132\016.c" +
-      "hess.v1.GameR\004game\"9\n\023RespondDrawRespons" +
-      "e\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\"X\n" +
-      "\023ClaimTimeoutRequest\022\027\n\007game_id\030\001 \001(\tR\006g" +
-      "ameId\022(\n\020client_action_id\030\002 \001(\tR\016clientA" +
-      "ctionId\":\n\024ClaimTimeoutResponse\022\"\n\004game\030" +
-      "\001 \001(\0132\016.chess.v1.GameR\004game\"B\n\021JoinQueue" +
-      "Response\022-\n\006status\030\001 \001(\0132\025.chess.v1.Queu" +
-      "eStatusR\006status\"B\n\021PollQueueResponse\022-\n\006" +
-      "status\030\001 \001(\0132\025.chess.v1.QueueStatusR\006sta" +
-      "tus\"0\n\021LeaveQueueRequest\022\033\n\tticket_id\030\001 " +
-      "\001(\tR\010ticketId\"C\n\022LeaveQueueResponse\022-\n\006s" +
-      "tatus\030\001 \001(\0132\025.chess.v1.QueueStatusR\006stat" +
-      "us\"O\n\030GetLearnProgressResponse\0223\n\010progre" +
-      "ss\030\001 \001(\0132\027.chess.v1.LearnProgressR\010progr" +
-      "ess\"M\n\026CompleteLessonResponse\0223\n\010progres" +
-      "s\030\001 \001(\0132\027.chess.v1.LearnProgressR\010progre" +
-      "ss\"o\n\022RespondDrawRequest\022\027\n\007game_id\030\001 \001(" +
+      "tActionId\"4\n\016ResignResponse\022\"\n\004game\030\001 \001(" +
+      "\0132\016.chess.v1.GameR\004game\"Q\n\014AbortRequest\022" +
+      "\027\n\007game_id\030\001 \001(\tR\006gameId\022(\n\020client_actio" +
+      "n_id\030\002 \001(\tR\016clientActionId\"3\n\rAbortRespo" +
+      "nse\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\"" +
+      "U\n\020OfferDrawRequest\022\027\n\007game_id\030\001 \001(\tR\006ga" +
+      "meId\022(\n\020client_action_id\030\002 \001(\tR\016clientAc" +
+      "tionId\"Y\n\024OfferTakebackRequest\022\027\n\007game_i" +
+      "d\030\001 \001(\tR\006gameId\022(\n\020client_action_id\030\002 \001(" +
+      "\tR\016clientActionId\";\n\025OfferTakebackRespon" +
+      "se\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\"s" +
+      "\n\026RespondTakebackRequest\022\027\n\007game_id\030\001 \001(" +
       "\tR\006gameId\022\026\n\006accept\030\002 \001(\010R\006accept\022(\n\020cli" +
-      "ent_action_id\030\003 \001(\tR\016clientActionId\"/\n\020P" +
-      "ollQueueRequest\022\033\n\tticket_id\030\001 \001(\tR\010tick" +
-      "etId\"8\n\027GetLearnProgressRequest\022\035\n\nprofi" +
-      "le_id\030\001 \001(\tR\tprofileId2\245\r\n\013GameService\022^" +
-      "\n\nCreateGame\022\033.chess.v1.CreateGameReques" +
-      "t\032\034.chess.v1.CreateGameResponse\"\025\322\363\030\021R\017c" +
-      "hess:game:play\022X\n\010JoinGame\022\031.chess.v1.Jo" +
-      "inGameRequest\032\032.chess.v1.JoinGameRespons" +
-      "e\"\025\322\363\030\021R\017chess:game:play\022U\n\007GetGame\022\030.ch" +
-      "ess.v1.GetGameRequest\032\031.chess.v1.GetGame" +
-      "Response\"\025\322\363\030\021R\017chess:game:read\022a\n\013ListM" +
-      "yGames\022\034.chess.v1.ListMyGamesRequest\032\035.c" +
-      "hess.v1.ListMyGamesResponse\"\025\322\363\030\021R\017chess" +
-      ":game:read\022O\n\005Ready\022\026.chess.v1.ReadyRequ" +
-      "est\032\027.chess.v1.ReadyResponse\"\025\322\363\030\021R\017ches" +
-      "s:game:play\022X\n\010MakeMove\022\031.chess.v1.MakeM" +
-      "oveRequest\032\032.chess.v1.MakeMoveResponse\"\025" +
-      "\322\363\030\021R\017chess:game:play\022R\n\006Resign\022\027.chess." +
-      "v1.ResignRequest\032\030.chess.v1.ResignRespon" +
-      "se\"\025\322\363\030\021R\017chess:game:play\022O\n\005Abort\022\026.che" +
-      "ss.v1.AbortRequest\032\027.chess.v1.AbortRespo" +
-      "nse\"\025\322\363\030\021R\017chess:game:play\022[\n\tOfferDraw\022" +
-      "\032.chess.v1.OfferDrawRequest\032\033.chess.v1.O" +
-      "fferDrawResponse\"\025\322\363\030\021R\017chess:game:play\022" +
-      "a\n\013RespondDraw\022\034.chess.v1.RespondDrawReq" +
-      "uest\032\035.chess.v1.RespondDrawResponse\"\025\322\363\030" +
-      "\021R\017chess:game:play\022g\n\rOfferTakeback\022\036.ch" +
-      "ess.v1.OfferTakebackRequest\032\037.chess.v1.O" +
-      "fferTakebackResponse\"\025\322\363\030\021R\017chess:game:p" +
-      "lay\022m\n\017RespondTakeback\022 .chess.v1.Respon" +
-      "dTakebackRequest\032!.chess.v1.RespondTakeb" +
-      "ackResponse\"\025\322\363\030\021R\017chess:game:play\022[\n\tCl" +
-      "aimDraw\022\032.chess.v1.ClaimDrawRequest\032\033.ch" +
-      "ess.v1.ClaimDrawResponse\"\025\322\363\030\021R\017chess:ga" +
-      "me:play\022d\n\014ClaimTimeout\022\035.chess.v1.Claim" +
-      "TimeoutRequest\032\036.chess.v1.ClaimTimeoutRe" +
-      "sponse\"\025\322\363\030\021R\017chess:game:play\022]\n\tWatchGa" +
-      "me\022\032.chess.v1.WatchGameRequest\032\033.chess.v" +
-      "1.WatchGameResponse\"\025\322\363\030\021R\017chess:game:re" +
-      "ad0\001\022[\n\tJoinQueue\022\032.chess.v1.JoinQueueRe" +
-      "quest\032\033.chess.v1.JoinQueueResponse\"\025\322\363\030\021" +
-      "R\017chess:game:play\022[\n\tPollQueue\022\032.chess.v" +
-      "1.PollQueueRequest\032\033.chess.v1.PollQueueR" +
-      "esponse\"\025\322\363\030\021R\017chess:game:play\022^\n\nLeaveQ" +
-      "ueue\022\033.chess.v1.LeaveQueueRequest\032\034.ches" +
-      "s.v1.LeaveQueueResponse\"\025\322\363\030\021R\017chess:gam" +
-      "e:play2\267\006\n\rPuzzleService\022`\n\nNextPuzzle\022\033" +
-      ".chess.v1.NextPuzzleRequest\032\034.chess.v1.N" +
-      "extPuzzleResponse\"\027\322\363\030\023R\021chess:puzzle:pl" +
-      "ay\022f\n\014SubmitPuzzle\022\035.chess.v1.SubmitPuzz" +
-      "leRequest\032\036.chess.v1.SubmitPuzzleRespons" +
-      "e\"\027\322\363\030\023R\021chess:puzzle:play\022r\n\020ListPuzzle" +
-      "Themes\022!.chess.v1.ListPuzzleThemesReques" +
-      "t\032\".chess.v1.ListPuzzleThemesResponse\"\027\322" +
-      "\363\030\023R\021chess:puzzle:play\022l\n\016GetDailyStatus" +
-      "\022\037.chess.v1.GetDailyStatusRequest\032 .ches" +
-      "s.v1.GetDailyStatusResponse\"\027\322\363\030\023R\021chess" +
-      ":puzzle:play\022Z\n\010GetDaily\022\031.chess.v1.GetD" +
-      "ailyRequest\032\032.chess.v1.GetDailyResponse\"" +
-      "\027\322\363\030\023R\021chess:puzzle:play\022]\n\tStartRush\022\032." +
-      "chess.v1.StartRushRequest\032\033.chess.v1.Sta" +
-      "rtRushResponse\"\027\322\363\030\023R\021chess:puzzle:play\022" +
-      "W\n\007EndRush\022\030.chess.v1.EndRushRequest\032\031.c" +
-      "hess.v1.EndRushResponse\"\027\322\363\030\023R\021chess:puz" +
-      "zle:play\022f\n\014GetRushStats\022\035.chess.v1.GetR" +
-      "ushStatsRequest\032\036.chess.v1.GetRushStatsR" +
-      "esponse\"\027\322\363\030\023R\021chess:puzzle:play2\220\005\n\017Pro" +
-      "gressService\022u\n\020GetLearnProgress\022!.chess" +
-      ".v1.GetLearnProgressRequest\032\".chess.v1.G" +
-      "etLearnProgressResponse\"\032\322\363\030\026R\024chess:pro" +
-      "gress:write\022o\n\016CompleteLesson\022\037.chess.v1" +
-      ".CompleteLessonRequest\032 .chess.v1.Comple" +
-      "teLessonResponse\"\032\322\363\030\026R\024chess:progress:w" +
-      "rite\022c\n\nGetRatings\022\033.chess.v1.GetRatings" +
-      "Request\032\034.chess.v1.GetRatingsResponse\"\032\322" +
-      "\363\030\026R\024chess:progress:write\022]\n\010GetStats\022\031." +
-      "chess.v1.GetStatsRequest\032\032.chess.v1.GetS" +
-      "tatsResponse\"\032\322\363\030\026R\024chess:progress:write" +
-      "\022i\n\014ExportMyData\022\035.chess.v1.ExportMyData" +
-      "Request\032\036.chess.v1.ExportMyDataResponse\"" +
-      "\032\322\363\030\026R\024chess:progress:write\022f\n\013EraseMyDa" +
-      "ta\022\034.chess.v1.EraseMyDataRequest\032\035.chess" +
-      ".v1.EraseMyDataResponse\"\032\322\363\030\026R\024chess:pro" +
-      "gress:writeB-Z+github.com/huponx/protoge" +
-      "n/chess/v1;chessv1b\006proto3"
+      "ent_action_id\030\003 \001(\tR\016clientActionId\"=\n\027R" +
+      "espondTakebackResponse\022\"\n\004game\030\001 \001(\0132\016.c" +
+      "hess.v1.GameR\004game\"7\n\021OfferDrawResponse\022" +
+      "\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004game\"9\n\023R" +
+      "espondDrawResponse\022\"\n\004game\030\001 \001(\0132\016.chess" +
+      ".v1.GameR\004game\"X\n\023ClaimTimeoutRequest\022\027\n" +
+      "\007game_id\030\001 \001(\tR\006gameId\022(\n\020client_action_" +
+      "id\030\002 \001(\tR\016clientActionId\":\n\024ClaimTimeout" +
+      "Response\022\"\n\004game\030\001 \001(\0132\016.chess.v1.GameR\004" +
+      "game\"B\n\021JoinQueueResponse\022-\n\006status\030\001 \001(" +
+      "\0132\025.chess.v1.QueueStatusR\006status\"B\n\021Poll" +
+      "QueueResponse\022-\n\006status\030\001 \001(\0132\025.chess.v1" +
+      ".QueueStatusR\006status\"0\n\021LeaveQueueReques" +
+      "t\022\033\n\tticket_id\030\001 \001(\tR\010ticketId\"C\n\022LeaveQ" +
+      "ueueResponse\022-\n\006status\030\001 \001(\0132\025.chess.v1." +
+      "QueueStatusR\006status\"O\n\030GetLearnProgressR" +
+      "esponse\0223\n\010progress\030\001 \001(\0132\027.chess.v1.Lea" +
+      "rnProgressR\010progress\"M\n\026CompleteLessonRe" +
+      "sponse\0223\n\010progress\030\001 \001(\0132\027.chess.v1.Lear" +
+      "nProgressR\010progress\"o\n\022RespondDrawReques" +
+      "t\022\027\n\007game_id\030\001 \001(\tR\006gameId\022\026\n\006accept\030\002 \001" +
+      "(\010R\006accept\022(\n\020client_action_id\030\003 \001(\tR\016cl" +
+      "ientActionId\"/\n\020PollQueueRequest\022\033\n\ttick" +
+      "et_id\030\001 \001(\tR\010ticketId\"8\n\027GetLearnProgres" +
+      "sRequest\022\035\n\nprofile_id\030\001 \001(\tR\tprofileId2" +
+      "\245\r\n\013GameService\022^\n\nCreateGame\022\033.chess.v1" +
+      ".CreateGameRequest\032\034.chess.v1.CreateGame" +
+      "Response\"\025\322\363\030\021R\017chess:game:play\022X\n\010JoinG" +
+      "ame\022\031.chess.v1.JoinGameRequest\032\032.chess.v" +
+      "1.JoinGameResponse\"\025\322\363\030\021R\017chess:game:pla" +
+      "y\022U\n\007GetGame\022\030.chess.v1.GetGameRequest\032\031" +
+      ".chess.v1.GetGameResponse\"\025\322\363\030\021R\017chess:g" +
+      "ame:read\022a\n\013ListMyGames\022\034.chess.v1.ListM" +
+      "yGamesRequest\032\035.chess.v1.ListMyGamesResp" +
+      "onse\"\025\322\363\030\021R\017chess:game:read\022O\n\005Ready\022\026.c" +
+      "hess.v1.ReadyRequest\032\027.chess.v1.ReadyRes" +
+      "ponse\"\025\322\363\030\021R\017chess:game:play\022X\n\010MakeMove" +
+      "\022\031.chess.v1.MakeMoveRequest\032\032.chess.v1.M" +
+      "akeMoveResponse\"\025\322\363\030\021R\017chess:game:play\022R" +
+      "\n\006Resign\022\027.chess.v1.ResignRequest\032\030.ches" +
+      "s.v1.ResignResponse\"\025\322\363\030\021R\017chess:game:pl" +
+      "ay\022O\n\005Abort\022\026.chess.v1.AbortRequest\032\027.ch" +
+      "ess.v1.AbortResponse\"\025\322\363\030\021R\017chess:game:p" +
+      "lay\022[\n\tOfferDraw\022\032.chess.v1.OfferDrawReq" +
+      "uest\032\033.chess.v1.OfferDrawResponse\"\025\322\363\030\021R" +
+      "\017chess:game:play\022a\n\013RespondDraw\022\034.chess." +
+      "v1.RespondDrawRequest\032\035.chess.v1.Respond" +
+      "DrawResponse\"\025\322\363\030\021R\017chess:game:play\022g\n\rO" +
+      "fferTakeback\022\036.chess.v1.OfferTakebackReq" +
+      "uest\032\037.chess.v1.OfferTakebackResponse\"\025\322" +
+      "\363\030\021R\017chess:game:play\022m\n\017RespondTakeback\022" +
+      " .chess.v1.RespondTakebackRequest\032!.ches" +
+      "s.v1.RespondTakebackResponse\"\025\322\363\030\021R\017ches" +
+      "s:game:play\022[\n\tClaimDraw\022\032.chess.v1.Clai" +
+      "mDrawRequest\032\033.chess.v1.ClaimDrawRespons" +
+      "e\"\025\322\363\030\021R\017chess:game:play\022d\n\014ClaimTimeout" +
+      "\022\035.chess.v1.ClaimTimeoutRequest\032\036.chess." +
+      "v1.ClaimTimeoutResponse\"\025\322\363\030\021R\017chess:gam" +
+      "e:play\022]\n\tWatchGame\022\032.chess.v1.WatchGame" +
+      "Request\032\033.chess.v1.WatchGameResponse\"\025\322\363" +
+      "\030\021R\017chess:game:read0\001\022[\n\tJoinQueue\022\032.che" +
+      "ss.v1.JoinQueueRequest\032\033.chess.v1.JoinQu" +
+      "eueResponse\"\025\322\363\030\021R\017chess:game:play\022[\n\tPo" +
+      "llQueue\022\032.chess.v1.PollQueueRequest\032\033.ch" +
+      "ess.v1.PollQueueResponse\"\025\322\363\030\021R\017chess:ga" +
+      "me:play\022^\n\nLeaveQueue\022\033.chess.v1.LeaveQu" +
+      "eueRequest\032\034.chess.v1.LeaveQueueResponse" +
+      "\"\025\322\363\030\021R\017chess:game:play2\346\013\n\rPuzzleServic" +
+      "e\022`\n\nNextPuzzle\022\033.chess.v1.NextPuzzleReq" +
+      "uest\032\034.chess.v1.NextPuzzleResponse\"\027\322\363\030\023" +
+      "R\021chess:puzzle:play\022f\n\014SubmitPuzzle\022\035.ch" +
+      "ess.v1.SubmitPuzzleRequest\032\036.chess.v1.Su" +
+      "bmitPuzzleResponse\"\027\322\363\030\023R\021chess:puzzle:p" +
+      "lay\022r\n\020ListPuzzleThemes\022!.chess.v1.ListP" +
+      "uzzleThemesRequest\032\".chess.v1.ListPuzzle" +
+      "ThemesResponse\"\027\322\363\030\023R\021chess:puzzle:play\022" +
+      "~\n\024ListWorksheetPuzzles\022%.chess.v1.ListW" +
+      "orksheetPuzzlesRequest\032&.chess.v1.ListWo" +
+      "rksheetPuzzlesResponse\"\027\322\363\030\023R\021chess:puzz" +
+      "le:play\022o\n\017RecordWorksheet\022 .chess.v1.Re" +
+      "cordWorksheetRequest\032!.chess.v1.RecordWo" +
+      "rksheetResponse\"\027\322\363\030\023R\021chess:puzzle:play" +
+      "\022i\n\rSaveWorksheet\022\036.chess.v1.SaveWorkshe" +
+      "etRequest\032\037.chess.v1.SaveWorksheetRespon" +
+      "se\"\027\322\363\030\023R\021chess:puzzle:play\022r\n\020ShortenWo" +
+      "rksheet\022!.chess.v1.ShortenWorksheetReque" +
+      "st\032\".chess.v1.ShortenWorksheetResponse\"\027" +
+      "\322\363\030\023R\021chess:puzzle:play\022l\n\016ListWorksheet" +
+      "s\022\037.chess.v1.ListWorksheetsRequest\032 .che" +
+      "ss.v1.ListWorksheetsResponse\"\027\322\363\030\023R\021ches" +
+      "s:puzzle:play\022o\n\017DeleteWorksheet\022 .chess" +
+      ".v1.DeleteWorksheetRequest\032!.chess.v1.De" +
+      "leteWorksheetResponse\"\027\322\363\030\023R\021chess:puzzl" +
+      "e:play\022l\n\016GetDailyStatus\022\037.chess.v1.GetD" +
+      "ailyStatusRequest\032 .chess.v1.GetDailySta" +
+      "tusResponse\"\027\322\363\030\023R\021chess:puzzle:play\022Z\n\010" +
+      "GetDaily\022\031.chess.v1.GetDailyRequest\032\032.ch" +
+      "ess.v1.GetDailyResponse\"\027\322\363\030\023R\021chess:puz" +
+      "zle:play\022]\n\tStartRush\022\032.chess.v1.StartRu" +
+      "shRequest\032\033.chess.v1.StartRushResponse\"\027" +
+      "\322\363\030\023R\021chess:puzzle:play\022W\n\007EndRush\022\030.che" +
+      "ss.v1.EndRushRequest\032\031.chess.v1.EndRushR" +
+      "esponse\"\027\322\363\030\023R\021chess:puzzle:play\022f\n\014GetR" +
+      "ushStats\022\035.chess.v1.GetRushStatsRequest\032" +
+      "\036.chess.v1.GetRushStatsResponse\"\027\322\363\030\023R\021c" +
+      "hess:puzzle:play2\220\005\n\017ProgressService\022u\n\020" +
+      "GetLearnProgress\022!.chess.v1.GetLearnProg" +
+      "ressRequest\032\".chess.v1.GetLearnProgressR" +
+      "esponse\"\032\322\363\030\026R\024chess:progress:write\022o\n\016C" +
+      "ompleteLesson\022\037.chess.v1.CompleteLessonR" +
+      "equest\032 .chess.v1.CompleteLessonResponse" +
+      "\"\032\322\363\030\026R\024chess:progress:write\022c\n\nGetRatin" +
+      "gs\022\033.chess.v1.GetRatingsRequest\032\034.chess." +
+      "v1.GetRatingsResponse\"\032\322\363\030\026R\024chess:progr" +
+      "ess:write\022]\n\010GetStats\022\031.chess.v1.GetStat" +
+      "sRequest\032\032.chess.v1.GetStatsResponse\"\032\322\363" +
+      "\030\026R\024chess:progress:write\022i\n\014ExportMyData" +
+      "\022\035.chess.v1.ExportMyDataRequest\032\036.chess." +
+      "v1.ExportMyDataResponse\"\032\322\363\030\026R\024chess:pro" +
+      "gress:write\022f\n\013EraseMyData\022\034.chess.v1.Er" +
+      "aseMyDataRequest\032\035.chess.v1.EraseMyDataR" +
+      "esponse\"\032\322\363\030\026R\024chess:progress:writeB-Z+g" +
+      "ithub.com/huponx/protogen/chess/v1;chess" +
+      "v1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -66761,98 +80955,194 @@ java.lang.String defaultValue) {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ListPuzzleThemesResponse_descriptor,
         new java.lang.String[] { "Themes", });
-    internal_static_chess_v1_GetDailyStatusRequest_descriptor =
+    internal_static_chess_v1_ListWorksheetPuzzlesRequest_descriptor =
       getDescriptor().getMessageTypes().get(32);
+    internal_static_chess_v1_ListWorksheetPuzzlesRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_ListWorksheetPuzzlesRequest_descriptor,
+        new java.lang.String[] { "Source", "Themes", "MinRating", "MaxRating", "Count", "Order", "Filter", "SkipPrinted", "Ids", "Versions", "GroupByTheme", "Code", });
+    internal_static_chess_v1_WorksheetItem_descriptor =
+      getDescriptor().getMessageTypes().get(33);
+    internal_static_chess_v1_WorksheetItem_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_WorksheetItem_descriptor,
+        new java.lang.String[] { "Id", "Source", "Fen", "Solution", "Rating", "Themes", "LastMove", "Group", "Title", "Opening", "Played", "Cls", });
+    internal_static_chess_v1_WorksheetVersion_descriptor =
+      getDescriptor().getMessageTypes().get(34);
+    internal_static_chess_v1_WorksheetVersion_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_WorksheetVersion_descriptor,
+        new java.lang.String[] { "Items", });
+    internal_static_chess_v1_ListWorksheetPuzzlesResponse_descriptor =
+      getDescriptor().getMessageTypes().get(35);
+    internal_static_chess_v1_ListWorksheetPuzzlesResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_ListWorksheetPuzzlesResponse_descriptor,
+        new java.lang.String[] { "Versions", "ShortBy", });
+    internal_static_chess_v1_RecordWorksheetRequest_descriptor =
+      getDescriptor().getMessageTypes().get(36);
+    internal_static_chess_v1_RecordWorksheetRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_RecordWorksheetRequest_descriptor,
+        new java.lang.String[] { "Ids", });
+    internal_static_chess_v1_RecordWorksheetResponse_descriptor =
+      getDescriptor().getMessageTypes().get(37);
+    internal_static_chess_v1_RecordWorksheetResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_RecordWorksheetResponse_descriptor,
+        new java.lang.String[] { "Recorded", });
+    internal_static_chess_v1_ShortenWorksheetRequest_descriptor =
+      getDescriptor().getMessageTypes().get(38);
+    internal_static_chess_v1_ShortenWorksheetRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_ShortenWorksheetRequest_descriptor,
+        new java.lang.String[] { "Ids", });
+    internal_static_chess_v1_ShortenWorksheetResponse_descriptor =
+      getDescriptor().getMessageTypes().get(39);
+    internal_static_chess_v1_ShortenWorksheetResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_ShortenWorksheetResponse_descriptor,
+        new java.lang.String[] { "Code", });
+    internal_static_chess_v1_WorksheetIds_descriptor =
+      getDescriptor().getMessageTypes().get(40);
+    internal_static_chess_v1_WorksheetIds_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_WorksheetIds_descriptor,
+        new java.lang.String[] { "Ids", });
+    internal_static_chess_v1_SavedWorksheet_descriptor =
+      getDescriptor().getMessageTypes().get(41);
+    internal_static_chess_v1_SavedWorksheet_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_SavedWorksheet_descriptor,
+        new java.lang.String[] { "Id", "Name", "Options", "Versions", "CreatedAtMs", });
+    internal_static_chess_v1_SaveWorksheetRequest_descriptor =
+      getDescriptor().getMessageTypes().get(42);
+    internal_static_chess_v1_SaveWorksheetRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_SaveWorksheetRequest_descriptor,
+        new java.lang.String[] { "Id", "Name", "Options", "Versions", });
+    internal_static_chess_v1_SaveWorksheetResponse_descriptor =
+      getDescriptor().getMessageTypes().get(43);
+    internal_static_chess_v1_SaveWorksheetResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_SaveWorksheetResponse_descriptor,
+        new java.lang.String[] { "Worksheet", });
+    internal_static_chess_v1_ListWorksheetsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(44);
+    internal_static_chess_v1_ListWorksheetsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_ListWorksheetsRequest_descriptor,
+        new java.lang.String[] { });
+    internal_static_chess_v1_ListWorksheetsResponse_descriptor =
+      getDescriptor().getMessageTypes().get(45);
+    internal_static_chess_v1_ListWorksheetsResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_ListWorksheetsResponse_descriptor,
+        new java.lang.String[] { "Worksheets", });
+    internal_static_chess_v1_DeleteWorksheetRequest_descriptor =
+      getDescriptor().getMessageTypes().get(46);
+    internal_static_chess_v1_DeleteWorksheetRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_DeleteWorksheetRequest_descriptor,
+        new java.lang.String[] { "Id", });
+    internal_static_chess_v1_DeleteWorksheetResponse_descriptor =
+      getDescriptor().getMessageTypes().get(47);
+    internal_static_chess_v1_DeleteWorksheetResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_chess_v1_DeleteWorksheetResponse_descriptor,
+        new java.lang.String[] { });
+    internal_static_chess_v1_GetDailyStatusRequest_descriptor =
+      getDescriptor().getMessageTypes().get(48);
     internal_static_chess_v1_GetDailyStatusRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetDailyStatusRequest_descriptor,
         new java.lang.String[] { });
     internal_static_chess_v1_GetDailyStatusResponse_descriptor =
-      getDescriptor().getMessageTypes().get(33);
+      getDescriptor().getMessageTypes().get(49);
     internal_static_chess_v1_GetDailyStatusResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetDailyStatusResponse_descriptor,
         new java.lang.String[] { "Date", "Solved", "Streak", "BestStreak", });
     internal_static_chess_v1_GetDailyRequest_descriptor =
-      getDescriptor().getMessageTypes().get(34);
+      getDescriptor().getMessageTypes().get(50);
     internal_static_chess_v1_GetDailyRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetDailyRequest_descriptor,
         new java.lang.String[] { "Date", });
     internal_static_chess_v1_GetDailyResponse_descriptor =
-      getDescriptor().getMessageTypes().get(35);
+      getDescriptor().getMessageTypes().get(51);
     internal_static_chess_v1_GetDailyResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetDailyResponse_descriptor,
         new java.lang.String[] { "Date", "Puzzle", "Solved", "Streak", "BestStreak", "AttemptId", });
     internal_static_chess_v1_LessonResult_descriptor =
-      getDescriptor().getMessageTypes().get(36);
+      getDescriptor().getMessageTypes().get(52);
     internal_static_chess_v1_LessonResult_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_LessonResult_descriptor,
         new java.lang.String[] { "LessonKey", "Stars", "CompletedAtMs", });
     internal_static_chess_v1_LearnProgress_descriptor =
-      getDescriptor().getMessageTypes().get(37);
+      getDescriptor().getMessageTypes().get(53);
     internal_static_chess_v1_LearnProgress_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_LearnProgress_descriptor,
         new java.lang.String[] { "Lessons", });
     internal_static_chess_v1_CompleteLessonRequest_descriptor =
-      getDescriptor().getMessageTypes().get(38);
+      getDescriptor().getMessageTypes().get(54);
     internal_static_chess_v1_CompleteLessonRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_CompleteLessonRequest_descriptor,
         new java.lang.String[] { "ProfileId", "LessonKey", "Mistakes", });
     internal_static_chess_v1_GetRatingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(39);
+      getDescriptor().getMessageTypes().get(55);
     internal_static_chess_v1_GetRatingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetRatingsRequest_descriptor,
         new java.lang.String[] { });
     internal_static_chess_v1_Rating_descriptor =
-      getDescriptor().getMessageTypes().get(40);
+      getDescriptor().getMessageTypes().get(56);
     internal_static_chess_v1_Rating_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_Rating_descriptor,
         new java.lang.String[] { "Category", "Rating", "Deviation", "Games", });
     internal_static_chess_v1_GetRatingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(41);
+      getDescriptor().getMessageTypes().get(57);
     internal_static_chess_v1_GetRatingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetRatingsResponse_descriptor,
         new java.lang.String[] { "Ratings", });
     internal_static_chess_v1_GetStatsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(42);
+      getDescriptor().getMessageTypes().get(58);
     internal_static_chess_v1_GetStatsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetStatsRequest_descriptor,
         new java.lang.String[] { "Days", });
     internal_static_chess_v1_ResultCount_descriptor =
-      getDescriptor().getMessageTypes().get(43);
+      getDescriptor().getMessageTypes().get(59);
     internal_static_chess_v1_ResultCount_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ResultCount_descriptor,
         new java.lang.String[] { "Key", "Wins", "Draws", "Losses", });
     internal_static_chess_v1_RatingPoint_descriptor =
-      getDescriptor().getMessageTypes().get(44);
+      getDescriptor().getMessageTypes().get(60);
     internal_static_chess_v1_RatingPoint_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_RatingPoint_descriptor,
         new java.lang.String[] { "Category", "Rating", "AtMs", });
     internal_static_chess_v1_ThemeStat_descriptor =
-      getDescriptor().getMessageTypes().get(45);
+      getDescriptor().getMessageTypes().get(61);
     internal_static_chess_v1_ThemeStat_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ThemeStat_descriptor,
         new java.lang.String[] { "Theme", "Attempts", "Solved", });
     internal_static_chess_v1_ActivityDay_descriptor =
-      getDescriptor().getMessageTypes().get(46);
+      getDescriptor().getMessageTypes().get(62);
     internal_static_chess_v1_ActivityDay_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ActivityDay_descriptor,
         new java.lang.String[] { "Date", "Count", });
     internal_static_chess_v1_Badge_descriptor =
-      getDescriptor().getMessageTypes().get(47);
+      getDescriptor().getMessageTypes().get(63);
     internal_static_chess_v1_Badge_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_Badge_descriptor,
@@ -66864,217 +81154,217 @@ java.lang.String defaultValue) {
         internal_static_chess_v1_Badge_NamesEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_chess_v1_PhaseStat_descriptor =
-      getDescriptor().getMessageTypes().get(48);
+      getDescriptor().getMessageTypes().get(64);
     internal_static_chess_v1_PhaseStat_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_PhaseStat_descriptor,
         new java.lang.String[] { "Phase", "Moves", "Errors", "Blunders", "AvgLoss", });
     internal_static_chess_v1_OpeningStat_descriptor =
-      getDescriptor().getMessageTypes().get(49);
+      getDescriptor().getMessageTypes().get(65);
     internal_static_chess_v1_OpeningStat_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_OpeningStat_descriptor,
         new java.lang.String[] { "Eco", "Name", "Games", "Wins", "Draws", "Accuracy", });
     internal_static_chess_v1_GetStatsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(50);
+      getDescriptor().getMessageTypes().get(66);
     internal_static_chess_v1_GetStatsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetStatsResponse_descriptor,
         new java.lang.String[] { "Overall", "ByColor", "ByCategory", "RatingHistory", "Themes", "Activity", "Streak", "BestStreak", "Badges", "AnalysedGames", "BlundersPerGame", "Phases", "Openings", "TimedGames", "TimeTroubleGames", "TimeoutLosses", });
     internal_static_chess_v1_ExportMyDataRequest_descriptor =
-      getDescriptor().getMessageTypes().get(51);
+      getDescriptor().getMessageTypes().get(67);
     internal_static_chess_v1_ExportMyDataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ExportMyDataRequest_descriptor,
         new java.lang.String[] { });
     internal_static_chess_v1_ExportMyDataResponse_descriptor =
-      getDescriptor().getMessageTypes().get(52);
+      getDescriptor().getMessageTypes().get(68);
     internal_static_chess_v1_ExportMyDataResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ExportMyDataResponse_descriptor,
         new java.lang.String[] { "Json", });
     internal_static_chess_v1_EraseMyDataRequest_descriptor =
-      getDescriptor().getMessageTypes().get(53);
+      getDescriptor().getMessageTypes().get(69);
     internal_static_chess_v1_EraseMyDataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_EraseMyDataRequest_descriptor,
         new java.lang.String[] { });
     internal_static_chess_v1_EraseMyDataResponse_descriptor =
-      getDescriptor().getMessageTypes().get(54);
+      getDescriptor().getMessageTypes().get(70);
     internal_static_chess_v1_EraseMyDataResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_EraseMyDataResponse_descriptor,
         new java.lang.String[] { "GamesAnonymised", "GamesDeleted", });
     internal_static_chess_v1_JoinGameRequest_descriptor =
-      getDescriptor().getMessageTypes().get(55);
+      getDescriptor().getMessageTypes().get(71);
     internal_static_chess_v1_JoinGameRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_JoinGameRequest_descriptor,
         new java.lang.String[] { "GameId", });
     internal_static_chess_v1_JoinGameResponse_descriptor =
-      getDescriptor().getMessageTypes().get(56);
+      getDescriptor().getMessageTypes().get(72);
     internal_static_chess_v1_JoinGameResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_JoinGameResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_GetGameRequest_descriptor =
-      getDescriptor().getMessageTypes().get(57);
+      getDescriptor().getMessageTypes().get(73);
     internal_static_chess_v1_GetGameRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetGameRequest_descriptor,
         new java.lang.String[] { "GameId", });
     internal_static_chess_v1_GetGameResponse_descriptor =
-      getDescriptor().getMessageTypes().get(58);
+      getDescriptor().getMessageTypes().get(74);
     internal_static_chess_v1_GetGameResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetGameResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_ReadyRequest_descriptor =
-      getDescriptor().getMessageTypes().get(59);
+      getDescriptor().getMessageTypes().get(75);
     internal_static_chess_v1_ReadyRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ReadyRequest_descriptor,
         new java.lang.String[] { "GameId", });
     internal_static_chess_v1_ReadyResponse_descriptor =
-      getDescriptor().getMessageTypes().get(60);
+      getDescriptor().getMessageTypes().get(76);
     internal_static_chess_v1_ReadyResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ReadyResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_MakeMoveResponse_descriptor =
-      getDescriptor().getMessageTypes().get(61);
+      getDescriptor().getMessageTypes().get(77);
     internal_static_chess_v1_MakeMoveResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_MakeMoveResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_ResignRequest_descriptor =
-      getDescriptor().getMessageTypes().get(62);
+      getDescriptor().getMessageTypes().get(78);
     internal_static_chess_v1_ResignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ResignRequest_descriptor,
         new java.lang.String[] { "GameId", "ClientActionId", });
     internal_static_chess_v1_ResignResponse_descriptor =
-      getDescriptor().getMessageTypes().get(63);
+      getDescriptor().getMessageTypes().get(79);
     internal_static_chess_v1_ResignResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ResignResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_AbortRequest_descriptor =
-      getDescriptor().getMessageTypes().get(64);
+      getDescriptor().getMessageTypes().get(80);
     internal_static_chess_v1_AbortRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_AbortRequest_descriptor,
         new java.lang.String[] { "GameId", "ClientActionId", });
     internal_static_chess_v1_AbortResponse_descriptor =
-      getDescriptor().getMessageTypes().get(65);
+      getDescriptor().getMessageTypes().get(81);
     internal_static_chess_v1_AbortResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_AbortResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_OfferDrawRequest_descriptor =
-      getDescriptor().getMessageTypes().get(66);
+      getDescriptor().getMessageTypes().get(82);
     internal_static_chess_v1_OfferDrawRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_OfferDrawRequest_descriptor,
         new java.lang.String[] { "GameId", "ClientActionId", });
     internal_static_chess_v1_OfferTakebackRequest_descriptor =
-      getDescriptor().getMessageTypes().get(67);
+      getDescriptor().getMessageTypes().get(83);
     internal_static_chess_v1_OfferTakebackRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_OfferTakebackRequest_descriptor,
         new java.lang.String[] { "GameId", "ClientActionId", });
     internal_static_chess_v1_OfferTakebackResponse_descriptor =
-      getDescriptor().getMessageTypes().get(68);
+      getDescriptor().getMessageTypes().get(84);
     internal_static_chess_v1_OfferTakebackResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_OfferTakebackResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_RespondTakebackRequest_descriptor =
-      getDescriptor().getMessageTypes().get(69);
+      getDescriptor().getMessageTypes().get(85);
     internal_static_chess_v1_RespondTakebackRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_RespondTakebackRequest_descriptor,
         new java.lang.String[] { "GameId", "Accept", "ClientActionId", });
     internal_static_chess_v1_RespondTakebackResponse_descriptor =
-      getDescriptor().getMessageTypes().get(70);
+      getDescriptor().getMessageTypes().get(86);
     internal_static_chess_v1_RespondTakebackResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_RespondTakebackResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_OfferDrawResponse_descriptor =
-      getDescriptor().getMessageTypes().get(71);
+      getDescriptor().getMessageTypes().get(87);
     internal_static_chess_v1_OfferDrawResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_OfferDrawResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_RespondDrawResponse_descriptor =
-      getDescriptor().getMessageTypes().get(72);
+      getDescriptor().getMessageTypes().get(88);
     internal_static_chess_v1_RespondDrawResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_RespondDrawResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_ClaimTimeoutRequest_descriptor =
-      getDescriptor().getMessageTypes().get(73);
+      getDescriptor().getMessageTypes().get(89);
     internal_static_chess_v1_ClaimTimeoutRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ClaimTimeoutRequest_descriptor,
         new java.lang.String[] { "GameId", "ClientActionId", });
     internal_static_chess_v1_ClaimTimeoutResponse_descriptor =
-      getDescriptor().getMessageTypes().get(74);
+      getDescriptor().getMessageTypes().get(90);
     internal_static_chess_v1_ClaimTimeoutResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_ClaimTimeoutResponse_descriptor,
         new java.lang.String[] { "Game", });
     internal_static_chess_v1_JoinQueueResponse_descriptor =
-      getDescriptor().getMessageTypes().get(75);
+      getDescriptor().getMessageTypes().get(91);
     internal_static_chess_v1_JoinQueueResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_JoinQueueResponse_descriptor,
         new java.lang.String[] { "Status", });
     internal_static_chess_v1_PollQueueResponse_descriptor =
-      getDescriptor().getMessageTypes().get(76);
+      getDescriptor().getMessageTypes().get(92);
     internal_static_chess_v1_PollQueueResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_PollQueueResponse_descriptor,
         new java.lang.String[] { "Status", });
     internal_static_chess_v1_LeaveQueueRequest_descriptor =
-      getDescriptor().getMessageTypes().get(77);
+      getDescriptor().getMessageTypes().get(93);
     internal_static_chess_v1_LeaveQueueRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_LeaveQueueRequest_descriptor,
         new java.lang.String[] { "TicketId", });
     internal_static_chess_v1_LeaveQueueResponse_descriptor =
-      getDescriptor().getMessageTypes().get(78);
+      getDescriptor().getMessageTypes().get(94);
     internal_static_chess_v1_LeaveQueueResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_LeaveQueueResponse_descriptor,
         new java.lang.String[] { "Status", });
     internal_static_chess_v1_GetLearnProgressResponse_descriptor =
-      getDescriptor().getMessageTypes().get(79);
+      getDescriptor().getMessageTypes().get(95);
     internal_static_chess_v1_GetLearnProgressResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetLearnProgressResponse_descriptor,
         new java.lang.String[] { "Progress", });
     internal_static_chess_v1_CompleteLessonResponse_descriptor =
-      getDescriptor().getMessageTypes().get(80);
+      getDescriptor().getMessageTypes().get(96);
     internal_static_chess_v1_CompleteLessonResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_CompleteLessonResponse_descriptor,
         new java.lang.String[] { "Progress", });
     internal_static_chess_v1_RespondDrawRequest_descriptor =
-      getDescriptor().getMessageTypes().get(81);
+      getDescriptor().getMessageTypes().get(97);
     internal_static_chess_v1_RespondDrawRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_RespondDrawRequest_descriptor,
         new java.lang.String[] { "GameId", "Accept", "ClientActionId", });
     internal_static_chess_v1_PollQueueRequest_descriptor =
-      getDescriptor().getMessageTypes().get(82);
+      getDescriptor().getMessageTypes().get(98);
     internal_static_chess_v1_PollQueueRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_PollQueueRequest_descriptor,
         new java.lang.String[] { "TicketId", });
     internal_static_chess_v1_GetLearnProgressRequest_descriptor =
-      getDescriptor().getMessageTypes().get(83);
+      getDescriptor().getMessageTypes().get(99);
     internal_static_chess_v1_GetLearnProgressRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_chess_v1_GetLearnProgressRequest_descriptor,
