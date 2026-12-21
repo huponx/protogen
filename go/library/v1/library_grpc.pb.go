@@ -39,6 +39,7 @@ const (
 	LibraryService_RecordSessions_FullMethodName       = "/library.v1.LibraryService/RecordSessions"
 	LibraryService_GetStats_FullMethodName             = "/library.v1.LibraryService/GetStats"
 	LibraryService_ListBookStats_FullMethodName        = "/library.v1.LibraryService/ListBookStats"
+	LibraryService_ResetBookStats_FullMethodName       = "/library.v1.LibraryService/ResetBookStats"
 	LibraryService_GetMyStorage_FullMethodName         = "/library.v1.LibraryService/GetMyStorage"
 	LibraryService_ShareBook_FullMethodName            = "/library.v1.LibraryService/ShareBook"
 	LibraryService_ListShares_FullMethodName           = "/library.v1.LibraryService/ListShares"
@@ -136,6 +137,10 @@ type LibraryServiceClient interface {
 	// ListBookStats lists the time the caller read each book (and how far they are), the most read first, a page at a time; or, with
 	// content_ids, just those books. Permission: library:book:read.
 	ListBookStats(ctx context.Context, in *ListBookStatsRequest, opts ...grpc.CallOption) (*ListBookStatsResponse, error)
+	// ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+	// book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+	// Permission: library:book:write.
+	ResetBookStats(ctx context.Context, in *ResetBookStatsRequest, opts ...grpc.CallOption) (*ResetBookStatsResponse, error)
 	// GetMyStorage returns what the caller's uploads take and the limit in effect. Permission: library:book:read.
 	GetMyStorage(ctx context.Context, in *GetMyStorageRequest, opts ...grpc.CallOption) (*GetMyStorageResponse, error)
 	// ShareBook invites a person, by e-mail, to read a book of the caller. The e-mail is not looked up: the invitation waits for
@@ -388,6 +393,16 @@ func (c *libraryServiceClient) ListBookStats(ctx context.Context, in *ListBookSt
 	return out, nil
 }
 
+func (c *libraryServiceClient) ResetBookStats(ctx context.Context, in *ResetBookStatsRequest, opts ...grpc.CallOption) (*ResetBookStatsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResetBookStatsResponse)
+	err := c.cc.Invoke(ctx, LibraryService_ResetBookStats_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *libraryServiceClient) GetMyStorage(ctx context.Context, in *GetMyStorageRequest, opts ...grpc.CallOption) (*GetMyStorageResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetMyStorageResponse)
@@ -627,6 +642,10 @@ type LibraryServiceServer interface {
 	// ListBookStats lists the time the caller read each book (and how far they are), the most read first, a page at a time; or, with
 	// content_ids, just those books. Permission: library:book:read.
 	ListBookStats(context.Context, *ListBookStatsRequest) (*ListBookStatsResponse, error)
+	// ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+	// book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+	// Permission: library:book:write.
+	ResetBookStats(context.Context, *ResetBookStatsRequest) (*ResetBookStatsResponse, error)
 	// GetMyStorage returns what the caller's uploads take and the limit in effect. Permission: library:book:read.
 	GetMyStorage(context.Context, *GetMyStorageRequest) (*GetMyStorageResponse, error)
 	// ShareBook invites a person, by e-mail, to read a book of the caller. The e-mail is not looked up: the invitation waits for
@@ -732,6 +751,9 @@ func (UnimplementedLibraryServiceServer) GetStats(context.Context, *GetStatsRequ
 }
 func (UnimplementedLibraryServiceServer) ListBookStats(context.Context, *ListBookStatsRequest) (*ListBookStatsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListBookStats not implemented")
+}
+func (UnimplementedLibraryServiceServer) ResetBookStats(context.Context, *ResetBookStatsRequest) (*ResetBookStatsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResetBookStats not implemented")
 }
 func (UnimplementedLibraryServiceServer) GetMyStorage(context.Context, *GetMyStorageRequest) (*GetMyStorageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMyStorage not implemented")
@@ -1140,6 +1162,24 @@ func _LibraryService_ListBookStats_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LibraryService_ResetBookStats_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResetBookStatsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).ResetBookStats(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_ResetBookStats_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).ResetBookStats(ctx, req.(*ResetBookStatsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _LibraryService_GetMyStorage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetMyStorageRequest)
 	if err := dec(in); err != nil {
@@ -1506,6 +1546,10 @@ var LibraryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListBookStats",
 			Handler:    _LibraryService_ListBookStats_Handler,
+		},
+		{
+			MethodName: "ResetBookStats",
+			Handler:    _LibraryService_ResetBookStats_Handler,
 		},
 		{
 			MethodName: "GetMyStorage",

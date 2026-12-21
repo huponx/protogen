@@ -592,6 +592,31 @@ pub mod library_service_client {
                 .insert(GrpcMethod::new("library.v1.LibraryService", "ListBookStats"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn reset_book_stats(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ResetBookStatsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ResetBookStatsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/library.v1.LibraryService/ResetBookStats",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("library.v1.LibraryService", "ResetBookStats"));
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn get_my_storage(
             &mut self,
             request: impl tonic::IntoRequest<super::GetMyStorageRequest>,
@@ -1138,6 +1163,13 @@ pub mod library_service_server {
             request: tonic::Request<super::ListBookStatsRequest>,
         ) -> std::result::Result<
             tonic::Response<super::ListBookStatsResponse>,
+            tonic::Status,
+        >;
+        async fn reset_book_stats(
+            &self,
+            request: tonic::Request<super::ResetBookStatsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ResetBookStatsResponse>,
             tonic::Status,
         >;
         async fn get_my_storage(
@@ -2231,6 +2263,52 @@ pub mod library_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = ListBookStatsSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/library.v1.LibraryService/ResetBookStats" => {
+                    #[allow(non_camel_case_types)]
+                    struct ResetBookStatsSvc<T: LibraryService>(pub Arc<T>);
+                    impl<
+                        T: LibraryService,
+                    > tonic::server::UnaryService<super::ResetBookStatsRequest>
+                    for ResetBookStatsSvc<T> {
+                        type Response = super::ResetBookStatsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ResetBookStatsRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as LibraryService>::reset_book_stats(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ResetBookStatsSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

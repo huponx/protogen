@@ -97,6 +97,13 @@ pub mod system {
         // @@protoc_insertion_point(system.v1)
     }
 }
+pub mod utilities {
+    // @@protoc_insertion_point(attribute:utilities.v1)
+    pub mod v1 {
+        include!("utilities.v1.rs");
+        // @@protoc_insertion_point(utilities.v1)
+    }
+}
 pub mod workspace {
     // @@protoc_insertion_point(attribute:workspace.v1)
     pub mod v1 {

@@ -37535,6 +37535,1006 @@ public final class Library {
 
   }
 
+  public interface ResetBookStatsRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:library.v1.ResetBookStatsRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * The sha256 of the content (BookStat.content_id).
+     * </pre>
+     *
+     * <code>string content_id = 1 [json_name = "contentId"];</code>
+     * @return The contentId.
+     */
+    java.lang.String getContentId();
+    /**
+     * <pre>
+     * The sha256 of the content (BookStat.content_id).
+     * </pre>
+     *
+     * <code>string content_id = 1 [json_name = "contentId"];</code>
+     * @return The bytes for contentId.
+     */
+    com.google.protobuf.ByteString
+        getContentIdBytes();
+  }
+  /**
+   * Protobuf type {@code library.v1.ResetBookStatsRequest}
+   */
+  public static final class ResetBookStatsRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:library.v1.ResetBookStatsRequest)
+      ResetBookStatsRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetBookStatsRequest.class.getName());
+    }
+    // Use ResetBookStatsRequest.newBuilder() to construct.
+    private ResetBookStatsRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetBookStatsRequest() {
+      contentId_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return library.v1.Library.internal_static_library_v1_ResetBookStatsRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return library.v1.Library.internal_static_library_v1_ResetBookStatsRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              library.v1.Library.ResetBookStatsRequest.class, library.v1.Library.ResetBookStatsRequest.Builder.class);
+    }
+
+    public static final int CONTENT_ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object contentId_ = "";
+    /**
+     * <pre>
+     * The sha256 of the content (BookStat.content_id).
+     * </pre>
+     *
+     * <code>string content_id = 1 [json_name = "contentId"];</code>
+     * @return The contentId.
+     */
+    @java.lang.Override
+    public java.lang.String getContentId() {
+      java.lang.Object ref = contentId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        contentId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The sha256 of the content (BookStat.content_id).
+     * </pre>
+     *
+     * <code>string content_id = 1 [json_name = "contentId"];</code>
+     * @return The bytes for contentId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getContentIdBytes() {
+      java.lang.Object ref = contentId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        contentId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(contentId_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, contentId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(contentId_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, contentId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof library.v1.Library.ResetBookStatsRequest)) {
+        return super.equals(obj);
+      }
+      library.v1.Library.ResetBookStatsRequest other = (library.v1.Library.ResetBookStatsRequest) obj;
+
+      if (!getContentId()
+          .equals(other.getContentId())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + CONTENT_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getContentId().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static library.v1.Library.ResetBookStatsRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static library.v1.Library.ResetBookStatsRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static library.v1.Library.ResetBookStatsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(library.v1.Library.ResetBookStatsRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code library.v1.ResetBookStatsRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:library.v1.ResetBookStatsRequest)
+        library.v1.Library.ResetBookStatsRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return library.v1.Library.internal_static_library_v1_ResetBookStatsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return library.v1.Library.internal_static_library_v1_ResetBookStatsRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                library.v1.Library.ResetBookStatsRequest.class, library.v1.Library.ResetBookStatsRequest.Builder.class);
+      }
+
+      // Construct using library.v1.Library.ResetBookStatsRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        contentId_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return library.v1.Library.internal_static_library_v1_ResetBookStatsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public library.v1.Library.ResetBookStatsRequest getDefaultInstanceForType() {
+        return library.v1.Library.ResetBookStatsRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public library.v1.Library.ResetBookStatsRequest build() {
+        library.v1.Library.ResetBookStatsRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public library.v1.Library.ResetBookStatsRequest buildPartial() {
+        library.v1.Library.ResetBookStatsRequest result = new library.v1.Library.ResetBookStatsRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(library.v1.Library.ResetBookStatsRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.contentId_ = contentId_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof library.v1.Library.ResetBookStatsRequest) {
+          return mergeFrom((library.v1.Library.ResetBookStatsRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(library.v1.Library.ResetBookStatsRequest other) {
+        if (other == library.v1.Library.ResetBookStatsRequest.getDefaultInstance()) return this;
+        if (!other.getContentId().isEmpty()) {
+          contentId_ = other.contentId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                contentId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object contentId_ = "";
+      /**
+       * <pre>
+       * The sha256 of the content (BookStat.content_id).
+       * </pre>
+       *
+       * <code>string content_id = 1 [json_name = "contentId"];</code>
+       * @return The contentId.
+       */
+      public java.lang.String getContentId() {
+        java.lang.Object ref = contentId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          contentId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The sha256 of the content (BookStat.content_id).
+       * </pre>
+       *
+       * <code>string content_id = 1 [json_name = "contentId"];</code>
+       * @return The bytes for contentId.
+       */
+      public com.google.protobuf.ByteString
+          getContentIdBytes() {
+        java.lang.Object ref = contentId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          contentId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The sha256 of the content (BookStat.content_id).
+       * </pre>
+       *
+       * <code>string content_id = 1 [json_name = "contentId"];</code>
+       * @param value The contentId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setContentId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        contentId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The sha256 of the content (BookStat.content_id).
+       * </pre>
+       *
+       * <code>string content_id = 1 [json_name = "contentId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearContentId() {
+        contentId_ = getDefaultInstance().getContentId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The sha256 of the content (BookStat.content_id).
+       * </pre>
+       *
+       * <code>string content_id = 1 [json_name = "contentId"];</code>
+       * @param value The bytes for contentId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setContentIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        contentId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:library.v1.ResetBookStatsRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:library.v1.ResetBookStatsRequest)
+    private static final library.v1.Library.ResetBookStatsRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new library.v1.Library.ResetBookStatsRequest();
+    }
+
+    public static library.v1.Library.ResetBookStatsRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetBookStatsRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ResetBookStatsRequest>() {
+      @java.lang.Override
+      public ResetBookStatsRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetBookStatsRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetBookStatsRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public library.v1.Library.ResetBookStatsRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ResetBookStatsResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:library.v1.ResetBookStatsResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * The reading sessions deleted.
+     * </pre>
+     *
+     * <code>int32 deleted_sessions = 1 [json_name = "deletedSessions"];</code>
+     * @return The deletedSessions.
+     */
+    int getDeletedSessions();
+  }
+  /**
+   * Protobuf type {@code library.v1.ResetBookStatsResponse}
+   */
+  public static final class ResetBookStatsResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:library.v1.ResetBookStatsResponse)
+      ResetBookStatsResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        ResetBookStatsResponse.class.getName());
+    }
+    // Use ResetBookStatsResponse.newBuilder() to construct.
+    private ResetBookStatsResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private ResetBookStatsResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return library.v1.Library.internal_static_library_v1_ResetBookStatsResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return library.v1.Library.internal_static_library_v1_ResetBookStatsResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              library.v1.Library.ResetBookStatsResponse.class, library.v1.Library.ResetBookStatsResponse.Builder.class);
+    }
+
+    public static final int DELETED_SESSIONS_FIELD_NUMBER = 1;
+    private int deletedSessions_ = 0;
+    /**
+     * <pre>
+     * The reading sessions deleted.
+     * </pre>
+     *
+     * <code>int32 deleted_sessions = 1 [json_name = "deletedSessions"];</code>
+     * @return The deletedSessions.
+     */
+    @java.lang.Override
+    public int getDeletedSessions() {
+      return deletedSessions_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (deletedSessions_ != 0) {
+        output.writeInt32(1, deletedSessions_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (deletedSessions_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, deletedSessions_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof library.v1.Library.ResetBookStatsResponse)) {
+        return super.equals(obj);
+      }
+      library.v1.Library.ResetBookStatsResponse other = (library.v1.Library.ResetBookStatsResponse) obj;
+
+      if (getDeletedSessions()
+          != other.getDeletedSessions()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + DELETED_SESSIONS_FIELD_NUMBER;
+      hash = (53 * hash) + getDeletedSessions();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static library.v1.Library.ResetBookStatsResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static library.v1.Library.ResetBookStatsResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static library.v1.Library.ResetBookStatsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(library.v1.Library.ResetBookStatsResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code library.v1.ResetBookStatsResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:library.v1.ResetBookStatsResponse)
+        library.v1.Library.ResetBookStatsResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return library.v1.Library.internal_static_library_v1_ResetBookStatsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return library.v1.Library.internal_static_library_v1_ResetBookStatsResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                library.v1.Library.ResetBookStatsResponse.class, library.v1.Library.ResetBookStatsResponse.Builder.class);
+      }
+
+      // Construct using library.v1.Library.ResetBookStatsResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        deletedSessions_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return library.v1.Library.internal_static_library_v1_ResetBookStatsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public library.v1.Library.ResetBookStatsResponse getDefaultInstanceForType() {
+        return library.v1.Library.ResetBookStatsResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public library.v1.Library.ResetBookStatsResponse build() {
+        library.v1.Library.ResetBookStatsResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public library.v1.Library.ResetBookStatsResponse buildPartial() {
+        library.v1.Library.ResetBookStatsResponse result = new library.v1.Library.ResetBookStatsResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(library.v1.Library.ResetBookStatsResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.deletedSessions_ = deletedSessions_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof library.v1.Library.ResetBookStatsResponse) {
+          return mergeFrom((library.v1.Library.ResetBookStatsResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(library.v1.Library.ResetBookStatsResponse other) {
+        if (other == library.v1.Library.ResetBookStatsResponse.getDefaultInstance()) return this;
+        if (other.getDeletedSessions() != 0) {
+          setDeletedSessions(other.getDeletedSessions());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                deletedSessions_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int deletedSessions_ ;
+      /**
+       * <pre>
+       * The reading sessions deleted.
+       * </pre>
+       *
+       * <code>int32 deleted_sessions = 1 [json_name = "deletedSessions"];</code>
+       * @return The deletedSessions.
+       */
+      @java.lang.Override
+      public int getDeletedSessions() {
+        return deletedSessions_;
+      }
+      /**
+       * <pre>
+       * The reading sessions deleted.
+       * </pre>
+       *
+       * <code>int32 deleted_sessions = 1 [json_name = "deletedSessions"];</code>
+       * @param value The deletedSessions to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeletedSessions(int value) {
+
+        deletedSessions_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The reading sessions deleted.
+       * </pre>
+       *
+       * <code>int32 deleted_sessions = 1 [json_name = "deletedSessions"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeletedSessions() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        deletedSessions_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:library.v1.ResetBookStatsResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:library.v1.ResetBookStatsResponse)
+    private static final library.v1.Library.ResetBookStatsResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new library.v1.Library.ResetBookStatsResponse();
+    }
+
+    public static library.v1.Library.ResetBookStatsResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ResetBookStatsResponse>
+        PARSER = new com.google.protobuf.AbstractParser<ResetBookStatsResponse>() {
+      @java.lang.Override
+      public ResetBookStatsResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResetBookStatsResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResetBookStatsResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public library.v1.Library.ResetBookStatsResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface CleanSystemFundRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:library.v1.CleanSystemFundRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -60774,6 +61774,16 @@ public final class Library {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_library_v1_ListBookStatsResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_library_v1_ResetBookStatsRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_library_v1_ResetBookStatsRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_library_v1_ResetBookStatsResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_library_v1_ResetBookStatsResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_library_v1_CleanSystemFundRequest_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -61098,147 +62108,153 @@ public final class Library {
       "en\022\037\n\013content_ids\030\003 \001(\tR\ncontentIds\"k\n\025L" +
       "istBookStatsResponse\022*\n\005books\030\001 \003(\0132\024.li" +
       "brary.v1.BookStatR\005books\022&\n\017next_page_to" +
-      "ken\030\002 \001(\tR\rnextPageToken\"\030\n\026CleanSystemF" +
-      "undRequest\"\253\001\n\027CleanSystemFundResponse\022\036" +
-      "\n\nreassigned\030\001 \001(\005R\nreassigned\022)\n\020reassi" +
-      "gned_bytes\030\002 \001(\003R\017reassignedBytes\022\034\n\tcol" +
-      "lected\030\003 \001(\005R\tcollected\022\'\n\017remaining_byt" +
-      "es\030\004 \001(\003R\016remainingBytes\"\025\n\023GetMyStorage" +
-      "Request\"|\n\024GetMyStorageResponse\022\035\n\nused_" +
-      "bytes\030\001 \001(\003R\tusedBytes\022\037\n\013limit_bytes\030\002 " +
-      "\001(\003R\nlimitBytes\022$\n\016max_file_bytes\030\003 \001(\003R" +
-      "\014maxFileBytes\"\273\002\n\005Share\022\016\n\002id\030\001 \001(\tR\002id\022" +
-      "\027\n\007book_id\030\002 \001(\tR\006bookId\022\024\n\005title\030\003 \001(\tR" +
-      "\005title\022\031\n\010owner_id\030\004 \001(\tR\007ownerId\022\035\n\nown" +
-      "er_name\030\005 \001(\tR\townerName\022\'\n\017recipient_em" +
-      "ail\030\006 \001(\tR\016recipientEmail\022\026\n\006status\030\007 \001(" +
-      "\tR\006status\0229\n\ncreated_at\030\010 \001(\0132\032.google.p" +
-      "rotobuf.TimestampR\tcreatedAt\022=\n\014responde" +
-      "d_at\030\t \001(\0132\032.google.protobuf.TimestampR\013" +
-      "respondedAt\"T\n\020ShareBookRequest\022\027\n\007book_" +
-      "id\030\001 \001(\tR\006bookId\022\'\n\017recipient_email\030\002 \001(" +
-      "\tR\016recipientEmail\"<\n\021ShareBookResponse\022\'" +
-      "\n\005share\030\001 \001(\0132\021.library.v1.ShareR\005share\"" +
-      "1\n\021ListSharesRequest\022\034\n\tdirection\030\001 \001(\tR" +
-      "\tdirection\"?\n\022ListSharesResponse\022)\n\006shar" +
-      "es\030\001 \003(\0132\021.library.v1.ShareR\006shares\"H\n\023R" +
-      "espondShareRequest\022\031\n\010share_id\030\001 \001(\tR\007sh" +
-      "areId\022\026\n\006accept\030\002 \001(\010R\006accept\"<\n\024Respond" +
-      "ShareResponse\022$\n\004book\030\001 \001(\0132\020.library.v1" +
-      ".BookR\004book\"/\n\022RevokeShareRequest\022\031\n\010sha" +
-      "re_id\030\001 \001(\tR\007shareId\"\025\n\023RevokeShareRespo" +
-      "nse\"\247\002\n\006Invite\022\016\n\002id\030\001 \001(\tR\002id\022\027\n\007book_i" +
-      "d\030\002 \001(\tR\006bookId\022\024\n\005title\030\003 \001(\tR\005title\0229\n" +
-      "\nexpires_at\030\004 \001(\0132\032.google.protobuf.Time" +
-      "stampR\texpiresAt\022\031\n\010max_uses\030\005 \001(\005R\007maxU" +
-      "ses\022\022\n\004uses\030\006 \001(\005R\004uses\0229\n\nrevoked_at\030\007 " +
-      "\001(\0132\032.google.protobuf.TimestampR\trevoked" +
-      "At\0229\n\ncreated_at\030\010 \001(\0132\032.google.protobuf" +
-      ".TimestampR\tcreatedAt\"j\n\023CreateInviteReq" +
-      "uest\022\027\n\007book_id\030\001 \001(\tR\006bookId\022\037\n\013ttl_sec" +
-      "onds\030\002 \001(\003R\nttlSeconds\022\031\n\010max_uses\030\003 \001(\005" +
-      "R\007maxUses\"X\n\024CreateInviteResponse\022*\n\006inv" +
-      "ite\030\001 \001(\0132\022.library.v1.InviteR\006invite\022\024\n" +
-      "\005token\030\002 \001(\tR\005token\"\024\n\022ListInvitesReques" +
-      "t\"C\n\023ListInvitesResponse\022,\n\007invites\030\001 \003(" +
-      "\0132\022.library.v1.InviteR\007invites\"2\n\023Revoke" +
-      "InviteRequest\022\033\n\tinvite_id\030\001 \001(\tR\010invite" +
-      "Id\"\026\n\024RevokeInviteResponse\",\n\024PreviewInv" +
-      "iteRequest\022\024\n\005token\030\001 \001(\tR\005token\"\203\001\n\025Pre" +
-      "viewInviteResponse\022\024\n\005title\030\001 \001(\tR\005title" +
-      "\022\026\n\006author\030\002 \001(\tR\006author\022$\n\016shared_by_na" +
-      "me\030\003 \001(\tR\014sharedByName\022\026\n\006format\030\004 \001(\tR\006" +
-      "format\"+\n\023RedeemInviteRequest\022\024\n\005token\030\001" +
-      " \001(\tR\005token\"<\n\024RedeemInviteResponse\022$\n\004b" +
-      "ook\030\001 \001(\0132\020.library.v1.BookR\004book\"\271\003\n\010Se" +
-      "ttings\0227\n\030default_user_quota_bytes\030\001 \001(\003" +
-      "R\025defaultUserQuotaBytes\022$\n\016max_file_byte" +
-      "s\030\002 \001(\003R\014maxFileBytes\022\'\n\017sharing_enabled" +
-      "\030\003 \001(\010R\016sharingEnabled\0223\n\026invite_max_ttl" +
-      "_seconds\030\004 \001(\003R\023inviteMaxTtlSeconds\022F\n d" +
-      "efault_user_quota_ceiling_bytes\030\005 \001(\003R\034d" +
-      "efaultUserQuotaCeilingBytes\0223\n\026max_file_" +
-      "ceiling_bytes\030\006 \001(\003R\023maxFileCeilingBytes" +
-      "\022*\n\021system_fund_bytes\030\007 \001(\003R\017systemFundB" +
-      "ytes\022(\n\020total_blob_bytes\030\010 \001(\003R\016totalBlo" +
-      "bBytes\022\035\n\nblob_count\030\t \001(\003R\tblobCount\"\024\n" +
-      "\022GetSettingsRequest\"G\n\023GetSettingsRespon" +
-      "se\0220\n\010settings\030\001 \001(\0132\024.library.v1.Settin" +
-      "gsR\010settings\"I\n\025UpdateSettingsRequest\0220\n" +
-      "\010settings\030\001 \001(\0132\024.library.v1.SettingsR\010s" +
-      "ettings\"J\n\026UpdateSettingsResponse\0220\n\010set" +
-      "tings\030\001 \001(\0132\024.library.v1.SettingsR\010setti" +
-      "ngs\"z\n\tUserQuota\022\035\n\nused_bytes\030\001 \001(\003R\tus" +
-      "edBytes\022%\n\016override_bytes\030\002 \001(\003R\roverrid" +
-      "eBytes\022\'\n\017effective_bytes\030\003 \001(\003R\016effecti" +
-      "veBytes\".\n\023GetUserQuotaRequest\022\027\n\007user_i" +
-      "d\030\001 \001(\tR\006userId\"C\n\024GetUserQuotaResponse\022" +
+      "ken\030\002 \001(\tR\rnextPageToken\"6\n\025ResetBookSta" +
+      "tsRequest\022\035\n\ncontent_id\030\001 \001(\tR\tcontentId" +
+      "\"C\n\026ResetBookStatsResponse\022)\n\020deleted_se" +
+      "ssions\030\001 \001(\005R\017deletedSessions\"\030\n\026CleanSy" +
+      "stemFundRequest\"\253\001\n\027CleanSystemFundRespo" +
+      "nse\022\036\n\nreassigned\030\001 \001(\005R\nreassigned\022)\n\020r" +
+      "eassigned_bytes\030\002 \001(\003R\017reassignedBytes\022\034" +
+      "\n\tcollected\030\003 \001(\005R\tcollected\022\'\n\017remainin" +
+      "g_bytes\030\004 \001(\003R\016remainingBytes\"\025\n\023GetMySt" +
+      "orageRequest\"|\n\024GetMyStorageResponse\022\035\n\n" +
+      "used_bytes\030\001 \001(\003R\tusedBytes\022\037\n\013limit_byt" +
+      "es\030\002 \001(\003R\nlimitBytes\022$\n\016max_file_bytes\030\003" +
+      " \001(\003R\014maxFileBytes\"\273\002\n\005Share\022\016\n\002id\030\001 \001(\t" +
+      "R\002id\022\027\n\007book_id\030\002 \001(\tR\006bookId\022\024\n\005title\030\003" +
+      " \001(\tR\005title\022\031\n\010owner_id\030\004 \001(\tR\007ownerId\022\035" +
+      "\n\nowner_name\030\005 \001(\tR\townerName\022\'\n\017recipie" +
+      "nt_email\030\006 \001(\tR\016recipientEmail\022\026\n\006status" +
+      "\030\007 \001(\tR\006status\0229\n\ncreated_at\030\010 \001(\0132\032.goo" +
+      "gle.protobuf.TimestampR\tcreatedAt\022=\n\014res" +
+      "ponded_at\030\t \001(\0132\032.google.protobuf.Timest" +
+      "ampR\013respondedAt\"T\n\020ShareBookRequest\022\027\n\007" +
+      "book_id\030\001 \001(\tR\006bookId\022\'\n\017recipient_email" +
+      "\030\002 \001(\tR\016recipientEmail\"<\n\021ShareBookRespo" +
+      "nse\022\'\n\005share\030\001 \001(\0132\021.library.v1.ShareR\005s" +
+      "hare\"1\n\021ListSharesRequest\022\034\n\tdirection\030\001" +
+      " \001(\tR\tdirection\"?\n\022ListSharesResponse\022)\n" +
+      "\006shares\030\001 \003(\0132\021.library.v1.ShareR\006shares" +
+      "\"H\n\023RespondShareRequest\022\031\n\010share_id\030\001 \001(" +
+      "\tR\007shareId\022\026\n\006accept\030\002 \001(\010R\006accept\"<\n\024Re" +
+      "spondShareResponse\022$\n\004book\030\001 \001(\0132\020.libra" +
+      "ry.v1.BookR\004book\"/\n\022RevokeShareRequest\022\031" +
+      "\n\010share_id\030\001 \001(\tR\007shareId\"\025\n\023RevokeShare" +
+      "Response\"\247\002\n\006Invite\022\016\n\002id\030\001 \001(\tR\002id\022\027\n\007b" +
+      "ook_id\030\002 \001(\tR\006bookId\022\024\n\005title\030\003 \001(\tR\005tit" +
+      "le\0229\n\nexpires_at\030\004 \001(\0132\032.google.protobuf" +
+      ".TimestampR\texpiresAt\022\031\n\010max_uses\030\005 \001(\005R" +
+      "\007maxUses\022\022\n\004uses\030\006 \001(\005R\004uses\0229\n\nrevoked_" +
+      "at\030\007 \001(\0132\032.google.protobuf.TimestampR\tre" +
+      "vokedAt\0229\n\ncreated_at\030\010 \001(\0132\032.google.pro" +
+      "tobuf.TimestampR\tcreatedAt\"j\n\023CreateInvi" +
+      "teRequest\022\027\n\007book_id\030\001 \001(\tR\006bookId\022\037\n\013tt" +
+      "l_seconds\030\002 \001(\003R\nttlSeconds\022\031\n\010max_uses\030" +
+      "\003 \001(\005R\007maxUses\"X\n\024CreateInviteResponse\022*" +
+      "\n\006invite\030\001 \001(\0132\022.library.v1.InviteR\006invi" +
+      "te\022\024\n\005token\030\002 \001(\tR\005token\"\024\n\022ListInvitesR" +
+      "equest\"C\n\023ListInvitesResponse\022,\n\007invites" +
+      "\030\001 \003(\0132\022.library.v1.InviteR\007invites\"2\n\023R" +
+      "evokeInviteRequest\022\033\n\tinvite_id\030\001 \001(\tR\010i" +
+      "nviteId\"\026\n\024RevokeInviteResponse\",\n\024Previ" +
+      "ewInviteRequest\022\024\n\005token\030\001 \001(\tR\005token\"\203\001" +
+      "\n\025PreviewInviteResponse\022\024\n\005title\030\001 \001(\tR\005" +
+      "title\022\026\n\006author\030\002 \001(\tR\006author\022$\n\016shared_" +
+      "by_name\030\003 \001(\tR\014sharedByName\022\026\n\006format\030\004 " +
+      "\001(\tR\006format\"+\n\023RedeemInviteRequest\022\024\n\005to" +
+      "ken\030\001 \001(\tR\005token\"<\n\024RedeemInviteResponse" +
+      "\022$\n\004book\030\001 \001(\0132\020.library.v1.BookR\004book\"\271" +
+      "\003\n\010Settings\0227\n\030default_user_quota_bytes\030" +
+      "\001 \001(\003R\025defaultUserQuotaBytes\022$\n\016max_file" +
+      "_bytes\030\002 \001(\003R\014maxFileBytes\022\'\n\017sharing_en" +
+      "abled\030\003 \001(\010R\016sharingEnabled\0223\n\026invite_ma" +
+      "x_ttl_seconds\030\004 \001(\003R\023inviteMaxTtlSeconds" +
+      "\022F\n default_user_quota_ceiling_bytes\030\005 \001" +
+      "(\003R\034defaultUserQuotaCeilingBytes\0223\n\026max_" +
+      "file_ceiling_bytes\030\006 \001(\003R\023maxFileCeiling" +
+      "Bytes\022*\n\021system_fund_bytes\030\007 \001(\003R\017system" +
+      "FundBytes\022(\n\020total_blob_bytes\030\010 \001(\003R\016tot" +
+      "alBlobBytes\022\035\n\nblob_count\030\t \001(\003R\tblobCou" +
+      "nt\"\024\n\022GetSettingsRequest\"G\n\023GetSettingsR" +
+      "esponse\0220\n\010settings\030\001 \001(\0132\024.library.v1.S" +
+      "ettingsR\010settings\"I\n\025UpdateSettingsReque" +
+      "st\0220\n\010settings\030\001 \001(\0132\024.library.v1.Settin" +
+      "gsR\010settings\"J\n\026UpdateSettingsResponse\0220" +
+      "\n\010settings\030\001 \001(\0132\024.library.v1.SettingsR\010" +
+      "settings\"z\n\tUserQuota\022\035\n\nused_bytes\030\001 \001(" +
+      "\003R\tusedBytes\022%\n\016override_bytes\030\002 \001(\003R\rov" +
+      "errideBytes\022\'\n\017effective_bytes\030\003 \001(\003R\016ef" +
+      "fectiveBytes\".\n\023GetUserQuotaRequest\022\027\n\007u" +
+      "ser_id\030\001 \001(\tR\006userId\"C\n\024GetUserQuotaResp" +
+      "onse\022+\n\005quota\030\001 \001(\0132\025.library.v1.UserQuo" +
+      "taR\005quota\"O\n\023SetUserQuotaRequest\022\027\n\007user" +
+      "_id\030\001 \001(\tR\006userId\022\037\n\013quota_bytes\030\002 \001(\003R\n" +
+      "quotaBytes\"C\n\024SetUserQuotaResponse\022+\n\005qu" +
+      "ota\030\001 \001(\0132\025.library.v1.UserQuotaR\005quota\"" +
+      "2\n\027RecalculateUsageRequest\022\027\n\007user_id\030\001 " +
+      "\001(\tR\006userId\"w\n\030RecalculateUsageResponse\022" +
       "+\n\005quota\030\001 \001(\0132\025.library.v1.UserQuotaR\005q" +
-      "uota\"O\n\023SetUserQuotaRequest\022\027\n\007user_id\030\001" +
-      " \001(\tR\006userId\022\037\n\013quota_bytes\030\002 \001(\003R\nquota" +
-      "Bytes\"C\n\024SetUserQuotaResponse\022+\n\005quota\030\001" +
-      " \001(\0132\025.library.v1.UserQuotaR\005quota\"2\n\027Re" +
-      "calculateUsageRequest\022\027\n\007user_id\030\001 \001(\tR\006" +
-      "userId\"w\n\030RecalculateUsageResponse\022+\n\005qu" +
-      "ota\030\001 \001(\0132\025.library.v1.UserQuotaR\005quota\022" +
-      ".\n\023previous_used_bytes\030\002 \001(\003R\021previousUs" +
-      "edBytes2\227\037\n\016LibraryService\022g\n\nUploadBook" +
-      "\022\035.library.v1.UploadBookRequest\032\036.librar" +
-      "y.v1.UploadBookResponse\"\030\322\363\030\024R\022library:b" +
-      "ook:write(\001\022a\n\tListShelf\022\034.library.v1.Li" +
-      "stShelfRequest\032\035.library.v1.ListShelfRes" +
-      "ponse\"\027\322\363\030\023R\021library:book:read\022[\n\007GetBoo" +
-      "k\022\032.library.v1.GetBookRequest\032\033.library." +
-      "v1.GetBookResponse\"\027\322\363\030\023R\021library:book:r" +
-      "ead\022e\n\nUpdateBook\022\035.library.v1.UpdateBoo" +
-      "kRequest\032\036.library.v1.UpdateBookResponse" +
-      "\"\030\322\363\030\024R\022library:book:write\022m\n\014SetBookCov" +
-      "er\022\037.library.v1.SetBookCoverRequest\032 .li" +
-      "brary.v1.SetBookCoverResponse\"\030\322\363\030\024R\022lib" +
-      "rary:book:write(\001\022t\n\017RemoveBookCover\022\".l" +
-      "ibrary.v1.RemoveBookCoverRequest\032#.libra" +
-      "ry.v1.RemoveBookCoverResponse\"\030\322\363\030\024R\022lib" +
-      "rary:book:write\022t\n\017SetBookFavorite\022\".lib" +
-      "rary.v1.SetBookFavoriteRequest\032#.library" +
-      ".v1.SetBookFavoriteResponse\"\030\322\363\030\024R\022libra" +
-      "ry:book:write\022e\n\nDeleteBook\022\035.library.v1" +
-      ".DeleteBookRequest\032\036.library.v1.DeleteBo" +
-      "okResponse\"\030\322\363\030\024R\022library:book:write\022m\n\r" +
-      "CreateFileUrl\022 .library.v1.CreateFileUrl" +
-      "Request\032!.library.v1.CreateFileUrlRespon" +
-      "se\"\027\322\363\030\023R\021library:book:read\022w\n\020ShareToWo" +
-      "rkspace\022#.library.v1.ShareToWorkspaceReq" +
-      "uest\032$.library.v1.ShareToWorkspaceRespon" +
-      "se\"\030\322\363\030\024R\022library:book:write\022\203\001\n\024Unshare" +
-      "FromWorkspace\022\'.library.v1.UnshareFromWo" +
-      "rkspaceRequest\032(.library.v1.UnshareFromW" +
-      "orkspaceResponse\"\030\322\363\030\024R\022library:book:wri" +
-      "te\022t\n\017SaveToMyLibrary\022\".library.v1.SaveT" +
-      "oMyLibraryRequest\032#.library.v1.SaveToMyL" +
-      "ibraryResponse\"\030\322\363\030\024R\022library:book:write" +
-      "\022g\n\013GetPosition\022\036.library.v1.GetPosition" +
-      "Request\032\037.library.v1.GetPositionResponse" +
-      "\"\027\322\363\030\023R\021library:book:read\022h\n\013PutPosition" +
-      "\022\036.library.v1.PutPositionRequest\032\037.libra" +
-      "ry.v1.PutPositionResponse\"\030\322\363\030\024R\022library" +
-      ":book:write\022m\n\rListPositions\022 .library.v" +
-      "1.ListPositionsRequest\032!.library.v1.List" +
-      "PositionsResponse\"\027\322\363\030\023R\021library:book:re" +
-      "ad\022s\n\017ListAnnotations\022\".library.v1.ListA" +
-      "nnotationsRequest\032#.library.v1.ListAnnot" +
-      "ationsResponse\"\027\322\363\030\023R\021library:book:read\022" +
-      "z\n\021UpsertAnnotations\022$.library.v1.Upsert" +
-      "AnnotationsRequest\032%.library.v1.UpsertAn" +
-      "notationsResponse\"\030\322\363\030\024R\022library:book:wr" +
-      "ite\022q\n\016RecordSessions\022!.library.v1.Recor" +
-      "dSessionsRequest\032\".library.v1.RecordSess" +
-      "ionsResponse\"\030\322\363\030\024R\022library:book:write\022^" +
-      "\n\010GetStats\022\033.library.v1.GetStatsRequest\032" +
-      "\034.library.v1.GetStatsResponse\"\027\322\363\030\023R\021lib" +
-      "rary:book:read\022m\n\rListBookStats\022 .librar" +
-      "y.v1.ListBookStatsRequest\032!.library.v1.L" +
-      "istBookStatsResponse\"\027\322\363\030\023R\021library:book" +
-      ":read\022j\n\014GetMyStorage\022\037.library.v1.GetMy" +
+      "uota\022.\n\023previous_used_bytes\030\002 \001(\003R\021previ" +
+      "ousUsedBytes2\212 \n\016LibraryService\022g\n\nUploa" +
+      "dBook\022\035.library.v1.UploadBookRequest\032\036.l" +
+      "ibrary.v1.UploadBookResponse\"\030\322\363\030\024R\022libr" +
+      "ary:book:write(\001\022a\n\tListShelf\022\034.library." +
+      "v1.ListShelfRequest\032\035.library.v1.ListShe" +
+      "lfResponse\"\027\322\363\030\023R\021library:book:read\022[\n\007G" +
+      "etBook\022\032.library.v1.GetBookRequest\032\033.lib" +
+      "rary.v1.GetBookResponse\"\027\322\363\030\023R\021library:b" +
+      "ook:read\022e\n\nUpdateBook\022\035.library.v1.Upda" +
+      "teBookRequest\032\036.library.v1.UpdateBookRes" +
+      "ponse\"\030\322\363\030\024R\022library:book:write\022m\n\014SetBo" +
+      "okCover\022\037.library.v1.SetBookCoverRequest" +
+      "\032 .library.v1.SetBookCoverResponse\"\030\322\363\030\024" +
+      "R\022library:book:write(\001\022t\n\017RemoveBookCove" +
+      "r\022\".library.v1.RemoveBookCoverRequest\032#." +
+      "library.v1.RemoveBookCoverResponse\"\030\322\363\030\024" +
+      "R\022library:book:write\022t\n\017SetBookFavorite\022" +
+      "\".library.v1.SetBookFavoriteRequest\032#.li" +
+      "brary.v1.SetBookFavoriteResponse\"\030\322\363\030\024R\022" +
+      "library:book:write\022e\n\nDeleteBook\022\035.libra" +
+      "ry.v1.DeleteBookRequest\032\036.library.v1.Del" +
+      "eteBookResponse\"\030\322\363\030\024R\022library:book:writ" +
+      "e\022m\n\rCreateFileUrl\022 .library.v1.CreateFi" +
+      "leUrlRequest\032!.library.v1.CreateFileUrlR" +
+      "esponse\"\027\322\363\030\023R\021library:book:read\022w\n\020Shar" +
+      "eToWorkspace\022#.library.v1.ShareToWorkspa" +
+      "ceRequest\032$.library.v1.ShareToWorkspaceR" +
+      "esponse\"\030\322\363\030\024R\022library:book:write\022\203\001\n\024Un" +
+      "shareFromWorkspace\022\'.library.v1.UnshareF" +
+      "romWorkspaceRequest\032(.library.v1.Unshare" +
+      "FromWorkspaceResponse\"\030\322\363\030\024R\022library:boo" +
+      "k:write\022t\n\017SaveToMyLibrary\022\".library.v1." +
+      "SaveToMyLibraryRequest\032#.library.v1.Save" +
+      "ToMyLibraryResponse\"\030\322\363\030\024R\022library:book:" +
+      "write\022g\n\013GetPosition\022\036.library.v1.GetPos" +
+      "itionRequest\032\037.library.v1.GetPositionRes" +
+      "ponse\"\027\322\363\030\023R\021library:book:read\022h\n\013PutPos" +
+      "ition\022\036.library.v1.PutPositionRequest\032\037." +
+      "library.v1.PutPositionResponse\"\030\322\363\030\024R\022li" +
+      "brary:book:write\022m\n\rListPositions\022 .libr" +
+      "ary.v1.ListPositionsRequest\032!.library.v1" +
+      ".ListPositionsResponse\"\027\322\363\030\023R\021library:bo" +
+      "ok:read\022s\n\017ListAnnotations\022\".library.v1." +
+      "ListAnnotationsRequest\032#.library.v1.List" +
+      "AnnotationsResponse\"\027\322\363\030\023R\021library:book:" +
+      "read\022z\n\021UpsertAnnotations\022$.library.v1.U" +
+      "psertAnnotationsRequest\032%.library.v1.Ups" +
+      "ertAnnotationsResponse\"\030\322\363\030\024R\022library:bo" +
+      "ok:write\022q\n\016RecordSessions\022!.library.v1." +
+      "RecordSessionsRequest\032\".library.v1.Recor" +
+      "dSessionsResponse\"\030\322\363\030\024R\022library:book:wr" +
+      "ite\022^\n\010GetStats\022\033.library.v1.GetStatsReq" +
+      "uest\032\034.library.v1.GetStatsResponse\"\027\322\363\030\023" +
+      "R\021library:book:read\022m\n\rListBookStats\022 .l" +
+      "ibrary.v1.ListBookStatsRequest\032!.library" +
+      ".v1.ListBookStatsResponse\"\027\322\363\030\023R\021library" +
+      ":book:read\022q\n\016ResetBookStats\022!.library.v" +
+      "1.ResetBookStatsRequest\032\".library.v1.Res" +
+      "etBookStatsResponse\"\030\322\363\030\024R\022library:book:" +
+      "write\022j\n\014GetMyStorage\022\037.library.v1.GetMy" +
       "StorageRequest\032 .library.v1.GetMyStorage" +
       "Response\"\027\322\363\030\023R\021library:book:read\022b\n\tSha" +
       "reBook\022\034.library.v1.ShareBookRequest\032\035.l" +
@@ -61574,218 +62590,230 @@ public final class Library {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_ListBookStatsResponse_descriptor,
         new java.lang.String[] { "Books", "NextPageToken", });
-    internal_static_library_v1_CleanSystemFundRequest_descriptor =
+    internal_static_library_v1_ResetBookStatsRequest_descriptor =
       getDescriptor().getMessageTypes().get(47);
+    internal_static_library_v1_ResetBookStatsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_library_v1_ResetBookStatsRequest_descriptor,
+        new java.lang.String[] { "ContentId", });
+    internal_static_library_v1_ResetBookStatsResponse_descriptor =
+      getDescriptor().getMessageTypes().get(48);
+    internal_static_library_v1_ResetBookStatsResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_library_v1_ResetBookStatsResponse_descriptor,
+        new java.lang.String[] { "DeletedSessions", });
+    internal_static_library_v1_CleanSystemFundRequest_descriptor =
+      getDescriptor().getMessageTypes().get(49);
     internal_static_library_v1_CleanSystemFundRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_CleanSystemFundRequest_descriptor,
         new java.lang.String[] { });
     internal_static_library_v1_CleanSystemFundResponse_descriptor =
-      getDescriptor().getMessageTypes().get(48);
+      getDescriptor().getMessageTypes().get(50);
     internal_static_library_v1_CleanSystemFundResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_CleanSystemFundResponse_descriptor,
         new java.lang.String[] { "Reassigned", "ReassignedBytes", "Collected", "RemainingBytes", });
     internal_static_library_v1_GetMyStorageRequest_descriptor =
-      getDescriptor().getMessageTypes().get(49);
+      getDescriptor().getMessageTypes().get(51);
     internal_static_library_v1_GetMyStorageRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_GetMyStorageRequest_descriptor,
         new java.lang.String[] { });
     internal_static_library_v1_GetMyStorageResponse_descriptor =
-      getDescriptor().getMessageTypes().get(50);
+      getDescriptor().getMessageTypes().get(52);
     internal_static_library_v1_GetMyStorageResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_GetMyStorageResponse_descriptor,
         new java.lang.String[] { "UsedBytes", "LimitBytes", "MaxFileBytes", });
     internal_static_library_v1_Share_descriptor =
-      getDescriptor().getMessageTypes().get(51);
+      getDescriptor().getMessageTypes().get(53);
     internal_static_library_v1_Share_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_Share_descriptor,
         new java.lang.String[] { "Id", "BookId", "Title", "OwnerId", "OwnerName", "RecipientEmail", "Status", "CreatedAt", "RespondedAt", });
     internal_static_library_v1_ShareBookRequest_descriptor =
-      getDescriptor().getMessageTypes().get(52);
+      getDescriptor().getMessageTypes().get(54);
     internal_static_library_v1_ShareBookRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_ShareBookRequest_descriptor,
         new java.lang.String[] { "BookId", "RecipientEmail", });
     internal_static_library_v1_ShareBookResponse_descriptor =
-      getDescriptor().getMessageTypes().get(53);
+      getDescriptor().getMessageTypes().get(55);
     internal_static_library_v1_ShareBookResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_ShareBookResponse_descriptor,
         new java.lang.String[] { "Share", });
     internal_static_library_v1_ListSharesRequest_descriptor =
-      getDescriptor().getMessageTypes().get(54);
+      getDescriptor().getMessageTypes().get(56);
     internal_static_library_v1_ListSharesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_ListSharesRequest_descriptor,
         new java.lang.String[] { "Direction", });
     internal_static_library_v1_ListSharesResponse_descriptor =
-      getDescriptor().getMessageTypes().get(55);
+      getDescriptor().getMessageTypes().get(57);
     internal_static_library_v1_ListSharesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_ListSharesResponse_descriptor,
         new java.lang.String[] { "Shares", });
     internal_static_library_v1_RespondShareRequest_descriptor =
-      getDescriptor().getMessageTypes().get(56);
+      getDescriptor().getMessageTypes().get(58);
     internal_static_library_v1_RespondShareRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RespondShareRequest_descriptor,
         new java.lang.String[] { "ShareId", "Accept", });
     internal_static_library_v1_RespondShareResponse_descriptor =
-      getDescriptor().getMessageTypes().get(57);
+      getDescriptor().getMessageTypes().get(59);
     internal_static_library_v1_RespondShareResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RespondShareResponse_descriptor,
         new java.lang.String[] { "Book", });
     internal_static_library_v1_RevokeShareRequest_descriptor =
-      getDescriptor().getMessageTypes().get(58);
+      getDescriptor().getMessageTypes().get(60);
     internal_static_library_v1_RevokeShareRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RevokeShareRequest_descriptor,
         new java.lang.String[] { "ShareId", });
     internal_static_library_v1_RevokeShareResponse_descriptor =
-      getDescriptor().getMessageTypes().get(59);
+      getDescriptor().getMessageTypes().get(61);
     internal_static_library_v1_RevokeShareResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RevokeShareResponse_descriptor,
         new java.lang.String[] { });
     internal_static_library_v1_Invite_descriptor =
-      getDescriptor().getMessageTypes().get(60);
+      getDescriptor().getMessageTypes().get(62);
     internal_static_library_v1_Invite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_Invite_descriptor,
         new java.lang.String[] { "Id", "BookId", "Title", "ExpiresAt", "MaxUses", "Uses", "RevokedAt", "CreatedAt", });
     internal_static_library_v1_CreateInviteRequest_descriptor =
-      getDescriptor().getMessageTypes().get(61);
+      getDescriptor().getMessageTypes().get(63);
     internal_static_library_v1_CreateInviteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_CreateInviteRequest_descriptor,
         new java.lang.String[] { "BookId", "TtlSeconds", "MaxUses", });
     internal_static_library_v1_CreateInviteResponse_descriptor =
-      getDescriptor().getMessageTypes().get(62);
+      getDescriptor().getMessageTypes().get(64);
     internal_static_library_v1_CreateInviteResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_CreateInviteResponse_descriptor,
         new java.lang.String[] { "Invite", "Token", });
     internal_static_library_v1_ListInvitesRequest_descriptor =
-      getDescriptor().getMessageTypes().get(63);
+      getDescriptor().getMessageTypes().get(65);
     internal_static_library_v1_ListInvitesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_ListInvitesRequest_descriptor,
         new java.lang.String[] { });
     internal_static_library_v1_ListInvitesResponse_descriptor =
-      getDescriptor().getMessageTypes().get(64);
+      getDescriptor().getMessageTypes().get(66);
     internal_static_library_v1_ListInvitesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_ListInvitesResponse_descriptor,
         new java.lang.String[] { "Invites", });
     internal_static_library_v1_RevokeInviteRequest_descriptor =
-      getDescriptor().getMessageTypes().get(65);
+      getDescriptor().getMessageTypes().get(67);
     internal_static_library_v1_RevokeInviteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RevokeInviteRequest_descriptor,
         new java.lang.String[] { "InviteId", });
     internal_static_library_v1_RevokeInviteResponse_descriptor =
-      getDescriptor().getMessageTypes().get(66);
+      getDescriptor().getMessageTypes().get(68);
     internal_static_library_v1_RevokeInviteResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RevokeInviteResponse_descriptor,
         new java.lang.String[] { });
     internal_static_library_v1_PreviewInviteRequest_descriptor =
-      getDescriptor().getMessageTypes().get(67);
+      getDescriptor().getMessageTypes().get(69);
     internal_static_library_v1_PreviewInviteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_PreviewInviteRequest_descriptor,
         new java.lang.String[] { "Token", });
     internal_static_library_v1_PreviewInviteResponse_descriptor =
-      getDescriptor().getMessageTypes().get(68);
+      getDescriptor().getMessageTypes().get(70);
     internal_static_library_v1_PreviewInviteResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_PreviewInviteResponse_descriptor,
         new java.lang.String[] { "Title", "Author", "SharedByName", "Format", });
     internal_static_library_v1_RedeemInviteRequest_descriptor =
-      getDescriptor().getMessageTypes().get(69);
+      getDescriptor().getMessageTypes().get(71);
     internal_static_library_v1_RedeemInviteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RedeemInviteRequest_descriptor,
         new java.lang.String[] { "Token", });
     internal_static_library_v1_RedeemInviteResponse_descriptor =
-      getDescriptor().getMessageTypes().get(70);
+      getDescriptor().getMessageTypes().get(72);
     internal_static_library_v1_RedeemInviteResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RedeemInviteResponse_descriptor,
         new java.lang.String[] { "Book", });
     internal_static_library_v1_Settings_descriptor =
-      getDescriptor().getMessageTypes().get(71);
+      getDescriptor().getMessageTypes().get(73);
     internal_static_library_v1_Settings_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_Settings_descriptor,
         new java.lang.String[] { "DefaultUserQuotaBytes", "MaxFileBytes", "SharingEnabled", "InviteMaxTtlSeconds", "DefaultUserQuotaCeilingBytes", "MaxFileCeilingBytes", "SystemFundBytes", "TotalBlobBytes", "BlobCount", });
     internal_static_library_v1_GetSettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(72);
+      getDescriptor().getMessageTypes().get(74);
     internal_static_library_v1_GetSettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_GetSettingsRequest_descriptor,
         new java.lang.String[] { });
     internal_static_library_v1_GetSettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(73);
+      getDescriptor().getMessageTypes().get(75);
     internal_static_library_v1_GetSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_GetSettingsResponse_descriptor,
         new java.lang.String[] { "Settings", });
     internal_static_library_v1_UpdateSettingsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(74);
+      getDescriptor().getMessageTypes().get(76);
     internal_static_library_v1_UpdateSettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_UpdateSettingsRequest_descriptor,
         new java.lang.String[] { "Settings", });
     internal_static_library_v1_UpdateSettingsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(75);
+      getDescriptor().getMessageTypes().get(77);
     internal_static_library_v1_UpdateSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_UpdateSettingsResponse_descriptor,
         new java.lang.String[] { "Settings", });
     internal_static_library_v1_UserQuota_descriptor =
-      getDescriptor().getMessageTypes().get(76);
+      getDescriptor().getMessageTypes().get(78);
     internal_static_library_v1_UserQuota_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_UserQuota_descriptor,
         new java.lang.String[] { "UsedBytes", "OverrideBytes", "EffectiveBytes", });
     internal_static_library_v1_GetUserQuotaRequest_descriptor =
-      getDescriptor().getMessageTypes().get(77);
+      getDescriptor().getMessageTypes().get(79);
     internal_static_library_v1_GetUserQuotaRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_GetUserQuotaRequest_descriptor,
         new java.lang.String[] { "UserId", });
     internal_static_library_v1_GetUserQuotaResponse_descriptor =
-      getDescriptor().getMessageTypes().get(78);
+      getDescriptor().getMessageTypes().get(80);
     internal_static_library_v1_GetUserQuotaResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_GetUserQuotaResponse_descriptor,
         new java.lang.String[] { "Quota", });
     internal_static_library_v1_SetUserQuotaRequest_descriptor =
-      getDescriptor().getMessageTypes().get(79);
+      getDescriptor().getMessageTypes().get(81);
     internal_static_library_v1_SetUserQuotaRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_SetUserQuotaRequest_descriptor,
         new java.lang.String[] { "UserId", "QuotaBytes", });
     internal_static_library_v1_SetUserQuotaResponse_descriptor =
-      getDescriptor().getMessageTypes().get(80);
+      getDescriptor().getMessageTypes().get(82);
     internal_static_library_v1_SetUserQuotaResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_SetUserQuotaResponse_descriptor,
         new java.lang.String[] { "Quota", });
     internal_static_library_v1_RecalculateUsageRequest_descriptor =
-      getDescriptor().getMessageTypes().get(81);
+      getDescriptor().getMessageTypes().get(83);
     internal_static_library_v1_RecalculateUsageRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RecalculateUsageRequest_descriptor,
         new java.lang.String[] { "UserId", });
     internal_static_library_v1_RecalculateUsageResponse_descriptor =
-      getDescriptor().getMessageTypes().get(82);
+      getDescriptor().getMessageTypes().get(84);
     internal_static_library_v1_RecalculateUsageResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_library_v1_RecalculateUsageResponse_descriptor,
