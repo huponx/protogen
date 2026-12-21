@@ -2786,6 +2786,96 @@ func (x *ListBookStatsResponse) GetNextPageToken() string {
 	return ""
 }
 
+type ResetBookStatsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The sha256 of the content (BookStat.content_id).
+	ContentId     string `protobuf:"bytes,1,opt,name=content_id,json=contentId,proto3" json:"content_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetBookStatsRequest) Reset() {
+	*x = ResetBookStatsRequest{}
+	mi := &file_library_v1_library_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetBookStatsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetBookStatsRequest) ProtoMessage() {}
+
+func (x *ResetBookStatsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_library_v1_library_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetBookStatsRequest.ProtoReflect.Descriptor instead.
+func (*ResetBookStatsRequest) Descriptor() ([]byte, []int) {
+	return file_library_v1_library_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *ResetBookStatsRequest) GetContentId() string {
+	if x != nil {
+		return x.ContentId
+	}
+	return ""
+}
+
+type ResetBookStatsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The reading sessions deleted.
+	DeletedSessions int32 `protobuf:"varint,1,opt,name=deleted_sessions,json=deletedSessions,proto3" json:"deleted_sessions,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ResetBookStatsResponse) Reset() {
+	*x = ResetBookStatsResponse{}
+	mi := &file_library_v1_library_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetBookStatsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetBookStatsResponse) ProtoMessage() {}
+
+func (x *ResetBookStatsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_library_v1_library_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetBookStatsResponse.ProtoReflect.Descriptor instead.
+func (*ResetBookStatsResponse) Descriptor() ([]byte, []int) {
+	return file_library_v1_library_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *ResetBookStatsResponse) GetDeletedSessions() int32 {
+	if x != nil {
+		return x.DeletedSessions
+	}
+	return 0
+}
+
 type CleanSystemFundRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -2794,7 +2884,7 @@ type CleanSystemFundRequest struct {
 
 func (x *CleanSystemFundRequest) Reset() {
 	*x = CleanSystemFundRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[47]
+	mi := &file_library_v1_library_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2806,7 +2896,7 @@ func (x *CleanSystemFundRequest) String() string {
 func (*CleanSystemFundRequest) ProtoMessage() {}
 
 func (x *CleanSystemFundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[47]
+	mi := &file_library_v1_library_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2819,7 +2909,7 @@ func (x *CleanSystemFundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CleanSystemFundRequest.ProtoReflect.Descriptor instead.
 func (*CleanSystemFundRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{47}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{49}
 }
 
 type CleanSystemFundResponse struct {
@@ -2837,7 +2927,7 @@ type CleanSystemFundResponse struct {
 
 func (x *CleanSystemFundResponse) Reset() {
 	*x = CleanSystemFundResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[48]
+	mi := &file_library_v1_library_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2849,7 +2939,7 @@ func (x *CleanSystemFundResponse) String() string {
 func (*CleanSystemFundResponse) ProtoMessage() {}
 
 func (x *CleanSystemFundResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[48]
+	mi := &file_library_v1_library_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2862,7 +2952,7 @@ func (x *CleanSystemFundResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CleanSystemFundResponse.ProtoReflect.Descriptor instead.
 func (*CleanSystemFundResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{48}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *CleanSystemFundResponse) GetReassigned() int32 {
@@ -2901,7 +2991,7 @@ type GetMyStorageRequest struct {
 
 func (x *GetMyStorageRequest) Reset() {
 	*x = GetMyStorageRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[49]
+	mi := &file_library_v1_library_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2913,7 +3003,7 @@ func (x *GetMyStorageRequest) String() string {
 func (*GetMyStorageRequest) ProtoMessage() {}
 
 func (x *GetMyStorageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[49]
+	mi := &file_library_v1_library_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2926,7 +3016,7 @@ func (x *GetMyStorageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyStorageRequest.ProtoReflect.Descriptor instead.
 func (*GetMyStorageRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{49}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{51}
 }
 
 type GetMyStorageResponse struct {
@@ -2940,7 +3030,7 @@ type GetMyStorageResponse struct {
 
 func (x *GetMyStorageResponse) Reset() {
 	*x = GetMyStorageResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[50]
+	mi := &file_library_v1_library_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2952,7 +3042,7 @@ func (x *GetMyStorageResponse) String() string {
 func (*GetMyStorageResponse) ProtoMessage() {}
 
 func (x *GetMyStorageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[50]
+	mi := &file_library_v1_library_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2965,7 +3055,7 @@ func (x *GetMyStorageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyStorageResponse.ProtoReflect.Descriptor instead.
 func (*GetMyStorageResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{50}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetMyStorageResponse) GetUsedBytes() int64 {
@@ -3006,7 +3096,7 @@ type Share struct {
 
 func (x *Share) Reset() {
 	*x = Share{}
-	mi := &file_library_v1_library_proto_msgTypes[51]
+	mi := &file_library_v1_library_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3018,7 +3108,7 @@ func (x *Share) String() string {
 func (*Share) ProtoMessage() {}
 
 func (x *Share) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[51]
+	mi := &file_library_v1_library_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3031,7 +3121,7 @@ func (x *Share) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Share.ProtoReflect.Descriptor instead.
 func (*Share) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{51}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *Share) GetId() string {
@@ -3107,7 +3197,7 @@ type ShareBookRequest struct {
 
 func (x *ShareBookRequest) Reset() {
 	*x = ShareBookRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[52]
+	mi := &file_library_v1_library_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3119,7 +3209,7 @@ func (x *ShareBookRequest) String() string {
 func (*ShareBookRequest) ProtoMessage() {}
 
 func (x *ShareBookRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[52]
+	mi := &file_library_v1_library_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3132,7 +3222,7 @@ func (x *ShareBookRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShareBookRequest.ProtoReflect.Descriptor instead.
 func (*ShareBookRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{52}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ShareBookRequest) GetBookId() string {
@@ -3158,7 +3248,7 @@ type ShareBookResponse struct {
 
 func (x *ShareBookResponse) Reset() {
 	*x = ShareBookResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[53]
+	mi := &file_library_v1_library_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3170,7 +3260,7 @@ func (x *ShareBookResponse) String() string {
 func (*ShareBookResponse) ProtoMessage() {}
 
 func (x *ShareBookResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[53]
+	mi := &file_library_v1_library_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3183,7 +3273,7 @@ func (x *ShareBookResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShareBookResponse.ProtoReflect.Descriptor instead.
 func (*ShareBookResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{53}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ShareBookResponse) GetShare() *Share {
@@ -3203,7 +3293,7 @@ type ListSharesRequest struct {
 
 func (x *ListSharesRequest) Reset() {
 	*x = ListSharesRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[54]
+	mi := &file_library_v1_library_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3215,7 +3305,7 @@ func (x *ListSharesRequest) String() string {
 func (*ListSharesRequest) ProtoMessage() {}
 
 func (x *ListSharesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[54]
+	mi := &file_library_v1_library_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3228,7 +3318,7 @@ func (x *ListSharesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSharesRequest.ProtoReflect.Descriptor instead.
 func (*ListSharesRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{54}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ListSharesRequest) GetDirection() string {
@@ -3247,7 +3337,7 @@ type ListSharesResponse struct {
 
 func (x *ListSharesResponse) Reset() {
 	*x = ListSharesResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[55]
+	mi := &file_library_v1_library_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3259,7 +3349,7 @@ func (x *ListSharesResponse) String() string {
 func (*ListSharesResponse) ProtoMessage() {}
 
 func (x *ListSharesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[55]
+	mi := &file_library_v1_library_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3272,7 +3362,7 @@ func (x *ListSharesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSharesResponse.ProtoReflect.Descriptor instead.
 func (*ListSharesResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{55}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ListSharesResponse) GetShares() []*Share {
@@ -3292,7 +3382,7 @@ type RespondShareRequest struct {
 
 func (x *RespondShareRequest) Reset() {
 	*x = RespondShareRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[56]
+	mi := &file_library_v1_library_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3304,7 +3394,7 @@ func (x *RespondShareRequest) String() string {
 func (*RespondShareRequest) ProtoMessage() {}
 
 func (x *RespondShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[56]
+	mi := &file_library_v1_library_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3317,7 +3407,7 @@ func (x *RespondShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RespondShareRequest.ProtoReflect.Descriptor instead.
 func (*RespondShareRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{56}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *RespondShareRequest) GetShareId() string {
@@ -3343,7 +3433,7 @@ type RespondShareResponse struct {
 
 func (x *RespondShareResponse) Reset() {
 	*x = RespondShareResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[57]
+	mi := &file_library_v1_library_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3355,7 +3445,7 @@ func (x *RespondShareResponse) String() string {
 func (*RespondShareResponse) ProtoMessage() {}
 
 func (x *RespondShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[57]
+	mi := &file_library_v1_library_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3368,7 +3458,7 @@ func (x *RespondShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RespondShareResponse.ProtoReflect.Descriptor instead.
 func (*RespondShareResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{57}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *RespondShareResponse) GetBook() *Book {
@@ -3387,7 +3477,7 @@ type RevokeShareRequest struct {
 
 func (x *RevokeShareRequest) Reset() {
 	*x = RevokeShareRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[58]
+	mi := &file_library_v1_library_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3399,7 +3489,7 @@ func (x *RevokeShareRequest) String() string {
 func (*RevokeShareRequest) ProtoMessage() {}
 
 func (x *RevokeShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[58]
+	mi := &file_library_v1_library_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3412,7 +3502,7 @@ func (x *RevokeShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeShareRequest.ProtoReflect.Descriptor instead.
 func (*RevokeShareRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{58}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *RevokeShareRequest) GetShareId() string {
@@ -3430,7 +3520,7 @@ type RevokeShareResponse struct {
 
 func (x *RevokeShareResponse) Reset() {
 	*x = RevokeShareResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[59]
+	mi := &file_library_v1_library_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3442,7 +3532,7 @@ func (x *RevokeShareResponse) String() string {
 func (*RevokeShareResponse) ProtoMessage() {}
 
 func (x *RevokeShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[59]
+	mi := &file_library_v1_library_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3455,7 +3545,7 @@ func (x *RevokeShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeShareResponse.ProtoReflect.Descriptor instead.
 func (*RevokeShareResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{59}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{61}
 }
 
 type Invite struct {
@@ -3474,7 +3564,7 @@ type Invite struct {
 
 func (x *Invite) Reset() {
 	*x = Invite{}
-	mi := &file_library_v1_library_proto_msgTypes[60]
+	mi := &file_library_v1_library_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3486,7 +3576,7 @@ func (x *Invite) String() string {
 func (*Invite) ProtoMessage() {}
 
 func (x *Invite) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[60]
+	mi := &file_library_v1_library_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3499,7 +3589,7 @@ func (x *Invite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Invite.ProtoReflect.Descriptor instead.
 func (*Invite) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{60}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *Invite) GetId() string {
@@ -3570,7 +3660,7 @@ type CreateInviteRequest struct {
 
 func (x *CreateInviteRequest) Reset() {
 	*x = CreateInviteRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[61]
+	mi := &file_library_v1_library_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3582,7 +3672,7 @@ func (x *CreateInviteRequest) String() string {
 func (*CreateInviteRequest) ProtoMessage() {}
 
 func (x *CreateInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[61]
+	mi := &file_library_v1_library_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3595,7 +3685,7 @@ func (x *CreateInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInviteRequest.ProtoReflect.Descriptor instead.
 func (*CreateInviteRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{61}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *CreateInviteRequest) GetBookId() string {
@@ -3630,7 +3720,7 @@ type CreateInviteResponse struct {
 
 func (x *CreateInviteResponse) Reset() {
 	*x = CreateInviteResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[62]
+	mi := &file_library_v1_library_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3642,7 +3732,7 @@ func (x *CreateInviteResponse) String() string {
 func (*CreateInviteResponse) ProtoMessage() {}
 
 func (x *CreateInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[62]
+	mi := &file_library_v1_library_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3655,7 +3745,7 @@ func (x *CreateInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInviteResponse.ProtoReflect.Descriptor instead.
 func (*CreateInviteResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{62}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *CreateInviteResponse) GetInvite() *Invite {
@@ -3680,7 +3770,7 @@ type ListInvitesRequest struct {
 
 func (x *ListInvitesRequest) Reset() {
 	*x = ListInvitesRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[63]
+	mi := &file_library_v1_library_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3692,7 +3782,7 @@ func (x *ListInvitesRequest) String() string {
 func (*ListInvitesRequest) ProtoMessage() {}
 
 func (x *ListInvitesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[63]
+	mi := &file_library_v1_library_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3705,7 +3795,7 @@ func (x *ListInvitesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInvitesRequest.ProtoReflect.Descriptor instead.
 func (*ListInvitesRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{63}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{65}
 }
 
 type ListInvitesResponse struct {
@@ -3717,7 +3807,7 @@ type ListInvitesResponse struct {
 
 func (x *ListInvitesResponse) Reset() {
 	*x = ListInvitesResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[64]
+	mi := &file_library_v1_library_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3729,7 +3819,7 @@ func (x *ListInvitesResponse) String() string {
 func (*ListInvitesResponse) ProtoMessage() {}
 
 func (x *ListInvitesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[64]
+	mi := &file_library_v1_library_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3742,7 +3832,7 @@ func (x *ListInvitesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInvitesResponse.ProtoReflect.Descriptor instead.
 func (*ListInvitesResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{64}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ListInvitesResponse) GetInvites() []*Invite {
@@ -3761,7 +3851,7 @@ type RevokeInviteRequest struct {
 
 func (x *RevokeInviteRequest) Reset() {
 	*x = RevokeInviteRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[65]
+	mi := &file_library_v1_library_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3773,7 +3863,7 @@ func (x *RevokeInviteRequest) String() string {
 func (*RevokeInviteRequest) ProtoMessage() {}
 
 func (x *RevokeInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[65]
+	mi := &file_library_v1_library_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3786,7 +3876,7 @@ func (x *RevokeInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeInviteRequest.ProtoReflect.Descriptor instead.
 func (*RevokeInviteRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{65}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *RevokeInviteRequest) GetInviteId() string {
@@ -3804,7 +3894,7 @@ type RevokeInviteResponse struct {
 
 func (x *RevokeInviteResponse) Reset() {
 	*x = RevokeInviteResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[66]
+	mi := &file_library_v1_library_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3816,7 +3906,7 @@ func (x *RevokeInviteResponse) String() string {
 func (*RevokeInviteResponse) ProtoMessage() {}
 
 func (x *RevokeInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[66]
+	mi := &file_library_v1_library_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3829,7 +3919,7 @@ func (x *RevokeInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeInviteResponse.ProtoReflect.Descriptor instead.
 func (*RevokeInviteResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{66}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{68}
 }
 
 type PreviewInviteRequest struct {
@@ -3841,7 +3931,7 @@ type PreviewInviteRequest struct {
 
 func (x *PreviewInviteRequest) Reset() {
 	*x = PreviewInviteRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[67]
+	mi := &file_library_v1_library_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3853,7 +3943,7 @@ func (x *PreviewInviteRequest) String() string {
 func (*PreviewInviteRequest) ProtoMessage() {}
 
 func (x *PreviewInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[67]
+	mi := &file_library_v1_library_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3866,7 +3956,7 @@ func (x *PreviewInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewInviteRequest.ProtoReflect.Descriptor instead.
 func (*PreviewInviteRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{67}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *PreviewInviteRequest) GetToken() string {
@@ -3888,7 +3978,7 @@ type PreviewInviteResponse struct {
 
 func (x *PreviewInviteResponse) Reset() {
 	*x = PreviewInviteResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[68]
+	mi := &file_library_v1_library_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3900,7 +3990,7 @@ func (x *PreviewInviteResponse) String() string {
 func (*PreviewInviteResponse) ProtoMessage() {}
 
 func (x *PreviewInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[68]
+	mi := &file_library_v1_library_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3913,7 +4003,7 @@ func (x *PreviewInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewInviteResponse.ProtoReflect.Descriptor instead.
 func (*PreviewInviteResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{68}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *PreviewInviteResponse) GetTitle() string {
@@ -3953,7 +4043,7 @@ type RedeemInviteRequest struct {
 
 func (x *RedeemInviteRequest) Reset() {
 	*x = RedeemInviteRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[69]
+	mi := &file_library_v1_library_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3965,7 +4055,7 @@ func (x *RedeemInviteRequest) String() string {
 func (*RedeemInviteRequest) ProtoMessage() {}
 
 func (x *RedeemInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[69]
+	mi := &file_library_v1_library_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3978,7 +4068,7 @@ func (x *RedeemInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RedeemInviteRequest.ProtoReflect.Descriptor instead.
 func (*RedeemInviteRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{69}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *RedeemInviteRequest) GetToken() string {
@@ -3997,7 +4087,7 @@ type RedeemInviteResponse struct {
 
 func (x *RedeemInviteResponse) Reset() {
 	*x = RedeemInviteResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[70]
+	mi := &file_library_v1_library_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4009,7 +4099,7 @@ func (x *RedeemInviteResponse) String() string {
 func (*RedeemInviteResponse) ProtoMessage() {}
 
 func (x *RedeemInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[70]
+	mi := &file_library_v1_library_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4022,7 +4112,7 @@ func (x *RedeemInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RedeemInviteResponse.ProtoReflect.Descriptor instead.
 func (*RedeemInviteResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{70}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *RedeemInviteResponse) GetBook() *Book {
@@ -4053,7 +4143,7 @@ type Settings struct {
 
 func (x *Settings) Reset() {
 	*x = Settings{}
-	mi := &file_library_v1_library_proto_msgTypes[71]
+	mi := &file_library_v1_library_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4065,7 +4155,7 @@ func (x *Settings) String() string {
 func (*Settings) ProtoMessage() {}
 
 func (x *Settings) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[71]
+	mi := &file_library_v1_library_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4078,7 +4168,7 @@ func (x *Settings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Settings.ProtoReflect.Descriptor instead.
 func (*Settings) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{71}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *Settings) GetDefaultUserQuotaBytes() int64 {
@@ -4152,7 +4242,7 @@ type GetSettingsRequest struct {
 
 func (x *GetSettingsRequest) Reset() {
 	*x = GetSettingsRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[72]
+	mi := &file_library_v1_library_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4164,7 +4254,7 @@ func (x *GetSettingsRequest) String() string {
 func (*GetSettingsRequest) ProtoMessage() {}
 
 func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[72]
+	mi := &file_library_v1_library_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4177,7 +4267,7 @@ func (x *GetSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{72}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{74}
 }
 
 type GetSettingsResponse struct {
@@ -4189,7 +4279,7 @@ type GetSettingsResponse struct {
 
 func (x *GetSettingsResponse) Reset() {
 	*x = GetSettingsResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[73]
+	mi := &file_library_v1_library_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4201,7 +4291,7 @@ func (x *GetSettingsResponse) String() string {
 func (*GetSettingsResponse) ProtoMessage() {}
 
 func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[73]
+	mi := &file_library_v1_library_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4214,7 +4304,7 @@ func (x *GetSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{73}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *GetSettingsResponse) GetSettings() *Settings {
@@ -4233,7 +4323,7 @@ type UpdateSettingsRequest struct {
 
 func (x *UpdateSettingsRequest) Reset() {
 	*x = UpdateSettingsRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[74]
+	mi := &file_library_v1_library_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4245,7 +4335,7 @@ func (x *UpdateSettingsRequest) String() string {
 func (*UpdateSettingsRequest) ProtoMessage() {}
 
 func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[74]
+	mi := &file_library_v1_library_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4258,7 +4348,7 @@ func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{74}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *UpdateSettingsRequest) GetSettings() *Settings {
@@ -4277,7 +4367,7 @@ type UpdateSettingsResponse struct {
 
 func (x *UpdateSettingsResponse) Reset() {
 	*x = UpdateSettingsResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[75]
+	mi := &file_library_v1_library_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4289,7 +4379,7 @@ func (x *UpdateSettingsResponse) String() string {
 func (*UpdateSettingsResponse) ProtoMessage() {}
 
 func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[75]
+	mi := &file_library_v1_library_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4302,7 +4392,7 @@ func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{75}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *UpdateSettingsResponse) GetSettings() *Settings {
@@ -4324,7 +4414,7 @@ type UserQuota struct {
 
 func (x *UserQuota) Reset() {
 	*x = UserQuota{}
-	mi := &file_library_v1_library_proto_msgTypes[76]
+	mi := &file_library_v1_library_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4336,7 +4426,7 @@ func (x *UserQuota) String() string {
 func (*UserQuota) ProtoMessage() {}
 
 func (x *UserQuota) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[76]
+	mi := &file_library_v1_library_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4349,7 +4439,7 @@ func (x *UserQuota) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserQuota.ProtoReflect.Descriptor instead.
 func (*UserQuota) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{76}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *UserQuota) GetUsedBytes() int64 {
@@ -4382,7 +4472,7 @@ type GetUserQuotaRequest struct {
 
 func (x *GetUserQuotaRequest) Reset() {
 	*x = GetUserQuotaRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[77]
+	mi := &file_library_v1_library_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4394,7 +4484,7 @@ func (x *GetUserQuotaRequest) String() string {
 func (*GetUserQuotaRequest) ProtoMessage() {}
 
 func (x *GetUserQuotaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[77]
+	mi := &file_library_v1_library_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4407,7 +4497,7 @@ func (x *GetUserQuotaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserQuotaRequest.ProtoReflect.Descriptor instead.
 func (*GetUserQuotaRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{77}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *GetUserQuotaRequest) GetUserId() string {
@@ -4426,7 +4516,7 @@ type GetUserQuotaResponse struct {
 
 func (x *GetUserQuotaResponse) Reset() {
 	*x = GetUserQuotaResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[78]
+	mi := &file_library_v1_library_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4438,7 +4528,7 @@ func (x *GetUserQuotaResponse) String() string {
 func (*GetUserQuotaResponse) ProtoMessage() {}
 
 func (x *GetUserQuotaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[78]
+	mi := &file_library_v1_library_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4451,7 +4541,7 @@ func (x *GetUserQuotaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserQuotaResponse.ProtoReflect.Descriptor instead.
 func (*GetUserQuotaResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{78}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *GetUserQuotaResponse) GetQuota() *UserQuota {
@@ -4472,7 +4562,7 @@ type SetUserQuotaRequest struct {
 
 func (x *SetUserQuotaRequest) Reset() {
 	*x = SetUserQuotaRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[79]
+	mi := &file_library_v1_library_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4484,7 +4574,7 @@ func (x *SetUserQuotaRequest) String() string {
 func (*SetUserQuotaRequest) ProtoMessage() {}
 
 func (x *SetUserQuotaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[79]
+	mi := &file_library_v1_library_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4497,7 +4587,7 @@ func (x *SetUserQuotaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUserQuotaRequest.ProtoReflect.Descriptor instead.
 func (*SetUserQuotaRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{79}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *SetUserQuotaRequest) GetUserId() string {
@@ -4523,7 +4613,7 @@ type SetUserQuotaResponse struct {
 
 func (x *SetUserQuotaResponse) Reset() {
 	*x = SetUserQuotaResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[80]
+	mi := &file_library_v1_library_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4535,7 +4625,7 @@ func (x *SetUserQuotaResponse) String() string {
 func (*SetUserQuotaResponse) ProtoMessage() {}
 
 func (x *SetUserQuotaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[80]
+	mi := &file_library_v1_library_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4548,7 +4638,7 @@ func (x *SetUserQuotaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUserQuotaResponse.ProtoReflect.Descriptor instead.
 func (*SetUserQuotaResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{80}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *SetUserQuotaResponse) GetQuota() *UserQuota {
@@ -4567,7 +4657,7 @@ type RecalculateUsageRequest struct {
 
 func (x *RecalculateUsageRequest) Reset() {
 	*x = RecalculateUsageRequest{}
-	mi := &file_library_v1_library_proto_msgTypes[81]
+	mi := &file_library_v1_library_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4579,7 +4669,7 @@ func (x *RecalculateUsageRequest) String() string {
 func (*RecalculateUsageRequest) ProtoMessage() {}
 
 func (x *RecalculateUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[81]
+	mi := &file_library_v1_library_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4592,7 +4682,7 @@ func (x *RecalculateUsageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecalculateUsageRequest.ProtoReflect.Descriptor instead.
 func (*RecalculateUsageRequest) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{81}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *RecalculateUsageRequest) GetUserId() string {
@@ -4612,7 +4702,7 @@ type RecalculateUsageResponse struct {
 
 func (x *RecalculateUsageResponse) Reset() {
 	*x = RecalculateUsageResponse{}
-	mi := &file_library_v1_library_proto_msgTypes[82]
+	mi := &file_library_v1_library_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4624,7 +4714,7 @@ func (x *RecalculateUsageResponse) String() string {
 func (*RecalculateUsageResponse) ProtoMessage() {}
 
 func (x *RecalculateUsageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_library_v1_library_proto_msgTypes[82]
+	mi := &file_library_v1_library_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4637,7 +4727,7 @@ func (x *RecalculateUsageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecalculateUsageResponse.ProtoReflect.Descriptor instead.
 func (*RecalculateUsageResponse) Descriptor() ([]byte, []int) {
-	return file_library_v1_library_proto_rawDescGZIP(), []int{82}
+	return file_library_v1_library_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *RecalculateUsageResponse) GetQuota() *UserQuota {
@@ -4857,7 +4947,12 @@ const file_library_v1_library_proto_rawDesc = "" +
 	"contentIds\"k\n" +
 	"\x15ListBookStatsResponse\x12*\n" +
 	"\x05books\x18\x01 \x03(\v2\x14.library.v1.BookStatR\x05books\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x18\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"6\n" +
+	"\x15ResetBookStatsRequest\x12\x1d\n" +
+	"\n" +
+	"content_id\x18\x01 \x01(\tR\tcontentId\"C\n" +
+	"\x16ResetBookStatsResponse\x12)\n" +
+	"\x10deleted_sessions\x18\x01 \x01(\x05R\x0fdeletedSessions\"\x18\n" +
 	"\x16CleanSystemFundRequest\"\xab\x01\n" +
 	"\x17CleanSystemFundResponse\x12\x1e\n" +
 	"\n" +
@@ -4976,7 +5071,7 @@ const file_library_v1_library_proto_rawDesc = "" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\"w\n" +
 	"\x18RecalculateUsageResponse\x12+\n" +
 	"\x05quota\x18\x01 \x01(\v2\x15.library.v1.UserQuotaR\x05quota\x12.\n" +
-	"\x13previous_used_bytes\x18\x02 \x01(\x03R\x11previousUsedBytes2\x97\x1f\n" +
+	"\x13previous_used_bytes\x18\x02 \x01(\x03R\x11previousUsedBytes2\x8a \n" +
 	"\x0eLibraryService\x12g\n" +
 	"\n" +
 	"UploadBook\x12\x1d.library.v1.UploadBookRequest\x1a\x1e.library.v1.UploadBookResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write(\x01\x12a\n" +
@@ -5000,7 +5095,8 @@ const file_library_v1_library_proto_rawDesc = "" +
 	"\x11UpsertAnnotations\x12$.library.v1.UpsertAnnotationsRequest\x1a%.library.v1.UpsertAnnotationsResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write\x12q\n" +
 	"\x0eRecordSessions\x12!.library.v1.RecordSessionsRequest\x1a\".library.v1.RecordSessionsResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write\x12^\n" +
 	"\bGetStats\x12\x1b.library.v1.GetStatsRequest\x1a\x1c.library.v1.GetStatsResponse\"\x17\xd2\xf3\x18\x13R\x11library:book:read\x12m\n" +
-	"\rListBookStats\x12 .library.v1.ListBookStatsRequest\x1a!.library.v1.ListBookStatsResponse\"\x17\xd2\xf3\x18\x13R\x11library:book:read\x12j\n" +
+	"\rListBookStats\x12 .library.v1.ListBookStatsRequest\x1a!.library.v1.ListBookStatsResponse\"\x17\xd2\xf3\x18\x13R\x11library:book:read\x12q\n" +
+	"\x0eResetBookStats\x12!.library.v1.ResetBookStatsRequest\x1a\".library.v1.ResetBookStatsResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write\x12j\n" +
 	"\fGetMyStorage\x12\x1f.library.v1.GetMyStorageRequest\x1a .library.v1.GetMyStorageResponse\"\x17\xd2\xf3\x18\x13R\x11library:book:read\x12b\n" +
 	"\tShareBook\x12\x1c.library.v1.ShareBookRequest\x1a\x1d.library.v1.ShareBookResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write\x12d\n" +
 	"\n" +
@@ -5034,7 +5130,7 @@ func file_library_v1_library_proto_rawDescGZIP() []byte {
 	return file_library_v1_library_proto_rawDescData
 }
 
-var file_library_v1_library_proto_msgTypes = make([]protoimpl.MessageInfo, 83)
+var file_library_v1_library_proto_msgTypes = make([]protoimpl.MessageInfo, 85)
 var file_library_v1_library_proto_goTypes = []any{
 	(*Book)(nil),                         // 0: library.v1.Book
 	(*UploadBookRequest)(nil),            // 1: library.v1.UploadBookRequest
@@ -5083,48 +5179,50 @@ var file_library_v1_library_proto_goTypes = []any{
 	(*GetStatsResponse)(nil),             // 44: library.v1.GetStatsResponse
 	(*ListBookStatsRequest)(nil),         // 45: library.v1.ListBookStatsRequest
 	(*ListBookStatsResponse)(nil),        // 46: library.v1.ListBookStatsResponse
-	(*CleanSystemFundRequest)(nil),       // 47: library.v1.CleanSystemFundRequest
-	(*CleanSystemFundResponse)(nil),      // 48: library.v1.CleanSystemFundResponse
-	(*GetMyStorageRequest)(nil),          // 49: library.v1.GetMyStorageRequest
-	(*GetMyStorageResponse)(nil),         // 50: library.v1.GetMyStorageResponse
-	(*Share)(nil),                        // 51: library.v1.Share
-	(*ShareBookRequest)(nil),             // 52: library.v1.ShareBookRequest
-	(*ShareBookResponse)(nil),            // 53: library.v1.ShareBookResponse
-	(*ListSharesRequest)(nil),            // 54: library.v1.ListSharesRequest
-	(*ListSharesResponse)(nil),           // 55: library.v1.ListSharesResponse
-	(*RespondShareRequest)(nil),          // 56: library.v1.RespondShareRequest
-	(*RespondShareResponse)(nil),         // 57: library.v1.RespondShareResponse
-	(*RevokeShareRequest)(nil),           // 58: library.v1.RevokeShareRequest
-	(*RevokeShareResponse)(nil),          // 59: library.v1.RevokeShareResponse
-	(*Invite)(nil),                       // 60: library.v1.Invite
-	(*CreateInviteRequest)(nil),          // 61: library.v1.CreateInviteRequest
-	(*CreateInviteResponse)(nil),         // 62: library.v1.CreateInviteResponse
-	(*ListInvitesRequest)(nil),           // 63: library.v1.ListInvitesRequest
-	(*ListInvitesResponse)(nil),          // 64: library.v1.ListInvitesResponse
-	(*RevokeInviteRequest)(nil),          // 65: library.v1.RevokeInviteRequest
-	(*RevokeInviteResponse)(nil),         // 66: library.v1.RevokeInviteResponse
-	(*PreviewInviteRequest)(nil),         // 67: library.v1.PreviewInviteRequest
-	(*PreviewInviteResponse)(nil),        // 68: library.v1.PreviewInviteResponse
-	(*RedeemInviteRequest)(nil),          // 69: library.v1.RedeemInviteRequest
-	(*RedeemInviteResponse)(nil),         // 70: library.v1.RedeemInviteResponse
-	(*Settings)(nil),                     // 71: library.v1.Settings
-	(*GetSettingsRequest)(nil),           // 72: library.v1.GetSettingsRequest
-	(*GetSettingsResponse)(nil),          // 73: library.v1.GetSettingsResponse
-	(*UpdateSettingsRequest)(nil),        // 74: library.v1.UpdateSettingsRequest
-	(*UpdateSettingsResponse)(nil),       // 75: library.v1.UpdateSettingsResponse
-	(*UserQuota)(nil),                    // 76: library.v1.UserQuota
-	(*GetUserQuotaRequest)(nil),          // 77: library.v1.GetUserQuotaRequest
-	(*GetUserQuotaResponse)(nil),         // 78: library.v1.GetUserQuotaResponse
-	(*SetUserQuotaRequest)(nil),          // 79: library.v1.SetUserQuotaRequest
-	(*SetUserQuotaResponse)(nil),         // 80: library.v1.SetUserQuotaResponse
-	(*RecalculateUsageRequest)(nil),      // 81: library.v1.RecalculateUsageRequest
-	(*RecalculateUsageResponse)(nil),     // 82: library.v1.RecalculateUsageResponse
-	(*timestamppb.Timestamp)(nil),        // 83: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),              // 84: google.protobuf.Struct
+	(*ResetBookStatsRequest)(nil),        // 47: library.v1.ResetBookStatsRequest
+	(*ResetBookStatsResponse)(nil),       // 48: library.v1.ResetBookStatsResponse
+	(*CleanSystemFundRequest)(nil),       // 49: library.v1.CleanSystemFundRequest
+	(*CleanSystemFundResponse)(nil),      // 50: library.v1.CleanSystemFundResponse
+	(*GetMyStorageRequest)(nil),          // 51: library.v1.GetMyStorageRequest
+	(*GetMyStorageResponse)(nil),         // 52: library.v1.GetMyStorageResponse
+	(*Share)(nil),                        // 53: library.v1.Share
+	(*ShareBookRequest)(nil),             // 54: library.v1.ShareBookRequest
+	(*ShareBookResponse)(nil),            // 55: library.v1.ShareBookResponse
+	(*ListSharesRequest)(nil),            // 56: library.v1.ListSharesRequest
+	(*ListSharesResponse)(nil),           // 57: library.v1.ListSharesResponse
+	(*RespondShareRequest)(nil),          // 58: library.v1.RespondShareRequest
+	(*RespondShareResponse)(nil),         // 59: library.v1.RespondShareResponse
+	(*RevokeShareRequest)(nil),           // 60: library.v1.RevokeShareRequest
+	(*RevokeShareResponse)(nil),          // 61: library.v1.RevokeShareResponse
+	(*Invite)(nil),                       // 62: library.v1.Invite
+	(*CreateInviteRequest)(nil),          // 63: library.v1.CreateInviteRequest
+	(*CreateInviteResponse)(nil),         // 64: library.v1.CreateInviteResponse
+	(*ListInvitesRequest)(nil),           // 65: library.v1.ListInvitesRequest
+	(*ListInvitesResponse)(nil),          // 66: library.v1.ListInvitesResponse
+	(*RevokeInviteRequest)(nil),          // 67: library.v1.RevokeInviteRequest
+	(*RevokeInviteResponse)(nil),         // 68: library.v1.RevokeInviteResponse
+	(*PreviewInviteRequest)(nil),         // 69: library.v1.PreviewInviteRequest
+	(*PreviewInviteResponse)(nil),        // 70: library.v1.PreviewInviteResponse
+	(*RedeemInviteRequest)(nil),          // 71: library.v1.RedeemInviteRequest
+	(*RedeemInviteResponse)(nil),         // 72: library.v1.RedeemInviteResponse
+	(*Settings)(nil),                     // 73: library.v1.Settings
+	(*GetSettingsRequest)(nil),           // 74: library.v1.GetSettingsRequest
+	(*GetSettingsResponse)(nil),          // 75: library.v1.GetSettingsResponse
+	(*UpdateSettingsRequest)(nil),        // 76: library.v1.UpdateSettingsRequest
+	(*UpdateSettingsResponse)(nil),       // 77: library.v1.UpdateSettingsResponse
+	(*UserQuota)(nil),                    // 78: library.v1.UserQuota
+	(*GetUserQuotaRequest)(nil),          // 79: library.v1.GetUserQuotaRequest
+	(*GetUserQuotaResponse)(nil),         // 80: library.v1.GetUserQuotaResponse
+	(*SetUserQuotaRequest)(nil),          // 81: library.v1.SetUserQuotaRequest
+	(*SetUserQuotaResponse)(nil),         // 82: library.v1.SetUserQuotaResponse
+	(*RecalculateUsageRequest)(nil),      // 83: library.v1.RecalculateUsageRequest
+	(*RecalculateUsageResponse)(nil),     // 84: library.v1.RecalculateUsageResponse
+	(*timestamppb.Timestamp)(nil),        // 85: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),              // 86: google.protobuf.Struct
 }
 var file_library_v1_library_proto_depIdxs = []int32{
-	83, // 0: library.v1.Book.created_at:type_name -> google.protobuf.Timestamp
-	83, // 1: library.v1.Book.updated_at:type_name -> google.protobuf.Timestamp
+	85, // 0: library.v1.Book.created_at:type_name -> google.protobuf.Timestamp
+	85, // 1: library.v1.Book.updated_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: library.v1.UploadBookResponse.book:type_name -> library.v1.Book
 	0,  // 3: library.v1.ListShelfResponse.books:type_name -> library.v1.Book
 	0,  // 4: library.v1.GetBookResponse.book:type_name -> library.v1.Book
@@ -5132,41 +5230,41 @@ var file_library_v1_library_proto_depIdxs = []int32{
 	0,  // 6: library.v1.SetBookCoverResponse.book:type_name -> library.v1.Book
 	0,  // 7: library.v1.RemoveBookCoverResponse.book:type_name -> library.v1.Book
 	0,  // 8: library.v1.SetBookFavoriteResponse.book:type_name -> library.v1.Book
-	83, // 9: library.v1.CreateFileUrlResponse.expires_at:type_name -> google.protobuf.Timestamp
+	85, // 9: library.v1.CreateFileUrlResponse.expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 10: library.v1.SaveToMyLibraryResponse.book:type_name -> library.v1.Book
-	84, // 11: library.v1.Position.locator:type_name -> google.protobuf.Struct
-	83, // 12: library.v1.Position.read_at:type_name -> google.protobuf.Timestamp
+	86, // 11: library.v1.Position.locator:type_name -> google.protobuf.Struct
+	85, // 12: library.v1.Position.read_at:type_name -> google.protobuf.Timestamp
 	25, // 13: library.v1.GetPositionResponse.position:type_name -> library.v1.Position
 	25, // 14: library.v1.PutPositionRequest.position:type_name -> library.v1.Position
 	25, // 15: library.v1.PutPositionResponse.position:type_name -> library.v1.Position
 	25, // 16: library.v1.ListPositionsResponse.positions:type_name -> library.v1.Position
-	84, // 17: library.v1.Annotation.locator:type_name -> google.protobuf.Struct
+	86, // 17: library.v1.Annotation.locator:type_name -> google.protobuf.Struct
 	32, // 18: library.v1.Annotation.quote:type_name -> library.v1.Quote
-	83, // 19: library.v1.Annotation.updated_at:type_name -> google.protobuf.Timestamp
+	85, // 19: library.v1.Annotation.updated_at:type_name -> google.protobuf.Timestamp
 	33, // 20: library.v1.ListAnnotationsResponse.annotations:type_name -> library.v1.Annotation
 	33, // 21: library.v1.UpsertAnnotationsRequest.annotations:type_name -> library.v1.Annotation
 	33, // 22: library.v1.UpsertAnnotationsResponse.annotations:type_name -> library.v1.Annotation
-	83, // 23: library.v1.ReadingSession.started_at:type_name -> google.protobuf.Timestamp
+	85, // 23: library.v1.ReadingSession.started_at:type_name -> google.protobuf.Timestamp
 	38, // 24: library.v1.RecordSessionsRequest.sessions:type_name -> library.v1.ReadingSession
 	42, // 25: library.v1.GetStatsResponse.days:type_name -> library.v1.DayStat
 	43, // 26: library.v1.ListBookStatsResponse.books:type_name -> library.v1.BookStat
-	83, // 27: library.v1.Share.created_at:type_name -> google.protobuf.Timestamp
-	83, // 28: library.v1.Share.responded_at:type_name -> google.protobuf.Timestamp
-	51, // 29: library.v1.ShareBookResponse.share:type_name -> library.v1.Share
-	51, // 30: library.v1.ListSharesResponse.shares:type_name -> library.v1.Share
+	85, // 27: library.v1.Share.created_at:type_name -> google.protobuf.Timestamp
+	85, // 28: library.v1.Share.responded_at:type_name -> google.protobuf.Timestamp
+	53, // 29: library.v1.ShareBookResponse.share:type_name -> library.v1.Share
+	53, // 30: library.v1.ListSharesResponse.shares:type_name -> library.v1.Share
 	0,  // 31: library.v1.RespondShareResponse.book:type_name -> library.v1.Book
-	83, // 32: library.v1.Invite.expires_at:type_name -> google.protobuf.Timestamp
-	83, // 33: library.v1.Invite.revoked_at:type_name -> google.protobuf.Timestamp
-	83, // 34: library.v1.Invite.created_at:type_name -> google.protobuf.Timestamp
-	60, // 35: library.v1.CreateInviteResponse.invite:type_name -> library.v1.Invite
-	60, // 36: library.v1.ListInvitesResponse.invites:type_name -> library.v1.Invite
+	85, // 32: library.v1.Invite.expires_at:type_name -> google.protobuf.Timestamp
+	85, // 33: library.v1.Invite.revoked_at:type_name -> google.protobuf.Timestamp
+	85, // 34: library.v1.Invite.created_at:type_name -> google.protobuf.Timestamp
+	62, // 35: library.v1.CreateInviteResponse.invite:type_name -> library.v1.Invite
+	62, // 36: library.v1.ListInvitesResponse.invites:type_name -> library.v1.Invite
 	0,  // 37: library.v1.RedeemInviteResponse.book:type_name -> library.v1.Book
-	71, // 38: library.v1.GetSettingsResponse.settings:type_name -> library.v1.Settings
-	71, // 39: library.v1.UpdateSettingsRequest.settings:type_name -> library.v1.Settings
-	71, // 40: library.v1.UpdateSettingsResponse.settings:type_name -> library.v1.Settings
-	76, // 41: library.v1.GetUserQuotaResponse.quota:type_name -> library.v1.UserQuota
-	76, // 42: library.v1.SetUserQuotaResponse.quota:type_name -> library.v1.UserQuota
-	76, // 43: library.v1.RecalculateUsageResponse.quota:type_name -> library.v1.UserQuota
+	73, // 38: library.v1.GetSettingsResponse.settings:type_name -> library.v1.Settings
+	73, // 39: library.v1.UpdateSettingsRequest.settings:type_name -> library.v1.Settings
+	73, // 40: library.v1.UpdateSettingsResponse.settings:type_name -> library.v1.Settings
+	78, // 41: library.v1.GetUserQuotaResponse.quota:type_name -> library.v1.UserQuota
+	78, // 42: library.v1.SetUserQuotaResponse.quota:type_name -> library.v1.UserQuota
+	78, // 43: library.v1.RecalculateUsageResponse.quota:type_name -> library.v1.UserQuota
 	1,  // 44: library.v1.LibraryService.UploadBook:input_type -> library.v1.UploadBookRequest
 	3,  // 45: library.v1.LibraryService.ListShelf:input_type -> library.v1.ListShelfRequest
 	5,  // 46: library.v1.LibraryService.GetBook:input_type -> library.v1.GetBookRequest
@@ -5187,60 +5285,62 @@ var file_library_v1_library_proto_depIdxs = []int32{
 	39, // 61: library.v1.LibraryService.RecordSessions:input_type -> library.v1.RecordSessionsRequest
 	41, // 62: library.v1.LibraryService.GetStats:input_type -> library.v1.GetStatsRequest
 	45, // 63: library.v1.LibraryService.ListBookStats:input_type -> library.v1.ListBookStatsRequest
-	49, // 64: library.v1.LibraryService.GetMyStorage:input_type -> library.v1.GetMyStorageRequest
-	52, // 65: library.v1.LibraryService.ShareBook:input_type -> library.v1.ShareBookRequest
-	54, // 66: library.v1.LibraryService.ListShares:input_type -> library.v1.ListSharesRequest
-	56, // 67: library.v1.LibraryService.RespondShare:input_type -> library.v1.RespondShareRequest
-	58, // 68: library.v1.LibraryService.RevokeShare:input_type -> library.v1.RevokeShareRequest
-	61, // 69: library.v1.LibraryService.CreateInvite:input_type -> library.v1.CreateInviteRequest
-	63, // 70: library.v1.LibraryService.ListInvites:input_type -> library.v1.ListInvitesRequest
-	65, // 71: library.v1.LibraryService.RevokeInvite:input_type -> library.v1.RevokeInviteRequest
-	67, // 72: library.v1.LibraryService.PreviewInvite:input_type -> library.v1.PreviewInviteRequest
-	69, // 73: library.v1.LibraryService.RedeemInvite:input_type -> library.v1.RedeemInviteRequest
-	72, // 74: library.v1.LibraryService.GetSettings:input_type -> library.v1.GetSettingsRequest
-	74, // 75: library.v1.LibraryService.UpdateSettings:input_type -> library.v1.UpdateSettingsRequest
-	77, // 76: library.v1.LibraryService.GetUserQuota:input_type -> library.v1.GetUserQuotaRequest
-	79, // 77: library.v1.LibraryService.SetUserQuota:input_type -> library.v1.SetUserQuotaRequest
-	81, // 78: library.v1.LibraryService.RecalculateUsage:input_type -> library.v1.RecalculateUsageRequest
-	47, // 79: library.v1.LibraryService.CleanSystemFund:input_type -> library.v1.CleanSystemFundRequest
-	2,  // 80: library.v1.LibraryService.UploadBook:output_type -> library.v1.UploadBookResponse
-	4,  // 81: library.v1.LibraryService.ListShelf:output_type -> library.v1.ListShelfResponse
-	6,  // 82: library.v1.LibraryService.GetBook:output_type -> library.v1.GetBookResponse
-	8,  // 83: library.v1.LibraryService.UpdateBook:output_type -> library.v1.UpdateBookResponse
-	10, // 84: library.v1.LibraryService.SetBookCover:output_type -> library.v1.SetBookCoverResponse
-	12, // 85: library.v1.LibraryService.RemoveBookCover:output_type -> library.v1.RemoveBookCoverResponse
-	14, // 86: library.v1.LibraryService.SetBookFavorite:output_type -> library.v1.SetBookFavoriteResponse
-	16, // 87: library.v1.LibraryService.DeleteBook:output_type -> library.v1.DeleteBookResponse
-	18, // 88: library.v1.LibraryService.CreateFileUrl:output_type -> library.v1.CreateFileUrlResponse
-	20, // 89: library.v1.LibraryService.ShareToWorkspace:output_type -> library.v1.ShareToWorkspaceResponse
-	22, // 90: library.v1.LibraryService.UnshareFromWorkspace:output_type -> library.v1.UnshareFromWorkspaceResponse
-	24, // 91: library.v1.LibraryService.SaveToMyLibrary:output_type -> library.v1.SaveToMyLibraryResponse
-	27, // 92: library.v1.LibraryService.GetPosition:output_type -> library.v1.GetPositionResponse
-	29, // 93: library.v1.LibraryService.PutPosition:output_type -> library.v1.PutPositionResponse
-	31, // 94: library.v1.LibraryService.ListPositions:output_type -> library.v1.ListPositionsResponse
-	35, // 95: library.v1.LibraryService.ListAnnotations:output_type -> library.v1.ListAnnotationsResponse
-	37, // 96: library.v1.LibraryService.UpsertAnnotations:output_type -> library.v1.UpsertAnnotationsResponse
-	40, // 97: library.v1.LibraryService.RecordSessions:output_type -> library.v1.RecordSessionsResponse
-	44, // 98: library.v1.LibraryService.GetStats:output_type -> library.v1.GetStatsResponse
-	46, // 99: library.v1.LibraryService.ListBookStats:output_type -> library.v1.ListBookStatsResponse
-	50, // 100: library.v1.LibraryService.GetMyStorage:output_type -> library.v1.GetMyStorageResponse
-	53, // 101: library.v1.LibraryService.ShareBook:output_type -> library.v1.ShareBookResponse
-	55, // 102: library.v1.LibraryService.ListShares:output_type -> library.v1.ListSharesResponse
-	57, // 103: library.v1.LibraryService.RespondShare:output_type -> library.v1.RespondShareResponse
-	59, // 104: library.v1.LibraryService.RevokeShare:output_type -> library.v1.RevokeShareResponse
-	62, // 105: library.v1.LibraryService.CreateInvite:output_type -> library.v1.CreateInviteResponse
-	64, // 106: library.v1.LibraryService.ListInvites:output_type -> library.v1.ListInvitesResponse
-	66, // 107: library.v1.LibraryService.RevokeInvite:output_type -> library.v1.RevokeInviteResponse
-	68, // 108: library.v1.LibraryService.PreviewInvite:output_type -> library.v1.PreviewInviteResponse
-	70, // 109: library.v1.LibraryService.RedeemInvite:output_type -> library.v1.RedeemInviteResponse
-	73, // 110: library.v1.LibraryService.GetSettings:output_type -> library.v1.GetSettingsResponse
-	75, // 111: library.v1.LibraryService.UpdateSettings:output_type -> library.v1.UpdateSettingsResponse
-	78, // 112: library.v1.LibraryService.GetUserQuota:output_type -> library.v1.GetUserQuotaResponse
-	80, // 113: library.v1.LibraryService.SetUserQuota:output_type -> library.v1.SetUserQuotaResponse
-	82, // 114: library.v1.LibraryService.RecalculateUsage:output_type -> library.v1.RecalculateUsageResponse
-	48, // 115: library.v1.LibraryService.CleanSystemFund:output_type -> library.v1.CleanSystemFundResponse
-	80, // [80:116] is the sub-list for method output_type
-	44, // [44:80] is the sub-list for method input_type
+	47, // 64: library.v1.LibraryService.ResetBookStats:input_type -> library.v1.ResetBookStatsRequest
+	51, // 65: library.v1.LibraryService.GetMyStorage:input_type -> library.v1.GetMyStorageRequest
+	54, // 66: library.v1.LibraryService.ShareBook:input_type -> library.v1.ShareBookRequest
+	56, // 67: library.v1.LibraryService.ListShares:input_type -> library.v1.ListSharesRequest
+	58, // 68: library.v1.LibraryService.RespondShare:input_type -> library.v1.RespondShareRequest
+	60, // 69: library.v1.LibraryService.RevokeShare:input_type -> library.v1.RevokeShareRequest
+	63, // 70: library.v1.LibraryService.CreateInvite:input_type -> library.v1.CreateInviteRequest
+	65, // 71: library.v1.LibraryService.ListInvites:input_type -> library.v1.ListInvitesRequest
+	67, // 72: library.v1.LibraryService.RevokeInvite:input_type -> library.v1.RevokeInviteRequest
+	69, // 73: library.v1.LibraryService.PreviewInvite:input_type -> library.v1.PreviewInviteRequest
+	71, // 74: library.v1.LibraryService.RedeemInvite:input_type -> library.v1.RedeemInviteRequest
+	74, // 75: library.v1.LibraryService.GetSettings:input_type -> library.v1.GetSettingsRequest
+	76, // 76: library.v1.LibraryService.UpdateSettings:input_type -> library.v1.UpdateSettingsRequest
+	79, // 77: library.v1.LibraryService.GetUserQuota:input_type -> library.v1.GetUserQuotaRequest
+	81, // 78: library.v1.LibraryService.SetUserQuota:input_type -> library.v1.SetUserQuotaRequest
+	83, // 79: library.v1.LibraryService.RecalculateUsage:input_type -> library.v1.RecalculateUsageRequest
+	49, // 80: library.v1.LibraryService.CleanSystemFund:input_type -> library.v1.CleanSystemFundRequest
+	2,  // 81: library.v1.LibraryService.UploadBook:output_type -> library.v1.UploadBookResponse
+	4,  // 82: library.v1.LibraryService.ListShelf:output_type -> library.v1.ListShelfResponse
+	6,  // 83: library.v1.LibraryService.GetBook:output_type -> library.v1.GetBookResponse
+	8,  // 84: library.v1.LibraryService.UpdateBook:output_type -> library.v1.UpdateBookResponse
+	10, // 85: library.v1.LibraryService.SetBookCover:output_type -> library.v1.SetBookCoverResponse
+	12, // 86: library.v1.LibraryService.RemoveBookCover:output_type -> library.v1.RemoveBookCoverResponse
+	14, // 87: library.v1.LibraryService.SetBookFavorite:output_type -> library.v1.SetBookFavoriteResponse
+	16, // 88: library.v1.LibraryService.DeleteBook:output_type -> library.v1.DeleteBookResponse
+	18, // 89: library.v1.LibraryService.CreateFileUrl:output_type -> library.v1.CreateFileUrlResponse
+	20, // 90: library.v1.LibraryService.ShareToWorkspace:output_type -> library.v1.ShareToWorkspaceResponse
+	22, // 91: library.v1.LibraryService.UnshareFromWorkspace:output_type -> library.v1.UnshareFromWorkspaceResponse
+	24, // 92: library.v1.LibraryService.SaveToMyLibrary:output_type -> library.v1.SaveToMyLibraryResponse
+	27, // 93: library.v1.LibraryService.GetPosition:output_type -> library.v1.GetPositionResponse
+	29, // 94: library.v1.LibraryService.PutPosition:output_type -> library.v1.PutPositionResponse
+	31, // 95: library.v1.LibraryService.ListPositions:output_type -> library.v1.ListPositionsResponse
+	35, // 96: library.v1.LibraryService.ListAnnotations:output_type -> library.v1.ListAnnotationsResponse
+	37, // 97: library.v1.LibraryService.UpsertAnnotations:output_type -> library.v1.UpsertAnnotationsResponse
+	40, // 98: library.v1.LibraryService.RecordSessions:output_type -> library.v1.RecordSessionsResponse
+	44, // 99: library.v1.LibraryService.GetStats:output_type -> library.v1.GetStatsResponse
+	46, // 100: library.v1.LibraryService.ListBookStats:output_type -> library.v1.ListBookStatsResponse
+	48, // 101: library.v1.LibraryService.ResetBookStats:output_type -> library.v1.ResetBookStatsResponse
+	52, // 102: library.v1.LibraryService.GetMyStorage:output_type -> library.v1.GetMyStorageResponse
+	55, // 103: library.v1.LibraryService.ShareBook:output_type -> library.v1.ShareBookResponse
+	57, // 104: library.v1.LibraryService.ListShares:output_type -> library.v1.ListSharesResponse
+	59, // 105: library.v1.LibraryService.RespondShare:output_type -> library.v1.RespondShareResponse
+	61, // 106: library.v1.LibraryService.RevokeShare:output_type -> library.v1.RevokeShareResponse
+	64, // 107: library.v1.LibraryService.CreateInvite:output_type -> library.v1.CreateInviteResponse
+	66, // 108: library.v1.LibraryService.ListInvites:output_type -> library.v1.ListInvitesResponse
+	68, // 109: library.v1.LibraryService.RevokeInvite:output_type -> library.v1.RevokeInviteResponse
+	70, // 110: library.v1.LibraryService.PreviewInvite:output_type -> library.v1.PreviewInviteResponse
+	72, // 111: library.v1.LibraryService.RedeemInvite:output_type -> library.v1.RedeemInviteResponse
+	75, // 112: library.v1.LibraryService.GetSettings:output_type -> library.v1.GetSettingsResponse
+	77, // 113: library.v1.LibraryService.UpdateSettings:output_type -> library.v1.UpdateSettingsResponse
+	80, // 114: library.v1.LibraryService.GetUserQuota:output_type -> library.v1.GetUserQuotaResponse
+	82, // 115: library.v1.LibraryService.SetUserQuota:output_type -> library.v1.SetUserQuotaResponse
+	84, // 116: library.v1.LibraryService.RecalculateUsage:output_type -> library.v1.RecalculateUsageResponse
+	50, // 117: library.v1.LibraryService.CleanSystemFund:output_type -> library.v1.CleanSystemFundResponse
+	81, // [81:118] is the sub-list for method output_type
+	44, // [44:81] is the sub-list for method input_type
 	44, // [44:44] is the sub-list for extension type_name
 	44, // [44:44] is the sub-list for extension extendee
 	0,  // [0:44] is the sub-list for field type_name
@@ -5257,7 +5357,7 @@ func file_library_v1_library_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_library_v1_library_proto_rawDesc), len(file_library_v1_library_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   83,
+			NumMessages:   85,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

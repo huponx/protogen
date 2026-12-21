@@ -489,6 +489,20 @@ pub struct ListBookStatsResponse {
     pub next_page_token: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ResetBookStatsRequest {
+    /// The sha256 of the content (BookStat.content_id).
+    #[prost(string, tag="1")]
+    pub content_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct ResetBookStatsResponse {
+    /// The reading sessions deleted.
+    #[prost(int32, tag="1")]
+    pub deleted_sessions: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct CleanSystemFundRequest {
 }

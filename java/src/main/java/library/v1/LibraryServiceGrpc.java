@@ -648,6 +648,37 @@ public final class LibraryServiceGrpc {
     return getListBookStatsMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<library.v1.Library.ResetBookStatsRequest,
+      library.v1.Library.ResetBookStatsResponse> getResetBookStatsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ResetBookStats",
+      requestType = library.v1.Library.ResetBookStatsRequest.class,
+      responseType = library.v1.Library.ResetBookStatsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<library.v1.Library.ResetBookStatsRequest,
+      library.v1.Library.ResetBookStatsResponse> getResetBookStatsMethod() {
+    io.grpc.MethodDescriptor<library.v1.Library.ResetBookStatsRequest, library.v1.Library.ResetBookStatsResponse> getResetBookStatsMethod;
+    if ((getResetBookStatsMethod = LibraryServiceGrpc.getResetBookStatsMethod) == null) {
+      synchronized (LibraryServiceGrpc.class) {
+        if ((getResetBookStatsMethod = LibraryServiceGrpc.getResetBookStatsMethod) == null) {
+          LibraryServiceGrpc.getResetBookStatsMethod = getResetBookStatsMethod =
+              io.grpc.MethodDescriptor.<library.v1.Library.ResetBookStatsRequest, library.v1.Library.ResetBookStatsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ResetBookStats"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  library.v1.Library.ResetBookStatsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  library.v1.Library.ResetBookStatsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new LibraryServiceMethodDescriptorSupplier("ResetBookStats"))
+              .build();
+        }
+      }
+    }
+    return getResetBookStatsMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<library.v1.Library.GetMyStorageRequest,
       library.v1.Library.GetMyStorageResponse> getGetMyStorageMethod;
 
@@ -1427,6 +1458,18 @@ public final class LibraryServiceGrpc {
 
     /**
      * <pre>
+     * ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+     * book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+     * Permission: library:book:write.
+     * </pre>
+     */
+    default void resetBookStats(library.v1.Library.ResetBookStatsRequest request,
+        io.grpc.stub.StreamObserver<library.v1.Library.ResetBookStatsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getResetBookStatsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetMyStorage returns what the caller's uploads take and the limit in effect. Permission: library:book:read.
      * </pre>
      */
@@ -1885,6 +1928,19 @@ public final class LibraryServiceGrpc {
 
     /**
      * <pre>
+     * ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+     * book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+     * Permission: library:book:write.
+     * </pre>
+     */
+    public void resetBookStats(library.v1.Library.ResetBookStatsRequest request,
+        io.grpc.stub.StreamObserver<library.v1.Library.ResetBookStatsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getResetBookStatsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetMyStorage returns what the caller's uploads take and the limit in effect. Permission: library:book:read.
      * </pre>
      */
@@ -2285,6 +2341,18 @@ public final class LibraryServiceGrpc {
     public library.v1.Library.ListBookStatsResponse listBookStats(library.v1.Library.ListBookStatsRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getListBookStatsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+     * book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+     * Permission: library:book:write.
+     * </pre>
+     */
+    public library.v1.Library.ResetBookStatsResponse resetBookStats(library.v1.Library.ResetBookStatsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getResetBookStatsMethod(), getCallOptions(), request);
     }
 
     /**
@@ -2695,6 +2763,19 @@ public final class LibraryServiceGrpc {
 
     /**
      * <pre>
+     * ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+     * book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+     * Permission: library:book:write.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<library.v1.Library.ResetBookStatsResponse> resetBookStats(
+        library.v1.Library.ResetBookStatsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getResetBookStatsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * GetMyStorage returns what the caller's uploads take and the limit in effect. Permission: library:book:read.
      * </pre>
      */
@@ -2892,24 +2973,25 @@ public final class LibraryServiceGrpc {
   private static final int METHODID_RECORD_SESSIONS = 15;
   private static final int METHODID_GET_STATS = 16;
   private static final int METHODID_LIST_BOOK_STATS = 17;
-  private static final int METHODID_GET_MY_STORAGE = 18;
-  private static final int METHODID_SHARE_BOOK = 19;
-  private static final int METHODID_LIST_SHARES = 20;
-  private static final int METHODID_RESPOND_SHARE = 21;
-  private static final int METHODID_REVOKE_SHARE = 22;
-  private static final int METHODID_CREATE_INVITE = 23;
-  private static final int METHODID_LIST_INVITES = 24;
-  private static final int METHODID_REVOKE_INVITE = 25;
-  private static final int METHODID_PREVIEW_INVITE = 26;
-  private static final int METHODID_REDEEM_INVITE = 27;
-  private static final int METHODID_GET_SETTINGS = 28;
-  private static final int METHODID_UPDATE_SETTINGS = 29;
-  private static final int METHODID_GET_USER_QUOTA = 30;
-  private static final int METHODID_SET_USER_QUOTA = 31;
-  private static final int METHODID_RECALCULATE_USAGE = 32;
-  private static final int METHODID_CLEAN_SYSTEM_FUND = 33;
-  private static final int METHODID_UPLOAD_BOOK = 34;
-  private static final int METHODID_SET_BOOK_COVER = 35;
+  private static final int METHODID_RESET_BOOK_STATS = 18;
+  private static final int METHODID_GET_MY_STORAGE = 19;
+  private static final int METHODID_SHARE_BOOK = 20;
+  private static final int METHODID_LIST_SHARES = 21;
+  private static final int METHODID_RESPOND_SHARE = 22;
+  private static final int METHODID_REVOKE_SHARE = 23;
+  private static final int METHODID_CREATE_INVITE = 24;
+  private static final int METHODID_LIST_INVITES = 25;
+  private static final int METHODID_REVOKE_INVITE = 26;
+  private static final int METHODID_PREVIEW_INVITE = 27;
+  private static final int METHODID_REDEEM_INVITE = 28;
+  private static final int METHODID_GET_SETTINGS = 29;
+  private static final int METHODID_UPDATE_SETTINGS = 30;
+  private static final int METHODID_GET_USER_QUOTA = 31;
+  private static final int METHODID_SET_USER_QUOTA = 32;
+  private static final int METHODID_RECALCULATE_USAGE = 33;
+  private static final int METHODID_CLEAN_SYSTEM_FUND = 34;
+  private static final int METHODID_UPLOAD_BOOK = 35;
+  private static final int METHODID_SET_BOOK_COVER = 36;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -2999,6 +3081,10 @@ public final class LibraryServiceGrpc {
         case METHODID_LIST_BOOK_STATS:
           serviceImpl.listBookStats((library.v1.Library.ListBookStatsRequest) request,
               (io.grpc.stub.StreamObserver<library.v1.Library.ListBookStatsResponse>) responseObserver);
+          break;
+        case METHODID_RESET_BOOK_STATS:
+          serviceImpl.resetBookStats((library.v1.Library.ResetBookStatsRequest) request,
+              (io.grpc.stub.StreamObserver<library.v1.Library.ResetBookStatsResponse>) responseObserver);
           break;
         case METHODID_GET_MY_STORAGE:
           serviceImpl.getMyStorage((library.v1.Library.GetMyStorageRequest) request,
@@ -3229,6 +3315,13 @@ public final class LibraryServiceGrpc {
               library.v1.Library.ListBookStatsResponse>(
                 service, METHODID_LIST_BOOK_STATS)))
         .addMethod(
+          getResetBookStatsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              library.v1.Library.ResetBookStatsRequest,
+              library.v1.Library.ResetBookStatsResponse>(
+                service, METHODID_RESET_BOOK_STATS)))
+        .addMethod(
           getGetMyStorageMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -3408,6 +3501,7 @@ public final class LibraryServiceGrpc {
               .addMethod(getRecordSessionsMethod())
               .addMethod(getGetStatsMethod())
               .addMethod(getListBookStatsMethod())
+              .addMethod(getResetBookStatsMethod())
               .addMethod(getGetMyStorageMethod())
               .addMethod(getShareBookMethod())
               .addMethod(getListSharesMethod())

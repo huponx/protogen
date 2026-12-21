@@ -207,6 +207,16 @@ object LibraryServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
       .build()
   
+  val METHOD_RESET_BOOK_STATS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.ResetBookStatsRequest, com.huponx.protogen.library.v1.ResetBookStatsResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("library.v1.LibraryService", "ResetBookStats"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.ResetBookStatsRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.ResetBookStatsResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
+      .build()
+  
   val METHOD_GET_MY_STORAGE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.GetMyStorageRequest, com.huponx.protogen.library.v1.GetMyStorageResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
@@ -214,7 +224,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.GetMyStorageRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.GetMyStorageResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(21)))
       .build()
   
   val METHOD_SHARE_BOOK: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.ShareBookRequest, com.huponx.protogen.library.v1.ShareBookResponse] =
@@ -224,7 +234,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.ShareBookRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.ShareBookResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(21)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(22)))
       .build()
   
   val METHOD_LIST_SHARES: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.ListSharesRequest, com.huponx.protogen.library.v1.ListSharesResponse] =
@@ -234,7 +244,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.ListSharesRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.ListSharesResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(22)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(23)))
       .build()
   
   val METHOD_RESPOND_SHARE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.RespondShareRequest, com.huponx.protogen.library.v1.RespondShareResponse] =
@@ -244,7 +254,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RespondShareRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RespondShareResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(23)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(24)))
       .build()
   
   val METHOD_REVOKE_SHARE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.RevokeShareRequest, com.huponx.protogen.library.v1.RevokeShareResponse] =
@@ -254,7 +264,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RevokeShareRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RevokeShareResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(24)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(25)))
       .build()
   
   val METHOD_CREATE_INVITE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.CreateInviteRequest, com.huponx.protogen.library.v1.CreateInviteResponse] =
@@ -264,7 +274,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.CreateInviteRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.CreateInviteResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(25)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(26)))
       .build()
   
   val METHOD_LIST_INVITES: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.ListInvitesRequest, com.huponx.protogen.library.v1.ListInvitesResponse] =
@@ -274,7 +284,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.ListInvitesRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.ListInvitesResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(26)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(27)))
       .build()
   
   val METHOD_REVOKE_INVITE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.RevokeInviteRequest, com.huponx.protogen.library.v1.RevokeInviteResponse] =
@@ -284,7 +294,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RevokeInviteRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RevokeInviteResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(27)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(28)))
       .build()
   
   val METHOD_PREVIEW_INVITE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.PreviewInviteRequest, com.huponx.protogen.library.v1.PreviewInviteResponse] =
@@ -294,7 +304,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.PreviewInviteRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.PreviewInviteResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(28)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(29)))
       .build()
   
   val METHOD_REDEEM_INVITE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.RedeemInviteRequest, com.huponx.protogen.library.v1.RedeemInviteResponse] =
@@ -304,7 +314,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RedeemInviteRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RedeemInviteResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(29)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(30)))
       .build()
   
   val METHOD_GET_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.GetSettingsRequest, com.huponx.protogen.library.v1.GetSettingsResponse] =
@@ -314,7 +324,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.GetSettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.GetSettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(30)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(31)))
       .build()
   
   val METHOD_UPDATE_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.UpdateSettingsRequest, com.huponx.protogen.library.v1.UpdateSettingsResponse] =
@@ -324,7 +334,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.UpdateSettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.UpdateSettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(31)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(32)))
       .build()
   
   val METHOD_GET_USER_QUOTA: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.GetUserQuotaRequest, com.huponx.protogen.library.v1.GetUserQuotaResponse] =
@@ -334,7 +344,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.GetUserQuotaRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.GetUserQuotaResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(32)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(33)))
       .build()
   
   val METHOD_SET_USER_QUOTA: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.SetUserQuotaRequest, com.huponx.protogen.library.v1.SetUserQuotaResponse] =
@@ -344,7 +354,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.SetUserQuotaRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.SetUserQuotaResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(33)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(34)))
       .build()
   
   val METHOD_RECALCULATE_USAGE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.RecalculateUsageRequest, com.huponx.protogen.library.v1.RecalculateUsageResponse] =
@@ -354,7 +364,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RecalculateUsageRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.RecalculateUsageResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(34)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(35)))
       .build()
   
   val METHOD_CLEAN_SYSTEM_FUND: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.library.v1.CleanSystemFundRequest, com.huponx.protogen.library.v1.CleanSystemFundResponse] =
@@ -364,7 +374,7 @@ object LibraryServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.CleanSystemFundRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.library.v1.CleanSystemFundResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(35)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.library.v1.LibraryProto.javaDescriptor.getServices().get(0).getMethods().get(36)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
@@ -390,6 +400,7 @@ object LibraryServiceGrpc {
       .addMethod(METHOD_RECORD_SESSIONS)
       .addMethod(METHOD_GET_STATS)
       .addMethod(METHOD_LIST_BOOK_STATS)
+      .addMethod(METHOD_RESET_BOOK_STATS)
       .addMethod(METHOD_GET_MY_STORAGE)
       .addMethod(METHOD_SHARE_BOOK)
       .addMethod(METHOD_LIST_SHARES)
@@ -503,6 +514,11 @@ object LibraryServiceGrpc {
       * content_ids, just those books. Permission: library:book:read.
       */
     def listBookStats(request: com.huponx.protogen.library.v1.ListBookStatsRequest): scala.concurrent.Future[com.huponx.protogen.library.v1.ListBookStatsResponse]
+    /** ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+      * book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+      * Permission: library:book:write.
+      */
+    def resetBookStats(request: com.huponx.protogen.library.v1.ResetBookStatsRequest): scala.concurrent.Future[com.huponx.protogen.library.v1.ResetBookStatsResponse]
     /** GetMyStorage returns what the caller's uploads take and the limit in effect. Permission: library:book:read.
       */
     def getMyStorage(request: com.huponx.protogen.library.v1.GetMyStorageRequest): scala.concurrent.Future[com.huponx.protogen.library.v1.GetMyStorageResponse]
@@ -679,6 +695,12 @@ object LibraryServiceGrpc {
         METHOD_LIST_BOOK_STATS,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.library.v1.ListBookStatsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.library.v1.ListBookStatsResponse]) => {
           serviceImpl.listBookStats(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_RESET_BOOK_STATS,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.library.v1.ResetBookStatsRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.library.v1.ResetBookStatsResponse]) => {
+          serviceImpl.resetBookStats(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
             executionContext)
         }))
       .addMethod(
@@ -863,6 +885,11 @@ object LibraryServiceGrpc {
       * content_ids, just those books. Permission: library:book:read.
       */
     def listBookStats(request: com.huponx.protogen.library.v1.ListBookStatsRequest): com.huponx.protogen.library.v1.ListBookStatsResponse
+    /** ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+      * book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+      * Permission: library:book:write.
+      */
+    def resetBookStats(request: com.huponx.protogen.library.v1.ResetBookStatsRequest): com.huponx.protogen.library.v1.ResetBookStatsResponse
     /** GetMyStorage returns what the caller's uploads take and the limit in effect. Permission: library:book:read.
       */
     def getMyStorage(request: com.huponx.protogen.library.v1.GetMyStorageRequest): com.huponx.protogen.library.v1.GetMyStorageResponse
@@ -1038,6 +1065,14 @@ object LibraryServiceGrpc {
       */
     override def listBookStats(request: com.huponx.protogen.library.v1.ListBookStatsRequest): com.huponx.protogen.library.v1.ListBookStatsResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_LIST_BOOK_STATS, options, request)
+    }
+    
+    /** ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+      * book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+      * Permission: library:book:write.
+      */
+    override def resetBookStats(request: com.huponx.protogen.library.v1.ResetBookStatsRequest): com.huponx.protogen.library.v1.ResetBookStatsResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_RESET_BOOK_STATS, options, request)
     }
     
     /** GetMyStorage returns what the caller's uploads take and the limit in effect. Permission: library:book:read.
@@ -1282,6 +1317,14 @@ object LibraryServiceGrpc {
       */
     override def listBookStats(request: com.huponx.protogen.library.v1.ListBookStatsRequest): scala.concurrent.Future[com.huponx.protogen.library.v1.ListBookStatsResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_LIST_BOOK_STATS, options, request)
+    }
+    
+    /** ResetBookStats deletes the reading time the caller recorded for one book (by content id). When the caller no longer holds the
+      * book, the reading position goes too (nothing is left to resume). A book still in the library keeps its position.
+      * Permission: library:book:write.
+      */
+    override def resetBookStats(request: com.huponx.protogen.library.v1.ResetBookStatsRequest): scala.concurrent.Future[com.huponx.protogen.library.v1.ResetBookStatsResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_RESET_BOOK_STATS, options, request)
     }
     
     /** GetMyStorage returns what the caller's uploads take and the limit in effect. Permission: library:book:read.
