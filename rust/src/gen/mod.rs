@@ -1,4 +1,11 @@
 // @generated
+pub mod agenda {
+    // @@protoc_insertion_point(attribute:agenda.v1)
+    pub mod v1 {
+        include!("agenda.v1.rs");
+        // @@protoc_insertion_point(agenda.v1)
+    }
+}
 pub mod audit {
     // @@protoc_insertion_point(attribute:audit.v1)
     pub mod v1 {
