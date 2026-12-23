@@ -44,6 +44,9 @@ pub struct EventFile {
     pub latitude: f64,
     #[prost(double, tag="80")]
     pub longitude: f64,
+    /// The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
+    #[prost(bytes="vec", tag="90")]
+    pub peaks: ::prost::alloc::vec::Vec<u8>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -639,6 +642,8 @@ pub struct PublicFile {
     pub size_bytes: i64,
     #[prost(bool, tag="50")]
     pub has_thumbnail: bool,
+    #[prost(bytes="vec", tag="60")]
+    pub peaks: ::prost::alloc::vec::Vec<u8>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -697,7 +702,7 @@ pub struct VideoUpload {
     /// part to keep), "processing" or "failed".
     #[prost(string, tag="30")]
     pub status: ::prost::alloc::string::String,
-    /// With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+    /// With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
     #[prost(string, tag="40")]
     pub error: ::prost::alloc::string::String,
     /// A signed link of the preview, with "choosing" when one was asked for.
@@ -705,6 +710,9 @@ pub struct VideoUpload {
     pub preview_url: ::prost::alloc::string::String,
     #[prost(int64, tag="60")]
     pub source_duration_ms: i64,
+    /// "video" or "audio".
+    #[prost(string, tag="70")]
+    pub kind: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
@@ -717,8 +725,13 @@ pub struct GetUploadSettingsResponse {
     pub video_enabled: bool,
     #[prost(int64, tag="20")]
     pub max_video_duration_ms: i64,
+    /// The largest original, of a video or of audio.
     #[prost(int64, tag="30")]
     pub max_video_upload_bytes: i64,
+    #[prost(bool, tag="40")]
+    pub audio_enabled: bool,
+    #[prost(int64, tag="50")]
+    pub max_audio_duration_ms: i64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -734,6 +747,9 @@ pub struct CreateVideoUploadRequest {
     /// "keep" keeps where the video was taken, when its metadata says so.
     #[prost(string, tag="50")]
     pub location: ::prost::alloc::string::String,
+    /// "audio" for a recording; "" or "video" for a video.
+    #[prost(string, tag="60")]
+    pub kind: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

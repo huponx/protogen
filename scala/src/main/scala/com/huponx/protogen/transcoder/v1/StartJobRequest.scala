@@ -11,6 +11,9 @@ package com.huponx.protogen.transcoder.v1
   *   Signed PUT links, written with Content-Type video/mp4 and image/jpeg.
   * @param maxVideoBytes
   *   The clip is made to fit in this many bytes.
+  * @param audioPutUrl
+  *   A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+  *   duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
   */
 @SerialVersionUID(0L)
 final case class StartJobRequest(
@@ -21,6 +24,8 @@ final case class StartJobRequest(
     videoPutUrl: _root_.scala.Predef.String = "",
     posterPutUrl: _root_.scala.Predef.String = "",
     maxVideoBytes: _root_.scala.Long = 0L,
+    audioPutUrl: _root_.scala.Predef.String = "",
+    maxAudioBytes: _root_.scala.Long = 0L,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[StartJobRequest] {
     @transient
@@ -74,6 +79,20 @@ final case class StartJobRequest(
         val __value = maxVideoBytes
         if (__value != 0L) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(70, __value)
+        }
+      };
+      
+      {
+        val __value = audioPutUrl
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(80, __value)
+        }
+      };
+      
+      {
+        val __value = maxAudioBytes
+        if (__value != 0L) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(90, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -131,6 +150,18 @@ final case class StartJobRequest(
           _output__.writeInt64(70, __v)
         }
       };
+      {
+        val __v = audioPutUrl
+        if (!__v.isEmpty) {
+          _output__.writeString(80, __v)
+        }
+      };
+      {
+        val __v = maxAudioBytes
+        if (__v != 0L) {
+          _output__.writeInt64(90, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): StartJobRequest = copy(id = __v)
@@ -140,6 +171,8 @@ final case class StartJobRequest(
     def withVideoPutUrl(__v: _root_.scala.Predef.String): StartJobRequest = copy(videoPutUrl = __v)
     def withPosterPutUrl(__v: _root_.scala.Predef.String): StartJobRequest = copy(posterPutUrl = __v)
     def withMaxVideoBytes(__v: _root_.scala.Long): StartJobRequest = copy(maxVideoBytes = __v)
+    def withAudioPutUrl(__v: _root_.scala.Predef.String): StartJobRequest = copy(audioPutUrl = __v)
+    def withMaxAudioBytes(__v: _root_.scala.Long): StartJobRequest = copy(maxAudioBytes = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -172,6 +205,14 @@ final case class StartJobRequest(
           val __t = maxVideoBytes
           if (__t != 0L) __t else null
         }
+        case 80 => {
+          val __t = audioPutUrl
+          if (__t != "") __t else null
+        }
+        case 90 => {
+          val __t = maxAudioBytes
+          if (__t != 0L) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -184,6 +225,8 @@ final case class StartJobRequest(
         case 50 => _root_.scalapb.descriptors.PString(videoPutUrl)
         case 60 => _root_.scalapb.descriptors.PString(posterPutUrl)
         case 70 => _root_.scalapb.descriptors.PLong(maxVideoBytes)
+        case 80 => _root_.scalapb.descriptors.PString(audioPutUrl)
+        case 90 => _root_.scalapb.descriptors.PLong(maxAudioBytes)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -201,6 +244,8 @@ object StartJobRequest extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     var __videoPutUrl: _root_.scala.Predef.String = ""
     var __posterPutUrl: _root_.scala.Predef.String = ""
     var __maxVideoBytes: _root_.scala.Long = 0L
+    var __audioPutUrl: _root_.scala.Predef.String = ""
+    var __maxAudioBytes: _root_.scala.Long = 0L
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -221,6 +266,10 @@ object StartJobRequest extends scalapb.GeneratedMessageCompanion[com.huponx.prot
           __posterPutUrl = _input__.readStringRequireUtf8()
         case 560 =>
           __maxVideoBytes = _input__.readInt64()
+        case 642 =>
+          __audioPutUrl = _input__.readStringRequireUtf8()
+        case 720 =>
+          __maxAudioBytes = _input__.readInt64()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -236,6 +285,8 @@ object StartJobRequest extends scalapb.GeneratedMessageCompanion[com.huponx.prot
         videoPutUrl = __videoPutUrl,
         posterPutUrl = __posterPutUrl,
         maxVideoBytes = __maxVideoBytes,
+        audioPutUrl = __audioPutUrl,
+        maxAudioBytes = __maxAudioBytes,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -249,7 +300,9 @@ object StartJobRequest extends scalapb.GeneratedMessageCompanion[com.huponx.prot
         resolution = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Int]).getOrElse(0),
         videoPutUrl = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         posterPutUrl = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        maxVideoBytes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        maxVideoBytes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        audioPutUrl = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        maxAudioBytes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -265,7 +318,9 @@ object StartJobRequest extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     resolution = 0,
     videoPutUrl = "",
     posterPutUrl = "",
-    maxVideoBytes = 0L
+    maxVideoBytes = 0L,
+    audioPutUrl = "",
+    maxAudioBytes = 0L
   )
   implicit class StartJobRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.transcoder.v1.StartJobRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.transcoder.v1.StartJobRequest](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -275,6 +330,8 @@ object StartJobRequest extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     def videoPutUrl: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.videoPutUrl)((c_, f_) => c_.copy(videoPutUrl = f_))
     def posterPutUrl: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.posterPutUrl)((c_, f_) => c_.copy(posterPutUrl = f_))
     def maxVideoBytes: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.maxVideoBytes)((c_, f_) => c_.copy(maxVideoBytes = f_))
+    def audioPutUrl: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.audioPutUrl)((c_, f_) => c_.copy(audioPutUrl = f_))
+    def maxAudioBytes: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.maxAudioBytes)((c_, f_) => c_.copy(maxAudioBytes = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val START_MS_FIELD_NUMBER = 20
@@ -283,6 +340,8 @@ object StartJobRequest extends scalapb.GeneratedMessageCompanion[com.huponx.prot
   final val VIDEO_PUT_URL_FIELD_NUMBER = 50
   final val POSTER_PUT_URL_FIELD_NUMBER = 60
   final val MAX_VIDEO_BYTES_FIELD_NUMBER = 70
+  final val AUDIO_PUT_URL_FIELD_NUMBER = 80
+  final val MAX_AUDIO_BYTES_FIELD_NUMBER = 90
   def of(
     id: _root_.scala.Predef.String,
     startMs: _root_.scala.Long,
@@ -290,7 +349,9 @@ object StartJobRequest extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     resolution: _root_.scala.Int,
     videoPutUrl: _root_.scala.Predef.String,
     posterPutUrl: _root_.scala.Predef.String,
-    maxVideoBytes: _root_.scala.Long
+    maxVideoBytes: _root_.scala.Long,
+    audioPutUrl: _root_.scala.Predef.String,
+    maxAudioBytes: _root_.scala.Long
   ): _root_.com.huponx.protogen.transcoder.v1.StartJobRequest = _root_.com.huponx.protogen.transcoder.v1.StartJobRequest(
     id,
     startMs,
@@ -298,7 +359,9 @@ object StartJobRequest extends scalapb.GeneratedMessageCompanion[com.huponx.prot
     resolution,
     videoPutUrl,
     posterPutUrl,
-    maxVideoBytes
+    maxVideoBytes,
+    audioPutUrl,
+    maxAudioBytes
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[transcoder.v1.StartJobRequest])
 }

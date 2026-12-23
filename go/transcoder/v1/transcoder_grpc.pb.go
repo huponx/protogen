@@ -30,13 +30,14 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+// TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+// AAC file (m4a). It is for other services
 // only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
 // holds no key of any bucket: the caller gives signed PUT links for the results.
 //
 // A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
-// node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
-// write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+// node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+// audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
 type TranscoderServiceClient interface {
 	// CreateJob is idempotent on the id the caller made; calling it again gives a fresh upload link.
 	CreateJob(ctx context.Context, in *CreateJobRequest, opts ...grpc.CallOption) (*CreateJobResponse, error)
@@ -111,13 +112,14 @@ func (c *transcoderServiceClient) CancelJob(ctx context.Context, in *CancelJobRe
 // All implementations must embed UnimplementedTranscoderServiceServer
 // for forward compatibility.
 //
-// TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+// TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+// AAC file (m4a). It is for other services
 // only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
 // holds no key of any bucket: the caller gives signed PUT links for the results.
 //
 // A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
-// node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
-// write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+// node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+// audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
 type TranscoderServiceServer interface {
 	// CreateJob is idempotent on the id the caller made; calling it again gives a fresh upload link.
 	CreateJob(context.Context, *CreateJobRequest) (*CreateJobResponse, error)

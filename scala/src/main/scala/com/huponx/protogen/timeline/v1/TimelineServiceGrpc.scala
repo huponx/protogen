@@ -445,17 +445,17 @@ object TimelineServiceGrpc {
     /** DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
       */
     def deleteEventFile(request: com.huponx.protogen.timeline.v1.DeleteEventFileRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.DeleteEventFileResponse]
-    /** GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+    /** GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
       */
     def getUploadSettings(request: com.huponx.protogen.timeline.v1.GetUploadSettingsRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.GetUploadSettingsResponse]
-    /** CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-      * idempotent on the id. Permission: timeline:entry:write.
+    /** CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+      * uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
       */
     def createVideoUpload(request: com.huponx.protogen.timeline.v1.CreateVideoUploadRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.CreateVideoUploadResponse]
     /** RequestVideoPreview asks for a copy the browser can play, to choose the part to keep. Permission: timeline:entry:write.
       */
     def requestVideoPreview(request: com.huponx.protogen.timeline.v1.RequestVideoPreviewRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.RequestVideoPreviewResponse]
-    /** CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+    /** CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
       * made. Permission: timeline:entry:write.
       */
     def completeVideoUpload(request: com.huponx.protogen.timeline.v1.CompleteVideoUploadRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.CompleteVideoUploadResponse]
@@ -769,17 +769,17 @@ object TimelineServiceGrpc {
     /** DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
       */
     def deleteEventFile(request: com.huponx.protogen.timeline.v1.DeleteEventFileRequest): com.huponx.protogen.timeline.v1.DeleteEventFileResponse
-    /** GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+    /** GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
       */
     def getUploadSettings(request: com.huponx.protogen.timeline.v1.GetUploadSettingsRequest): com.huponx.protogen.timeline.v1.GetUploadSettingsResponse
-    /** CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-      * idempotent on the id. Permission: timeline:entry:write.
+    /** CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+      * uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
       */
     def createVideoUpload(request: com.huponx.protogen.timeline.v1.CreateVideoUploadRequest): com.huponx.protogen.timeline.v1.CreateVideoUploadResponse
     /** RequestVideoPreview asks for a copy the browser can play, to choose the part to keep. Permission: timeline:entry:write.
       */
     def requestVideoPreview(request: com.huponx.protogen.timeline.v1.RequestVideoPreviewRequest): com.huponx.protogen.timeline.v1.RequestVideoPreviewResponse
-    /** CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+    /** CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
       * made. Permission: timeline:entry:write.
       */
     def completeVideoUpload(request: com.huponx.protogen.timeline.v1.CompleteVideoUploadRequest): com.huponx.protogen.timeline.v1.CompleteVideoUploadResponse
@@ -931,14 +931,14 @@ object TimelineServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_DELETE_EVENT_FILE, options, request)
     }
     
-    /** GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+    /** GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
       */
     override def getUploadSettings(request: com.huponx.protogen.timeline.v1.GetUploadSettingsRequest): com.huponx.protogen.timeline.v1.GetUploadSettingsResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_UPLOAD_SETTINGS, options, request)
     }
     
-    /** CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-      * idempotent on the id. Permission: timeline:entry:write.
+    /** CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+      * uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
       */
     override def createVideoUpload(request: com.huponx.protogen.timeline.v1.CreateVideoUploadRequest): com.huponx.protogen.timeline.v1.CreateVideoUploadResponse = {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_CREATE_VIDEO_UPLOAD, options, request)
@@ -950,7 +950,7 @@ object TimelineServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_REQUEST_VIDEO_PREVIEW, options, request)
     }
     
-    /** CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+    /** CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
       * made. Permission: timeline:entry:write.
       */
     override def completeVideoUpload(request: com.huponx.protogen.timeline.v1.CompleteVideoUploadRequest): com.huponx.protogen.timeline.v1.CompleteVideoUploadResponse = {
@@ -1146,14 +1146,14 @@ object TimelineServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_DELETE_EVENT_FILE, options, request)
     }
     
-    /** GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+    /** GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
       */
     override def getUploadSettings(request: com.huponx.protogen.timeline.v1.GetUploadSettingsRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.GetUploadSettingsResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_UPLOAD_SETTINGS, options, request)
     }
     
-    /** CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-      * idempotent on the id. Permission: timeline:entry:write.
+    /** CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+      * uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
       */
     override def createVideoUpload(request: com.huponx.protogen.timeline.v1.CreateVideoUploadRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.CreateVideoUploadResponse] = {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_CREATE_VIDEO_UPLOAD, options, request)
@@ -1165,7 +1165,7 @@ object TimelineServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_REQUEST_VIDEO_PREVIEW, options, request)
     }
     
-    /** CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+    /** CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
       * made. Permission: timeline:entry:write.
       */
     override def completeVideoUpload(request: com.huponx.protogen.timeline.v1.CompleteVideoUploadRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.CompleteVideoUploadResponse] = {

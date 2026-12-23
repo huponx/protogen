@@ -135,9 +135,11 @@ type EventFile struct {
 	// True when a thumbnail exists (?variant=thumb).
 	HasThumbnail bool `protobuf:"varint,50,opt,name=has_thumbnail,json=hasThumbnail,proto3" json:"has_thumbnail,omitempty"`
 	// Where a picture was taken, when the uploader kept it. Never told through a public link.
-	HasLocation   bool    `protobuf:"varint,60,opt,name=has_location,json=hasLocation,proto3" json:"has_location,omitempty"`
-	Latitude      float64 `protobuf:"fixed64,70,opt,name=latitude,proto3" json:"latitude,omitempty"`
-	Longitude     float64 `protobuf:"fixed64,80,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	HasLocation bool    `protobuf:"varint,60,opt,name=has_location,json=hasLocation,proto3" json:"has_location,omitempty"`
+	Latitude    float64 `protobuf:"fixed64,70,opt,name=latitude,proto3" json:"latitude,omitempty"`
+	Longitude   float64 `protobuf:"fixed64,80,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	// The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
+	Peaks         []byte `protobuf:"bytes,90,opt,name=peaks,proto3" json:"peaks,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -226,6 +228,13 @@ func (x *EventFile) GetLongitude() float64 {
 		return x.Longitude
 	}
 	return 0
+}
+
+func (x *EventFile) GetPeaks() []byte {
+	if x != nil {
+		return x.Peaks
+	}
+	return nil
 }
 
 type Event struct {
@@ -3738,6 +3747,7 @@ type PublicFile struct {
 	ContentType   string                 `protobuf:"bytes,30,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"`
 	SizeBytes     int64                  `protobuf:"varint,40,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
 	HasThumbnail  bool                   `protobuf:"varint,50,opt,name=has_thumbnail,json=hasThumbnail,proto3" json:"has_thumbnail,omitempty"`
+	Peaks         []byte                 `protobuf:"bytes,60,opt,name=peaks,proto3" json:"peaks,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3805,6 +3815,13 @@ func (x *PublicFile) GetHasThumbnail() bool {
 		return x.HasThumbnail
 	}
 	return false
+}
+
+func (x *PublicFile) GetPeaks() []byte {
+	if x != nil {
+		return x.Peaks
+	}
+	return nil
 }
 
 type PublicEvent struct {
@@ -4052,13 +4069,15 @@ type VideoUpload struct {
 	// "uploading", "preview" (a preview is being made), "choosing" (the preview is ready, or the upload waits for the
 	// part to keep), "processing" or "failed".
 	Status string `protobuf:"bytes,30,opt,name=status,proto3" json:"status,omitempty"`
-	// With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+	// With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
 	Error string `protobuf:"bytes,40,opt,name=error,proto3" json:"error,omitempty"`
 	// A signed link of the preview, with "choosing" when one was asked for.
 	PreviewUrl       string `protobuf:"bytes,50,opt,name=preview_url,json=previewUrl,proto3" json:"preview_url,omitempty"`
 	SourceDurationMs int64  `protobuf:"varint,60,opt,name=source_duration_ms,json=sourceDurationMs,proto3" json:"source_duration_ms,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// "video" or "audio".
+	Kind          string `protobuf:"bytes,70,opt,name=kind,proto3" json:"kind,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *VideoUpload) Reset() {
@@ -4133,6 +4152,13 @@ func (x *VideoUpload) GetSourceDurationMs() int64 {
 	return 0
 }
 
+func (x *VideoUpload) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
 type GetUploadSettingsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -4170,10 +4196,13 @@ func (*GetUploadSettingsRequest) Descriptor() ([]byte, []int) {
 }
 
 type GetUploadSettingsResponse struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	VideoEnabled        bool                   `protobuf:"varint,10,opt,name=video_enabled,json=videoEnabled,proto3" json:"video_enabled,omitempty"`
-	MaxVideoDurationMs  int64                  `protobuf:"varint,20,opt,name=max_video_duration_ms,json=maxVideoDurationMs,proto3" json:"max_video_duration_ms,omitempty"`
-	MaxVideoUploadBytes int64                  `protobuf:"varint,30,opt,name=max_video_upload_bytes,json=maxVideoUploadBytes,proto3" json:"max_video_upload_bytes,omitempty"`
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	VideoEnabled       bool                   `protobuf:"varint,10,opt,name=video_enabled,json=videoEnabled,proto3" json:"video_enabled,omitempty"`
+	MaxVideoDurationMs int64                  `protobuf:"varint,20,opt,name=max_video_duration_ms,json=maxVideoDurationMs,proto3" json:"max_video_duration_ms,omitempty"`
+	// The largest original, of a video or of audio.
+	MaxVideoUploadBytes int64 `protobuf:"varint,30,opt,name=max_video_upload_bytes,json=maxVideoUploadBytes,proto3" json:"max_video_upload_bytes,omitempty"`
+	AudioEnabled        bool  `protobuf:"varint,40,opt,name=audio_enabled,json=audioEnabled,proto3" json:"audio_enabled,omitempty"`
+	MaxAudioDurationMs  int64 `protobuf:"varint,50,opt,name=max_audio_duration_ms,json=maxAudioDurationMs,proto3" json:"max_audio_duration_ms,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -4229,6 +4258,20 @@ func (x *GetUploadSettingsResponse) GetMaxVideoUploadBytes() int64 {
 	return 0
 }
 
+func (x *GetUploadSettingsResponse) GetAudioEnabled() bool {
+	if x != nil {
+		return x.AudioEnabled
+	}
+	return false
+}
+
+func (x *GetUploadSettingsResponse) GetMaxAudioDurationMs() int64 {
+	if x != nil {
+		return x.MaxAudioDurationMs
+	}
+	return 0
+}
+
 type CreateVideoUploadRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	EventId   string                 `protobuf:"bytes,10,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
@@ -4236,7 +4279,9 @@ type CreateVideoUploadRequest struct {
 	Name      string                 `protobuf:"bytes,30,opt,name=name,proto3" json:"name,omitempty"`
 	SizeBytes int64                  `protobuf:"varint,40,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
 	// "keep" keeps where the video was taken, when its metadata says so.
-	Location      string `protobuf:"bytes,50,opt,name=location,proto3" json:"location,omitempty"`
+	Location string `protobuf:"bytes,50,opt,name=location,proto3" json:"location,omitempty"`
+	// "audio" for a recording; "" or "video" for a video.
+	Kind          string `protobuf:"bytes,60,opt,name=kind,proto3" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4302,6 +4347,13 @@ func (x *CreateVideoUploadRequest) GetSizeBytes() int64 {
 func (x *CreateVideoUploadRequest) GetLocation() string {
 	if x != nil {
 		return x.Location
+	}
+	return ""
+}
+
+func (x *CreateVideoUploadRequest) GetKind() string {
+	if x != nil {
+		return x.Kind
 	}
 	return ""
 }
@@ -4680,7 +4732,7 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"owner_name\x18< \x01(\tR\townerName\x12\x18\n" +
 	"\asources\x18F \x03(\tR\asources\x129\n" +
 	"\n" +
-	"created_at\x18P \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xf3\x01\n" +
+	"created_at\x18P \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x89\x02\n" +
 	"\tEventFile\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x12\n" +
@@ -4691,7 +4743,8 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\rhas_thumbnail\x182 \x01(\bR\fhasThumbnail\x12!\n" +
 	"\fhas_location\x18< \x01(\bR\vhasLocation\x12\x1a\n" +
 	"\blatitude\x18F \x01(\x01R\blatitude\x12\x1c\n" +
-	"\tlongitude\x18P \x01(\x01R\tlongitude\"\xab\x04\n" +
+	"\tlongitude\x18P \x01(\x01R\tlongitude\x12\x14\n" +
+	"\x05peaks\x18Z \x01(\fR\x05peaks\"\xab\x04\n" +
 	"\x05Event\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x1f\n" +
@@ -4992,7 +5045,7 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\x18GetPublicResourceRequest\x12\x14\n" +
 	"\x05token\x18\n" +
 	" \x01(\tR\x05token\x12\x16\n" +
-	"\x06cursor\x18\x14 \x01(\tR\x06cursor\"\x97\x01\n" +
+	"\x06cursor\x18\x14 \x01(\tR\x06cursor\"\xad\x01\n" +
 	"\n" +
 	"PublicFile\x12\x0e\n" +
 	"\x02id\x18\n" +
@@ -5001,7 +5054,8 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\fcontent_type\x18\x1e \x01(\tR\vcontentType\x12\x1d\n" +
 	"\n" +
 	"size_bytes\x18( \x01(\x03R\tsizeBytes\x12#\n" +
-	"\rhas_thumbnail\x182 \x01(\bR\fhasThumbnail\"\xfb\x01\n" +
+	"\rhas_thumbnail\x182 \x01(\bR\fhasThumbnail\x12\x14\n" +
+	"\x05peaks\x18< \x01(\fR\x05peaks\"\xfb\x01\n" +
 	"\vPublicEvent\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x14\n" +
@@ -5024,7 +5078,7 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	" \x01(\tR\x05token\x12\x19\n" +
 	"\bevent_id\x18\x14 \x01(\tR\aeventId\x12\x17\n" +
 	"\afile_id\x18\x1e \x01(\tR\x06fileId\x12\x18\n" +
-	"\avariant\x18( \x01(\tR\avariant\"\xae\x01\n" +
+	"\avariant\x18( \x01(\tR\avariant\"\xc2\x01\n" +
 	"\vVideoUpload\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x12\n" +
@@ -5033,13 +5087,16 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\x05error\x18( \x01(\tR\x05error\x12\x1f\n" +
 	"\vpreview_url\x182 \x01(\tR\n" +
 	"previewUrl\x12,\n" +
-	"\x12source_duration_ms\x18< \x01(\x03R\x10sourceDurationMs\"\x1a\n" +
-	"\x18GetUploadSettingsRequest\"\xa8\x01\n" +
+	"\x12source_duration_ms\x18< \x01(\x03R\x10sourceDurationMs\x12\x12\n" +
+	"\x04kind\x18F \x01(\tR\x04kind\"\x1a\n" +
+	"\x18GetUploadSettingsRequest\"\x80\x02\n" +
 	"\x19GetUploadSettingsResponse\x12#\n" +
 	"\rvideo_enabled\x18\n" +
 	" \x01(\bR\fvideoEnabled\x121\n" +
 	"\x15max_video_duration_ms\x18\x14 \x01(\x03R\x12maxVideoDurationMs\x123\n" +
-	"\x16max_video_upload_bytes\x18\x1e \x01(\x03R\x13maxVideoUploadBytes\"\x94\x01\n" +
+	"\x16max_video_upload_bytes\x18\x1e \x01(\x03R\x13maxVideoUploadBytes\x12#\n" +
+	"\raudio_enabled\x18( \x01(\bR\faudioEnabled\x121\n" +
+	"\x15max_audio_duration_ms\x182 \x01(\x03R\x12maxAudioDurationMs\"\xa8\x01\n" +
 	"\x18CreateVideoUploadRequest\x12\x19\n" +
 	"\bevent_id\x18\n" +
 	" \x01(\tR\aeventId\x12\x0e\n" +
@@ -5047,7 +5104,8 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\x04name\x18\x1e \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
 	"size_bytes\x18( \x01(\x03R\tsizeBytes\x12\x1a\n" +
-	"\blocation\x182 \x01(\tR\blocation\"\x94\x01\n" +
+	"\blocation\x182 \x01(\tR\blocation\x12\x12\n" +
+	"\x04kind\x18< \x01(\tR\x04kind\"\x94\x01\n" +
 	"\x19CreateVideoUploadResponse\x120\n" +
 	"\x06upload\x18\n" +
 	" \x01(\v2\x18.timeline.v1.VideoUploadR\x06upload\x12\x1d\n" +

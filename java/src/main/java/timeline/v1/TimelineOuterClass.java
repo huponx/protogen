@@ -1839,6 +1839,16 @@ public final class TimelineOuterClass {
      * @return The longitude.
      */
     double getLongitude();
+
+    /**
+     * <pre>
+     * The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
+     * </pre>
+     *
+     * <code>bytes peaks = 90 [json_name = "peaks"];</code>
+     * @return The peaks.
+     */
+    com.google.protobuf.ByteString getPeaks();
   }
   /**
    * Protobuf type {@code timeline.v1.EventFile}
@@ -1865,6 +1875,7 @@ public final class TimelineOuterClass {
       id_ = "";
       name_ = "";
       contentType_ = "";
+      peaks_ = com.google.protobuf.ByteString.EMPTY;
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -2060,6 +2071,21 @@ public final class TimelineOuterClass {
       return longitude_;
     }
 
+    public static final int PEAKS_FIELD_NUMBER = 90;
+    private com.google.protobuf.ByteString peaks_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
+     * </pre>
+     *
+     * <code>bytes peaks = 90 [json_name = "peaks"];</code>
+     * @return The peaks.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getPeaks() {
+      return peaks_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -2097,6 +2123,9 @@ public final class TimelineOuterClass {
       }
       if (java.lang.Double.doubleToRawLongBits(longitude_) != 0) {
         output.writeDouble(80, longitude_);
+      }
+      if (!peaks_.isEmpty()) {
+        output.writeBytes(90, peaks_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -2136,6 +2165,10 @@ public final class TimelineOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(80, longitude_);
       }
+      if (!peaks_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(90, peaks_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -2169,6 +2202,8 @@ public final class TimelineOuterClass {
       if (java.lang.Double.doubleToLongBits(getLongitude())
           != java.lang.Double.doubleToLongBits(
               other.getLongitude())) return false;
+      if (!getPeaks()
+          .equals(other.getPeaks())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -2201,6 +2236,8 @@ public final class TimelineOuterClass {
       hash = (37 * hash) + LONGITUDE_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           java.lang.Double.doubleToLongBits(getLongitude()));
+      hash = (37 * hash) + PEAKS_FIELD_NUMBER;
+      hash = (53 * hash) + getPeaks().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -2340,6 +2377,7 @@ public final class TimelineOuterClass {
         hasLocation_ = false;
         latitude_ = 0D;
         longitude_ = 0D;
+        peaks_ = com.google.protobuf.ByteString.EMPTY;
         return this;
       }
 
@@ -2397,6 +2435,9 @@ public final class TimelineOuterClass {
         if (((from_bitField0_ & 0x00000080) != 0)) {
           result.longitude_ = longitude_;
         }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.peaks_ = peaks_;
+        }
       }
 
       @java.lang.Override
@@ -2440,6 +2481,9 @@ public final class TimelineOuterClass {
         }
         if (other.getLongitude() != 0D) {
           setLongitude(other.getLongitude());
+        }
+        if (other.getPeaks() != com.google.protobuf.ByteString.EMPTY) {
+          setPeaks(other.getPeaks());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -2507,6 +2551,11 @@ public final class TimelineOuterClass {
                 bitField0_ |= 0x00000080;
                 break;
               } // case 641
+              case 722: {
+                peaks_ = input.readBytes();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 722
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -2920,6 +2969,50 @@ public final class TimelineOuterClass {
       public Builder clearLongitude() {
         bitField0_ = (bitField0_ & ~0x00000080);
         longitude_ = 0D;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString peaks_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
+       * </pre>
+       *
+       * <code>bytes peaks = 90 [json_name = "peaks"];</code>
+       * @return The peaks.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getPeaks() {
+        return peaks_;
+      }
+      /**
+       * <pre>
+       * The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
+       * </pre>
+       *
+       * <code>bytes peaks = 90 [json_name = "peaks"];</code>
+       * @param value The peaks to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPeaks(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        peaks_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
+       * </pre>
+       *
+       * <code>bytes peaks = 90 [json_name = "peaks"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPeaks() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        peaks_ = getDefaultInstance().getPeaks();
         onChanged();
         return this;
       }
@@ -52040,6 +52133,12 @@ public final class TimelineOuterClass {
      * @return The hasThumbnail.
      */
     boolean getHasThumbnail();
+
+    /**
+     * <code>bytes peaks = 60 [json_name = "peaks"];</code>
+     * @return The peaks.
+     */
+    com.google.protobuf.ByteString getPeaks();
   }
   /**
    * Protobuf type {@code timeline.v1.PublicFile}
@@ -52066,6 +52165,7 @@ public final class TimelineOuterClass {
       id_ = "";
       name_ = "";
       contentType_ = "";
+      peaks_ = com.google.protobuf.ByteString.EMPTY;
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -52220,6 +52320,17 @@ public final class TimelineOuterClass {
       return hasThumbnail_;
     }
 
+    public static final int PEAKS_FIELD_NUMBER = 60;
+    private com.google.protobuf.ByteString peaks_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes peaks = 60 [json_name = "peaks"];</code>
+     * @return The peaks.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getPeaks() {
+      return peaks_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -52249,6 +52360,9 @@ public final class TimelineOuterClass {
       if (hasThumbnail_ != false) {
         output.writeBool(50, hasThumbnail_);
       }
+      if (!peaks_.isEmpty()) {
+        output.writeBytes(60, peaks_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -52275,6 +52389,10 @@ public final class TimelineOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(50, hasThumbnail_);
       }
+      if (!peaks_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(60, peaks_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -52300,6 +52418,8 @@ public final class TimelineOuterClass {
           != other.getSizeBytes()) return false;
       if (getHasThumbnail()
           != other.getHasThumbnail()) return false;
+      if (!getPeaks()
+          .equals(other.getPeaks())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -52323,6 +52443,8 @@ public final class TimelineOuterClass {
       hash = (37 * hash) + HAS_THUMBNAIL_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getHasThumbnail());
+      hash = (37 * hash) + PEAKS_FIELD_NUMBER;
+      hash = (53 * hash) + getPeaks().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -52459,6 +52581,7 @@ public final class TimelineOuterClass {
         contentType_ = "";
         sizeBytes_ = 0L;
         hasThumbnail_ = false;
+        peaks_ = com.google.protobuf.ByteString.EMPTY;
         return this;
       }
 
@@ -52507,6 +52630,9 @@ public final class TimelineOuterClass {
         if (((from_bitField0_ & 0x00000010) != 0)) {
           result.hasThumbnail_ = hasThumbnail_;
         }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.peaks_ = peaks_;
+        }
       }
 
       @java.lang.Override
@@ -52541,6 +52667,9 @@ public final class TimelineOuterClass {
         }
         if (other.getHasThumbnail() != false) {
           setHasThumbnail(other.getHasThumbnail());
+        }
+        if (other.getPeaks() != com.google.protobuf.ByteString.EMPTY) {
+          setPeaks(other.getPeaks());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -52593,6 +52722,11 @@ public final class TimelineOuterClass {
                 bitField0_ |= 0x00000010;
                 break;
               } // case 400
+              case 482: {
+                peaks_ = input.readBytes();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 482
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -52886,6 +53020,38 @@ public final class TimelineOuterClass {
       public Builder clearHasThumbnail() {
         bitField0_ = (bitField0_ & ~0x00000010);
         hasThumbnail_ = false;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString peaks_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes peaks = 60 [json_name = "peaks"];</code>
+       * @return The peaks.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getPeaks() {
+        return peaks_;
+      }
+      /**
+       * <code>bytes peaks = 60 [json_name = "peaks"];</code>
+       * @param value The peaks to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPeaks(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        peaks_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes peaks = 60 [json_name = "peaks"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPeaks() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        peaks_ = getDefaultInstance().getPeaks();
         onChanged();
         return this;
       }
@@ -56979,7 +57145,7 @@ public final class TimelineOuterClass {
 
     /**
      * <pre>
-     * With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+     * With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
      * </pre>
      *
      * <code>string error = 40 [json_name = "error"];</code>
@@ -56988,7 +57154,7 @@ public final class TimelineOuterClass {
     java.lang.String getError();
     /**
      * <pre>
-     * With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+     * With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
      * </pre>
      *
      * <code>string error = 40 [json_name = "error"];</code>
@@ -57022,6 +57188,26 @@ public final class TimelineOuterClass {
      * @return The sourceDurationMs.
      */
     long getSourceDurationMs();
+
+    /**
+     * <pre>
+     * "video" or "audio".
+     * </pre>
+     *
+     * <code>string kind = 70 [json_name = "kind"];</code>
+     * @return The kind.
+     */
+    java.lang.String getKind();
+    /**
+     * <pre>
+     * "video" or "audio".
+     * </pre>
+     *
+     * <code>string kind = 70 [json_name = "kind"];</code>
+     * @return The bytes for kind.
+     */
+    com.google.protobuf.ByteString
+        getKindBytes();
   }
   /**
    * Protobuf type {@code timeline.v1.VideoUpload}
@@ -57050,6 +57236,7 @@ public final class TimelineOuterClass {
       status_ = "";
       error_ = "";
       previewUrl_ = "";
+      kind_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -57197,7 +57384,7 @@ public final class TimelineOuterClass {
     private volatile java.lang.Object error_ = "";
     /**
      * <pre>
-     * With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+     * With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
      * </pre>
      *
      * <code>string error = 40 [json_name = "error"];</code>
@@ -57218,7 +57405,7 @@ public final class TimelineOuterClass {
     }
     /**
      * <pre>
-     * With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+     * With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
      * </pre>
      *
      * <code>string error = 40 [json_name = "error"];</code>
@@ -57297,6 +57484,53 @@ public final class TimelineOuterClass {
       return sourceDurationMs_;
     }
 
+    public static final int KIND_FIELD_NUMBER = 70;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object kind_ = "";
+    /**
+     * <pre>
+     * "video" or "audio".
+     * </pre>
+     *
+     * <code>string kind = 70 [json_name = "kind"];</code>
+     * @return The kind.
+     */
+    @java.lang.Override
+    public java.lang.String getKind() {
+      java.lang.Object ref = kind_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        kind_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * "video" or "audio".
+     * </pre>
+     *
+     * <code>string kind = 70 [json_name = "kind"];</code>
+     * @return The bytes for kind.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getKindBytes() {
+      java.lang.Object ref = kind_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        kind_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -57329,6 +57563,9 @@ public final class TimelineOuterClass {
       if (sourceDurationMs_ != 0L) {
         output.writeInt64(60, sourceDurationMs_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(kind_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 70, kind_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -57357,6 +57594,9 @@ public final class TimelineOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(60, sourceDurationMs_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(kind_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(70, kind_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -57384,6 +57624,8 @@ public final class TimelineOuterClass {
           .equals(other.getPreviewUrl())) return false;
       if (getSourceDurationMs()
           != other.getSourceDurationMs()) return false;
+      if (!getKind()
+          .equals(other.getKind())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -57408,6 +57650,8 @@ public final class TimelineOuterClass {
       hash = (37 * hash) + SOURCE_DURATION_MS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getSourceDurationMs());
+      hash = (37 * hash) + KIND_FIELD_NUMBER;
+      hash = (53 * hash) + getKind().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -57545,6 +57789,7 @@ public final class TimelineOuterClass {
         error_ = "";
         previewUrl_ = "";
         sourceDurationMs_ = 0L;
+        kind_ = "";
         return this;
       }
 
@@ -57596,6 +57841,9 @@ public final class TimelineOuterClass {
         if (((from_bitField0_ & 0x00000020) != 0)) {
           result.sourceDurationMs_ = sourceDurationMs_;
         }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.kind_ = kind_;
+        }
       }
 
       @java.lang.Override
@@ -57637,6 +57885,11 @@ public final class TimelineOuterClass {
         }
         if (other.getSourceDurationMs() != 0L) {
           setSourceDurationMs(other.getSourceDurationMs());
+        }
+        if (!other.getKind().isEmpty()) {
+          kind_ = other.kind_;
+          bitField0_ |= 0x00000040;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -57694,6 +57947,11 @@ public final class TimelineOuterClass {
                 bitField0_ |= 0x00000020;
                 break;
               } // case 480
+              case 562: {
+                kind_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 562
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -57955,7 +58213,7 @@ public final class TimelineOuterClass {
       private java.lang.Object error_ = "";
       /**
        * <pre>
-       * With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+       * With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
        * </pre>
        *
        * <code>string error = 40 [json_name = "error"];</code>
@@ -57975,7 +58233,7 @@ public final class TimelineOuterClass {
       }
       /**
        * <pre>
-       * With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+       * With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
        * </pre>
        *
        * <code>string error = 40 [json_name = "error"];</code>
@@ -57996,7 +58254,7 @@ public final class TimelineOuterClass {
       }
       /**
        * <pre>
-       * With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+       * With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
        * </pre>
        *
        * <code>string error = 40 [json_name = "error"];</code>
@@ -58013,7 +58271,7 @@ public final class TimelineOuterClass {
       }
       /**
        * <pre>
-       * With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+       * With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
        * </pre>
        *
        * <code>string error = 40 [json_name = "error"];</code>
@@ -58027,7 +58285,7 @@ public final class TimelineOuterClass {
       }
       /**
        * <pre>
-       * With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+       * With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
        * </pre>
        *
        * <code>string error = 40 [json_name = "error"];</code>
@@ -58164,6 +58422,98 @@ public final class TimelineOuterClass {
       public Builder clearSourceDurationMs() {
         bitField0_ = (bitField0_ & ~0x00000020);
         sourceDurationMs_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object kind_ = "";
+      /**
+       * <pre>
+       * "video" or "audio".
+       * </pre>
+       *
+       * <code>string kind = 70 [json_name = "kind"];</code>
+       * @return The kind.
+       */
+      public java.lang.String getKind() {
+        java.lang.Object ref = kind_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          kind_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * "video" or "audio".
+       * </pre>
+       *
+       * <code>string kind = 70 [json_name = "kind"];</code>
+       * @return The bytes for kind.
+       */
+      public com.google.protobuf.ByteString
+          getKindBytes() {
+        java.lang.Object ref = kind_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          kind_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * "video" or "audio".
+       * </pre>
+       *
+       * <code>string kind = 70 [json_name = "kind"];</code>
+       * @param value The kind to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKind(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        kind_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * "video" or "audio".
+       * </pre>
+       *
+       * <code>string kind = 70 [json_name = "kind"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKind() {
+        kind_ = getDefaultInstance().getKind();
+        bitField0_ = (bitField0_ & ~0x00000040);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * "video" or "audio".
+       * </pre>
+       *
+       * <code>string kind = 70 [json_name = "kind"];</code>
+       * @param value The bytes for kind to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKindBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        kind_ = value;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -58591,10 +58941,26 @@ public final class TimelineOuterClass {
     long getMaxVideoDurationMs();
 
     /**
+     * <pre>
+     * The largest original, of a video or of audio.
+     * </pre>
+     *
      * <code>int64 max_video_upload_bytes = 30 [json_name = "maxVideoUploadBytes"];</code>
      * @return The maxVideoUploadBytes.
      */
     long getMaxVideoUploadBytes();
+
+    /**
+     * <code>bool audio_enabled = 40 [json_name = "audioEnabled"];</code>
+     * @return The audioEnabled.
+     */
+    boolean getAudioEnabled();
+
+    /**
+     * <code>int64 max_audio_duration_ms = 50 [json_name = "maxAudioDurationMs"];</code>
+     * @return The maxAudioDurationMs.
+     */
+    long getMaxAudioDurationMs();
   }
   /**
    * Protobuf type {@code timeline.v1.GetUploadSettingsResponse}
@@ -58658,12 +59024,38 @@ public final class TimelineOuterClass {
     public static final int MAX_VIDEO_UPLOAD_BYTES_FIELD_NUMBER = 30;
     private long maxVideoUploadBytes_ = 0L;
     /**
+     * <pre>
+     * The largest original, of a video or of audio.
+     * </pre>
+     *
      * <code>int64 max_video_upload_bytes = 30 [json_name = "maxVideoUploadBytes"];</code>
      * @return The maxVideoUploadBytes.
      */
     @java.lang.Override
     public long getMaxVideoUploadBytes() {
       return maxVideoUploadBytes_;
+    }
+
+    public static final int AUDIO_ENABLED_FIELD_NUMBER = 40;
+    private boolean audioEnabled_ = false;
+    /**
+     * <code>bool audio_enabled = 40 [json_name = "audioEnabled"];</code>
+     * @return The audioEnabled.
+     */
+    @java.lang.Override
+    public boolean getAudioEnabled() {
+      return audioEnabled_;
+    }
+
+    public static final int MAX_AUDIO_DURATION_MS_FIELD_NUMBER = 50;
+    private long maxAudioDurationMs_ = 0L;
+    /**
+     * <code>int64 max_audio_duration_ms = 50 [json_name = "maxAudioDurationMs"];</code>
+     * @return The maxAudioDurationMs.
+     */
+    @java.lang.Override
+    public long getMaxAudioDurationMs() {
+      return maxAudioDurationMs_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -58689,6 +59081,12 @@ public final class TimelineOuterClass {
       if (maxVideoUploadBytes_ != 0L) {
         output.writeInt64(30, maxVideoUploadBytes_);
       }
+      if (audioEnabled_ != false) {
+        output.writeBool(40, audioEnabled_);
+      }
+      if (maxAudioDurationMs_ != 0L) {
+        output.writeInt64(50, maxAudioDurationMs_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -58709,6 +59107,14 @@ public final class TimelineOuterClass {
       if (maxVideoUploadBytes_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(30, maxVideoUploadBytes_);
+      }
+      if (audioEnabled_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(40, audioEnabled_);
+      }
+      if (maxAudioDurationMs_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(50, maxAudioDurationMs_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -58731,6 +59137,10 @@ public final class TimelineOuterClass {
           != other.getMaxVideoDurationMs()) return false;
       if (getMaxVideoUploadBytes()
           != other.getMaxVideoUploadBytes()) return false;
+      if (getAudioEnabled()
+          != other.getAudioEnabled()) return false;
+      if (getMaxAudioDurationMs()
+          != other.getMaxAudioDurationMs()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -58751,6 +59161,12 @@ public final class TimelineOuterClass {
       hash = (37 * hash) + MAX_VIDEO_UPLOAD_BYTES_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getMaxVideoUploadBytes());
+      hash = (37 * hash) + AUDIO_ENABLED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getAudioEnabled());
+      hash = (37 * hash) + MAX_AUDIO_DURATION_MS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getMaxAudioDurationMs());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -58885,6 +59301,8 @@ public final class TimelineOuterClass {
         videoEnabled_ = false;
         maxVideoDurationMs_ = 0L;
         maxVideoUploadBytes_ = 0L;
+        audioEnabled_ = false;
+        maxAudioDurationMs_ = 0L;
         return this;
       }
 
@@ -58927,6 +59345,12 @@ public final class TimelineOuterClass {
         if (((from_bitField0_ & 0x00000004) != 0)) {
           result.maxVideoUploadBytes_ = maxVideoUploadBytes_;
         }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.audioEnabled_ = audioEnabled_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.maxAudioDurationMs_ = maxAudioDurationMs_;
+        }
       }
 
       @java.lang.Override
@@ -58949,6 +59373,12 @@ public final class TimelineOuterClass {
         }
         if (other.getMaxVideoUploadBytes() != 0L) {
           setMaxVideoUploadBytes(other.getMaxVideoUploadBytes());
+        }
+        if (other.getAudioEnabled() != false) {
+          setAudioEnabled(other.getAudioEnabled());
+        }
+        if (other.getMaxAudioDurationMs() != 0L) {
+          setMaxAudioDurationMs(other.getMaxAudioDurationMs());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -58991,6 +59421,16 @@ public final class TimelineOuterClass {
                 bitField0_ |= 0x00000004;
                 break;
               } // case 240
+              case 320: {
+                audioEnabled_ = input.readBool();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 320
+              case 400: {
+                maxAudioDurationMs_ = input.readInt64();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 400
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -59074,6 +59514,10 @@ public final class TimelineOuterClass {
 
       private long maxVideoUploadBytes_ ;
       /**
+       * <pre>
+       * The largest original, of a video or of audio.
+       * </pre>
+       *
        * <code>int64 max_video_upload_bytes = 30 [json_name = "maxVideoUploadBytes"];</code>
        * @return The maxVideoUploadBytes.
        */
@@ -59082,6 +59526,10 @@ public final class TimelineOuterClass {
         return maxVideoUploadBytes_;
       }
       /**
+       * <pre>
+       * The largest original, of a video or of audio.
+       * </pre>
+       *
        * <code>int64 max_video_upload_bytes = 30 [json_name = "maxVideoUploadBytes"];</code>
        * @param value The maxVideoUploadBytes to set.
        * @return This builder for chaining.
@@ -59094,12 +59542,80 @@ public final class TimelineOuterClass {
         return this;
       }
       /**
+       * <pre>
+       * The largest original, of a video or of audio.
+       * </pre>
+       *
        * <code>int64 max_video_upload_bytes = 30 [json_name = "maxVideoUploadBytes"];</code>
        * @return This builder for chaining.
        */
       public Builder clearMaxVideoUploadBytes() {
         bitField0_ = (bitField0_ & ~0x00000004);
         maxVideoUploadBytes_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private boolean audioEnabled_ ;
+      /**
+       * <code>bool audio_enabled = 40 [json_name = "audioEnabled"];</code>
+       * @return The audioEnabled.
+       */
+      @java.lang.Override
+      public boolean getAudioEnabled() {
+        return audioEnabled_;
+      }
+      /**
+       * <code>bool audio_enabled = 40 [json_name = "audioEnabled"];</code>
+       * @param value The audioEnabled to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAudioEnabled(boolean value) {
+
+        audioEnabled_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool audio_enabled = 40 [json_name = "audioEnabled"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAudioEnabled() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        audioEnabled_ = false;
+        onChanged();
+        return this;
+      }
+
+      private long maxAudioDurationMs_ ;
+      /**
+       * <code>int64 max_audio_duration_ms = 50 [json_name = "maxAudioDurationMs"];</code>
+       * @return The maxAudioDurationMs.
+       */
+      @java.lang.Override
+      public long getMaxAudioDurationMs() {
+        return maxAudioDurationMs_;
+      }
+      /**
+       * <code>int64 max_audio_duration_ms = 50 [json_name = "maxAudioDurationMs"];</code>
+       * @param value The maxAudioDurationMs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxAudioDurationMs(long value) {
+
+        maxAudioDurationMs_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 max_audio_duration_ms = 50 [json_name = "maxAudioDurationMs"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxAudioDurationMs() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        maxAudioDurationMs_ = 0L;
         onChanged();
         return this;
       }
@@ -59220,6 +59736,26 @@ public final class TimelineOuterClass {
      */
     com.google.protobuf.ByteString
         getLocationBytes();
+
+    /**
+     * <pre>
+     * "audio" for a recording; "" or "video" for a video.
+     * </pre>
+     *
+     * <code>string kind = 60 [json_name = "kind"];</code>
+     * @return The kind.
+     */
+    java.lang.String getKind();
+    /**
+     * <pre>
+     * "audio" for a recording; "" or "video" for a video.
+     * </pre>
+     *
+     * <code>string kind = 60 [json_name = "kind"];</code>
+     * @return The bytes for kind.
+     */
+    com.google.protobuf.ByteString
+        getKindBytes();
   }
   /**
    * Protobuf type {@code timeline.v1.CreateVideoUploadRequest}
@@ -59247,6 +59783,7 @@ public final class TimelineOuterClass {
       id_ = "";
       name_ = "";
       location_ = "";
+      kind_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -59437,6 +59974,53 @@ public final class TimelineOuterClass {
       }
     }
 
+    public static final int KIND_FIELD_NUMBER = 60;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object kind_ = "";
+    /**
+     * <pre>
+     * "audio" for a recording; "" or "video" for a video.
+     * </pre>
+     *
+     * <code>string kind = 60 [json_name = "kind"];</code>
+     * @return The kind.
+     */
+    @java.lang.Override
+    public java.lang.String getKind() {
+      java.lang.Object ref = kind_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        kind_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * "audio" for a recording; "" or "video" for a video.
+     * </pre>
+     *
+     * <code>string kind = 60 [json_name = "kind"];</code>
+     * @return The bytes for kind.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getKindBytes() {
+      java.lang.Object ref = kind_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        kind_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -59466,6 +60050,9 @@ public final class TimelineOuterClass {
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(location_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 50, location_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(kind_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 60, kind_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -59490,6 +60077,9 @@ public final class TimelineOuterClass {
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(location_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(50, location_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(kind_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(60, kind_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -59516,6 +60106,8 @@ public final class TimelineOuterClass {
           != other.getSizeBytes()) return false;
       if (!getLocation()
           .equals(other.getLocation())) return false;
+      if (!getKind()
+          .equals(other.getKind())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -59538,6 +60130,8 @@ public final class TimelineOuterClass {
           getSizeBytes());
       hash = (37 * hash) + LOCATION_FIELD_NUMBER;
       hash = (53 * hash) + getLocation().hashCode();
+      hash = (37 * hash) + KIND_FIELD_NUMBER;
+      hash = (53 * hash) + getKind().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -59674,6 +60268,7 @@ public final class TimelineOuterClass {
         name_ = "";
         sizeBytes_ = 0L;
         location_ = "";
+        kind_ = "";
         return this;
       }
 
@@ -59722,6 +60317,9 @@ public final class TimelineOuterClass {
         if (((from_bitField0_ & 0x00000010) != 0)) {
           result.location_ = location_;
         }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.kind_ = kind_;
+        }
       }
 
       @java.lang.Override
@@ -59757,6 +60355,11 @@ public final class TimelineOuterClass {
         if (!other.getLocation().isEmpty()) {
           location_ = other.location_;
           bitField0_ |= 0x00000010;
+          onChanged();
+        }
+        if (!other.getKind().isEmpty()) {
+          kind_ = other.kind_;
+          bitField0_ |= 0x00000020;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -59810,6 +60413,11 @@ public final class TimelineOuterClass {
                 bitField0_ |= 0x00000010;
                 break;
               } // case 402
+              case 482: {
+                kind_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 482
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -60163,6 +60771,98 @@ public final class TimelineOuterClass {
         checkByteStringIsUtf8(value);
         location_ = value;
         bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object kind_ = "";
+      /**
+       * <pre>
+       * "audio" for a recording; "" or "video" for a video.
+       * </pre>
+       *
+       * <code>string kind = 60 [json_name = "kind"];</code>
+       * @return The kind.
+       */
+      public java.lang.String getKind() {
+        java.lang.Object ref = kind_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          kind_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * "audio" for a recording; "" or "video" for a video.
+       * </pre>
+       *
+       * <code>string kind = 60 [json_name = "kind"];</code>
+       * @return The bytes for kind.
+       */
+      public com.google.protobuf.ByteString
+          getKindBytes() {
+        java.lang.Object ref = kind_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          kind_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * "audio" for a recording; "" or "video" for a video.
+       * </pre>
+       *
+       * <code>string kind = 60 [json_name = "kind"];</code>
+       * @param value The kind to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKind(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        kind_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * "audio" for a recording; "" or "video" for a video.
+       * </pre>
+       *
+       * <code>string kind = 60 [json_name = "kind"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKind() {
+        kind_ = getDefaultInstance().getKind();
+        bitField0_ = (bitField0_ & ~0x00000020);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * "audio" for a recording; "" or "video" for a video.
+       * </pre>
+       *
+       * <code>string kind = 60 [json_name = "kind"];</code>
+       * @param value The bytes for kind to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKindBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        kind_ = value;
+        bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
@@ -65077,317 +65777,321 @@ public final class TimelineOuterClass {
       "\010R\tisDefault\022\022\n\004role\0302 \001(\tR\004role\022\035\n\nowne" +
       "r_name\030< \001(\tR\townerName\022\030\n\007sources\030F \003(\t" +
       "R\007sources\0229\n\ncreated_at\030P \001(\0132\032.google.p" +
-      "rotobuf.TimestampR\tcreatedAt\"\363\001\n\tEventFi" +
+      "rotobuf.TimestampR\tcreatedAt\"\211\002\n\tEventFi" +
       "le\022\016\n\002id\030\n \001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004name\022!" +
       "\n\014content_type\030\036 \001(\tR\013contentType\022\035\n\nsiz" +
       "e_bytes\030( \001(\003R\tsizeBytes\022#\n\rhas_thumbnai" +
       "l\0302 \001(\010R\014hasThumbnail\022!\n\014has_location\030< " +
       "\001(\010R\013hasLocation\022\032\n\010latitude\030F \001(\001R\010lati" +
-      "tude\022\034\n\tlongitude\030P \001(\001R\tlongitude\"\253\004\n\005E" +
-      "vent\022\016\n\002id\030\n \001(\tR\002id\022\037\n\013timeline_id\030\024 \001(" +
-      "\tR\ntimelineId\022\024\n\005title\030\036 \001(\tR\005title\022\024\n\005n" +
-      "otes\030( \001(\tR\005notes\022\022\n\004date\0302 \001(\tR\004date\022%\n" +
-      "\016date_precision\030< \001(\tR\rdatePrecision\022\037\n\013" +
-      "category_id\030F \001(\tR\ncategoryId\022!\n\014categor" +
-      "y_key\030P \001(\tR\013categoryKey\022#\n\rcategory_nam" +
-      "e\030Z \001(\tR\014categoryName\022\022\n\004mode\030d \001(\tR\004mod" +
-      "e\022!\n\014share_locked\030n \001(\010R\013shareLocked\022\035\n\n" +
-      "created_by\030x \001(\tR\tcreatedBy\022\'\n\017created_b" +
-      "y_name\030\202\001 \001(\tR\rcreatedByName\022-\n\005files\030\214\001" +
-      " \003(\0132\026.timeline.v1.EventFileR\005files\022\031\n\007v" +
-      "ersion\030\226\001 \001(\003R\007version\022\032\n\010can_edit\030\240\001 \001(" +
-      "\010R\007canEdit\022\036\n\ncan_delete\030\252\001 \001(\010R\tcanDele" +
-      "te\022\034\n\tcan_share\030\264\001 \001(\010R\010canShare\"]\n\010Cate" +
-      "gory\022\016\n\002id\030\n \001(\tR\002id\022\020\n\003key\030\024 \001(\tR\003key\022\022" +
-      "\n\004name\030\036 \001(\tR\004name\022\033\n\tis_system\030( \001(\010R\010i" +
-      "sSystem\"\224\001\n\nEventInput\022\024\n\005title\030\n \001(\tR\005t" +
-      "itle\022\024\n\005notes\030\024 \001(\tR\005notes\022\022\n\004date\030\036 \001(\t" +
-      "R\004date\022%\n\016date_precision\030( \001(\tR\rdatePrec" +
-      "ision\022\037\n\013category_id\0302 \001(\tR\ncategoryId\"\026" +
-      "\n\024ListTimelinesRequest\"s\n\025ListTimelinesR" +
-      "esponse\022+\n\005owned\030\n \003(\0132\025.timeline.v1.Tim" +
-      "elineR\005owned\022-\n\006shared\030\024 \003(\0132\025.timeline." +
-      "v1.TimelineR\006shared\"5\n\022GetTimelineReques" +
-      "t\022\037\n\013timeline_id\030\n \001(\tR\ntimelineId\"H\n\023Ge" +
-      "tTimelineResponse\0221\n\010timeline\030\n \001(\0132\025.ti" +
-      "meline.v1.TimelineR\010timeline\"]\n\025CreateTi" +
-      "melineRequest\022\016\n\002id\030\n \001(\tR\002id\022\022\n\004name\030\024 " +
-      "\001(\tR\004name\022 \n\013description\030\036 \001(\tR\013descript" +
-      "ion\"K\n\026CreateTimelineResponse\0221\n\010timelin" +
-      "e\030\n \001(\0132\025.timeline.v1.TimelineR\010timeline" +
-      "\"n\n\025UpdateTimelineRequest\022\037\n\013timeline_id" +
-      "\030\n \001(\tR\ntimelineId\022\022\n\004name\030\024 \001(\tR\004name\022 " +
-      "\n\013description\030\036 \001(\tR\013description\"K\n\026Upda" +
-      "teTimelineResponse\0221\n\010timeline\030\n \001(\0132\025.t" +
-      "imeline.v1.TimelineR\010timeline\"8\n\025DeleteT" +
-      "imelineRequest\022\037\n\013timeline_id\030\n \001(\tR\ntim" +
-      "elineId\"\030\n\026DeleteTimelineResponse\"\314\001\n\021Li" +
-      "stEventsRequest\022\037\n\013timeline_id\030\n \001(\tR\nti" +
-      "melineId\022\037\n\013category_id\030\024 \001(\tR\ncategoryI" +
-      "d\022\035\n\ncreated_by\030\036 \001(\tR\tcreatedBy\022\024\n\005quer" +
-      "y\030( \001(\tR\005query\022\026\n\006cursor\0302 \001(\tR\006cursor\022\024" +
-      "\n\005limit\030< \001(\005R\005limit\022\022\n\004year\030F \001(\005R\004year" +
-      "\"5\n\006Author\022\027\n\007user_id\030\n \001(\tR\006userId\022\022\n\004n" +
-      "ame\030\024 \001(\tR\004name\"\220\001\n\022ListEventsResponse\022*" +
-      "\n\006events\030\n \003(\0132\022.timeline.v1.EventR\006even" +
-      "ts\022\037\n\013next_cursor\030\024 \001(\tR\nnextCursor\022-\n\007a" +
-      "uthors\030\036 \003(\0132\023.timeline.v1.AuthorR\007autho" +
-      "rs\"\221\001\n\030ListTimelineYearsRequest\022\037\n\013timel" +
-      "ine_id\030\n \001(\tR\ntimelineId\022\037\n\013category_id\030" +
-      "\024 \001(\tR\ncategoryId\022\035\n\ncreated_by\030\036 \001(\tR\tc" +
-      "reatedBy\022\024\n\005query\030( \001(\tR\005query\"M\n\024Timeli" +
-      "neMonthSummary\022\024\n\005month\030\n \001(\005R\005month\022\037\n\013" +
-      "event_count\030\024 \001(\005R\neventCount\"\205\001\n\023Timeli" +
-      "neYearSummary\022\022\n\004year\030\n \001(\005R\004year\022\037\n\013eve" +
-      "nt_count\030\024 \001(\005R\neventCount\0229\n\006months\030\036 \003" +
-      "(\0132!.timeline.v1.TimelineMonthSummaryR\006m" +
-      "onths\"S\n\031ListTimelineYearsResponse\0226\n\005ye" +
-      "ars\030\n \003(\0132 .timeline.v1.TimelineYearSumm" +
-      "aryR\005years\",\n\017GetEventRequest\022\031\n\010event_i" +
-      "d\030\n \001(\tR\007eventId\"<\n\020GetEventResponse\022(\n\005" +
-      "event\030\n \001(\0132\022.timeline.v1.EventR\005event\"t" +
-      "\n\022CreateEventRequest\022\037\n\013timeline_id\030\n \001(" +
-      "\tR\ntimelineId\022\016\n\002id\030\024 \001(\tR\002id\022-\n\005event\030\036" +
-      " \001(\0132\027.timeline.v1.EventInputR\005event\"?\n\023" +
-      "CreateEventResponse\022(\n\005event\030\n \001(\0132\022.tim" +
-      "eline.v1.EventR\005event\"\211\001\n\022UpdateEventReq" +
-      "uest\022\031\n\010event_id\030\n \001(\tR\007eventId\022-\n\005event" +
-      "\030\024 \001(\0132\027.timeline.v1.EventInputR\005event\022)" +
-      "\n\020expected_version\030\036 \001(\003R\017expectedVersio" +
-      "n\"?\n\023UpdateEventResponse\022(\n\005event\030\n \001(\0132" +
-      "\022.timeline.v1.EventR\005event\"/\n\022DeleteEven" +
-      "tRequest\022\031\n\010event_id\030\n \001(\tR\007eventId\"\025\n\023D" +
-      "eleteEventResponse\"\027\n\025ListCategoriesRequ" +
-      "est\"O\n\026ListCategoriesResponse\0225\n\ncategor" +
-      "ies\030\n \003(\0132\025.timeline.v1.CategoryR\ncatego" +
-      "ries\"+\n\025CreateCategoryRequest\022\022\n\004name\030\n " +
-      "\001(\tR\004name\"K\n\026CreateCategoryResponse\0221\n\010c" +
-      "ategory\030\n \001(\0132\025.timeline.v1.CategoryR\010ca" +
-      "tegory\"8\n\025DeleteCategoryRequest\022\037\n\013categ" +
-      "ory_id\030\n \001(\tR\ncategoryId\"\030\n\026DeleteCatego" +
-      "ryResponse\"\254\001\n\021UploadFileRequest\022\031\n\010even" +
-      "t_id\030\n \001(\tR\007eventId\022\022\n\004name\030\024 \001(\tR\004name\022" +
-      "\022\n\004data\030\036 \001(\014R\004data\022\032\n\010location\030( \001(\tR\010l" +
-      "ocation\022\032\n\010latitude\0302 \001(\001R\010latitude\022\034\n\tl" +
-      "ongitude\030< \001(\001R\tlongitude\"@\n\022UploadFileR" +
-      "esponse\022*\n\004file\030\n \001(\0132\026.timeline.v1.Even" +
-      "tFileR\004file\"2\n\025ListEventFilesRequest\022\031\n\010" +
-      "event_id\030\n \001(\tR\007eventId\"z\n\026ListEventFile" +
-      "sResponse\022,\n\005files\030\n \003(\0132\026.timeline.v1.E" +
-      "ventFileR\005files\0222\n\007uploads\030\024 \003(\0132\030.timel" +
-      "ine.v1.VideoUploadR\007uploads\"c\n\023DownloadF" +
-      "ileRequest\022\031\n\010event_id\030\n \001(\tR\007eventId\022\027\n" +
-      "\007file_id\030\024 \001(\tR\006fileId\022\030\n\007variant\030\036 \001(\tR" +
-      "\007variant\"r\n\tFileChunk\022\032\n\010filename\030\n \001(\tR" +
-      "\010filename\022\022\n\004size\030\024 \001(\003R\004size\022!\n\014content" +
-      "_type\030\036 \001(\tR\013contentType\022\022\n\004data\030( \001(\014R\004" +
-      "data\"L\n\026DeleteEventFileRequest\022\031\n\010event_" +
-      "id\030\n \001(\tR\007eventId\022\027\n\007file_id\030\024 \001(\tR\006file" +
-      "Id\"\031\n\027DeleteEventFileResponse\"\220\002\n\005Grant\022" +
-      "\016\n\002id\030\n \001(\tR\002id\022%\n\016principal_type\030\024 \001(\tR" +
-      "\rprincipalType\022\022\n\004role\030\036 \001(\tR\004role\022\024\n\005em" +
-      "ail\030( \001(\tR\005email\022\022\n\004name\0302 \001(\tR\004name\022!\n\014" +
-      "workspace_id\030< \001(\tR\013workspaceId\022\026\n\006opene" +
-      "d\030F \001(\010R\006opened\022\034\n\tsuspended\030P \001(\010R\tsusp" +
-      "ended\0229\n\ncreated_at\030Z \001(\0132\032.google.proto" +
-      "buf.TimestampR\tcreatedAt\"\267\001\n\nPublicLink\022" +
-      "\016\n\002id\030\n \001(\tR\002id\022#\n\rinclude_files\030\024 \001(\010R\014" +
-      "includeFiles\0229\n\nexpires_at\030\036 \001(\0132\032.googl" +
-      "e.protobuf.TimestampR\texpiresAt\0229\n\ncreat" +
-      "ed_at\030( \001(\0132\032.google.protobuf.TimestampR" +
-      "\tcreatedAt\"P\n\022ListSharingRequest\022\037\n\013time" +
-      "line_id\030\n \001(\tR\ntimelineId\022\031\n\010event_id\030\024 " +
-      "\001(\tR\007eventId\"\240\002\n\023ListSharingResponse\022*\n\006" +
-      "grants\030\n \003(\0132\022.timeline.v1.GrantR\006grants" +
-      "\022-\n\005links\030\024 \003(\0132\027.timeline.v1.PublicLink" +
-      "R\005links\022\022\n\004mode\030\036 \001(\tR\004mode\022!\n\014share_loc" +
-      "ked\030( \001(\010R\013shareLocked\0220\n\tinherited\0302 \003(" +
-      "\0132\022.timeline.v1.GrantR\tinherited\022\033\n\tcan_" +
-      "share\030< \001(\010R\010canShare\022(\n\020can_manage_link" +
-      "s\030F \001(\010R\016canManageLinks\"\332\001\n\017AddGrantRequ" +
-      "est\022\037\n\013timeline_id\030\n \001(\tR\ntimelineId\022\031\n\010" +
-      "event_id\030\024 \001(\tR\007eventId\022%\n\016principal_typ" +
-      "e\030\036 \001(\tR\rprincipalType\022!\n\014workspace_id\030(" +
-      " \001(\tR\013workspaceId\022\024\n\005email\0302 \001(\tR\005email\022" +
-      "\027\n\007user_id\030< \001(\tR\006userId\022\022\n\004role\030F \001(\tR\004" +
-      "role\"<\n\020AddGrantResponse\022(\n\005grant\030\n \001(\0132" +
-      "\022.timeline.v1.GrantR\005grant\"G\n\026UpdateGran" +
-      "tRoleRequest\022\031\n\010grant_id\030\n \001(\tR\007grantId\022" +
-      "\022\n\004role\030\024 \001(\tR\004role\"C\n\027UpdateGrantRoleRe" +
+      "tude\022\034\n\tlongitude\030P \001(\001R\tlongitude\022\024\n\005pe" +
+      "aks\030Z \001(\014R\005peaks\"\253\004\n\005Event\022\016\n\002id\030\n \001(\tR\002" +
+      "id\022\037\n\013timeline_id\030\024 \001(\tR\ntimelineId\022\024\n\005t" +
+      "itle\030\036 \001(\tR\005title\022\024\n\005notes\030( \001(\tR\005notes\022" +
+      "\022\n\004date\0302 \001(\tR\004date\022%\n\016date_precision\030< " +
+      "\001(\tR\rdatePrecision\022\037\n\013category_id\030F \001(\tR" +
+      "\ncategoryId\022!\n\014category_key\030P \001(\tR\013categ" +
+      "oryKey\022#\n\rcategory_name\030Z \001(\tR\014categoryN" +
+      "ame\022\022\n\004mode\030d \001(\tR\004mode\022!\n\014share_locked\030" +
+      "n \001(\010R\013shareLocked\022\035\n\ncreated_by\030x \001(\tR\t" +
+      "createdBy\022\'\n\017created_by_name\030\202\001 \001(\tR\rcre" +
+      "atedByName\022-\n\005files\030\214\001 \003(\0132\026.timeline.v1" +
+      ".EventFileR\005files\022\031\n\007version\030\226\001 \001(\003R\007ver" +
+      "sion\022\032\n\010can_edit\030\240\001 \001(\010R\007canEdit\022\036\n\ncan_" +
+      "delete\030\252\001 \001(\010R\tcanDelete\022\034\n\tcan_share\030\264\001" +
+      " \001(\010R\010canShare\"]\n\010Category\022\016\n\002id\030\n \001(\tR\002" +
+      "id\022\020\n\003key\030\024 \001(\tR\003key\022\022\n\004name\030\036 \001(\tR\004name" +
+      "\022\033\n\tis_system\030( \001(\010R\010isSystem\"\224\001\n\nEventI" +
+      "nput\022\024\n\005title\030\n \001(\tR\005title\022\024\n\005notes\030\024 \001(" +
+      "\tR\005notes\022\022\n\004date\030\036 \001(\tR\004date\022%\n\016date_pre" +
+      "cision\030( \001(\tR\rdatePrecision\022\037\n\013category_" +
+      "id\0302 \001(\tR\ncategoryId\"\026\n\024ListTimelinesReq" +
+      "uest\"s\n\025ListTimelinesResponse\022+\n\005owned\030\n" +
+      " \003(\0132\025.timeline.v1.TimelineR\005owned\022-\n\006sh" +
+      "ared\030\024 \003(\0132\025.timeline.v1.TimelineR\006share" +
+      "d\"5\n\022GetTimelineRequest\022\037\n\013timeline_id\030\n" +
+      " \001(\tR\ntimelineId\"H\n\023GetTimelineResponse\022" +
+      "1\n\010timeline\030\n \001(\0132\025.timeline.v1.Timeline" +
+      "R\010timeline\"]\n\025CreateTimelineRequest\022\016\n\002i" +
+      "d\030\n \001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004name\022 \n\013descr" +
+      "iption\030\036 \001(\tR\013description\"K\n\026CreateTimel" +
+      "ineResponse\0221\n\010timeline\030\n \001(\0132\025.timeline" +
+      ".v1.TimelineR\010timeline\"n\n\025UpdateTimeline" +
+      "Request\022\037\n\013timeline_id\030\n \001(\tR\ntimelineId" +
+      "\022\022\n\004name\030\024 \001(\tR\004name\022 \n\013description\030\036 \001(" +
+      "\tR\013description\"K\n\026UpdateTimelineResponse" +
+      "\0221\n\010timeline\030\n \001(\0132\025.timeline.v1.Timelin" +
+      "eR\010timeline\"8\n\025DeleteTimelineRequest\022\037\n\013" +
+      "timeline_id\030\n \001(\tR\ntimelineId\"\030\n\026DeleteT" +
+      "imelineResponse\"\314\001\n\021ListEventsRequest\022\037\n" +
+      "\013timeline_id\030\n \001(\tR\ntimelineId\022\037\n\013catego" +
+      "ry_id\030\024 \001(\tR\ncategoryId\022\035\n\ncreated_by\030\036 " +
+      "\001(\tR\tcreatedBy\022\024\n\005query\030( \001(\tR\005query\022\026\n\006" +
+      "cursor\0302 \001(\tR\006cursor\022\024\n\005limit\030< \001(\005R\005lim" +
+      "it\022\022\n\004year\030F \001(\005R\004year\"5\n\006Author\022\027\n\007user" +
+      "_id\030\n \001(\tR\006userId\022\022\n\004name\030\024 \001(\tR\004name\"\220\001" +
+      "\n\022ListEventsResponse\022*\n\006events\030\n \003(\0132\022.t" +
+      "imeline.v1.EventR\006events\022\037\n\013next_cursor\030" +
+      "\024 \001(\tR\nnextCursor\022-\n\007authors\030\036 \003(\0132\023.tim" +
+      "eline.v1.AuthorR\007authors\"\221\001\n\030ListTimelin" +
+      "eYearsRequest\022\037\n\013timeline_id\030\n \001(\tR\ntime" +
+      "lineId\022\037\n\013category_id\030\024 \001(\tR\ncategoryId\022" +
+      "\035\n\ncreated_by\030\036 \001(\tR\tcreatedBy\022\024\n\005query\030" +
+      "( \001(\tR\005query\"M\n\024TimelineMonthSummary\022\024\n\005" +
+      "month\030\n \001(\005R\005month\022\037\n\013event_count\030\024 \001(\005R" +
+      "\neventCount\"\205\001\n\023TimelineYearSummary\022\022\n\004y" +
+      "ear\030\n \001(\005R\004year\022\037\n\013event_count\030\024 \001(\005R\nev" +
+      "entCount\0229\n\006months\030\036 \003(\0132!.timeline.v1.T" +
+      "imelineMonthSummaryR\006months\"S\n\031ListTimel" +
+      "ineYearsResponse\0226\n\005years\030\n \003(\0132 .timeli" +
+      "ne.v1.TimelineYearSummaryR\005years\",\n\017GetE" +
+      "ventRequest\022\031\n\010event_id\030\n \001(\tR\007eventId\"<" +
+      "\n\020GetEventResponse\022(\n\005event\030\n \001(\0132\022.time" +
+      "line.v1.EventR\005event\"t\n\022CreateEventReque" +
+      "st\022\037\n\013timeline_id\030\n \001(\tR\ntimelineId\022\016\n\002i" +
+      "d\030\024 \001(\tR\002id\022-\n\005event\030\036 \001(\0132\027.timeline.v1" +
+      ".EventInputR\005event\"?\n\023CreateEventRespons" +
+      "e\022(\n\005event\030\n \001(\0132\022.timeline.v1.EventR\005ev" +
+      "ent\"\211\001\n\022UpdateEventRequest\022\031\n\010event_id\030\n" +
+      " \001(\tR\007eventId\022-\n\005event\030\024 \001(\0132\027.timeline." +
+      "v1.EventInputR\005event\022)\n\020expected_version" +
+      "\030\036 \001(\003R\017expectedVersion\"?\n\023UpdateEventRe" +
+      "sponse\022(\n\005event\030\n \001(\0132\022.timeline.v1.Even" +
+      "tR\005event\"/\n\022DeleteEventRequest\022\031\n\010event_" +
+      "id\030\n \001(\tR\007eventId\"\025\n\023DeleteEventResponse" +
+      "\"\027\n\025ListCategoriesRequest\"O\n\026ListCategor" +
+      "iesResponse\0225\n\ncategories\030\n \003(\0132\025.timeli" +
+      "ne.v1.CategoryR\ncategories\"+\n\025CreateCate" +
+      "goryRequest\022\022\n\004name\030\n \001(\tR\004name\"K\n\026Creat" +
+      "eCategoryResponse\0221\n\010category\030\n \001(\0132\025.ti" +
+      "meline.v1.CategoryR\010category\"8\n\025DeleteCa" +
+      "tegoryRequest\022\037\n\013category_id\030\n \001(\tR\ncate" +
+      "goryId\"\030\n\026DeleteCategoryResponse\"\254\001\n\021Upl" +
+      "oadFileRequest\022\031\n\010event_id\030\n \001(\tR\007eventI" +
+      "d\022\022\n\004name\030\024 \001(\tR\004name\022\022\n\004data\030\036 \001(\014R\004dat" +
+      "a\022\032\n\010location\030( \001(\tR\010location\022\032\n\010latitud" +
+      "e\0302 \001(\001R\010latitude\022\034\n\tlongitude\030< \001(\001R\tlo" +
+      "ngitude\"@\n\022UploadFileResponse\022*\n\004file\030\n " +
+      "\001(\0132\026.timeline.v1.EventFileR\004file\"2\n\025Lis" +
+      "tEventFilesRequest\022\031\n\010event_id\030\n \001(\tR\007ev" +
+      "entId\"z\n\026ListEventFilesResponse\022,\n\005files" +
+      "\030\n \003(\0132\026.timeline.v1.EventFileR\005files\0222\n" +
+      "\007uploads\030\024 \003(\0132\030.timeline.v1.VideoUpload" +
+      "R\007uploads\"c\n\023DownloadFileRequest\022\031\n\010even" +
+      "t_id\030\n \001(\tR\007eventId\022\027\n\007file_id\030\024 \001(\tR\006fi" +
+      "leId\022\030\n\007variant\030\036 \001(\tR\007variant\"r\n\tFileCh" +
+      "unk\022\032\n\010filename\030\n \001(\tR\010filename\022\022\n\004size\030" +
+      "\024 \001(\003R\004size\022!\n\014content_type\030\036 \001(\tR\013conte" +
+      "ntType\022\022\n\004data\030( \001(\014R\004data\"L\n\026DeleteEven" +
+      "tFileRequest\022\031\n\010event_id\030\n \001(\tR\007eventId\022" +
+      "\027\n\007file_id\030\024 \001(\tR\006fileId\"\031\n\027DeleteEventF" +
+      "ileResponse\"\220\002\n\005Grant\022\016\n\002id\030\n \001(\tR\002id\022%\n" +
+      "\016principal_type\030\024 \001(\tR\rprincipalType\022\022\n\004" +
+      "role\030\036 \001(\tR\004role\022\024\n\005email\030( \001(\tR\005email\022\022" +
+      "\n\004name\0302 \001(\tR\004name\022!\n\014workspace_id\030< \001(\t" +
+      "R\013workspaceId\022\026\n\006opened\030F \001(\010R\006opened\022\034\n" +
+      "\tsuspended\030P \001(\010R\tsuspended\0229\n\ncreated_a" +
+      "t\030Z \001(\0132\032.google.protobuf.TimestampR\tcre" +
+      "atedAt\"\267\001\n\nPublicLink\022\016\n\002id\030\n \001(\tR\002id\022#\n" +
+      "\rinclude_files\030\024 \001(\010R\014includeFiles\0229\n\nex" +
+      "pires_at\030\036 \001(\0132\032.google.protobuf.Timesta" +
+      "mpR\texpiresAt\0229\n\ncreated_at\030( \001(\0132\032.goog" +
+      "le.protobuf.TimestampR\tcreatedAt\"P\n\022List" +
+      "SharingRequest\022\037\n\013timeline_id\030\n \001(\tR\ntim" +
+      "elineId\022\031\n\010event_id\030\024 \001(\tR\007eventId\"\240\002\n\023L" +
+      "istSharingResponse\022*\n\006grants\030\n \003(\0132\022.tim" +
+      "eline.v1.GrantR\006grants\022-\n\005links\030\024 \003(\0132\027." +
+      "timeline.v1.PublicLinkR\005links\022\022\n\004mode\030\036 " +
+      "\001(\tR\004mode\022!\n\014share_locked\030( \001(\010R\013shareLo" +
+      "cked\0220\n\tinherited\0302 \003(\0132\022.timeline.v1.Gr" +
+      "antR\tinherited\022\033\n\tcan_share\030< \001(\010R\010canSh" +
+      "are\022(\n\020can_manage_links\030F \001(\010R\016canManage" +
+      "Links\"\332\001\n\017AddGrantRequest\022\037\n\013timeline_id" +
+      "\030\n \001(\tR\ntimelineId\022\031\n\010event_id\030\024 \001(\tR\007ev" +
+      "entId\022%\n\016principal_type\030\036 \001(\tR\rprincipal" +
+      "Type\022!\n\014workspace_id\030( \001(\tR\013workspaceId\022" +
+      "\024\n\005email\0302 \001(\tR\005email\022\027\n\007user_id\030< \001(\tR\006" +
+      "userId\022\022\n\004role\030F \001(\tR\004role\"<\n\020AddGrantRe" +
       "sponse\022(\n\005grant\030\n \001(\0132\022.timeline.v1.Gran" +
-      "tR\005grant\"/\n\022RevokeGrantRequest\022\031\n\010grant_" +
-      "id\030\n \001(\tR\007grantId\"l\n\023RemainingEventGrant" +
-      "\022\031\n\010grant_id\030\n \001(\tR\007grantId\022\031\n\010event_id\030" +
-      "\024 \001(\tR\007eventId\022\037\n\013event_title\030\036 \001(\tR\neve" +
-      "ntTitle\"U\n\023RevokeGrantResponse\022>\n\tremain" +
-      "ing\030\n \003(\0132 .timeline.v1.RemainingEventGr" +
-      "antR\tremaining\"D\n\023SetEventModeRequest\022\031\n" +
-      "\010event_id\030\n \001(\tR\007eventId\022\022\n\004mode\030\024 \001(\tR\004" +
-      "mode\"@\n\024SetEventModeResponse\022(\n\005event\030\n " +
-      "\001(\0132\022.timeline.v1.EventR\005event\"\231\001\n\027Creat" +
-      "ePublicLinkRequest\022\037\n\013timeline_id\030\n \001(\tR" +
-      "\ntimelineId\022\031\n\010event_id\030\024 \001(\tR\007eventId\022#" +
-      "\n\rinclude_files\030\036 \001(\010R\014includeFiles\022\035\n\ne" +
-      "xpires_at\030( \001(\003R\texpiresAt\"]\n\030CreatePubl" +
-      "icLinkResponse\022+\n\004link\030\n \001(\0132\027.timeline." +
-      "v1.PublicLinkR\004link\022\024\n\005token\030\024 \001(\tR\005toke" +
-      "n\"2\n\027RevokePublicLinkRequest\022\027\n\007link_id\030" +
-      "\n \001(\tR\006linkId\"\032\n\030RevokePublicLinkRespons" +
-      "e\"\031\n\027ListSharedWithMeRequest\"p\n\013SharedEv" +
-      "ent\022(\n\005event\030\n \001(\0132\022.timeline.v1.EventR\005" +
-      "event\022\035\n\nowner_name\030\024 \001(\tR\townerName\022\030\n\007" +
-      "sources\030\036 \003(\tR\007sources\"\201\001\n\030ListSharedWit" +
-      "hMeResponse\0223\n\ttimelines\030\n \003(\0132\025.timelin" +
-      "e.v1.TimelineR\ttimelines\0220\n\006events\030\024 \003(\013" +
-      "2\030.timeline.v1.SharedEventR\006events\"H\n\030Ge" +
-      "tPublicResourceRequest\022\024\n\005token\030\n \001(\tR\005t" +
-      "oken\022\026\n\006cursor\030\024 \001(\tR\006cursor\"\227\001\n\nPublicF" +
-      "ile\022\016\n\002id\030\n \001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004name\022" +
-      "!\n\014content_type\030\036 \001(\tR\013contentType\022\035\n\nsi" +
-      "ze_bytes\030( \001(\003R\tsizeBytes\022#\n\rhas_thumbna" +
-      "il\0302 \001(\010R\014hasThumbnail\"\373\001\n\013PublicEvent\022\016" +
-      "\n\002id\030\n \001(\tR\002id\022\024\n\005title\030\024 \001(\tR\005title\022\024\n\005" +
-      "notes\030\036 \001(\tR\005notes\022\022\n\004date\030( \001(\tR\004date\022%" +
-      "\n\016date_precision\0302 \001(\tR\rdatePrecision\022!\n" +
-      "\014category_key\030< \001(\tR\013categoryKey\022#\n\rcate" +
-      "gory_name\030F \001(\tR\014categoryName\022-\n\005files\030P" +
-      " \003(\0132\027.timeline.v1.PublicFileR\005files\"\247\001\n" +
-      "\031GetPublicResourceResponse\022\022\n\004kind\030\n \001(\t" +
-      "R\004kind\022#\n\rtimeline_name\030\024 \001(\tR\014timelineN" +
-      "ame\0220\n\006events\030\036 \003(\0132\030.timeline.v1.Public" +
-      "EventR\006events\022\037\n\013next_cursor\030( \001(\tR\nnext" +
-      "Cursor\"\177\n\031DownloadPublicFileRequest\022\024\n\005t" +
-      "oken\030\n \001(\tR\005token\022\031\n\010event_id\030\024 \001(\tR\007eve" +
-      "ntId\022\027\n\007file_id\030\036 \001(\tR\006fileId\022\030\n\007variant" +
-      "\030( \001(\tR\007variant\"\256\001\n\013VideoUpload\022\016\n\002id\030\n " +
-      "\001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004name\022\026\n\006status\030\036 " +
-      "\001(\tR\006status\022\024\n\005error\030( \001(\tR\005error\022\037\n\013pre" +
-      "view_url\0302 \001(\tR\npreviewUrl\022,\n\022source_dur" +
-      "ation_ms\030< \001(\003R\020sourceDurationMs\"\032\n\030GetU" +
-      "ploadSettingsRequest\"\250\001\n\031GetUploadSettin" +
-      "gsResponse\022#\n\rvideo_enabled\030\n \001(\010R\014video" +
-      "Enabled\0221\n\025max_video_duration_ms\030\024 \001(\003R\022" +
-      "maxVideoDurationMs\0223\n\026max_video_upload_b" +
-      "ytes\030\036 \001(\003R\023maxVideoUploadBytes\"\224\001\n\030Crea" +
-      "teVideoUploadRequest\022\031\n\010event_id\030\n \001(\tR\007" +
-      "eventId\022\016\n\002id\030\024 \001(\tR\002id\022\022\n\004name\030\036 \001(\tR\004n" +
-      "ame\022\035\n\nsize_bytes\030( \001(\003R\tsizeBytes\022\032\n\010lo" +
-      "cation\0302 \001(\tR\010location\"\224\001\n\031CreateVideoUp" +
-      "loadResponse\0220\n\006upload\030\n \001(\0132\030.timeline." +
-      "v1.VideoUploadR\006upload\022\035\n\nupload_url\030\024 \001" +
-      "(\tR\tuploadUrl\022&\n\017max_chunk_bytes\030\036 \001(\003R\r" +
-      "maxChunkBytes\"T\n\032RequestVideoPreviewRequ" +
-      "est\022\031\n\010event_id\030\n \001(\tR\007eventId\022\033\n\tupload" +
-      "_id\030\024 \001(\tR\010uploadId\"O\n\033RequestVideoPrevi" +
-      "ewResponse\0220\n\006upload\030\n \001(\0132\030.timeline.v1" +
-      ".VideoUploadR\006upload\"\220\001\n\032CompleteVideoUp" +
-      "loadRequest\022\031\n\010event_id\030\n \001(\tR\007eventId\022\033" +
-      "\n\tupload_id\030\024 \001(\tR\010uploadId\022\031\n\010start_ms\030" +
-      "\036 \001(\003R\007startMs\022\037\n\013duration_ms\030( \001(\003R\ndur" +
-      "ationMs\"O\n\033CompleteVideoUploadResponse\0220" +
-      "\n\006upload\030\n \001(\0132\030.timeline.v1.VideoUpload" +
-      "R\006upload\"R\n\030DeleteVideoUploadRequest\022\031\n\010" +
-      "event_id\030\n \001(\tR\007eventId\022\033\n\tupload_id\030\024 \001" +
-      "(\tR\010uploadId\"\033\n\031DeleteVideoUploadRespons" +
-      "e2\221\036\n\017TimelineService\022q\n\rListTimelines\022!" +
-      ".timeline.v1.ListTimelinesRequest\032\".time" +
-      "line.v1.ListTimelinesResponse\"\031\322\363\030\025R\023tim" +
-      "eline:entry:read\022k\n\013GetTimeline\022\037.timeli" +
-      "ne.v1.GetTimelineRequest\032 .timeline.v1.G" +
-      "etTimelineResponse\"\031\322\363\030\025R\023timeline:entry" +
-      ":read\022u\n\016CreateTimeline\022\".timeline.v1.Cr" +
-      "eateTimelineRequest\032#.timeline.v1.Create" +
-      "TimelineResponse\"\032\322\363\030\026R\024timeline:entry:w" +
-      "rite\022u\n\016UpdateTimeline\022\".timeline.v1.Upd" +
-      "ateTimelineRequest\032#.timeline.v1.UpdateT" +
-      "imelineResponse\"\032\322\363\030\026R\024timeline:entry:wr" +
-      "ite\022u\n\016DeleteTimeline\022\".timeline.v1.Dele" +
-      "teTimelineRequest\032#.timeline.v1.DeleteTi" +
-      "melineResponse\"\032\322\363\030\026R\024timeline:entry:wri" +
-      "te\022h\n\nListEvents\022\036.timeline.v1.ListEvent" +
-      "sRequest\032\037.timeline.v1.ListEventsRespons" +
-      "e\"\031\322\363\030\025R\023timeline:entry:read\022}\n\021ListTime" +
-      "lineYears\022%.timeline.v1.ListTimelineYear" +
-      "sRequest\032&.timeline.v1.ListTimelineYears" +
-      "Response\"\031\322\363\030\025R\023timeline:entry:read\022b\n\010G" +
-      "etEvent\022\034.timeline.v1.GetEventRequest\032\035." +
-      "timeline.v1.GetEventResponse\"\031\322\363\030\025R\023time" +
-      "line:entry:read\022l\n\013CreateEvent\022\037.timelin" +
-      "e.v1.CreateEventRequest\032 .timeline.v1.Cr" +
-      "eateEventResponse\"\032\322\363\030\026R\024timeline:entry:" +
-      "write\022l\n\013UpdateEvent\022\037.timeline.v1.Updat" +
-      "eEventRequest\032 .timeline.v1.UpdateEventR" +
-      "esponse\"\032\322\363\030\026R\024timeline:entry:write\022l\n\013D" +
-      "eleteEvent\022\037.timeline.v1.DeleteEventRequ" +
-      "est\032 .timeline.v1.DeleteEventResponse\"\032\322" +
-      "\363\030\026R\024timeline:entry:write\022t\n\016ListCategor" +
-      "ies\022\".timeline.v1.ListCategoriesRequest\032" +
-      "#.timeline.v1.ListCategoriesResponse\"\031\322\363" +
-      "\030\025R\023timeline:entry:read\022u\n\016CreateCategor" +
-      "y\022\".timeline.v1.CreateCategoryRequest\032#." +
-      "timeline.v1.CreateCategoryResponse\"\032\322\363\030\026" +
-      "R\024timeline:entry:write\022u\n\016DeleteCategory" +
-      "\022\".timeline.v1.DeleteCategoryRequest\032#.t" +
-      "imeline.v1.DeleteCategoryResponse\"\032\322\363\030\026R" +
-      "\024timeline:entry:write\022k\n\nUploadFile\022\036.ti" +
-      "meline.v1.UploadFileRequest\032\037.timeline.v" +
-      "1.UploadFileResponse\"\032\322\363\030\026R\024timeline:ent" +
-      "ry:write(\001\022t\n\016ListEventFiles\022\".timeline." +
-      "v1.ListEventFilesRequest\032#.timeline.v1.L" +
-      "istEventFilesResponse\"\031\322\363\030\025R\023timeline:en" +
-      "try:read\022e\n\014DownloadFile\022 .timeline.v1.D" +
-      "ownloadFileRequest\032\026.timeline.v1.FileChu" +
-      "nk\"\031\322\363\030\025R\023timeline:entry:read0\001\022x\n\017Delet" +
-      "eEventFile\022#.timeline.v1.DeleteEventFile" +
-      "Request\032$.timeline.v1.DeleteEventFileRes" +
-      "ponse\"\032\322\363\030\026R\024timeline:entry:write\022}\n\021Get" +
-      "UploadSettings\022%.timeline.v1.GetUploadSe" +
-      "ttingsRequest\032&.timeline.v1.GetUploadSet" +
-      "tingsResponse\"\031\322\363\030\025R\023timeline:entry:read" +
-      "\022~\n\021CreateVideoUpload\022%.timeline.v1.Crea" +
-      "teVideoUploadRequest\032&.timeline.v1.Creat" +
-      "eVideoUploadResponse\"\032\322\363\030\026R\024timeline:ent" +
-      "ry:write\022\204\001\n\023RequestVideoPreview\022\'.timel" +
-      "ine.v1.RequestVideoPreviewRequest\032(.time" +
-      "line.v1.RequestVideoPreviewResponse\"\032\322\363\030" +
-      "\026R\024timeline:entry:write\022\204\001\n\023CompleteVide" +
-      "oUpload\022\'.timeline.v1.CompleteVideoUploa" +
-      "dRequest\032(.timeline.v1.CompleteVideoUplo" +
-      "adResponse\"\032\322\363\030\026R\024timeline:entry:write\022~" +
-      "\n\021DeleteVideoUpload\022%.timeline.v1.Delete" +
-      "VideoUploadRequest\032&.timeline.v1.DeleteV" +
-      "ideoUploadResponse\"\032\322\363\030\026R\024timeline:entry" +
-      ":write\022k\n\013ListSharing\022\037.timeline.v1.List" +
-      "SharingRequest\032 .timeline.v1.ListSharing" +
-      "Response\"\031\322\363\030\025R\023timeline:entry:read\022c\n\010A" +
-      "ddGrant\022\034.timeline.v1.AddGrantRequest\032\035." +
-      "timeline.v1.AddGrantResponse\"\032\322\363\030\026R\024time" +
-      "line:entry:write\022x\n\017UpdateGrantRole\022#.ti" +
-      "meline.v1.UpdateGrantRoleRequest\032$.timel" +
-      "ine.v1.UpdateGrantRoleResponse\"\032\322\363\030\026R\024ti" +
-      "meline:entry:write\022l\n\013RevokeGrant\022\037.time" +
-      "line.v1.RevokeGrantRequest\032 .timeline.v1" +
-      ".RevokeGrantResponse\"\032\322\363\030\026R\024timeline:ent" +
-      "ry:write\022o\n\014SetEventMode\022 .timeline.v1.S" +
-      "etEventModeRequest\032!.timeline.v1.SetEven" +
-      "tModeResponse\"\032\322\363\030\026R\024timeline:entry:writ" +
-      "e\022{\n\020CreatePublicLink\022$.timeline.v1.Crea" +
-      "tePublicLinkRequest\032%.timeline.v1.Create" +
-      "PublicLinkResponse\"\032\322\363\030\026R\024timeline:entry" +
-      ":write\022{\n\020RevokePublicLink\022$.timeline.v1" +
-      ".RevokePublicLinkRequest\032%.timeline.v1.R" +
-      "evokePublicLinkResponse\"\032\322\363\030\026R\024timeline:" +
-      "entry:write\022z\n\020ListSharedWithMe\022$.timeli" +
-      "ne.v1.ListSharedWithMeRequest\032%.timeline" +
-      ".v1.ListSharedWithMeResponse\"\031\322\363\030\025R\023time" +
-      "line:entry:read\022k\n\021GetPublicResource\022%.t" +
-      "imeline.v1.GetPublicResourceRequest\032&.ti" +
-      "meline.v1.GetPublicResourceResponse\"\007\322\363\030" +
-      "\003\360\001\001\022_\n\022DownloadPublicFile\022&.timeline.v1" +
-      ".DownloadPublicFileRequest\032\026.timeline.v1" +
-      ".FileChunk\"\007\322\363\030\003\360\001\0010\001B3Z1github.com/hupo" +
-      "nx/protogen/timeline/v1;timelinev1b\006prot" +
-      "o3"
+      "tR\005grant\"G\n\026UpdateGrantRoleRequest\022\031\n\010gr" +
+      "ant_id\030\n \001(\tR\007grantId\022\022\n\004role\030\024 \001(\tR\004rol" +
+      "e\"C\n\027UpdateGrantRoleResponse\022(\n\005grant\030\n " +
+      "\001(\0132\022.timeline.v1.GrantR\005grant\"/\n\022Revoke" +
+      "GrantRequest\022\031\n\010grant_id\030\n \001(\tR\007grantId\"" +
+      "l\n\023RemainingEventGrant\022\031\n\010grant_id\030\n \001(\t" +
+      "R\007grantId\022\031\n\010event_id\030\024 \001(\tR\007eventId\022\037\n\013" +
+      "event_title\030\036 \001(\tR\neventTitle\"U\n\023RevokeG" +
+      "rantResponse\022>\n\tremaining\030\n \003(\0132 .timeli" +
+      "ne.v1.RemainingEventGrantR\tremaining\"D\n\023" +
+      "SetEventModeRequest\022\031\n\010event_id\030\n \001(\tR\007e" +
+      "ventId\022\022\n\004mode\030\024 \001(\tR\004mode\"@\n\024SetEventMo" +
+      "deResponse\022(\n\005event\030\n \001(\0132\022.timeline.v1." +
+      "EventR\005event\"\231\001\n\027CreatePublicLinkRequest" +
+      "\022\037\n\013timeline_id\030\n \001(\tR\ntimelineId\022\031\n\010eve" +
+      "nt_id\030\024 \001(\tR\007eventId\022#\n\rinclude_files\030\036 " +
+      "\001(\010R\014includeFiles\022\035\n\nexpires_at\030( \001(\003R\te" +
+      "xpiresAt\"]\n\030CreatePublicLinkResponse\022+\n\004" +
+      "link\030\n \001(\0132\027.timeline.v1.PublicLinkR\004lin" +
+      "k\022\024\n\005token\030\024 \001(\tR\005token\"2\n\027RevokePublicL" +
+      "inkRequest\022\027\n\007link_id\030\n \001(\tR\006linkId\"\032\n\030R" +
+      "evokePublicLinkResponse\"\031\n\027ListSharedWit" +
+      "hMeRequest\"p\n\013SharedEvent\022(\n\005event\030\n \001(\013" +
+      "2\022.timeline.v1.EventR\005event\022\035\n\nowner_nam" +
+      "e\030\024 \001(\tR\townerName\022\030\n\007sources\030\036 \003(\tR\007sou" +
+      "rces\"\201\001\n\030ListSharedWithMeResponse\0223\n\ttim" +
+      "elines\030\n \003(\0132\025.timeline.v1.TimelineR\ttim" +
+      "elines\0220\n\006events\030\024 \003(\0132\030.timeline.v1.Sha" +
+      "redEventR\006events\"H\n\030GetPublicResourceReq" +
+      "uest\022\024\n\005token\030\n \001(\tR\005token\022\026\n\006cursor\030\024 \001" +
+      "(\tR\006cursor\"\255\001\n\nPublicFile\022\016\n\002id\030\n \001(\tR\002i" +
+      "d\022\022\n\004name\030\024 \001(\tR\004name\022!\n\014content_type\030\036 " +
+      "\001(\tR\013contentType\022\035\n\nsize_bytes\030( \001(\003R\tsi" +
+      "zeBytes\022#\n\rhas_thumbnail\0302 \001(\010R\014hasThumb" +
+      "nail\022\024\n\005peaks\030< \001(\014R\005peaks\"\373\001\n\013PublicEve" +
+      "nt\022\016\n\002id\030\n \001(\tR\002id\022\024\n\005title\030\024 \001(\tR\005title" +
+      "\022\024\n\005notes\030\036 \001(\tR\005notes\022\022\n\004date\030( \001(\tR\004da" +
+      "te\022%\n\016date_precision\0302 \001(\tR\rdatePrecisio" +
+      "n\022!\n\014category_key\030< \001(\tR\013categoryKey\022#\n\r" +
+      "category_name\030F \001(\tR\014categoryName\022-\n\005fil" +
+      "es\030P \003(\0132\027.timeline.v1.PublicFileR\005files" +
+      "\"\247\001\n\031GetPublicResourceResponse\022\022\n\004kind\030\n" +
+      " \001(\tR\004kind\022#\n\rtimeline_name\030\024 \001(\tR\014timel" +
+      "ineName\0220\n\006events\030\036 \003(\0132\030.timeline.v1.Pu" +
+      "blicEventR\006events\022\037\n\013next_cursor\030( \001(\tR\n" +
+      "nextCursor\"\177\n\031DownloadPublicFileRequest\022" +
+      "\024\n\005token\030\n \001(\tR\005token\022\031\n\010event_id\030\024 \001(\tR" +
+      "\007eventId\022\027\n\007file_id\030\036 \001(\tR\006fileId\022\030\n\007var" +
+      "iant\030( \001(\tR\007variant\"\302\001\n\013VideoUpload\022\016\n\002i" +
+      "d\030\n \001(\tR\002id\022\022\n\004name\030\024 \001(\tR\004name\022\026\n\006statu" +
+      "s\030\036 \001(\tR\006status\022\024\n\005error\030( \001(\tR\005error\022\037\n" +
+      "\013preview_url\0302 \001(\tR\npreviewUrl\022,\n\022source" +
+      "_duration_ms\030< \001(\003R\020sourceDurationMs\022\022\n\004" +
+      "kind\030F \001(\tR\004kind\"\032\n\030GetUploadSettingsReq" +
+      "uest\"\200\002\n\031GetUploadSettingsResponse\022#\n\rvi" +
+      "deo_enabled\030\n \001(\010R\014videoEnabled\0221\n\025max_v" +
+      "ideo_duration_ms\030\024 \001(\003R\022maxVideoDuration" +
+      "Ms\0223\n\026max_video_upload_bytes\030\036 \001(\003R\023maxV" +
+      "ideoUploadBytes\022#\n\raudio_enabled\030( \001(\010R\014" +
+      "audioEnabled\0221\n\025max_audio_duration_ms\0302 " +
+      "\001(\003R\022maxAudioDurationMs\"\250\001\n\030CreateVideoU" +
+      "ploadRequest\022\031\n\010event_id\030\n \001(\tR\007eventId\022" +
+      "\016\n\002id\030\024 \001(\tR\002id\022\022\n\004name\030\036 \001(\tR\004name\022\035\n\ns" +
+      "ize_bytes\030( \001(\003R\tsizeBytes\022\032\n\010location\0302" +
+      " \001(\tR\010location\022\022\n\004kind\030< \001(\tR\004kind\"\224\001\n\031C" +
+      "reateVideoUploadResponse\0220\n\006upload\030\n \001(\013" +
+      "2\030.timeline.v1.VideoUploadR\006upload\022\035\n\nup" +
+      "load_url\030\024 \001(\tR\tuploadUrl\022&\n\017max_chunk_b" +
+      "ytes\030\036 \001(\003R\rmaxChunkBytes\"T\n\032RequestVide" +
+      "oPreviewRequest\022\031\n\010event_id\030\n \001(\tR\007event" +
+      "Id\022\033\n\tupload_id\030\024 \001(\tR\010uploadId\"O\n\033Reque" +
+      "stVideoPreviewResponse\0220\n\006upload\030\n \001(\0132\030" +
+      ".timeline.v1.VideoUploadR\006upload\"\220\001\n\032Com" +
+      "pleteVideoUploadRequest\022\031\n\010event_id\030\n \001(" +
+      "\tR\007eventId\022\033\n\tupload_id\030\024 \001(\tR\010uploadId\022" +
+      "\031\n\010start_ms\030\036 \001(\003R\007startMs\022\037\n\013duration_m" +
+      "s\030( \001(\003R\ndurationMs\"O\n\033CompleteVideoUplo" +
+      "adResponse\0220\n\006upload\030\n \001(\0132\030.timeline.v1" +
+      ".VideoUploadR\006upload\"R\n\030DeleteVideoUploa" +
+      "dRequest\022\031\n\010event_id\030\n \001(\tR\007eventId\022\033\n\tu" +
+      "pload_id\030\024 \001(\tR\010uploadId\"\033\n\031DeleteVideoU" +
+      "ploadResponse2\221\036\n\017TimelineService\022q\n\rLis" +
+      "tTimelines\022!.timeline.v1.ListTimelinesRe" +
+      "quest\032\".timeline.v1.ListTimelinesRespons" +
+      "e\"\031\322\363\030\025R\023timeline:entry:read\022k\n\013GetTimel" +
+      "ine\022\037.timeline.v1.GetTimelineRequest\032 .t" +
+      "imeline.v1.GetTimelineResponse\"\031\322\363\030\025R\023ti" +
+      "meline:entry:read\022u\n\016CreateTimeline\022\".ti" +
+      "meline.v1.CreateTimelineRequest\032#.timeli" +
+      "ne.v1.CreateTimelineResponse\"\032\322\363\030\026R\024time" +
+      "line:entry:write\022u\n\016UpdateTimeline\022\".tim" +
+      "eline.v1.UpdateTimelineRequest\032#.timelin" +
+      "e.v1.UpdateTimelineResponse\"\032\322\363\030\026R\024timel" +
+      "ine:entry:write\022u\n\016DeleteTimeline\022\".time" +
+      "line.v1.DeleteTimelineRequest\032#.timeline" +
+      ".v1.DeleteTimelineResponse\"\032\322\363\030\026R\024timeli" +
+      "ne:entry:write\022h\n\nListEvents\022\036.timeline." +
+      "v1.ListEventsRequest\032\037.timeline.v1.ListE" +
+      "ventsResponse\"\031\322\363\030\025R\023timeline:entry:read" +
+      "\022}\n\021ListTimelineYears\022%.timeline.v1.List" +
+      "TimelineYearsRequest\032&.timeline.v1.ListT" +
+      "imelineYearsResponse\"\031\322\363\030\025R\023timeline:ent" +
+      "ry:read\022b\n\010GetEvent\022\034.timeline.v1.GetEve" +
+      "ntRequest\032\035.timeline.v1.GetEventResponse" +
+      "\"\031\322\363\030\025R\023timeline:entry:read\022l\n\013CreateEve" +
+      "nt\022\037.timeline.v1.CreateEventRequest\032 .ti" +
+      "meline.v1.CreateEventResponse\"\032\322\363\030\026R\024tim" +
+      "eline:entry:write\022l\n\013UpdateEvent\022\037.timel" +
+      "ine.v1.UpdateEventRequest\032 .timeline.v1." +
+      "UpdateEventResponse\"\032\322\363\030\026R\024timeline:entr" +
+      "y:write\022l\n\013DeleteEvent\022\037.timeline.v1.Del" +
+      "eteEventRequest\032 .timeline.v1.DeleteEven" +
+      "tResponse\"\032\322\363\030\026R\024timeline:entry:write\022t\n" +
+      "\016ListCategories\022\".timeline.v1.ListCatego" +
+      "riesRequest\032#.timeline.v1.ListCategories" +
+      "Response\"\031\322\363\030\025R\023timeline:entry:read\022u\n\016C" +
+      "reateCategory\022\".timeline.v1.CreateCatego" +
+      "ryRequest\032#.timeline.v1.CreateCategoryRe" +
+      "sponse\"\032\322\363\030\026R\024timeline:entry:write\022u\n\016De" +
+      "leteCategory\022\".timeline.v1.DeleteCategor" +
+      "yRequest\032#.timeline.v1.DeleteCategoryRes" +
+      "ponse\"\032\322\363\030\026R\024timeline:entry:write\022k\n\nUpl" +
+      "oadFile\022\036.timeline.v1.UploadFileRequest\032" +
+      "\037.timeline.v1.UploadFileResponse\"\032\322\363\030\026R\024" +
+      "timeline:entry:write(\001\022t\n\016ListEventFiles" +
+      "\022\".timeline.v1.ListEventFilesRequest\032#.t" +
+      "imeline.v1.ListEventFilesResponse\"\031\322\363\030\025R" +
+      "\023timeline:entry:read\022e\n\014DownloadFile\022 .t" +
+      "imeline.v1.DownloadFileRequest\032\026.timelin" +
+      "e.v1.FileChunk\"\031\322\363\030\025R\023timeline:entry:rea" +
+      "d0\001\022x\n\017DeleteEventFile\022#.timeline.v1.Del" +
+      "eteEventFileRequest\032$.timeline.v1.Delete" +
+      "EventFileResponse\"\032\322\363\030\026R\024timeline:entry:" +
+      "write\022}\n\021GetUploadSettings\022%.timeline.v1" +
+      ".GetUploadSettingsRequest\032&.timeline.v1." +
+      "GetUploadSettingsResponse\"\031\322\363\030\025R\023timelin" +
+      "e:entry:read\022~\n\021CreateVideoUpload\022%.time" +
+      "line.v1.CreateVideoUploadRequest\032&.timel" +
+      "ine.v1.CreateVideoUploadResponse\"\032\322\363\030\026R\024" +
+      "timeline:entry:write\022\204\001\n\023RequestVideoPre" +
+      "view\022\'.timeline.v1.RequestVideoPreviewRe" +
+      "quest\032(.timeline.v1.RequestVideoPreviewR" +
+      "esponse\"\032\322\363\030\026R\024timeline:entry:write\022\204\001\n\023" +
+      "CompleteVideoUpload\022\'.timeline.v1.Comple" +
+      "teVideoUploadRequest\032(.timeline.v1.Compl" +
+      "eteVideoUploadResponse\"\032\322\363\030\026R\024timeline:e" +
+      "ntry:write\022~\n\021DeleteVideoUpload\022%.timeli" +
+      "ne.v1.DeleteVideoUploadRequest\032&.timelin" +
+      "e.v1.DeleteVideoUploadResponse\"\032\322\363\030\026R\024ti" +
+      "meline:entry:write\022k\n\013ListSharing\022\037.time" +
+      "line.v1.ListSharingRequest\032 .timeline.v1" +
+      ".ListSharingResponse\"\031\322\363\030\025R\023timeline:ent" +
+      "ry:read\022c\n\010AddGrant\022\034.timeline.v1.AddGra" +
+      "ntRequest\032\035.timeline.v1.AddGrantResponse" +
+      "\"\032\322\363\030\026R\024timeline:entry:write\022x\n\017UpdateGr" +
+      "antRole\022#.timeline.v1.UpdateGrantRoleReq" +
+      "uest\032$.timeline.v1.UpdateGrantRoleRespon" +
+      "se\"\032\322\363\030\026R\024timeline:entry:write\022l\n\013Revoke" +
+      "Grant\022\037.timeline.v1.RevokeGrantRequest\032 " +
+      ".timeline.v1.RevokeGrantResponse\"\032\322\363\030\026R\024" +
+      "timeline:entry:write\022o\n\014SetEventMode\022 .t" +
+      "imeline.v1.SetEventModeRequest\032!.timelin" +
+      "e.v1.SetEventModeResponse\"\032\322\363\030\026R\024timelin" +
+      "e:entry:write\022{\n\020CreatePublicLink\022$.time" +
+      "line.v1.CreatePublicLinkRequest\032%.timeli" +
+      "ne.v1.CreatePublicLinkResponse\"\032\322\363\030\026R\024ti" +
+      "meline:entry:write\022{\n\020RevokePublicLink\022$" +
+      ".timeline.v1.RevokePublicLinkRequest\032%.t" +
+      "imeline.v1.RevokePublicLinkResponse\"\032\322\363\030" +
+      "\026R\024timeline:entry:write\022z\n\020ListSharedWit" +
+      "hMe\022$.timeline.v1.ListSharedWithMeReques" +
+      "t\032%.timeline.v1.ListSharedWithMeResponse" +
+      "\"\031\322\363\030\025R\023timeline:entry:read\022k\n\021GetPublic" +
+      "Resource\022%.timeline.v1.GetPublicResource" +
+      "Request\032&.timeline.v1.GetPublicResourceR" +
+      "esponse\"\007\322\363\030\003\360\001\001\022_\n\022DownloadPublicFile\022&" +
+      ".timeline.v1.DownloadPublicFileRequest\032\026" +
+      ".timeline.v1.FileChunk\"\007\322\363\030\003\360\001\0010\001B3Z1git" +
+      "hub.com/huponx/protogen/timeline/v1;time" +
+      "linev1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -65406,7 +66110,7 @@ public final class TimelineOuterClass {
     internal_static_timeline_v1_EventFile_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_timeline_v1_EventFile_descriptor,
-        new java.lang.String[] { "Id", "Name", "ContentType", "SizeBytes", "HasThumbnail", "HasLocation", "Latitude", "Longitude", });
+        new java.lang.String[] { "Id", "Name", "ContentType", "SizeBytes", "HasThumbnail", "HasLocation", "Latitude", "Longitude", "Peaks", });
     internal_static_timeline_v1_Event_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_timeline_v1_Event_fieldAccessorTable = new
@@ -65790,7 +66494,7 @@ public final class TimelineOuterClass {
     internal_static_timeline_v1_PublicFile_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_timeline_v1_PublicFile_descriptor,
-        new java.lang.String[] { "Id", "Name", "ContentType", "SizeBytes", "HasThumbnail", });
+        new java.lang.String[] { "Id", "Name", "ContentType", "SizeBytes", "HasThumbnail", "Peaks", });
     internal_static_timeline_v1_PublicEvent_descriptor =
       getDescriptor().getMessageTypes().get(66);
     internal_static_timeline_v1_PublicEvent_fieldAccessorTable = new
@@ -65814,7 +66518,7 @@ public final class TimelineOuterClass {
     internal_static_timeline_v1_VideoUpload_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_timeline_v1_VideoUpload_descriptor,
-        new java.lang.String[] { "Id", "Name", "Status", "Error", "PreviewUrl", "SourceDurationMs", });
+        new java.lang.String[] { "Id", "Name", "Status", "Error", "PreviewUrl", "SourceDurationMs", "Kind", });
     internal_static_timeline_v1_GetUploadSettingsRequest_descriptor =
       getDescriptor().getMessageTypes().get(70);
     internal_static_timeline_v1_GetUploadSettingsRequest_fieldAccessorTable = new
@@ -65826,13 +66530,13 @@ public final class TimelineOuterClass {
     internal_static_timeline_v1_GetUploadSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_timeline_v1_GetUploadSettingsResponse_descriptor,
-        new java.lang.String[] { "VideoEnabled", "MaxVideoDurationMs", "MaxVideoUploadBytes", });
+        new java.lang.String[] { "VideoEnabled", "MaxVideoDurationMs", "MaxVideoUploadBytes", "AudioEnabled", "MaxAudioDurationMs", });
     internal_static_timeline_v1_CreateVideoUploadRequest_descriptor =
       getDescriptor().getMessageTypes().get(72);
     internal_static_timeline_v1_CreateVideoUploadRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_timeline_v1_CreateVideoUploadRequest_descriptor,
-        new java.lang.String[] { "EventId", "Id", "Name", "SizeBytes", "Location", });
+        new java.lang.String[] { "EventId", "Id", "Name", "SizeBytes", "Location", "Kind", });
     internal_static_timeline_v1_CreateVideoUploadResponse_descriptor =
       getDescriptor().getMessageTypes().get(73);
     internal_static_timeline_v1_CreateVideoUploadResponse_fieldAccessorTable = new

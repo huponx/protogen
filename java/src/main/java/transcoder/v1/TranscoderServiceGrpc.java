@@ -4,12 +4,13 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  * <pre>
- * TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+ * TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+ * AAC file (m4a). It is for other services
  * only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
  * holds no key of any bucket: the caller gives signed PUT links for the results.
  * A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
- * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
- * write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+ * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+ * audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
  * </pre>
  */
 @javax.annotation.Generated(
@@ -224,12 +225,13 @@ public final class TranscoderServiceGrpc {
 
   /**
    * <pre>
-   * TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+   * TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+   * AAC file (m4a). It is for other services
    * only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
    * holds no key of any bucket: the caller gives signed PUT links for the results.
    * A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
-   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
-   * write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+   * audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
    * </pre>
    */
   public interface AsyncService {
@@ -285,12 +287,13 @@ public final class TranscoderServiceGrpc {
   /**
    * Base class for the server implementation of the service TranscoderService.
    * <pre>
-   * TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+   * TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+   * AAC file (m4a). It is for other services
    * only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
    * holds no key of any bucket: the caller gives signed PUT links for the results.
    * A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
-   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
-   * write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+   * audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
    * </pre>
    */
   public static abstract class TranscoderServiceImplBase
@@ -304,12 +307,13 @@ public final class TranscoderServiceGrpc {
   /**
    * A stub to allow clients to do asynchronous rpc calls to service TranscoderService.
    * <pre>
-   * TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+   * TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+   * AAC file (m4a). It is for other services
    * only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
    * holds no key of any bucket: the caller gives signed PUT links for the results.
    * A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
-   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
-   * write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+   * audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
    * </pre>
    */
   public static final class TranscoderServiceStub
@@ -381,12 +385,13 @@ public final class TranscoderServiceGrpc {
   /**
    * A stub to allow clients to do synchronous rpc calls to service TranscoderService.
    * <pre>
-   * TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+   * TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+   * AAC file (m4a). It is for other services
    * only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
    * holds no key of any bucket: the caller gives signed PUT links for the results.
    * A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
-   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
-   * write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+   * audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
    * </pre>
    */
   public static final class TranscoderServiceBlockingStub
@@ -453,12 +458,13 @@ public final class TranscoderServiceGrpc {
   /**
    * A stub to allow clients to do ListenableFuture-style rpc calls to service TranscoderService.
    * <pre>
-   * TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+   * TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+   * AAC file (m4a). It is for other services
    * only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
    * holds no key of any bucket: the caller gives signed PUT links for the results.
    * A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
-   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
-   * write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+   * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+   * audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
    * </pre>
    */
   public static final class TranscoderServiceFutureStub

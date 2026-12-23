@@ -9,9 +9,11 @@ package com.huponx.protogen.timeline.v1
   *   "uploading", "preview" (a preview is being made), "choosing" (the preview is ready, or the upload waits for the
   *   part to keep), "processing" or "failed".
   * @param error
-  *   With "failed": "not_a_video", "too_long", "too_large", "bad_start", "expired" or "failed".
+  *   With "failed": "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "expired" or "failed".
   * @param previewUrl
   *   A signed link of the preview, with "choosing" when one was asked for.
+  * @param kind
+  *   "video" or "audio".
   */
 @SerialVersionUID(0L)
 final case class VideoUpload(
@@ -21,6 +23,7 @@ final case class VideoUpload(
     error: _root_.scala.Predef.String = "",
     previewUrl: _root_.scala.Predef.String = "",
     sourceDurationMs: _root_.scala.Long = 0L,
+    kind: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[VideoUpload] {
     @transient
@@ -67,6 +70,13 @@ final case class VideoUpload(
         val __value = sourceDurationMs
         if (__value != 0L) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(60, __value)
+        }
+      };
+      
+      {
+        val __value = kind
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(70, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -118,6 +128,12 @@ final case class VideoUpload(
           _output__.writeInt64(60, __v)
         }
       };
+      {
+        val __v = kind
+        if (!__v.isEmpty) {
+          _output__.writeString(70, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): VideoUpload = copy(id = __v)
@@ -126,6 +142,7 @@ final case class VideoUpload(
     def withError(__v: _root_.scala.Predef.String): VideoUpload = copy(error = __v)
     def withPreviewUrl(__v: _root_.scala.Predef.String): VideoUpload = copy(previewUrl = __v)
     def withSourceDurationMs(__v: _root_.scala.Long): VideoUpload = copy(sourceDurationMs = __v)
+    def withKind(__v: _root_.scala.Predef.String): VideoUpload = copy(kind = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -154,6 +171,10 @@ final case class VideoUpload(
           val __t = sourceDurationMs
           if (__t != 0L) __t else null
         }
+        case 70 => {
+          val __t = kind
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -165,6 +186,7 @@ final case class VideoUpload(
         case 40 => _root_.scalapb.descriptors.PString(error)
         case 50 => _root_.scalapb.descriptors.PString(previewUrl)
         case 60 => _root_.scalapb.descriptors.PLong(sourceDurationMs)
+        case 70 => _root_.scalapb.descriptors.PString(kind)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -181,6 +203,7 @@ object VideoUpload extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
     var __error: _root_.scala.Predef.String = ""
     var __previewUrl: _root_.scala.Predef.String = ""
     var __sourceDurationMs: _root_.scala.Long = 0L
+    var __kind: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -199,6 +222,8 @@ object VideoUpload extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
           __previewUrl = _input__.readStringRequireUtf8()
         case 480 =>
           __sourceDurationMs = _input__.readInt64()
+        case 562 =>
+          __kind = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -213,6 +238,7 @@ object VideoUpload extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
         error = __error,
         previewUrl = __previewUrl,
         sourceDurationMs = __sourceDurationMs,
+        kind = __kind,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -225,7 +251,8 @@ object VideoUpload extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
         status = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         error = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         previewUrl = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        sourceDurationMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        sourceDurationMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        kind = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -240,7 +267,8 @@ object VideoUpload extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
     status = "",
     error = "",
     previewUrl = "",
-    sourceDurationMs = 0L
+    sourceDurationMs = 0L,
+    kind = ""
   )
   implicit class VideoUploadLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.timeline.v1.VideoUpload]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.timeline.v1.VideoUpload](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -249,6 +277,7 @@ object VideoUpload extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
     def error: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.error)((c_, f_) => c_.copy(error = f_))
     def previewUrl: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.previewUrl)((c_, f_) => c_.copy(previewUrl = f_))
     def sourceDurationMs: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.sourceDurationMs)((c_, f_) => c_.copy(sourceDurationMs = f_))
+    def kind: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.kind)((c_, f_) => c_.copy(kind = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val NAME_FIELD_NUMBER = 20
@@ -256,20 +285,23 @@ object VideoUpload extends scalapb.GeneratedMessageCompanion[com.huponx.protogen
   final val ERROR_FIELD_NUMBER = 40
   final val PREVIEW_URL_FIELD_NUMBER = 50
   final val SOURCE_DURATION_MS_FIELD_NUMBER = 60
+  final val KIND_FIELD_NUMBER = 70
   def of(
     id: _root_.scala.Predef.String,
     name: _root_.scala.Predef.String,
     status: _root_.scala.Predef.String,
     error: _root_.scala.Predef.String,
     previewUrl: _root_.scala.Predef.String,
-    sourceDurationMs: _root_.scala.Long
+    sourceDurationMs: _root_.scala.Long,
+    kind: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.timeline.v1.VideoUpload = _root_.com.huponx.protogen.timeline.v1.VideoUpload(
     id,
     name,
     status,
     error,
     previewUrl,
-    sourceDurationMs
+    sourceDurationMs,
+    kind
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[timeline.v1.VideoUpload])
 }
