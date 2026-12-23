@@ -9,6 +9,8 @@ package com.huponx.protogen.timeline.v1
   *   "keep" keeps where a picture was taken; anything else does not. The stored file has no metadata either way.
   * @param latitude
   *   Read by the client before it made a large picture smaller; used with "keep" when the data says nothing.
+  * @param resize
+  *   "reduce" keeps a smaller copy of a camera photo (JPEG) instead of the original; anything else keeps the picture.
   */
 @SerialVersionUID(0L)
 final case class UploadFileRequest(
@@ -18,6 +20,7 @@ final case class UploadFileRequest(
     location: _root_.scala.Predef.String = "",
     latitude: _root_.scala.Double = 0.0,
     longitude: _root_.scala.Double = 0.0,
+    resize: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[UploadFileRequest] {
     @transient
@@ -64,6 +67,13 @@ final case class UploadFileRequest(
         val __value = longitude
         if (__value != 0.0) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeDoubleSize(60, __value)
+        }
+      };
+      
+      {
+        val __value = resize
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(70, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -115,6 +125,12 @@ final case class UploadFileRequest(
           _output__.writeDouble(60, __v)
         }
       };
+      {
+        val __v = resize
+        if (!__v.isEmpty) {
+          _output__.writeString(70, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withEventId(__v: _root_.scala.Predef.String): UploadFileRequest = copy(eventId = __v)
@@ -123,6 +139,7 @@ final case class UploadFileRequest(
     def withLocation(__v: _root_.scala.Predef.String): UploadFileRequest = copy(location = __v)
     def withLatitude(__v: _root_.scala.Double): UploadFileRequest = copy(latitude = __v)
     def withLongitude(__v: _root_.scala.Double): UploadFileRequest = copy(longitude = __v)
+    def withResize(__v: _root_.scala.Predef.String): UploadFileRequest = copy(resize = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -151,6 +168,10 @@ final case class UploadFileRequest(
           val __t = longitude
           if (__t != 0.0) __t else null
         }
+        case 70 => {
+          val __t = resize
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -162,6 +183,7 @@ final case class UploadFileRequest(
         case 40 => _root_.scalapb.descriptors.PString(location)
         case 50 => _root_.scalapb.descriptors.PDouble(latitude)
         case 60 => _root_.scalapb.descriptors.PDouble(longitude)
+        case 70 => _root_.scalapb.descriptors.PString(resize)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -178,6 +200,7 @@ object UploadFileRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     var __location: _root_.scala.Predef.String = ""
     var __latitude: _root_.scala.Double = 0.0
     var __longitude: _root_.scala.Double = 0.0
+    var __resize: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -196,6 +219,8 @@ object UploadFileRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
           __latitude = _input__.readDouble()
         case 481 =>
           __longitude = _input__.readDouble()
+        case 562 =>
+          __resize = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -210,6 +235,7 @@ object UploadFileRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
         location = __location,
         latitude = __latitude,
         longitude = __longitude,
+        resize = __resize,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -222,7 +248,8 @@ object UploadFileRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
         data = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.com.google.protobuf.ByteString]).getOrElse(_root_.com.google.protobuf.ByteString.EMPTY),
         location = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         latitude = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Double]).getOrElse(0.0),
-        longitude = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Double]).getOrElse(0.0)
+        longitude = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Double]).getOrElse(0.0),
+        resize = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -237,7 +264,8 @@ object UploadFileRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     data = _root_.com.google.protobuf.ByteString.EMPTY,
     location = "",
     latitude = 0.0,
-    longitude = 0.0
+    longitude = 0.0,
+    resize = ""
   )
   implicit class UploadFileRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.timeline.v1.UploadFileRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.timeline.v1.UploadFileRequest](_l) {
     def eventId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.eventId)((c_, f_) => c_.copy(eventId = f_))
@@ -246,6 +274,7 @@ object UploadFileRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
     def location: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.location)((c_, f_) => c_.copy(location = f_))
     def latitude: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Double] = field(_.latitude)((c_, f_) => c_.copy(latitude = f_))
     def longitude: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Double] = field(_.longitude)((c_, f_) => c_.copy(longitude = f_))
+    def resize: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.resize)((c_, f_) => c_.copy(resize = f_))
   }
   final val EVENT_ID_FIELD_NUMBER = 10
   final val NAME_FIELD_NUMBER = 20
@@ -253,20 +282,23 @@ object UploadFileRequest extends scalapb.GeneratedMessageCompanion[com.huponx.pr
   final val LOCATION_FIELD_NUMBER = 40
   final val LATITUDE_FIELD_NUMBER = 50
   final val LONGITUDE_FIELD_NUMBER = 60
+  final val RESIZE_FIELD_NUMBER = 70
   def of(
     eventId: _root_.scala.Predef.String,
     name: _root_.scala.Predef.String,
     data: _root_.com.google.protobuf.ByteString,
     location: _root_.scala.Predef.String,
     latitude: _root_.scala.Double,
-    longitude: _root_.scala.Double
+    longitude: _root_.scala.Double,
+    resize: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.timeline.v1.UploadFileRequest = _root_.com.huponx.protogen.timeline.v1.UploadFileRequest(
     eventId,
     name,
     data,
     location,
     latitude,
-    longitude
+    longitude,
+    resize
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[timeline.v1.UploadFileRequest])
 }

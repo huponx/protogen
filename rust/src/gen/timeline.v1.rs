@@ -366,6 +366,9 @@ pub struct UploadFileRequest {
     pub latitude: f64,
     #[prost(double, tag="60")]
     pub longitude: f64,
+    /// "reduce" keeps a smaller copy of a camera photo (JPEG) instead of the original; anything else keeps the picture.
+    #[prost(string, tag="70")]
+    pub resize: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
