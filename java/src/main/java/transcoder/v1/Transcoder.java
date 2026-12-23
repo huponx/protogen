@@ -64,6 +64,26 @@ public final class Transcoder {
      * @return The hasAudio.
      */
     boolean getHasAudio();
+
+    /**
+     * <pre>
+     * The size of the audio file of an audio job; the other sizes are then 0.
+     * </pre>
+     *
+     * <code>int64 audio_bytes = 70 [json_name = "audioBytes"];</code>
+     * @return The audioBytes.
+     */
+    long getAudioBytes();
+
+    /**
+     * <pre>
+     * The waveform of the audio file: the loudness of 48 equal parts, one byte each (255 is the loudest).
+     * </pre>
+     *
+     * <code>bytes peaks = 80 [json_name = "peaks"];</code>
+     * @return The peaks.
+     */
+    com.google.protobuf.ByteString getPeaks();
   }
   /**
    * Protobuf type {@code transcoder.v1.ClipResult}
@@ -87,6 +107,7 @@ public final class Transcoder {
       super(builder);
     }
     private ClipResult() {
+      peaks_ = com.google.protobuf.ByteString.EMPTY;
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -168,6 +189,36 @@ public final class Transcoder {
       return hasAudio_;
     }
 
+    public static final int AUDIO_BYTES_FIELD_NUMBER = 70;
+    private long audioBytes_ = 0L;
+    /**
+     * <pre>
+     * The size of the audio file of an audio job; the other sizes are then 0.
+     * </pre>
+     *
+     * <code>int64 audio_bytes = 70 [json_name = "audioBytes"];</code>
+     * @return The audioBytes.
+     */
+    @java.lang.Override
+    public long getAudioBytes() {
+      return audioBytes_;
+    }
+
+    public static final int PEAKS_FIELD_NUMBER = 80;
+    private com.google.protobuf.ByteString peaks_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * The waveform of the audio file: the loudness of 48 equal parts, one byte each (255 is the loudest).
+     * </pre>
+     *
+     * <code>bytes peaks = 80 [json_name = "peaks"];</code>
+     * @return The peaks.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getPeaks() {
+      return peaks_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -199,6 +250,12 @@ public final class Transcoder {
       }
       if (hasAudio_ != false) {
         output.writeBool(60, hasAudio_);
+      }
+      if (audioBytes_ != 0L) {
+        output.writeInt64(70, audioBytes_);
+      }
+      if (!peaks_.isEmpty()) {
+        output.writeBytes(80, peaks_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -233,6 +290,14 @@ public final class Transcoder {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(60, hasAudio_);
       }
+      if (audioBytes_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(70, audioBytes_);
+      }
+      if (!peaks_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(80, peaks_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -260,6 +325,10 @@ public final class Transcoder {
           != other.getPosterBytes()) return false;
       if (getHasAudio()
           != other.getHasAudio()) return false;
+      if (getAudioBytes()
+          != other.getAudioBytes()) return false;
+      if (!getPeaks()
+          .equals(other.getPeaks())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -287,6 +356,11 @@ public final class Transcoder {
       hash = (37 * hash) + HAS_AUDIO_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getHasAudio());
+      hash = (37 * hash) + AUDIO_BYTES_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getAudioBytes());
+      hash = (37 * hash) + PEAKS_FIELD_NUMBER;
+      hash = (53 * hash) + getPeaks().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -424,6 +498,8 @@ public final class Transcoder {
         videoBytes_ = 0L;
         posterBytes_ = 0L;
         hasAudio_ = false;
+        audioBytes_ = 0L;
+        peaks_ = com.google.protobuf.ByteString.EMPTY;
         return this;
       }
 
@@ -475,6 +551,12 @@ public final class Transcoder {
         if (((from_bitField0_ & 0x00000020) != 0)) {
           result.hasAudio_ = hasAudio_;
         }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.audioBytes_ = audioBytes_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.peaks_ = peaks_;
+        }
       }
 
       @java.lang.Override
@@ -506,6 +588,12 @@ public final class Transcoder {
         }
         if (other.getHasAudio() != false) {
           setHasAudio(other.getHasAudio());
+        }
+        if (other.getAudioBytes() != 0L) {
+          setAudioBytes(other.getAudioBytes());
+        }
+        if (other.getPeaks() != com.google.protobuf.ByteString.EMPTY) {
+          setPeaks(other.getPeaks());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -563,6 +651,16 @@ public final class Transcoder {
                 bitField0_ |= 0x00000020;
                 break;
               } // case 480
+              case 560: {
+                audioBytes_ = input.readInt64();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 560
+              case 642: {
+                peaks_ = input.readBytes();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 642
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -768,6 +866,94 @@ public final class Transcoder {
       public Builder clearHasAudio() {
         bitField0_ = (bitField0_ & ~0x00000020);
         hasAudio_ = false;
+        onChanged();
+        return this;
+      }
+
+      private long audioBytes_ ;
+      /**
+       * <pre>
+       * The size of the audio file of an audio job; the other sizes are then 0.
+       * </pre>
+       *
+       * <code>int64 audio_bytes = 70 [json_name = "audioBytes"];</code>
+       * @return The audioBytes.
+       */
+      @java.lang.Override
+      public long getAudioBytes() {
+        return audioBytes_;
+      }
+      /**
+       * <pre>
+       * The size of the audio file of an audio job; the other sizes are then 0.
+       * </pre>
+       *
+       * <code>int64 audio_bytes = 70 [json_name = "audioBytes"];</code>
+       * @param value The audioBytes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAudioBytes(long value) {
+
+        audioBytes_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The size of the audio file of an audio job; the other sizes are then 0.
+       * </pre>
+       *
+       * <code>int64 audio_bytes = 70 [json_name = "audioBytes"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAudioBytes() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        audioBytes_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString peaks_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * The waveform of the audio file: the loudness of 48 equal parts, one byte each (255 is the loudest).
+       * </pre>
+       *
+       * <code>bytes peaks = 80 [json_name = "peaks"];</code>
+       * @return The peaks.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getPeaks() {
+        return peaks_;
+      }
+      /**
+       * <pre>
+       * The waveform of the audio file: the loudness of 48 equal parts, one byte each (255 is the loudest).
+       * </pre>
+       *
+       * <code>bytes peaks = 80 [json_name = "peaks"];</code>
+       * @param value The peaks to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPeaks(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        peaks_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The waveform of the audio file: the loudness of 48 equal parts, one byte each (255 is the loudest).
+       * </pre>
+       *
+       * <code>bytes peaks = 80 [json_name = "peaks"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPeaks() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        peaks_ = getDefaultInstance().getPeaks();
         onChanged();
         return this;
       }
@@ -1391,7 +1577,7 @@ public final class Transcoder {
 
     /**
      * <pre>
-     * A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+     * A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
      * "failed".
      * </pre>
      *
@@ -1401,7 +1587,7 @@ public final class Transcoder {
     java.lang.String getError();
     /**
      * <pre>
-     * A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+     * A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
      * "failed".
      * </pre>
      *
@@ -1688,7 +1874,7 @@ public final class Transcoder {
     private volatile java.lang.Object error_ = "";
     /**
      * <pre>
-     * A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+     * A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
      * "failed".
      * </pre>
      *
@@ -1710,7 +1896,7 @@ public final class Transcoder {
     }
     /**
      * <pre>
-     * A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+     * A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
      * "failed".
      * </pre>
      *
@@ -2696,7 +2882,7 @@ public final class Transcoder {
       private java.lang.Object error_ = "";
       /**
        * <pre>
-       * A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+       * A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
        * "failed".
        * </pre>
        *
@@ -2717,7 +2903,7 @@ public final class Transcoder {
       }
       /**
        * <pre>
-       * A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+       * A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
        * "failed".
        * </pre>
        *
@@ -2739,7 +2925,7 @@ public final class Transcoder {
       }
       /**
        * <pre>
-       * A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+       * A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
        * "failed".
        * </pre>
        *
@@ -2757,7 +2943,7 @@ public final class Transcoder {
       }
       /**
        * <pre>
-       * A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+       * A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
        * "failed".
        * </pre>
        *
@@ -2772,7 +2958,7 @@ public final class Transcoder {
       }
       /**
        * <pre>
-       * A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+       * A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
        * "failed".
        * </pre>
        *
@@ -5964,6 +6150,34 @@ public final class Transcoder {
      * @return The maxVideoBytes.
      */
     long getMaxVideoBytes();
+
+    /**
+     * <pre>
+     * A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+     * duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+     * </pre>
+     *
+     * <code>string audio_put_url = 80 [json_name = "audioPutUrl"];</code>
+     * @return The audioPutUrl.
+     */
+    java.lang.String getAudioPutUrl();
+    /**
+     * <pre>
+     * A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+     * duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+     * </pre>
+     *
+     * <code>string audio_put_url = 80 [json_name = "audioPutUrl"];</code>
+     * @return The bytes for audioPutUrl.
+     */
+    com.google.protobuf.ByteString
+        getAudioPutUrlBytes();
+
+    /**
+     * <code>int64 max_audio_bytes = 90 [json_name = "maxAudioBytes"];</code>
+     * @return The maxAudioBytes.
+     */
+    long getMaxAudioBytes();
   }
   /**
    * Protobuf type {@code transcoder.v1.StartJobRequest}
@@ -5990,6 +6204,7 @@ public final class Transcoder {
       id_ = "";
       videoPutUrl_ = "";
       posterPutUrl_ = "";
+      audioPutUrl_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -6182,6 +6397,66 @@ public final class Transcoder {
       return maxVideoBytes_;
     }
 
+    public static final int AUDIO_PUT_URL_FIELD_NUMBER = 80;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object audioPutUrl_ = "";
+    /**
+     * <pre>
+     * A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+     * duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+     * </pre>
+     *
+     * <code>string audio_put_url = 80 [json_name = "audioPutUrl"];</code>
+     * @return The audioPutUrl.
+     */
+    @java.lang.Override
+    public java.lang.String getAudioPutUrl() {
+      java.lang.Object ref = audioPutUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        audioPutUrl_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+     * duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+     * </pre>
+     *
+     * <code>string audio_put_url = 80 [json_name = "audioPutUrl"];</code>
+     * @return The bytes for audioPutUrl.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAudioPutUrlBytes() {
+      java.lang.Object ref = audioPutUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        audioPutUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int MAX_AUDIO_BYTES_FIELD_NUMBER = 90;
+    private long maxAudioBytes_ = 0L;
+    /**
+     * <code>int64 max_audio_bytes = 90 [json_name = "maxAudioBytes"];</code>
+     * @return The maxAudioBytes.
+     */
+    @java.lang.Override
+    public long getMaxAudioBytes() {
+      return maxAudioBytes_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -6217,6 +6492,12 @@ public final class Transcoder {
       if (maxVideoBytes_ != 0L) {
         output.writeInt64(70, maxVideoBytes_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(audioPutUrl_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 80, audioPutUrl_);
+      }
+      if (maxAudioBytes_ != 0L) {
+        output.writeInt64(90, maxAudioBytes_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -6251,6 +6532,13 @@ public final class Transcoder {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(70, maxVideoBytes_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(audioPutUrl_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(80, audioPutUrl_);
+      }
+      if (maxAudioBytes_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(90, maxAudioBytes_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -6280,6 +6568,10 @@ public final class Transcoder {
           .equals(other.getPosterPutUrl())) return false;
       if (getMaxVideoBytes()
           != other.getMaxVideoBytes()) return false;
+      if (!getAudioPutUrl()
+          .equals(other.getAudioPutUrl())) return false;
+      if (getMaxAudioBytes()
+          != other.getMaxAudioBytes()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -6308,6 +6600,11 @@ public final class Transcoder {
       hash = (37 * hash) + MAX_VIDEO_BYTES_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getMaxVideoBytes());
+      hash = (37 * hash) + AUDIO_PUT_URL_FIELD_NUMBER;
+      hash = (53 * hash) + getAudioPutUrl().hashCode();
+      hash = (37 * hash) + MAX_AUDIO_BYTES_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getMaxAudioBytes());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -6446,6 +6743,8 @@ public final class Transcoder {
         videoPutUrl_ = "";
         posterPutUrl_ = "";
         maxVideoBytes_ = 0L;
+        audioPutUrl_ = "";
+        maxAudioBytes_ = 0L;
         return this;
       }
 
@@ -6500,6 +6799,12 @@ public final class Transcoder {
         if (((from_bitField0_ & 0x00000040) != 0)) {
           result.maxVideoBytes_ = maxVideoBytes_;
         }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.audioPutUrl_ = audioPutUrl_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.maxAudioBytes_ = maxAudioBytes_;
+        }
       }
 
       @java.lang.Override
@@ -6540,6 +6845,14 @@ public final class Transcoder {
         }
         if (other.getMaxVideoBytes() != 0L) {
           setMaxVideoBytes(other.getMaxVideoBytes());
+        }
+        if (!other.getAudioPutUrl().isEmpty()) {
+          audioPutUrl_ = other.audioPutUrl_;
+          bitField0_ |= 0x00000080;
+          onChanged();
+        }
+        if (other.getMaxAudioBytes() != 0L) {
+          setMaxAudioBytes(other.getMaxAudioBytes());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -6602,6 +6915,16 @@ public final class Transcoder {
                 bitField0_ |= 0x00000040;
                 break;
               } // case 560
+              case 642: {
+                audioPutUrl_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 642
+              case 720: {
+                maxAudioBytes_ = input.readInt64();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 720
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -7003,6 +7326,135 @@ public final class Transcoder {
       public Builder clearMaxVideoBytes() {
         bitField0_ = (bitField0_ & ~0x00000040);
         maxVideoBytes_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object audioPutUrl_ = "";
+      /**
+       * <pre>
+       * A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+       * duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+       * </pre>
+       *
+       * <code>string audio_put_url = 80 [json_name = "audioPutUrl"];</code>
+       * @return The audioPutUrl.
+       */
+      public java.lang.String getAudioPutUrl() {
+        java.lang.Object ref = audioPutUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          audioPutUrl_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+       * duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+       * </pre>
+       *
+       * <code>string audio_put_url = 80 [json_name = "audioPutUrl"];</code>
+       * @return The bytes for audioPutUrl.
+       */
+      public com.google.protobuf.ByteString
+          getAudioPutUrlBytes() {
+        java.lang.Object ref = audioPutUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          audioPutUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+       * duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+       * </pre>
+       *
+       * <code>string audio_put_url = 80 [json_name = "audioPutUrl"];</code>
+       * @param value The audioPutUrl to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAudioPutUrl(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        audioPutUrl_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+       * duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+       * </pre>
+       *
+       * <code>string audio_put_url = 80 [json_name = "audioPutUrl"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAudioPutUrl() {
+        audioPutUrl_ = getDefaultInstance().getAudioPutUrl();
+        bitField0_ = (bitField0_ & ~0x00000080);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+       * duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+       * </pre>
+       *
+       * <code>string audio_put_url = 80 [json_name = "audioPutUrl"];</code>
+       * @param value The bytes for audioPutUrl to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAudioPutUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        audioPutUrl_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+
+      private long maxAudioBytes_ ;
+      /**
+       * <code>int64 max_audio_bytes = 90 [json_name = "maxAudioBytes"];</code>
+       * @return The maxAudioBytes.
+       */
+      @java.lang.Override
+      public long getMaxAudioBytes() {
+        return maxAudioBytes_;
+      }
+      /**
+       * <code>int64 max_audio_bytes = 90 [json_name = "maxAudioBytes"];</code>
+       * @param value The maxAudioBytes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxAudioBytes(long value) {
+
+        maxAudioBytes_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 max_audio_bytes = 90 [json_name = "maxAudioBytes"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxAudioBytes() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        maxAudioBytes_ = 0L;
         onChanged();
         return this;
       }
@@ -9648,57 +10100,61 @@ public final class Transcoder {
   static {
     java.lang.String[] descriptorData = {
       "\n\036transcoder/v1/transcoder.proto\022\rtransc" +
-      "oder.v1\032\026authz/v1/options.proto\"\274\001\n\nClip" +
+      "oder.v1\032\026authz/v1/options.proto\"\363\001\n\nClip" +
       "Result\022\037\n\013duration_ms\030\n \001(\003R\ndurationMs\022" +
       "\024\n\005width\030\024 \001(\005R\005width\022\026\n\006height\030\036 \001(\005R\006h" +
       "eight\022\037\n\013video_bytes\030( \001(\003R\nvideoBytes\022!" +
       "\n\014poster_bytes\0302 \001(\003R\013posterBytes\022\033\n\thas" +
-      "_audio\030< \001(\010R\010hasAudio\"D\n\010Location\022\032\n\010la" +
-      "titude\030\n \001(\001R\010latitude\022\034\n\tlongitude\030\024 \001(" +
-      "\001R\tlongitude\"\347\002\n\003Job\022\016\n\002id\030\n \001(\tR\002id\022\026\n\006" +
-      "status\030\024 \001(\tR\006status\022%\n\016preview_status\030\036" +
-      " \001(\tR\rpreviewStatus\022\024\n\005error\030( \001(\tR\005erro" +
-      "r\022\035\n\nsize_bytes\0302 \001(\003R\tsizeBytes\022%\n\016rece" +
-      "ived_bytes\030< \001(\003R\rreceivedBytes\022,\n\022sourc" +
-      "e_duration_ms\030F \001(\003R\020sourceDurationMs\022\037\n" +
-      "\013preview_url\030P \001(\tR\npreviewUrl\0221\n\006result" +
-      "\030Z \001(\0132\031.transcoder.v1.ClipResultR\006resul" +
-      "t\0223\n\010location\030d \001(\0132\027.transcoder.v1.Loca" +
-      "tionR\010location\"A\n\020CreateJobRequest\022\016\n\002id" +
-      "\030\n \001(\tR\002id\022\035\n\nsize_bytes\030\024 \001(\003R\tsizeByte" +
-      "s\"\200\001\n\021CreateJobResponse\022$\n\003job\030\n \001(\0132\022.t" +
-      "ranscoder.v1.JobR\003job\022\035\n\nupload_url\030\024 \001(" +
-      "\tR\tuploadUrl\022&\n\017max_chunk_bytes\030\036 \001(\003R\rm" +
-      "axChunkBytes\"\'\n\025PreparePreviewRequest\022\016\n" +
-      "\002id\030\n \001(\tR\002id\">\n\026PreparePreviewResponse\022" +
-      "$\n\003job\030\n \001(\0132\022.transcoder.v1.JobR\003job\"\357\001" +
-      "\n\017StartJobRequest\022\016\n\002id\030\n \001(\tR\002id\022\031\n\010sta" +
-      "rt_ms\030\024 \001(\003R\007startMs\022\037\n\013duration_ms\030\036 \001(" +
-      "\003R\ndurationMs\022\036\n\nresolution\030( \001(\005R\nresol" +
-      "ution\022\"\n\rvideo_put_url\0302 \001(\tR\013videoPutUr" +
-      "l\022$\n\016poster_put_url\030< \001(\tR\014posterPutUrl\022" +
-      "&\n\017max_video_bytes\030F \001(\003R\rmaxVideoBytes\"" +
-      "8\n\020StartJobResponse\022$\n\003job\030\n \001(\0132\022.trans" +
-      "coder.v1.JobR\003job\"\037\n\rGetJobRequest\022\016\n\002id" +
-      "\030\n \001(\tR\002id\"6\n\016GetJobResponse\022$\n\003job\030\n \001(" +
-      "\0132\022.transcoder.v1.JobR\003job\"\"\n\020CancelJobR" +
-      "equest\022\016\n\002id\030\n \001(\tR\002id\"\023\n\021CancelJobRespo" +
-      "nse2\262\004\n\021TranscoderService\022j\n\tCreateJob\022\037" +
-      ".transcoder.v1.CreateJobRequest\032 .transc" +
-      "oder.v1.CreateJobResponse\"\032\322\363\030\026R\024transco" +
-      "der:job:write\022y\n\016PreparePreview\022$.transc" +
-      "oder.v1.PreparePreviewRequest\032%.transcod" +
-      "er.v1.PreparePreviewResponse\"\032\322\363\030\026R\024tran" +
-      "scoder:job:write\022g\n\010StartJob\022\036.transcode" +
-      "r.v1.StartJobRequest\032\037.transcoder.v1.Sta" +
-      "rtJobResponse\"\032\322\363\030\026R\024transcoder:job:writ" +
-      "e\022a\n\006GetJob\022\034.transcoder.v1.GetJobReques" +
-      "t\032\035.transcoder.v1.GetJobResponse\"\032\322\363\030\026R\024" +
-      "transcoder:job:write\022j\n\tCancelJob\022\037.tran" +
-      "scoder.v1.CancelJobRequest\032 .transcoder." +
-      "v1.CancelJobResponse\"\032\322\363\030\026R\024transcoder:j" +
-      "ob:writeB7Z5github.com/huponx/protogen/t" +
-      "ranscoder/v1;transcoderv1b\006proto3"
+      "_audio\030< \001(\010R\010hasAudio\022\037\n\013audio_bytes\030F " +
+      "\001(\003R\naudioBytes\022\024\n\005peaks\030P \001(\014R\005peaks\"D\n" +
+      "\010Location\022\032\n\010latitude\030\n \001(\001R\010latitude\022\034\n" +
+      "\tlongitude\030\024 \001(\001R\tlongitude\"\347\002\n\003Job\022\016\n\002i" +
+      "d\030\n \001(\tR\002id\022\026\n\006status\030\024 \001(\tR\006status\022%\n\016p" +
+      "review_status\030\036 \001(\tR\rpreviewStatus\022\024\n\005er" +
+      "ror\030( \001(\tR\005error\022\035\n\nsize_bytes\0302 \001(\003R\tsi" +
+      "zeBytes\022%\n\016received_bytes\030< \001(\003R\rreceive" +
+      "dBytes\022,\n\022source_duration_ms\030F \001(\003R\020sour" +
+      "ceDurationMs\022\037\n\013preview_url\030P \001(\tR\nprevi" +
+      "ewUrl\0221\n\006result\030Z \001(\0132\031.transcoder.v1.Cl" +
+      "ipResultR\006result\0223\n\010location\030d \001(\0132\027.tra" +
+      "nscoder.v1.LocationR\010location\"A\n\020CreateJ" +
+      "obRequest\022\016\n\002id\030\n \001(\tR\002id\022\035\n\nsize_bytes\030" +
+      "\024 \001(\003R\tsizeBytes\"\200\001\n\021CreateJobResponse\022$" +
+      "\n\003job\030\n \001(\0132\022.transcoder.v1.JobR\003job\022\035\n\n" +
+      "upload_url\030\024 \001(\tR\tuploadUrl\022&\n\017max_chunk" +
+      "_bytes\030\036 \001(\003R\rmaxChunkBytes\"\'\n\025PreparePr" +
+      "eviewRequest\022\016\n\002id\030\n \001(\tR\002id\">\n\026PrepareP" +
+      "reviewResponse\022$\n\003job\030\n \001(\0132\022.transcoder" +
+      ".v1.JobR\003job\"\273\002\n\017StartJobRequest\022\016\n\002id\030\n" +
+      " \001(\tR\002id\022\031\n\010start_ms\030\024 \001(\003R\007startMs\022\037\n\013d" +
+      "uration_ms\030\036 \001(\003R\ndurationMs\022\036\n\nresoluti" +
+      "on\030( \001(\005R\nresolution\022\"\n\rvideo_put_url\0302 " +
+      "\001(\tR\013videoPutUrl\022$\n\016poster_put_url\030< \001(\t" +
+      "R\014posterPutUrl\022&\n\017max_video_bytes\030F \001(\003R" +
+      "\rmaxVideoBytes\022\"\n\raudio_put_url\030P \001(\tR\013a" +
+      "udioPutUrl\022&\n\017max_audio_bytes\030Z \001(\003R\rmax" +
+      "AudioBytes\"8\n\020StartJobResponse\022$\n\003job\030\n " +
+      "\001(\0132\022.transcoder.v1.JobR\003job\"\037\n\rGetJobRe" +
+      "quest\022\016\n\002id\030\n \001(\tR\002id\"6\n\016GetJobResponse\022" +
+      "$\n\003job\030\n \001(\0132\022.transcoder.v1.JobR\003job\"\"\n" +
+      "\020CancelJobRequest\022\016\n\002id\030\n \001(\tR\002id\"\023\n\021Can" +
+      "celJobResponse2\262\004\n\021TranscoderService\022j\n\t" +
+      "CreateJob\022\037.transcoder.v1.CreateJobReque" +
+      "st\032 .transcoder.v1.CreateJobResponse\"\032\322\363" +
+      "\030\026R\024transcoder:job:write\022y\n\016PreparePrevi" +
+      "ew\022$.transcoder.v1.PreparePreviewRequest" +
+      "\032%.transcoder.v1.PreparePreviewResponse\"" +
+      "\032\322\363\030\026R\024transcoder:job:write\022g\n\010StartJob\022" +
+      "\036.transcoder.v1.StartJobRequest\032\037.transc" +
+      "oder.v1.StartJobResponse\"\032\322\363\030\026R\024transcod" +
+      "er:job:write\022a\n\006GetJob\022\034.transcoder.v1.G" +
+      "etJobRequest\032\035.transcoder.v1.GetJobRespo" +
+      "nse\"\032\322\363\030\026R\024transcoder:job:write\022j\n\tCance" +
+      "lJob\022\037.transcoder.v1.CancelJobRequest\032 ." +
+      "transcoder.v1.CancelJobResponse\"\032\322\363\030\026R\024t" +
+      "ranscoder:job:writeB7Z5github.com/huponx" +
+      "/protogen/transcoder/v1;transcoderv1b\006pr" +
+      "oto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -9710,7 +10166,7 @@ public final class Transcoder {
     internal_static_transcoder_v1_ClipResult_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_ClipResult_descriptor,
-        new java.lang.String[] { "DurationMs", "Width", "Height", "VideoBytes", "PosterBytes", "HasAudio", });
+        new java.lang.String[] { "DurationMs", "Width", "Height", "VideoBytes", "PosterBytes", "HasAudio", "AudioBytes", "Peaks", });
     internal_static_transcoder_v1_Location_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_transcoder_v1_Location_fieldAccessorTable = new
@@ -9752,7 +10208,7 @@ public final class Transcoder {
     internal_static_transcoder_v1_StartJobRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_StartJobRequest_descriptor,
-        new java.lang.String[] { "Id", "StartMs", "DurationMs", "Resolution", "VideoPutUrl", "PosterPutUrl", "MaxVideoBytes", });
+        new java.lang.String[] { "Id", "StartMs", "DurationMs", "Resolution", "VideoPutUrl", "PosterPutUrl", "MaxVideoBytes", "AudioPutUrl", "MaxAudioBytes", });
     internal_static_transcoder_v1_StartJobResponse_descriptor =
       getDescriptor().getMessageTypes().get(8);
     internal_static_transcoder_v1_StartJobResponse_fieldAccessorTable = new

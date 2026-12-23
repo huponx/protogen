@@ -23,13 +23,17 @@ const (
 )
 
 type ClipResult struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DurationMs    int64                  `protobuf:"varint,10,opt,name=duration_ms,json=durationMs,proto3" json:"duration_ms,omitempty"`
-	Width         int32                  `protobuf:"varint,20,opt,name=width,proto3" json:"width,omitempty"`
-	Height        int32                  `protobuf:"varint,30,opt,name=height,proto3" json:"height,omitempty"`
-	VideoBytes    int64                  `protobuf:"varint,40,opt,name=video_bytes,json=videoBytes,proto3" json:"video_bytes,omitempty"`
-	PosterBytes   int64                  `protobuf:"varint,50,opt,name=poster_bytes,json=posterBytes,proto3" json:"poster_bytes,omitempty"`
-	HasAudio      bool                   `protobuf:"varint,60,opt,name=has_audio,json=hasAudio,proto3" json:"has_audio,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	DurationMs  int64                  `protobuf:"varint,10,opt,name=duration_ms,json=durationMs,proto3" json:"duration_ms,omitempty"`
+	Width       int32                  `protobuf:"varint,20,opt,name=width,proto3" json:"width,omitempty"`
+	Height      int32                  `protobuf:"varint,30,opt,name=height,proto3" json:"height,omitempty"`
+	VideoBytes  int64                  `protobuf:"varint,40,opt,name=video_bytes,json=videoBytes,proto3" json:"video_bytes,omitempty"`
+	PosterBytes int64                  `protobuf:"varint,50,opt,name=poster_bytes,json=posterBytes,proto3" json:"poster_bytes,omitempty"`
+	HasAudio    bool                   `protobuf:"varint,60,opt,name=has_audio,json=hasAudio,proto3" json:"has_audio,omitempty"`
+	// The size of the audio file of an audio job; the other sizes are then 0.
+	AudioBytes int64 `protobuf:"varint,70,opt,name=audio_bytes,json=audioBytes,proto3" json:"audio_bytes,omitempty"`
+	// The waveform of the audio file: the loudness of 48 equal parts, one byte each (255 is the loudest).
+	Peaks         []byte `protobuf:"bytes,80,opt,name=peaks,proto3" json:"peaks,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -106,6 +110,20 @@ func (x *ClipResult) GetHasAudio() bool {
 	return false
 }
 
+func (x *ClipResult) GetAudioBytes() int64 {
+	if x != nil {
+		return x.AudioBytes
+	}
+	return 0
+}
+
+func (x *ClipResult) GetPeaks() []byte {
+	if x != nil {
+		return x.Peaks
+	}
+	return nil
+}
+
 type Location struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Latitude      float64                `protobuf:"fixed64,10,opt,name=latitude,proto3" json:"latitude,omitempty"`
@@ -165,7 +183,7 @@ type Job struct {
 	Status string `protobuf:"bytes,20,opt,name=status,proto3" json:"status,omitempty"`
 	// "", "queued", "running", "ready" or "failed".
 	PreviewStatus string `protobuf:"bytes,30,opt,name=preview_status,json=previewStatus,proto3" json:"preview_status,omitempty"`
-	// A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+	// A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
 	// "failed".
 	Error         string `protobuf:"bytes,40,opt,name=error,proto3" json:"error,omitempty"`
 	SizeBytes     int64  `protobuf:"varint,50,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
@@ -497,6 +515,10 @@ type StartJobRequest struct {
 	PosterPutUrl string `protobuf:"bytes,60,opt,name=poster_put_url,json=posterPutUrl,proto3" json:"poster_put_url,omitempty"`
 	// The clip is made to fit in this many bytes.
 	MaxVideoBytes int64 `protobuf:"varint,70,opt,name=max_video_bytes,json=maxVideoBytes,proto3" json:"max_video_bytes,omitempty"`
+	// A signed PUT link, written with Content-Type audio/mp4. Makes it an audio job: the whole file is converted,
+	// duration_ms is the longest it may be (a longer one fails with "too_long") and the fields of video stay empty.
+	AudioPutUrl   string `protobuf:"bytes,80,opt,name=audio_put_url,json=audioPutUrl,proto3" json:"audio_put_url,omitempty"`
+	MaxAudioBytes int64  `protobuf:"varint,90,opt,name=max_audio_bytes,json=maxAudioBytes,proto3" json:"max_audio_bytes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -576,6 +598,20 @@ func (x *StartJobRequest) GetPosterPutUrl() string {
 func (x *StartJobRequest) GetMaxVideoBytes() int64 {
 	if x != nil {
 		return x.MaxVideoBytes
+	}
+	return 0
+}
+
+func (x *StartJobRequest) GetAudioPutUrl() string {
+	if x != nil {
+		return x.AudioPutUrl
+	}
+	return ""
+}
+
+func (x *StartJobRequest) GetMaxAudioBytes() int64 {
+	if x != nil {
+		return x.MaxAudioBytes
 	}
 	return 0
 }
@@ -796,7 +832,7 @@ var File_transcoder_v1_transcoder_proto protoreflect.FileDescriptor
 
 const file_transcoder_v1_transcoder_proto_rawDesc = "" +
 	"\n" +
-	"\x1etranscoder/v1/transcoder.proto\x12\rtranscoder.v1\x1a\x16authz/v1/options.proto\"\xbc\x01\n" +
+	"\x1etranscoder/v1/transcoder.proto\x12\rtranscoder.v1\x1a\x16authz/v1/options.proto\"\xf3\x01\n" +
 	"\n" +
 	"ClipResult\x12\x1f\n" +
 	"\vduration_ms\x18\n" +
@@ -807,7 +843,10 @@ const file_transcoder_v1_transcoder_proto_rawDesc = "" +
 	"\vvideo_bytes\x18( \x01(\x03R\n" +
 	"videoBytes\x12!\n" +
 	"\fposter_bytes\x182 \x01(\x03R\vposterBytes\x12\x1b\n" +
-	"\thas_audio\x18< \x01(\bR\bhasAudio\"D\n" +
+	"\thas_audio\x18< \x01(\bR\bhasAudio\x12\x1f\n" +
+	"\vaudio_bytes\x18F \x01(\x03R\n" +
+	"audioBytes\x12\x14\n" +
+	"\x05peaks\x18P \x01(\fR\x05peaks\"D\n" +
 	"\bLocation\x12\x1a\n" +
 	"\blatitude\x18\n" +
 	" \x01(\x01R\blatitude\x12\x1c\n" +
@@ -842,7 +881,7 @@ const file_transcoder_v1_transcoder_proto_rawDesc = "" +
 	" \x01(\tR\x02id\">\n" +
 	"\x16PreparePreviewResponse\x12$\n" +
 	"\x03job\x18\n" +
-	" \x01(\v2\x12.transcoder.v1.JobR\x03job\"\xef\x01\n" +
+	" \x01(\v2\x12.transcoder.v1.JobR\x03job\"\xbb\x02\n" +
 	"\x0fStartJobRequest\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x19\n" +
@@ -854,7 +893,9 @@ const file_transcoder_v1_transcoder_proto_rawDesc = "" +
 	"resolution\x12\"\n" +
 	"\rvideo_put_url\x182 \x01(\tR\vvideoPutUrl\x12$\n" +
 	"\x0eposter_put_url\x18< \x01(\tR\fposterPutUrl\x12&\n" +
-	"\x0fmax_video_bytes\x18F \x01(\x03R\rmaxVideoBytes\"8\n" +
+	"\x0fmax_video_bytes\x18F \x01(\x03R\rmaxVideoBytes\x12\"\n" +
+	"\raudio_put_url\x18P \x01(\tR\vaudioPutUrl\x12&\n" +
+	"\x0fmax_audio_bytes\x18Z \x01(\x03R\rmaxAudioBytes\"8\n" +
 	"\x10StartJobResponse\x12$\n" +
 	"\x03job\x18\n" +
 	" \x01(\v2\x12.transcoder.v1.JobR\x03job\"\x1f\n" +

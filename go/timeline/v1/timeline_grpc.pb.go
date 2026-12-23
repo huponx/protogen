@@ -108,14 +108,14 @@ type TimelineServiceClient interface {
 	DownloadFile(ctx context.Context, in *DownloadFileRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error)
 	// DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
 	DeleteEventFile(ctx context.Context, in *DeleteEventFileRequest, opts ...grpc.CallOption) (*DeleteEventFileResponse, error)
-	// GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+	// GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
 	GetUploadSettings(ctx context.Context, in *GetUploadSettingsRequest, opts ...grpc.CallOption) (*GetUploadSettingsResponse, error)
-	// CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-	// idempotent on the id. Permission: timeline:entry:write.
+	// CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+	// uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
 	CreateVideoUpload(ctx context.Context, in *CreateVideoUploadRequest, opts ...grpc.CallOption) (*CreateVideoUploadResponse, error)
 	// RequestVideoPreview asks for a copy the browser can play, to choose the part to keep. Permission: timeline:entry:write.
 	RequestVideoPreview(ctx context.Context, in *RequestVideoPreviewRequest, opts ...grpc.CallOption) (*RequestVideoPreviewResponse, error)
-	// CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+	// CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
 	// made. Permission: timeline:entry:write.
 	CompleteVideoUpload(ctx context.Context, in *CompleteVideoUploadRequest, opts ...grpc.CallOption) (*CompleteVideoUploadResponse, error)
 	// DeleteVideoUpload gives up a video that is not a file yet; idempotent. Permission: timeline:entry:write.
@@ -560,14 +560,14 @@ type TimelineServiceServer interface {
 	DownloadFile(*DownloadFileRequest, grpc.ServerStreamingServer[FileChunk]) error
 	// DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
 	DeleteEventFile(context.Context, *DeleteEventFileRequest) (*DeleteEventFileResponse, error)
-	// GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+	// GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
 	GetUploadSettings(context.Context, *GetUploadSettingsRequest) (*GetUploadSettingsResponse, error)
-	// CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-	// idempotent on the id. Permission: timeline:entry:write.
+	// CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+	// uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
 	CreateVideoUpload(context.Context, *CreateVideoUploadRequest) (*CreateVideoUploadResponse, error)
 	// RequestVideoPreview asks for a copy the browser can play, to choose the part to keep. Permission: timeline:entry:write.
 	RequestVideoPreview(context.Context, *RequestVideoPreviewRequest) (*RequestVideoPreviewResponse, error)
-	// CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+	// CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
 	// made. Permission: timeline:entry:write.
 	CompleteVideoUpload(context.Context, *CompleteVideoUploadRequest) (*CompleteVideoUploadResponse, error)
 	// DeleteVideoUpload gives up a video that is not a file yet; idempotent. Permission: timeline:entry:write.

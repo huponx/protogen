@@ -5,11 +5,16 @@
 
 package com.huponx.protogen.timeline.v1
 
+/** @param maxVideoUploadBytes
+  *   The largest original, of a video or of audio.
+  */
 @SerialVersionUID(0L)
 final case class GetUploadSettingsResponse(
     videoEnabled: _root_.scala.Boolean = false,
     maxVideoDurationMs: _root_.scala.Long = 0L,
     maxVideoUploadBytes: _root_.scala.Long = 0L,
+    audioEnabled: _root_.scala.Boolean = false,
+    maxAudioDurationMs: _root_.scala.Long = 0L,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[GetUploadSettingsResponse] {
     @transient
@@ -35,6 +40,20 @@ final case class GetUploadSettingsResponse(
         val __value = maxVideoUploadBytes
         if (__value != 0L) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(30, __value)
+        }
+      };
+      
+      {
+        val __value = audioEnabled
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(40, __value)
+        }
+      };
+      
+      {
+        val __value = maxAudioDurationMs
+        if (__value != 0L) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeInt64Size(50, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -68,11 +87,25 @@ final case class GetUploadSettingsResponse(
           _output__.writeInt64(30, __v)
         }
       };
+      {
+        val __v = audioEnabled
+        if (__v != false) {
+          _output__.writeBool(40, __v)
+        }
+      };
+      {
+        val __v = maxAudioDurationMs
+        if (__v != 0L) {
+          _output__.writeInt64(50, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withVideoEnabled(__v: _root_.scala.Boolean): GetUploadSettingsResponse = copy(videoEnabled = __v)
     def withMaxVideoDurationMs(__v: _root_.scala.Long): GetUploadSettingsResponse = copy(maxVideoDurationMs = __v)
     def withMaxVideoUploadBytes(__v: _root_.scala.Long): GetUploadSettingsResponse = copy(maxVideoUploadBytes = __v)
+    def withAudioEnabled(__v: _root_.scala.Boolean): GetUploadSettingsResponse = copy(audioEnabled = __v)
+    def withMaxAudioDurationMs(__v: _root_.scala.Long): GetUploadSettingsResponse = copy(maxAudioDurationMs = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -89,6 +122,14 @@ final case class GetUploadSettingsResponse(
           val __t = maxVideoUploadBytes
           if (__t != 0L) __t else null
         }
+        case 40 => {
+          val __t = audioEnabled
+          if (__t != false) __t else null
+        }
+        case 50 => {
+          val __t = maxAudioDurationMs
+          if (__t != 0L) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -97,6 +138,8 @@ final case class GetUploadSettingsResponse(
         case 10 => _root_.scalapb.descriptors.PBoolean(videoEnabled)
         case 20 => _root_.scalapb.descriptors.PLong(maxVideoDurationMs)
         case 30 => _root_.scalapb.descriptors.PLong(maxVideoUploadBytes)
+        case 40 => _root_.scalapb.descriptors.PBoolean(audioEnabled)
+        case 50 => _root_.scalapb.descriptors.PLong(maxAudioDurationMs)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -110,6 +153,8 @@ object GetUploadSettingsResponse extends scalapb.GeneratedMessageCompanion[com.h
     var __videoEnabled: _root_.scala.Boolean = false
     var __maxVideoDurationMs: _root_.scala.Long = 0L
     var __maxVideoUploadBytes: _root_.scala.Long = 0L
+    var __audioEnabled: _root_.scala.Boolean = false
+    var __maxAudioDurationMs: _root_.scala.Long = 0L
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -122,6 +167,10 @@ object GetUploadSettingsResponse extends scalapb.GeneratedMessageCompanion[com.h
           __maxVideoDurationMs = _input__.readInt64()
         case 240 =>
           __maxVideoUploadBytes = _input__.readInt64()
+        case 320 =>
+          __audioEnabled = _input__.readBool()
+        case 400 =>
+          __maxAudioDurationMs = _input__.readInt64()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -133,6 +182,8 @@ object GetUploadSettingsResponse extends scalapb.GeneratedMessageCompanion[com.h
         videoEnabled = __videoEnabled,
         maxVideoDurationMs = __maxVideoDurationMs,
         maxVideoUploadBytes = __maxVideoUploadBytes,
+        audioEnabled = __audioEnabled,
+        maxAudioDurationMs = __maxAudioDurationMs,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -142,7 +193,9 @@ object GetUploadSettingsResponse extends scalapb.GeneratedMessageCompanion[com.h
       com.huponx.protogen.timeline.v1.GetUploadSettingsResponse(
         videoEnabled = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         maxVideoDurationMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
-        maxVideoUploadBytes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        maxVideoUploadBytes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        audioEnabled = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
+        maxAudioDurationMs = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -154,24 +207,34 @@ object GetUploadSettingsResponse extends scalapb.GeneratedMessageCompanion[com.h
   lazy val defaultInstance = com.huponx.protogen.timeline.v1.GetUploadSettingsResponse(
     videoEnabled = false,
     maxVideoDurationMs = 0L,
-    maxVideoUploadBytes = 0L
+    maxVideoUploadBytes = 0L,
+    audioEnabled = false,
+    maxAudioDurationMs = 0L
   )
   implicit class GetUploadSettingsResponseLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.timeline.v1.GetUploadSettingsResponse]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.timeline.v1.GetUploadSettingsResponse](_l) {
     def videoEnabled: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.videoEnabled)((c_, f_) => c_.copy(videoEnabled = f_))
     def maxVideoDurationMs: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.maxVideoDurationMs)((c_, f_) => c_.copy(maxVideoDurationMs = f_))
     def maxVideoUploadBytes: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.maxVideoUploadBytes)((c_, f_) => c_.copy(maxVideoUploadBytes = f_))
+    def audioEnabled: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.audioEnabled)((c_, f_) => c_.copy(audioEnabled = f_))
+    def maxAudioDurationMs: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.maxAudioDurationMs)((c_, f_) => c_.copy(maxAudioDurationMs = f_))
   }
   final val VIDEO_ENABLED_FIELD_NUMBER = 10
   final val MAX_VIDEO_DURATION_MS_FIELD_NUMBER = 20
   final val MAX_VIDEO_UPLOAD_BYTES_FIELD_NUMBER = 30
+  final val AUDIO_ENABLED_FIELD_NUMBER = 40
+  final val MAX_AUDIO_DURATION_MS_FIELD_NUMBER = 50
   def of(
     videoEnabled: _root_.scala.Boolean,
     maxVideoDurationMs: _root_.scala.Long,
-    maxVideoUploadBytes: _root_.scala.Long
+    maxVideoUploadBytes: _root_.scala.Long,
+    audioEnabled: _root_.scala.Boolean,
+    maxAudioDurationMs: _root_.scala.Long
   ): _root_.com.huponx.protogen.timeline.v1.GetUploadSettingsResponse = _root_.com.huponx.protogen.timeline.v1.GetUploadSettingsResponse(
     videoEnabled,
     maxVideoDurationMs,
-    maxVideoUploadBytes
+    maxVideoUploadBytes,
+    audioEnabled,
+    maxAudioDurationMs
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[timeline.v1.GetUploadSettingsResponse])
 }

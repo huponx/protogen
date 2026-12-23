@@ -10,7 +10,7 @@ package com.huponx.protogen.transcoder.v1
   * @param previewStatus
   *   "", "queued", "running", "ready" or "failed".
   * @param error
-  *   A stable code when failed: "not_a_video", "too_long", "too_large", "bad_start", "store_failed", "expired",
+  *   A stable code when failed: "not_a_video", "not_audio", "too_long", "too_large", "bad_start", "store_failed", "expired",
   *   "failed".
   * @param sourceDurationMs
   *   Known once the file was looked at (preview or clip).

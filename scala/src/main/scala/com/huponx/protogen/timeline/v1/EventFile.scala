@@ -9,6 +9,8 @@ package com.huponx.protogen.timeline.v1
   *   True when a thumbnail exists (?variant=thumb).
   * @param hasLocation
   *   Where a picture was taken, when the uploader kept it. Never told through a public link.
+  * @param peaks
+  *   The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
   */
 @SerialVersionUID(0L)
 final case class EventFile(
@@ -20,6 +22,7 @@ final case class EventFile(
     hasLocation: _root_.scala.Boolean = false,
     latitude: _root_.scala.Double = 0.0,
     longitude: _root_.scala.Double = 0.0,
+    peaks: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[EventFile] {
     @transient
@@ -80,6 +83,13 @@ final case class EventFile(
         val __value = longitude
         if (__value != 0.0) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeDoubleSize(80, __value)
+        }
+      };
+      
+      {
+        val __value = peaks
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBytesSize(90, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -143,6 +153,12 @@ final case class EventFile(
           _output__.writeDouble(80, __v)
         }
       };
+      {
+        val __v = peaks
+        if (!__v.isEmpty) {
+          _output__.writeBytes(90, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): EventFile = copy(id = __v)
@@ -153,6 +169,7 @@ final case class EventFile(
     def withHasLocation(__v: _root_.scala.Boolean): EventFile = copy(hasLocation = __v)
     def withLatitude(__v: _root_.scala.Double): EventFile = copy(latitude = __v)
     def withLongitude(__v: _root_.scala.Double): EventFile = copy(longitude = __v)
+    def withPeaks(__v: _root_.com.google.protobuf.ByteString): EventFile = copy(peaks = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -189,6 +206,10 @@ final case class EventFile(
           val __t = longitude
           if (__t != 0.0) __t else null
         }
+        case 90 => {
+          val __t = peaks
+          if (__t != _root_.com.google.protobuf.ByteString.EMPTY) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -202,6 +223,7 @@ final case class EventFile(
         case 60 => _root_.scalapb.descriptors.PBoolean(hasLocation)
         case 70 => _root_.scalapb.descriptors.PDouble(latitude)
         case 80 => _root_.scalapb.descriptors.PDouble(longitude)
+        case 90 => _root_.scalapb.descriptors.PByteString(peaks)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -220,6 +242,7 @@ object EventFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.t
     var __hasLocation: _root_.scala.Boolean = false
     var __latitude: _root_.scala.Double = 0.0
     var __longitude: _root_.scala.Double = 0.0
+    var __peaks: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -242,6 +265,8 @@ object EventFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.t
           __latitude = _input__.readDouble()
         case 641 =>
           __longitude = _input__.readDouble()
+        case 722 =>
+          __peaks = _input__.readBytes()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -258,6 +283,7 @@ object EventFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.t
         hasLocation = __hasLocation,
         latitude = __latitude,
         longitude = __longitude,
+        peaks = __peaks,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -272,7 +298,8 @@ object EventFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.t
         hasThumbnail = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         hasLocation = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         latitude = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Double]).getOrElse(0.0),
-        longitude = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Double]).getOrElse(0.0)
+        longitude = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.scala.Double]).getOrElse(0.0),
+        peaks = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).map(_.as[_root_.com.google.protobuf.ByteString]).getOrElse(_root_.com.google.protobuf.ByteString.EMPTY)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -289,7 +316,8 @@ object EventFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.t
     hasThumbnail = false,
     hasLocation = false,
     latitude = 0.0,
-    longitude = 0.0
+    longitude = 0.0,
+    peaks = _root_.com.google.protobuf.ByteString.EMPTY
   )
   implicit class EventFileLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.timeline.v1.EventFile]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.timeline.v1.EventFile](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -300,6 +328,7 @@ object EventFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.t
     def hasLocation: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.hasLocation)((c_, f_) => c_.copy(hasLocation = f_))
     def latitude: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Double] = field(_.latitude)((c_, f_) => c_.copy(latitude = f_))
     def longitude: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Double] = field(_.longitude)((c_, f_) => c_.copy(longitude = f_))
+    def peaks: _root_.scalapb.lenses.Lens[UpperPB, _root_.com.google.protobuf.ByteString] = field(_.peaks)((c_, f_) => c_.copy(peaks = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val NAME_FIELD_NUMBER = 20
@@ -309,6 +338,7 @@ object EventFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.t
   final val HAS_LOCATION_FIELD_NUMBER = 60
   final val LATITUDE_FIELD_NUMBER = 70
   final val LONGITUDE_FIELD_NUMBER = 80
+  final val PEAKS_FIELD_NUMBER = 90
   def of(
     id: _root_.scala.Predef.String,
     name: _root_.scala.Predef.String,
@@ -317,7 +347,8 @@ object EventFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.t
     hasThumbnail: _root_.scala.Boolean,
     hasLocation: _root_.scala.Boolean,
     latitude: _root_.scala.Double,
-    longitude: _root_.scala.Double
+    longitude: _root_.scala.Double,
+    peaks: _root_.com.google.protobuf.ByteString
   ): _root_.com.huponx.protogen.timeline.v1.EventFile = _root_.com.huponx.protogen.timeline.v1.EventFile(
     id,
     name,
@@ -326,7 +357,8 @@ object EventFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.t
     hasThumbnail,
     hasLocation,
     latitude,
-    longitude
+    longitude,
+    peaks
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[timeline.v1.EventFile])
 }

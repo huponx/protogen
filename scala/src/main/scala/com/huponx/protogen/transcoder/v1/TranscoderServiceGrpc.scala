@@ -67,13 +67,14 @@ object TranscoderServiceGrpc {
       .addMethod(METHOD_CANCEL_JOB)
       .build()
   
-  /** TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+  /** TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+    * AAC file (m4a). It is for other services
     * only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
     * holds no key of any bucket: the caller gives signed PUT links for the results.
     *
     * A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
-    * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
-    * write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+    * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+    * audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
     */
   trait TranscoderService extends _root_.scalapb.grpc.AbstractService {
     override def serviceCompanion: _root_.scalapb.grpc.ServiceCompanion[TranscoderService] = TranscoderService
@@ -131,13 +132,14 @@ object TranscoderServiceGrpc {
       .build()
   }
   
-  /** TranscoderService turns a video somebody uploads into a small clip and a poster picture. It is for other services
+  /** TranscoderService turns a video somebody uploads into a small clip and a poster picture, or a recording into a small
+    * AAC file (m4a). It is for other services
     * only, with a service token; a caller sees its own jobs and no other. It knows nothing of who may upload what, and it
     * holds no key of any bucket: the caller gives signed PUT links for the results.
     *
     * A job: CreateJob answers a signed upload link for the browser of the user; the raw file is kept on the disk of the
-    * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut and where to
-    * write the results. GetJob tells how far it is. The raw file is removed when the job ends.
+    * node. PreparePreview (optional) makes a small copy a browser can play. StartJob says which part to cut (or, with
+    * audio_put_url, that the file is audio) and where to write the results. GetJob tells how far it is. The raw file is removed when the job ends.
     */
   trait TranscoderServiceBlockingClient {
     def serviceCompanion: _root_.scalapb.grpc.ServiceCompanion[TranscoderService] = TranscoderService

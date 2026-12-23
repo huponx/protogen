@@ -1290,7 +1290,7 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+     * GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
      * </pre>
      */
     default void getUploadSettings(timeline.v1.TimelineOuterClass.GetUploadSettingsRequest request,
@@ -1300,8 +1300,8 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-     * idempotent on the id. Permission: timeline:entry:write.
+     * CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+     * uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
      * </pre>
      */
     default void createVideoUpload(timeline.v1.TimelineOuterClass.CreateVideoUploadRequest request,
@@ -1321,7 +1321,7 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+     * CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
      * made. Permission: timeline:entry:write.
      * </pre>
      */
@@ -1695,7 +1695,7 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+     * GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
      * </pre>
      */
     public void getUploadSettings(timeline.v1.TimelineOuterClass.GetUploadSettingsRequest request,
@@ -1706,8 +1706,8 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-     * idempotent on the id. Permission: timeline:entry:write.
+     * CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+     * uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
      * </pre>
      */
     public void createVideoUpload(timeline.v1.TimelineOuterClass.CreateVideoUploadRequest request,
@@ -1729,7 +1729,7 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+     * CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
      * made. Permission: timeline:entry:write.
      * </pre>
      */
@@ -2068,7 +2068,7 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+     * GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
      * </pre>
      */
     public timeline.v1.TimelineOuterClass.GetUploadSettingsResponse getUploadSettings(timeline.v1.TimelineOuterClass.GetUploadSettingsRequest request) {
@@ -2078,8 +2078,8 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-     * idempotent on the id. Permission: timeline:entry:write.
+     * CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+     * uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
      * </pre>
      */
     public timeline.v1.TimelineOuterClass.CreateVideoUploadResponse createVideoUpload(timeline.v1.TimelineOuterClass.CreateVideoUploadRequest request) {
@@ -2099,7 +2099,7 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+     * CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
      * made. Permission: timeline:entry:write.
      * </pre>
      */
@@ -2430,7 +2430,7 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * GetUploadSettings tells the limits of video uploads. Permission: timeline:entry:read.
+     * GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<timeline.v1.TimelineOuterClass.GetUploadSettingsResponse> getUploadSettings(
@@ -2441,8 +2441,8 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * CreateVideoUpload reserves a video file of an event and answers where the browser uploads the raw video;
-     * idempotent on the id. Permission: timeline:entry:write.
+     * CreateVideoUpload reserves a video (or, with kind "audio", an audio) file of an event and answers where the browser
+     * uploads the original; idempotent on the id. The other calls of video uploads serve audio too. Permission: timeline:entry:write.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<timeline.v1.TimelineOuterClass.CreateVideoUploadResponse> createVideoUpload(
@@ -2464,7 +2464,7 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
-     * CompleteVideoUpload says which part of the uploaded video to keep. The clip becomes a file of the event once it is
+     * CompleteVideoUpload says which part of the uploaded video to keep (audio is kept whole: no start, no duration). The clip becomes a file of the event once it is
      * made. Permission: timeline:entry:write.
      * </pre>
      */
