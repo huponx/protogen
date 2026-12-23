@@ -104,6 +104,20 @@ pub mod system {
         // @@protoc_insertion_point(system.v1)
     }
 }
+pub mod timeline {
+    // @@protoc_insertion_point(attribute:timeline.v1)
+    pub mod v1 {
+        include!("timeline.v1.rs");
+        // @@protoc_insertion_point(timeline.v1)
+    }
+}
+pub mod transcoder {
+    // @@protoc_insertion_point(attribute:transcoder.v1)
+    pub mod v1 {
+        include!("transcoder.v1.rs");
+        // @@protoc_insertion_point(transcoder.v1)
+    }
+}
 pub mod utilities {
     // @@protoc_insertion_point(attribute:utilities.v1)
     pub mod v1 {
