@@ -2096,8 +2096,10 @@ type UploadFileRequest struct {
 	// "keep" keeps where a picture was taken; anything else does not. The stored file has no metadata either way.
 	Location string `protobuf:"bytes,40,opt,name=location,proto3" json:"location,omitempty"`
 	// Read by the client before it made a large picture smaller; used with "keep" when the data says nothing.
-	Latitude      float64 `protobuf:"fixed64,50,opt,name=latitude,proto3" json:"latitude,omitempty"`
-	Longitude     float64 `protobuf:"fixed64,60,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	Latitude  float64 `protobuf:"fixed64,50,opt,name=latitude,proto3" json:"latitude,omitempty"`
+	Longitude float64 `protobuf:"fixed64,60,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	// "reduce" keeps a smaller copy of a camera photo (JPEG) instead of the original; anything else keeps the picture.
+	Resize        string `protobuf:"bytes,70,opt,name=resize,proto3" json:"resize,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2172,6 +2174,13 @@ func (x *UploadFileRequest) GetLongitude() float64 {
 		return x.Longitude
 	}
 	return 0
+}
+
+func (x *UploadFileRequest) GetResize() string {
+	if x != nil {
+		return x.Resize
+	}
+	return ""
 }
 
 type UploadFileResponse struct {
@@ -4906,7 +4915,7 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\vcategory_id\x18\n" +
 	" \x01(\tR\n" +
 	"categoryId\"\x18\n" +
-	"\x16DeleteCategoryResponse\"\xac\x01\n" +
+	"\x16DeleteCategoryResponse\"\xc4\x01\n" +
 	"\x11UploadFileRequest\x12\x19\n" +
 	"\bevent_id\x18\n" +
 	" \x01(\tR\aeventId\x12\x12\n" +
@@ -4914,7 +4923,8 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\x04data\x18\x1e \x01(\fR\x04data\x12\x1a\n" +
 	"\blocation\x18( \x01(\tR\blocation\x12\x1a\n" +
 	"\blatitude\x182 \x01(\x01R\blatitude\x12\x1c\n" +
-	"\tlongitude\x18< \x01(\x01R\tlongitude\"@\n" +
+	"\tlongitude\x18< \x01(\x01R\tlongitude\x12\x16\n" +
+	"\x06resize\x18F \x01(\tR\x06resize\"@\n" +
 	"\x12UploadFileResponse\x12*\n" +
 	"\x04file\x18\n" +
 	" \x01(\v2\x16.timeline.v1.EventFileR\x04file\"2\n" +
