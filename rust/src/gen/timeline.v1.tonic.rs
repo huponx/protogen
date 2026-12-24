@@ -525,6 +525,58 @@ pub mod timeline_service_client {
                 .insert(GrpcMethod::new("timeline.v1.TimelineService", "DownloadFile"));
             self.inner.server_streaming(req, path, codec).await
         }
+        pub async fn get_playlist(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetPlaylistRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetPlaylistResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/timeline.v1.TimelineService/GetPlaylist",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("timeline.v1.TimelineService", "GetPlaylist"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn download_segment(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DownloadSegmentRequest>,
+        ) -> std::result::Result<
+            tonic::Response<tonic::codec::Streaming<super::FileChunk>>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/timeline.v1.TimelineService/DownloadSegment",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("timeline.v1.TimelineService", "DownloadSegment"),
+                );
+            self.inner.server_streaming(req, path, codec).await
+        }
         pub async fn delete_event_file(
             &mut self,
             request: impl tonic::IntoRequest<super::DeleteEventFileRequest>,
@@ -949,6 +1001,63 @@ pub mod timeline_service_client {
                 );
             self.inner.server_streaming(req, path, codec).await
         }
+        pub async fn get_public_playlist(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetPublicPlaylistRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetPublicPlaylistResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/timeline.v1.TimelineService/GetPublicPlaylist",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("timeline.v1.TimelineService", "GetPublicPlaylist"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn download_public_segment(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DownloadPublicSegmentRequest>,
+        ) -> std::result::Result<
+            tonic::Response<tonic::codec::Streaming<super::FileChunk>>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/timeline.v1.TimelineService/DownloadPublicSegment",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "timeline.v1.TimelineService",
+                        "DownloadPublicSegment",
+                    ),
+                );
+            self.inner.server_streaming(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -1083,6 +1192,26 @@ pub mod timeline_service_server {
             tonic::Response<Self::DownloadFileStream>,
             tonic::Status,
         >;
+        async fn get_playlist(
+            &self,
+            request: tonic::Request<super::GetPlaylistRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetPlaylistResponse>,
+            tonic::Status,
+        >;
+        /// Server streaming response type for the DownloadSegment method.
+        type DownloadSegmentStream: tonic::codegen::tokio_stream::Stream<
+                Item = std::result::Result<super::FileChunk, tonic::Status>,
+            >
+            + Send
+            + 'static;
+        async fn download_segment(
+            &self,
+            request: tonic::Request<super::DownloadSegmentRequest>,
+        ) -> std::result::Result<
+            tonic::Response<Self::DownloadSegmentStream>,
+            tonic::Status,
+        >;
         async fn delete_event_file(
             &self,
             request: tonic::Request<super::DeleteEventFileRequest>,
@@ -1199,6 +1328,26 @@ pub mod timeline_service_server {
             request: tonic::Request<super::DownloadPublicFileRequest>,
         ) -> std::result::Result<
             tonic::Response<Self::DownloadPublicFileStream>,
+            tonic::Status,
+        >;
+        async fn get_public_playlist(
+            &self,
+            request: tonic::Request<super::GetPublicPlaylistRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetPublicPlaylistResponse>,
+            tonic::Status,
+        >;
+        /// Server streaming response type for the DownloadPublicSegment method.
+        type DownloadPublicSegmentStream: tonic::codegen::tokio_stream::Stream<
+                Item = std::result::Result<super::FileChunk, tonic::Status>,
+            >
+            + Send
+            + 'static;
+        async fn download_public_segment(
+            &self,
+            request: tonic::Request<super::DownloadPublicSegmentRequest>,
+        ) -> std::result::Result<
+            tonic::Response<Self::DownloadPublicSegmentStream>,
             tonic::Status,
         >;
     }
@@ -2055,6 +2204,99 @@ pub mod timeline_service_server {
                     };
                     Box::pin(fut)
                 }
+                "/timeline.v1.TimelineService/GetPlaylist" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetPlaylistSvc<T: TimelineService>(pub Arc<T>);
+                    impl<
+                        T: TimelineService,
+                    > tonic::server::UnaryService<super::GetPlaylistRequest>
+                    for GetPlaylistSvc<T> {
+                        type Response = super::GetPlaylistResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetPlaylistRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as TimelineService>::get_playlist(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetPlaylistSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/timeline.v1.TimelineService/DownloadSegment" => {
+                    #[allow(non_camel_case_types)]
+                    struct DownloadSegmentSvc<T: TimelineService>(pub Arc<T>);
+                    impl<
+                        T: TimelineService,
+                    > tonic::server::ServerStreamingService<
+                        super::DownloadSegmentRequest,
+                    > for DownloadSegmentSvc<T> {
+                        type Response = super::FileChunk;
+                        type ResponseStream = T::DownloadSegmentStream;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::ResponseStream>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::DownloadSegmentRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as TimelineService>::download_segment(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = DownloadSegmentSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.server_streaming(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
                 "/timeline.v1.TimelineService/DeleteEventFile" => {
                     #[allow(non_camel_case_types)]
                     struct DeleteEventFileSvc<T: TimelineService>(pub Arc<T>);
@@ -2784,6 +3026,103 @@ pub mod timeline_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = DownloadPublicFileSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.server_streaming(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/timeline.v1.TimelineService/GetPublicPlaylist" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetPublicPlaylistSvc<T: TimelineService>(pub Arc<T>);
+                    impl<
+                        T: TimelineService,
+                    > tonic::server::UnaryService<super::GetPublicPlaylistRequest>
+                    for GetPublicPlaylistSvc<T> {
+                        type Response = super::GetPublicPlaylistResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetPublicPlaylistRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as TimelineService>::get_public_playlist(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetPublicPlaylistSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/timeline.v1.TimelineService/DownloadPublicSegment" => {
+                    #[allow(non_camel_case_types)]
+                    struct DownloadPublicSegmentSvc<T: TimelineService>(pub Arc<T>);
+                    impl<
+                        T: TimelineService,
+                    > tonic::server::ServerStreamingService<
+                        super::DownloadPublicSegmentRequest,
+                    > for DownloadPublicSegmentSvc<T> {
+                        type Response = super::FileChunk;
+                        type ResponseStream = T::DownloadPublicSegmentStream;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::ResponseStream>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::DownloadPublicSegmentRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as TimelineService>::download_public_segment(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = DownloadPublicSegmentSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

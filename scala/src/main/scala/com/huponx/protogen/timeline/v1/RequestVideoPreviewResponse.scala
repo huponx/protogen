@@ -92,8 +92,8 @@ object RequestVideoPreviewResponse extends scalapb.GeneratedMessageCompanion[com
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TimelineProto.javaDescriptor.getMessageTypes().get(75)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TimelineProto.scalaDescriptor.messages(75)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TimelineProto.javaDescriptor.getMessageTypes().get(81)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TimelineProto.scalaDescriptor.messages(81)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {

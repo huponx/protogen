@@ -550,6 +550,68 @@ public final class TimelineServiceGrpc {
     return getDownloadFileMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.GetPlaylistRequest,
+      timeline.v1.TimelineOuterClass.GetPlaylistResponse> getGetPlaylistMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetPlaylist",
+      requestType = timeline.v1.TimelineOuterClass.GetPlaylistRequest.class,
+      responseType = timeline.v1.TimelineOuterClass.GetPlaylistResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.GetPlaylistRequest,
+      timeline.v1.TimelineOuterClass.GetPlaylistResponse> getGetPlaylistMethod() {
+    io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.GetPlaylistRequest, timeline.v1.TimelineOuterClass.GetPlaylistResponse> getGetPlaylistMethod;
+    if ((getGetPlaylistMethod = TimelineServiceGrpc.getGetPlaylistMethod) == null) {
+      synchronized (TimelineServiceGrpc.class) {
+        if ((getGetPlaylistMethod = TimelineServiceGrpc.getGetPlaylistMethod) == null) {
+          TimelineServiceGrpc.getGetPlaylistMethod = getGetPlaylistMethod =
+              io.grpc.MethodDescriptor.<timeline.v1.TimelineOuterClass.GetPlaylistRequest, timeline.v1.TimelineOuterClass.GetPlaylistResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetPlaylist"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.GetPlaylistRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.GetPlaylistResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new TimelineServiceMethodDescriptorSupplier("GetPlaylist"))
+              .build();
+        }
+      }
+    }
+    return getGetPlaylistMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.DownloadSegmentRequest,
+      timeline.v1.TimelineOuterClass.FileChunk> getDownloadSegmentMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DownloadSegment",
+      requestType = timeline.v1.TimelineOuterClass.DownloadSegmentRequest.class,
+      responseType = timeline.v1.TimelineOuterClass.FileChunk.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+  public static io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.DownloadSegmentRequest,
+      timeline.v1.TimelineOuterClass.FileChunk> getDownloadSegmentMethod() {
+    io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.DownloadSegmentRequest, timeline.v1.TimelineOuterClass.FileChunk> getDownloadSegmentMethod;
+    if ((getDownloadSegmentMethod = TimelineServiceGrpc.getDownloadSegmentMethod) == null) {
+      synchronized (TimelineServiceGrpc.class) {
+        if ((getDownloadSegmentMethod = TimelineServiceGrpc.getDownloadSegmentMethod) == null) {
+          TimelineServiceGrpc.getDownloadSegmentMethod = getDownloadSegmentMethod =
+              io.grpc.MethodDescriptor.<timeline.v1.TimelineOuterClass.DownloadSegmentRequest, timeline.v1.TimelineOuterClass.FileChunk>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DownloadSegment"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.DownloadSegmentRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.FileChunk.getDefaultInstance()))
+              .setSchemaDescriptor(new TimelineServiceMethodDescriptorSupplier("DownloadSegment"))
+              .build();
+        }
+      }
+    }
+    return getDownloadSegmentMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.DeleteEventFileRequest,
       timeline.v1.TimelineOuterClass.DeleteEventFileResponse> getDeleteEventFileMethod;
 
@@ -1046,6 +1108,68 @@ public final class TimelineServiceGrpc {
     return getDownloadPublicFileMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest,
+      timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse> getGetPublicPlaylistMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetPublicPlaylist",
+      requestType = timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest.class,
+      responseType = timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest,
+      timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse> getGetPublicPlaylistMethod() {
+    io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest, timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse> getGetPublicPlaylistMethod;
+    if ((getGetPublicPlaylistMethod = TimelineServiceGrpc.getGetPublicPlaylistMethod) == null) {
+      synchronized (TimelineServiceGrpc.class) {
+        if ((getGetPublicPlaylistMethod = TimelineServiceGrpc.getGetPublicPlaylistMethod) == null) {
+          TimelineServiceGrpc.getGetPublicPlaylistMethod = getGetPublicPlaylistMethod =
+              io.grpc.MethodDescriptor.<timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest, timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetPublicPlaylist"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new TimelineServiceMethodDescriptorSupplier("GetPublicPlaylist"))
+              .build();
+        }
+      }
+    }
+    return getGetPublicPlaylistMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest,
+      timeline.v1.TimelineOuterClass.FileChunk> getDownloadPublicSegmentMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DownloadPublicSegment",
+      requestType = timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest.class,
+      responseType = timeline.v1.TimelineOuterClass.FileChunk.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+  public static io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest,
+      timeline.v1.TimelineOuterClass.FileChunk> getDownloadPublicSegmentMethod() {
+    io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest, timeline.v1.TimelineOuterClass.FileChunk> getDownloadPublicSegmentMethod;
+    if ((getDownloadPublicSegmentMethod = TimelineServiceGrpc.getDownloadPublicSegmentMethod) == null) {
+      synchronized (TimelineServiceGrpc.class) {
+        if ((getDownloadPublicSegmentMethod = TimelineServiceGrpc.getDownloadPublicSegmentMethod) == null) {
+          TimelineServiceGrpc.getDownloadPublicSegmentMethod = getDownloadPublicSegmentMethod =
+              io.grpc.MethodDescriptor.<timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest, timeline.v1.TimelineOuterClass.FileChunk>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DownloadPublicSegment"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.FileChunk.getDefaultInstance()))
+              .setSchemaDescriptor(new TimelineServiceMethodDescriptorSupplier("DownloadPublicSegment"))
+              .build();
+        }
+      }
+    }
+    return getDownloadPublicSegmentMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -1280,6 +1404,29 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
+     * GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+     * Permission: timeline:entry:read, and as DownloadFile.
+     * </pre>
+     */
+    default void getPlaylist(timeline.v1.TimelineOuterClass.GetPlaylistRequest request,
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.GetPlaylistResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetPlaylistMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DownloadSegment streams one segment of a streamable file. Permission: timeline:entry:read, and as DownloadFile.
+     * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+     * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+     * </pre>
+     */
+    default void downloadSegment(timeline.v1.TimelineOuterClass.DownloadSegmentRequest request,
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDownloadSegmentMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
      * </pre>
      */
@@ -1443,6 +1590,28 @@ public final class TimelineServiceGrpc {
     default void downloadPublicFile(timeline.v1.TimelineOuterClass.DownloadPublicFileRequest request,
         io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDownloadPublicFileMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetPublicPlaylist is GetPlaylist through a public link with include_files.
+     * </pre>
+     */
+    default void getPublicPlaylist(timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest request,
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetPublicPlaylistMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DownloadPublicSegment is DownloadSegment through a public link with include_files.
+     * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+     * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+     * </pre>
+     */
+    default void downloadPublicSegment(timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest request,
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDownloadPublicSegmentMethod(), responseObserver);
     }
   }
 
@@ -1684,6 +1853,31 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
+     * GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+     * Permission: timeline:entry:read, and as DownloadFile.
+     * </pre>
+     */
+    public void getPlaylist(timeline.v1.TimelineOuterClass.GetPlaylistRequest request,
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.GetPlaylistResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetPlaylistMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DownloadSegment streams one segment of a streamable file. Permission: timeline:entry:read, and as DownloadFile.
+     * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+     * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+     * </pre>
+     */
+    public void downloadSegment(timeline.v1.TimelineOuterClass.DownloadSegmentRequest request,
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncServerStreamingCall(
+          getChannel().newCall(getDownloadSegmentMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
      * </pre>
      */
@@ -1863,6 +2057,30 @@ public final class TimelineServiceGrpc {
         io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk> responseObserver) {
       io.grpc.stub.ClientCalls.asyncServerStreamingCall(
           getChannel().newCall(getDownloadPublicFileMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * GetPublicPlaylist is GetPlaylist through a public link with include_files.
+     * </pre>
+     */
+    public void getPublicPlaylist(timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest request,
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetPublicPlaylistMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * DownloadPublicSegment is DownloadSegment through a public link with include_files.
+     * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+     * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+     * </pre>
+     */
+    public void downloadPublicSegment(timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest request,
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncServerStreamingCall(
+          getChannel().newCall(getDownloadPublicSegmentMethod(), getCallOptions()), request, responseObserver);
     }
   }
 
@@ -2058,6 +2276,30 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
+     * GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+     * Permission: timeline:entry:read, and as DownloadFile.
+     * </pre>
+     */
+    public timeline.v1.TimelineOuterClass.GetPlaylistResponse getPlaylist(timeline.v1.TimelineOuterClass.GetPlaylistRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetPlaylistMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * DownloadSegment streams one segment of a streamable file. Permission: timeline:entry:read, and as DownloadFile.
+     * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+     * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+     * </pre>
+     */
+    public java.util.Iterator<timeline.v1.TimelineOuterClass.FileChunk> downloadSegment(
+        timeline.v1.TimelineOuterClass.DownloadSegmentRequest request) {
+      return io.grpc.stub.ClientCalls.blockingServerStreamingCall(
+          getChannel(), getDownloadSegmentMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
      * </pre>
      */
@@ -2222,6 +2464,29 @@ public final class TimelineServiceGrpc {
         timeline.v1.TimelineOuterClass.DownloadPublicFileRequest request) {
       return io.grpc.stub.ClientCalls.blockingServerStreamingCall(
           getChannel(), getDownloadPublicFileMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * GetPublicPlaylist is GetPlaylist through a public link with include_files.
+     * </pre>
+     */
+    public timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse getPublicPlaylist(timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetPublicPlaylistMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * DownloadPublicSegment is DownloadSegment through a public link with include_files.
+     * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+     * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+     * </pre>
+     */
+    public java.util.Iterator<timeline.v1.TimelineOuterClass.FileChunk> downloadPublicSegment(
+        timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest request) {
+      return io.grpc.stub.ClientCalls.blockingServerStreamingCall(
+          getChannel(), getDownloadPublicSegmentMethod(), getCallOptions(), request);
     }
   }
 
@@ -2419,6 +2684,18 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
+     * GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+     * Permission: timeline:entry:read, and as DownloadFile.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<timeline.v1.TimelineOuterClass.GetPlaylistResponse> getPlaylist(
+        timeline.v1.TimelineOuterClass.GetPlaylistRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetPlaylistMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
      * </pre>
      */
@@ -2586,6 +2863,17 @@ public final class TimelineServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getGetPublicResourceMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * GetPublicPlaylist is GetPlaylist through a public link with include_files.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse> getPublicPlaylist(
+        timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetPublicPlaylistMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_LIST_TIMELINES = 0;
@@ -2604,23 +2892,27 @@ public final class TimelineServiceGrpc {
   private static final int METHODID_DELETE_CATEGORY = 13;
   private static final int METHODID_LIST_EVENT_FILES = 14;
   private static final int METHODID_DOWNLOAD_FILE = 15;
-  private static final int METHODID_DELETE_EVENT_FILE = 16;
-  private static final int METHODID_GET_UPLOAD_SETTINGS = 17;
-  private static final int METHODID_CREATE_VIDEO_UPLOAD = 18;
-  private static final int METHODID_REQUEST_VIDEO_PREVIEW = 19;
-  private static final int METHODID_COMPLETE_VIDEO_UPLOAD = 20;
-  private static final int METHODID_DELETE_VIDEO_UPLOAD = 21;
-  private static final int METHODID_LIST_SHARING = 22;
-  private static final int METHODID_ADD_GRANT = 23;
-  private static final int METHODID_UPDATE_GRANT_ROLE = 24;
-  private static final int METHODID_REVOKE_GRANT = 25;
-  private static final int METHODID_SET_EVENT_MODE = 26;
-  private static final int METHODID_CREATE_PUBLIC_LINK = 27;
-  private static final int METHODID_REVOKE_PUBLIC_LINK = 28;
-  private static final int METHODID_LIST_SHARED_WITH_ME = 29;
-  private static final int METHODID_GET_PUBLIC_RESOURCE = 30;
-  private static final int METHODID_DOWNLOAD_PUBLIC_FILE = 31;
-  private static final int METHODID_UPLOAD_FILE = 32;
+  private static final int METHODID_GET_PLAYLIST = 16;
+  private static final int METHODID_DOWNLOAD_SEGMENT = 17;
+  private static final int METHODID_DELETE_EVENT_FILE = 18;
+  private static final int METHODID_GET_UPLOAD_SETTINGS = 19;
+  private static final int METHODID_CREATE_VIDEO_UPLOAD = 20;
+  private static final int METHODID_REQUEST_VIDEO_PREVIEW = 21;
+  private static final int METHODID_COMPLETE_VIDEO_UPLOAD = 22;
+  private static final int METHODID_DELETE_VIDEO_UPLOAD = 23;
+  private static final int METHODID_LIST_SHARING = 24;
+  private static final int METHODID_ADD_GRANT = 25;
+  private static final int METHODID_UPDATE_GRANT_ROLE = 26;
+  private static final int METHODID_REVOKE_GRANT = 27;
+  private static final int METHODID_SET_EVENT_MODE = 28;
+  private static final int METHODID_CREATE_PUBLIC_LINK = 29;
+  private static final int METHODID_REVOKE_PUBLIC_LINK = 30;
+  private static final int METHODID_LIST_SHARED_WITH_ME = 31;
+  private static final int METHODID_GET_PUBLIC_RESOURCE = 32;
+  private static final int METHODID_DOWNLOAD_PUBLIC_FILE = 33;
+  private static final int METHODID_GET_PUBLIC_PLAYLIST = 34;
+  private static final int METHODID_DOWNLOAD_PUBLIC_SEGMENT = 35;
+  private static final int METHODID_UPLOAD_FILE = 36;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -2703,6 +2995,14 @@ public final class TimelineServiceGrpc {
           serviceImpl.downloadFile((timeline.v1.TimelineOuterClass.DownloadFileRequest) request,
               (io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk>) responseObserver);
           break;
+        case METHODID_GET_PLAYLIST:
+          serviceImpl.getPlaylist((timeline.v1.TimelineOuterClass.GetPlaylistRequest) request,
+              (io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.GetPlaylistResponse>) responseObserver);
+          break;
+        case METHODID_DOWNLOAD_SEGMENT:
+          serviceImpl.downloadSegment((timeline.v1.TimelineOuterClass.DownloadSegmentRequest) request,
+              (io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk>) responseObserver);
+          break;
         case METHODID_DELETE_EVENT_FILE:
           serviceImpl.deleteEventFile((timeline.v1.TimelineOuterClass.DeleteEventFileRequest) request,
               (io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.DeleteEventFileResponse>) responseObserver);
@@ -2765,6 +3065,14 @@ public final class TimelineServiceGrpc {
           break;
         case METHODID_DOWNLOAD_PUBLIC_FILE:
           serviceImpl.downloadPublicFile((timeline.v1.TimelineOuterClass.DownloadPublicFileRequest) request,
+              (io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk>) responseObserver);
+          break;
+        case METHODID_GET_PUBLIC_PLAYLIST:
+          serviceImpl.getPublicPlaylist((timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest) request,
+              (io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse>) responseObserver);
+          break;
+        case METHODID_DOWNLOAD_PUBLIC_SEGMENT:
+          serviceImpl.downloadPublicSegment((timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest) request,
               (io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.FileChunk>) responseObserver);
           break;
         default:
@@ -2908,6 +3216,20 @@ public final class TimelineServiceGrpc {
               timeline.v1.TimelineOuterClass.FileChunk>(
                 service, METHODID_DOWNLOAD_FILE)))
         .addMethod(
+          getGetPlaylistMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              timeline.v1.TimelineOuterClass.GetPlaylistRequest,
+              timeline.v1.TimelineOuterClass.GetPlaylistResponse>(
+                service, METHODID_GET_PLAYLIST)))
+        .addMethod(
+          getDownloadSegmentMethod(),
+          io.grpc.stub.ServerCalls.asyncServerStreamingCall(
+            new MethodHandlers<
+              timeline.v1.TimelineOuterClass.DownloadSegmentRequest,
+              timeline.v1.TimelineOuterClass.FileChunk>(
+                service, METHODID_DOWNLOAD_SEGMENT)))
+        .addMethod(
           getDeleteEventFileMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -3019,6 +3341,20 @@ public final class TimelineServiceGrpc {
               timeline.v1.TimelineOuterClass.DownloadPublicFileRequest,
               timeline.v1.TimelineOuterClass.FileChunk>(
                 service, METHODID_DOWNLOAD_PUBLIC_FILE)))
+        .addMethod(
+          getGetPublicPlaylistMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              timeline.v1.TimelineOuterClass.GetPublicPlaylistRequest,
+              timeline.v1.TimelineOuterClass.GetPublicPlaylistResponse>(
+                service, METHODID_GET_PUBLIC_PLAYLIST)))
+        .addMethod(
+          getDownloadPublicSegmentMethod(),
+          io.grpc.stub.ServerCalls.asyncServerStreamingCall(
+            new MethodHandlers<
+              timeline.v1.TimelineOuterClass.DownloadPublicSegmentRequest,
+              timeline.v1.TimelineOuterClass.FileChunk>(
+                service, METHODID_DOWNLOAD_PUBLIC_SEGMENT)))
         .build();
   }
 
@@ -3084,6 +3420,8 @@ public final class TimelineServiceGrpc {
               .addMethod(getUploadFileMethod())
               .addMethod(getListEventFilesMethod())
               .addMethod(getDownloadFileMethod())
+              .addMethod(getGetPlaylistMethod())
+              .addMethod(getDownloadSegmentMethod())
               .addMethod(getDeleteEventFileMethod())
               .addMethod(getGetUploadSettingsMethod())
               .addMethod(getCreateVideoUploadMethod())
@@ -3100,6 +3438,8 @@ public final class TimelineServiceGrpc {
               .addMethod(getListSharedWithMeMethod())
               .addMethod(getGetPublicResourceMethod())
               .addMethod(getDownloadPublicFileMethod())
+              .addMethod(getGetPublicPlaylistMethod())
+              .addMethod(getDownloadPublicSegmentMethod())
               .build();
         }
       }

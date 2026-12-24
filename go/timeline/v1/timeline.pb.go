@@ -139,7 +139,9 @@ type EventFile struct {
 	Latitude    float64 `protobuf:"fixed64,70,opt,name=latitude,proto3" json:"latitude,omitempty"`
 	Longitude   float64 `protobuf:"fixed64,80,opt,name=longitude,proto3" json:"longitude,omitempty"`
 	// The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
-	Peaks         []byte `protobuf:"bytes,90,opt,name=peaks,proto3" json:"peaks,omitempty"`
+	Peaks []byte `protobuf:"bytes,90,opt,name=peaks,proto3" json:"peaks,omitempty"`
+	// A video or a recording that can be fetched in segments (GetPlaylist).
+	Streamable    bool `protobuf:"varint,100,opt,name=streamable,proto3" json:"streamable,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -235,6 +237,13 @@ func (x *EventFile) GetPeaks() []byte {
 		return x.Peaks
 	}
 	return nil
+}
+
+func (x *EventFile) GetStreamable() bool {
+	if x != nil {
+		return x.Streamable
+	}
+	return false
 }
 
 type Event struct {
@@ -2454,6 +2463,163 @@ func (x *FileChunk) GetData() []byte {
 	return nil
 }
 
+type GetPlaylistRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EventId       string                 `protobuf:"bytes,10,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
+	FileId        string                 `protobuf:"bytes,20,opt,name=file_id,json=fileId,proto3" json:"file_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPlaylistRequest) Reset() {
+	*x = GetPlaylistRequest{}
+	mi := &file_timeline_v1_timeline_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPlaylistRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPlaylistRequest) ProtoMessage() {}
+
+func (x *GetPlaylistRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_timeline_v1_timeline_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPlaylistRequest.ProtoReflect.Descriptor instead.
+func (*GetPlaylistRequest) Descriptor() ([]byte, []int) {
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *GetPlaylistRequest) GetEventId() string {
+	if x != nil {
+		return x.EventId
+	}
+	return ""
+}
+
+func (x *GetPlaylistRequest) GetFileId() string {
+	if x != nil {
+		return x.FileId
+	}
+	return ""
+}
+
+type GetPlaylistResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// How long each segment is. Segment 0 of DownloadSegment sets the player up, segment i plays segment_ms[i-1].
+	SegmentMs     []int32 `protobuf:"varint,10,rep,packed,name=segment_ms,json=segmentMs,proto3" json:"segment_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPlaylistResponse) Reset() {
+	*x = GetPlaylistResponse{}
+	mi := &file_timeline_v1_timeline_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPlaylistResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPlaylistResponse) ProtoMessage() {}
+
+func (x *GetPlaylistResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_timeline_v1_timeline_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPlaylistResponse.ProtoReflect.Descriptor instead.
+func (*GetPlaylistResponse) Descriptor() ([]byte, []int) {
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *GetPlaylistResponse) GetSegmentMs() []int32 {
+	if x != nil {
+		return x.SegmentMs
+	}
+	return nil
+}
+
+type DownloadSegmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EventId       string                 `protobuf:"bytes,10,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
+	FileId        string                 `protobuf:"bytes,20,opt,name=file_id,json=fileId,proto3" json:"file_id,omitempty"`
+	Index         int32                  `protobuf:"varint,30,opt,name=index,proto3" json:"index,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadSegmentRequest) Reset() {
+	*x = DownloadSegmentRequest{}
+	mi := &file_timeline_v1_timeline_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadSegmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadSegmentRequest) ProtoMessage() {}
+
+func (x *DownloadSegmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_timeline_v1_timeline_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadSegmentRequest.ProtoReflect.Descriptor instead.
+func (*DownloadSegmentRequest) Descriptor() ([]byte, []int) {
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *DownloadSegmentRequest) GetEventId() string {
+	if x != nil {
+		return x.EventId
+	}
+	return ""
+}
+
+func (x *DownloadSegmentRequest) GetFileId() string {
+	if x != nil {
+		return x.FileId
+	}
+	return ""
+}
+
+func (x *DownloadSegmentRequest) GetIndex() int32 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
 type DeleteEventFileRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	EventId       string                 `protobuf:"bytes,10,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
@@ -2464,7 +2630,7 @@ type DeleteEventFileRequest struct {
 
 func (x *DeleteEventFileRequest) Reset() {
 	*x = DeleteEventFileRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[42]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2476,7 +2642,7 @@ func (x *DeleteEventFileRequest) String() string {
 func (*DeleteEventFileRequest) ProtoMessage() {}
 
 func (x *DeleteEventFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[42]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2489,7 +2655,7 @@ func (x *DeleteEventFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEventFileRequest.ProtoReflect.Descriptor instead.
 func (*DeleteEventFileRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{42}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *DeleteEventFileRequest) GetEventId() string {
@@ -2514,7 +2680,7 @@ type DeleteEventFileResponse struct {
 
 func (x *DeleteEventFileResponse) Reset() {
 	*x = DeleteEventFileResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[43]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2526,7 +2692,7 @@ func (x *DeleteEventFileResponse) String() string {
 func (*DeleteEventFileResponse) ProtoMessage() {}
 
 func (x *DeleteEventFileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[43]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2539,7 +2705,7 @@ func (x *DeleteEventFileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEventFileResponse.ProtoReflect.Descriptor instead.
 func (*DeleteEventFileResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{43}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{46}
 }
 
 type Grant struct {
@@ -2563,7 +2729,7 @@ type Grant struct {
 
 func (x *Grant) Reset() {
 	*x = Grant{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[44]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2575,7 +2741,7 @@ func (x *Grant) String() string {
 func (*Grant) ProtoMessage() {}
 
 func (x *Grant) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[44]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2588,7 +2754,7 @@ func (x *Grant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Grant.ProtoReflect.Descriptor instead.
 func (*Grant) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{44}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *Grant) GetId() string {
@@ -2666,7 +2832,7 @@ type PublicLink struct {
 
 func (x *PublicLink) Reset() {
 	*x = PublicLink{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[45]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2678,7 +2844,7 @@ func (x *PublicLink) String() string {
 func (*PublicLink) ProtoMessage() {}
 
 func (x *PublicLink) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[45]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2691,7 +2857,7 @@ func (x *PublicLink) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicLink.ProtoReflect.Descriptor instead.
 func (*PublicLink) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{45}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *PublicLink) GetId() string {
@@ -2732,7 +2898,7 @@ type ListSharingRequest struct {
 
 func (x *ListSharingRequest) Reset() {
 	*x = ListSharingRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[46]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2744,7 +2910,7 @@ func (x *ListSharingRequest) String() string {
 func (*ListSharingRequest) ProtoMessage() {}
 
 func (x *ListSharingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[46]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2757,7 +2923,7 @@ func (x *ListSharingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSharingRequest.ProtoReflect.Descriptor instead.
 func (*ListSharingRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{46}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ListSharingRequest) GetTimelineId() string {
@@ -2790,7 +2956,7 @@ type ListSharingResponse struct {
 
 func (x *ListSharingResponse) Reset() {
 	*x = ListSharingResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[47]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2802,7 +2968,7 @@ func (x *ListSharingResponse) String() string {
 func (*ListSharingResponse) ProtoMessage() {}
 
 func (x *ListSharingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[47]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2815,7 +2981,7 @@ func (x *ListSharingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSharingResponse.ProtoReflect.Descriptor instead.
 func (*ListSharingResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{47}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ListSharingResponse) GetGrants() []*Grant {
@@ -2885,7 +3051,7 @@ type AddGrantRequest struct {
 
 func (x *AddGrantRequest) Reset() {
 	*x = AddGrantRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[48]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2897,7 +3063,7 @@ func (x *AddGrantRequest) String() string {
 func (*AddGrantRequest) ProtoMessage() {}
 
 func (x *AddGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[48]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2910,7 +3076,7 @@ func (x *AddGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddGrantRequest.ProtoReflect.Descriptor instead.
 func (*AddGrantRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{48}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *AddGrantRequest) GetTimelineId() string {
@@ -2971,7 +3137,7 @@ type AddGrantResponse struct {
 
 func (x *AddGrantResponse) Reset() {
 	*x = AddGrantResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[49]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2983,7 +3149,7 @@ func (x *AddGrantResponse) String() string {
 func (*AddGrantResponse) ProtoMessage() {}
 
 func (x *AddGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[49]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2996,7 +3162,7 @@ func (x *AddGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddGrantResponse.ProtoReflect.Descriptor instead.
 func (*AddGrantResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{49}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *AddGrantResponse) GetGrant() *Grant {
@@ -3016,7 +3182,7 @@ type UpdateGrantRoleRequest struct {
 
 func (x *UpdateGrantRoleRequest) Reset() {
 	*x = UpdateGrantRoleRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[50]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3028,7 +3194,7 @@ func (x *UpdateGrantRoleRequest) String() string {
 func (*UpdateGrantRoleRequest) ProtoMessage() {}
 
 func (x *UpdateGrantRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[50]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3041,7 +3207,7 @@ func (x *UpdateGrantRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateGrantRoleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateGrantRoleRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{50}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *UpdateGrantRoleRequest) GetGrantId() string {
@@ -3067,7 +3233,7 @@ type UpdateGrantRoleResponse struct {
 
 func (x *UpdateGrantRoleResponse) Reset() {
 	*x = UpdateGrantRoleResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[51]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3079,7 +3245,7 @@ func (x *UpdateGrantRoleResponse) String() string {
 func (*UpdateGrantRoleResponse) ProtoMessage() {}
 
 func (x *UpdateGrantRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[51]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3092,7 +3258,7 @@ func (x *UpdateGrantRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateGrantRoleResponse.ProtoReflect.Descriptor instead.
 func (*UpdateGrantRoleResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{51}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *UpdateGrantRoleResponse) GetGrant() *Grant {
@@ -3111,7 +3277,7 @@ type RevokeGrantRequest struct {
 
 func (x *RevokeGrantRequest) Reset() {
 	*x = RevokeGrantRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[52]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3123,7 +3289,7 @@ func (x *RevokeGrantRequest) String() string {
 func (*RevokeGrantRequest) ProtoMessage() {}
 
 func (x *RevokeGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[52]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3136,7 +3302,7 @@ func (x *RevokeGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeGrantRequest.ProtoReflect.Descriptor instead.
 func (*RevokeGrantRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{52}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *RevokeGrantRequest) GetGrantId() string {
@@ -3157,7 +3323,7 @@ type RemainingEventGrant struct {
 
 func (x *RemainingEventGrant) Reset() {
 	*x = RemainingEventGrant{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[53]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3169,7 +3335,7 @@ func (x *RemainingEventGrant) String() string {
 func (*RemainingEventGrant) ProtoMessage() {}
 
 func (x *RemainingEventGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[53]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3182,7 +3348,7 @@ func (x *RemainingEventGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemainingEventGrant.ProtoReflect.Descriptor instead.
 func (*RemainingEventGrant) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{53}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *RemainingEventGrant) GetGrantId() string {
@@ -3216,7 +3382,7 @@ type RevokeGrantResponse struct {
 
 func (x *RevokeGrantResponse) Reset() {
 	*x = RevokeGrantResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[54]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3228,7 +3394,7 @@ func (x *RevokeGrantResponse) String() string {
 func (*RevokeGrantResponse) ProtoMessage() {}
 
 func (x *RevokeGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[54]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3241,7 +3407,7 @@ func (x *RevokeGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeGrantResponse.ProtoReflect.Descriptor instead.
 func (*RevokeGrantResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{54}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *RevokeGrantResponse) GetRemaining() []*RemainingEventGrant {
@@ -3261,7 +3427,7 @@ type SetEventModeRequest struct {
 
 func (x *SetEventModeRequest) Reset() {
 	*x = SetEventModeRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[55]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3273,7 +3439,7 @@ func (x *SetEventModeRequest) String() string {
 func (*SetEventModeRequest) ProtoMessage() {}
 
 func (x *SetEventModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[55]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3286,7 +3452,7 @@ func (x *SetEventModeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetEventModeRequest.ProtoReflect.Descriptor instead.
 func (*SetEventModeRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{55}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *SetEventModeRequest) GetEventId() string {
@@ -3312,7 +3478,7 @@ type SetEventModeResponse struct {
 
 func (x *SetEventModeResponse) Reset() {
 	*x = SetEventModeResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[56]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3324,7 +3490,7 @@ func (x *SetEventModeResponse) String() string {
 func (*SetEventModeResponse) ProtoMessage() {}
 
 func (x *SetEventModeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[56]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3337,7 +3503,7 @@ func (x *SetEventModeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetEventModeResponse.ProtoReflect.Descriptor instead.
 func (*SetEventModeResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{56}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *SetEventModeResponse) GetEvent() *Event {
@@ -3360,7 +3526,7 @@ type CreatePublicLinkRequest struct {
 
 func (x *CreatePublicLinkRequest) Reset() {
 	*x = CreatePublicLinkRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[57]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3372,7 +3538,7 @@ func (x *CreatePublicLinkRequest) String() string {
 func (*CreatePublicLinkRequest) ProtoMessage() {}
 
 func (x *CreatePublicLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[57]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3385,7 +3551,7 @@ func (x *CreatePublicLinkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePublicLinkRequest.ProtoReflect.Descriptor instead.
 func (*CreatePublicLinkRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{57}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *CreatePublicLinkRequest) GetTimelineId() string {
@@ -3427,7 +3593,7 @@ type CreatePublicLinkResponse struct {
 
 func (x *CreatePublicLinkResponse) Reset() {
 	*x = CreatePublicLinkResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[58]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3439,7 +3605,7 @@ func (x *CreatePublicLinkResponse) String() string {
 func (*CreatePublicLinkResponse) ProtoMessage() {}
 
 func (x *CreatePublicLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[58]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3452,7 +3618,7 @@ func (x *CreatePublicLinkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePublicLinkResponse.ProtoReflect.Descriptor instead.
 func (*CreatePublicLinkResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{58}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *CreatePublicLinkResponse) GetLink() *PublicLink {
@@ -3478,7 +3644,7 @@ type RevokePublicLinkRequest struct {
 
 func (x *RevokePublicLinkRequest) Reset() {
 	*x = RevokePublicLinkRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[59]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3490,7 +3656,7 @@ func (x *RevokePublicLinkRequest) String() string {
 func (*RevokePublicLinkRequest) ProtoMessage() {}
 
 func (x *RevokePublicLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[59]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3503,7 +3669,7 @@ func (x *RevokePublicLinkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokePublicLinkRequest.ProtoReflect.Descriptor instead.
 func (*RevokePublicLinkRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{59}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *RevokePublicLinkRequest) GetLinkId() string {
@@ -3521,7 +3687,7 @@ type RevokePublicLinkResponse struct {
 
 func (x *RevokePublicLinkResponse) Reset() {
 	*x = RevokePublicLinkResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[60]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3533,7 +3699,7 @@ func (x *RevokePublicLinkResponse) String() string {
 func (*RevokePublicLinkResponse) ProtoMessage() {}
 
 func (x *RevokePublicLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[60]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3546,7 +3712,7 @@ func (x *RevokePublicLinkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokePublicLinkResponse.ProtoReflect.Descriptor instead.
 func (*RevokePublicLinkResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{60}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{63}
 }
 
 type ListSharedWithMeRequest struct {
@@ -3557,7 +3723,7 @@ type ListSharedWithMeRequest struct {
 
 func (x *ListSharedWithMeRequest) Reset() {
 	*x = ListSharedWithMeRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[61]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3569,7 +3735,7 @@ func (x *ListSharedWithMeRequest) String() string {
 func (*ListSharedWithMeRequest) ProtoMessage() {}
 
 func (x *ListSharedWithMeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[61]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3582,7 +3748,7 @@ func (x *ListSharedWithMeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSharedWithMeRequest.ProtoReflect.Descriptor instead.
 func (*ListSharedWithMeRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{61}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{64}
 }
 
 type SharedEvent struct {
@@ -3596,7 +3762,7 @@ type SharedEvent struct {
 
 func (x *SharedEvent) Reset() {
 	*x = SharedEvent{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[62]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3608,7 +3774,7 @@ func (x *SharedEvent) String() string {
 func (*SharedEvent) ProtoMessage() {}
 
 func (x *SharedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[62]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3621,7 +3787,7 @@ func (x *SharedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SharedEvent.ProtoReflect.Descriptor instead.
 func (*SharedEvent) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{62}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *SharedEvent) GetEvent() *Event {
@@ -3655,7 +3821,7 @@ type ListSharedWithMeResponse struct {
 
 func (x *ListSharedWithMeResponse) Reset() {
 	*x = ListSharedWithMeResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[63]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3667,7 +3833,7 @@ func (x *ListSharedWithMeResponse) String() string {
 func (*ListSharedWithMeResponse) ProtoMessage() {}
 
 func (x *ListSharedWithMeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[63]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3680,7 +3846,7 @@ func (x *ListSharedWithMeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSharedWithMeResponse.ProtoReflect.Descriptor instead.
 func (*ListSharedWithMeResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{63}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ListSharedWithMeResponse) GetTimelines() []*Timeline {
@@ -3707,7 +3873,7 @@ type GetPublicResourceRequest struct {
 
 func (x *GetPublicResourceRequest) Reset() {
 	*x = GetPublicResourceRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[64]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3719,7 +3885,7 @@ func (x *GetPublicResourceRequest) String() string {
 func (*GetPublicResourceRequest) ProtoMessage() {}
 
 func (x *GetPublicResourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[64]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3732,7 +3898,7 @@ func (x *GetPublicResourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublicResourceRequest.ProtoReflect.Descriptor instead.
 func (*GetPublicResourceRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{64}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetPublicResourceRequest) GetToken() string {
@@ -3757,13 +3923,14 @@ type PublicFile struct {
 	SizeBytes     int64                  `protobuf:"varint,40,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
 	HasThumbnail  bool                   `protobuf:"varint,50,opt,name=has_thumbnail,json=hasThumbnail,proto3" json:"has_thumbnail,omitempty"`
 	Peaks         []byte                 `protobuf:"bytes,60,opt,name=peaks,proto3" json:"peaks,omitempty"`
+	Streamable    bool                   `protobuf:"varint,70,opt,name=streamable,proto3" json:"streamable,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PublicFile) Reset() {
 	*x = PublicFile{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[65]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3775,7 +3942,7 @@ func (x *PublicFile) String() string {
 func (*PublicFile) ProtoMessage() {}
 
 func (x *PublicFile) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[65]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3788,7 +3955,7 @@ func (x *PublicFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicFile.ProtoReflect.Descriptor instead.
 func (*PublicFile) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{65}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *PublicFile) GetId() string {
@@ -3833,6 +4000,13 @@ func (x *PublicFile) GetPeaks() []byte {
 	return nil
 }
 
+func (x *PublicFile) GetStreamable() bool {
+	if x != nil {
+		return x.Streamable
+	}
+	return false
+}
+
 type PublicEvent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,10,opt,name=id,proto3" json:"id,omitempty"`
@@ -3849,7 +4023,7 @@ type PublicEvent struct {
 
 func (x *PublicEvent) Reset() {
 	*x = PublicEvent{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[66]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3861,7 +4035,7 @@ func (x *PublicEvent) String() string {
 func (*PublicEvent) ProtoMessage() {}
 
 func (x *PublicEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[66]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3874,7 +4048,7 @@ func (x *PublicEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicEvent.ProtoReflect.Descriptor instead.
 func (*PublicEvent) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{66}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *PublicEvent) GetId() string {
@@ -3947,7 +4121,7 @@ type GetPublicResourceResponse struct {
 
 func (x *GetPublicResourceResponse) Reset() {
 	*x = GetPublicResourceResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[67]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3959,7 +4133,7 @@ func (x *GetPublicResourceResponse) String() string {
 func (*GetPublicResourceResponse) ProtoMessage() {}
 
 func (x *GetPublicResourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[67]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3972,7 +4146,7 @@ func (x *GetPublicResourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublicResourceResponse.ProtoReflect.Descriptor instead.
 func (*GetPublicResourceResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{67}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *GetPublicResourceResponse) GetKind() string {
@@ -4015,7 +4189,7 @@ type DownloadPublicFileRequest struct {
 
 func (x *DownloadPublicFileRequest) Reset() {
 	*x = DownloadPublicFileRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[68]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4027,7 +4201,7 @@ func (x *DownloadPublicFileRequest) String() string {
 func (*DownloadPublicFileRequest) ProtoMessage() {}
 
 func (x *DownloadPublicFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[68]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4040,7 +4214,7 @@ func (x *DownloadPublicFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadPublicFileRequest.ProtoReflect.Descriptor instead.
 func (*DownloadPublicFileRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{68}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *DownloadPublicFileRequest) GetToken() string {
@@ -4071,6 +4245,178 @@ func (x *DownloadPublicFileRequest) GetVariant() string {
 	return ""
 }
 
+type GetPublicPlaylistRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Token         string                 `protobuf:"bytes,10,opt,name=token,proto3" json:"token,omitempty"`
+	EventId       string                 `protobuf:"bytes,20,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
+	FileId        string                 `protobuf:"bytes,30,opt,name=file_id,json=fileId,proto3" json:"file_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPublicPlaylistRequest) Reset() {
+	*x = GetPublicPlaylistRequest{}
+	mi := &file_timeline_v1_timeline_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPublicPlaylistRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPublicPlaylistRequest) ProtoMessage() {}
+
+func (x *GetPublicPlaylistRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_timeline_v1_timeline_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPublicPlaylistRequest.ProtoReflect.Descriptor instead.
+func (*GetPublicPlaylistRequest) Descriptor() ([]byte, []int) {
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *GetPublicPlaylistRequest) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
+func (x *GetPublicPlaylistRequest) GetEventId() string {
+	if x != nil {
+		return x.EventId
+	}
+	return ""
+}
+
+func (x *GetPublicPlaylistRequest) GetFileId() string {
+	if x != nil {
+		return x.FileId
+	}
+	return ""
+}
+
+type GetPublicPlaylistResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SegmentMs     []int32                `protobuf:"varint,10,rep,packed,name=segment_ms,json=segmentMs,proto3" json:"segment_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPublicPlaylistResponse) Reset() {
+	*x = GetPublicPlaylistResponse{}
+	mi := &file_timeline_v1_timeline_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPublicPlaylistResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPublicPlaylistResponse) ProtoMessage() {}
+
+func (x *GetPublicPlaylistResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_timeline_v1_timeline_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPublicPlaylistResponse.ProtoReflect.Descriptor instead.
+func (*GetPublicPlaylistResponse) Descriptor() ([]byte, []int) {
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *GetPublicPlaylistResponse) GetSegmentMs() []int32 {
+	if x != nil {
+		return x.SegmentMs
+	}
+	return nil
+}
+
+type DownloadPublicSegmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Token         string                 `protobuf:"bytes,10,opt,name=token,proto3" json:"token,omitempty"`
+	EventId       string                 `protobuf:"bytes,20,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
+	FileId        string                 `protobuf:"bytes,30,opt,name=file_id,json=fileId,proto3" json:"file_id,omitempty"`
+	Index         int32                  `protobuf:"varint,40,opt,name=index,proto3" json:"index,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadPublicSegmentRequest) Reset() {
+	*x = DownloadPublicSegmentRequest{}
+	mi := &file_timeline_v1_timeline_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadPublicSegmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadPublicSegmentRequest) ProtoMessage() {}
+
+func (x *DownloadPublicSegmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_timeline_v1_timeline_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadPublicSegmentRequest.ProtoReflect.Descriptor instead.
+func (*DownloadPublicSegmentRequest) Descriptor() ([]byte, []int) {
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *DownloadPublicSegmentRequest) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
+func (x *DownloadPublicSegmentRequest) GetEventId() string {
+	if x != nil {
+		return x.EventId
+	}
+	return ""
+}
+
+func (x *DownloadPublicSegmentRequest) GetFileId() string {
+	if x != nil {
+		return x.FileId
+	}
+	return ""
+}
+
+func (x *DownloadPublicSegmentRequest) GetIndex() int32 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
 type VideoUpload struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,10,opt,name=id,proto3" json:"id,omitempty"`
@@ -4091,7 +4437,7 @@ type VideoUpload struct {
 
 func (x *VideoUpload) Reset() {
 	*x = VideoUpload{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[69]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4103,7 +4449,7 @@ func (x *VideoUpload) String() string {
 func (*VideoUpload) ProtoMessage() {}
 
 func (x *VideoUpload) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[69]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4116,7 +4462,7 @@ func (x *VideoUpload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoUpload.ProtoReflect.Descriptor instead.
 func (*VideoUpload) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{69}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *VideoUpload) GetId() string {
@@ -4176,7 +4522,7 @@ type GetUploadSettingsRequest struct {
 
 func (x *GetUploadSettingsRequest) Reset() {
 	*x = GetUploadSettingsRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[70]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4188,7 +4534,7 @@ func (x *GetUploadSettingsRequest) String() string {
 func (*GetUploadSettingsRequest) ProtoMessage() {}
 
 func (x *GetUploadSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[70]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4201,7 +4547,7 @@ func (x *GetUploadSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUploadSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetUploadSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{70}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{76}
 }
 
 type GetUploadSettingsResponse struct {
@@ -4218,7 +4564,7 @@ type GetUploadSettingsResponse struct {
 
 func (x *GetUploadSettingsResponse) Reset() {
 	*x = GetUploadSettingsResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[71]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4230,7 +4576,7 @@ func (x *GetUploadSettingsResponse) String() string {
 func (*GetUploadSettingsResponse) ProtoMessage() {}
 
 func (x *GetUploadSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[71]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4243,7 +4589,7 @@ func (x *GetUploadSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUploadSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetUploadSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{71}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetUploadSettingsResponse) GetVideoEnabled() bool {
@@ -4297,7 +4643,7 @@ type CreateVideoUploadRequest struct {
 
 func (x *CreateVideoUploadRequest) Reset() {
 	*x = CreateVideoUploadRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[72]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4309,7 +4655,7 @@ func (x *CreateVideoUploadRequest) String() string {
 func (*CreateVideoUploadRequest) ProtoMessage() {}
 
 func (x *CreateVideoUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[72]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4322,7 +4668,7 @@ func (x *CreateVideoUploadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVideoUploadRequest.ProtoReflect.Descriptor instead.
 func (*CreateVideoUploadRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{72}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *CreateVideoUploadRequest) GetEventId() string {
@@ -4379,7 +4725,7 @@ type CreateVideoUploadResponse struct {
 
 func (x *CreateVideoUploadResponse) Reset() {
 	*x = CreateVideoUploadResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[73]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4391,7 +4737,7 @@ func (x *CreateVideoUploadResponse) String() string {
 func (*CreateVideoUploadResponse) ProtoMessage() {}
 
 func (x *CreateVideoUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[73]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4404,7 +4750,7 @@ func (x *CreateVideoUploadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVideoUploadResponse.ProtoReflect.Descriptor instead.
 func (*CreateVideoUploadResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{73}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *CreateVideoUploadResponse) GetUpload() *VideoUpload {
@@ -4438,7 +4784,7 @@ type RequestVideoPreviewRequest struct {
 
 func (x *RequestVideoPreviewRequest) Reset() {
 	*x = RequestVideoPreviewRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[74]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4450,7 +4796,7 @@ func (x *RequestVideoPreviewRequest) String() string {
 func (*RequestVideoPreviewRequest) ProtoMessage() {}
 
 func (x *RequestVideoPreviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[74]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4463,7 +4809,7 @@ func (x *RequestVideoPreviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestVideoPreviewRequest.ProtoReflect.Descriptor instead.
 func (*RequestVideoPreviewRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{74}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *RequestVideoPreviewRequest) GetEventId() string {
@@ -4489,7 +4835,7 @@ type RequestVideoPreviewResponse struct {
 
 func (x *RequestVideoPreviewResponse) Reset() {
 	*x = RequestVideoPreviewResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[75]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4501,7 +4847,7 @@ func (x *RequestVideoPreviewResponse) String() string {
 func (*RequestVideoPreviewResponse) ProtoMessage() {}
 
 func (x *RequestVideoPreviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[75]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4514,7 +4860,7 @@ func (x *RequestVideoPreviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestVideoPreviewResponse.ProtoReflect.Descriptor instead.
 func (*RequestVideoPreviewResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{75}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *RequestVideoPreviewResponse) GetUpload() *VideoUpload {
@@ -4536,7 +4882,7 @@ type CompleteVideoUploadRequest struct {
 
 func (x *CompleteVideoUploadRequest) Reset() {
 	*x = CompleteVideoUploadRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[76]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4548,7 +4894,7 @@ func (x *CompleteVideoUploadRequest) String() string {
 func (*CompleteVideoUploadRequest) ProtoMessage() {}
 
 func (x *CompleteVideoUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[76]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4561,7 +4907,7 @@ func (x *CompleteVideoUploadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteVideoUploadRequest.ProtoReflect.Descriptor instead.
 func (*CompleteVideoUploadRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{76}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *CompleteVideoUploadRequest) GetEventId() string {
@@ -4601,7 +4947,7 @@ type CompleteVideoUploadResponse struct {
 
 func (x *CompleteVideoUploadResponse) Reset() {
 	*x = CompleteVideoUploadResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[77]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4613,7 +4959,7 @@ func (x *CompleteVideoUploadResponse) String() string {
 func (*CompleteVideoUploadResponse) ProtoMessage() {}
 
 func (x *CompleteVideoUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[77]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4626,7 +4972,7 @@ func (x *CompleteVideoUploadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteVideoUploadResponse.ProtoReflect.Descriptor instead.
 func (*CompleteVideoUploadResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{77}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *CompleteVideoUploadResponse) GetUpload() *VideoUpload {
@@ -4646,7 +4992,7 @@ type DeleteVideoUploadRequest struct {
 
 func (x *DeleteVideoUploadRequest) Reset() {
 	*x = DeleteVideoUploadRequest{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[78]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4658,7 +5004,7 @@ func (x *DeleteVideoUploadRequest) String() string {
 func (*DeleteVideoUploadRequest) ProtoMessage() {}
 
 func (x *DeleteVideoUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[78]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4671,7 +5017,7 @@ func (x *DeleteVideoUploadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVideoUploadRequest.ProtoReflect.Descriptor instead.
 func (*DeleteVideoUploadRequest) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{78}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *DeleteVideoUploadRequest) GetEventId() string {
@@ -4696,7 +5042,7 @@ type DeleteVideoUploadResponse struct {
 
 func (x *DeleteVideoUploadResponse) Reset() {
 	*x = DeleteVideoUploadResponse{}
-	mi := &file_timeline_v1_timeline_proto_msgTypes[79]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4708,7 +5054,7 @@ func (x *DeleteVideoUploadResponse) String() string {
 func (*DeleteVideoUploadResponse) ProtoMessage() {}
 
 func (x *DeleteVideoUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_timeline_v1_timeline_proto_msgTypes[79]
+	mi := &file_timeline_v1_timeline_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4721,7 +5067,7 @@ func (x *DeleteVideoUploadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVideoUploadResponse.ProtoReflect.Descriptor instead.
 func (*DeleteVideoUploadResponse) Descriptor() ([]byte, []int) {
-	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{79}
+	return file_timeline_v1_timeline_proto_rawDescGZIP(), []int{85}
 }
 
 var File_timeline_v1_timeline_proto protoreflect.FileDescriptor
@@ -4741,7 +5087,7 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"owner_name\x18< \x01(\tR\townerName\x12\x18\n" +
 	"\asources\x18F \x03(\tR\asources\x129\n" +
 	"\n" +
-	"created_at\x18P \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x89\x02\n" +
+	"created_at\x18P \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xa9\x02\n" +
 	"\tEventFile\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x12\n" +
@@ -4753,7 +5099,10 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\fhas_location\x18< \x01(\bR\vhasLocation\x12\x1a\n" +
 	"\blatitude\x18F \x01(\x01R\blatitude\x12\x1c\n" +
 	"\tlongitude\x18P \x01(\x01R\tlongitude\x12\x14\n" +
-	"\x05peaks\x18Z \x01(\fR\x05peaks\"\xab\x04\n" +
+	"\x05peaks\x18Z \x01(\fR\x05peaks\x12\x1e\n" +
+	"\n" +
+	"streamable\x18d \x01(\bR\n" +
+	"streamable\"\xab\x04\n" +
 	"\x05Event\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x1f\n" +
@@ -4945,7 +5294,20 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	" \x01(\tR\bfilename\x12\x12\n" +
 	"\x04size\x18\x14 \x01(\x03R\x04size\x12!\n" +
 	"\fcontent_type\x18\x1e \x01(\tR\vcontentType\x12\x12\n" +
-	"\x04data\x18( \x01(\fR\x04data\"L\n" +
+	"\x04data\x18( \x01(\fR\x04data\"H\n" +
+	"\x12GetPlaylistRequest\x12\x19\n" +
+	"\bevent_id\x18\n" +
+	" \x01(\tR\aeventId\x12\x17\n" +
+	"\afile_id\x18\x14 \x01(\tR\x06fileId\"4\n" +
+	"\x13GetPlaylistResponse\x12\x1d\n" +
+	"\n" +
+	"segment_ms\x18\n" +
+	" \x03(\x05R\tsegmentMs\"b\n" +
+	"\x16DownloadSegmentRequest\x12\x19\n" +
+	"\bevent_id\x18\n" +
+	" \x01(\tR\aeventId\x12\x17\n" +
+	"\afile_id\x18\x14 \x01(\tR\x06fileId\x12\x14\n" +
+	"\x05index\x18\x1e \x01(\x05R\x05index\"L\n" +
 	"\x16DeleteEventFileRequest\x12\x19\n" +
 	"\bevent_id\x18\n" +
 	" \x01(\tR\aeventId\x12\x17\n" +
@@ -5055,7 +5417,7 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\x18GetPublicResourceRequest\x12\x14\n" +
 	"\x05token\x18\n" +
 	" \x01(\tR\x05token\x12\x16\n" +
-	"\x06cursor\x18\x14 \x01(\tR\x06cursor\"\xad\x01\n" +
+	"\x06cursor\x18\x14 \x01(\tR\x06cursor\"\xcd\x01\n" +
 	"\n" +
 	"PublicFile\x12\x0e\n" +
 	"\x02id\x18\n" +
@@ -5065,7 +5427,10 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\n" +
 	"size_bytes\x18( \x01(\x03R\tsizeBytes\x12#\n" +
 	"\rhas_thumbnail\x182 \x01(\bR\fhasThumbnail\x12\x14\n" +
-	"\x05peaks\x18< \x01(\fR\x05peaks\"\xfb\x01\n" +
+	"\x05peaks\x18< \x01(\fR\x05peaks\x12\x1e\n" +
+	"\n" +
+	"streamable\x18F \x01(\bR\n" +
+	"streamable\"\xfb\x01\n" +
 	"\vPublicEvent\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x14\n" +
@@ -5088,7 +5453,22 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	" \x01(\tR\x05token\x12\x19\n" +
 	"\bevent_id\x18\x14 \x01(\tR\aeventId\x12\x17\n" +
 	"\afile_id\x18\x1e \x01(\tR\x06fileId\x12\x18\n" +
-	"\avariant\x18( \x01(\tR\avariant\"\xc2\x01\n" +
+	"\avariant\x18( \x01(\tR\avariant\"d\n" +
+	"\x18GetPublicPlaylistRequest\x12\x14\n" +
+	"\x05token\x18\n" +
+	" \x01(\tR\x05token\x12\x19\n" +
+	"\bevent_id\x18\x14 \x01(\tR\aeventId\x12\x17\n" +
+	"\afile_id\x18\x1e \x01(\tR\x06fileId\":\n" +
+	"\x19GetPublicPlaylistResponse\x12\x1d\n" +
+	"\n" +
+	"segment_ms\x18\n" +
+	" \x03(\x05R\tsegmentMs\"~\n" +
+	"\x1cDownloadPublicSegmentRequest\x12\x14\n" +
+	"\x05token\x18\n" +
+	" \x01(\tR\x05token\x12\x19\n" +
+	"\bevent_id\x18\x14 \x01(\tR\aeventId\x12\x17\n" +
+	"\afile_id\x18\x1e \x01(\tR\x06fileId\x12\x14\n" +
+	"\x05index\x18( \x01(\x05R\x05index\"\xc2\x01\n" +
 	"\vVideoUpload\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12\x12\n" +
@@ -5143,7 +5523,7 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\bevent_id\x18\n" +
 	" \x01(\tR\aeventId\x12\x1b\n" +
 	"\tupload_id\x18\x14 \x01(\tR\buploadId\"\x1b\n" +
-	"\x19DeleteVideoUploadResponse2\x91\x1e\n" +
+	"\x19DeleteVideoUploadResponse2\xbf!\n" +
 	"\x0fTimelineService\x12q\n" +
 	"\rListTimelines\x12!.timeline.v1.ListTimelinesRequest\x1a\".timeline.v1.ListTimelinesResponse\"\x19\xd2\xf3\x18\x15R\x13timeline:entry:read\x12k\n" +
 	"\vGetTimeline\x12\x1f.timeline.v1.GetTimelineRequest\x1a .timeline.v1.GetTimelineResponse\"\x19\xd2\xf3\x18\x15R\x13timeline:entry:read\x12u\n" +
@@ -5163,7 +5543,9 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\n" +
 	"UploadFile\x12\x1e.timeline.v1.UploadFileRequest\x1a\x1f.timeline.v1.UploadFileResponse\"\x1a\xd2\xf3\x18\x16R\x14timeline:entry:write(\x01\x12t\n" +
 	"\x0eListEventFiles\x12\".timeline.v1.ListEventFilesRequest\x1a#.timeline.v1.ListEventFilesResponse\"\x19\xd2\xf3\x18\x15R\x13timeline:entry:read\x12e\n" +
-	"\fDownloadFile\x12 .timeline.v1.DownloadFileRequest\x1a\x16.timeline.v1.FileChunk\"\x19\xd2\xf3\x18\x15R\x13timeline:entry:read0\x01\x12x\n" +
+	"\fDownloadFile\x12 .timeline.v1.DownloadFileRequest\x1a\x16.timeline.v1.FileChunk\"\x19\xd2\xf3\x18\x15R\x13timeline:entry:read0\x01\x12k\n" +
+	"\vGetPlaylist\x12\x1f.timeline.v1.GetPlaylistRequest\x1a .timeline.v1.GetPlaylistResponse\"\x19\xd2\xf3\x18\x15R\x13timeline:entry:read\x12k\n" +
+	"\x0fDownloadSegment\x12#.timeline.v1.DownloadSegmentRequest\x1a\x16.timeline.v1.FileChunk\"\x19\xd2\xf3\x18\x15R\x13timeline:entry:read0\x01\x12x\n" +
 	"\x0fDeleteEventFile\x12#.timeline.v1.DeleteEventFileRequest\x1a$.timeline.v1.DeleteEventFileResponse\"\x1a\xd2\xf3\x18\x16R\x14timeline:entry:write\x12}\n" +
 	"\x11GetUploadSettings\x12%.timeline.v1.GetUploadSettingsRequest\x1a&.timeline.v1.GetUploadSettingsResponse\"\x19\xd2\xf3\x18\x15R\x13timeline:entry:read\x12~\n" +
 	"\x11CreateVideoUpload\x12%.timeline.v1.CreateVideoUploadRequest\x1a&.timeline.v1.CreateVideoUploadResponse\"\x1a\xd2\xf3\x18\x16R\x14timeline:entry:write\x12\x84\x01\n" +
@@ -5179,7 +5561,9 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\x10RevokePublicLink\x12$.timeline.v1.RevokePublicLinkRequest\x1a%.timeline.v1.RevokePublicLinkResponse\"\x1a\xd2\xf3\x18\x16R\x14timeline:entry:write\x12z\n" +
 	"\x10ListSharedWithMe\x12$.timeline.v1.ListSharedWithMeRequest\x1a%.timeline.v1.ListSharedWithMeResponse\"\x19\xd2\xf3\x18\x15R\x13timeline:entry:read\x12k\n" +
 	"\x11GetPublicResource\x12%.timeline.v1.GetPublicResourceRequest\x1a&.timeline.v1.GetPublicResourceResponse\"\a\xd2\xf3\x18\x03\xf0\x01\x01\x12_\n" +
-	"\x12DownloadPublicFile\x12&.timeline.v1.DownloadPublicFileRequest\x1a\x16.timeline.v1.FileChunk\"\a\xd2\xf3\x18\x03\xf0\x01\x010\x01B\xa3\x01\n" +
+	"\x12DownloadPublicFile\x12&.timeline.v1.DownloadPublicFileRequest\x1a\x16.timeline.v1.FileChunk\"\a\xd2\xf3\x18\x03\xf0\x01\x010\x01\x12k\n" +
+	"\x11GetPublicPlaylist\x12%.timeline.v1.GetPublicPlaylistRequest\x1a&.timeline.v1.GetPublicPlaylistResponse\"\a\xd2\xf3\x18\x03\xf0\x01\x01\x12e\n" +
+	"\x15DownloadPublicSegment\x12).timeline.v1.DownloadPublicSegmentRequest\x1a\x16.timeline.v1.FileChunk\"\a\xd2\xf3\x18\x03\xf0\x01\x010\x01B\xa3\x01\n" +
 	"\x0fcom.timeline.v1B\rTimelineProtoP\x01Z4github.com/huponx/protogen/go/timeline/v1;timelinev1\xa2\x02\x03TXX\xaa\x02\vTimeline.V1\xca\x02\vTimeline\\V1\xe2\x02\x17Timeline\\V1\\GPBMetadata\xea\x02\fTimeline::V1b\x06proto3"
 
 var (
@@ -5194,92 +5578,98 @@ func file_timeline_v1_timeline_proto_rawDescGZIP() []byte {
 	return file_timeline_v1_timeline_proto_rawDescData
 }
 
-var file_timeline_v1_timeline_proto_msgTypes = make([]protoimpl.MessageInfo, 80)
+var file_timeline_v1_timeline_proto_msgTypes = make([]protoimpl.MessageInfo, 86)
 var file_timeline_v1_timeline_proto_goTypes = []any{
-	(*Timeline)(nil),                    // 0: timeline.v1.Timeline
-	(*EventFile)(nil),                   // 1: timeline.v1.EventFile
-	(*Event)(nil),                       // 2: timeline.v1.Event
-	(*Category)(nil),                    // 3: timeline.v1.Category
-	(*EventInput)(nil),                  // 4: timeline.v1.EventInput
-	(*ListTimelinesRequest)(nil),        // 5: timeline.v1.ListTimelinesRequest
-	(*ListTimelinesResponse)(nil),       // 6: timeline.v1.ListTimelinesResponse
-	(*GetTimelineRequest)(nil),          // 7: timeline.v1.GetTimelineRequest
-	(*GetTimelineResponse)(nil),         // 8: timeline.v1.GetTimelineResponse
-	(*CreateTimelineRequest)(nil),       // 9: timeline.v1.CreateTimelineRequest
-	(*CreateTimelineResponse)(nil),      // 10: timeline.v1.CreateTimelineResponse
-	(*UpdateTimelineRequest)(nil),       // 11: timeline.v1.UpdateTimelineRequest
-	(*UpdateTimelineResponse)(nil),      // 12: timeline.v1.UpdateTimelineResponse
-	(*DeleteTimelineRequest)(nil),       // 13: timeline.v1.DeleteTimelineRequest
-	(*DeleteTimelineResponse)(nil),      // 14: timeline.v1.DeleteTimelineResponse
-	(*ListEventsRequest)(nil),           // 15: timeline.v1.ListEventsRequest
-	(*Author)(nil),                      // 16: timeline.v1.Author
-	(*ListEventsResponse)(nil),          // 17: timeline.v1.ListEventsResponse
-	(*ListTimelineYearsRequest)(nil),    // 18: timeline.v1.ListTimelineYearsRequest
-	(*TimelineMonthSummary)(nil),        // 19: timeline.v1.TimelineMonthSummary
-	(*TimelineYearSummary)(nil),         // 20: timeline.v1.TimelineYearSummary
-	(*ListTimelineYearsResponse)(nil),   // 21: timeline.v1.ListTimelineYearsResponse
-	(*GetEventRequest)(nil),             // 22: timeline.v1.GetEventRequest
-	(*GetEventResponse)(nil),            // 23: timeline.v1.GetEventResponse
-	(*CreateEventRequest)(nil),          // 24: timeline.v1.CreateEventRequest
-	(*CreateEventResponse)(nil),         // 25: timeline.v1.CreateEventResponse
-	(*UpdateEventRequest)(nil),          // 26: timeline.v1.UpdateEventRequest
-	(*UpdateEventResponse)(nil),         // 27: timeline.v1.UpdateEventResponse
-	(*DeleteEventRequest)(nil),          // 28: timeline.v1.DeleteEventRequest
-	(*DeleteEventResponse)(nil),         // 29: timeline.v1.DeleteEventResponse
-	(*ListCategoriesRequest)(nil),       // 30: timeline.v1.ListCategoriesRequest
-	(*ListCategoriesResponse)(nil),      // 31: timeline.v1.ListCategoriesResponse
-	(*CreateCategoryRequest)(nil),       // 32: timeline.v1.CreateCategoryRequest
-	(*CreateCategoryResponse)(nil),      // 33: timeline.v1.CreateCategoryResponse
-	(*DeleteCategoryRequest)(nil),       // 34: timeline.v1.DeleteCategoryRequest
-	(*DeleteCategoryResponse)(nil),      // 35: timeline.v1.DeleteCategoryResponse
-	(*UploadFileRequest)(nil),           // 36: timeline.v1.UploadFileRequest
-	(*UploadFileResponse)(nil),          // 37: timeline.v1.UploadFileResponse
-	(*ListEventFilesRequest)(nil),       // 38: timeline.v1.ListEventFilesRequest
-	(*ListEventFilesResponse)(nil),      // 39: timeline.v1.ListEventFilesResponse
-	(*DownloadFileRequest)(nil),         // 40: timeline.v1.DownloadFileRequest
-	(*FileChunk)(nil),                   // 41: timeline.v1.FileChunk
-	(*DeleteEventFileRequest)(nil),      // 42: timeline.v1.DeleteEventFileRequest
-	(*DeleteEventFileResponse)(nil),     // 43: timeline.v1.DeleteEventFileResponse
-	(*Grant)(nil),                       // 44: timeline.v1.Grant
-	(*PublicLink)(nil),                  // 45: timeline.v1.PublicLink
-	(*ListSharingRequest)(nil),          // 46: timeline.v1.ListSharingRequest
-	(*ListSharingResponse)(nil),         // 47: timeline.v1.ListSharingResponse
-	(*AddGrantRequest)(nil),             // 48: timeline.v1.AddGrantRequest
-	(*AddGrantResponse)(nil),            // 49: timeline.v1.AddGrantResponse
-	(*UpdateGrantRoleRequest)(nil),      // 50: timeline.v1.UpdateGrantRoleRequest
-	(*UpdateGrantRoleResponse)(nil),     // 51: timeline.v1.UpdateGrantRoleResponse
-	(*RevokeGrantRequest)(nil),          // 52: timeline.v1.RevokeGrantRequest
-	(*RemainingEventGrant)(nil),         // 53: timeline.v1.RemainingEventGrant
-	(*RevokeGrantResponse)(nil),         // 54: timeline.v1.RevokeGrantResponse
-	(*SetEventModeRequest)(nil),         // 55: timeline.v1.SetEventModeRequest
-	(*SetEventModeResponse)(nil),        // 56: timeline.v1.SetEventModeResponse
-	(*CreatePublicLinkRequest)(nil),     // 57: timeline.v1.CreatePublicLinkRequest
-	(*CreatePublicLinkResponse)(nil),    // 58: timeline.v1.CreatePublicLinkResponse
-	(*RevokePublicLinkRequest)(nil),     // 59: timeline.v1.RevokePublicLinkRequest
-	(*RevokePublicLinkResponse)(nil),    // 60: timeline.v1.RevokePublicLinkResponse
-	(*ListSharedWithMeRequest)(nil),     // 61: timeline.v1.ListSharedWithMeRequest
-	(*SharedEvent)(nil),                 // 62: timeline.v1.SharedEvent
-	(*ListSharedWithMeResponse)(nil),    // 63: timeline.v1.ListSharedWithMeResponse
-	(*GetPublicResourceRequest)(nil),    // 64: timeline.v1.GetPublicResourceRequest
-	(*PublicFile)(nil),                  // 65: timeline.v1.PublicFile
-	(*PublicEvent)(nil),                 // 66: timeline.v1.PublicEvent
-	(*GetPublicResourceResponse)(nil),   // 67: timeline.v1.GetPublicResourceResponse
-	(*DownloadPublicFileRequest)(nil),   // 68: timeline.v1.DownloadPublicFileRequest
-	(*VideoUpload)(nil),                 // 69: timeline.v1.VideoUpload
-	(*GetUploadSettingsRequest)(nil),    // 70: timeline.v1.GetUploadSettingsRequest
-	(*GetUploadSettingsResponse)(nil),   // 71: timeline.v1.GetUploadSettingsResponse
-	(*CreateVideoUploadRequest)(nil),    // 72: timeline.v1.CreateVideoUploadRequest
-	(*CreateVideoUploadResponse)(nil),   // 73: timeline.v1.CreateVideoUploadResponse
-	(*RequestVideoPreviewRequest)(nil),  // 74: timeline.v1.RequestVideoPreviewRequest
-	(*RequestVideoPreviewResponse)(nil), // 75: timeline.v1.RequestVideoPreviewResponse
-	(*CompleteVideoUploadRequest)(nil),  // 76: timeline.v1.CompleteVideoUploadRequest
-	(*CompleteVideoUploadResponse)(nil), // 77: timeline.v1.CompleteVideoUploadResponse
-	(*DeleteVideoUploadRequest)(nil),    // 78: timeline.v1.DeleteVideoUploadRequest
-	(*DeleteVideoUploadResponse)(nil),   // 79: timeline.v1.DeleteVideoUploadResponse
-	(*timestamppb.Timestamp)(nil),       // 80: google.protobuf.Timestamp
+	(*Timeline)(nil),                     // 0: timeline.v1.Timeline
+	(*EventFile)(nil),                    // 1: timeline.v1.EventFile
+	(*Event)(nil),                        // 2: timeline.v1.Event
+	(*Category)(nil),                     // 3: timeline.v1.Category
+	(*EventInput)(nil),                   // 4: timeline.v1.EventInput
+	(*ListTimelinesRequest)(nil),         // 5: timeline.v1.ListTimelinesRequest
+	(*ListTimelinesResponse)(nil),        // 6: timeline.v1.ListTimelinesResponse
+	(*GetTimelineRequest)(nil),           // 7: timeline.v1.GetTimelineRequest
+	(*GetTimelineResponse)(nil),          // 8: timeline.v1.GetTimelineResponse
+	(*CreateTimelineRequest)(nil),        // 9: timeline.v1.CreateTimelineRequest
+	(*CreateTimelineResponse)(nil),       // 10: timeline.v1.CreateTimelineResponse
+	(*UpdateTimelineRequest)(nil),        // 11: timeline.v1.UpdateTimelineRequest
+	(*UpdateTimelineResponse)(nil),       // 12: timeline.v1.UpdateTimelineResponse
+	(*DeleteTimelineRequest)(nil),        // 13: timeline.v1.DeleteTimelineRequest
+	(*DeleteTimelineResponse)(nil),       // 14: timeline.v1.DeleteTimelineResponse
+	(*ListEventsRequest)(nil),            // 15: timeline.v1.ListEventsRequest
+	(*Author)(nil),                       // 16: timeline.v1.Author
+	(*ListEventsResponse)(nil),           // 17: timeline.v1.ListEventsResponse
+	(*ListTimelineYearsRequest)(nil),     // 18: timeline.v1.ListTimelineYearsRequest
+	(*TimelineMonthSummary)(nil),         // 19: timeline.v1.TimelineMonthSummary
+	(*TimelineYearSummary)(nil),          // 20: timeline.v1.TimelineYearSummary
+	(*ListTimelineYearsResponse)(nil),    // 21: timeline.v1.ListTimelineYearsResponse
+	(*GetEventRequest)(nil),              // 22: timeline.v1.GetEventRequest
+	(*GetEventResponse)(nil),             // 23: timeline.v1.GetEventResponse
+	(*CreateEventRequest)(nil),           // 24: timeline.v1.CreateEventRequest
+	(*CreateEventResponse)(nil),          // 25: timeline.v1.CreateEventResponse
+	(*UpdateEventRequest)(nil),           // 26: timeline.v1.UpdateEventRequest
+	(*UpdateEventResponse)(nil),          // 27: timeline.v1.UpdateEventResponse
+	(*DeleteEventRequest)(nil),           // 28: timeline.v1.DeleteEventRequest
+	(*DeleteEventResponse)(nil),          // 29: timeline.v1.DeleteEventResponse
+	(*ListCategoriesRequest)(nil),        // 30: timeline.v1.ListCategoriesRequest
+	(*ListCategoriesResponse)(nil),       // 31: timeline.v1.ListCategoriesResponse
+	(*CreateCategoryRequest)(nil),        // 32: timeline.v1.CreateCategoryRequest
+	(*CreateCategoryResponse)(nil),       // 33: timeline.v1.CreateCategoryResponse
+	(*DeleteCategoryRequest)(nil),        // 34: timeline.v1.DeleteCategoryRequest
+	(*DeleteCategoryResponse)(nil),       // 35: timeline.v1.DeleteCategoryResponse
+	(*UploadFileRequest)(nil),            // 36: timeline.v1.UploadFileRequest
+	(*UploadFileResponse)(nil),           // 37: timeline.v1.UploadFileResponse
+	(*ListEventFilesRequest)(nil),        // 38: timeline.v1.ListEventFilesRequest
+	(*ListEventFilesResponse)(nil),       // 39: timeline.v1.ListEventFilesResponse
+	(*DownloadFileRequest)(nil),          // 40: timeline.v1.DownloadFileRequest
+	(*FileChunk)(nil),                    // 41: timeline.v1.FileChunk
+	(*GetPlaylistRequest)(nil),           // 42: timeline.v1.GetPlaylistRequest
+	(*GetPlaylistResponse)(nil),          // 43: timeline.v1.GetPlaylistResponse
+	(*DownloadSegmentRequest)(nil),       // 44: timeline.v1.DownloadSegmentRequest
+	(*DeleteEventFileRequest)(nil),       // 45: timeline.v1.DeleteEventFileRequest
+	(*DeleteEventFileResponse)(nil),      // 46: timeline.v1.DeleteEventFileResponse
+	(*Grant)(nil),                        // 47: timeline.v1.Grant
+	(*PublicLink)(nil),                   // 48: timeline.v1.PublicLink
+	(*ListSharingRequest)(nil),           // 49: timeline.v1.ListSharingRequest
+	(*ListSharingResponse)(nil),          // 50: timeline.v1.ListSharingResponse
+	(*AddGrantRequest)(nil),              // 51: timeline.v1.AddGrantRequest
+	(*AddGrantResponse)(nil),             // 52: timeline.v1.AddGrantResponse
+	(*UpdateGrantRoleRequest)(nil),       // 53: timeline.v1.UpdateGrantRoleRequest
+	(*UpdateGrantRoleResponse)(nil),      // 54: timeline.v1.UpdateGrantRoleResponse
+	(*RevokeGrantRequest)(nil),           // 55: timeline.v1.RevokeGrantRequest
+	(*RemainingEventGrant)(nil),          // 56: timeline.v1.RemainingEventGrant
+	(*RevokeGrantResponse)(nil),          // 57: timeline.v1.RevokeGrantResponse
+	(*SetEventModeRequest)(nil),          // 58: timeline.v1.SetEventModeRequest
+	(*SetEventModeResponse)(nil),         // 59: timeline.v1.SetEventModeResponse
+	(*CreatePublicLinkRequest)(nil),      // 60: timeline.v1.CreatePublicLinkRequest
+	(*CreatePublicLinkResponse)(nil),     // 61: timeline.v1.CreatePublicLinkResponse
+	(*RevokePublicLinkRequest)(nil),      // 62: timeline.v1.RevokePublicLinkRequest
+	(*RevokePublicLinkResponse)(nil),     // 63: timeline.v1.RevokePublicLinkResponse
+	(*ListSharedWithMeRequest)(nil),      // 64: timeline.v1.ListSharedWithMeRequest
+	(*SharedEvent)(nil),                  // 65: timeline.v1.SharedEvent
+	(*ListSharedWithMeResponse)(nil),     // 66: timeline.v1.ListSharedWithMeResponse
+	(*GetPublicResourceRequest)(nil),     // 67: timeline.v1.GetPublicResourceRequest
+	(*PublicFile)(nil),                   // 68: timeline.v1.PublicFile
+	(*PublicEvent)(nil),                  // 69: timeline.v1.PublicEvent
+	(*GetPublicResourceResponse)(nil),    // 70: timeline.v1.GetPublicResourceResponse
+	(*DownloadPublicFileRequest)(nil),    // 71: timeline.v1.DownloadPublicFileRequest
+	(*GetPublicPlaylistRequest)(nil),     // 72: timeline.v1.GetPublicPlaylistRequest
+	(*GetPublicPlaylistResponse)(nil),    // 73: timeline.v1.GetPublicPlaylistResponse
+	(*DownloadPublicSegmentRequest)(nil), // 74: timeline.v1.DownloadPublicSegmentRequest
+	(*VideoUpload)(nil),                  // 75: timeline.v1.VideoUpload
+	(*GetUploadSettingsRequest)(nil),     // 76: timeline.v1.GetUploadSettingsRequest
+	(*GetUploadSettingsResponse)(nil),    // 77: timeline.v1.GetUploadSettingsResponse
+	(*CreateVideoUploadRequest)(nil),     // 78: timeline.v1.CreateVideoUploadRequest
+	(*CreateVideoUploadResponse)(nil),    // 79: timeline.v1.CreateVideoUploadResponse
+	(*RequestVideoPreviewRequest)(nil),   // 80: timeline.v1.RequestVideoPreviewRequest
+	(*RequestVideoPreviewResponse)(nil),  // 81: timeline.v1.RequestVideoPreviewResponse
+	(*CompleteVideoUploadRequest)(nil),   // 82: timeline.v1.CompleteVideoUploadRequest
+	(*CompleteVideoUploadResponse)(nil),  // 83: timeline.v1.CompleteVideoUploadResponse
+	(*DeleteVideoUploadRequest)(nil),     // 84: timeline.v1.DeleteVideoUploadRequest
+	(*DeleteVideoUploadResponse)(nil),    // 85: timeline.v1.DeleteVideoUploadResponse
+	(*timestamppb.Timestamp)(nil),        // 86: google.protobuf.Timestamp
 }
 var file_timeline_v1_timeline_proto_depIdxs = []int32{
-	80, // 0: timeline.v1.Timeline.created_at:type_name -> google.protobuf.Timestamp
+	86, // 0: timeline.v1.Timeline.created_at:type_name -> google.protobuf.Timestamp
 	1,  // 1: timeline.v1.Event.files:type_name -> timeline.v1.EventFile
 	0,  // 2: timeline.v1.ListTimelinesResponse.owned:type_name -> timeline.v1.Timeline
 	0,  // 3: timeline.v1.ListTimelinesResponse.shared:type_name -> timeline.v1.Timeline
@@ -5299,26 +5689,26 @@ var file_timeline_v1_timeline_proto_depIdxs = []int32{
 	3,  // 17: timeline.v1.CreateCategoryResponse.category:type_name -> timeline.v1.Category
 	1,  // 18: timeline.v1.UploadFileResponse.file:type_name -> timeline.v1.EventFile
 	1,  // 19: timeline.v1.ListEventFilesResponse.files:type_name -> timeline.v1.EventFile
-	69, // 20: timeline.v1.ListEventFilesResponse.uploads:type_name -> timeline.v1.VideoUpload
-	80, // 21: timeline.v1.Grant.created_at:type_name -> google.protobuf.Timestamp
-	80, // 22: timeline.v1.PublicLink.expires_at:type_name -> google.protobuf.Timestamp
-	80, // 23: timeline.v1.PublicLink.created_at:type_name -> google.protobuf.Timestamp
-	44, // 24: timeline.v1.ListSharingResponse.grants:type_name -> timeline.v1.Grant
-	45, // 25: timeline.v1.ListSharingResponse.links:type_name -> timeline.v1.PublicLink
-	44, // 26: timeline.v1.ListSharingResponse.inherited:type_name -> timeline.v1.Grant
-	44, // 27: timeline.v1.AddGrantResponse.grant:type_name -> timeline.v1.Grant
-	44, // 28: timeline.v1.UpdateGrantRoleResponse.grant:type_name -> timeline.v1.Grant
-	53, // 29: timeline.v1.RevokeGrantResponse.remaining:type_name -> timeline.v1.RemainingEventGrant
+	75, // 20: timeline.v1.ListEventFilesResponse.uploads:type_name -> timeline.v1.VideoUpload
+	86, // 21: timeline.v1.Grant.created_at:type_name -> google.protobuf.Timestamp
+	86, // 22: timeline.v1.PublicLink.expires_at:type_name -> google.protobuf.Timestamp
+	86, // 23: timeline.v1.PublicLink.created_at:type_name -> google.protobuf.Timestamp
+	47, // 24: timeline.v1.ListSharingResponse.grants:type_name -> timeline.v1.Grant
+	48, // 25: timeline.v1.ListSharingResponse.links:type_name -> timeline.v1.PublicLink
+	47, // 26: timeline.v1.ListSharingResponse.inherited:type_name -> timeline.v1.Grant
+	47, // 27: timeline.v1.AddGrantResponse.grant:type_name -> timeline.v1.Grant
+	47, // 28: timeline.v1.UpdateGrantRoleResponse.grant:type_name -> timeline.v1.Grant
+	56, // 29: timeline.v1.RevokeGrantResponse.remaining:type_name -> timeline.v1.RemainingEventGrant
 	2,  // 30: timeline.v1.SetEventModeResponse.event:type_name -> timeline.v1.Event
-	45, // 31: timeline.v1.CreatePublicLinkResponse.link:type_name -> timeline.v1.PublicLink
+	48, // 31: timeline.v1.CreatePublicLinkResponse.link:type_name -> timeline.v1.PublicLink
 	2,  // 32: timeline.v1.SharedEvent.event:type_name -> timeline.v1.Event
 	0,  // 33: timeline.v1.ListSharedWithMeResponse.timelines:type_name -> timeline.v1.Timeline
-	62, // 34: timeline.v1.ListSharedWithMeResponse.events:type_name -> timeline.v1.SharedEvent
-	65, // 35: timeline.v1.PublicEvent.files:type_name -> timeline.v1.PublicFile
-	66, // 36: timeline.v1.GetPublicResourceResponse.events:type_name -> timeline.v1.PublicEvent
-	69, // 37: timeline.v1.CreateVideoUploadResponse.upload:type_name -> timeline.v1.VideoUpload
-	69, // 38: timeline.v1.RequestVideoPreviewResponse.upload:type_name -> timeline.v1.VideoUpload
-	69, // 39: timeline.v1.CompleteVideoUploadResponse.upload:type_name -> timeline.v1.VideoUpload
+	65, // 34: timeline.v1.ListSharedWithMeResponse.events:type_name -> timeline.v1.SharedEvent
+	68, // 35: timeline.v1.PublicEvent.files:type_name -> timeline.v1.PublicFile
+	69, // 36: timeline.v1.GetPublicResourceResponse.events:type_name -> timeline.v1.PublicEvent
+	75, // 37: timeline.v1.CreateVideoUploadResponse.upload:type_name -> timeline.v1.VideoUpload
+	75, // 38: timeline.v1.RequestVideoPreviewResponse.upload:type_name -> timeline.v1.VideoUpload
+	75, // 39: timeline.v1.CompleteVideoUploadResponse.upload:type_name -> timeline.v1.VideoUpload
 	5,  // 40: timeline.v1.TimelineService.ListTimelines:input_type -> timeline.v1.ListTimelinesRequest
 	7,  // 41: timeline.v1.TimelineService.GetTimeline:input_type -> timeline.v1.GetTimelineRequest
 	9,  // 42: timeline.v1.TimelineService.CreateTimeline:input_type -> timeline.v1.CreateTimelineRequest
@@ -5336,57 +5726,65 @@ var file_timeline_v1_timeline_proto_depIdxs = []int32{
 	36, // 54: timeline.v1.TimelineService.UploadFile:input_type -> timeline.v1.UploadFileRequest
 	38, // 55: timeline.v1.TimelineService.ListEventFiles:input_type -> timeline.v1.ListEventFilesRequest
 	40, // 56: timeline.v1.TimelineService.DownloadFile:input_type -> timeline.v1.DownloadFileRequest
-	42, // 57: timeline.v1.TimelineService.DeleteEventFile:input_type -> timeline.v1.DeleteEventFileRequest
-	70, // 58: timeline.v1.TimelineService.GetUploadSettings:input_type -> timeline.v1.GetUploadSettingsRequest
-	72, // 59: timeline.v1.TimelineService.CreateVideoUpload:input_type -> timeline.v1.CreateVideoUploadRequest
-	74, // 60: timeline.v1.TimelineService.RequestVideoPreview:input_type -> timeline.v1.RequestVideoPreviewRequest
-	76, // 61: timeline.v1.TimelineService.CompleteVideoUpload:input_type -> timeline.v1.CompleteVideoUploadRequest
-	78, // 62: timeline.v1.TimelineService.DeleteVideoUpload:input_type -> timeline.v1.DeleteVideoUploadRequest
-	46, // 63: timeline.v1.TimelineService.ListSharing:input_type -> timeline.v1.ListSharingRequest
-	48, // 64: timeline.v1.TimelineService.AddGrant:input_type -> timeline.v1.AddGrantRequest
-	50, // 65: timeline.v1.TimelineService.UpdateGrantRole:input_type -> timeline.v1.UpdateGrantRoleRequest
-	52, // 66: timeline.v1.TimelineService.RevokeGrant:input_type -> timeline.v1.RevokeGrantRequest
-	55, // 67: timeline.v1.TimelineService.SetEventMode:input_type -> timeline.v1.SetEventModeRequest
-	57, // 68: timeline.v1.TimelineService.CreatePublicLink:input_type -> timeline.v1.CreatePublicLinkRequest
-	59, // 69: timeline.v1.TimelineService.RevokePublicLink:input_type -> timeline.v1.RevokePublicLinkRequest
-	61, // 70: timeline.v1.TimelineService.ListSharedWithMe:input_type -> timeline.v1.ListSharedWithMeRequest
-	64, // 71: timeline.v1.TimelineService.GetPublicResource:input_type -> timeline.v1.GetPublicResourceRequest
-	68, // 72: timeline.v1.TimelineService.DownloadPublicFile:input_type -> timeline.v1.DownloadPublicFileRequest
-	6,  // 73: timeline.v1.TimelineService.ListTimelines:output_type -> timeline.v1.ListTimelinesResponse
-	8,  // 74: timeline.v1.TimelineService.GetTimeline:output_type -> timeline.v1.GetTimelineResponse
-	10, // 75: timeline.v1.TimelineService.CreateTimeline:output_type -> timeline.v1.CreateTimelineResponse
-	12, // 76: timeline.v1.TimelineService.UpdateTimeline:output_type -> timeline.v1.UpdateTimelineResponse
-	14, // 77: timeline.v1.TimelineService.DeleteTimeline:output_type -> timeline.v1.DeleteTimelineResponse
-	17, // 78: timeline.v1.TimelineService.ListEvents:output_type -> timeline.v1.ListEventsResponse
-	21, // 79: timeline.v1.TimelineService.ListTimelineYears:output_type -> timeline.v1.ListTimelineYearsResponse
-	23, // 80: timeline.v1.TimelineService.GetEvent:output_type -> timeline.v1.GetEventResponse
-	25, // 81: timeline.v1.TimelineService.CreateEvent:output_type -> timeline.v1.CreateEventResponse
-	27, // 82: timeline.v1.TimelineService.UpdateEvent:output_type -> timeline.v1.UpdateEventResponse
-	29, // 83: timeline.v1.TimelineService.DeleteEvent:output_type -> timeline.v1.DeleteEventResponse
-	31, // 84: timeline.v1.TimelineService.ListCategories:output_type -> timeline.v1.ListCategoriesResponse
-	33, // 85: timeline.v1.TimelineService.CreateCategory:output_type -> timeline.v1.CreateCategoryResponse
-	35, // 86: timeline.v1.TimelineService.DeleteCategory:output_type -> timeline.v1.DeleteCategoryResponse
-	37, // 87: timeline.v1.TimelineService.UploadFile:output_type -> timeline.v1.UploadFileResponse
-	39, // 88: timeline.v1.TimelineService.ListEventFiles:output_type -> timeline.v1.ListEventFilesResponse
-	41, // 89: timeline.v1.TimelineService.DownloadFile:output_type -> timeline.v1.FileChunk
-	43, // 90: timeline.v1.TimelineService.DeleteEventFile:output_type -> timeline.v1.DeleteEventFileResponse
-	71, // 91: timeline.v1.TimelineService.GetUploadSettings:output_type -> timeline.v1.GetUploadSettingsResponse
-	73, // 92: timeline.v1.TimelineService.CreateVideoUpload:output_type -> timeline.v1.CreateVideoUploadResponse
-	75, // 93: timeline.v1.TimelineService.RequestVideoPreview:output_type -> timeline.v1.RequestVideoPreviewResponse
-	77, // 94: timeline.v1.TimelineService.CompleteVideoUpload:output_type -> timeline.v1.CompleteVideoUploadResponse
-	79, // 95: timeline.v1.TimelineService.DeleteVideoUpload:output_type -> timeline.v1.DeleteVideoUploadResponse
-	47, // 96: timeline.v1.TimelineService.ListSharing:output_type -> timeline.v1.ListSharingResponse
-	49, // 97: timeline.v1.TimelineService.AddGrant:output_type -> timeline.v1.AddGrantResponse
-	51, // 98: timeline.v1.TimelineService.UpdateGrantRole:output_type -> timeline.v1.UpdateGrantRoleResponse
-	54, // 99: timeline.v1.TimelineService.RevokeGrant:output_type -> timeline.v1.RevokeGrantResponse
-	56, // 100: timeline.v1.TimelineService.SetEventMode:output_type -> timeline.v1.SetEventModeResponse
-	58, // 101: timeline.v1.TimelineService.CreatePublicLink:output_type -> timeline.v1.CreatePublicLinkResponse
-	60, // 102: timeline.v1.TimelineService.RevokePublicLink:output_type -> timeline.v1.RevokePublicLinkResponse
-	63, // 103: timeline.v1.TimelineService.ListSharedWithMe:output_type -> timeline.v1.ListSharedWithMeResponse
-	67, // 104: timeline.v1.TimelineService.GetPublicResource:output_type -> timeline.v1.GetPublicResourceResponse
-	41, // 105: timeline.v1.TimelineService.DownloadPublicFile:output_type -> timeline.v1.FileChunk
-	73, // [73:106] is the sub-list for method output_type
-	40, // [40:73] is the sub-list for method input_type
+	42, // 57: timeline.v1.TimelineService.GetPlaylist:input_type -> timeline.v1.GetPlaylistRequest
+	44, // 58: timeline.v1.TimelineService.DownloadSegment:input_type -> timeline.v1.DownloadSegmentRequest
+	45, // 59: timeline.v1.TimelineService.DeleteEventFile:input_type -> timeline.v1.DeleteEventFileRequest
+	76, // 60: timeline.v1.TimelineService.GetUploadSettings:input_type -> timeline.v1.GetUploadSettingsRequest
+	78, // 61: timeline.v1.TimelineService.CreateVideoUpload:input_type -> timeline.v1.CreateVideoUploadRequest
+	80, // 62: timeline.v1.TimelineService.RequestVideoPreview:input_type -> timeline.v1.RequestVideoPreviewRequest
+	82, // 63: timeline.v1.TimelineService.CompleteVideoUpload:input_type -> timeline.v1.CompleteVideoUploadRequest
+	84, // 64: timeline.v1.TimelineService.DeleteVideoUpload:input_type -> timeline.v1.DeleteVideoUploadRequest
+	49, // 65: timeline.v1.TimelineService.ListSharing:input_type -> timeline.v1.ListSharingRequest
+	51, // 66: timeline.v1.TimelineService.AddGrant:input_type -> timeline.v1.AddGrantRequest
+	53, // 67: timeline.v1.TimelineService.UpdateGrantRole:input_type -> timeline.v1.UpdateGrantRoleRequest
+	55, // 68: timeline.v1.TimelineService.RevokeGrant:input_type -> timeline.v1.RevokeGrantRequest
+	58, // 69: timeline.v1.TimelineService.SetEventMode:input_type -> timeline.v1.SetEventModeRequest
+	60, // 70: timeline.v1.TimelineService.CreatePublicLink:input_type -> timeline.v1.CreatePublicLinkRequest
+	62, // 71: timeline.v1.TimelineService.RevokePublicLink:input_type -> timeline.v1.RevokePublicLinkRequest
+	64, // 72: timeline.v1.TimelineService.ListSharedWithMe:input_type -> timeline.v1.ListSharedWithMeRequest
+	67, // 73: timeline.v1.TimelineService.GetPublicResource:input_type -> timeline.v1.GetPublicResourceRequest
+	71, // 74: timeline.v1.TimelineService.DownloadPublicFile:input_type -> timeline.v1.DownloadPublicFileRequest
+	72, // 75: timeline.v1.TimelineService.GetPublicPlaylist:input_type -> timeline.v1.GetPublicPlaylistRequest
+	74, // 76: timeline.v1.TimelineService.DownloadPublicSegment:input_type -> timeline.v1.DownloadPublicSegmentRequest
+	6,  // 77: timeline.v1.TimelineService.ListTimelines:output_type -> timeline.v1.ListTimelinesResponse
+	8,  // 78: timeline.v1.TimelineService.GetTimeline:output_type -> timeline.v1.GetTimelineResponse
+	10, // 79: timeline.v1.TimelineService.CreateTimeline:output_type -> timeline.v1.CreateTimelineResponse
+	12, // 80: timeline.v1.TimelineService.UpdateTimeline:output_type -> timeline.v1.UpdateTimelineResponse
+	14, // 81: timeline.v1.TimelineService.DeleteTimeline:output_type -> timeline.v1.DeleteTimelineResponse
+	17, // 82: timeline.v1.TimelineService.ListEvents:output_type -> timeline.v1.ListEventsResponse
+	21, // 83: timeline.v1.TimelineService.ListTimelineYears:output_type -> timeline.v1.ListTimelineYearsResponse
+	23, // 84: timeline.v1.TimelineService.GetEvent:output_type -> timeline.v1.GetEventResponse
+	25, // 85: timeline.v1.TimelineService.CreateEvent:output_type -> timeline.v1.CreateEventResponse
+	27, // 86: timeline.v1.TimelineService.UpdateEvent:output_type -> timeline.v1.UpdateEventResponse
+	29, // 87: timeline.v1.TimelineService.DeleteEvent:output_type -> timeline.v1.DeleteEventResponse
+	31, // 88: timeline.v1.TimelineService.ListCategories:output_type -> timeline.v1.ListCategoriesResponse
+	33, // 89: timeline.v1.TimelineService.CreateCategory:output_type -> timeline.v1.CreateCategoryResponse
+	35, // 90: timeline.v1.TimelineService.DeleteCategory:output_type -> timeline.v1.DeleteCategoryResponse
+	37, // 91: timeline.v1.TimelineService.UploadFile:output_type -> timeline.v1.UploadFileResponse
+	39, // 92: timeline.v1.TimelineService.ListEventFiles:output_type -> timeline.v1.ListEventFilesResponse
+	41, // 93: timeline.v1.TimelineService.DownloadFile:output_type -> timeline.v1.FileChunk
+	43, // 94: timeline.v1.TimelineService.GetPlaylist:output_type -> timeline.v1.GetPlaylistResponse
+	41, // 95: timeline.v1.TimelineService.DownloadSegment:output_type -> timeline.v1.FileChunk
+	46, // 96: timeline.v1.TimelineService.DeleteEventFile:output_type -> timeline.v1.DeleteEventFileResponse
+	77, // 97: timeline.v1.TimelineService.GetUploadSettings:output_type -> timeline.v1.GetUploadSettingsResponse
+	79, // 98: timeline.v1.TimelineService.CreateVideoUpload:output_type -> timeline.v1.CreateVideoUploadResponse
+	81, // 99: timeline.v1.TimelineService.RequestVideoPreview:output_type -> timeline.v1.RequestVideoPreviewResponse
+	83, // 100: timeline.v1.TimelineService.CompleteVideoUpload:output_type -> timeline.v1.CompleteVideoUploadResponse
+	85, // 101: timeline.v1.TimelineService.DeleteVideoUpload:output_type -> timeline.v1.DeleteVideoUploadResponse
+	50, // 102: timeline.v1.TimelineService.ListSharing:output_type -> timeline.v1.ListSharingResponse
+	52, // 103: timeline.v1.TimelineService.AddGrant:output_type -> timeline.v1.AddGrantResponse
+	54, // 104: timeline.v1.TimelineService.UpdateGrantRole:output_type -> timeline.v1.UpdateGrantRoleResponse
+	57, // 105: timeline.v1.TimelineService.RevokeGrant:output_type -> timeline.v1.RevokeGrantResponse
+	59, // 106: timeline.v1.TimelineService.SetEventMode:output_type -> timeline.v1.SetEventModeResponse
+	61, // 107: timeline.v1.TimelineService.CreatePublicLink:output_type -> timeline.v1.CreatePublicLinkResponse
+	63, // 108: timeline.v1.TimelineService.RevokePublicLink:output_type -> timeline.v1.RevokePublicLinkResponse
+	66, // 109: timeline.v1.TimelineService.ListSharedWithMe:output_type -> timeline.v1.ListSharedWithMeResponse
+	70, // 110: timeline.v1.TimelineService.GetPublicResource:output_type -> timeline.v1.GetPublicResourceResponse
+	41, // 111: timeline.v1.TimelineService.DownloadPublicFile:output_type -> timeline.v1.FileChunk
+	73, // 112: timeline.v1.TimelineService.GetPublicPlaylist:output_type -> timeline.v1.GetPublicPlaylistResponse
+	41, // 113: timeline.v1.TimelineService.DownloadPublicSegment:output_type -> timeline.v1.FileChunk
+	77, // [77:114] is the sub-list for method output_type
+	40, // [40:77] is the sub-list for method input_type
 	40, // [40:40] is the sub-list for extension type_name
 	40, // [40:40] is the sub-list for extension extendee
 	0,  // [0:40] is the sub-list for field type_name
@@ -5403,7 +5801,7 @@ func file_timeline_v1_timeline_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_timeline_v1_timeline_proto_rawDesc), len(file_timeline_v1_timeline_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   80,
+			NumMessages:   86,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

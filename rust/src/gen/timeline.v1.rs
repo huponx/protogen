@@ -47,6 +47,9 @@ pub struct EventFile {
     /// The waveform of a recording: the loudness of its equal parts, one byte each (255 is the loudest).
     #[prost(bytes="vec", tag="90")]
     pub peaks: ::prost::alloc::vec::Vec<u8>,
+    /// A video or a recording that can be fetched in segments (GetPlaylist).
+    #[prost(bool, tag="100")]
+    pub streamable: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -417,6 +420,31 @@ pub struct FileChunk {
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetPlaylistRequest {
+    #[prost(string, tag="10")]
+    pub event_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub file_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetPlaylistResponse {
+    /// How long each segment is. Segment 0 of DownloadSegment sets the player up, segment i plays segment_ms\[i-1\].
+    #[prost(int32, repeated, tag="10")]
+    pub segment_ms: ::prost::alloc::vec::Vec<i32>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DownloadSegmentRequest {
+    #[prost(string, tag="10")]
+    pub event_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub file_id: ::prost::alloc::string::String,
+    #[prost(int32, tag="30")]
+    pub index: i32,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DeleteEventFileRequest {
     #[prost(string, tag="10")]
     pub event_id: ::prost::alloc::string::String,
@@ -647,6 +675,8 @@ pub struct PublicFile {
     pub has_thumbnail: bool,
     #[prost(bytes="vec", tag="60")]
     pub peaks: ::prost::alloc::vec::Vec<u8>,
+    #[prost(bool, tag="70")]
+    pub streamable: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -693,6 +723,34 @@ pub struct DownloadPublicFileRequest {
     pub file_id: ::prost::alloc::string::String,
     #[prost(string, tag="40")]
     pub variant: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetPublicPlaylistRequest {
+    #[prost(string, tag="10")]
+    pub token: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub event_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub file_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetPublicPlaylistResponse {
+    #[prost(int32, repeated, tag="10")]
+    pub segment_ms: ::prost::alloc::vec::Vec<i32>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct DownloadPublicSegmentRequest {
+    #[prost(string, tag="10")]
+    pub token: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub event_id: ::prost::alloc::string::String,
+    #[prost(string, tag="30")]
+    pub file_id: ::prost::alloc::string::String,
+    #[prost(int32, tag="40")]
+    pub index: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

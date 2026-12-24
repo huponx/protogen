@@ -9,6 +9,8 @@ package com.huponx.protogen.transcoder.v1
   *   The size of the audio file of an audio job; the other sizes are then 0.
   * @param peaks
   *   The waveform of the audio file: the loudness of 48 equal parts, one byte each (255 is the loudest).
+  * @param index
+  *   The segments of the video or of the audio file.
   */
 @SerialVersionUID(0L)
 final case class ClipResult(
@@ -20,6 +22,7 @@ final case class ClipResult(
     hasAudio: _root_.scala.Boolean = false,
     audioBytes: _root_.scala.Long = 0L,
     peaks: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY,
+    index: _root_.scala.Option[com.huponx.protogen.transcoder.v1.SegmentIndex] = _root_.scala.None,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[ClipResult] {
     @transient
@@ -82,6 +85,10 @@ final case class ClipResult(
           __size += _root_.com.google.protobuf.CodedOutputStream.computeBytesSize(80, __value)
         }
       };
+      if (index.isDefined) {
+        val __value = index.get
+        __size += 2 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -143,6 +150,12 @@ final case class ClipResult(
           _output__.writeBytes(80, __v)
         }
       };
+      index.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(90, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
       unknownFields.writeTo(_output__)
     }
     def withDurationMs(__v: _root_.scala.Long): ClipResult = copy(durationMs = __v)
@@ -153,6 +166,9 @@ final case class ClipResult(
     def withHasAudio(__v: _root_.scala.Boolean): ClipResult = copy(hasAudio = __v)
     def withAudioBytes(__v: _root_.scala.Long): ClipResult = copy(audioBytes = __v)
     def withPeaks(__v: _root_.com.google.protobuf.ByteString): ClipResult = copy(peaks = __v)
+    def getIndex: com.huponx.protogen.transcoder.v1.SegmentIndex = index.getOrElse(com.huponx.protogen.transcoder.v1.SegmentIndex.defaultInstance)
+    def clearIndex: ClipResult = copy(index = _root_.scala.None)
+    def withIndex(__v: com.huponx.protogen.transcoder.v1.SegmentIndex): ClipResult = copy(index = Option(__v))
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -189,6 +205,7 @@ final case class ClipResult(
           val __t = peaks
           if (__t != _root_.com.google.protobuf.ByteString.EMPTY) __t else null
         }
+        case 90 => index.orNull
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -202,6 +219,7 @@ final case class ClipResult(
         case 60 => _root_.scalapb.descriptors.PBoolean(hasAudio)
         case 70 => _root_.scalapb.descriptors.PLong(audioBytes)
         case 80 => _root_.scalapb.descriptors.PByteString(peaks)
+        case 90 => index.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -220,6 +238,7 @@ object ClipResult extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     var __hasAudio: _root_.scala.Boolean = false
     var __audioBytes: _root_.scala.Long = 0L
     var __peaks: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
+    var __index: _root_.scala.Option[com.huponx.protogen.transcoder.v1.SegmentIndex] = _root_.scala.None
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -242,6 +261,8 @@ object ClipResult extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
           __audioBytes = _input__.readInt64()
         case 642 =>
           __peaks = _input__.readBytes()
+        case 722 =>
+          __index = _root_.scala.Option(__index.fold(_root_.scalapb.LiteParser.readMessage[com.huponx.protogen.transcoder.v1.SegmentIndex](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -258,6 +279,7 @@ object ClipResult extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         hasAudio = __hasAudio,
         audioBytes = __audioBytes,
         peaks = __peaks,
+        index = __index,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -272,13 +294,20 @@ object ClipResult extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         posterBytes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         hasAudio = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
         audioBytes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
-        peaks = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.com.google.protobuf.ByteString]).getOrElse(_root_.com.google.protobuf.ByteString.EMPTY)
+        peaks = __fieldsMap.get(scalaDescriptor.findFieldByNumber(80).get).map(_.as[_root_.com.google.protobuf.ByteString]).getOrElse(_root_.com.google.protobuf.ByteString.EMPTY),
+        index = __fieldsMap.get(scalaDescriptor.findFieldByNumber(90).get).flatMap(_.as[_root_.scala.Option[com.huponx.protogen.transcoder.v1.SegmentIndex]])
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TranscoderProto.javaDescriptor.getMessageTypes().get(0)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TranscoderProto.scalaDescriptor.messages(0)
-  def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TranscoderProto.javaDescriptor.getMessageTypes().get(2)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TranscoderProto.scalaDescriptor.messages(2)
+  def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
+    var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
+    (__number: @_root_.scala.unchecked) match {
+      case 90 => __out = com.huponx.protogen.transcoder.v1.SegmentIndex
+    }
+    __out
+  }
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = com.huponx.protogen.transcoder.v1.ClipResult(
@@ -289,7 +318,8 @@ object ClipResult extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     posterBytes = 0L,
     hasAudio = false,
     audioBytes = 0L,
-    peaks = _root_.com.google.protobuf.ByteString.EMPTY
+    peaks = _root_.com.google.protobuf.ByteString.EMPTY,
+    index = _root_.scala.None
   )
   implicit class ClipResultLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.transcoder.v1.ClipResult]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.transcoder.v1.ClipResult](_l) {
     def durationMs: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.durationMs)((c_, f_) => c_.copy(durationMs = f_))
@@ -300,6 +330,8 @@ object ClipResult extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     def hasAudio: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.hasAudio)((c_, f_) => c_.copy(hasAudio = f_))
     def audioBytes: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.audioBytes)((c_, f_) => c_.copy(audioBytes = f_))
     def peaks: _root_.scalapb.lenses.Lens[UpperPB, _root_.com.google.protobuf.ByteString] = field(_.peaks)((c_, f_) => c_.copy(peaks = f_))
+    def index: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.transcoder.v1.SegmentIndex] = field(_.getIndex)((c_, f_) => c_.copy(index = _root_.scala.Option(f_)))
+    def optionalIndex: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[com.huponx.protogen.transcoder.v1.SegmentIndex]] = field(_.index)((c_, f_) => c_.copy(index = f_))
   }
   final val DURATION_MS_FIELD_NUMBER = 10
   final val WIDTH_FIELD_NUMBER = 20
@@ -309,6 +341,7 @@ object ClipResult extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
   final val HAS_AUDIO_FIELD_NUMBER = 60
   final val AUDIO_BYTES_FIELD_NUMBER = 70
   final val PEAKS_FIELD_NUMBER = 80
+  final val INDEX_FIELD_NUMBER = 90
   def of(
     durationMs: _root_.scala.Long,
     width: _root_.scala.Int,
@@ -317,7 +350,8 @@ object ClipResult extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     posterBytes: _root_.scala.Long,
     hasAudio: _root_.scala.Boolean,
     audioBytes: _root_.scala.Long,
-    peaks: _root_.com.google.protobuf.ByteString
+    peaks: _root_.com.google.protobuf.ByteString,
+    index: _root_.scala.Option[com.huponx.protogen.transcoder.v1.SegmentIndex]
   ): _root_.com.huponx.protogen.transcoder.v1.ClipResult = _root_.com.huponx.protogen.transcoder.v1.ClipResult(
     durationMs,
     width,
@@ -326,7 +360,8 @@ object ClipResult extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     posterBytes,
     hasAudio,
     audioBytes,
-    peaks
+    peaks,
+    index
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[transcoder.v1.ClipResult])
 }
