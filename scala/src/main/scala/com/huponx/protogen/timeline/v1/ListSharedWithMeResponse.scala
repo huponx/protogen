@@ -115,8 +115,8 @@ object ListSharedWithMeResponse extends scalapb.GeneratedMessageCompanion[com.hu
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TimelineProto.javaDescriptor.getMessageTypes().get(66)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TimelineProto.scalaDescriptor.messages(66)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TimelineProto.javaDescriptor.getMessageTypes().get(68)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TimelineProto.scalaDescriptor.messages(68)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = {
     var __out: _root_.scalapb.GeneratedMessageCompanion[_] = null
     (__number: @_root_.scala.unchecked) match {

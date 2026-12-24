@@ -50,6 +50,10 @@ pub struct EventFile {
     /// A video or a recording that can be fetched in segments (GetPlaylist).
     #[prost(bool, tag="100")]
     pub streamable: bool,
+    /// Changes when the picture of a video is chosen again; empty before that. It goes into the address of the thumbnail
+    /// (version), so that no cache answers with the old one.
+    #[prost(string, tag="110")]
+    pub thumb_version: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -404,6 +408,25 @@ pub struct DownloadFileRequest {
     /// "thumb" for the thumbnail.
     #[prost(string, tag="30")]
     pub variant: ::prost::alloc::string::String,
+    /// Not read: the thumb_version of the file, which makes a new address for a new thumbnail.
+    #[prost(string, tag="40")]
+    pub version: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetVideoPosterRequest {
+    #[prost(string, tag="10")]
+    pub event_id: ::prost::alloc::string::String,
+    #[prost(string, tag="20")]
+    pub file_id: ::prost::alloc::string::String,
+    #[prost(bytes="vec", tag="30")]
+    pub data: ::prost::alloc::vec::Vec<u8>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetVideoPosterResponse {
+    #[prost(message, optional, tag="10")]
+    pub file: ::core::option::Option<EventFile>,
 }
 /// The first chunk has filename, size and content_type; every chunk has data.
 #[allow(clippy::derive_partial_eq_without_eq)]
@@ -680,6 +703,8 @@ pub struct PublicFile {
     pub peaks: ::prost::alloc::vec::Vec<u8>,
     #[prost(bool, tag="70")]
     pub streamable: bool,
+    #[prost(string, tag="80")]
+    pub thumb_version: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -726,6 +751,9 @@ pub struct DownloadPublicFileRequest {
     pub file_id: ::prost::alloc::string::String,
     #[prost(string, tag="40")]
     pub variant: ::prost::alloc::string::String,
+    /// Not read, as in DownloadFileRequest.
+    #[prost(string, tag="50")]
+    pub version: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

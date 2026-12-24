@@ -35,6 +35,7 @@ const (
 	TimelineService_DeleteCategory_FullMethodName        = "/timeline.v1.TimelineService/DeleteCategory"
 	TimelineService_UploadFile_FullMethodName            = "/timeline.v1.TimelineService/UploadFile"
 	TimelineService_ListEventFiles_FullMethodName        = "/timeline.v1.TimelineService/ListEventFiles"
+	TimelineService_SetVideoPoster_FullMethodName        = "/timeline.v1.TimelineService/SetVideoPoster"
 	TimelineService_DownloadFile_FullMethodName          = "/timeline.v1.TimelineService/DownloadFile"
 	TimelineService_GetPlaylist_FullMethodName           = "/timeline.v1.TimelineService/GetPlaylist"
 	TimelineService_DownloadSegment_FullMethodName       = "/timeline.v1.TimelineService/DownloadSegment"
@@ -106,6 +107,9 @@ type TimelineServiceClient interface {
 	UploadFile(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[UploadFileRequest, UploadFileResponse], error)
 	// ListEventFiles lists the files of an event. Permission: timeline:entry:read.
 	ListEventFiles(ctx context.Context, in *ListEventFilesRequest, opts ...grpc.CallOption) (*ListEventFilesResponse, error)
+	// SetVideoPoster replaces the picture a video is shown with: the first message has the ids, every message the next part
+	// of a JPEG, PNG or WebP. Permission: timeline:entry:write.
+	SetVideoPoster(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[SetVideoPosterRequest, SetVideoPosterResponse], error)
 	// DownloadFile streams a file (or its thumbnail) of an event the caller may view. Permission: timeline:entry:read.
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
@@ -335,9 +339,22 @@ func (c *timelineServiceClient) ListEventFiles(ctx context.Context, in *ListEven
 	return out, nil
 }
 
+func (c *timelineServiceClient) SetVideoPoster(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[SetVideoPosterRequest, SetVideoPosterResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[1], TimelineService_SetVideoPoster_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[SetVideoPosterRequest, SetVideoPosterResponse]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type TimelineService_SetVideoPosterClient = grpc.ClientStreamingClient[SetVideoPosterRequest, SetVideoPosterResponse]
+
 func (c *timelineServiceClient) DownloadFile(ctx context.Context, in *DownloadFileRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[1], TimelineService_DownloadFile_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[2], TimelineService_DownloadFile_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -366,7 +383,7 @@ func (c *timelineServiceClient) GetPlaylist(ctx context.Context, in *GetPlaylist
 
 func (c *timelineServiceClient) DownloadSegment(ctx context.Context, in *DownloadSegmentRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[2], TimelineService_DownloadSegment_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[3], TimelineService_DownloadSegment_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -535,7 +552,7 @@ func (c *timelineServiceClient) GetPublicResource(ctx context.Context, in *GetPu
 
 func (c *timelineServiceClient) DownloadPublicFile(ctx context.Context, in *DownloadPublicFileRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[3], TimelineService_DownloadPublicFile_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[4], TimelineService_DownloadPublicFile_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -564,7 +581,7 @@ func (c *timelineServiceClient) GetPublicPlaylist(ctx context.Context, in *GetPu
 
 func (c *timelineServiceClient) DownloadPublicSegment(ctx context.Context, in *DownloadPublicSegmentRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[4], TimelineService_DownloadPublicSegment_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[5], TimelineService_DownloadPublicSegment_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -629,6 +646,9 @@ type TimelineServiceServer interface {
 	UploadFile(grpc.ClientStreamingServer[UploadFileRequest, UploadFileResponse]) error
 	// ListEventFiles lists the files of an event. Permission: timeline:entry:read.
 	ListEventFiles(context.Context, *ListEventFilesRequest) (*ListEventFilesResponse, error)
+	// SetVideoPoster replaces the picture a video is shown with: the first message has the ids, every message the next part
+	// of a JPEG, PNG or WebP. Permission: timeline:entry:write.
+	SetVideoPoster(grpc.ClientStreamingServer[SetVideoPosterRequest, SetVideoPosterResponse]) error
 	// DownloadFile streams a file (or its thumbnail) of an event the caller may view. Permission: timeline:entry:read.
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
@@ -742,6 +762,9 @@ func (UnimplementedTimelineServiceServer) UploadFile(grpc.ClientStreamingServer[
 }
 func (UnimplementedTimelineServiceServer) ListEventFiles(context.Context, *ListEventFilesRequest) (*ListEventFilesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListEventFiles not implemented")
+}
+func (UnimplementedTimelineServiceServer) SetVideoPoster(grpc.ClientStreamingServer[SetVideoPosterRequest, SetVideoPosterResponse]) error {
+	return status.Errorf(codes.Unimplemented, "method SetVideoPoster not implemented")
 }
 func (UnimplementedTimelineServiceServer) DownloadFile(*DownloadFileRequest, grpc.ServerStreamingServer[FileChunk]) error {
 	return status.Errorf(codes.Unimplemented, "method DownloadFile not implemented")
@@ -1103,6 +1126,13 @@ func _TimelineService_ListEventFiles_Handler(srv interface{}, ctx context.Contex
 	}
 	return interceptor(ctx, in, info, handler)
 }
+
+func _TimelineService_SetVideoPoster_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(TimelineServiceServer).SetVideoPoster(&grpc.GenericServerStream[SetVideoPosterRequest, SetVideoPosterResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type TimelineService_SetVideoPosterServer = grpc.ClientStreamingServer[SetVideoPosterRequest, SetVideoPosterResponse]
 
 func _TimelineService_DownloadFile_Handler(srv interface{}, stream grpc.ServerStream) error {
 	m := new(DownloadFileRequest)
@@ -1594,6 +1624,11 @@ var TimelineService_ServiceDesc = grpc.ServiceDesc{
 		{
 			StreamName:    "UploadFile",
 			Handler:       _TimelineService_UploadFile_Handler,
+			ClientStreams: true,
+		},
+		{
+			StreamName:    "SetVideoPoster",
+			Handler:       _TimelineService_SetVideoPoster_Handler,
 			ClientStreams: true,
 		},
 		{

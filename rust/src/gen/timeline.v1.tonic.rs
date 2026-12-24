@@ -500,6 +500,35 @@ pub mod timeline_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn set_video_poster(
+            &mut self,
+            request: impl tonic::IntoStreamingRequest<
+                Message = super::SetVideoPosterRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<super::SetVideoPosterResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/timeline.v1.TimelineService/SetVideoPoster",
+            );
+            let mut req = request.into_streaming_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("timeline.v1.TimelineService", "SetVideoPoster"),
+                );
+            self.inner.client_streaming(req, path, codec).await
+        }
         pub async fn download_file(
             &mut self,
             request: impl tonic::IntoRequest<super::DownloadFileRequest>,
@@ -1177,6 +1206,13 @@ pub mod timeline_service_server {
             request: tonic::Request<super::ListEventFilesRequest>,
         ) -> std::result::Result<
             tonic::Response<super::ListEventFilesResponse>,
+            tonic::Status,
+        >;
+        async fn set_video_poster(
+            &self,
+            request: tonic::Request<tonic::Streaming<super::SetVideoPosterRequest>>,
+        ) -> std::result::Result<
+            tonic::Response<super::SetVideoPosterResponse>,
             tonic::Status,
         >;
         /// Server streaming response type for the DownloadFile method.
@@ -2154,6 +2190,54 @@ pub mod timeline_service_server {
                                 max_encoding_message_size,
                             );
                         let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/timeline.v1.TimelineService/SetVideoPoster" => {
+                    #[allow(non_camel_case_types)]
+                    struct SetVideoPosterSvc<T: TimelineService>(pub Arc<T>);
+                    impl<
+                        T: TimelineService,
+                    > tonic::server::ClientStreamingService<super::SetVideoPosterRequest>
+                    for SetVideoPosterSvc<T> {
+                        type Response = super::SetVideoPosterResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                tonic::Streaming<super::SetVideoPosterRequest>,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as TimelineService>::set_video_poster(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SetVideoPosterSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.client_streaming(method, req).await;
                         Ok(res)
                     };
                     Box::pin(fut)
