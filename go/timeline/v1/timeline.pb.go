@@ -2721,8 +2721,10 @@ type Grant struct {
 	// True once the person has opened it. Whether an address has an account is never told.
 	Opened bool `protobuf:"varint,70,opt,name=opened,proto3" json:"opened,omitempty"`
 	// A family grant whose maker is no longer in that family gives nothing until they return.
-	Suspended     bool                   `protobuf:"varint,80,opt,name=suspended,proto3" json:"suspended,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,90,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	Suspended bool                   `protobuf:"varint,80,opt,name=suspended,proto3" json:"suspended,omitempty"`
+	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,90,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	// Only for a person picked among the members of a family (to show their picture); empty for an invitation by address.
+	UserId        string `protobuf:"bytes,100,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2818,6 +2820,13 @@ func (x *Grant) GetCreatedAt() *timestamppb.Timestamp {
 		return x.CreatedAt
 	}
 	return nil
+}
+
+func (x *Grant) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
 }
 
 type PublicLink struct {
@@ -5312,7 +5321,7 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\bevent_id\x18\n" +
 	" \x01(\tR\aeventId\x12\x17\n" +
 	"\afile_id\x18\x14 \x01(\tR\x06fileId\"\x19\n" +
-	"\x17DeleteEventFileResponse\"\x90\x02\n" +
+	"\x17DeleteEventFileResponse\"\xa9\x02\n" +
 	"\x05Grant\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\tR\x02id\x12%\n" +
@@ -5324,7 +5333,8 @@ const file_timeline_v1_timeline_proto_rawDesc = "" +
 	"\x06opened\x18F \x01(\bR\x06opened\x12\x1c\n" +
 	"\tsuspended\x18P \x01(\bR\tsuspended\x129\n" +
 	"\n" +
-	"created_at\x18Z \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xb7\x01\n" +
+	"created_at\x18Z \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x17\n" +
+	"\auser_id\x18d \x01(\tR\x06userId\"\xb7\x01\n" +
 	"\n" +
 	"PublicLink\x12\x0e\n" +
 	"\x02id\x18\n" +

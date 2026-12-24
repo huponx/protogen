@@ -480,6 +480,9 @@ pub struct Grant {
     pub suspended: bool,
     #[prost(message, optional, tag="90")]
     pub created_at: ::core::option::Option<::prost_types::Timestamp>,
+    /// Only for a person picked among the members of a family (to show their picture); empty for an invitation by address.
+    #[prost(string, tag="100")]
+    pub user_id: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
