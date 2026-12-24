@@ -25,6 +25,1344 @@ public final class Transcoder {
     registerAllExtensions(
         (com.google.protobuf.ExtensionRegistryLite) registry);
   }
+  public interface SegmentOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:transcoder.v1.Segment)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>int64 bytes = 10 [json_name = "bytes"];</code>
+     * @return The bytes.
+     */
+    long getBytes();
+
+    /**
+     * <code>int32 duration_ms = 20 [json_name = "durationMs"];</code>
+     * @return The durationMs.
+     */
+    int getDurationMs();
+  }
+  /**
+   * <pre>
+   * One piece of a result file.
+   * </pre>
+   *
+   * Protobuf type {@code transcoder.v1.Segment}
+   */
+  public static final class Segment extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:transcoder.v1.Segment)
+      SegmentOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        Segment.class.getName());
+    }
+    // Use Segment.newBuilder() to construct.
+    private Segment(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private Segment() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return transcoder.v1.Transcoder.internal_static_transcoder_v1_Segment_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return transcoder.v1.Transcoder.internal_static_transcoder_v1_Segment_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              transcoder.v1.Transcoder.Segment.class, transcoder.v1.Transcoder.Segment.Builder.class);
+    }
+
+    public static final int BYTES_FIELD_NUMBER = 10;
+    private long bytes_ = 0L;
+    /**
+     * <code>int64 bytes = 10 [json_name = "bytes"];</code>
+     * @return The bytes.
+     */
+    @java.lang.Override
+    public long getBytes() {
+      return bytes_;
+    }
+
+    public static final int DURATION_MS_FIELD_NUMBER = 20;
+    private int durationMs_ = 0;
+    /**
+     * <code>int32 duration_ms = 20 [json_name = "durationMs"];</code>
+     * @return The durationMs.
+     */
+    @java.lang.Override
+    public int getDurationMs() {
+      return durationMs_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (bytes_ != 0L) {
+        output.writeInt64(10, bytes_);
+      }
+      if (durationMs_ != 0) {
+        output.writeInt32(20, durationMs_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (bytes_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(10, bytes_);
+      }
+      if (durationMs_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(20, durationMs_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof transcoder.v1.Transcoder.Segment)) {
+        return super.equals(obj);
+      }
+      transcoder.v1.Transcoder.Segment other = (transcoder.v1.Transcoder.Segment) obj;
+
+      if (getBytes()
+          != other.getBytes()) return false;
+      if (getDurationMs()
+          != other.getDurationMs()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + BYTES_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getBytes());
+      hash = (37 * hash) + DURATION_MS_FIELD_NUMBER;
+      hash = (53 * hash) + getDurationMs();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static transcoder.v1.Transcoder.Segment parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static transcoder.v1.Transcoder.Segment parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static transcoder.v1.Transcoder.Segment parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static transcoder.v1.Transcoder.Segment parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static transcoder.v1.Transcoder.Segment parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static transcoder.v1.Transcoder.Segment parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static transcoder.v1.Transcoder.Segment parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static transcoder.v1.Transcoder.Segment parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static transcoder.v1.Transcoder.Segment parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static transcoder.v1.Transcoder.Segment parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static transcoder.v1.Transcoder.Segment parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static transcoder.v1.Transcoder.Segment parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(transcoder.v1.Transcoder.Segment prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * One piece of a result file.
+     * </pre>
+     *
+     * Protobuf type {@code transcoder.v1.Segment}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:transcoder.v1.Segment)
+        transcoder.v1.Transcoder.SegmentOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return transcoder.v1.Transcoder.internal_static_transcoder_v1_Segment_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return transcoder.v1.Transcoder.internal_static_transcoder_v1_Segment_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                transcoder.v1.Transcoder.Segment.class, transcoder.v1.Transcoder.Segment.Builder.class);
+      }
+
+      // Construct using transcoder.v1.Transcoder.Segment.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        bytes_ = 0L;
+        durationMs_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return transcoder.v1.Transcoder.internal_static_transcoder_v1_Segment_descriptor;
+      }
+
+      @java.lang.Override
+      public transcoder.v1.Transcoder.Segment getDefaultInstanceForType() {
+        return transcoder.v1.Transcoder.Segment.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public transcoder.v1.Transcoder.Segment build() {
+        transcoder.v1.Transcoder.Segment result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public transcoder.v1.Transcoder.Segment buildPartial() {
+        transcoder.v1.Transcoder.Segment result = new transcoder.v1.Transcoder.Segment(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(transcoder.v1.Transcoder.Segment result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.bytes_ = bytes_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.durationMs_ = durationMs_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof transcoder.v1.Transcoder.Segment) {
+          return mergeFrom((transcoder.v1.Transcoder.Segment)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(transcoder.v1.Transcoder.Segment other) {
+        if (other == transcoder.v1.Transcoder.Segment.getDefaultInstance()) return this;
+        if (other.getBytes() != 0L) {
+          setBytes(other.getBytes());
+        }
+        if (other.getDurationMs() != 0) {
+          setDurationMs(other.getDurationMs());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 80: {
+                bytes_ = input.readInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 80
+              case 160: {
+                durationMs_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 160
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private long bytes_ ;
+      /**
+       * <code>int64 bytes = 10 [json_name = "bytes"];</code>
+       * @return The bytes.
+       */
+      @java.lang.Override
+      public long getBytes() {
+        return bytes_;
+      }
+      /**
+       * <code>int64 bytes = 10 [json_name = "bytes"];</code>
+       * @param value The bytes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setBytes(long value) {
+
+        bytes_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 bytes = 10 [json_name = "bytes"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearBytes() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        bytes_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int durationMs_ ;
+      /**
+       * <code>int32 duration_ms = 20 [json_name = "durationMs"];</code>
+       * @return The durationMs.
+       */
+      @java.lang.Override
+      public int getDurationMs() {
+        return durationMs_;
+      }
+      /**
+       * <code>int32 duration_ms = 20 [json_name = "durationMs"];</code>
+       * @param value The durationMs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDurationMs(int value) {
+
+        durationMs_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 duration_ms = 20 [json_name = "durationMs"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDurationMs() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        durationMs_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:transcoder.v1.Segment)
+    }
+
+    // @@protoc_insertion_point(class_scope:transcoder.v1.Segment)
+    private static final transcoder.v1.Transcoder.Segment DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new transcoder.v1.Transcoder.Segment();
+    }
+
+    public static transcoder.v1.Transcoder.Segment getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<Segment>
+        PARSER = new com.google.protobuf.AbstractParser<Segment>() {
+      @java.lang.Override
+      public Segment parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<Segment> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<Segment> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public transcoder.v1.Transcoder.Segment getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SegmentIndexOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:transcoder.v1.SegmentIndex)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>int64 init_bytes = 10 [json_name = "initBytes"];</code>
+     * @return The initBytes.
+     */
+    long getInitBytes();
+
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    java.util.List<transcoder.v1.Transcoder.Segment> 
+        getSegmentsList();
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    transcoder.v1.Transcoder.Segment getSegments(int index);
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    int getSegmentsCount();
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    java.util.List<? extends transcoder.v1.Transcoder.SegmentOrBuilder> 
+        getSegmentsOrBuilderList();
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    transcoder.v1.Transcoder.SegmentOrBuilder getSegmentsOrBuilder(
+        int index);
+  }
+  /**
+   * <pre>
+   * Where the pieces of a result file are: init_bytes to set a player up, then the segments one after another. The file
+   * is a fragmented MP4 and plays whole too.
+   * </pre>
+   *
+   * Protobuf type {@code transcoder.v1.SegmentIndex}
+   */
+  public static final class SegmentIndex extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:transcoder.v1.SegmentIndex)
+      SegmentIndexOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 3,
+        /* suffix= */ "",
+        SegmentIndex.class.getName());
+    }
+    // Use SegmentIndex.newBuilder() to construct.
+    private SegmentIndex(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private SegmentIndex() {
+      segments_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return transcoder.v1.Transcoder.internal_static_transcoder_v1_SegmentIndex_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return transcoder.v1.Transcoder.internal_static_transcoder_v1_SegmentIndex_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              transcoder.v1.Transcoder.SegmentIndex.class, transcoder.v1.Transcoder.SegmentIndex.Builder.class);
+    }
+
+    public static final int INIT_BYTES_FIELD_NUMBER = 10;
+    private long initBytes_ = 0L;
+    /**
+     * <code>int64 init_bytes = 10 [json_name = "initBytes"];</code>
+     * @return The initBytes.
+     */
+    @java.lang.Override
+    public long getInitBytes() {
+      return initBytes_;
+    }
+
+    public static final int SEGMENTS_FIELD_NUMBER = 20;
+    @SuppressWarnings("serial")
+    private java.util.List<transcoder.v1.Transcoder.Segment> segments_;
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<transcoder.v1.Transcoder.Segment> getSegmentsList() {
+      return segments_;
+    }
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends transcoder.v1.Transcoder.SegmentOrBuilder> 
+        getSegmentsOrBuilderList() {
+      return segments_;
+    }
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    @java.lang.Override
+    public int getSegmentsCount() {
+      return segments_.size();
+    }
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    @java.lang.Override
+    public transcoder.v1.Transcoder.Segment getSegments(int index) {
+      return segments_.get(index);
+    }
+    /**
+     * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+     */
+    @java.lang.Override
+    public transcoder.v1.Transcoder.SegmentOrBuilder getSegmentsOrBuilder(
+        int index) {
+      return segments_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (initBytes_ != 0L) {
+        output.writeInt64(10, initBytes_);
+      }
+      for (int i = 0; i < segments_.size(); i++) {
+        output.writeMessage(20, segments_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (initBytes_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(10, initBytes_);
+      }
+      for (int i = 0; i < segments_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(20, segments_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof transcoder.v1.Transcoder.SegmentIndex)) {
+        return super.equals(obj);
+      }
+      transcoder.v1.Transcoder.SegmentIndex other = (transcoder.v1.Transcoder.SegmentIndex) obj;
+
+      if (getInitBytes()
+          != other.getInitBytes()) return false;
+      if (!getSegmentsList()
+          .equals(other.getSegmentsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + INIT_BYTES_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getInitBytes());
+      if (getSegmentsCount() > 0) {
+        hash = (37 * hash) + SEGMENTS_FIELD_NUMBER;
+        hash = (53 * hash) + getSegmentsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static transcoder.v1.Transcoder.SegmentIndex parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static transcoder.v1.Transcoder.SegmentIndex parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static transcoder.v1.Transcoder.SegmentIndex parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(transcoder.v1.Transcoder.SegmentIndex prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * Where the pieces of a result file are: init_bytes to set a player up, then the segments one after another. The file
+     * is a fragmented MP4 and plays whole too.
+     * </pre>
+     *
+     * Protobuf type {@code transcoder.v1.SegmentIndex}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:transcoder.v1.SegmentIndex)
+        transcoder.v1.Transcoder.SegmentIndexOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return transcoder.v1.Transcoder.internal_static_transcoder_v1_SegmentIndex_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return transcoder.v1.Transcoder.internal_static_transcoder_v1_SegmentIndex_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                transcoder.v1.Transcoder.SegmentIndex.class, transcoder.v1.Transcoder.SegmentIndex.Builder.class);
+      }
+
+      // Construct using transcoder.v1.Transcoder.SegmentIndex.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        initBytes_ = 0L;
+        if (segmentsBuilder_ == null) {
+          segments_ = java.util.Collections.emptyList();
+        } else {
+          segments_ = null;
+          segmentsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return transcoder.v1.Transcoder.internal_static_transcoder_v1_SegmentIndex_descriptor;
+      }
+
+      @java.lang.Override
+      public transcoder.v1.Transcoder.SegmentIndex getDefaultInstanceForType() {
+        return transcoder.v1.Transcoder.SegmentIndex.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public transcoder.v1.Transcoder.SegmentIndex build() {
+        transcoder.v1.Transcoder.SegmentIndex result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public transcoder.v1.Transcoder.SegmentIndex buildPartial() {
+        transcoder.v1.Transcoder.SegmentIndex result = new transcoder.v1.Transcoder.SegmentIndex(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(transcoder.v1.Transcoder.SegmentIndex result) {
+        if (segmentsBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) != 0)) {
+            segments_ = java.util.Collections.unmodifiableList(segments_);
+            bitField0_ = (bitField0_ & ~0x00000002);
+          }
+          result.segments_ = segments_;
+        } else {
+          result.segments_ = segmentsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(transcoder.v1.Transcoder.SegmentIndex result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.initBytes_ = initBytes_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof transcoder.v1.Transcoder.SegmentIndex) {
+          return mergeFrom((transcoder.v1.Transcoder.SegmentIndex)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(transcoder.v1.Transcoder.SegmentIndex other) {
+        if (other == transcoder.v1.Transcoder.SegmentIndex.getDefaultInstance()) return this;
+        if (other.getInitBytes() != 0L) {
+          setInitBytes(other.getInitBytes());
+        }
+        if (segmentsBuilder_ == null) {
+          if (!other.segments_.isEmpty()) {
+            if (segments_.isEmpty()) {
+              segments_ = other.segments_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+            } else {
+              ensureSegmentsIsMutable();
+              segments_.addAll(other.segments_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.segments_.isEmpty()) {
+            if (segmentsBuilder_.isEmpty()) {
+              segmentsBuilder_.dispose();
+              segmentsBuilder_ = null;
+              segments_ = other.segments_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              segmentsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getSegmentsFieldBuilder() : null;
+            } else {
+              segmentsBuilder_.addAllMessages(other.segments_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 80: {
+                initBytes_ = input.readInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 80
+              case 162: {
+                transcoder.v1.Transcoder.Segment m =
+                    input.readMessage(
+                        transcoder.v1.Transcoder.Segment.parser(),
+                        extensionRegistry);
+                if (segmentsBuilder_ == null) {
+                  ensureSegmentsIsMutable();
+                  segments_.add(m);
+                } else {
+                  segmentsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 162
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private long initBytes_ ;
+      /**
+       * <code>int64 init_bytes = 10 [json_name = "initBytes"];</code>
+       * @return The initBytes.
+       */
+      @java.lang.Override
+      public long getInitBytes() {
+        return initBytes_;
+      }
+      /**
+       * <code>int64 init_bytes = 10 [json_name = "initBytes"];</code>
+       * @param value The initBytes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setInitBytes(long value) {
+
+        initBytes_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 init_bytes = 10 [json_name = "initBytes"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearInitBytes() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        initBytes_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<transcoder.v1.Transcoder.Segment> segments_ =
+        java.util.Collections.emptyList();
+      private void ensureSegmentsIsMutable() {
+        if (!((bitField0_ & 0x00000002) != 0)) {
+          segments_ = new java.util.ArrayList<transcoder.v1.Transcoder.Segment>(segments_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          transcoder.v1.Transcoder.Segment, transcoder.v1.Transcoder.Segment.Builder, transcoder.v1.Transcoder.SegmentOrBuilder> segmentsBuilder_;
+
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public java.util.List<transcoder.v1.Transcoder.Segment> getSegmentsList() {
+        if (segmentsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(segments_);
+        } else {
+          return segmentsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public int getSegmentsCount() {
+        if (segmentsBuilder_ == null) {
+          return segments_.size();
+        } else {
+          return segmentsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public transcoder.v1.Transcoder.Segment getSegments(int index) {
+        if (segmentsBuilder_ == null) {
+          return segments_.get(index);
+        } else {
+          return segmentsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public Builder setSegments(
+          int index, transcoder.v1.Transcoder.Segment value) {
+        if (segmentsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSegmentsIsMutable();
+          segments_.set(index, value);
+          onChanged();
+        } else {
+          segmentsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public Builder setSegments(
+          int index, transcoder.v1.Transcoder.Segment.Builder builderForValue) {
+        if (segmentsBuilder_ == null) {
+          ensureSegmentsIsMutable();
+          segments_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          segmentsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public Builder addSegments(transcoder.v1.Transcoder.Segment value) {
+        if (segmentsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSegmentsIsMutable();
+          segments_.add(value);
+          onChanged();
+        } else {
+          segmentsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public Builder addSegments(
+          int index, transcoder.v1.Transcoder.Segment value) {
+        if (segmentsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSegmentsIsMutable();
+          segments_.add(index, value);
+          onChanged();
+        } else {
+          segmentsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public Builder addSegments(
+          transcoder.v1.Transcoder.Segment.Builder builderForValue) {
+        if (segmentsBuilder_ == null) {
+          ensureSegmentsIsMutable();
+          segments_.add(builderForValue.build());
+          onChanged();
+        } else {
+          segmentsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public Builder addSegments(
+          int index, transcoder.v1.Transcoder.Segment.Builder builderForValue) {
+        if (segmentsBuilder_ == null) {
+          ensureSegmentsIsMutable();
+          segments_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          segmentsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public Builder addAllSegments(
+          java.lang.Iterable<? extends transcoder.v1.Transcoder.Segment> values) {
+        if (segmentsBuilder_ == null) {
+          ensureSegmentsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, segments_);
+          onChanged();
+        } else {
+          segmentsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public Builder clearSegments() {
+        if (segmentsBuilder_ == null) {
+          segments_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+        } else {
+          segmentsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public Builder removeSegments(int index) {
+        if (segmentsBuilder_ == null) {
+          ensureSegmentsIsMutable();
+          segments_.remove(index);
+          onChanged();
+        } else {
+          segmentsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public transcoder.v1.Transcoder.Segment.Builder getSegmentsBuilder(
+          int index) {
+        return getSegmentsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public transcoder.v1.Transcoder.SegmentOrBuilder getSegmentsOrBuilder(
+          int index) {
+        if (segmentsBuilder_ == null) {
+          return segments_.get(index);  } else {
+          return segmentsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public java.util.List<? extends transcoder.v1.Transcoder.SegmentOrBuilder> 
+           getSegmentsOrBuilderList() {
+        if (segmentsBuilder_ != null) {
+          return segmentsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(segments_);
+        }
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public transcoder.v1.Transcoder.Segment.Builder addSegmentsBuilder() {
+        return getSegmentsFieldBuilder().addBuilder(
+            transcoder.v1.Transcoder.Segment.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public transcoder.v1.Transcoder.Segment.Builder addSegmentsBuilder(
+          int index) {
+        return getSegmentsFieldBuilder().addBuilder(
+            index, transcoder.v1.Transcoder.Segment.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .transcoder.v1.Segment segments = 20 [json_name = "segments"];</code>
+       */
+      public java.util.List<transcoder.v1.Transcoder.Segment.Builder> 
+           getSegmentsBuilderList() {
+        return getSegmentsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          transcoder.v1.Transcoder.Segment, transcoder.v1.Transcoder.Segment.Builder, transcoder.v1.Transcoder.SegmentOrBuilder> 
+          getSegmentsFieldBuilder() {
+        if (segmentsBuilder_ == null) {
+          segmentsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              transcoder.v1.Transcoder.Segment, transcoder.v1.Transcoder.Segment.Builder, transcoder.v1.Transcoder.SegmentOrBuilder>(
+                  segments_,
+                  ((bitField0_ & 0x00000002) != 0),
+                  getParentForChildren(),
+                  isClean());
+          segments_ = null;
+        }
+        return segmentsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:transcoder.v1.SegmentIndex)
+    }
+
+    // @@protoc_insertion_point(class_scope:transcoder.v1.SegmentIndex)
+    private static final transcoder.v1.Transcoder.SegmentIndex DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new transcoder.v1.Transcoder.SegmentIndex();
+    }
+
+    public static transcoder.v1.Transcoder.SegmentIndex getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SegmentIndex>
+        PARSER = new com.google.protobuf.AbstractParser<SegmentIndex>() {
+      @java.lang.Override
+      public SegmentIndex parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<SegmentIndex> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SegmentIndex> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public transcoder.v1.Transcoder.SegmentIndex getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface ClipResultOrBuilder extends
       // @@protoc_insertion_point(interface_extends:transcoder.v1.ClipResult)
       com.google.protobuf.MessageOrBuilder {
@@ -84,6 +1422,33 @@ public final class Transcoder {
      * @return The peaks.
      */
     com.google.protobuf.ByteString getPeaks();
+
+    /**
+     * <pre>
+     * The segments of the video or of the audio file.
+     * </pre>
+     *
+     * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+     * @return Whether the index field is set.
+     */
+    boolean hasIndex();
+    /**
+     * <pre>
+     * The segments of the video or of the audio file.
+     * </pre>
+     *
+     * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+     * @return The index.
+     */
+    transcoder.v1.Transcoder.SegmentIndex getIndex();
+    /**
+     * <pre>
+     * The segments of the video or of the audio file.
+     * </pre>
+     *
+     * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+     */
+    transcoder.v1.Transcoder.SegmentIndexOrBuilder getIndexOrBuilder();
   }
   /**
    * Protobuf type {@code transcoder.v1.ClipResult}
@@ -123,6 +1488,7 @@ public final class Transcoder {
               transcoder.v1.Transcoder.ClipResult.class, transcoder.v1.Transcoder.ClipResult.Builder.class);
     }
 
+    private int bitField0_;
     public static final int DURATION_MS_FIELD_NUMBER = 10;
     private long durationMs_ = 0L;
     /**
@@ -219,6 +1585,44 @@ public final class Transcoder {
       return peaks_;
     }
 
+    public static final int INDEX_FIELD_NUMBER = 90;
+    private transcoder.v1.Transcoder.SegmentIndex index_;
+    /**
+     * <pre>
+     * The segments of the video or of the audio file.
+     * </pre>
+     *
+     * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+     * @return Whether the index field is set.
+     */
+    @java.lang.Override
+    public boolean hasIndex() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <pre>
+     * The segments of the video or of the audio file.
+     * </pre>
+     *
+     * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+     * @return The index.
+     */
+    @java.lang.Override
+    public transcoder.v1.Transcoder.SegmentIndex getIndex() {
+      return index_ == null ? transcoder.v1.Transcoder.SegmentIndex.getDefaultInstance() : index_;
+    }
+    /**
+     * <pre>
+     * The segments of the video or of the audio file.
+     * </pre>
+     *
+     * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+     */
+    @java.lang.Override
+    public transcoder.v1.Transcoder.SegmentIndexOrBuilder getIndexOrBuilder() {
+      return index_ == null ? transcoder.v1.Transcoder.SegmentIndex.getDefaultInstance() : index_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -256,6 +1660,9 @@ public final class Transcoder {
       }
       if (!peaks_.isEmpty()) {
         output.writeBytes(80, peaks_);
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(90, getIndex());
       }
       getUnknownFields().writeTo(output);
     }
@@ -298,6 +1705,10 @@ public final class Transcoder {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(80, peaks_);
       }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(90, getIndex());
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -329,6 +1740,11 @@ public final class Transcoder {
           != other.getAudioBytes()) return false;
       if (!getPeaks()
           .equals(other.getPeaks())) return false;
+      if (hasIndex() != other.hasIndex()) return false;
+      if (hasIndex()) {
+        if (!getIndex()
+            .equals(other.getIndex())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -361,6 +1777,10 @@ public final class Transcoder {
           getAudioBytes());
       hash = (37 * hash) + PEAKS_FIELD_NUMBER;
       hash = (53 * hash) + getPeaks().hashCode();
+      if (hasIndex()) {
+        hash = (37 * hash) + INDEX_FIELD_NUMBER;
+        hash = (53 * hash) + getIndex().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -480,13 +1900,19 @@ public final class Transcoder {
 
       // Construct using transcoder.v1.Transcoder.ClipResult.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessage.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage
+                .alwaysUseFieldBuilders) {
+          getIndexFieldBuilder();
+        }
       }
       @java.lang.Override
       public Builder clear() {
@@ -500,6 +1926,11 @@ public final class Transcoder {
         hasAudio_ = false;
         audioBytes_ = 0L;
         peaks_ = com.google.protobuf.ByteString.EMPTY;
+        index_ = null;
+        if (indexBuilder_ != null) {
+          indexBuilder_.dispose();
+          indexBuilder_ = null;
+        }
         return this;
       }
 
@@ -557,6 +1988,14 @@ public final class Transcoder {
         if (((from_bitField0_ & 0x00000080) != 0)) {
           result.peaks_ = peaks_;
         }
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.index_ = indexBuilder_ == null
+              ? index_
+              : indexBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
       }
 
       @java.lang.Override
@@ -594,6 +2033,9 @@ public final class Transcoder {
         }
         if (other.getPeaks() != com.google.protobuf.ByteString.EMPTY) {
           setPeaks(other.getPeaks());
+        }
+        if (other.hasIndex()) {
+          mergeIndex(other.getIndex());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -661,6 +2103,13 @@ public final class Transcoder {
                 bitField0_ |= 0x00000080;
                 break;
               } // case 642
+              case 722: {
+                input.readMessage(
+                    getIndexFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 722
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -956,6 +2405,163 @@ public final class Transcoder {
         peaks_ = getDefaultInstance().getPeaks();
         onChanged();
         return this;
+      }
+
+      private transcoder.v1.Transcoder.SegmentIndex index_;
+      private com.google.protobuf.SingleFieldBuilder<
+          transcoder.v1.Transcoder.SegmentIndex, transcoder.v1.Transcoder.SegmentIndex.Builder, transcoder.v1.Transcoder.SegmentIndexOrBuilder> indexBuilder_;
+      /**
+       * <pre>
+       * The segments of the video or of the audio file.
+       * </pre>
+       *
+       * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+       * @return Whether the index field is set.
+       */
+      public boolean hasIndex() {
+        return ((bitField0_ & 0x00000100) != 0);
+      }
+      /**
+       * <pre>
+       * The segments of the video or of the audio file.
+       * </pre>
+       *
+       * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+       * @return The index.
+       */
+      public transcoder.v1.Transcoder.SegmentIndex getIndex() {
+        if (indexBuilder_ == null) {
+          return index_ == null ? transcoder.v1.Transcoder.SegmentIndex.getDefaultInstance() : index_;
+        } else {
+          return indexBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * The segments of the video or of the audio file.
+       * </pre>
+       *
+       * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+       */
+      public Builder setIndex(transcoder.v1.Transcoder.SegmentIndex value) {
+        if (indexBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          index_ = value;
+        } else {
+          indexBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The segments of the video or of the audio file.
+       * </pre>
+       *
+       * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+       */
+      public Builder setIndex(
+          transcoder.v1.Transcoder.SegmentIndex.Builder builderForValue) {
+        if (indexBuilder_ == null) {
+          index_ = builderForValue.build();
+        } else {
+          indexBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The segments of the video or of the audio file.
+       * </pre>
+       *
+       * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+       */
+      public Builder mergeIndex(transcoder.v1.Transcoder.SegmentIndex value) {
+        if (indexBuilder_ == null) {
+          if (((bitField0_ & 0x00000100) != 0) &&
+            index_ != null &&
+            index_ != transcoder.v1.Transcoder.SegmentIndex.getDefaultInstance()) {
+            getIndexBuilder().mergeFrom(value);
+          } else {
+            index_ = value;
+          }
+        } else {
+          indexBuilder_.mergeFrom(value);
+        }
+        if (index_ != null) {
+          bitField0_ |= 0x00000100;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The segments of the video or of the audio file.
+       * </pre>
+       *
+       * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+       */
+      public Builder clearIndex() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        index_ = null;
+        if (indexBuilder_ != null) {
+          indexBuilder_.dispose();
+          indexBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The segments of the video or of the audio file.
+       * </pre>
+       *
+       * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+       */
+      public transcoder.v1.Transcoder.SegmentIndex.Builder getIndexBuilder() {
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return getIndexFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * The segments of the video or of the audio file.
+       * </pre>
+       *
+       * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+       */
+      public transcoder.v1.Transcoder.SegmentIndexOrBuilder getIndexOrBuilder() {
+        if (indexBuilder_ != null) {
+          return indexBuilder_.getMessageOrBuilder();
+        } else {
+          return index_ == null ?
+              transcoder.v1.Transcoder.SegmentIndex.getDefaultInstance() : index_;
+        }
+      }
+      /**
+       * <pre>
+       * The segments of the video or of the audio file.
+       * </pre>
+       *
+       * <code>.transcoder.v1.SegmentIndex index = 90 [json_name = "index"];</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          transcoder.v1.Transcoder.SegmentIndex, transcoder.v1.Transcoder.SegmentIndex.Builder, transcoder.v1.Transcoder.SegmentIndexOrBuilder> 
+          getIndexFieldBuilder() {
+        if (indexBuilder_ == null) {
+          indexBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              transcoder.v1.Transcoder.SegmentIndex, transcoder.v1.Transcoder.SegmentIndex.Builder, transcoder.v1.Transcoder.SegmentIndexOrBuilder>(
+                  getIndex(),
+                  getParentForChildren(),
+                  isClean());
+          index_ = null;
+        }
+        return indexBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:transcoder.v1.ClipResult)
@@ -10026,6 +11632,16 @@ public final class Transcoder {
   }
 
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_transcoder_v1_Segment_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_transcoder_v1_Segment_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_transcoder_v1_SegmentIndex_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_transcoder_v1_SegmentIndex_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_transcoder_v1_ClipResult_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -10100,141 +11716,158 @@ public final class Transcoder {
   static {
     java.lang.String[] descriptorData = {
       "\n\036transcoder/v1/transcoder.proto\022\rtransc" +
-      "oder.v1\032\026authz/v1/options.proto\"\363\001\n\nClip" +
-      "Result\022\037\n\013duration_ms\030\n \001(\003R\ndurationMs\022" +
-      "\024\n\005width\030\024 \001(\005R\005width\022\026\n\006height\030\036 \001(\005R\006h" +
-      "eight\022\037\n\013video_bytes\030( \001(\003R\nvideoBytes\022!" +
-      "\n\014poster_bytes\0302 \001(\003R\013posterBytes\022\033\n\thas" +
-      "_audio\030< \001(\010R\010hasAudio\022\037\n\013audio_bytes\030F " +
-      "\001(\003R\naudioBytes\022\024\n\005peaks\030P \001(\014R\005peaks\"D\n" +
-      "\010Location\022\032\n\010latitude\030\n \001(\001R\010latitude\022\034\n" +
-      "\tlongitude\030\024 \001(\001R\tlongitude\"\347\002\n\003Job\022\016\n\002i" +
-      "d\030\n \001(\tR\002id\022\026\n\006status\030\024 \001(\tR\006status\022%\n\016p" +
-      "review_status\030\036 \001(\tR\rpreviewStatus\022\024\n\005er" +
-      "ror\030( \001(\tR\005error\022\035\n\nsize_bytes\0302 \001(\003R\tsi" +
-      "zeBytes\022%\n\016received_bytes\030< \001(\003R\rreceive" +
-      "dBytes\022,\n\022source_duration_ms\030F \001(\003R\020sour" +
-      "ceDurationMs\022\037\n\013preview_url\030P \001(\tR\nprevi" +
-      "ewUrl\0221\n\006result\030Z \001(\0132\031.transcoder.v1.Cl" +
-      "ipResultR\006result\0223\n\010location\030d \001(\0132\027.tra" +
-      "nscoder.v1.LocationR\010location\"A\n\020CreateJ" +
-      "obRequest\022\016\n\002id\030\n \001(\tR\002id\022\035\n\nsize_bytes\030" +
-      "\024 \001(\003R\tsizeBytes\"\200\001\n\021CreateJobResponse\022$" +
-      "\n\003job\030\n \001(\0132\022.transcoder.v1.JobR\003job\022\035\n\n" +
-      "upload_url\030\024 \001(\tR\tuploadUrl\022&\n\017max_chunk" +
-      "_bytes\030\036 \001(\003R\rmaxChunkBytes\"\'\n\025PreparePr" +
-      "eviewRequest\022\016\n\002id\030\n \001(\tR\002id\">\n\026PrepareP" +
-      "reviewResponse\022$\n\003job\030\n \001(\0132\022.transcoder" +
-      ".v1.JobR\003job\"\273\002\n\017StartJobRequest\022\016\n\002id\030\n" +
-      " \001(\tR\002id\022\031\n\010start_ms\030\024 \001(\003R\007startMs\022\037\n\013d" +
-      "uration_ms\030\036 \001(\003R\ndurationMs\022\036\n\nresoluti" +
-      "on\030( \001(\005R\nresolution\022\"\n\rvideo_put_url\0302 " +
-      "\001(\tR\013videoPutUrl\022$\n\016poster_put_url\030< \001(\t" +
-      "R\014posterPutUrl\022&\n\017max_video_bytes\030F \001(\003R" +
-      "\rmaxVideoBytes\022\"\n\raudio_put_url\030P \001(\tR\013a" +
-      "udioPutUrl\022&\n\017max_audio_bytes\030Z \001(\003R\rmax" +
-      "AudioBytes\"8\n\020StartJobResponse\022$\n\003job\030\n " +
-      "\001(\0132\022.transcoder.v1.JobR\003job\"\037\n\rGetJobRe" +
-      "quest\022\016\n\002id\030\n \001(\tR\002id\"6\n\016GetJobResponse\022" +
-      "$\n\003job\030\n \001(\0132\022.transcoder.v1.JobR\003job\"\"\n" +
-      "\020CancelJobRequest\022\016\n\002id\030\n \001(\tR\002id\"\023\n\021Can" +
-      "celJobResponse2\262\004\n\021TranscoderService\022j\n\t" +
-      "CreateJob\022\037.transcoder.v1.CreateJobReque" +
-      "st\032 .transcoder.v1.CreateJobResponse\"\032\322\363" +
-      "\030\026R\024transcoder:job:write\022y\n\016PreparePrevi" +
-      "ew\022$.transcoder.v1.PreparePreviewRequest" +
-      "\032%.transcoder.v1.PreparePreviewResponse\"" +
-      "\032\322\363\030\026R\024transcoder:job:write\022g\n\010StartJob\022" +
-      "\036.transcoder.v1.StartJobRequest\032\037.transc" +
-      "oder.v1.StartJobResponse\"\032\322\363\030\026R\024transcod" +
-      "er:job:write\022a\n\006GetJob\022\034.transcoder.v1.G" +
-      "etJobRequest\032\035.transcoder.v1.GetJobRespo" +
-      "nse\"\032\322\363\030\026R\024transcoder:job:write\022j\n\tCance" +
-      "lJob\022\037.transcoder.v1.CancelJobRequest\032 ." +
-      "transcoder.v1.CancelJobResponse\"\032\322\363\030\026R\024t" +
-      "ranscoder:job:writeB7Z5github.com/huponx" +
-      "/protogen/transcoder/v1;transcoderv1b\006pr" +
-      "oto3"
+      "oder.v1\032\026authz/v1/options.proto\"@\n\007Segme" +
+      "nt\022\024\n\005bytes\030\n \001(\003R\005bytes\022\037\n\013duration_ms\030" +
+      "\024 \001(\005R\ndurationMs\"a\n\014SegmentIndex\022\035\n\nini" +
+      "t_bytes\030\n \001(\003R\tinitBytes\0222\n\010segments\030\024 \003" +
+      "(\0132\026.transcoder.v1.SegmentR\010segments\"\246\002\n" +
+      "\nClipResult\022\037\n\013duration_ms\030\n \001(\003R\ndurati" +
+      "onMs\022\024\n\005width\030\024 \001(\005R\005width\022\026\n\006height\030\036 \001" +
+      "(\005R\006height\022\037\n\013video_bytes\030( \001(\003R\nvideoBy" +
+      "tes\022!\n\014poster_bytes\0302 \001(\003R\013posterBytes\022\033" +
+      "\n\thas_audio\030< \001(\010R\010hasAudio\022\037\n\013audio_byt" +
+      "es\030F \001(\003R\naudioBytes\022\024\n\005peaks\030P \001(\014R\005pea" +
+      "ks\0221\n\005index\030Z \001(\0132\033.transcoder.v1.Segmen" +
+      "tIndexR\005index\"D\n\010Location\022\032\n\010latitude\030\n " +
+      "\001(\001R\010latitude\022\034\n\tlongitude\030\024 \001(\001R\tlongit" +
+      "ude\"\347\002\n\003Job\022\016\n\002id\030\n \001(\tR\002id\022\026\n\006status\030\024 " +
+      "\001(\tR\006status\022%\n\016preview_status\030\036 \001(\tR\rpre" +
+      "viewStatus\022\024\n\005error\030( \001(\tR\005error\022\035\n\nsize" +
+      "_bytes\0302 \001(\003R\tsizeBytes\022%\n\016received_byte" +
+      "s\030< \001(\003R\rreceivedBytes\022,\n\022source_duratio" +
+      "n_ms\030F \001(\003R\020sourceDurationMs\022\037\n\013preview_" +
+      "url\030P \001(\tR\npreviewUrl\0221\n\006result\030Z \001(\0132\031." +
+      "transcoder.v1.ClipResultR\006result\0223\n\010loca" +
+      "tion\030d \001(\0132\027.transcoder.v1.LocationR\010loc" +
+      "ation\"A\n\020CreateJobRequest\022\016\n\002id\030\n \001(\tR\002i" +
+      "d\022\035\n\nsize_bytes\030\024 \001(\003R\tsizeBytes\"\200\001\n\021Cre" +
+      "ateJobResponse\022$\n\003job\030\n \001(\0132\022.transcoder" +
+      ".v1.JobR\003job\022\035\n\nupload_url\030\024 \001(\tR\tupload" +
+      "Url\022&\n\017max_chunk_bytes\030\036 \001(\003R\rmaxChunkBy" +
+      "tes\"\'\n\025PreparePreviewRequest\022\016\n\002id\030\n \001(\t" +
+      "R\002id\">\n\026PreparePreviewResponse\022$\n\003job\030\n " +
+      "\001(\0132\022.transcoder.v1.JobR\003job\"\273\002\n\017StartJo" +
+      "bRequest\022\016\n\002id\030\n \001(\tR\002id\022\031\n\010start_ms\030\024 \001" +
+      "(\003R\007startMs\022\037\n\013duration_ms\030\036 \001(\003R\ndurati" +
+      "onMs\022\036\n\nresolution\030( \001(\005R\nresolution\022\"\n\r" +
+      "video_put_url\0302 \001(\tR\013videoPutUrl\022$\n\016post" +
+      "er_put_url\030< \001(\tR\014posterPutUrl\022&\n\017max_vi" +
+      "deo_bytes\030F \001(\003R\rmaxVideoBytes\022\"\n\raudio_" +
+      "put_url\030P \001(\tR\013audioPutUrl\022&\n\017max_audio_" +
+      "bytes\030Z \001(\003R\rmaxAudioBytes\"8\n\020StartJobRe" +
+      "sponse\022$\n\003job\030\n \001(\0132\022.transcoder.v1.JobR" +
+      "\003job\"\037\n\rGetJobRequest\022\016\n\002id\030\n \001(\tR\002id\"6\n" +
+      "\016GetJobResponse\022$\n\003job\030\n \001(\0132\022.transcode" +
+      "r.v1.JobR\003job\"\"\n\020CancelJobRequest\022\016\n\002id\030" +
+      "\n \001(\tR\002id\"\023\n\021CancelJobResponse2\262\004\n\021Trans" +
+      "coderService\022j\n\tCreateJob\022\037.transcoder.v" +
+      "1.CreateJobRequest\032 .transcoder.v1.Creat" +
+      "eJobResponse\"\032\322\363\030\026R\024transcoder:job:write" +
+      "\022y\n\016PreparePreview\022$.transcoder.v1.Prepa" +
+      "rePreviewRequest\032%.transcoder.v1.Prepare" +
+      "PreviewResponse\"\032\322\363\030\026R\024transcoder:job:wr" +
+      "ite\022g\n\010StartJob\022\036.transcoder.v1.StartJob" +
+      "Request\032\037.transcoder.v1.StartJobResponse" +
+      "\"\032\322\363\030\026R\024transcoder:job:write\022a\n\006GetJob\022\034" +
+      ".transcoder.v1.GetJobRequest\032\035.transcode" +
+      "r.v1.GetJobResponse\"\032\322\363\030\026R\024transcoder:jo" +
+      "b:write\022j\n\tCancelJob\022\037.transcoder.v1.Can" +
+      "celJobRequest\032 .transcoder.v1.CancelJobR" +
+      "esponse\"\032\322\363\030\026R\024transcoder:job:writeB7Z5g" +
+      "ithub.com/huponx/protogen/transcoder/v1;" +
+      "transcoderv1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
           authz.v1.Options.getDescriptor(),
         });
-    internal_static_transcoder_v1_ClipResult_descriptor =
+    internal_static_transcoder_v1_Segment_descriptor =
       getDescriptor().getMessageTypes().get(0);
+    internal_static_transcoder_v1_Segment_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_transcoder_v1_Segment_descriptor,
+        new java.lang.String[] { "Bytes", "DurationMs", });
+    internal_static_transcoder_v1_SegmentIndex_descriptor =
+      getDescriptor().getMessageTypes().get(1);
+    internal_static_transcoder_v1_SegmentIndex_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_transcoder_v1_SegmentIndex_descriptor,
+        new java.lang.String[] { "InitBytes", "Segments", });
+    internal_static_transcoder_v1_ClipResult_descriptor =
+      getDescriptor().getMessageTypes().get(2);
     internal_static_transcoder_v1_ClipResult_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_ClipResult_descriptor,
-        new java.lang.String[] { "DurationMs", "Width", "Height", "VideoBytes", "PosterBytes", "HasAudio", "AudioBytes", "Peaks", });
+        new java.lang.String[] { "DurationMs", "Width", "Height", "VideoBytes", "PosterBytes", "HasAudio", "AudioBytes", "Peaks", "Index", });
     internal_static_transcoder_v1_Location_descriptor =
-      getDescriptor().getMessageTypes().get(1);
+      getDescriptor().getMessageTypes().get(3);
     internal_static_transcoder_v1_Location_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_Location_descriptor,
         new java.lang.String[] { "Latitude", "Longitude", });
     internal_static_transcoder_v1_Job_descriptor =
-      getDescriptor().getMessageTypes().get(2);
+      getDescriptor().getMessageTypes().get(4);
     internal_static_transcoder_v1_Job_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_Job_descriptor,
         new java.lang.String[] { "Id", "Status", "PreviewStatus", "Error", "SizeBytes", "ReceivedBytes", "SourceDurationMs", "PreviewUrl", "Result", "Location", });
     internal_static_transcoder_v1_CreateJobRequest_descriptor =
-      getDescriptor().getMessageTypes().get(3);
+      getDescriptor().getMessageTypes().get(5);
     internal_static_transcoder_v1_CreateJobRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_CreateJobRequest_descriptor,
         new java.lang.String[] { "Id", "SizeBytes", });
     internal_static_transcoder_v1_CreateJobResponse_descriptor =
-      getDescriptor().getMessageTypes().get(4);
+      getDescriptor().getMessageTypes().get(6);
     internal_static_transcoder_v1_CreateJobResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_CreateJobResponse_descriptor,
         new java.lang.String[] { "Job", "UploadUrl", "MaxChunkBytes", });
     internal_static_transcoder_v1_PreparePreviewRequest_descriptor =
-      getDescriptor().getMessageTypes().get(5);
+      getDescriptor().getMessageTypes().get(7);
     internal_static_transcoder_v1_PreparePreviewRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_PreparePreviewRequest_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_transcoder_v1_PreparePreviewResponse_descriptor =
-      getDescriptor().getMessageTypes().get(6);
+      getDescriptor().getMessageTypes().get(8);
     internal_static_transcoder_v1_PreparePreviewResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_PreparePreviewResponse_descriptor,
         new java.lang.String[] { "Job", });
     internal_static_transcoder_v1_StartJobRequest_descriptor =
-      getDescriptor().getMessageTypes().get(7);
+      getDescriptor().getMessageTypes().get(9);
     internal_static_transcoder_v1_StartJobRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_StartJobRequest_descriptor,
         new java.lang.String[] { "Id", "StartMs", "DurationMs", "Resolution", "VideoPutUrl", "PosterPutUrl", "MaxVideoBytes", "AudioPutUrl", "MaxAudioBytes", });
     internal_static_transcoder_v1_StartJobResponse_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(10);
     internal_static_transcoder_v1_StartJobResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_StartJobResponse_descriptor,
         new java.lang.String[] { "Job", });
     internal_static_transcoder_v1_GetJobRequest_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(11);
     internal_static_transcoder_v1_GetJobRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_GetJobRequest_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_transcoder_v1_GetJobResponse_descriptor =
-      getDescriptor().getMessageTypes().get(10);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_transcoder_v1_GetJobResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_GetJobResponse_descriptor,
         new java.lang.String[] { "Job", });
     internal_static_transcoder_v1_CancelJobRequest_descriptor =
-      getDescriptor().getMessageTypes().get(11);
+      getDescriptor().getMessageTypes().get(13);
     internal_static_transcoder_v1_CancelJobRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_CancelJobRequest_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_transcoder_v1_CancelJobResponse_descriptor =
-      getDescriptor().getMessageTypes().get(12);
+      getDescriptor().getMessageTypes().get(14);
     internal_static_transcoder_v1_CancelJobResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_transcoder_v1_CancelJobResponse_descriptor,

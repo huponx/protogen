@@ -22,6 +22,113 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// One piece of a result file.
+type Segment struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Bytes         int64                  `protobuf:"varint,10,opt,name=bytes,proto3" json:"bytes,omitempty"`
+	DurationMs    int32                  `protobuf:"varint,20,opt,name=duration_ms,json=durationMs,proto3" json:"duration_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Segment) Reset() {
+	*x = Segment{}
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Segment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Segment) ProtoMessage() {}
+
+func (x *Segment) ProtoReflect() protoreflect.Message {
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Segment.ProtoReflect.Descriptor instead.
+func (*Segment) Descriptor() ([]byte, []int) {
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *Segment) GetBytes() int64 {
+	if x != nil {
+		return x.Bytes
+	}
+	return 0
+}
+
+func (x *Segment) GetDurationMs() int32 {
+	if x != nil {
+		return x.DurationMs
+	}
+	return 0
+}
+
+// Where the pieces of a result file are: init_bytes to set a player up, then the segments one after another. The file
+// is a fragmented MP4 and plays whole too.
+type SegmentIndex struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	InitBytes     int64                  `protobuf:"varint,10,opt,name=init_bytes,json=initBytes,proto3" json:"init_bytes,omitempty"`
+	Segments      []*Segment             `protobuf:"bytes,20,rep,name=segments,proto3" json:"segments,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SegmentIndex) Reset() {
+	*x = SegmentIndex{}
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SegmentIndex) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SegmentIndex) ProtoMessage() {}
+
+func (x *SegmentIndex) ProtoReflect() protoreflect.Message {
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SegmentIndex.ProtoReflect.Descriptor instead.
+func (*SegmentIndex) Descriptor() ([]byte, []int) {
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *SegmentIndex) GetInitBytes() int64 {
+	if x != nil {
+		return x.InitBytes
+	}
+	return 0
+}
+
+func (x *SegmentIndex) GetSegments() []*Segment {
+	if x != nil {
+		return x.Segments
+	}
+	return nil
+}
+
 type ClipResult struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	DurationMs  int64                  `protobuf:"varint,10,opt,name=duration_ms,json=durationMs,proto3" json:"duration_ms,omitempty"`
@@ -33,14 +140,16 @@ type ClipResult struct {
 	// The size of the audio file of an audio job; the other sizes are then 0.
 	AudioBytes int64 `protobuf:"varint,70,opt,name=audio_bytes,json=audioBytes,proto3" json:"audio_bytes,omitempty"`
 	// The waveform of the audio file: the loudness of 48 equal parts, one byte each (255 is the loudest).
-	Peaks         []byte `protobuf:"bytes,80,opt,name=peaks,proto3" json:"peaks,omitempty"`
+	Peaks []byte `protobuf:"bytes,80,opt,name=peaks,proto3" json:"peaks,omitempty"`
+	// The segments of the video or of the audio file.
+	Index         *SegmentIndex `protobuf:"bytes,90,opt,name=index,proto3" json:"index,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ClipResult) Reset() {
 	*x = ClipResult{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[0]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -52,7 +161,7 @@ func (x *ClipResult) String() string {
 func (*ClipResult) ProtoMessage() {}
 
 func (x *ClipResult) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[0]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -65,7 +174,7 @@ func (x *ClipResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClipResult.ProtoReflect.Descriptor instead.
 func (*ClipResult) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{0}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ClipResult) GetDurationMs() int64 {
@@ -124,6 +233,13 @@ func (x *ClipResult) GetPeaks() []byte {
 	return nil
 }
 
+func (x *ClipResult) GetIndex() *SegmentIndex {
+	if x != nil {
+		return x.Index
+	}
+	return nil
+}
+
 type Location struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Latitude      float64                `protobuf:"fixed64,10,opt,name=latitude,proto3" json:"latitude,omitempty"`
@@ -134,7 +250,7 @@ type Location struct {
 
 func (x *Location) Reset() {
 	*x = Location{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[1]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -146,7 +262,7 @@ func (x *Location) String() string {
 func (*Location) ProtoMessage() {}
 
 func (x *Location) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[1]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -159,7 +275,7 @@ func (x *Location) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Location.ProtoReflect.Descriptor instead.
 func (*Location) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{1}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *Location) GetLatitude() float64 {
@@ -202,7 +318,7 @@ type Job struct {
 
 func (x *Job) Reset() {
 	*x = Job{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[2]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -214,7 +330,7 @@ func (x *Job) String() string {
 func (*Job) ProtoMessage() {}
 
 func (x *Job) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[2]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -227,7 +343,7 @@ func (x *Job) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Job.ProtoReflect.Descriptor instead.
 func (*Job) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{2}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *Job) GetId() string {
@@ -311,7 +427,7 @@ type CreateJobRequest struct {
 
 func (x *CreateJobRequest) Reset() {
 	*x = CreateJobRequest{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[3]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -323,7 +439,7 @@ func (x *CreateJobRequest) String() string {
 func (*CreateJobRequest) ProtoMessage() {}
 
 func (x *CreateJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[3]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -336,7 +452,7 @@ func (x *CreateJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateJobRequest.ProtoReflect.Descriptor instead.
 func (*CreateJobRequest) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{3}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CreateJobRequest) GetId() string {
@@ -366,7 +482,7 @@ type CreateJobResponse struct {
 
 func (x *CreateJobResponse) Reset() {
 	*x = CreateJobResponse{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[4]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -378,7 +494,7 @@ func (x *CreateJobResponse) String() string {
 func (*CreateJobResponse) ProtoMessage() {}
 
 func (x *CreateJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[4]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -391,7 +507,7 @@ func (x *CreateJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateJobResponse.ProtoReflect.Descriptor instead.
 func (*CreateJobResponse) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{4}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateJobResponse) GetJob() *Job {
@@ -424,7 +540,7 @@ type PreparePreviewRequest struct {
 
 func (x *PreparePreviewRequest) Reset() {
 	*x = PreparePreviewRequest{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[5]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -436,7 +552,7 @@ func (x *PreparePreviewRequest) String() string {
 func (*PreparePreviewRequest) ProtoMessage() {}
 
 func (x *PreparePreviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[5]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -449,7 +565,7 @@ func (x *PreparePreviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreparePreviewRequest.ProtoReflect.Descriptor instead.
 func (*PreparePreviewRequest) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{5}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *PreparePreviewRequest) GetId() string {
@@ -468,7 +584,7 @@ type PreparePreviewResponse struct {
 
 func (x *PreparePreviewResponse) Reset() {
 	*x = PreparePreviewResponse{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[6]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -480,7 +596,7 @@ func (x *PreparePreviewResponse) String() string {
 func (*PreparePreviewResponse) ProtoMessage() {}
 
 func (x *PreparePreviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[6]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -493,7 +609,7 @@ func (x *PreparePreviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreparePreviewResponse.ProtoReflect.Descriptor instead.
 func (*PreparePreviewResponse) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{6}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *PreparePreviewResponse) GetJob() *Job {
@@ -525,7 +641,7 @@ type StartJobRequest struct {
 
 func (x *StartJobRequest) Reset() {
 	*x = StartJobRequest{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[7]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -537,7 +653,7 @@ func (x *StartJobRequest) String() string {
 func (*StartJobRequest) ProtoMessage() {}
 
 func (x *StartJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[7]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -550,7 +666,7 @@ func (x *StartJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartJobRequest.ProtoReflect.Descriptor instead.
 func (*StartJobRequest) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{7}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *StartJobRequest) GetId() string {
@@ -625,7 +741,7 @@ type StartJobResponse struct {
 
 func (x *StartJobResponse) Reset() {
 	*x = StartJobResponse{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[8]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -637,7 +753,7 @@ func (x *StartJobResponse) String() string {
 func (*StartJobResponse) ProtoMessage() {}
 
 func (x *StartJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[8]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -650,7 +766,7 @@ func (x *StartJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartJobResponse.ProtoReflect.Descriptor instead.
 func (*StartJobResponse) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{8}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *StartJobResponse) GetJob() *Job {
@@ -669,7 +785,7 @@ type GetJobRequest struct {
 
 func (x *GetJobRequest) Reset() {
 	*x = GetJobRequest{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[9]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -681,7 +797,7 @@ func (x *GetJobRequest) String() string {
 func (*GetJobRequest) ProtoMessage() {}
 
 func (x *GetJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[9]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -694,7 +810,7 @@ func (x *GetJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetJobRequest.ProtoReflect.Descriptor instead.
 func (*GetJobRequest) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{9}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetJobRequest) GetId() string {
@@ -713,7 +829,7 @@ type GetJobResponse struct {
 
 func (x *GetJobResponse) Reset() {
 	*x = GetJobResponse{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[10]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -725,7 +841,7 @@ func (x *GetJobResponse) String() string {
 func (*GetJobResponse) ProtoMessage() {}
 
 func (x *GetJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[10]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -738,7 +854,7 @@ func (x *GetJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetJobResponse.ProtoReflect.Descriptor instead.
 func (*GetJobResponse) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{10}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GetJobResponse) GetJob() *Job {
@@ -757,7 +873,7 @@ type CancelJobRequest struct {
 
 func (x *CancelJobRequest) Reset() {
 	*x = CancelJobRequest{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[11]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -769,7 +885,7 @@ func (x *CancelJobRequest) String() string {
 func (*CancelJobRequest) ProtoMessage() {}
 
 func (x *CancelJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[11]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -782,7 +898,7 @@ func (x *CancelJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelJobRequest.ProtoReflect.Descriptor instead.
 func (*CancelJobRequest) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{11}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *CancelJobRequest) GetId() string {
@@ -800,7 +916,7 @@ type CancelJobResponse struct {
 
 func (x *CancelJobResponse) Reset() {
 	*x = CancelJobResponse{}
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[12]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -812,7 +928,7 @@ func (x *CancelJobResponse) String() string {
 func (*CancelJobResponse) ProtoMessage() {}
 
 func (x *CancelJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_transcoder_v1_transcoder_proto_msgTypes[12]
+	mi := &file_transcoder_v1_transcoder_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -825,14 +941,24 @@ func (x *CancelJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelJobResponse.ProtoReflect.Descriptor instead.
 func (*CancelJobResponse) Descriptor() ([]byte, []int) {
-	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{12}
+	return file_transcoder_v1_transcoder_proto_rawDescGZIP(), []int{14}
 }
 
 var File_transcoder_v1_transcoder_proto protoreflect.FileDescriptor
 
 const file_transcoder_v1_transcoder_proto_rawDesc = "" +
 	"\n" +
-	"\x1etranscoder/v1/transcoder.proto\x12\rtranscoder.v1\x1a\x16authz/v1/options.proto\"\xf3\x01\n" +
+	"\x1etranscoder/v1/transcoder.proto\x12\rtranscoder.v1\x1a\x16authz/v1/options.proto\"@\n" +
+	"\aSegment\x12\x14\n" +
+	"\x05bytes\x18\n" +
+	" \x01(\x03R\x05bytes\x12\x1f\n" +
+	"\vduration_ms\x18\x14 \x01(\x05R\n" +
+	"durationMs\"a\n" +
+	"\fSegmentIndex\x12\x1d\n" +
+	"\n" +
+	"init_bytes\x18\n" +
+	" \x01(\x03R\tinitBytes\x122\n" +
+	"\bsegments\x18\x14 \x03(\v2\x16.transcoder.v1.SegmentR\bsegments\"\xa6\x02\n" +
 	"\n" +
 	"ClipResult\x12\x1f\n" +
 	"\vduration_ms\x18\n" +
@@ -846,7 +972,8 @@ const file_transcoder_v1_transcoder_proto_rawDesc = "" +
 	"\thas_audio\x18< \x01(\bR\bhasAudio\x12\x1f\n" +
 	"\vaudio_bytes\x18F \x01(\x03R\n" +
 	"audioBytes\x12\x14\n" +
-	"\x05peaks\x18P \x01(\fR\x05peaks\"D\n" +
+	"\x05peaks\x18P \x01(\fR\x05peaks\x121\n" +
+	"\x05index\x18Z \x01(\v2\x1b.transcoder.v1.SegmentIndexR\x05index\"D\n" +
 	"\bLocation\x12\x1a\n" +
 	"\blatitude\x18\n" +
 	" \x01(\x01R\blatitude\x12\x1c\n" +
@@ -929,44 +1056,48 @@ func file_transcoder_v1_transcoder_proto_rawDescGZIP() []byte {
 	return file_transcoder_v1_transcoder_proto_rawDescData
 }
 
-var file_transcoder_v1_transcoder_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_transcoder_v1_transcoder_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_transcoder_v1_transcoder_proto_goTypes = []any{
-	(*ClipResult)(nil),             // 0: transcoder.v1.ClipResult
-	(*Location)(nil),               // 1: transcoder.v1.Location
-	(*Job)(nil),                    // 2: transcoder.v1.Job
-	(*CreateJobRequest)(nil),       // 3: transcoder.v1.CreateJobRequest
-	(*CreateJobResponse)(nil),      // 4: transcoder.v1.CreateJobResponse
-	(*PreparePreviewRequest)(nil),  // 5: transcoder.v1.PreparePreviewRequest
-	(*PreparePreviewResponse)(nil), // 6: transcoder.v1.PreparePreviewResponse
-	(*StartJobRequest)(nil),        // 7: transcoder.v1.StartJobRequest
-	(*StartJobResponse)(nil),       // 8: transcoder.v1.StartJobResponse
-	(*GetJobRequest)(nil),          // 9: transcoder.v1.GetJobRequest
-	(*GetJobResponse)(nil),         // 10: transcoder.v1.GetJobResponse
-	(*CancelJobRequest)(nil),       // 11: transcoder.v1.CancelJobRequest
-	(*CancelJobResponse)(nil),      // 12: transcoder.v1.CancelJobResponse
+	(*Segment)(nil),                // 0: transcoder.v1.Segment
+	(*SegmentIndex)(nil),           // 1: transcoder.v1.SegmentIndex
+	(*ClipResult)(nil),             // 2: transcoder.v1.ClipResult
+	(*Location)(nil),               // 3: transcoder.v1.Location
+	(*Job)(nil),                    // 4: transcoder.v1.Job
+	(*CreateJobRequest)(nil),       // 5: transcoder.v1.CreateJobRequest
+	(*CreateJobResponse)(nil),      // 6: transcoder.v1.CreateJobResponse
+	(*PreparePreviewRequest)(nil),  // 7: transcoder.v1.PreparePreviewRequest
+	(*PreparePreviewResponse)(nil), // 8: transcoder.v1.PreparePreviewResponse
+	(*StartJobRequest)(nil),        // 9: transcoder.v1.StartJobRequest
+	(*StartJobResponse)(nil),       // 10: transcoder.v1.StartJobResponse
+	(*GetJobRequest)(nil),          // 11: transcoder.v1.GetJobRequest
+	(*GetJobResponse)(nil),         // 12: transcoder.v1.GetJobResponse
+	(*CancelJobRequest)(nil),       // 13: transcoder.v1.CancelJobRequest
+	(*CancelJobResponse)(nil),      // 14: transcoder.v1.CancelJobResponse
 }
 var file_transcoder_v1_transcoder_proto_depIdxs = []int32{
-	0,  // 0: transcoder.v1.Job.result:type_name -> transcoder.v1.ClipResult
-	1,  // 1: transcoder.v1.Job.location:type_name -> transcoder.v1.Location
-	2,  // 2: transcoder.v1.CreateJobResponse.job:type_name -> transcoder.v1.Job
-	2,  // 3: transcoder.v1.PreparePreviewResponse.job:type_name -> transcoder.v1.Job
-	2,  // 4: transcoder.v1.StartJobResponse.job:type_name -> transcoder.v1.Job
-	2,  // 5: transcoder.v1.GetJobResponse.job:type_name -> transcoder.v1.Job
-	3,  // 6: transcoder.v1.TranscoderService.CreateJob:input_type -> transcoder.v1.CreateJobRequest
-	5,  // 7: transcoder.v1.TranscoderService.PreparePreview:input_type -> transcoder.v1.PreparePreviewRequest
-	7,  // 8: transcoder.v1.TranscoderService.StartJob:input_type -> transcoder.v1.StartJobRequest
-	9,  // 9: transcoder.v1.TranscoderService.GetJob:input_type -> transcoder.v1.GetJobRequest
-	11, // 10: transcoder.v1.TranscoderService.CancelJob:input_type -> transcoder.v1.CancelJobRequest
-	4,  // 11: transcoder.v1.TranscoderService.CreateJob:output_type -> transcoder.v1.CreateJobResponse
-	6,  // 12: transcoder.v1.TranscoderService.PreparePreview:output_type -> transcoder.v1.PreparePreviewResponse
-	8,  // 13: transcoder.v1.TranscoderService.StartJob:output_type -> transcoder.v1.StartJobResponse
-	10, // 14: transcoder.v1.TranscoderService.GetJob:output_type -> transcoder.v1.GetJobResponse
-	12, // 15: transcoder.v1.TranscoderService.CancelJob:output_type -> transcoder.v1.CancelJobResponse
-	11, // [11:16] is the sub-list for method output_type
-	6,  // [6:11] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	0,  // 0: transcoder.v1.SegmentIndex.segments:type_name -> transcoder.v1.Segment
+	1,  // 1: transcoder.v1.ClipResult.index:type_name -> transcoder.v1.SegmentIndex
+	2,  // 2: transcoder.v1.Job.result:type_name -> transcoder.v1.ClipResult
+	3,  // 3: transcoder.v1.Job.location:type_name -> transcoder.v1.Location
+	4,  // 4: transcoder.v1.CreateJobResponse.job:type_name -> transcoder.v1.Job
+	4,  // 5: transcoder.v1.PreparePreviewResponse.job:type_name -> transcoder.v1.Job
+	4,  // 6: transcoder.v1.StartJobResponse.job:type_name -> transcoder.v1.Job
+	4,  // 7: transcoder.v1.GetJobResponse.job:type_name -> transcoder.v1.Job
+	5,  // 8: transcoder.v1.TranscoderService.CreateJob:input_type -> transcoder.v1.CreateJobRequest
+	7,  // 9: transcoder.v1.TranscoderService.PreparePreview:input_type -> transcoder.v1.PreparePreviewRequest
+	9,  // 10: transcoder.v1.TranscoderService.StartJob:input_type -> transcoder.v1.StartJobRequest
+	11, // 11: transcoder.v1.TranscoderService.GetJob:input_type -> transcoder.v1.GetJobRequest
+	13, // 12: transcoder.v1.TranscoderService.CancelJob:input_type -> transcoder.v1.CancelJobRequest
+	6,  // 13: transcoder.v1.TranscoderService.CreateJob:output_type -> transcoder.v1.CreateJobResponse
+	8,  // 14: transcoder.v1.TranscoderService.PreparePreview:output_type -> transcoder.v1.PreparePreviewResponse
+	10, // 15: transcoder.v1.TranscoderService.StartJob:output_type -> transcoder.v1.StartJobResponse
+	12, // 16: transcoder.v1.TranscoderService.GetJob:output_type -> transcoder.v1.GetJobResponse
+	14, // 17: transcoder.v1.TranscoderService.CancelJob:output_type -> transcoder.v1.CancelJobResponse
+	13, // [13:18] is the sub-list for method output_type
+	8,  // [8:13] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_transcoder_v1_transcoder_proto_init() }
@@ -980,7 +1111,7 @@ func file_transcoder_v1_transcoder_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_transcoder_v1_transcoder_proto_rawDesc), len(file_transcoder_v1_transcoder_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

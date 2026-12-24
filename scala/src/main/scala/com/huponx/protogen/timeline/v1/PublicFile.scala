@@ -13,6 +13,7 @@ final case class PublicFile(
     sizeBytes: _root_.scala.Long = 0L,
     hasThumbnail: _root_.scala.Boolean = false,
     peaks: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY,
+    streamable: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[PublicFile] {
     @transient
@@ -59,6 +60,13 @@ final case class PublicFile(
         val __value = peaks
         if (!__value.isEmpty) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeBytesSize(60, __value)
+        }
+      };
+      
+      {
+        val __value = streamable
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(70, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -110,6 +118,12 @@ final case class PublicFile(
           _output__.writeBytes(60, __v)
         }
       };
+      {
+        val __v = streamable
+        if (__v != false) {
+          _output__.writeBool(70, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withId(__v: _root_.scala.Predef.String): PublicFile = copy(id = __v)
@@ -118,6 +132,7 @@ final case class PublicFile(
     def withSizeBytes(__v: _root_.scala.Long): PublicFile = copy(sizeBytes = __v)
     def withHasThumbnail(__v: _root_.scala.Boolean): PublicFile = copy(hasThumbnail = __v)
     def withPeaks(__v: _root_.com.google.protobuf.ByteString): PublicFile = copy(peaks = __v)
+    def withStreamable(__v: _root_.scala.Boolean): PublicFile = copy(streamable = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -146,6 +161,10 @@ final case class PublicFile(
           val __t = peaks
           if (__t != _root_.com.google.protobuf.ByteString.EMPTY) __t else null
         }
+        case 70 => {
+          val __t = streamable
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -157,6 +176,7 @@ final case class PublicFile(
         case 40 => _root_.scalapb.descriptors.PLong(sizeBytes)
         case 50 => _root_.scalapb.descriptors.PBoolean(hasThumbnail)
         case 60 => _root_.scalapb.descriptors.PByteString(peaks)
+        case 70 => _root_.scalapb.descriptors.PBoolean(streamable)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -173,6 +193,7 @@ object PublicFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     var __sizeBytes: _root_.scala.Long = 0L
     var __hasThumbnail: _root_.scala.Boolean = false
     var __peaks: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
+    var __streamable: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -191,6 +212,8 @@ object PublicFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
           __hasThumbnail = _input__.readBool()
         case 482 =>
           __peaks = _input__.readBytes()
+        case 560 =>
+          __streamable = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -205,6 +228,7 @@ object PublicFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         sizeBytes = __sizeBytes,
         hasThumbnail = __hasThumbnail,
         peaks = __peaks,
+        streamable = __streamable,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -217,12 +241,13 @@ object PublicFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
         contentType = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         sizeBytes = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
         hasThumbnail = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Boolean]).getOrElse(false),
-        peaks = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.com.google.protobuf.ByteString]).getOrElse(_root_.com.google.protobuf.ByteString.EMPTY)
+        peaks = __fieldsMap.get(scalaDescriptor.findFieldByNumber(60).get).map(_.as[_root_.com.google.protobuf.ByteString]).getOrElse(_root_.com.google.protobuf.ByteString.EMPTY),
+        streamable = __fieldsMap.get(scalaDescriptor.findFieldByNumber(70).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TimelineProto.javaDescriptor.getMessageTypes().get(65)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TimelineProto.scalaDescriptor.messages(65)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TimelineProto.javaDescriptor.getMessageTypes().get(68)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TimelineProto.scalaDescriptor.messages(68)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
@@ -232,7 +257,8 @@ object PublicFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     contentType = "",
     sizeBytes = 0L,
     hasThumbnail = false,
-    peaks = _root_.com.google.protobuf.ByteString.EMPTY
+    peaks = _root_.com.google.protobuf.ByteString.EMPTY,
+    streamable = false
   )
   implicit class PublicFileLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.timeline.v1.PublicFile]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.timeline.v1.PublicFile](_l) {
     def id: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.id)((c_, f_) => c_.copy(id = f_))
@@ -241,6 +267,7 @@ object PublicFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
     def sizeBytes: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.sizeBytes)((c_, f_) => c_.copy(sizeBytes = f_))
     def hasThumbnail: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.hasThumbnail)((c_, f_) => c_.copy(hasThumbnail = f_))
     def peaks: _root_.scalapb.lenses.Lens[UpperPB, _root_.com.google.protobuf.ByteString] = field(_.peaks)((c_, f_) => c_.copy(peaks = f_))
+    def streamable: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.streamable)((c_, f_) => c_.copy(streamable = f_))
   }
   final val ID_FIELD_NUMBER = 10
   final val NAME_FIELD_NUMBER = 20
@@ -248,20 +275,23 @@ object PublicFile extends scalapb.GeneratedMessageCompanion[com.huponx.protogen.
   final val SIZE_BYTES_FIELD_NUMBER = 40
   final val HAS_THUMBNAIL_FIELD_NUMBER = 50
   final val PEAKS_FIELD_NUMBER = 60
+  final val STREAMABLE_FIELD_NUMBER = 70
   def of(
     id: _root_.scala.Predef.String,
     name: _root_.scala.Predef.String,
     contentType: _root_.scala.Predef.String,
     sizeBytes: _root_.scala.Long,
     hasThumbnail: _root_.scala.Boolean,
-    peaks: _root_.com.google.protobuf.ByteString
+    peaks: _root_.com.google.protobuf.ByteString,
+    streamable: _root_.scala.Boolean
   ): _root_.com.huponx.protogen.timeline.v1.PublicFile = _root_.com.huponx.protogen.timeline.v1.PublicFile(
     id,
     name,
     contentType,
     sizeBytes,
     hasThumbnail,
-    peaks
+    peaks,
+    streamable
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[timeline.v1.PublicFile])
 }

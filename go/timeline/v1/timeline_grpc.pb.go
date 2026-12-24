@@ -19,39 +19,43 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	TimelineService_ListTimelines_FullMethodName       = "/timeline.v1.TimelineService/ListTimelines"
-	TimelineService_GetTimeline_FullMethodName         = "/timeline.v1.TimelineService/GetTimeline"
-	TimelineService_CreateTimeline_FullMethodName      = "/timeline.v1.TimelineService/CreateTimeline"
-	TimelineService_UpdateTimeline_FullMethodName      = "/timeline.v1.TimelineService/UpdateTimeline"
-	TimelineService_DeleteTimeline_FullMethodName      = "/timeline.v1.TimelineService/DeleteTimeline"
-	TimelineService_ListEvents_FullMethodName          = "/timeline.v1.TimelineService/ListEvents"
-	TimelineService_ListTimelineYears_FullMethodName   = "/timeline.v1.TimelineService/ListTimelineYears"
-	TimelineService_GetEvent_FullMethodName            = "/timeline.v1.TimelineService/GetEvent"
-	TimelineService_CreateEvent_FullMethodName         = "/timeline.v1.TimelineService/CreateEvent"
-	TimelineService_UpdateEvent_FullMethodName         = "/timeline.v1.TimelineService/UpdateEvent"
-	TimelineService_DeleteEvent_FullMethodName         = "/timeline.v1.TimelineService/DeleteEvent"
-	TimelineService_ListCategories_FullMethodName      = "/timeline.v1.TimelineService/ListCategories"
-	TimelineService_CreateCategory_FullMethodName      = "/timeline.v1.TimelineService/CreateCategory"
-	TimelineService_DeleteCategory_FullMethodName      = "/timeline.v1.TimelineService/DeleteCategory"
-	TimelineService_UploadFile_FullMethodName          = "/timeline.v1.TimelineService/UploadFile"
-	TimelineService_ListEventFiles_FullMethodName      = "/timeline.v1.TimelineService/ListEventFiles"
-	TimelineService_DownloadFile_FullMethodName        = "/timeline.v1.TimelineService/DownloadFile"
-	TimelineService_DeleteEventFile_FullMethodName     = "/timeline.v1.TimelineService/DeleteEventFile"
-	TimelineService_GetUploadSettings_FullMethodName   = "/timeline.v1.TimelineService/GetUploadSettings"
-	TimelineService_CreateVideoUpload_FullMethodName   = "/timeline.v1.TimelineService/CreateVideoUpload"
-	TimelineService_RequestVideoPreview_FullMethodName = "/timeline.v1.TimelineService/RequestVideoPreview"
-	TimelineService_CompleteVideoUpload_FullMethodName = "/timeline.v1.TimelineService/CompleteVideoUpload"
-	TimelineService_DeleteVideoUpload_FullMethodName   = "/timeline.v1.TimelineService/DeleteVideoUpload"
-	TimelineService_ListSharing_FullMethodName         = "/timeline.v1.TimelineService/ListSharing"
-	TimelineService_AddGrant_FullMethodName            = "/timeline.v1.TimelineService/AddGrant"
-	TimelineService_UpdateGrantRole_FullMethodName     = "/timeline.v1.TimelineService/UpdateGrantRole"
-	TimelineService_RevokeGrant_FullMethodName         = "/timeline.v1.TimelineService/RevokeGrant"
-	TimelineService_SetEventMode_FullMethodName        = "/timeline.v1.TimelineService/SetEventMode"
-	TimelineService_CreatePublicLink_FullMethodName    = "/timeline.v1.TimelineService/CreatePublicLink"
-	TimelineService_RevokePublicLink_FullMethodName    = "/timeline.v1.TimelineService/RevokePublicLink"
-	TimelineService_ListSharedWithMe_FullMethodName    = "/timeline.v1.TimelineService/ListSharedWithMe"
-	TimelineService_GetPublicResource_FullMethodName   = "/timeline.v1.TimelineService/GetPublicResource"
-	TimelineService_DownloadPublicFile_FullMethodName  = "/timeline.v1.TimelineService/DownloadPublicFile"
+	TimelineService_ListTimelines_FullMethodName         = "/timeline.v1.TimelineService/ListTimelines"
+	TimelineService_GetTimeline_FullMethodName           = "/timeline.v1.TimelineService/GetTimeline"
+	TimelineService_CreateTimeline_FullMethodName        = "/timeline.v1.TimelineService/CreateTimeline"
+	TimelineService_UpdateTimeline_FullMethodName        = "/timeline.v1.TimelineService/UpdateTimeline"
+	TimelineService_DeleteTimeline_FullMethodName        = "/timeline.v1.TimelineService/DeleteTimeline"
+	TimelineService_ListEvents_FullMethodName            = "/timeline.v1.TimelineService/ListEvents"
+	TimelineService_ListTimelineYears_FullMethodName     = "/timeline.v1.TimelineService/ListTimelineYears"
+	TimelineService_GetEvent_FullMethodName              = "/timeline.v1.TimelineService/GetEvent"
+	TimelineService_CreateEvent_FullMethodName           = "/timeline.v1.TimelineService/CreateEvent"
+	TimelineService_UpdateEvent_FullMethodName           = "/timeline.v1.TimelineService/UpdateEvent"
+	TimelineService_DeleteEvent_FullMethodName           = "/timeline.v1.TimelineService/DeleteEvent"
+	TimelineService_ListCategories_FullMethodName        = "/timeline.v1.TimelineService/ListCategories"
+	TimelineService_CreateCategory_FullMethodName        = "/timeline.v1.TimelineService/CreateCategory"
+	TimelineService_DeleteCategory_FullMethodName        = "/timeline.v1.TimelineService/DeleteCategory"
+	TimelineService_UploadFile_FullMethodName            = "/timeline.v1.TimelineService/UploadFile"
+	TimelineService_ListEventFiles_FullMethodName        = "/timeline.v1.TimelineService/ListEventFiles"
+	TimelineService_DownloadFile_FullMethodName          = "/timeline.v1.TimelineService/DownloadFile"
+	TimelineService_GetPlaylist_FullMethodName           = "/timeline.v1.TimelineService/GetPlaylist"
+	TimelineService_DownloadSegment_FullMethodName       = "/timeline.v1.TimelineService/DownloadSegment"
+	TimelineService_DeleteEventFile_FullMethodName       = "/timeline.v1.TimelineService/DeleteEventFile"
+	TimelineService_GetUploadSettings_FullMethodName     = "/timeline.v1.TimelineService/GetUploadSettings"
+	TimelineService_CreateVideoUpload_FullMethodName     = "/timeline.v1.TimelineService/CreateVideoUpload"
+	TimelineService_RequestVideoPreview_FullMethodName   = "/timeline.v1.TimelineService/RequestVideoPreview"
+	TimelineService_CompleteVideoUpload_FullMethodName   = "/timeline.v1.TimelineService/CompleteVideoUpload"
+	TimelineService_DeleteVideoUpload_FullMethodName     = "/timeline.v1.TimelineService/DeleteVideoUpload"
+	TimelineService_ListSharing_FullMethodName           = "/timeline.v1.TimelineService/ListSharing"
+	TimelineService_AddGrant_FullMethodName              = "/timeline.v1.TimelineService/AddGrant"
+	TimelineService_UpdateGrantRole_FullMethodName       = "/timeline.v1.TimelineService/UpdateGrantRole"
+	TimelineService_RevokeGrant_FullMethodName           = "/timeline.v1.TimelineService/RevokeGrant"
+	TimelineService_SetEventMode_FullMethodName          = "/timeline.v1.TimelineService/SetEventMode"
+	TimelineService_CreatePublicLink_FullMethodName      = "/timeline.v1.TimelineService/CreatePublicLink"
+	TimelineService_RevokePublicLink_FullMethodName      = "/timeline.v1.TimelineService/RevokePublicLink"
+	TimelineService_ListSharedWithMe_FullMethodName      = "/timeline.v1.TimelineService/ListSharedWithMe"
+	TimelineService_GetPublicResource_FullMethodName     = "/timeline.v1.TimelineService/GetPublicResource"
+	TimelineService_DownloadPublicFile_FullMethodName    = "/timeline.v1.TimelineService/DownloadPublicFile"
+	TimelineService_GetPublicPlaylist_FullMethodName     = "/timeline.v1.TimelineService/GetPublicPlaylist"
+	TimelineService_DownloadPublicSegment_FullMethodName = "/timeline.v1.TimelineService/DownloadPublicSegment"
 )
 
 // TimelineServiceClient is the client API for TimelineService service.
@@ -106,6 +110,13 @@ type TimelineServiceClient interface {
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
 	DownloadFile(ctx context.Context, in *DownloadFileRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error)
+	// GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+	// Permission: timeline:entry:read, and as DownloadFile.
+	GetPlaylist(ctx context.Context, in *GetPlaylistRequest, opts ...grpc.CallOption) (*GetPlaylistResponse, error)
+	// DownloadSegment streams one segment of a streamable file. Permission: timeline:entry:read, and as DownloadFile.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+	DownloadSegment(ctx context.Context, in *DownloadSegmentRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error)
 	// DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
 	DeleteEventFile(ctx context.Context, in *DeleteEventFileRequest, opts ...grpc.CallOption) (*DeleteEventFileResponse, error)
 	// GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
@@ -145,6 +156,12 @@ type TimelineServiceClient interface {
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
 	DownloadPublicFile(ctx context.Context, in *DownloadPublicFileRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error)
+	// GetPublicPlaylist is GetPlaylist through a public link with include_files.
+	GetPublicPlaylist(ctx context.Context, in *GetPublicPlaylistRequest, opts ...grpc.CallOption) (*GetPublicPlaylistResponse, error)
+	// DownloadPublicSegment is DownloadSegment through a public link with include_files.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+	DownloadPublicSegment(ctx context.Context, in *DownloadPublicSegmentRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error)
 }
 
 type timelineServiceClient struct {
@@ -337,6 +354,35 @@ func (c *timelineServiceClient) DownloadFile(ctx context.Context, in *DownloadFi
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type TimelineService_DownloadFileClient = grpc.ServerStreamingClient[FileChunk]
 
+func (c *timelineServiceClient) GetPlaylist(ctx context.Context, in *GetPlaylistRequest, opts ...grpc.CallOption) (*GetPlaylistResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPlaylistResponse)
+	err := c.cc.Invoke(ctx, TimelineService_GetPlaylist_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *timelineServiceClient) DownloadSegment(ctx context.Context, in *DownloadSegmentRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[2], TimelineService_DownloadSegment_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[DownloadSegmentRequest, FileChunk]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type TimelineService_DownloadSegmentClient = grpc.ServerStreamingClient[FileChunk]
+
 func (c *timelineServiceClient) DeleteEventFile(ctx context.Context, in *DeleteEventFileRequest, opts ...grpc.CallOption) (*DeleteEventFileResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeleteEventFileResponse)
@@ -489,7 +535,7 @@ func (c *timelineServiceClient) GetPublicResource(ctx context.Context, in *GetPu
 
 func (c *timelineServiceClient) DownloadPublicFile(ctx context.Context, in *DownloadPublicFileRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[2], TimelineService_DownloadPublicFile_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[3], TimelineService_DownloadPublicFile_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -505,6 +551,35 @@ func (c *timelineServiceClient) DownloadPublicFile(ctx context.Context, in *Down
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type TimelineService_DownloadPublicFileClient = grpc.ServerStreamingClient[FileChunk]
+
+func (c *timelineServiceClient) GetPublicPlaylist(ctx context.Context, in *GetPublicPlaylistRequest, opts ...grpc.CallOption) (*GetPublicPlaylistResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPublicPlaylistResponse)
+	err := c.cc.Invoke(ctx, TimelineService_GetPublicPlaylist_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *timelineServiceClient) DownloadPublicSegment(ctx context.Context, in *DownloadPublicSegmentRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunk], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &TimelineService_ServiceDesc.Streams[4], TimelineService_DownloadPublicSegment_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[DownloadPublicSegmentRequest, FileChunk]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type TimelineService_DownloadPublicSegmentClient = grpc.ServerStreamingClient[FileChunk]
 
 // TimelineServiceServer is the server API for TimelineService service.
 // All implementations must embed UnimplementedTimelineServiceServer
@@ -558,6 +633,13 @@ type TimelineServiceServer interface {
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
 	DownloadFile(*DownloadFileRequest, grpc.ServerStreamingServer[FileChunk]) error
+	// GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+	// Permission: timeline:entry:read, and as DownloadFile.
+	GetPlaylist(context.Context, *GetPlaylistRequest) (*GetPlaylistResponse, error)
+	// DownloadSegment streams one segment of a streamable file. Permission: timeline:entry:read, and as DownloadFile.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+	DownloadSegment(*DownloadSegmentRequest, grpc.ServerStreamingServer[FileChunk]) error
 	// DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
 	DeleteEventFile(context.Context, *DeleteEventFileRequest) (*DeleteEventFileResponse, error)
 	// GetUploadSettings tells the limits of video and audio uploads. Permission: timeline:entry:read.
@@ -597,6 +679,12 @@ type TimelineServiceServer interface {
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
 	DownloadPublicFile(*DownloadPublicFileRequest, grpc.ServerStreamingServer[FileChunk]) error
+	// GetPublicPlaylist is GetPlaylist through a public link with include_files.
+	GetPublicPlaylist(context.Context, *GetPublicPlaylistRequest) (*GetPublicPlaylistResponse, error)
+	// DownloadPublicSegment is DownloadSegment through a public link with include_files.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+	DownloadPublicSegment(*DownloadPublicSegmentRequest, grpc.ServerStreamingServer[FileChunk]) error
 	mustEmbedUnimplementedTimelineServiceServer()
 }
 
@@ -658,6 +746,12 @@ func (UnimplementedTimelineServiceServer) ListEventFiles(context.Context, *ListE
 func (UnimplementedTimelineServiceServer) DownloadFile(*DownloadFileRequest, grpc.ServerStreamingServer[FileChunk]) error {
 	return status.Errorf(codes.Unimplemented, "method DownloadFile not implemented")
 }
+func (UnimplementedTimelineServiceServer) GetPlaylist(context.Context, *GetPlaylistRequest) (*GetPlaylistResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPlaylist not implemented")
+}
+func (UnimplementedTimelineServiceServer) DownloadSegment(*DownloadSegmentRequest, grpc.ServerStreamingServer[FileChunk]) error {
+	return status.Errorf(codes.Unimplemented, "method DownloadSegment not implemented")
+}
 func (UnimplementedTimelineServiceServer) DeleteEventFile(context.Context, *DeleteEventFileRequest) (*DeleteEventFileResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteEventFile not implemented")
 }
@@ -705,6 +799,12 @@ func (UnimplementedTimelineServiceServer) GetPublicResource(context.Context, *Ge
 }
 func (UnimplementedTimelineServiceServer) DownloadPublicFile(*DownloadPublicFileRequest, grpc.ServerStreamingServer[FileChunk]) error {
 	return status.Errorf(codes.Unimplemented, "method DownloadPublicFile not implemented")
+}
+func (UnimplementedTimelineServiceServer) GetPublicPlaylist(context.Context, *GetPublicPlaylistRequest) (*GetPublicPlaylistResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPublicPlaylist not implemented")
+}
+func (UnimplementedTimelineServiceServer) DownloadPublicSegment(*DownloadPublicSegmentRequest, grpc.ServerStreamingServer[FileChunk]) error {
+	return status.Errorf(codes.Unimplemented, "method DownloadPublicSegment not implemented")
 }
 func (UnimplementedTimelineServiceServer) mustEmbedUnimplementedTimelineServiceServer() {}
 func (UnimplementedTimelineServiceServer) testEmbeddedByValue()                         {}
@@ -1015,6 +1115,35 @@ func _TimelineService_DownloadFile_Handler(srv interface{}, stream grpc.ServerSt
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type TimelineService_DownloadFileServer = grpc.ServerStreamingServer[FileChunk]
 
+func _TimelineService_GetPlaylist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPlaylistRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TimelineServiceServer).GetPlaylist(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TimelineService_GetPlaylist_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TimelineServiceServer).GetPlaylist(ctx, req.(*GetPlaylistRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TimelineService_DownloadSegment_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(DownloadSegmentRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(TimelineServiceServer).DownloadSegment(m, &grpc.GenericServerStream[DownloadSegmentRequest, FileChunk]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type TimelineService_DownloadSegmentServer = grpc.ServerStreamingServer[FileChunk]
+
 func _TimelineService_DeleteEventFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteEventFileRequest)
 	if err := dec(in); err != nil {
@@ -1296,6 +1425,35 @@ func _TimelineService_DownloadPublicFile_Handler(srv interface{}, stream grpc.Se
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type TimelineService_DownloadPublicFileServer = grpc.ServerStreamingServer[FileChunk]
 
+func _TimelineService_GetPublicPlaylist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPublicPlaylistRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TimelineServiceServer).GetPublicPlaylist(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TimelineService_GetPublicPlaylist_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TimelineServiceServer).GetPublicPlaylist(ctx, req.(*GetPublicPlaylistRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TimelineService_DownloadPublicSegment_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(DownloadPublicSegmentRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(TimelineServiceServer).DownloadPublicSegment(m, &grpc.GenericServerStream[DownloadPublicSegmentRequest, FileChunk]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type TimelineService_DownloadPublicSegmentServer = grpc.ServerStreamingServer[FileChunk]
+
 // TimelineService_ServiceDesc is the grpc.ServiceDesc for TimelineService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1364,6 +1522,10 @@ var TimelineService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _TimelineService_ListEventFiles_Handler,
 		},
 		{
+			MethodName: "GetPlaylist",
+			Handler:    _TimelineService_GetPlaylist_Handler,
+		},
+		{
 			MethodName: "DeleteEventFile",
 			Handler:    _TimelineService_DeleteEventFile_Handler,
 		},
@@ -1423,6 +1585,10 @@ var TimelineService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "GetPublicResource",
 			Handler:    _TimelineService_GetPublicResource_Handler,
 		},
+		{
+			MethodName: "GetPublicPlaylist",
+			Handler:    _TimelineService_GetPublicPlaylist_Handler,
+		},
 	},
 	Streams: []grpc.StreamDesc{
 		{
@@ -1436,8 +1602,18 @@ var TimelineService_ServiceDesc = grpc.ServiceDesc{
 			ServerStreams: true,
 		},
 		{
+			StreamName:    "DownloadSegment",
+			Handler:       _TimelineService_DownloadSegment_Handler,
+			ServerStreams: true,
+		},
+		{
 			StreamName:    "DownloadPublicFile",
 			Handler:       _TimelineService_DownloadPublicFile_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "DownloadPublicSegment",
+			Handler:       _TimelineService_DownloadPublicSegment_Handler,
 			ServerStreams: true,
 		},
 	},

@@ -177,6 +177,26 @@ object TimelineServiceGrpc {
       .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(16)))
       .build()
   
+  val METHOD_GET_PLAYLIST: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.GetPlaylistRequest, com.huponx.protogen.timeline.v1.GetPlaylistResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("timeline.v1.TimelineService", "GetPlaylist"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.GetPlaylistRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.GetPlaylistResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(17)))
+      .build()
+  
+  val METHOD_DOWNLOAD_SEGMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.DownloadSegmentRequest, com.huponx.protogen.timeline.v1.FileChunk] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("timeline.v1.TimelineService", "DownloadSegment"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.DownloadSegmentRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.FileChunk])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(18)))
+      .build()
+  
   val METHOD_DELETE_EVENT_FILE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.DeleteEventFileRequest, com.huponx.protogen.timeline.v1.DeleteEventFileResponse] =
     _root_.io.grpc.MethodDescriptor.newBuilder()
       .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
@@ -184,7 +204,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.DeleteEventFileRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.DeleteEventFileResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(17)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
       .build()
   
   val METHOD_GET_UPLOAD_SETTINGS: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.GetUploadSettingsRequest, com.huponx.protogen.timeline.v1.GetUploadSettingsResponse] =
@@ -194,7 +214,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.GetUploadSettingsRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.GetUploadSettingsResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(18)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
       .build()
   
   val METHOD_CREATE_VIDEO_UPLOAD: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.CreateVideoUploadRequest, com.huponx.protogen.timeline.v1.CreateVideoUploadResponse] =
@@ -204,7 +224,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.CreateVideoUploadRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.CreateVideoUploadResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(19)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(21)))
       .build()
   
   val METHOD_REQUEST_VIDEO_PREVIEW: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.RequestVideoPreviewRequest, com.huponx.protogen.timeline.v1.RequestVideoPreviewResponse] =
@@ -214,7 +234,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.RequestVideoPreviewRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.RequestVideoPreviewResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(20)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(22)))
       .build()
   
   val METHOD_COMPLETE_VIDEO_UPLOAD: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.CompleteVideoUploadRequest, com.huponx.protogen.timeline.v1.CompleteVideoUploadResponse] =
@@ -224,7 +244,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.CompleteVideoUploadRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.CompleteVideoUploadResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(21)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(23)))
       .build()
   
   val METHOD_DELETE_VIDEO_UPLOAD: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.DeleteVideoUploadRequest, com.huponx.protogen.timeline.v1.DeleteVideoUploadResponse] =
@@ -234,7 +254,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.DeleteVideoUploadRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.DeleteVideoUploadResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(22)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(24)))
       .build()
   
   val METHOD_LIST_SHARING: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.ListSharingRequest, com.huponx.protogen.timeline.v1.ListSharingResponse] =
@@ -244,7 +264,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.ListSharingRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.ListSharingResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(23)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(25)))
       .build()
   
   val METHOD_ADD_GRANT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.AddGrantRequest, com.huponx.protogen.timeline.v1.AddGrantResponse] =
@@ -254,7 +274,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.AddGrantRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.AddGrantResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(24)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(26)))
       .build()
   
   val METHOD_UPDATE_GRANT_ROLE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.UpdateGrantRoleRequest, com.huponx.protogen.timeline.v1.UpdateGrantRoleResponse] =
@@ -264,7 +284,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.UpdateGrantRoleRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.UpdateGrantRoleResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(25)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(27)))
       .build()
   
   val METHOD_REVOKE_GRANT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.RevokeGrantRequest, com.huponx.protogen.timeline.v1.RevokeGrantResponse] =
@@ -274,7 +294,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.RevokeGrantRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.RevokeGrantResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(26)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(28)))
       .build()
   
   val METHOD_SET_EVENT_MODE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.SetEventModeRequest, com.huponx.protogen.timeline.v1.SetEventModeResponse] =
@@ -284,7 +304,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.SetEventModeRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.SetEventModeResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(27)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(29)))
       .build()
   
   val METHOD_CREATE_PUBLIC_LINK: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.CreatePublicLinkRequest, com.huponx.protogen.timeline.v1.CreatePublicLinkResponse] =
@@ -294,7 +314,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.CreatePublicLinkRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.CreatePublicLinkResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(28)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(30)))
       .build()
   
   val METHOD_REVOKE_PUBLIC_LINK: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.RevokePublicLinkRequest, com.huponx.protogen.timeline.v1.RevokePublicLinkResponse] =
@@ -304,7 +324,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.RevokePublicLinkRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.RevokePublicLinkResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(29)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(31)))
       .build()
   
   val METHOD_LIST_SHARED_WITH_ME: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.ListSharedWithMeRequest, com.huponx.protogen.timeline.v1.ListSharedWithMeResponse] =
@@ -314,7 +334,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.ListSharedWithMeRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.ListSharedWithMeResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(30)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(32)))
       .build()
   
   val METHOD_GET_PUBLIC_RESOURCE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.GetPublicResourceRequest, com.huponx.protogen.timeline.v1.GetPublicResourceResponse] =
@@ -324,7 +344,7 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.GetPublicResourceRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.GetPublicResourceResponse])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(31)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(33)))
       .build()
   
   val METHOD_DOWNLOAD_PUBLIC_FILE: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.DownloadPublicFileRequest, com.huponx.protogen.timeline.v1.FileChunk] =
@@ -334,7 +354,27 @@ object TimelineServiceGrpc {
       .setSampledToLocalTracing(true)
       .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.DownloadPublicFileRequest])
       .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.FileChunk])
-      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(32)))
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(34)))
+      .build()
+  
+  val METHOD_GET_PUBLIC_PLAYLIST: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.GetPublicPlaylistRequest, com.huponx.protogen.timeline.v1.GetPublicPlaylistResponse] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.UNARY)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("timeline.v1.TimelineService", "GetPublicPlaylist"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.GetPublicPlaylistRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.GetPublicPlaylistResponse])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(35)))
+      .build()
+  
+  val METHOD_DOWNLOAD_PUBLIC_SEGMENT: _root_.io.grpc.MethodDescriptor[com.huponx.protogen.timeline.v1.DownloadPublicSegmentRequest, com.huponx.protogen.timeline.v1.FileChunk] =
+    _root_.io.grpc.MethodDescriptor.newBuilder()
+      .setType(_root_.io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+      .setFullMethodName(_root_.io.grpc.MethodDescriptor.generateFullMethodName("timeline.v1.TimelineService", "DownloadPublicSegment"))
+      .setSampledToLocalTracing(true)
+      .setRequestMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.DownloadPublicSegmentRequest])
+      .setResponseMarshaller(_root_.scalapb.grpc.Marshaller.forMessage[com.huponx.protogen.timeline.v1.FileChunk])
+      .setSchemaDescriptor(_root_.scalapb.grpc.ConcreteProtoMethodDescriptorSupplier.fromMethodDescriptor(com.huponx.protogen.timeline.v1.TimelineProto.javaDescriptor.getServices().get(0).getMethods().get(36)))
       .build()
   
   val SERVICE: _root_.io.grpc.ServiceDescriptor =
@@ -357,6 +397,8 @@ object TimelineServiceGrpc {
       .addMethod(METHOD_UPLOAD_FILE)
       .addMethod(METHOD_LIST_EVENT_FILES)
       .addMethod(METHOD_DOWNLOAD_FILE)
+      .addMethod(METHOD_GET_PLAYLIST)
+      .addMethod(METHOD_DOWNLOAD_SEGMENT)
       .addMethod(METHOD_DELETE_EVENT_FILE)
       .addMethod(METHOD_GET_UPLOAD_SETTINGS)
       .addMethod(METHOD_CREATE_VIDEO_UPLOAD)
@@ -373,6 +415,8 @@ object TimelineServiceGrpc {
       .addMethod(METHOD_LIST_SHARED_WITH_ME)
       .addMethod(METHOD_GET_PUBLIC_RESOURCE)
       .addMethod(METHOD_DOWNLOAD_PUBLIC_FILE)
+      .addMethod(METHOD_GET_PUBLIC_PLAYLIST)
+      .addMethod(METHOD_DOWNLOAD_PUBLIC_SEGMENT)
       .build()
   
   /** TimelineService keeps the milestones of a life: a person owns timelines, a timeline holds events with notes,
@@ -442,6 +486,15 @@ object TimelineServiceGrpc {
       * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
       */
     def downloadFile(request: com.huponx.protogen.timeline.v1.DownloadFileRequest, responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]): _root_.scala.Unit
+    /** GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+      * Permission: timeline:entry:read, and as DownloadFile.
+      */
+    def getPlaylist(request: com.huponx.protogen.timeline.v1.GetPlaylistRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.GetPlaylistResponse]
+    /** DownloadSegment streams one segment of a streamable file. Permission: timeline:entry:read, and as DownloadFile.
+      * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+      * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+      */
+    def downloadSegment(request: com.huponx.protogen.timeline.v1.DownloadSegmentRequest, responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]): _root_.scala.Unit
     /** DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
       */
     def deleteEventFile(request: com.huponx.protogen.timeline.v1.DeleteEventFileRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.DeleteEventFileResponse]
@@ -497,6 +550,14 @@ object TimelineServiceGrpc {
       * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
       */
     def downloadPublicFile(request: com.huponx.protogen.timeline.v1.DownloadPublicFileRequest, responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]): _root_.scala.Unit
+    /** GetPublicPlaylist is GetPlaylist through a public link with include_files.
+      */
+    def getPublicPlaylist(request: com.huponx.protogen.timeline.v1.GetPublicPlaylistRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.GetPublicPlaylistResponse]
+    /** DownloadPublicSegment is DownloadSegment through a public link with include_files.
+      * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+      * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+      */
+    def downloadPublicSegment(request: com.huponx.protogen.timeline.v1.DownloadPublicSegmentRequest, responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]): _root_.scala.Unit
   }
   
   object TimelineService extends _root_.scalapb.grpc.ServiceCompanion[TimelineService] {
@@ -606,6 +667,17 @@ object TimelineServiceGrpc {
           serviceImpl.downloadFile(request, observer)
         }))
       .addMethod(
+        METHOD_GET_PLAYLIST,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.timeline.v1.GetPlaylistRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.GetPlaylistResponse]) => {
+          serviceImpl.getPlaylist(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_DOWNLOAD_SEGMENT,
+        _root_.io.grpc.stub.ServerCalls.asyncServerStreamingCall((request: com.huponx.protogen.timeline.v1.DownloadSegmentRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]) => {
+          serviceImpl.downloadSegment(request, observer)
+        }))
+      .addMethod(
         METHOD_DELETE_EVENT_FILE,
         _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.timeline.v1.DeleteEventFileRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.DeleteEventFileResponse]) => {
           serviceImpl.deleteEventFile(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
@@ -700,6 +772,17 @@ object TimelineServiceGrpc {
         _root_.io.grpc.stub.ServerCalls.asyncServerStreamingCall((request: com.huponx.protogen.timeline.v1.DownloadPublicFileRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]) => {
           serviceImpl.downloadPublicFile(request, observer)
         }))
+      .addMethod(
+        METHOD_GET_PUBLIC_PLAYLIST,
+        _root_.io.grpc.stub.ServerCalls.asyncUnaryCall((request: com.huponx.protogen.timeline.v1.GetPublicPlaylistRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.GetPublicPlaylistResponse]) => {
+          serviceImpl.getPublicPlaylist(request).onComplete(scalapb.grpc.Grpc.completeObserver(observer))(
+            executionContext)
+        }))
+      .addMethod(
+        METHOD_DOWNLOAD_PUBLIC_SEGMENT,
+        _root_.io.grpc.stub.ServerCalls.asyncServerStreamingCall((request: com.huponx.protogen.timeline.v1.DownloadPublicSegmentRequest, observer: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]) => {
+          serviceImpl.downloadPublicSegment(request, observer)
+        }))
       .build()
   }
   
@@ -766,6 +849,15 @@ object TimelineServiceGrpc {
       * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
       */
     def downloadFile(request: com.huponx.protogen.timeline.v1.DownloadFileRequest): scala.collection.Iterator[com.huponx.protogen.timeline.v1.FileChunk]
+    /** GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+      * Permission: timeline:entry:read, and as DownloadFile.
+      */
+    def getPlaylist(request: com.huponx.protogen.timeline.v1.GetPlaylistRequest): com.huponx.protogen.timeline.v1.GetPlaylistResponse
+    /** DownloadSegment streams one segment of a streamable file. Permission: timeline:entry:read, and as DownloadFile.
+      * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+      * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+      */
+    def downloadSegment(request: com.huponx.protogen.timeline.v1.DownloadSegmentRequest): scala.collection.Iterator[com.huponx.protogen.timeline.v1.FileChunk]
     /** DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
       */
     def deleteEventFile(request: com.huponx.protogen.timeline.v1.DeleteEventFileRequest): com.huponx.protogen.timeline.v1.DeleteEventFileResponse
@@ -821,6 +913,14 @@ object TimelineServiceGrpc {
       * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
       */
     def downloadPublicFile(request: com.huponx.protogen.timeline.v1.DownloadPublicFileRequest): scala.collection.Iterator[com.huponx.protogen.timeline.v1.FileChunk]
+    /** GetPublicPlaylist is GetPlaylist through a public link with include_files.
+      */
+    def getPublicPlaylist(request: com.huponx.protogen.timeline.v1.GetPublicPlaylistRequest): com.huponx.protogen.timeline.v1.GetPublicPlaylistResponse
+    /** DownloadPublicSegment is DownloadSegment through a public link with include_files.
+      * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+      * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+      */
+    def downloadPublicSegment(request: com.huponx.protogen.timeline.v1.DownloadPublicSegmentRequest): scala.collection.Iterator[com.huponx.protogen.timeline.v1.FileChunk]
   }
   
   class TimelineServiceBlockingStub(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions = _root_.io.grpc.CallOptions.DEFAULT) extends _root_.io.grpc.stub.AbstractStub[TimelineServiceBlockingStub](channel, options) with TimelineServiceBlockingClient {
@@ -925,6 +1025,21 @@ object TimelineServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.blockingServerStreamingCall(channel, METHOD_DOWNLOAD_FILE, options, request)
     }
     
+    /** GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+      * Permission: timeline:entry:read, and as DownloadFile.
+      */
+    override def getPlaylist(request: com.huponx.protogen.timeline.v1.GetPlaylistRequest): com.huponx.protogen.timeline.v1.GetPlaylistResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_PLAYLIST, options, request)
+    }
+    
+    /** DownloadSegment streams one segment of a streamable file. Permission: timeline:entry:read, and as DownloadFile.
+      * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+      * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+      */
+    override def downloadSegment(request: com.huponx.protogen.timeline.v1.DownloadSegmentRequest): scala.collection.Iterator[com.huponx.protogen.timeline.v1.FileChunk] = {
+      _root_.scalapb.grpc.ClientCalls.blockingServerStreamingCall(channel, METHOD_DOWNLOAD_SEGMENT, options, request)
+    }
+    
     /** DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
       */
     override def deleteEventFile(request: com.huponx.protogen.timeline.v1.DeleteEventFileRequest): com.huponx.protogen.timeline.v1.DeleteEventFileResponse = {
@@ -1026,6 +1141,20 @@ object TimelineServiceGrpc {
       */
     override def downloadPublicFile(request: com.huponx.protogen.timeline.v1.DownloadPublicFileRequest): scala.collection.Iterator[com.huponx.protogen.timeline.v1.FileChunk] = {
       _root_.scalapb.grpc.ClientCalls.blockingServerStreamingCall(channel, METHOD_DOWNLOAD_PUBLIC_FILE, options, request)
+    }
+    
+    /** GetPublicPlaylist is GetPlaylist through a public link with include_files.
+      */
+    override def getPublicPlaylist(request: com.huponx.protogen.timeline.v1.GetPublicPlaylistRequest): com.huponx.protogen.timeline.v1.GetPublicPlaylistResponse = {
+      _root_.scalapb.grpc.ClientCalls.blockingUnaryCall(channel, METHOD_GET_PUBLIC_PLAYLIST, options, request)
+    }
+    
+    /** DownloadPublicSegment is DownloadSegment through a public link with include_files.
+      * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+      * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+      */
+    override def downloadPublicSegment(request: com.huponx.protogen.timeline.v1.DownloadPublicSegmentRequest): scala.collection.Iterator[com.huponx.protogen.timeline.v1.FileChunk] = {
+      _root_.scalapb.grpc.ClientCalls.blockingServerStreamingCall(channel, METHOD_DOWNLOAD_PUBLIC_SEGMENT, options, request)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): TimelineServiceBlockingStub = new TimelineServiceBlockingStub(channel, options)
@@ -1140,6 +1269,21 @@ object TimelineServiceGrpc {
       _root_.scalapb.grpc.ClientCalls.asyncServerStreamingCall(channel, METHOD_DOWNLOAD_FILE, options, request, responseObserver)
     }
     
+    /** GetPlaylist tells the segments of a streamable file, for a player that fetches them one at a time.
+      * Permission: timeline:entry:read, and as DownloadFile.
+      */
+    override def getPlaylist(request: com.huponx.protogen.timeline.v1.GetPlaylistRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.GetPlaylistResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_PLAYLIST, options, request)
+    }
+    
+    /** DownloadSegment streams one segment of a streamable file. Permission: timeline:entry:read, and as DownloadFile.
+      * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+      * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+      */
+    override def downloadSegment(request: com.huponx.protogen.timeline.v1.DownloadSegmentRequest, responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]): _root_.scala.Unit = {
+      _root_.scalapb.grpc.ClientCalls.asyncServerStreamingCall(channel, METHOD_DOWNLOAD_SEGMENT, options, request, responseObserver)
+    }
+    
     /** DeleteEventFile removes a file of an event. Permission: timeline:entry:write.
       */
     override def deleteEventFile(request: com.huponx.protogen.timeline.v1.DeleteEventFileRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.DeleteEventFileResponse] = {
@@ -1241,6 +1385,20 @@ object TimelineServiceGrpc {
       */
     override def downloadPublicFile(request: com.huponx.protogen.timeline.v1.DownloadPublicFileRequest, responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]): _root_.scala.Unit = {
       _root_.scalapb.grpc.ClientCalls.asyncServerStreamingCall(channel, METHOD_DOWNLOAD_PUBLIC_FILE, options, request, responseObserver)
+    }
+    
+    /** GetPublicPlaylist is GetPlaylist through a public link with include_files.
+      */
+    override def getPublicPlaylist(request: com.huponx.protogen.timeline.v1.GetPublicPlaylistRequest): scala.concurrent.Future[com.huponx.protogen.timeline.v1.GetPublicPlaylistResponse] = {
+      _root_.scalapb.grpc.ClientCalls.asyncUnaryCall(channel, METHOD_GET_PUBLIC_PLAYLIST, options, request)
+    }
+    
+    /** DownloadPublicSegment is DownloadSegment through a public link with include_files.
+      * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+      * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+      */
+    override def downloadPublicSegment(request: com.huponx.protogen.timeline.v1.DownloadPublicSegmentRequest, responseObserver: _root_.io.grpc.stub.StreamObserver[com.huponx.protogen.timeline.v1.FileChunk]): _root_.scala.Unit = {
+      _root_.scalapb.grpc.ClientCalls.asyncServerStreamingCall(channel, METHOD_DOWNLOAD_PUBLIC_SEGMENT, options, request, responseObserver)
     }
     
     override def build(channel: _root_.io.grpc.Channel, options: _root_.io.grpc.CallOptions): TimelineServiceStub = new TimelineServiceStub(channel, options)
