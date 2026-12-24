@@ -519,6 +519,37 @@ public final class TimelineServiceGrpc {
     return getListEventFilesMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.SetVideoPosterRequest,
+      timeline.v1.TimelineOuterClass.SetVideoPosterResponse> getSetVideoPosterMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SetVideoPoster",
+      requestType = timeline.v1.TimelineOuterClass.SetVideoPosterRequest.class,
+      responseType = timeline.v1.TimelineOuterClass.SetVideoPosterResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.CLIENT_STREAMING)
+  public static io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.SetVideoPosterRequest,
+      timeline.v1.TimelineOuterClass.SetVideoPosterResponse> getSetVideoPosterMethod() {
+    io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.SetVideoPosterRequest, timeline.v1.TimelineOuterClass.SetVideoPosterResponse> getSetVideoPosterMethod;
+    if ((getSetVideoPosterMethod = TimelineServiceGrpc.getSetVideoPosterMethod) == null) {
+      synchronized (TimelineServiceGrpc.class) {
+        if ((getSetVideoPosterMethod = TimelineServiceGrpc.getSetVideoPosterMethod) == null) {
+          TimelineServiceGrpc.getSetVideoPosterMethod = getSetVideoPosterMethod =
+              io.grpc.MethodDescriptor.<timeline.v1.TimelineOuterClass.SetVideoPosterRequest, timeline.v1.TimelineOuterClass.SetVideoPosterResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.CLIENT_STREAMING)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SetVideoPoster"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.SetVideoPosterRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  timeline.v1.TimelineOuterClass.SetVideoPosterResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new TimelineServiceMethodDescriptorSupplier("SetVideoPoster"))
+              .build();
+        }
+      }
+    }
+    return getSetVideoPosterMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<timeline.v1.TimelineOuterClass.DownloadFileRequest,
       timeline.v1.TimelineOuterClass.FileChunk> getDownloadFileMethod;
 
@@ -1392,6 +1423,17 @@ public final class TimelineServiceGrpc {
 
     /**
      * <pre>
+     * SetVideoPoster replaces the picture a video is shown with: the first message has the ids, every message the next part
+     * of a JPEG, PNG or WebP. Permission: timeline:entry:write.
+     * </pre>
+     */
+    default io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.SetVideoPosterRequest> setVideoPoster(
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.SetVideoPosterResponse> responseObserver) {
+      return io.grpc.stub.ServerCalls.asyncUnimplementedStreamingCall(getSetVideoPosterMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * DownloadFile streams a file (or its thumbnail) of an event the caller may view. Permission: timeline:entry:read.
      * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
      * buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
@@ -1836,6 +1878,18 @@ public final class TimelineServiceGrpc {
         io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.ListEventFilesResponse> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getListEventFilesMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * SetVideoPoster replaces the picture a video is shown with: the first message has the ids, every message the next part
+     * of a JPEG, PNG or WebP. Permission: timeline:entry:write.
+     * </pre>
+     */
+    public io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.SetVideoPosterRequest> setVideoPoster(
+        io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.SetVideoPosterResponse> responseObserver) {
+      return io.grpc.stub.ClientCalls.asyncClientStreamingCall(
+          getChannel().newCall(getSetVideoPosterMethod(), getCallOptions()), responseObserver);
     }
 
     /**
@@ -2913,6 +2967,7 @@ public final class TimelineServiceGrpc {
   private static final int METHODID_GET_PUBLIC_PLAYLIST = 34;
   private static final int METHODID_DOWNLOAD_PUBLIC_SEGMENT = 35;
   private static final int METHODID_UPLOAD_FILE = 36;
+  private static final int METHODID_SET_VIDEO_POSTER = 37;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -3088,6 +3143,9 @@ public final class TimelineServiceGrpc {
         case METHODID_UPLOAD_FILE:
           return (io.grpc.stub.StreamObserver<Req>) serviceImpl.uploadFile(
               (io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.UploadFileResponse>) responseObserver);
+        case METHODID_SET_VIDEO_POSTER:
+          return (io.grpc.stub.StreamObserver<Req>) serviceImpl.setVideoPoster(
+              (io.grpc.stub.StreamObserver<timeline.v1.TimelineOuterClass.SetVideoPosterResponse>) responseObserver);
         default:
           throw new AssertionError();
       }
@@ -3208,6 +3266,13 @@ public final class TimelineServiceGrpc {
               timeline.v1.TimelineOuterClass.ListEventFilesRequest,
               timeline.v1.TimelineOuterClass.ListEventFilesResponse>(
                 service, METHODID_LIST_EVENT_FILES)))
+        .addMethod(
+          getSetVideoPosterMethod(),
+          io.grpc.stub.ServerCalls.asyncClientStreamingCall(
+            new MethodHandlers<
+              timeline.v1.TimelineOuterClass.SetVideoPosterRequest,
+              timeline.v1.TimelineOuterClass.SetVideoPosterResponse>(
+                service, METHODID_SET_VIDEO_POSTER)))
         .addMethod(
           getDownloadFileMethod(),
           io.grpc.stub.ServerCalls.asyncServerStreamingCall(
@@ -3419,6 +3484,7 @@ public final class TimelineServiceGrpc {
               .addMethod(getDeleteCategoryMethod())
               .addMethod(getUploadFileMethod())
               .addMethod(getListEventFilesMethod())
+              .addMethod(getSetVideoPosterMethod())
               .addMethod(getDownloadFileMethod())
               .addMethod(getGetPlaylistMethod())
               .addMethod(getDownloadSegmentMethod())

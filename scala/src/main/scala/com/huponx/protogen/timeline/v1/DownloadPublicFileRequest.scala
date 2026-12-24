@@ -5,12 +5,16 @@
 
 package com.huponx.protogen.timeline.v1
 
+/** @param version
+  *   Not read, as in DownloadFileRequest.
+  */
 @SerialVersionUID(0L)
 final case class DownloadPublicFileRequest(
     token: _root_.scala.Predef.String = "",
     eventId: _root_.scala.Predef.String = "",
     fileId: _root_.scala.Predef.String = "",
     variant: _root_.scala.Predef.String = "",
+    version: _root_.scala.Predef.String = "",
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[DownloadPublicFileRequest] {
     @transient
@@ -43,6 +47,13 @@ final case class DownloadPublicFileRequest(
         val __value = variant
         if (!__value.isEmpty) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(40, __value)
+        }
+      };
+      
+      {
+        val __value = version
+        if (!__value.isEmpty) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(50, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -82,12 +93,19 @@ final case class DownloadPublicFileRequest(
           _output__.writeString(40, __v)
         }
       };
+      {
+        val __v = version
+        if (!__v.isEmpty) {
+          _output__.writeString(50, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withToken(__v: _root_.scala.Predef.String): DownloadPublicFileRequest = copy(token = __v)
     def withEventId(__v: _root_.scala.Predef.String): DownloadPublicFileRequest = copy(eventId = __v)
     def withFileId(__v: _root_.scala.Predef.String): DownloadPublicFileRequest = copy(fileId = __v)
     def withVariant(__v: _root_.scala.Predef.String): DownloadPublicFileRequest = copy(variant = __v)
+    def withVersion(__v: _root_.scala.Predef.String): DownloadPublicFileRequest = copy(version = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -108,6 +126,10 @@ final case class DownloadPublicFileRequest(
           val __t = variant
           if (__t != "") __t else null
         }
+        case 50 => {
+          val __t = version
+          if (__t != "") __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -117,6 +139,7 @@ final case class DownloadPublicFileRequest(
         case 20 => _root_.scalapb.descriptors.PString(eventId)
         case 30 => _root_.scalapb.descriptors.PString(fileId)
         case 40 => _root_.scalapb.descriptors.PString(variant)
+        case 50 => _root_.scalapb.descriptors.PString(version)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -131,6 +154,7 @@ object DownloadPublicFileRequest extends scalapb.GeneratedMessageCompanion[com.h
     var __eventId: _root_.scala.Predef.String = ""
     var __fileId: _root_.scala.Predef.String = ""
     var __variant: _root_.scala.Predef.String = ""
+    var __version: _root_.scala.Predef.String = ""
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -145,6 +169,8 @@ object DownloadPublicFileRequest extends scalapb.GeneratedMessageCompanion[com.h
           __fileId = _input__.readStringRequireUtf8()
         case 322 =>
           __variant = _input__.readStringRequireUtf8()
+        case 402 =>
+          __version = _input__.readStringRequireUtf8()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -157,6 +183,7 @@ object DownloadPublicFileRequest extends scalapb.GeneratedMessageCompanion[com.h
         eventId = __eventId,
         fileId = __fileId,
         variant = __variant,
+        version = __version,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -167,12 +194,13 @@ object DownloadPublicFileRequest extends scalapb.GeneratedMessageCompanion[com.h
         token = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         eventId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(20).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
         fileId = __fieldsMap.get(scalaDescriptor.findFieldByNumber(30).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
-        variant = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
+        variant = __fieldsMap.get(scalaDescriptor.findFieldByNumber(40).get).map(_.as[_root_.scala.Predef.String]).getOrElse(""),
+        version = __fieldsMap.get(scalaDescriptor.findFieldByNumber(50).get).map(_.as[_root_.scala.Predef.String]).getOrElse("")
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
-  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TimelineProto.javaDescriptor.getMessageTypes().get(71)
-  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TimelineProto.scalaDescriptor.messages(71)
+  def javaDescriptor: _root_.com.google.protobuf.Descriptors.Descriptor = TimelineProto.javaDescriptor.getMessageTypes().get(73)
+  def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = TimelineProto.scalaDescriptor.messages(73)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
@@ -180,28 +208,33 @@ object DownloadPublicFileRequest extends scalapb.GeneratedMessageCompanion[com.h
     token = "",
     eventId = "",
     fileId = "",
-    variant = ""
+    variant = "",
+    version = ""
   )
   implicit class DownloadPublicFileRequestLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, com.huponx.protogen.timeline.v1.DownloadPublicFileRequest]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, com.huponx.protogen.timeline.v1.DownloadPublicFileRequest](_l) {
     def token: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.token)((c_, f_) => c_.copy(token = f_))
     def eventId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.eventId)((c_, f_) => c_.copy(eventId = f_))
     def fileId: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.fileId)((c_, f_) => c_.copy(fileId = f_))
     def variant: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.variant)((c_, f_) => c_.copy(variant = f_))
+    def version: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.version)((c_, f_) => c_.copy(version = f_))
   }
   final val TOKEN_FIELD_NUMBER = 10
   final val EVENT_ID_FIELD_NUMBER = 20
   final val FILE_ID_FIELD_NUMBER = 30
   final val VARIANT_FIELD_NUMBER = 40
+  final val VERSION_FIELD_NUMBER = 50
   def of(
     token: _root_.scala.Predef.String,
     eventId: _root_.scala.Predef.String,
     fileId: _root_.scala.Predef.String,
-    variant: _root_.scala.Predef.String
+    variant: _root_.scala.Predef.String,
+    version: _root_.scala.Predef.String
   ): _root_.com.huponx.protogen.timeline.v1.DownloadPublicFileRequest = _root_.com.huponx.protogen.timeline.v1.DownloadPublicFileRequest(
     token,
     eventId,
     fileId,
-    variant
+    variant,
+    version
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[timeline.v1.DownloadPublicFileRequest])
 }
