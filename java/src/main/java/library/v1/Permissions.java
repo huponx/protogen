@@ -35,9 +35,9 @@ public final class Permissions {
   static {
     java.lang.String[] descriptorData = {
       "\n\034library/v1/permissions.proto\022\nlibrary." +
-      "v1\032\026authz/v1/options.protoB\352\005Z/github.co" +
+      "v1\032\026authz/v1/options.protoB\223\007Z/github.co" +
       "m/huponx/protogen/library/v1;libraryv1\312\363" +
-      "\030\264\005R\243\001R\021library:book:read\242\001\214\001Read the eb" +
+      "\030\335\006R\243\001R\021library:book:read\242\001\214\001Read the eb" +
       "ooks of the own library and the shelves " +
       "of the families the user belongs to, wit" +
       "h the reading state, the notes and the s" +
@@ -52,9 +52,13 @@ public final class Permissions {
       " settings of the library and the storage" +
       " quota of a userRBR\022library:quota:read\242\001" +
       "+See the storage a user takes in the lib" +
-      "raryRYR\023library:quota:write\242\001ASet the st" +
-      "orage quota of a user and recompute what" +
-      " the user takesb\006proto3"
+      "raryR\246\001R\026library:knowledge:read\242\001\212\001Read " +
+      "a book of a user for the knowledge servi" +
+      "ce (service role knowledge_client): its " +
+      "facts and a signed URL of the file, to i" +
+      "ndex its textRYR\023library:quota:write\242\001AS" +
+      "et the storage quota of a user and recom" +
+      "pute what the user takesb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

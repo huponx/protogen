@@ -307,6 +307,37 @@ public final class LibraryServiceGrpc {
     return getCreateFileUrlMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<library.v1.Library.GetBookForKnowledgeRequest,
+      library.v1.Library.GetBookForKnowledgeResponse> getGetBookForKnowledgeMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetBookForKnowledge",
+      requestType = library.v1.Library.GetBookForKnowledgeRequest.class,
+      responseType = library.v1.Library.GetBookForKnowledgeResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<library.v1.Library.GetBookForKnowledgeRequest,
+      library.v1.Library.GetBookForKnowledgeResponse> getGetBookForKnowledgeMethod() {
+    io.grpc.MethodDescriptor<library.v1.Library.GetBookForKnowledgeRequest, library.v1.Library.GetBookForKnowledgeResponse> getGetBookForKnowledgeMethod;
+    if ((getGetBookForKnowledgeMethod = LibraryServiceGrpc.getGetBookForKnowledgeMethod) == null) {
+      synchronized (LibraryServiceGrpc.class) {
+        if ((getGetBookForKnowledgeMethod = LibraryServiceGrpc.getGetBookForKnowledgeMethod) == null) {
+          LibraryServiceGrpc.getGetBookForKnowledgeMethod = getGetBookForKnowledgeMethod =
+              io.grpc.MethodDescriptor.<library.v1.Library.GetBookForKnowledgeRequest, library.v1.Library.GetBookForKnowledgeResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetBookForKnowledge"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  library.v1.Library.GetBookForKnowledgeRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  library.v1.Library.GetBookForKnowledgeResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new LibraryServiceMethodDescriptorSupplier("GetBookForKnowledge"))
+              .build();
+        }
+      }
+    }
+    return getGetBookForKnowledgeMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<library.v1.Library.ShareToWorkspaceRequest,
       library.v1.Library.ShareToWorkspaceResponse> getShareToWorkspaceMethod;
 
@@ -1340,6 +1371,18 @@ public final class LibraryServiceGrpc {
 
     /**
      * <pre>
+     * GetBookForKnowledge is for the knowledge service (the service token, role knowledge_client; no user is signed in): the facts
+     * of an active book of the user, owned by them, and a signed URL of its file (valid 10 minutes) so the service reads the text
+     * to index it. A book that is not the user's, or that is gone, is NOT_FOUND. Permission: library:knowledge:read.
+     * </pre>
+     */
+    default void getBookForKnowledge(library.v1.Library.GetBookForKnowledgeRequest request,
+        io.grpc.stub.StreamObserver<library.v1.Library.GetBookForKnowledgeResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetBookForKnowledgeMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * ShareToWorkspace puts a book of the caller on the shelf of a family they belong to. Permission: library:book:write.
      * </pre>
      */
@@ -1799,6 +1842,19 @@ public final class LibraryServiceGrpc {
 
     /**
      * <pre>
+     * GetBookForKnowledge is for the knowledge service (the service token, role knowledge_client; no user is signed in): the facts
+     * of an active book of the user, owned by them, and a signed URL of its file (valid 10 minutes) so the service reads the text
+     * to index it. A book that is not the user's, or that is gone, is NOT_FOUND. Permission: library:knowledge:read.
+     * </pre>
+     */
+    public void getBookForKnowledge(library.v1.Library.GetBookForKnowledgeRequest request,
+        io.grpc.stub.StreamObserver<library.v1.Library.GetBookForKnowledgeResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetBookForKnowledgeMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * ShareToWorkspace puts a book of the caller on the shelf of a family they belong to. Permission: library:book:write.
      * </pre>
      */
@@ -2227,6 +2283,18 @@ public final class LibraryServiceGrpc {
 
     /**
      * <pre>
+     * GetBookForKnowledge is for the knowledge service (the service token, role knowledge_client; no user is signed in): the facts
+     * of an active book of the user, owned by them, and a signed URL of its file (valid 10 minutes) so the service reads the text
+     * to index it. A book that is not the user's, or that is gone, is NOT_FOUND. Permission: library:knowledge:read.
+     * </pre>
+     */
+    public library.v1.Library.GetBookForKnowledgeResponse getBookForKnowledge(library.v1.Library.GetBookForKnowledgeRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetBookForKnowledgeMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * ShareToWorkspace puts a book of the caller on the shelf of a family they belong to. Permission: library:book:write.
      * </pre>
      */
@@ -2634,6 +2702,19 @@ public final class LibraryServiceGrpc {
 
     /**
      * <pre>
+     * GetBookForKnowledge is for the knowledge service (the service token, role knowledge_client; no user is signed in): the facts
+     * of an active book of the user, owned by them, and a signed URL of its file (valid 10 minutes) so the service reads the text
+     * to index it. A book that is not the user's, or that is gone, is NOT_FOUND. Permission: library:knowledge:read.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<library.v1.Library.GetBookForKnowledgeResponse> getBookForKnowledge(
+        library.v1.Library.GetBookForKnowledgeRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetBookForKnowledgeMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * ShareToWorkspace puts a book of the caller on the shelf of a family they belong to. Permission: library:book:write.
      * </pre>
      */
@@ -2962,36 +3043,37 @@ public final class LibraryServiceGrpc {
   private static final int METHODID_SET_BOOK_FAVORITE = 4;
   private static final int METHODID_DELETE_BOOK = 5;
   private static final int METHODID_CREATE_FILE_URL = 6;
-  private static final int METHODID_SHARE_TO_WORKSPACE = 7;
-  private static final int METHODID_UNSHARE_FROM_WORKSPACE = 8;
-  private static final int METHODID_SAVE_TO_MY_LIBRARY = 9;
-  private static final int METHODID_GET_POSITION = 10;
-  private static final int METHODID_PUT_POSITION = 11;
-  private static final int METHODID_LIST_POSITIONS = 12;
-  private static final int METHODID_LIST_ANNOTATIONS = 13;
-  private static final int METHODID_UPSERT_ANNOTATIONS = 14;
-  private static final int METHODID_RECORD_SESSIONS = 15;
-  private static final int METHODID_GET_STATS = 16;
-  private static final int METHODID_LIST_BOOK_STATS = 17;
-  private static final int METHODID_RESET_BOOK_STATS = 18;
-  private static final int METHODID_GET_MY_STORAGE = 19;
-  private static final int METHODID_SHARE_BOOK = 20;
-  private static final int METHODID_LIST_SHARES = 21;
-  private static final int METHODID_RESPOND_SHARE = 22;
-  private static final int METHODID_REVOKE_SHARE = 23;
-  private static final int METHODID_CREATE_INVITE = 24;
-  private static final int METHODID_LIST_INVITES = 25;
-  private static final int METHODID_REVOKE_INVITE = 26;
-  private static final int METHODID_PREVIEW_INVITE = 27;
-  private static final int METHODID_REDEEM_INVITE = 28;
-  private static final int METHODID_GET_SETTINGS = 29;
-  private static final int METHODID_UPDATE_SETTINGS = 30;
-  private static final int METHODID_GET_USER_QUOTA = 31;
-  private static final int METHODID_SET_USER_QUOTA = 32;
-  private static final int METHODID_RECALCULATE_USAGE = 33;
-  private static final int METHODID_CLEAN_SYSTEM_FUND = 34;
-  private static final int METHODID_UPLOAD_BOOK = 35;
-  private static final int METHODID_SET_BOOK_COVER = 36;
+  private static final int METHODID_GET_BOOK_FOR_KNOWLEDGE = 7;
+  private static final int METHODID_SHARE_TO_WORKSPACE = 8;
+  private static final int METHODID_UNSHARE_FROM_WORKSPACE = 9;
+  private static final int METHODID_SAVE_TO_MY_LIBRARY = 10;
+  private static final int METHODID_GET_POSITION = 11;
+  private static final int METHODID_PUT_POSITION = 12;
+  private static final int METHODID_LIST_POSITIONS = 13;
+  private static final int METHODID_LIST_ANNOTATIONS = 14;
+  private static final int METHODID_UPSERT_ANNOTATIONS = 15;
+  private static final int METHODID_RECORD_SESSIONS = 16;
+  private static final int METHODID_GET_STATS = 17;
+  private static final int METHODID_LIST_BOOK_STATS = 18;
+  private static final int METHODID_RESET_BOOK_STATS = 19;
+  private static final int METHODID_GET_MY_STORAGE = 20;
+  private static final int METHODID_SHARE_BOOK = 21;
+  private static final int METHODID_LIST_SHARES = 22;
+  private static final int METHODID_RESPOND_SHARE = 23;
+  private static final int METHODID_REVOKE_SHARE = 24;
+  private static final int METHODID_CREATE_INVITE = 25;
+  private static final int METHODID_LIST_INVITES = 26;
+  private static final int METHODID_REVOKE_INVITE = 27;
+  private static final int METHODID_PREVIEW_INVITE = 28;
+  private static final int METHODID_REDEEM_INVITE = 29;
+  private static final int METHODID_GET_SETTINGS = 30;
+  private static final int METHODID_UPDATE_SETTINGS = 31;
+  private static final int METHODID_GET_USER_QUOTA = 32;
+  private static final int METHODID_SET_USER_QUOTA = 33;
+  private static final int METHODID_RECALCULATE_USAGE = 34;
+  private static final int METHODID_CLEAN_SYSTEM_FUND = 35;
+  private static final int METHODID_UPLOAD_BOOK = 36;
+  private static final int METHODID_SET_BOOK_COVER = 37;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -3037,6 +3119,10 @@ public final class LibraryServiceGrpc {
         case METHODID_CREATE_FILE_URL:
           serviceImpl.createFileUrl((library.v1.Library.CreateFileUrlRequest) request,
               (io.grpc.stub.StreamObserver<library.v1.Library.CreateFileUrlResponse>) responseObserver);
+          break;
+        case METHODID_GET_BOOK_FOR_KNOWLEDGE:
+          serviceImpl.getBookForKnowledge((library.v1.Library.GetBookForKnowledgeRequest) request,
+              (io.grpc.stub.StreamObserver<library.v1.Library.GetBookForKnowledgeResponse>) responseObserver);
           break;
         case METHODID_SHARE_TO_WORKSPACE:
           serviceImpl.shareToWorkspace((library.v1.Library.ShareToWorkspaceRequest) request,
@@ -3237,6 +3323,13 @@ public final class LibraryServiceGrpc {
               library.v1.Library.CreateFileUrlRequest,
               library.v1.Library.CreateFileUrlResponse>(
                 service, METHODID_CREATE_FILE_URL)))
+        .addMethod(
+          getGetBookForKnowledgeMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              library.v1.Library.GetBookForKnowledgeRequest,
+              library.v1.Library.GetBookForKnowledgeResponse>(
+                service, METHODID_GET_BOOK_FOR_KNOWLEDGE)))
         .addMethod(
           getShareToWorkspaceMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -3490,6 +3583,7 @@ public final class LibraryServiceGrpc {
               .addMethod(getSetBookFavoriteMethod())
               .addMethod(getDeleteBookMethod())
               .addMethod(getCreateFileUrlMethod())
+              .addMethod(getGetBookForKnowledgeMethod())
               .addMethod(getShareToWorkspaceMethod())
               .addMethod(getUnshareFromWorkspaceMethod())
               .addMethod(getSaveToMyLibraryMethod())

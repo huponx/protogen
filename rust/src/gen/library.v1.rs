@@ -802,5 +802,23 @@ pub struct RecalculateUsageResponse {
     #[prost(int64, tag="2")]
     pub previous_used_bytes: i64,
 }
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetBookForKnowledgeRequest {
+    #[prost(string, tag="1")]
+    pub user_id: ::prost::alloc::string::String,
+    #[prost(string, tag="2")]
+    pub book_id: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetBookForKnowledgeResponse {
+    #[prost(message, optional, tag="1")]
+    pub book: ::core::option::Option<Book>,
+    #[prost(string, tag="2")]
+    pub url: ::prost::alloc::string::String,
+    #[prost(message, optional, tag="3")]
+    pub expires_at: ::core::option::Option<::prost_types::Timestamp>,
+}
 include!("library.v1.tonic.rs");
 // @@protoc_insertion_point(module)
