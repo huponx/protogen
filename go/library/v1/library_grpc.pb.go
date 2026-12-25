@@ -28,6 +28,7 @@ const (
 	LibraryService_SetBookFavorite_FullMethodName      = "/library.v1.LibraryService/SetBookFavorite"
 	LibraryService_DeleteBook_FullMethodName           = "/library.v1.LibraryService/DeleteBook"
 	LibraryService_CreateFileUrl_FullMethodName        = "/library.v1.LibraryService/CreateFileUrl"
+	LibraryService_GetBookForKnowledge_FullMethodName  = "/library.v1.LibraryService/GetBookForKnowledge"
 	LibraryService_ShareToWorkspace_FullMethodName     = "/library.v1.LibraryService/ShareToWorkspace"
 	LibraryService_UnshareFromWorkspace_FullMethodName = "/library.v1.LibraryService/UnshareFromWorkspace"
 	LibraryService_SaveToMyLibrary_FullMethodName      = "/library.v1.LibraryService/SaveToMyLibrary"
@@ -107,6 +108,10 @@ type LibraryServiceClient interface {
 	// CreateFileUrl makes a signed URL (valid 10 minutes) of the file, for the HTTP plane that serves it with Range. The entry has
 	// to be active and the caller's, or (workspace_id) on the shelf of a family the caller belongs to. Permission: library:book:read.
 	CreateFileUrl(ctx context.Context, in *CreateFileUrlRequest, opts ...grpc.CallOption) (*CreateFileUrlResponse, error)
+	// GetBookForKnowledge is for the knowledge service (the service token, role knowledge_client; no user is signed in): the facts
+	// of an active book of the user, owned by them, and a signed URL of its file (valid 10 minutes) so the service reads the text
+	// to index it. A book that is not the user's, or that is gone, is NOT_FOUND. Permission: library:knowledge:read.
+	GetBookForKnowledge(ctx context.Context, in *GetBookForKnowledgeRequest, opts ...grpc.CallOption) (*GetBookForKnowledgeResponse, error)
 	// ShareToWorkspace puts a book of the caller on the shelf of a family they belong to. Permission: library:book:write.
 	ShareToWorkspace(ctx context.Context, in *ShareToWorkspaceRequest, opts ...grpc.CallOption) (*ShareToWorkspaceResponse, error)
 	// UnshareFromWorkspace takes a book off the shelf of a family: the one who put it there or an owner/admin of the family.
@@ -277,6 +282,16 @@ func (c *libraryServiceClient) CreateFileUrl(ctx context.Context, in *CreateFile
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateFileUrlResponse)
 	err := c.cc.Invoke(ctx, LibraryService_CreateFileUrl_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *libraryServiceClient) GetBookForKnowledge(ctx context.Context, in *GetBookForKnowledgeRequest, opts ...grpc.CallOption) (*GetBookForKnowledgeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetBookForKnowledgeResponse)
+	err := c.cc.Invoke(ctx, LibraryService_GetBookForKnowledge_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -612,6 +627,10 @@ type LibraryServiceServer interface {
 	// CreateFileUrl makes a signed URL (valid 10 minutes) of the file, for the HTTP plane that serves it with Range. The entry has
 	// to be active and the caller's, or (workspace_id) on the shelf of a family the caller belongs to. Permission: library:book:read.
 	CreateFileUrl(context.Context, *CreateFileUrlRequest) (*CreateFileUrlResponse, error)
+	// GetBookForKnowledge is for the knowledge service (the service token, role knowledge_client; no user is signed in): the facts
+	// of an active book of the user, owned by them, and a signed URL of its file (valid 10 minutes) so the service reads the text
+	// to index it. A book that is not the user's, or that is gone, is NOT_FOUND. Permission: library:knowledge:read.
+	GetBookForKnowledge(context.Context, *GetBookForKnowledgeRequest) (*GetBookForKnowledgeResponse, error)
 	// ShareToWorkspace puts a book of the caller on the shelf of a family they belong to. Permission: library:book:write.
 	ShareToWorkspace(context.Context, *ShareToWorkspaceRequest) (*ShareToWorkspaceResponse, error)
 	// UnshareFromWorkspace takes a book off the shelf of a family: the one who put it there or an owner/admin of the family.
@@ -718,6 +737,9 @@ func (UnimplementedLibraryServiceServer) DeleteBook(context.Context, *DeleteBook
 }
 func (UnimplementedLibraryServiceServer) CreateFileUrl(context.Context, *CreateFileUrlRequest) (*CreateFileUrlResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateFileUrl not implemented")
+}
+func (UnimplementedLibraryServiceServer) GetBookForKnowledge(context.Context, *GetBookForKnowledgeRequest) (*GetBookForKnowledgeResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetBookForKnowledge not implemented")
 }
 func (UnimplementedLibraryServiceServer) ShareToWorkspace(context.Context, *ShareToWorkspaceRequest) (*ShareToWorkspaceResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ShareToWorkspace not implemented")
@@ -960,6 +982,24 @@ func _LibraryService_CreateFileUrl_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LibraryServiceServer).CreateFileUrl(ctx, req.(*CreateFileUrlRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LibraryService_GetBookForKnowledge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetBookForKnowledgeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).GetBookForKnowledge(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_GetBookForKnowledge_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).GetBookForKnowledge(ctx, req.(*GetBookForKnowledgeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1502,6 +1542,10 @@ var LibraryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateFileUrl",
 			Handler:    _LibraryService_CreateFileUrl_Handler,
+		},
+		{
+			MethodName: "GetBookForKnowledge",
+			Handler:    _LibraryService_GetBookForKnowledge_Handler,
 		},
 		{
 			MethodName: "ShareToWorkspace",

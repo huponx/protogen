@@ -4744,6 +4744,118 @@ func (x *RecalculateUsageResponse) GetPreviousUsedBytes() int64 {
 	return 0
 }
 
+type GetBookForKnowledgeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	BookId        string                 `protobuf:"bytes,2,opt,name=book_id,json=bookId,proto3" json:"book_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBookForKnowledgeRequest) Reset() {
+	*x = GetBookForKnowledgeRequest{}
+	mi := &file_library_v1_library_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBookForKnowledgeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBookForKnowledgeRequest) ProtoMessage() {}
+
+func (x *GetBookForKnowledgeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_library_v1_library_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBookForKnowledgeRequest.ProtoReflect.Descriptor instead.
+func (*GetBookForKnowledgeRequest) Descriptor() ([]byte, []int) {
+	return file_library_v1_library_proto_rawDescGZIP(), []int{85}
+}
+
+func (x *GetBookForKnowledgeRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *GetBookForKnowledgeRequest) GetBookId() string {
+	if x != nil {
+		return x.BookId
+	}
+	return ""
+}
+
+type GetBookForKnowledgeResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Book          *Book                  `protobuf:"bytes,1,opt,name=book,proto3" json:"book,omitempty"`
+	Url           string                 `protobuf:"bytes,2,opt,name=url,proto3" json:"url,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBookForKnowledgeResponse) Reset() {
+	*x = GetBookForKnowledgeResponse{}
+	mi := &file_library_v1_library_proto_msgTypes[86]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBookForKnowledgeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBookForKnowledgeResponse) ProtoMessage() {}
+
+func (x *GetBookForKnowledgeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_library_v1_library_proto_msgTypes[86]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBookForKnowledgeResponse.ProtoReflect.Descriptor instead.
+func (*GetBookForKnowledgeResponse) Descriptor() ([]byte, []int) {
+	return file_library_v1_library_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *GetBookForKnowledgeResponse) GetBook() *Book {
+	if x != nil {
+		return x.Book
+	}
+	return nil
+}
+
+func (x *GetBookForKnowledgeResponse) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *GetBookForKnowledgeResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
 var File_library_v1_library_proto protoreflect.FileDescriptor
 
 const file_library_v1_library_proto_rawDesc = "" +
@@ -5071,7 +5183,15 @@ const file_library_v1_library_proto_rawDesc = "" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\"w\n" +
 	"\x18RecalculateUsageResponse\x12+\n" +
 	"\x05quota\x18\x01 \x01(\v2\x15.library.v1.UserQuotaR\x05quota\x12.\n" +
-	"\x13previous_used_bytes\x18\x02 \x01(\x03R\x11previousUsedBytes2\x8a \n" +
+	"\x13previous_used_bytes\x18\x02 \x01(\x03R\x11previousUsedBytes\"N\n" +
+	"\x1aGetBookForKnowledgeRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x17\n" +
+	"\abook_id\x18\x02 \x01(\tR\x06bookId\"\x90\x01\n" +
+	"\x1bGetBookForKnowledgeResponse\x12$\n" +
+	"\x04book\x18\x01 \x01(\v2\x10.library.v1.BookR\x04book\x12\x10\n" +
+	"\x03url\x18\x02 \x01(\tR\x03url\x129\n" +
+	"\n" +
+	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt2\x91!\n" +
 	"\x0eLibraryService\x12g\n" +
 	"\n" +
 	"UploadBook\x12\x1d.library.v1.UploadBookRequest\x1a\x1e.library.v1.UploadBookResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write(\x01\x12a\n" +
@@ -5084,7 +5204,8 @@ const file_library_v1_library_proto_rawDesc = "" +
 	"\x0fSetBookFavorite\x12\".library.v1.SetBookFavoriteRequest\x1a#.library.v1.SetBookFavoriteResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write\x12e\n" +
 	"\n" +
 	"DeleteBook\x12\x1d.library.v1.DeleteBookRequest\x1a\x1e.library.v1.DeleteBookResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write\x12m\n" +
-	"\rCreateFileUrl\x12 .library.v1.CreateFileUrlRequest\x1a!.library.v1.CreateFileUrlResponse\"\x17\xd2\xf3\x18\x13R\x11library:book:read\x12w\n" +
+	"\rCreateFileUrl\x12 .library.v1.CreateFileUrlRequest\x1a!.library.v1.CreateFileUrlResponse\"\x17\xd2\xf3\x18\x13R\x11library:book:read\x12\x84\x01\n" +
+	"\x13GetBookForKnowledge\x12&.library.v1.GetBookForKnowledgeRequest\x1a'.library.v1.GetBookForKnowledgeResponse\"\x1c\xd2\xf3\x18\x18R\x16library:knowledge:read\x12w\n" +
 	"\x10ShareToWorkspace\x12#.library.v1.ShareToWorkspaceRequest\x1a$.library.v1.ShareToWorkspaceResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write\x12\x83\x01\n" +
 	"\x14UnshareFromWorkspace\x12'.library.v1.UnshareFromWorkspaceRequest\x1a(.library.v1.UnshareFromWorkspaceResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write\x12t\n" +
 	"\x0fSaveToMyLibrary\x12\".library.v1.SaveToMyLibraryRequest\x1a#.library.v1.SaveToMyLibraryResponse\"\x18\xd2\xf3\x18\x14R\x12library:book:write\x12g\n" +
@@ -5130,7 +5251,7 @@ func file_library_v1_library_proto_rawDescGZIP() []byte {
 	return file_library_v1_library_proto_rawDescData
 }
 
-var file_library_v1_library_proto_msgTypes = make([]protoimpl.MessageInfo, 85)
+var file_library_v1_library_proto_msgTypes = make([]protoimpl.MessageInfo, 87)
 var file_library_v1_library_proto_goTypes = []any{
 	(*Book)(nil),                         // 0: library.v1.Book
 	(*UploadBookRequest)(nil),            // 1: library.v1.UploadBookRequest
@@ -5217,12 +5338,14 @@ var file_library_v1_library_proto_goTypes = []any{
 	(*SetUserQuotaResponse)(nil),         // 82: library.v1.SetUserQuotaResponse
 	(*RecalculateUsageRequest)(nil),      // 83: library.v1.RecalculateUsageRequest
 	(*RecalculateUsageResponse)(nil),     // 84: library.v1.RecalculateUsageResponse
-	(*timestamppb.Timestamp)(nil),        // 85: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),              // 86: google.protobuf.Struct
+	(*GetBookForKnowledgeRequest)(nil),   // 85: library.v1.GetBookForKnowledgeRequest
+	(*GetBookForKnowledgeResponse)(nil),  // 86: library.v1.GetBookForKnowledgeResponse
+	(*timestamppb.Timestamp)(nil),        // 87: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),              // 88: google.protobuf.Struct
 }
 var file_library_v1_library_proto_depIdxs = []int32{
-	85, // 0: library.v1.Book.created_at:type_name -> google.protobuf.Timestamp
-	85, // 1: library.v1.Book.updated_at:type_name -> google.protobuf.Timestamp
+	87, // 0: library.v1.Book.created_at:type_name -> google.protobuf.Timestamp
+	87, // 1: library.v1.Book.updated_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: library.v1.UploadBookResponse.book:type_name -> library.v1.Book
 	0,  // 3: library.v1.ListShelfResponse.books:type_name -> library.v1.Book
 	0,  // 4: library.v1.GetBookResponse.book:type_name -> library.v1.Book
@@ -5230,32 +5353,32 @@ var file_library_v1_library_proto_depIdxs = []int32{
 	0,  // 6: library.v1.SetBookCoverResponse.book:type_name -> library.v1.Book
 	0,  // 7: library.v1.RemoveBookCoverResponse.book:type_name -> library.v1.Book
 	0,  // 8: library.v1.SetBookFavoriteResponse.book:type_name -> library.v1.Book
-	85, // 9: library.v1.CreateFileUrlResponse.expires_at:type_name -> google.protobuf.Timestamp
+	87, // 9: library.v1.CreateFileUrlResponse.expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 10: library.v1.SaveToMyLibraryResponse.book:type_name -> library.v1.Book
-	86, // 11: library.v1.Position.locator:type_name -> google.protobuf.Struct
-	85, // 12: library.v1.Position.read_at:type_name -> google.protobuf.Timestamp
+	88, // 11: library.v1.Position.locator:type_name -> google.protobuf.Struct
+	87, // 12: library.v1.Position.read_at:type_name -> google.protobuf.Timestamp
 	25, // 13: library.v1.GetPositionResponse.position:type_name -> library.v1.Position
 	25, // 14: library.v1.PutPositionRequest.position:type_name -> library.v1.Position
 	25, // 15: library.v1.PutPositionResponse.position:type_name -> library.v1.Position
 	25, // 16: library.v1.ListPositionsResponse.positions:type_name -> library.v1.Position
-	86, // 17: library.v1.Annotation.locator:type_name -> google.protobuf.Struct
+	88, // 17: library.v1.Annotation.locator:type_name -> google.protobuf.Struct
 	32, // 18: library.v1.Annotation.quote:type_name -> library.v1.Quote
-	85, // 19: library.v1.Annotation.updated_at:type_name -> google.protobuf.Timestamp
+	87, // 19: library.v1.Annotation.updated_at:type_name -> google.protobuf.Timestamp
 	33, // 20: library.v1.ListAnnotationsResponse.annotations:type_name -> library.v1.Annotation
 	33, // 21: library.v1.UpsertAnnotationsRequest.annotations:type_name -> library.v1.Annotation
 	33, // 22: library.v1.UpsertAnnotationsResponse.annotations:type_name -> library.v1.Annotation
-	85, // 23: library.v1.ReadingSession.started_at:type_name -> google.protobuf.Timestamp
+	87, // 23: library.v1.ReadingSession.started_at:type_name -> google.protobuf.Timestamp
 	38, // 24: library.v1.RecordSessionsRequest.sessions:type_name -> library.v1.ReadingSession
 	42, // 25: library.v1.GetStatsResponse.days:type_name -> library.v1.DayStat
 	43, // 26: library.v1.ListBookStatsResponse.books:type_name -> library.v1.BookStat
-	85, // 27: library.v1.Share.created_at:type_name -> google.protobuf.Timestamp
-	85, // 28: library.v1.Share.responded_at:type_name -> google.protobuf.Timestamp
+	87, // 27: library.v1.Share.created_at:type_name -> google.protobuf.Timestamp
+	87, // 28: library.v1.Share.responded_at:type_name -> google.protobuf.Timestamp
 	53, // 29: library.v1.ShareBookResponse.share:type_name -> library.v1.Share
 	53, // 30: library.v1.ListSharesResponse.shares:type_name -> library.v1.Share
 	0,  // 31: library.v1.RespondShareResponse.book:type_name -> library.v1.Book
-	85, // 32: library.v1.Invite.expires_at:type_name -> google.protobuf.Timestamp
-	85, // 33: library.v1.Invite.revoked_at:type_name -> google.protobuf.Timestamp
-	85, // 34: library.v1.Invite.created_at:type_name -> google.protobuf.Timestamp
+	87, // 32: library.v1.Invite.expires_at:type_name -> google.protobuf.Timestamp
+	87, // 33: library.v1.Invite.revoked_at:type_name -> google.protobuf.Timestamp
+	87, // 34: library.v1.Invite.created_at:type_name -> google.protobuf.Timestamp
 	62, // 35: library.v1.CreateInviteResponse.invite:type_name -> library.v1.Invite
 	62, // 36: library.v1.ListInvitesResponse.invites:type_name -> library.v1.Invite
 	0,  // 37: library.v1.RedeemInviteResponse.book:type_name -> library.v1.Book
@@ -5265,85 +5388,89 @@ var file_library_v1_library_proto_depIdxs = []int32{
 	78, // 41: library.v1.GetUserQuotaResponse.quota:type_name -> library.v1.UserQuota
 	78, // 42: library.v1.SetUserQuotaResponse.quota:type_name -> library.v1.UserQuota
 	78, // 43: library.v1.RecalculateUsageResponse.quota:type_name -> library.v1.UserQuota
-	1,  // 44: library.v1.LibraryService.UploadBook:input_type -> library.v1.UploadBookRequest
-	3,  // 45: library.v1.LibraryService.ListShelf:input_type -> library.v1.ListShelfRequest
-	5,  // 46: library.v1.LibraryService.GetBook:input_type -> library.v1.GetBookRequest
-	7,  // 47: library.v1.LibraryService.UpdateBook:input_type -> library.v1.UpdateBookRequest
-	9,  // 48: library.v1.LibraryService.SetBookCover:input_type -> library.v1.SetBookCoverRequest
-	11, // 49: library.v1.LibraryService.RemoveBookCover:input_type -> library.v1.RemoveBookCoverRequest
-	13, // 50: library.v1.LibraryService.SetBookFavorite:input_type -> library.v1.SetBookFavoriteRequest
-	15, // 51: library.v1.LibraryService.DeleteBook:input_type -> library.v1.DeleteBookRequest
-	17, // 52: library.v1.LibraryService.CreateFileUrl:input_type -> library.v1.CreateFileUrlRequest
-	19, // 53: library.v1.LibraryService.ShareToWorkspace:input_type -> library.v1.ShareToWorkspaceRequest
-	21, // 54: library.v1.LibraryService.UnshareFromWorkspace:input_type -> library.v1.UnshareFromWorkspaceRequest
-	23, // 55: library.v1.LibraryService.SaveToMyLibrary:input_type -> library.v1.SaveToMyLibraryRequest
-	26, // 56: library.v1.LibraryService.GetPosition:input_type -> library.v1.GetPositionRequest
-	28, // 57: library.v1.LibraryService.PutPosition:input_type -> library.v1.PutPositionRequest
-	30, // 58: library.v1.LibraryService.ListPositions:input_type -> library.v1.ListPositionsRequest
-	34, // 59: library.v1.LibraryService.ListAnnotations:input_type -> library.v1.ListAnnotationsRequest
-	36, // 60: library.v1.LibraryService.UpsertAnnotations:input_type -> library.v1.UpsertAnnotationsRequest
-	39, // 61: library.v1.LibraryService.RecordSessions:input_type -> library.v1.RecordSessionsRequest
-	41, // 62: library.v1.LibraryService.GetStats:input_type -> library.v1.GetStatsRequest
-	45, // 63: library.v1.LibraryService.ListBookStats:input_type -> library.v1.ListBookStatsRequest
-	47, // 64: library.v1.LibraryService.ResetBookStats:input_type -> library.v1.ResetBookStatsRequest
-	51, // 65: library.v1.LibraryService.GetMyStorage:input_type -> library.v1.GetMyStorageRequest
-	54, // 66: library.v1.LibraryService.ShareBook:input_type -> library.v1.ShareBookRequest
-	56, // 67: library.v1.LibraryService.ListShares:input_type -> library.v1.ListSharesRequest
-	58, // 68: library.v1.LibraryService.RespondShare:input_type -> library.v1.RespondShareRequest
-	60, // 69: library.v1.LibraryService.RevokeShare:input_type -> library.v1.RevokeShareRequest
-	63, // 70: library.v1.LibraryService.CreateInvite:input_type -> library.v1.CreateInviteRequest
-	65, // 71: library.v1.LibraryService.ListInvites:input_type -> library.v1.ListInvitesRequest
-	67, // 72: library.v1.LibraryService.RevokeInvite:input_type -> library.v1.RevokeInviteRequest
-	69, // 73: library.v1.LibraryService.PreviewInvite:input_type -> library.v1.PreviewInviteRequest
-	71, // 74: library.v1.LibraryService.RedeemInvite:input_type -> library.v1.RedeemInviteRequest
-	74, // 75: library.v1.LibraryService.GetSettings:input_type -> library.v1.GetSettingsRequest
-	76, // 76: library.v1.LibraryService.UpdateSettings:input_type -> library.v1.UpdateSettingsRequest
-	79, // 77: library.v1.LibraryService.GetUserQuota:input_type -> library.v1.GetUserQuotaRequest
-	81, // 78: library.v1.LibraryService.SetUserQuota:input_type -> library.v1.SetUserQuotaRequest
-	83, // 79: library.v1.LibraryService.RecalculateUsage:input_type -> library.v1.RecalculateUsageRequest
-	49, // 80: library.v1.LibraryService.CleanSystemFund:input_type -> library.v1.CleanSystemFundRequest
-	2,  // 81: library.v1.LibraryService.UploadBook:output_type -> library.v1.UploadBookResponse
-	4,  // 82: library.v1.LibraryService.ListShelf:output_type -> library.v1.ListShelfResponse
-	6,  // 83: library.v1.LibraryService.GetBook:output_type -> library.v1.GetBookResponse
-	8,  // 84: library.v1.LibraryService.UpdateBook:output_type -> library.v1.UpdateBookResponse
-	10, // 85: library.v1.LibraryService.SetBookCover:output_type -> library.v1.SetBookCoverResponse
-	12, // 86: library.v1.LibraryService.RemoveBookCover:output_type -> library.v1.RemoveBookCoverResponse
-	14, // 87: library.v1.LibraryService.SetBookFavorite:output_type -> library.v1.SetBookFavoriteResponse
-	16, // 88: library.v1.LibraryService.DeleteBook:output_type -> library.v1.DeleteBookResponse
-	18, // 89: library.v1.LibraryService.CreateFileUrl:output_type -> library.v1.CreateFileUrlResponse
-	20, // 90: library.v1.LibraryService.ShareToWorkspace:output_type -> library.v1.ShareToWorkspaceResponse
-	22, // 91: library.v1.LibraryService.UnshareFromWorkspace:output_type -> library.v1.UnshareFromWorkspaceResponse
-	24, // 92: library.v1.LibraryService.SaveToMyLibrary:output_type -> library.v1.SaveToMyLibraryResponse
-	27, // 93: library.v1.LibraryService.GetPosition:output_type -> library.v1.GetPositionResponse
-	29, // 94: library.v1.LibraryService.PutPosition:output_type -> library.v1.PutPositionResponse
-	31, // 95: library.v1.LibraryService.ListPositions:output_type -> library.v1.ListPositionsResponse
-	35, // 96: library.v1.LibraryService.ListAnnotations:output_type -> library.v1.ListAnnotationsResponse
-	37, // 97: library.v1.LibraryService.UpsertAnnotations:output_type -> library.v1.UpsertAnnotationsResponse
-	40, // 98: library.v1.LibraryService.RecordSessions:output_type -> library.v1.RecordSessionsResponse
-	44, // 99: library.v1.LibraryService.GetStats:output_type -> library.v1.GetStatsResponse
-	46, // 100: library.v1.LibraryService.ListBookStats:output_type -> library.v1.ListBookStatsResponse
-	48, // 101: library.v1.LibraryService.ResetBookStats:output_type -> library.v1.ResetBookStatsResponse
-	52, // 102: library.v1.LibraryService.GetMyStorage:output_type -> library.v1.GetMyStorageResponse
-	55, // 103: library.v1.LibraryService.ShareBook:output_type -> library.v1.ShareBookResponse
-	57, // 104: library.v1.LibraryService.ListShares:output_type -> library.v1.ListSharesResponse
-	59, // 105: library.v1.LibraryService.RespondShare:output_type -> library.v1.RespondShareResponse
-	61, // 106: library.v1.LibraryService.RevokeShare:output_type -> library.v1.RevokeShareResponse
-	64, // 107: library.v1.LibraryService.CreateInvite:output_type -> library.v1.CreateInviteResponse
-	66, // 108: library.v1.LibraryService.ListInvites:output_type -> library.v1.ListInvitesResponse
-	68, // 109: library.v1.LibraryService.RevokeInvite:output_type -> library.v1.RevokeInviteResponse
-	70, // 110: library.v1.LibraryService.PreviewInvite:output_type -> library.v1.PreviewInviteResponse
-	72, // 111: library.v1.LibraryService.RedeemInvite:output_type -> library.v1.RedeemInviteResponse
-	75, // 112: library.v1.LibraryService.GetSettings:output_type -> library.v1.GetSettingsResponse
-	77, // 113: library.v1.LibraryService.UpdateSettings:output_type -> library.v1.UpdateSettingsResponse
-	80, // 114: library.v1.LibraryService.GetUserQuota:output_type -> library.v1.GetUserQuotaResponse
-	82, // 115: library.v1.LibraryService.SetUserQuota:output_type -> library.v1.SetUserQuotaResponse
-	84, // 116: library.v1.LibraryService.RecalculateUsage:output_type -> library.v1.RecalculateUsageResponse
-	50, // 117: library.v1.LibraryService.CleanSystemFund:output_type -> library.v1.CleanSystemFundResponse
-	81, // [81:118] is the sub-list for method output_type
-	44, // [44:81] is the sub-list for method input_type
-	44, // [44:44] is the sub-list for extension type_name
-	44, // [44:44] is the sub-list for extension extendee
-	0,  // [0:44] is the sub-list for field type_name
+	0,  // 44: library.v1.GetBookForKnowledgeResponse.book:type_name -> library.v1.Book
+	87, // 45: library.v1.GetBookForKnowledgeResponse.expires_at:type_name -> google.protobuf.Timestamp
+	1,  // 46: library.v1.LibraryService.UploadBook:input_type -> library.v1.UploadBookRequest
+	3,  // 47: library.v1.LibraryService.ListShelf:input_type -> library.v1.ListShelfRequest
+	5,  // 48: library.v1.LibraryService.GetBook:input_type -> library.v1.GetBookRequest
+	7,  // 49: library.v1.LibraryService.UpdateBook:input_type -> library.v1.UpdateBookRequest
+	9,  // 50: library.v1.LibraryService.SetBookCover:input_type -> library.v1.SetBookCoverRequest
+	11, // 51: library.v1.LibraryService.RemoveBookCover:input_type -> library.v1.RemoveBookCoverRequest
+	13, // 52: library.v1.LibraryService.SetBookFavorite:input_type -> library.v1.SetBookFavoriteRequest
+	15, // 53: library.v1.LibraryService.DeleteBook:input_type -> library.v1.DeleteBookRequest
+	17, // 54: library.v1.LibraryService.CreateFileUrl:input_type -> library.v1.CreateFileUrlRequest
+	85, // 55: library.v1.LibraryService.GetBookForKnowledge:input_type -> library.v1.GetBookForKnowledgeRequest
+	19, // 56: library.v1.LibraryService.ShareToWorkspace:input_type -> library.v1.ShareToWorkspaceRequest
+	21, // 57: library.v1.LibraryService.UnshareFromWorkspace:input_type -> library.v1.UnshareFromWorkspaceRequest
+	23, // 58: library.v1.LibraryService.SaveToMyLibrary:input_type -> library.v1.SaveToMyLibraryRequest
+	26, // 59: library.v1.LibraryService.GetPosition:input_type -> library.v1.GetPositionRequest
+	28, // 60: library.v1.LibraryService.PutPosition:input_type -> library.v1.PutPositionRequest
+	30, // 61: library.v1.LibraryService.ListPositions:input_type -> library.v1.ListPositionsRequest
+	34, // 62: library.v1.LibraryService.ListAnnotations:input_type -> library.v1.ListAnnotationsRequest
+	36, // 63: library.v1.LibraryService.UpsertAnnotations:input_type -> library.v1.UpsertAnnotationsRequest
+	39, // 64: library.v1.LibraryService.RecordSessions:input_type -> library.v1.RecordSessionsRequest
+	41, // 65: library.v1.LibraryService.GetStats:input_type -> library.v1.GetStatsRequest
+	45, // 66: library.v1.LibraryService.ListBookStats:input_type -> library.v1.ListBookStatsRequest
+	47, // 67: library.v1.LibraryService.ResetBookStats:input_type -> library.v1.ResetBookStatsRequest
+	51, // 68: library.v1.LibraryService.GetMyStorage:input_type -> library.v1.GetMyStorageRequest
+	54, // 69: library.v1.LibraryService.ShareBook:input_type -> library.v1.ShareBookRequest
+	56, // 70: library.v1.LibraryService.ListShares:input_type -> library.v1.ListSharesRequest
+	58, // 71: library.v1.LibraryService.RespondShare:input_type -> library.v1.RespondShareRequest
+	60, // 72: library.v1.LibraryService.RevokeShare:input_type -> library.v1.RevokeShareRequest
+	63, // 73: library.v1.LibraryService.CreateInvite:input_type -> library.v1.CreateInviteRequest
+	65, // 74: library.v1.LibraryService.ListInvites:input_type -> library.v1.ListInvitesRequest
+	67, // 75: library.v1.LibraryService.RevokeInvite:input_type -> library.v1.RevokeInviteRequest
+	69, // 76: library.v1.LibraryService.PreviewInvite:input_type -> library.v1.PreviewInviteRequest
+	71, // 77: library.v1.LibraryService.RedeemInvite:input_type -> library.v1.RedeemInviteRequest
+	74, // 78: library.v1.LibraryService.GetSettings:input_type -> library.v1.GetSettingsRequest
+	76, // 79: library.v1.LibraryService.UpdateSettings:input_type -> library.v1.UpdateSettingsRequest
+	79, // 80: library.v1.LibraryService.GetUserQuota:input_type -> library.v1.GetUserQuotaRequest
+	81, // 81: library.v1.LibraryService.SetUserQuota:input_type -> library.v1.SetUserQuotaRequest
+	83, // 82: library.v1.LibraryService.RecalculateUsage:input_type -> library.v1.RecalculateUsageRequest
+	49, // 83: library.v1.LibraryService.CleanSystemFund:input_type -> library.v1.CleanSystemFundRequest
+	2,  // 84: library.v1.LibraryService.UploadBook:output_type -> library.v1.UploadBookResponse
+	4,  // 85: library.v1.LibraryService.ListShelf:output_type -> library.v1.ListShelfResponse
+	6,  // 86: library.v1.LibraryService.GetBook:output_type -> library.v1.GetBookResponse
+	8,  // 87: library.v1.LibraryService.UpdateBook:output_type -> library.v1.UpdateBookResponse
+	10, // 88: library.v1.LibraryService.SetBookCover:output_type -> library.v1.SetBookCoverResponse
+	12, // 89: library.v1.LibraryService.RemoveBookCover:output_type -> library.v1.RemoveBookCoverResponse
+	14, // 90: library.v1.LibraryService.SetBookFavorite:output_type -> library.v1.SetBookFavoriteResponse
+	16, // 91: library.v1.LibraryService.DeleteBook:output_type -> library.v1.DeleteBookResponse
+	18, // 92: library.v1.LibraryService.CreateFileUrl:output_type -> library.v1.CreateFileUrlResponse
+	86, // 93: library.v1.LibraryService.GetBookForKnowledge:output_type -> library.v1.GetBookForKnowledgeResponse
+	20, // 94: library.v1.LibraryService.ShareToWorkspace:output_type -> library.v1.ShareToWorkspaceResponse
+	22, // 95: library.v1.LibraryService.UnshareFromWorkspace:output_type -> library.v1.UnshareFromWorkspaceResponse
+	24, // 96: library.v1.LibraryService.SaveToMyLibrary:output_type -> library.v1.SaveToMyLibraryResponse
+	27, // 97: library.v1.LibraryService.GetPosition:output_type -> library.v1.GetPositionResponse
+	29, // 98: library.v1.LibraryService.PutPosition:output_type -> library.v1.PutPositionResponse
+	31, // 99: library.v1.LibraryService.ListPositions:output_type -> library.v1.ListPositionsResponse
+	35, // 100: library.v1.LibraryService.ListAnnotations:output_type -> library.v1.ListAnnotationsResponse
+	37, // 101: library.v1.LibraryService.UpsertAnnotations:output_type -> library.v1.UpsertAnnotationsResponse
+	40, // 102: library.v1.LibraryService.RecordSessions:output_type -> library.v1.RecordSessionsResponse
+	44, // 103: library.v1.LibraryService.GetStats:output_type -> library.v1.GetStatsResponse
+	46, // 104: library.v1.LibraryService.ListBookStats:output_type -> library.v1.ListBookStatsResponse
+	48, // 105: library.v1.LibraryService.ResetBookStats:output_type -> library.v1.ResetBookStatsResponse
+	52, // 106: library.v1.LibraryService.GetMyStorage:output_type -> library.v1.GetMyStorageResponse
+	55, // 107: library.v1.LibraryService.ShareBook:output_type -> library.v1.ShareBookResponse
+	57, // 108: library.v1.LibraryService.ListShares:output_type -> library.v1.ListSharesResponse
+	59, // 109: library.v1.LibraryService.RespondShare:output_type -> library.v1.RespondShareResponse
+	61, // 110: library.v1.LibraryService.RevokeShare:output_type -> library.v1.RevokeShareResponse
+	64, // 111: library.v1.LibraryService.CreateInvite:output_type -> library.v1.CreateInviteResponse
+	66, // 112: library.v1.LibraryService.ListInvites:output_type -> library.v1.ListInvitesResponse
+	68, // 113: library.v1.LibraryService.RevokeInvite:output_type -> library.v1.RevokeInviteResponse
+	70, // 114: library.v1.LibraryService.PreviewInvite:output_type -> library.v1.PreviewInviteResponse
+	72, // 115: library.v1.LibraryService.RedeemInvite:output_type -> library.v1.RedeemInviteResponse
+	75, // 116: library.v1.LibraryService.GetSettings:output_type -> library.v1.GetSettingsResponse
+	77, // 117: library.v1.LibraryService.UpdateSettings:output_type -> library.v1.UpdateSettingsResponse
+	80, // 118: library.v1.LibraryService.GetUserQuota:output_type -> library.v1.GetUserQuotaResponse
+	82, // 119: library.v1.LibraryService.SetUserQuota:output_type -> library.v1.SetUserQuotaResponse
+	84, // 120: library.v1.LibraryService.RecalculateUsage:output_type -> library.v1.RecalculateUsageResponse
+	50, // 121: library.v1.LibraryService.CleanSystemFund:output_type -> library.v1.CleanSystemFundResponse
+	84, // [84:122] is the sub-list for method output_type
+	46, // [46:84] is the sub-list for method input_type
+	46, // [46:46] is the sub-list for extension type_name
+	46, // [46:46] is the sub-list for extension extendee
+	0,  // [0:46] is the sub-list for field type_name
 }
 
 func init() { file_library_v1_library_proto_init() }
@@ -5357,7 +5484,7 @@ func file_library_v1_library_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_library_v1_library_proto_rawDesc), len(file_library_v1_library_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   85,
+			NumMessages:   87,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

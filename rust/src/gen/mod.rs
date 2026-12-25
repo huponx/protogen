@@ -76,6 +76,13 @@ pub mod integration {
         // @@protoc_insertion_point(integration.v1)
     }
 }
+pub mod knowledge {
+    // @@protoc_insertion_point(attribute:knowledge.v1)
+    pub mod v1 {
+        include!("knowledge.v1.rs");
+        // @@protoc_insertion_point(knowledge.v1)
+    }
+}
 pub mod library {
     // @@protoc_insertion_point(attribute:library.v1)
     pub mod v1 {
